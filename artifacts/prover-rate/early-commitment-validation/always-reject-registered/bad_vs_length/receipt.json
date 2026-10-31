@@ -1,0 +1,25 @@
+{
+  "case": "bad_vs_length",
+  "category": "malformed",
+  "rationale": "",
+  "argv": [
+    "/usr/bin/false",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/bad_vs_length/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 993979,
+  "stdout": "",
+  "stderr": "",
+  "events": [],
+  "proof_sha256": "f1efe5d17bb495a1051802a91b962a2ae5d5fe3855f566868b3e3c534d141dcf",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

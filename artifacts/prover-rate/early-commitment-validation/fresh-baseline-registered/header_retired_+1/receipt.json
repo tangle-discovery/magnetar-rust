@@ -1,0 +1,56 @@
+{
+  "case": "header_retired_+1",
+  "category": "same_shape_prefix",
+  "rationale": "Same bucket and VS codec shape",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 25111115,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[verify-warm] run 1/1 19.12 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.008"
+    },
+    {
+      "name": "v_twist_regs",
+      "line": 3,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_twist_ram",
+      "line": 4,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_tape",
+      "line": 5,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_scan",
+      "line": 6,
+      "reported_seconds": "0.001"
+    }
+  ],
+  "proof_sha256": "2336680a7b73f4fbd4198871264a60bed18b3c3d619035acbe2195d988468035",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+}

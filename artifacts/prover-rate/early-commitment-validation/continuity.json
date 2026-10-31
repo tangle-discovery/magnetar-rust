@@ -1,0 +1,42 @@
+{
+  "runtime_actor": "magnetar-rust-sandbox-20261031f:s0:s5",
+  "original_worker": "magnetar-rust-sandbox-20261031f:s0:s0",
+  "requested_continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261031f:s0:s0",
+  "semantic_key": null,
+  "final_runtime_receipt": {
+    "source": "magnetar-rust-sandbox-work-prover-rate-state",
+    "receipt": "spawn_worker#19",
+    "workerId": "magnetar-rust-sandbox-20261031f:s0:s5",
+    "continuity": "resume",
+    "ofWorker": "magnetar-rust-sandbox-20261031f:s0:s0",
+    "sequence": 2,
+    "profileDigest": "sha256:4d7b0b4e33aa168e47ac878c54ceca1b20494df8a71820a2b88fdf4aaca69ded"
+  },
+  "observed_branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-34bbe5cbbc35",
+  "native_session": {
+    "id": "retained-session-1b2ac2e4111deb8e3a7f412a45cf83a56ed41557367fd6035afc520801094533",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-10-31T15:52:31.086Z",
+    "lastAccessedAt": "2026-10-31T15:52:32.786Z",
+    "providerSessionId": "01a192a9-9e8f-7a60-b04e-c55035ba78c2",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/fe9ccee88574e3377f0c637b7fe1092cd82add096425a15667136feef152b8be"
+  },
+  "same_box_continuity_established": false,
+  "declared_model": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "actual_model_materialization_receipt": "UNKNOWN",
+  "hostname": "19b3f3888c04",
+  "own_journal": {
+    "entries": [],
+    "nextRow": 0,
+    "truncated": false
+  },
+  "scope": "Runtime role continuity confirmed by lead receipt; different materialized sandbox/native session observed. No same-box continuity."
+}

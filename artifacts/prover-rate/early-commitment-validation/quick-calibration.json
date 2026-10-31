@@ -1,0 +1,53 @@
+[
+  {
+    "case": "honest",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/public.json"
+    ],
+    "exit": 0,
+    "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.001 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.007 s\n[mpcs-timing]        vpcs:mosaic_batch     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.009 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.004 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.007 s\n[mpcs-timing]         lig:lag_sum k=15     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.040 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.008 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.002 s\n[verify-warm] run 1/1 74.54 ms ACCEPT\n",
+    "stdout": ""
+  },
+  {
+    "case": "cm_g",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/quick-cm.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/public.json"
+    ],
+    "exit": 1,
+    "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.011 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.009 s\n[verify-warm] run 1/1 39.61 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+    "stdout": ""
+  },
+  {
+    "case": "rebound",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/quick-vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/quick-public.json"
+    ],
+    "exit": 0,
+    "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.009 s\n[mpcs-timing]        vpcs:mosaic_batch     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.002 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.011 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.005 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.007 s\n[mpcs-timing]         lig:lag_sum k=15     0.001 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.045 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.006 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.008 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 79.75 ms ACCEPT\n",
+    "stdout": ""
+  }
+]

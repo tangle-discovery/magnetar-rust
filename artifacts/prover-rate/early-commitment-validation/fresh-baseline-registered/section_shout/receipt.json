@@ -1,0 +1,71 @@
+{
+  "case": "section_shout",
+  "category": "message_mutation",
+  "rationale": "Other message rejection; not a statement-prefix test",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 25773421,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[verify-warm] run 1/1 23.28 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.008"
+    },
+    {
+      "name": "v_twist_regs",
+      "line": 3,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_twist_ram",
+      "line": 4,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_tape",
+      "line": 5,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_scan",
+      "line": 6,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_state",
+      "line": 7,
+      "reported_seconds": "0.000"
+    },
+    {
+      "name": "v_shift",
+      "line": 8,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_store",
+      "line": 9,
+      "reported_seconds": "0.001"
+    }
+  ],
+  "proof_sha256": "2ba84f144aba709df73d4c17ba4af73e174b80a5bf8570c5295240d220b379f1",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

@@ -1,0 +1,56 @@
+{
+  "case": "section_state",
+  "category": "message_mutation",
+  "rationale": "Other message rejection; not a statement-prefix test",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 22968262,
+  "stdout": "",
+  "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.010 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[verify-warm] run 1/1 20.68 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+  "events": [
+    {
+      "name": "v_parse",
+      "line": 1,
+      "reported_seconds": null
+    },
+    {
+      "name": "v_verify_vs",
+      "line": 2,
+      "reported_seconds": "0.010"
+    },
+    {
+      "name": "v_twist_regs",
+      "line": 3,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_twist_ram",
+      "line": 4,
+      "reported_seconds": "0.001"
+    },
+    {
+      "name": "v_tape",
+      "line": 5,
+      "reported_seconds": "0.002"
+    },
+    {
+      "name": "v_scan",
+      "line": 6,
+      "reported_seconds": "0.000"
+    }
+  ],
+  "proof_sha256": "da486c63f0ad64fc94dba8f9ab5128170f3f6af8c96e7313cc667d4f176bdac4",
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

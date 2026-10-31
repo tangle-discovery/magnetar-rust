@@ -1,0 +1,25 @@
+{
+  "case": "vk_rom_cols",
+  "category": "semantic_guard",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 4622652,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 0.00 ms REJECT\nmagnetar-verify: REJECT \u2014 vk cols_rom 227 != ROM row width 226 for log_rows_rom 6\n",
+  "events": [],
+  "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+  "vk_sha256": "587e09f30d87c9fcf3eab82503db24e8038cc2017c173ddf196b0855d0697b58",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

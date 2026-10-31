@@ -1,0 +1,25 @@
+{
+  "case": "section_tape",
+  "category": "message_mutation",
+  "rationale": "Other message rejection; not a statement-prefix test",
+  "argv": [
+    "/usr/bin/false",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/always-reject-registered/section_tape/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 1124775,
+  "stdout": "",
+  "stderr": "",
+  "events": [],
+  "proof_sha256": "9cf895e258f6fd7d0dc23049221876c7240f355186a35c12f6e26faf7dd62d76",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_sha256": "3b2f0870fd537297b851d6973b3b68a145b25fd133b9c631ee6e4a2cd656c6a0",
+  "vs_section_sha256": null
+}

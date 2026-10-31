@@ -1,0 +1,25 @@
+{
+  "case": "vk_flags",
+  "category": "semantic_guard",
+  "rationale": "",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/vk.bin",
+    "--cycles",
+    "256",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/public.json"
+  ],
+  "exit": 1,
+  "elapsed_ns": 1797648,
+  "stdout": "",
+  "stderr": "magnetar-verify: REJECT \u2014 vk security_bits must be 1 (the audit engine's honest staged level; 120 arrives with the C3 flip)\n",
+  "events": [],
+  "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+  "vk_sha256": "d558ca25e13647ea7e93ee2a007d7b152218b745860d035e6c4a8281cd8b35e9",
+  "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+  "vs_section_sha256": null
+}

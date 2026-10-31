@@ -1,0 +1,119 @@
+{
+  "kind": "evidence",
+  "baseline_source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "artifact_source": "41606eab60bfbb31c15ff53a900c67cce87b2ec5",
+  "runtime_actor": "magnetar-rust-sandbox-20261031f:s0:s5",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-34bbe5cbbc35",
+  "native_case_count": 195,
+  "honest_accept": true,
+  "groups": {
+    "cm_g_": {
+      "cases": 32,
+      "accepted": 0,
+      "rejected_after_completed_vs": 32,
+      "rejected_without_completed_vs": 0
+    },
+    "rebind_program_": {
+      "cases": 32,
+      "accepted": 32,
+      "rejected_after_completed_vs": 0,
+      "rejected_without_completed_vs": 0
+    },
+    "header_retired_": {
+      "cases": 2,
+      "accepted": 0,
+      "rejected_after_completed_vs": 2,
+      "rejected_without_completed_vs": 0
+    },
+    "public_input_": {
+      "cases": 32,
+      "accepted": 0,
+      "rejected_after_completed_vs": 0,
+      "rejected_without_completed_vs": 32
+    },
+    "public_output_": {
+      "cases": 8,
+      "accepted": 0,
+      "rejected_after_completed_vs": 8,
+      "rejected_without_completed_vs": 0
+    },
+    "vk_rom_root_": {
+      "cases": 32,
+      "accepted": 0,
+      "rejected_after_completed_vs": 32,
+      "rejected_without_completed_vs": 0
+    },
+    "vk_ram0_root_": {
+      "cases": 32,
+      "accepted": 0,
+      "rejected_after_completed_vs": 32,
+      "rejected_without_completed_vs": 0
+    },
+    "vk_entry": {
+      "cases": 1,
+      "accepted": 0,
+      "rejected_after_completed_vs": 1,
+      "rejected_without_completed_vs": 0
+    },
+    "bad_": {
+      "cases": 3,
+      "accepted": 0,
+      "rejected_after_completed_vs": 0,
+      "rejected_without_completed_vs": 3
+    },
+    "truncated": {
+      "cases": 1,
+      "accepted": 0,
+      "rejected_after_completed_vs": 0,
+      "rejected_without_completed_vs": 1
+    },
+    "trailing_section": {
+      "cases": 1,
+      "accepted": 0,
+      "rejected_after_completed_vs": 0,
+      "rejected_without_completed_vs": 1
+    }
+  },
+  "baseline_deficiency_calibrated": true,
+  "candidate_phase_pass_on_baseline": false,
+  "scorer_calibration": {
+    "known_good_native_honest_accepted": true,
+    "degraded_receipt_variants_rejected": [
+      "always_reject",
+      "missing_case",
+      "unrun_honest",
+      "no_timing_honest",
+      "missing_stderr",
+      "missing_stdout",
+      "fabricated_events",
+      "nonfinite_timing"
+    ],
+    "note": "These are scorer canaries over receipts, not production proof substitutes"
+  },
+  "native_always_reject_control": {
+    "argv_binary": "/usr/bin/false",
+    "cases": 43,
+    "phase_pass": false,
+    "honest_exit": 1
+  },
+  "fresh_baseline": {
+    "expected_output": "aa50760bc547a336",
+    "proof_bytes": 478396,
+    "commands_exit": [
+      0,
+      0,
+      0
+    ]
+  },
+  "production_source_modified": false,
+  "repaired_candidate_tested": false,
+  "needed": "Announced exact integrated C3/PCS candidate containing size-owned build_twist_aux, then fresh honest fixture, offline locked build/selfcheck/native suite/source audit",
+  "unknowns": [
+    "Repaired integrated behavior",
+    "First actual candidate challenge sensitivity",
+    "Full required security/hidden verdict",
+    "Same-box continuation (observed different sandbox)",
+    "Unresolved c309bb08b9af"
+  ],
+  "scope": "Identity mutation is not a forgery under honest KeyGen; no tuning or cross-machine speedup."
+}

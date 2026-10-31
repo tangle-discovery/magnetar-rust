@@ -1,0 +1,2896 @@
+{
+  "registration": {
+    "mode": "candidate",
+    "source_ref": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "sweep": false,
+    "created_utc": "2026-10-31T16:04:48Z",
+    "argv": [
+      "artifacts/prover-rate/early-commitment-validation/probe.py",
+      "--mode",
+      "candidate",
+      "--source-ref",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+      "--bundle",
+      "artifacts/prover-rate/early-commitment-validation/fresh-baseline",
+      "--verifier",
+      "target/release/magnetar-verify",
+      "--out",
+      "artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered"
+    ],
+    "bundle": "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline",
+    "verifier": "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "parsed": {
+      "version": 1,
+      "log_t": 8,
+      "retired": 148,
+      "sections": [
+        {
+          "name": "VS",
+          "length_offset": 16,
+          "start": 20,
+          "size": 8620,
+          "sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+        },
+        {
+          "name": "regs",
+          "length_offset": 8640,
+          "start": 8644,
+          "size": 52544,
+          "sha256": "21f62f19f3977adc1bfebce6c926003ea9892c456ce6230d01e68fd5f30a2a7c"
+        },
+        {
+          "name": "ram",
+          "length_offset": 61188,
+          "start": 61192,
+          "size": 78172,
+          "sha256": "6dda45bd32ad4f3ebf1f08ae6b430f2aec36390bba24c4f8051f659936914bc9"
+        },
+        {
+          "name": "tape",
+          "length_offset": 139364,
+          "start": 139368,
+          "size": 26044,
+          "sha256": "32b91a712d378eebc071012eb6cd259df7009238facb1c50fc5dd0d5c7906ea5"
+        },
+        {
+          "name": "scan",
+          "length_offset": 165412,
+          "start": 165416,
+          "size": 24140,
+          "sha256": "5b597497d50167c8e0e27aa5fb72f56453f30359a01579288f272536501a44ea"
+        },
+        {
+          "name": "state",
+          "length_offset": 189556,
+          "start": 189560,
+          "size": 1576,
+          "sha256": "90b8fc6df26795da818bb7368db9758f61d172c528e568e8c548bc75f47821dc"
+        },
+        {
+          "name": "shift",
+          "length_offset": 191136,
+          "start": 191140,
+          "size": 5584,
+          "sha256": "0597ad87654882de0e1a195dbf45649ffe0e53d08173b656718c0853377aa9e8"
+        },
+        {
+          "name": "store",
+          "length_offset": 196724,
+          "start": 196728,
+          "size": 4636,
+          "sha256": "dd6872718a62634bf150c0e304b06d4517110152d9a14516a9a54087faf2ce7a"
+        },
+        {
+          "name": "shout",
+          "length_offset": 201364,
+          "start": 201368,
+          "size": 10360,
+          "sha256": "a19645cdc84b199fa500898b0a4826b2f4242f647ddb0906d6614fd308fab411"
+        },
+        {
+          "name": "mosaic",
+          "length_offset": 211728,
+          "start": 211732,
+          "size": 266664,
+          "sha256": "85956794c2173394eda40159100bfe5925159a38a5ae7c6c5a55a2d193400b49"
+        }
+      ],
+      "cm_g": "f9e95dc73625f6862c11b0ef3b6ad0faa9f4f902b31134348176242c05f3f831"
+    },
+    "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+    "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "public_file_sha256": "564d1f262829de2434e2e7fb32ad58d36fe1a082678fdadb41a704d5d0f2454d",
+    "binary_sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+    "script_sha256": "30b8e9926e1765474a35ba770e977c70ca0968a3f0c65b288dce69a1bd7e8e05",
+    "cases": [
+      {
+        "case": "honest",
+        "category": "honest",
+        "rationale": ""
+      },
+      {
+        "case": "cm_g_00",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "cm_g_15",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "cm_g_31",
+        "category": "same_shape_prefix",
+        "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+      },
+      {
+        "case": "rebind_program_00",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "rebind_program_15",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "rebind_program_31",
+        "category": "same_shape_prefix",
+        "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+      },
+      {
+        "case": "header_retired_-1",
+        "category": "same_shape_prefix",
+        "rationale": "Same bucket and VS codec shape"
+      },
+      {
+        "case": "header_retired_+1",
+        "category": "same_shape_prefix",
+        "rationale": "Same bucket and VS codec shape"
+      },
+      {
+        "case": "header_log_t_plus_one",
+        "category": "shape_change",
+        "rationale": "Required reject; altered section geometry is not first-challenge evidence"
+      },
+      {
+        "case": "public_input_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_input_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_output_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "public_output_07",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "output_append",
+        "category": "shape_change",
+        "rationale": "May alter output-derived log_l2"
+      },
+      {
+        "case": "public_program_only",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_program_only",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_15",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_root_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_00",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_15",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_ram0_root_31",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_entry",
+        "category": "same_shape_prefix",
+        "rationale": ""
+      },
+      {
+        "case": "vk_log_words_plus_one",
+        "category": "shape_change",
+        "rationale": ""
+      },
+      {
+        "case": "vk_machine_config",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_security",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_flags",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "vk_rom_cols",
+        "category": "semantic_guard",
+        "rationale": ""
+      },
+      {
+        "case": "section_VS",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_regs",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_ram",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_tape",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_scan",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_state",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_shift",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_store",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "section_shout",
+        "category": "message_mutation",
+        "rationale": "Other message rejection; not a statement-prefix test"
+      },
+      {
+        "case": "bad_magic",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "bad_version",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "truncated",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "trailing_section",
+        "category": "malformed",
+        "rationale": ""
+      },
+      {
+        "case": "bad_vs_length",
+        "category": "malformed",
+        "rationale": ""
+      }
+    ],
+    "resolved_source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "production_diff_check": {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+        "--",
+        "crates",
+        "Cargo.toml",
+        "Cargo.lock",
+        "vendor",
+        ".cargo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "rows": [
+    {
+      "case": "honest",
+      "category": "honest",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/honest/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/honest/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 64355643,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.014 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.004 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.011 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.005 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.032 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 61.82 ms ACCEPT\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.014"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.032"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_ram0_open",
+          "line": 54,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "cm_g_00",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 29593958,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.004 s\n[verify-warm] run 1/1 27.18 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "4512a5f174fc5bb2a2abe319634d93da2279df089d2f4d3aa89522069d00844a",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "cm_g_15",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_15/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 31399801,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.007 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[verify-warm] run 1/1 28.90 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.007"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "8e2370857335b0f36c193f8be74b915493c6d8671f68593467252efbb82a4174",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "cm_g_31",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_31/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/cm_g_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 31424444,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[verify-warm] run 1/1 28.87 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "8b0473d4d8c0a06b5f20ef61e9e412826a0f18353d115527f7795c84c20f2d8b",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "rebind_program_00",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_00/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 65255844,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.036 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 62.46 ms ACCEPT\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.036"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_ram0_open",
+          "line": 54,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "2830d4a55fef6b25a2db6dca1c273026fb4c0c3115bbe3c927b6060a8117325f",
+      "public_sha256": "1117025c452982a35ea38a762922dd6b52d926a393e49941da790da6256a4fad",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "rebind_program_15",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_15/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_15/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 64981962,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.037 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 62.24 ms ACCEPT\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.037"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_ram0_open",
+          "line": 54,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "17ba9f67a0d4021e7e9a23ed8909ecf5ca39668d682267a04d04e8e73f1d6941",
+      "public_sha256": "79edc02c611e4ec49750a01cf8d81ad8441487126e1e3692d6a005e37768db68",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "rebind_program_31",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_31/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/rebind_program_31/public.json"
+      ],
+      "exit": 0,
+      "elapsed_ns": 57905087,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.010 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.004 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.007 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.003 s\n[mpcs-timing]     lig0:enforced+eqfold     0.003 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.006 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.026 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.002 s\n[verify-warm] run 1/1 55.58 ms ACCEPT\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.010"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.026"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_ram0_open",
+          "line": 54,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "018ba79dc7be01109418cc0f0e4ed4dd8b6d2ae6e49dd7ffdbbfbda016534411",
+      "public_sha256": "87ee65e317147c7d5e93468579f80654b5bada927eca88fc2e616fb0ad0021d8",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "header_retired_-1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_-1/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_-1/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_-1/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 20783401,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[verify-warm] run 1/1 18.25 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "722f8e401a86f10ef8fb13642a6705a073a5009c8c2a89dc909366197ced2b18",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "header_retired_+1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_retired_+1/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 25111115,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[verify-warm] run 1/1 19.12 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "2336680a7b73f4fbd4198871264a60bed18b3c3d619035acbe2195d988468035",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "header_log_t_plus_one",
+      "category": "shape_change",
+      "rationale": "Required reject; altered section geometry is not first-challenge evidence",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_log_t_plus_one/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_log_t_plus_one/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/header_log_t_plus_one/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 13056951,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 9.94 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: BadShape\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        }
+      ],
+      "proof_sha256": "5eaf3bfa8f1352840cf116d6e8479381980d7e07450f1d00ffe8607d72c687a1",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "public_input_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 17205883,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 14.70 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "56e25235c97b5e79a86549d46a31bb5e290889bbd287ff5feac187f5f924144d",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "public_input_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_31/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_input_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 22172748,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 15.58 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "4c02d16954327cc844c097b0bc05d3ad4e65eddefd3e984ef9f86c5713ac0bb4",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "public_output_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 16427582,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.007 s\n[verify-warm] run 1/1 13.90 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.007"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "975455a5e44d51facf569e9ebd1eb1e68e4be4187e2833c4eaeb239c7d8bc2c4",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "public_output_07",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_07/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_07/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_output_07/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 20734264,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.010 s\n[verify-warm] run 1/1 15.91 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.010"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "f798f0f88864e5a744353c0b079cc1165165aa6f07ddcb68b75fad08657d84de",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "output_append",
+      "category": "shape_change",
+      "rationale": "May alter output-derived log_l2",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/output_append/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/output_append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/output_append/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 18444474,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.010 s\n[verify-warm] run 1/1 16.15 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.010"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ece51d4c8ed6491e0ef10cf20c4bb5a1fb9c427278c2e3e21b68af4a0bf67675",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "public_program_only",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_program_only/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_program_only/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/public_program_only/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 5282501,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "1117025c452982a35ea38a762922dd6b52d926a393e49941da790da6256a4fad",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_program_only",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_program_only/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_program_only/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_program_only/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 4945377,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "2830d4a55fef6b25a2db6dca1c273026fb4c0c3115bbe3c927b6060a8117325f",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_rom_root_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 65945162,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.008 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.039 s\n[verify-warm] run 1/1 63.01 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.039"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "1cc2b60de7d3545587651196e56b1ea4d937745ea08eaf4f3fa3317e6fd1e784",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_rom_root_15",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_15/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 75639808,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.016 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.008 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.010 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.048 s\n[verify-warm] run 1/1 72.92 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.048"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "0dea37701882ae1ce531f0249090b814f75d57e87ad8211ee37ed09c1042acaa",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_rom_root_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_31/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_root_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 71193117,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.004 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.006 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.002 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.038 s\n[verify-warm] run 1/1 68.24 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.004"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.006"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.038"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "aa0a298bb2218c791204f3fd96376b1fefbe8fa10bb2fd392919ba9839254627",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_ram0_root_00",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_00/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_00/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_00/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 64013770,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.009 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.035 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.002 s\n[verify-warm] run 1/1 60.61 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table: echoed r_G != redrawn round challenges\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.035"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "4bb3969d041fc85ff1e4b73dc802bff20137d19e2bf175399402a1a629c78f5f",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_ram0_root_15",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_15/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_15/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_15/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 62922362,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.005 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.034 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.003 s\n[verify-warm] run 1/1 59.84 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table: echoed r_G != redrawn round challenges\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.034"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.003"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "c9e34e92cd5c63b11f8f18ac9ea359013132896bb5b1ecc1df5894b7aa69765c",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_ram0_root_31",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_31/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_ram0_root_31/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 68722195,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.006 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.011 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.007 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.009 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.041 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.001 s\n[verify-warm] run 1/1 65.68 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table: echoed r_G != redrawn round challenges\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.041"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "ccc1a3a1a6eee2c4571eec43ca5b2dbe40ffc3b6ad4a217fc87715552590e171",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_entry",
+      "category": "same_shape_prefix",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_entry/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_entry/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 34801652,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[verify-warm] run 1/1 31.35 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "4ab4f92610d78ecd7fda7b55666d026ed8f9e2089b3d25c7296d670f7b7d8528",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": "3699bf7a2c5242239716c118f514fc3048bd1d6f8516acf7e5216b01d79f5751"
+    },
+    {
+      "case": "vk_log_words_plus_one",
+      "category": "shape_change",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_log_words_plus_one/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_log_words_plus_one/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_log_words_plus_one/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 68294666,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.006 s\n[mpcs-timing]     lig0:enforced+eqfold     0.008 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lig:lag_sum k=8     0.007 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.040 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.002 s\n[verify-warm] run 1/1 65.49 ms REJECT\nmagnetar-verify: REJECT \u2014 rs decode\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs",
+          "line": 28,
+          "reported_seconds": "0.040"
+        },
+        {
+          "name": "v_rom_open",
+          "line": 41,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "661940d5a132d5964ed3d0902d586cd02fc8113c7bd00d484374f07ced0ad1b1",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_machine_config",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_machine_config/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 8592646,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.10 ms REJECT\nmagnetar-verify: REJECT \u2014 vk machine_config_hash does not match the constraint set for log_rows_rom\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "09de591649e85ab0b54342872afdcb014da2d2b50b428d01adda3affdbb7a1e4",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_security",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_security/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1968043,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 0.00 ms REJECT\nmagnetar-verify: REJECT \u2014 vk security_bits 121 != 120 (the achieved ledger level)\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "977ad0f4723d0f50a8c1c57c7bc0a3dfee6e7497137f660178f46c6e2d7f488d",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_flags",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_flags/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1797648,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 vk security_bits must be 1 (the audit engine's honest staged level; 120 arrives with the C3 flip)\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "d558ca25e13647ea7e93ee2a007d7b152218b745860d035e6c4a8281cd8b35e9",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "vk_rom_cols",
+      "category": "semantic_guard",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/vk_rom_cols/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 4622652,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 0.00 ms REJECT\nmagnetar-verify: REJECT \u2014 vk cols_rom 227 != ROM row width 226 for log_rows_rom 6\n",
+      "events": [],
+      "proof_sha256": "ab2565bedc0f5e484d1535adba64b637d1e85e8556b1f58b57ec7e48b8266fbf",
+      "vk_sha256": "587e09f30d87c9fcf3eab82503db24e8038cc2017c173ddf196b0855d0697b58",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_VS",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_VS/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_VS/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_VS/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 10529057,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 6.82 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        }
+      ],
+      "proof_sha256": "1ce6449d687d5e3275c970293c5145019fdcdfe515ff1be4030bc8de9a4f253d",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_regs",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_regs/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_regs/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_regs/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 17024922,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[verify-warm] run 1/1 14.38 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        }
+      ],
+      "proof_sha256": "6e8b3ad6d5155a39224c12cdc5dfcb05fae7f85c786818b1a0f409eba4ab5d7b",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_ram",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_ram/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_ram/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_ram/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 22602921,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.011 s\n[c3-timing]     v_twist_regs     0.002 s\n[verify-warm] run 1/1 19.88 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.011"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "8f5c57505577d627b020259ec920c296e4408ee0812d06b4b4d4e7c5cc45f7ce",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_tape",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_tape/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_tape/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_tape/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 34700476,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.004 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.000 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.005 s\n[verify-warm] run 1/1 31.40 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.004"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shout",
+          "line": 10,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_assemble",
+          "line": 11,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_pcs_decode",
+          "line": 12,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "aa5b8dd7453187eb539d7ea60039ff6f86989053f3bfe3f04bc0c9fc731eafaf",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_scan",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_scan/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_scan/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_scan/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 22006399,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[verify-warm] run 1/1 19.54 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: twist stage: echoed q \u2260 redrawn challenge\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "7bfd85578c5dfb772320524d944def58ce0ca9b8883388a7d9bc274fd11c6a07",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_state",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_state/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 22968262,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.010 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.001 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.000 s\n[verify-warm] run 1/1 20.68 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.010"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "da486c63f0ad64fc94dba8f9ab5128170f3f6af8c96e7313cc667d4f176bdac4",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_shift",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shift/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shift/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shift/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 22720162,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[verify-warm] run 1/1 20.19 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 0 does not telescope\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        }
+      ],
+      "proof_sha256": "2a2365b730d0277ef5e9b18620a9dd3f930a238a9642325e1238cf015d457add",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_store",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_store/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_store/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_store/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 24837963,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[verify-warm] run 1/1 22.35 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        }
+      ],
+      "proof_sha256": "48f8e7c74f2cb9db28f56925384b53d50528907145e2fdd5862092b4c608d1f7",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "section_shout",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/section_shout/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 25773421,
+      "stdout": "",
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.001 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[verify-warm] run 1/1 23.28 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "events": [
+        {
+          "name": "v_parse",
+          "line": 1,
+          "reported_seconds": null
+        },
+        {
+          "name": "v_verify_vs",
+          "line": 2,
+          "reported_seconds": "0.008"
+        },
+        {
+          "name": "v_twist_regs",
+          "line": 3,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_twist_ram",
+          "line": 4,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_tape",
+          "line": 5,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_scan",
+          "line": 6,
+          "reported_seconds": "0.001"
+        },
+        {
+          "name": "v_state",
+          "line": 7,
+          "reported_seconds": "0.000"
+        },
+        {
+          "name": "v_shift",
+          "line": 8,
+          "reported_seconds": "0.002"
+        },
+        {
+          "name": "v_store",
+          "line": 9,
+          "reported_seconds": "0.001"
+        }
+      ],
+      "proof_sha256": "2ba84f144aba709df73d4c17ba4af73e174b80a5bf8570c5295240d220b379f1",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_magic",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_magic/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_magic/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_magic/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1925000,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 bad magic\n",
+      "events": [],
+      "proof_sha256": "28d2b37017c83a6ec251eba5429a136eac5da57dfbce0841b281fc042c438315",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_version",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_version/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_version/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 1925770,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 bad version 2\n",
+      "events": [],
+      "proof_sha256": "a96dacd2c950f15fa65488072db136fe52f0731c7a54e71674bd04000cbad147",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "truncated",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/truncated/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/truncated/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/truncated/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 11518046,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 9.26 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "events": [],
+      "proof_sha256": "4c953d003d5470a10f164da0716d8941ba33576fce2b3dec3367bcbd13c5a300",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "trailing_section",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/trailing_section/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/trailing_section/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/trailing_section/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 8329967,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 5.98 ms REJECT\nmagnetar-verify: REJECT \u2014 unexpected trailing section\n",
+      "events": [],
+      "proof_sha256": "b2046e638618575bb8487e050814599caff0a9c166f6536825be49df8f39be43",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    },
+    {
+      "case": "bad_vs_length",
+      "category": "malformed",
+      "rationale": "",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/vk.bin",
+        "--cycles",
+        "256",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/fresh-baseline-registered/bad_vs_length/public.json"
+      ],
+      "exit": 1,
+      "elapsed_ns": 7968966,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 5.82 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "events": [],
+      "proof_sha256": "b37abd059e83780524307e493fcd5add256d23ff219ef680c59e0aef5401645c",
+      "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "public_sha256": "ed3a7395766070e604e94a2e2f6a58d8d6b7e2161e2adc971adf7270f9bebbe5",
+      "vs_section_sha256": null
+    }
+  ],
+  "verdict": {
+    "observed_phase_pass": false,
+    "faults": [
+      "cm_g_00: completed VS before rejection",
+      "cm_g_15: completed VS before rejection",
+      "cm_g_31: completed VS before rejection",
+      "rebind_program_00: accepted mutation",
+      "rebind_program_00: completed VS before rejection",
+      "rebind_program_15: accepted mutation",
+      "rebind_program_15: completed VS before rejection",
+      "rebind_program_31: accepted mutation",
+      "rebind_program_31: completed VS before rejection",
+      "header_retired_-1: completed VS before rejection",
+      "header_retired_+1: completed VS before rejection",
+      "public_output_00: completed VS before rejection",
+      "public_output_07: completed VS before rejection",
+      "vk_rom_root_00: completed VS before rejection",
+      "vk_rom_root_15: completed VS before rejection",
+      "vk_rom_root_31: completed VS before rejection",
+      "vk_ram0_root_00: completed VS before rejection",
+      "vk_ram0_root_15: completed VS before rejection",
+      "vk_ram0_root_31: completed VS before rejection",
+      "vk_entry: completed VS before rejection"
+    ],
+    "scope": "Native finite phase evidence; source audit and root hidden gate still required"
+  },
+  "calibration": {
+    "known_good_native_honest_accepted": true,
+    "degraded_receipt_variants_rejected": [
+      "always_reject",
+      "missing_case",
+      "unrun_honest",
+      "no_timing_honest",
+      "missing_stderr",
+      "missing_stdout",
+      "fabricated_events",
+      "nonfinite_timing"
+    ],
+    "note": "These are scorer canaries over receipts, not production proof substitutes"
+  },
+  "baseline_deficiency_calibrated": true,
+  "source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+    ],
+    "exit": 0,
+    "stdout": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5\n",
+    "stderr": ""
+  },
+  "actual_checkout": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "12103e364cafd5ec9488ee17e7c6f8391cd7ef3a\n",
+    "stderr": ""
+  }
+}

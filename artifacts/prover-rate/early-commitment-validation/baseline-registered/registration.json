@@ -1,0 +1,1096 @@
+{
+  "mode": "baseline",
+  "source_ref": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "sweep": true,
+  "created_utc": "2026-10-31T16:04:11Z",
+  "argv": [
+    "artifacts/prover-rate/early-commitment-validation/probe.py",
+    "--mode",
+    "baseline",
+    "--source-ref",
+    "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "--out",
+    "artifacts/prover-rate/early-commitment-validation/baseline-registered",
+    "--sweep"
+  ],
+  "bundle": "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle",
+  "verifier": "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/baseline-bundle/magnetar-verify",
+  "parsed": {
+    "version": 1,
+    "log_t": 20,
+    "retired": 732652,
+    "sections": [
+      {
+        "name": "VS",
+        "length_offset": 16,
+        "start": 20,
+        "size": 11788,
+        "sha256": "297e79d2672d80188609bc7ba856ca0cdd0f3a99b4954ef4abd279035283242a"
+      },
+      {
+        "name": "regs",
+        "length_offset": 11808,
+        "start": 11812,
+        "size": 96560,
+        "sha256": "5c1cd10e560b179330b5dbf46a1020fd0e6950c3e971be09a61d7dd8636ea6c4"
+      },
+      {
+        "name": "ram",
+        "length_offset": 108372,
+        "start": 108376,
+        "size": 118204,
+        "sha256": "f9573db8c7c4afefe2c9f2b392f6f2b3c9fb9afd636089ffab2aa7bdf224d9f5"
+      },
+      {
+        "name": "tape",
+        "length_offset": 226580,
+        "start": 226584,
+        "size": 40300,
+        "sha256": "cd6d8c92ebe1ca576336f6f2a7c1bb02c1a651924a3e17470b1da35b5fa2c22d"
+      },
+      {
+        "name": "scan",
+        "length_offset": 266884,
+        "start": 266888,
+        "size": 43820,
+        "sha256": "9372e93dd785940dc5953095e3e0e7d5a6f82c320c6df9e1c3902552e2588f21"
+      },
+      {
+        "name": "state",
+        "length_offset": 310708,
+        "start": 310712,
+        "size": 2344,
+        "sha256": "1a59c825bcf6e1e236c58ac10a625ea0e5bc9d696ae0b4a6487094902528186e"
+      },
+      {
+        "name": "shift",
+        "length_offset": 313056,
+        "start": 313060,
+        "size": 7936,
+        "sha256": "ed9c3b44a23d06b7f79de239ada3f0128555225b810597b50cc26376388db5cc"
+      },
+      {
+        "name": "store",
+        "length_offset": 320996,
+        "start": 321000,
+        "size": 8524,
+        "sha256": "4e5b978666eb7d6c414f7f5f864b1e01c592c90d6e58085928b305d4b0406bec"
+      },
+      {
+        "name": "shout",
+        "length_offset": 329524,
+        "start": 329528,
+        "size": 17128,
+        "sha256": "77e7780baa2891f3c19f89d44e07e16de3b36b265d87bfa79c024837edaed7a6"
+      },
+      {
+        "name": "mosaic",
+        "length_offset": 346656,
+        "start": 346660,
+        "size": 566152,
+        "sha256": "71064fc8405b216dff94ab08f37d41ae267ce8cf8d2bfd34c7fa7da9b099cdc9"
+      }
+    ],
+    "cm_g": "9764bc3a365bcc28d372e69a3398186ce48c7d49e3d85d634a1e643310ddbace"
+  },
+  "proof_sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+  "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+  "public_file_sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+  "binary_sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+  "script_sha256": "30b8e9926e1765474a35ba770e977c70ca0968a3f0c65b288dce69a1bd7e8e05",
+  "cases": [
+    {
+      "case": "honest",
+      "category": "honest",
+      "rationale": ""
+    },
+    {
+      "case": "cm_g_00",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_01",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_02",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_03",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_04",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_05",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_06",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_07",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_08",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_09",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_10",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_11",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_12",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_13",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_14",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_15",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_16",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_17",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_18",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_19",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_20",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_21",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_22",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_23",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_24",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_25",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_26",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_27",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_28",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_29",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_30",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "cm_g_31",
+      "category": "same_shape_prefix",
+      "rationale": "Only one cm_G byte changed; original VS and every section length retained"
+    },
+    {
+      "case": "rebind_program_00",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_01",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_02",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_03",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_04",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_05",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_06",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_07",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_08",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_09",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_10",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_11",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_12",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_13",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_14",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_15",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_16",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_17",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_18",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_19",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_20",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_21",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_22",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_23",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_24",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_25",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_26",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_27",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_28",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_29",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_30",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "rebind_program_31",
+      "category": "same_shape_prefix",
+      "rationale": "Coordinated canonical key/public identity; not an honest-KeyGen forgery"
+    },
+    {
+      "case": "header_retired_-1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape"
+    },
+    {
+      "case": "header_retired_+1",
+      "category": "same_shape_prefix",
+      "rationale": "Same bucket and VS codec shape"
+    },
+    {
+      "case": "header_log_t_plus_one",
+      "category": "shape_change",
+      "rationale": "Required reject; altered section geometry is not first-challenge evidence"
+    },
+    {
+      "case": "public_input_00",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_01",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_02",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_03",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_04",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_05",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_06",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_07",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_08",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_09",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_10",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_11",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_12",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_13",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_14",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_15",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_16",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_17",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_18",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_19",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_20",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_21",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_22",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_23",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_24",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_25",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_26",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_27",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_28",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_29",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_30",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_input_31",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_00",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_01",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_02",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_03",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_04",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_05",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_06",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "public_output_07",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "output_append",
+      "category": "shape_change",
+      "rationale": "May alter output-derived log_l2"
+    },
+    {
+      "case": "public_program_only",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "vk_program_only",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_00",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_01",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_02",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_03",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_04",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_05",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_06",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_07",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_08",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_09",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_10",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_11",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_12",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_13",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_14",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_15",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_16",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_17",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_18",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_19",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_20",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_21",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_22",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_23",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_24",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_25",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_26",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_27",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_28",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_29",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_30",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_root_31",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_00",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_01",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_02",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_03",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_04",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_05",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_06",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_07",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_08",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_09",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_10",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_11",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_12",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_13",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_14",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_15",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_16",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_17",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_18",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_19",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_20",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_21",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_22",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_23",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_24",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_25",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_26",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_27",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_28",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_29",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_30",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_ram0_root_31",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_entry",
+      "category": "same_shape_prefix",
+      "rationale": ""
+    },
+    {
+      "case": "vk_log_words_plus_one",
+      "category": "shape_change",
+      "rationale": ""
+    },
+    {
+      "case": "vk_machine_config",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "vk_security",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "vk_flags",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "vk_rom_cols",
+      "category": "semantic_guard",
+      "rationale": ""
+    },
+    {
+      "case": "section_VS",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_regs",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_ram",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_tape",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_scan",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_state",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_shift",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_store",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "section_shout",
+      "category": "message_mutation",
+      "rationale": "Other message rejection; not a statement-prefix test"
+    },
+    {
+      "case": "bad_magic",
+      "category": "malformed",
+      "rationale": ""
+    },
+    {
+      "case": "bad_version",
+      "category": "malformed",
+      "rationale": ""
+    },
+    {
+      "case": "truncated",
+      "category": "malformed",
+      "rationale": ""
+    },
+    {
+      "case": "trailing_section",
+      "category": "malformed",
+      "rationale": ""
+    },
+    {
+      "case": "bad_vs_length",
+      "category": "malformed",
+      "rationale": ""
+    }
+  ],
+  "resolved_source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "production_diff_check": {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code",
+      "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+      "--",
+      "crates",
+      "Cargo.toml",
+      "Cargo.lock",
+      "vendor",
+      ".cargo"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
