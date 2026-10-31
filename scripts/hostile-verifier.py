@@ -16,6 +16,7 @@ import signal
 import statistics
 import struct
 import subprocess
+import sys
 import time
 
 BASE = "948144a2d4f84455742c330318a9c770932569dc"
@@ -56,6 +57,7 @@ class Probe:
         self.env.pop("MAGNETAR_TIMING", None)
         self.receipt = {"source_base": BASE, "checkout": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "probe_sha256": sha(Path(__file__)),
             "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "hardware": hardware(), "environment": {k: self.env.get(k) for k in
             ["MAGNETAR_THREADS", "RAYON_NUM_THREADS", "MAGNETAR_VERIFY_REPEAT"]},
@@ -77,6 +79,7 @@ class Probe:
                 bound = memory_mib * 1024 * 1024
                 resource.setrlimit(resource.RLIMIT_AS, (bound, bound))
         start = time.monotonic()
+        pressure_before = Path("/proc/pressure/cpu").read_text()
         with (self.out / (name + ".log")).open("wb") as log:
             child = subprocess.Popen(argv, cwd=self.out, env=self.env, stdout=log,
                                      stderr=subprocess.STDOUT, preexec_fn=limits,
@@ -98,6 +101,8 @@ class Probe:
                "rlimit_as_mib": memory_mib, "wall_s": time.monotonic() - start,
                "user_s": ru.ru_utime, "system_s": ru.ru_stime,
                "peak_rss_kib": ru.ru_maxrss, "expected_exit": expect,
+               "cpu_pressure_before": pressure_before,
+               "cpu_pressure_after": Path("/proc/pressure/cpu").read_text(),
                "log_sha256": sha(self.out / (name + ".log"))}
         self.rows.append(row)
         self.save()
@@ -184,6 +189,13 @@ def matrix(p):
     add("json-trailing-garbage", pub=public + " invalid")
     add("json-missing-brace", pub=public.rstrip().rstrip("}"))
     add("json-duplicate-output", pub=public.rstrip().rstrip("}") + ', "output": "ff"}')
+    add("json-duplicate-escaped-output", pub=public.rstrip().rstrip("}") + ', "out\\u0070ut": "ff"}')
+    add("json-escaped-key-valid", pub=public.replace('"output"', '"out\\u0070ut"'), expect=0)
+    add("json-extra-metadata-valid", pub=json.dumps(dict(data, metadata=[True, None, -2.5e3, {"x": "😀"}])), expect=0)
+    add("json-extra-invalid-number", pub=public.rstrip().rstrip("}") + ', "extra": 01}')
+    add("json-extra-invalid-surrogate", pub=public.rstrip().rstrip("}") + ', "extra": "\\ud800"}')
+    add("json-output-nonstring", pub=json.dumps(dict(data, output=None)))
+    add("json-extra-deep", pub=public.rstrip().rstrip("}") + ', "extra": ' + '['*70 + '0' + ']'*70 + '}')
     add("json-wrapped-string", pub='["' + public.replace('"', '\\"') + '"]')
     add("json-uppercase-input", pub=json.dumps(dict(data, input=data["input"].upper())))
     add("json-output-oversize", pub=json.dumps(dict(data, output="00" * (1048576+1))))
@@ -230,11 +242,17 @@ def growth(p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("mode", choices=["matrix", "growth"])
+    ap.add_argument("mode", choices=["matrix", "growth", "command"])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--bins", type=Path, default=ROOT / "target/release")
+    ap.add_argument("--command", nargs=argparse.REMAINDER)
     args = ap.parse_args()
     p = Probe(args.out, args.bins)
+    if args.mode == "command":
+        if not args.command:
+            ap.error("command mode requires --command ARGV...")
+        row = p.run("command", args.command, timeout=2100)
+        sys.exit(row["exit"] if row["exit"] >= 0 else 1)
     {"matrix": matrix, "growth": growth}[args.mode](p)
 
 
