@@ -1,0 +1,211 @@
+{
+  "source": "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d",
+  "independent": false,
+  "checks": [
+    {
+      "path": "crates/msumcheck/src/lib.rs",
+      "label": "generic verifier absorption before challenge",
+      "snippets": [
+        "self.verify_sum(round_poly, max_deg)?",
+        "absorb_round(",
+        "ts.challenge_field256(dom)",
+        "self.fold(round_poly, r)"
+      ],
+      "relative_lines": [
+        8,
+        9,
+        17,
+        18
+      ]
+    },
+    {
+      "path": "crates/msumcheck/src/lib.rs",
+      "label": "generic prover absorption before challenge",
+      "snippets": [
+        "b.round_polynomial()",
+        "absorb_round(",
+        "ts.challenge_field256(dom)"
+      ],
+      "relative_lines": [
+        10,
+        11,
+        13
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/r1cs.rs",
+      "label": "prover triple before r",
+      "snippets": [
+        "b\"spartan-outer-terminal-v1\"",
+        "ts.challenge_field256(dom::SPARTAN_R)"
+      ],
+      "relative_lines": [
+        224,
+        229
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/r1cs.rs",
+      "label": "verifier triple before r",
+      "snippets": [
+        "b\"spartan-outer-terminal-v1\"",
+        "ts.challenge_field256(dom::SPARTAN_R)"
+      ],
+      "relative_lines": [
+        31,
+        36
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/simd.rs",
+      "label": "prover triple before r",
+      "snippets": [
+        "b\"spartan-outer-terminal-v1\"",
+        "ts.challenge_field256(dom::SIMD_R)"
+      ],
+      "relative_lines": [
+        274,
+        279
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/simd.rs",
+      "label": "verifier triple before r",
+      "snippets": [
+        "b\"spartan-outer-terminal-v1\"",
+        "ts.challenge_field256(dom::SIMD_R)"
+      ],
+      "relative_lines": [
+        31,
+        36
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "prover dual frames before shared draw",
+      "snippets": [
+        "absorb_outer_pair(",
+        "ts.challenge_field256(dom::VS_RINST)"
+      ],
+      "relative_lines": [
+        94,
+        97
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "prover dual frames before row draws",
+      "snippets": [
+        "absorb_outer_pair(",
+        "ts.challenge_field256(dom::VS_RROW_BIN)",
+        "ts.challenge_field256(dom::VS_RROW_FLD)"
+      ],
+      "relative_lines": [
+        94,
+        103,
+        104
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "prover six terminals before alpha",
+      "snippets": [
+        "absorb_outer_terminal(",
+        "ts.challenge_field256(dom::VS_ALPHA)"
+      ],
+      "relative_lines": [
+        116,
+        121
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "prover witness and segment claims before return",
+      "snippets": [
+        "absorb_inner_terminal(",
+        "Ok("
+      ],
+      "relative_lines": [
+        265,
+        266
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "verifier dual frames before shared draw",
+      "snippets": [
+        "absorb_outer_pair(",
+        "ts.challenge_field256(dom::VS_RINST)"
+      ],
+      "relative_lines": [
+        45,
+        47
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "verifier dual frames before row draws",
+      "snippets": [
+        "absorb_outer_pair(",
+        "ts.challenge_field256(dom::VS_RROW_BIN)",
+        "ts.challenge_field256(dom::VS_RROW_FLD)"
+      ],
+      "relative_lines": [
+        45,
+        52,
+        53
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "verifier six terminals before alpha",
+      "snippets": [
+        "absorb_outer_terminal(",
+        "ts.challenge_field256(dom::VS_ALPHA)"
+      ],
+      "relative_lines": [
+        70,
+        75
+      ]
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "label": "verifier witness and segment claims before return",
+      "snippets": [
+        "absorb_inner_terminal(",
+        "Ok("
+      ],
+      "relative_lines": [
+        145,
+        146
+      ]
+    },
+    {
+      "path": "crates/msumcheck/src/compact.rs",
+      "label": "compact scheduled frame before draw",
+      "snippets": [
+        "let rp = vandermonde_pub(&evals)",
+        "crate::absorb_round(ts, dom, num_vars, r, dr, &rp)",
+        "ts.challenge_field256(dom)"
+      ],
+      "relative_lines": [
+        431,
+        441,
+        442
+      ]
+    }
+  ],
+  "source_files_sha256": {
+    "crates/mspartan/src/lib.rs": "49698f76a0a4a7ae37fd20d8d9009162d1dc5a89d3b81306a4b0d3f7b56b008b",
+    "crates/mspartan/src/r1cs.rs": "1d581064248c3060e6f26d383b0a3c6b5e0ae8321666143d5d66656798d92f9c",
+    "crates/mspartan/src/simd.rs": "d99689974c29fb0865d1939244c435b8099451acc14db7026dd5ed731272a495",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/mspartan/tests/commit_stub.rs": "702c947a88279f6c54c5bc55dc235c48531ddb1e095e8f07d65c2d2bb64648fd",
+    "crates/mspartan/tests/fs_binding.rs": "a192741e13d6dac9135eba11916385d4af82e7281b0572f85fdb7c8cbe991a26",
+    "crates/mspartan/tests/integration.rs": "c0778fa0497eb73385594ca6a4ae60bf5fa84501cdd5eb220cc3b4aab2304239",
+    "crates/msumcheck/examples/bench.rs": "ccda4a95ba96a53e26cd467e189ffcd3e9c352b82ad946a20e2f69615268c7b5",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/msumcheck/tests/fs_binding.rs": "19d3187dcbb99b5799b861c6e790f721258225f26899fd8ab60d5c5dcfe0de4e"
+  }
+}

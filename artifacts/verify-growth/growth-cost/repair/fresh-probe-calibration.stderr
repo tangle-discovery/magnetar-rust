@@ -1,0 +1,5 @@
+LANDLOCK_ABI=4 PROGRAM_READ_DENIED
+
+thread 'main' panicked at artifacts/verify-growth/growth-cost/repair/fresh_probe.rs:77:5:
+fresh adaptive edit accepted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

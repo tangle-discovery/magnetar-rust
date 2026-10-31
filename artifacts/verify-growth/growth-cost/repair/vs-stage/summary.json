@@ -1,0 +1,186 @@
+{
+  "repaired_source": "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d",
+  "fixture_application_source": "029e43bcc983da04005b29b2bae1dbf0cdec6ed7",
+  "scope": "real-trace virtual-Spartan subprotocol; no full C3/PCS/memory verdict",
+  "T": 4096,
+  "retired": 3141,
+  "retired_provenance": "frozen source-bound C3 header and independent native rvrun control on identical program/input; fresh VS q asserted at proof generation",
+  "source_hashes": {
+    "crates/mspartan/src/lib.rs": "49698f76a0a4a7ae37fd20d8d9009162d1dc5a89d3b81306a4b0d3f7b56b008b",
+    "crates/mspartan/src/r1cs.rs": "1d581064248c3060e6f26d383b0a3c6b5e0ae8321666143d5d66656798d92f9c",
+    "crates/mspartan/src/simd.rs": "d99689974c29fb0865d1939244c435b8099451acc14db7026dd5ed731272a495",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3"
+  },
+  "binary_sha256": "0818f93030da8b0e11a4d0435a688a6464c760b2ebfa9dd7d859e9688a8c02ee",
+  "shared_library_sha256": {
+    "libmfield.rlib": "3481b1a4f9124c9d15af0fd6f19c2d32bfa365decfc97a7774ae2c4c5ea412c9",
+    "libmhash.rlib": "bfad38d5c47bc96654eb193cf672a16ef533fc15c3584ccd50a6edaa995167cb",
+    "libmprove.rlib": "b0c6bacacb901be9711e526b34d581f93235cb26ebd6113d5bb6d341230a35bb"
+  },
+  "harness_sha256": {
+    "vs_stage.rs": "fe7b6d11355ef9a5b237fe26cdda3d99c5db86e77d34641db8926b3bb5b3cfd3",
+    "build_vs_stage.sh": "e18748f6971e2389e501c49b531e7c109206b9c0785c8863df7d805b8779c065",
+    "run_vs_stage.py": "8d01b64661128f8ceedc9821c472672df7a3234c524ee321b83f2969a5c78a14"
+  },
+  "fixture_hashes": {
+    "seed.bin": "c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0",
+    "program.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "public.json": "2be29f4f3e704c1ec75252aa30c0fad82e78b346f5f26b612d162ddc728917aa",
+    "proof.bin": "c6ee0d9342ef11038b80d032bb804b53211c0dd83e05e9107b4033878eb6e389",
+    "mutated.bin": "31d882c862beca2a3e3ae5a2973f7ba546d0df0052ae8d64f98bdcd6d21bb5b4"
+  },
+  "artifacts_sha256": {
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "public.json": "2be29f4f3e704c1ec75252aa30c0fad82e78b346f5f26b612d162ddc728917aa",
+    "frozen-mutant.bin": "31d882c862beca2a3e3ae5a2973f7ba546d0df0052ae8d64f98bdcd6d21bb5b4",
+    "prove.stdout": "9450ddece48a9c958af7c9bdbfa71478f1e2b706739cf13f6e24534e1efb3c6f",
+    "prove.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fresh-vs.bin": "080d247a4e75d4ce7d0046c0b23da51d90fb1e7bf56b4f3841feb26aec5fe589",
+    "honest.stdout": "b45cfcfe7ae5b234aa6dac369bd209dd883196a8273043a37aa6eb9d8847f46b",
+    "honest.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "frozen.stdout": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+    "frozen.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "mutate.stdout": "2f215a26afef3b130c9f68b87ad4df8be51bda95e3a6276feb4d9bf94bd3f17d",
+    "mutate.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "adaptive-mutant.bin": "52d22063a5b2cd3f0882fa1011c4c3e6bd604383c02a54635d6ec91cdf3d8932",
+    "adaptive.stdout": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+    "adaptive.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "summary.json": "7ec574686b827ab08dcaa75f6cc2d08001096746e926742ccb71b60b55776965",
+    "wrong-input.json": "ba1e637a226303c44b8e8a28e367a891569422c77fec31db2812fe9e198e1e56",
+    "wrong-input.stdout": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+    "wrong-input.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "byte-tamper.bin": "d8fe92bb806d9f0408a415cf5b7e926dcdad1333b906199930a8d19761c23f53",
+    "byte-tamper.stdout": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+    "byte-tamper.stderr": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659",
+    "fresh-vs.bin.b64": "63e01d3f85c3ccb52a4f523a672d1f5442521d1b520cc7613472f0c397f49ab0",
+    "adaptive-mutant.bin.b64": "46dbb9b4848425be9475f3fef12ea68d3d55d0581b70eed24638cb1727b56d11"
+  },
+  "rows": {
+    "prove": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "prove",
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/baseline/program.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/baseline/vk.bin",
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/baseline/public.json",
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage/fresh-vs.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit": 0,
+      "cold_ms": 2716.278842,
+      "cpu_ms": 4729.695000000001,
+      "peak_rss_kib": 14860,
+      "landlock": false,
+      "stdout_sha256": "9450ddece48a9c958af7c9bdbfa71478f1e2b706739cf13f6e24534e1efb3c6f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "honest": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "verify",
+        "vk.bin",
+        "public.json",
+        "fresh-vs.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 0,
+      "cold_ms": 21.757944,
+      "cpu_ms": 13.492,
+      "peak_rss_kib": 11884,
+      "landlock": true,
+      "stdout_sha256": "b45cfcfe7ae5b234aa6dac369bd209dd883196a8273043a37aa6eb9d8847f46b",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    },
+    "frozen": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "verify-frozen",
+        "vk.bin",
+        "public.json",
+        "frozen-mutant.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 2,
+      "cold_ms": 11.31914,
+      "cpu_ms": 10.067,
+      "peak_rss_kib": 11888,
+      "landlock": true,
+      "stdout_sha256": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    },
+    "mutate": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "mutate",
+        "vk.bin",
+        "public.json",
+        "fresh-vs.bin",
+        "adaptive-mutant.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 0,
+      "cold_ms": 12.897814,
+      "cpu_ms": 10.643999999999998,
+      "peak_rss_kib": 11888,
+      "landlock": true,
+      "stdout_sha256": "2f215a26afef3b130c9f68b87ad4df8be51bda95e3a6276feb4d9bf94bd3f17d",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    },
+    "adaptive": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "verify",
+        "vk.bin",
+        "public.json",
+        "adaptive-mutant.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 2,
+      "cold_ms": 12.509009,
+      "cpu_ms": 10.383999999999999,
+      "peak_rss_kib": 11888,
+      "landlock": true,
+      "stdout_sha256": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    },
+    "wrong-input": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "verify",
+        "vk.bin",
+        "wrong-input.json",
+        "fresh-vs.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 2,
+      "cold_ms": 11.514404,
+      "cpu_ms": 9.992999999999999,
+      "peak_rss_kib": 11888,
+      "landlock": true,
+      "stdout_sha256": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    },
+    "byte-tamper": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs_stage",
+        "verify",
+        "vk.bin",
+        "public.json",
+        "byte-tamper.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/vs-stage",
+      "exit": 2,
+      "cold_ms": 11.759397,
+      "cpu_ms": 10.075,
+      "peak_rss_kib": 11900,
+      "landlock": true,
+      "stdout_sha256": "5626abb64d0a405d561a9a6b3485a736edb000bcac73be7bc2ef7294b92a9081",
+      "stderr_sha256": "3b0aff19915cda2fb26413eab41c56ab5ee7cc2c7e07179e6e450cc9d1803659"
+    }
+  },
+  "full_C3_verdict": "UNKNOWN",
+  "independent_Route_A_verdict": "UNKNOWN"
+}

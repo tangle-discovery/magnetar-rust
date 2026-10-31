@@ -1,0 +1,10 @@
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1487:24
+     |
+1487 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: 1 warning emitted
+

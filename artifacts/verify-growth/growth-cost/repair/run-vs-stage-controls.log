@@ -1,0 +1,10 @@
+prove 0
+honest 0
+frozen 2
+mutate 0
+adaptive 2
+wrong-input 2
+byte-tamper 2
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d | c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0 | 4096 | 3141 | 9680 | 21.502909 | 13.261 | UNKNOWN | frozen/adaptive/wrong-input/byte-tamper reject; VS scope only
+REAL_TRACE_VS_FRESH_HONEST_ACCEPT_FROZEN_AND_ADAPTIVE_REJECT_PROGRAM_DENIED
