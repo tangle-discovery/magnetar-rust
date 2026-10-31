@@ -1,0 +1,1028 @@
+{
+  "source_protocol": "948144a2d4f84455742c330318a9c770932569dc",
+  "scope": "distinct native instruction and expanded virtual-row counts; both bounds printed; no budget reinterpretation",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "instrument_source_sha256": "7f1ea971bd4a5bb276a61aa204abd97694774b0e772beac12e2eec17d5bcc88b",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 108,
+          "first_halted_row_zero_based": 108,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 108,
+          "first_halted_row_zero_based": 108,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 27,
+          "first_halted_row_zero_based": 27,
+          "output": "1000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 27,
+          "first_halted_row_zero_based": 27,
+          "output": "1000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 49,
+          "first_halted_row_zero_based": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 49,
+          "first_halted_row_zero_based": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 139,
+          "first_halted_row_zero_based": 139,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 139,
+          "first_halted_row_zero_based": 139,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 57,
+          "first_halted_row_zero_based": 57,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 57,
+          "first_halted_row_zero_based": 57,
+          "output": "0000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 67,
+          "first_halted_row_zero_based": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 67,
+          "first_halted_row_zero_based": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 414,
+          "first_halted_row_zero_based": 416,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 414,
+          "first_halted_row_zero_based": 416,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 134,
+          "first_halted_row_zero_based": 158,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 134,
+          "first_halted_row_zero_based": 158,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 3807,
+          "first_halted_row_zero_based": 3825,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        }
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 3807,
+          "first_halted_row_zero_based": 3825,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        }
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": false,
+          "virtual_rows": 4096,
+          "retired_native": 4095,
+          "first_halted_row_zero_based": null,
+          "output": ""
+        }
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 7038,
+          "first_halted_row_zero_based": 7040,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        }
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": false,
+          "virtual_rows": 4096,
+          "retired_native": 4094,
+          "first_halted_row_zero_based": null,
+          "output": ""
+        }
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 32651,
+          "first_halted_row_zero_based": 32668,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        }
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 105,
+          "first_halted_row_zero_based": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 105,
+          "first_halted_row_zero_based": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 144,
+          "first_halted_row_zero_based": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 144,
+          "first_halted_row_zero_based": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 584,
+          "first_halted_row_zero_based": 632,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 584,
+          "first_halted_row_zero_based": 632,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "4096"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 4096,
+          "halted": true,
+          "virtual_rows": 4096,
+          "retired_native": 2500,
+          "first_halted_row_zero_based": 2520,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216",
+        "131072"
+      ],
+      "exit": 0,
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true,
+        "micro": {
+          "virtual_budget": 131072,
+          "halted": true,
+          "virtual_rows": 131072,
+          "retired_native": 2500,
+          "first_halted_row_zero_based": 2520,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ]
+}

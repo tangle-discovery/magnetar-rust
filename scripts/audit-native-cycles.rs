@@ -8,8 +8,8 @@ fn hex(bytes: &[u8]) -> String {
 
 fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
-    if args.len() != 4 {
-        return Err("usage: audit-native-cycles <program.elf> <seed.bin> <native-budget>".into());
+    if args.len() != 4 && args.len() != 5 {
+        return Err("usage: audit-native-cycles <program.elf> <seed.bin> <native-budget> [virtual-budget]".into());
     }
     let elf = std::fs::read(Path::new(&args[1])).map_err(|e| e.to_string())?;
     let input = std::fs::read(Path::new(&args[2])).map_err(|e| e.to_string())?;
@@ -24,7 +24,25 @@ fn run() -> Result<(), String> {
     let halted = matches!(actual, mvm::interp::RunEnd::Halted { .. });
     let agrees = halted == reference.halted && actual.cycles() == reference.cycles
         && actual.output() == reference.output;
-    println!("{{\"budget\":{budget},\"mvm\":{{\"halted\":{halted},\"cycles\":{},\"output\":\"{}\"}},\"normalize\":{{\"halted\":{},\"cycles\":{},\"output\":\"{}\"}},\"agrees\":{agrees}}}",
+    let mut expanded = String::new();
+    if let Some(value) = args.get(4) {
+        let limit: u64 = value.parse().map_err(|_| "invalid virtual budget")?;
+        if limit == 0 { return Err("virtual budget must be positive".into()); }
+        let expansion = mvm::virt::expand(&program).map_err(|e| format!("expand: {e}"))?;
+        let mut rows = 0u64;
+        let mut first_halted_row = None;
+        let end = mvm::micro::run_micro_with(&program, &expansion, seed, limit, &mut |row| {
+            if row.halted && first_halted_row.is_none() { first_halted_row = Some(rows); }
+            rows += 1;
+        }).map_err(|e| format!("micro fault: {e:?}"))?;
+        let (micro_halted, cycles, retired, output) = match end {
+            mvm::micro::MicroEnd::Halted { cycles, retired, output } => (true, cycles, retired, output),
+            mvm::micro::MicroEnd::NotHalted { cycles, retired, output } => (false, cycles, retired, output),
+        };
+        let first = first_halted_row.map_or("null".into(), |n| n.to_string());
+        expanded = format!(",\"micro\":{{\"virtual_budget\":{limit},\"halted\":{micro_halted},\"virtual_rows\":{cycles},\"retired_native\":{retired},\"first_halted_row_zero_based\":{first},\"output\":\"{}\"}}", hex(&output));
+    }
+    println!("{{\"budget\":{budget},\"mvm\":{{\"halted\":{halted},\"cycles\":{},\"output\":\"{}\"}},\"normalize\":{{\"halted\":{},\"cycles\":{},\"output\":\"{}\"}},\"agrees\":{agrees}{expanded}}}",
         actual.cycles(), hex(actual.output()), reference.halted, reference.cycles,
         hex(&reference.output));
     if !agrees { return Err("native interpreter disagreement".into()); }

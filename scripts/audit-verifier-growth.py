@@ -18,6 +18,10 @@ import subprocess
 import time
 
 
+class ControlFailure(ValueError):
+    """A measured native acceptance/rejection control failed."""
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -91,7 +95,8 @@ def self_test():
 
 def hardware():
     files = ['/proc/cpuinfo', '/proc/self/cgroup', '/sys/fs/cgroup/cpu.max',
-             '/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/cpuset.cpus.effective']
+             '/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/cpuset.cpus.effective',
+             '/sys/fs/cgroup/cpu.stat', '/proc/pressure/cpu']
     return {'uname': list(os.uname()), 'affinity': sorted(os.sched_getaffinity(0)),
             'files': {p: Path(p).read_text() if Path(p).exists() else None for p in files}}
 
@@ -116,7 +121,9 @@ def main():
     receipt = {'kind': 'evidence', 'status': 'UNKNOWN', 'hardware': hardware(),
                'scope': 'growth diagnostic; whole-system security and fixed-check verdict unassessed',
                'cases': {}, 'commands': [], 'samples': [], 'environment': {
-                   k: v for k, v in os.environ.items() if k.startswith(('MAGNETAR_', 'RAYON_', 'CARGO_TARGET_DIR'))}}
+                   k: os.environ[k] for k in ['MAGNETAR_THREADS', 'RAYON_NUM_THREADS',
+                       'MAGNETAR_MMAP_KIB', 'MAGNETAR_VERIFY_REPEAT', 'MAGNETAR_TIMING',
+                       'MAGNETAR_RSS', 'CARGO_TARGET_DIR'] if k in os.environ}}
 
     def command(argv, name, cwd=root, reject=False):
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -133,14 +140,19 @@ def main():
         receipt['commands'].append(row)
         if reject:
             if result.returncode <= 0:
-                raise ValueError(f'{name}: expected clean rejection, got{result.returncode}')
+                raise ControlFailure(f'{name}: expected clean rejection, got{result.returncode}')
         elif result.returncode != 0:
-            raise ValueError(f'{name}: native command exit{result.returncode}')
+            error = f'{name}: native command exit{result.returncode}'
+            if Path(argv[0]).name == 'magnetar-verify':
+                raise ControlFailure(error)
+            raise ValueError(error)
         return row
 
     try:
         receipt['source_commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         receipt['tracked_diff_sha256'] = hashlib.sha256(subprocess.check_output(['git', 'diff', 'HEAD', '--'], cwd=root)).hexdigest()
+        receipt['manifest'] = json.loads((root / 'magnetar.json').read_text())
+        receipt['manifest_sha256'] = digest(root / 'magnetar.json')
         command(['cargo', 'build', '--release', '--offline', '--locked'], 'build')
         target = Path(os.environ.get('CARGO_TARGET_DIR', root / 'target')).resolve()
         bins = target / 'release'
@@ -175,8 +187,8 @@ def main():
             receipt['cases'][str(power)] = {'paths': {k: str(v) for k,v in paths.items()},
                 'sha256': {k: digest(v) for k,v in paths.items()}, 'header': header,
                 'execution': execution, 'proof_bytes': paths['proof'].stat().st_size}
-        # Each command is a separate cold process. No warm-mode measurement or
-        # printed ACCEPT marker determines acceptance; the native exit does.
+        # Each command is a separate process; the OS cache is uncontrolled.
+        # No warm-repeat measurement or printed marker determines acceptance.
         if os.environ.get('MAGNETAR_VERIFY_REPEAT', '1') != '1':
             raise ValueError('cold process measurement requires MAGNETAR_VERIFY_REPEAT unset or1')
         for iteration in range(args.runs + 1):
@@ -220,9 +232,12 @@ def main():
             raise ValueError('missing/nonfinite/nonpositive growth measurement')
         receipt.update(status='PASS' if ratio <= 8 and size_ratio <= 2 else 'FAIL',
                        median_cold_wall_ns=medians, verifier_ratio=ratio, proof_size_ratio=size_ratio)
+    except ControlFailure as error:
+        receipt.update(status='FAIL', error=str(error))
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as error:
         receipt['error'] = str(error)
     finally:
+        receipt['hardware_after'] = hardware()
         (out / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print('GROWTH_DIAGNOSTIC ' + receipt['status'] + ' ' + str(out / 'receipt.json'))
     if receipt['status'] != 'PASS':
