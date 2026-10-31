@@ -1,0 +1,26 @@
+[
+  {
+    "power": 12,
+    "proof_bytes": 544952,
+    "proof_sha256": "84a9f734015dacb5ca65c039265430796b7306dc48a9dee9cccb7c1678c969af",
+    "log2_trace": 12,
+    "retired": 3141,
+    "public": {
+      "program": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "input": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+      "output": "40f131ecaebfef22"
+    }
+  },
+  {
+    "power": 14,
+    "proof_bytes": 682736,
+    "proof_sha256": "82ecdb8b02d7934f1f6d99d54e258c30b8c18788bbb99fbb8d846da0a069b9e1",
+    "log2_trace": 14,
+    "retired": 11727,
+    "public": {
+      "program": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+      "input": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+      "output": "c70f6feb17afe406"
+    }
+  }
+]

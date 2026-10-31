@@ -107,7 +107,8 @@ def main():
     if args.self_test:
         self_test()
         return
-    if args.cases is None or args.out is None or args.runs < 3 or args.timeout <= 0:
+    if (args.cases is None or args.out is None or args.runs < 3 or
+            not math.isfinite(args.timeout) or args.timeout <= 0):
         parser.error('--cases, --out, runs>=3 and positive timeout required')
     root = Path(__file__).resolve().parents[1]
     out = args.out.resolve()
@@ -117,7 +118,7 @@ def main():
                'cases': {}, 'commands': [], 'samples': [], 'environment': {
                    k: v for k, v in os.environ.items() if k.startswith(('MAGNETAR_', 'RAYON_', 'CARGO_TARGET_DIR'))}}
 
-    def command(argv, name, cwd=root):
+    def command(argv, name, cwd=root, reject=False):
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         start = time.perf_counter_ns()
         with (out / (name + '.log')).open('w') as log:
@@ -130,7 +131,10 @@ def main():
                'system_s': after.ru_stime - before.ru_stime,
                'log': name + '.log'}
         receipt['commands'].append(row)
-        if result.returncode != 0:
+        if reject:
+            if result.returncode <= 0:
+                raise ValueError(f'{name}: expected clean rejection, got{result.returncode}')
+        elif result.returncode != 0:
             raise ValueError(f'{name}: native command exit{result.returncode}')
         return row
 
@@ -186,6 +190,29 @@ def main():
         p14 = receipt['cases']['14']['paths']
         command([str(bins / 'magnetar-verify'), '--vk', p14['vk'], '--cycles', str(1 << 14),
                  '--proof', p14['proof'], '--public', p14['public']], 'verify-14', out)
+        # Exercise the same native verifier on the measured proofs, beyond
+        # merely counting printed ACCEPT lines. Signal termination is failure.
+        for power in [12, 20]:
+            paths = receipt['cases'][str(power)]['paths']
+            argv = [str(bins / 'magnetar-verify'), '--vk', paths['vk'], '--cycles', str(1 << power)]
+            data = bytearray(Path(paths['proof']).read_bytes())
+            for position in [16, len(data) // 2, len(data) - 1]:
+                bad = data.copy()
+                bad[position] ^= 1
+                bad_file = out / f'flip-{power}-{position}.bin'
+                bad_file.write_bytes(bad)
+                command(argv + ['--proof', str(bad_file), '--public', paths['public']],
+                        f'reject-flip-{power}-{position}', out, reject=True)
+            public = json.loads(Path(paths['public']).read_text())
+            public['output'] = ('00' if public['output'][:2] != '00' else '01') + public['output'][2:]
+            bad_public = out / f'bad-public-{power}.json'
+            bad_public.write_text(json.dumps(public) + '\n')
+            command(argv + ['--proof', paths['proof'], '--public', str(bad_public)],
+                    f'reject-output-{power}', out, reject=True)
+            other_key = receipt['cases']['14']['paths']['vk']
+            command([str(bins / 'magnetar-verify'), '--vk', other_key, '--cycles', str(1 << power),
+                     '--proof', paths['proof'], '--public', paths['public']],
+                    f'reject-cross-key-{power}', out, reject=True)
         medians = {str(p): statistics.median(r['wall_ns'] for r in receipt['samples'] if r['power'] == p) for p in [12,20]}
         ratio = medians['20'] / medians['12']
         size_ratio = receipt['cases']['14']['proof_bytes'] / receipt['cases']['12']['proof_bytes']
