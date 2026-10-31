@@ -1,0 +1,137 @@
+{
+  "source": "948144a2d4f84455742c330318a9c770932569dc",
+  "proof_header": {
+    "version": 1,
+    "log2_trace_rows": 7,
+    "retired": 108
+  },
+  "native_execution": {
+    "budget": 1048576,
+    "mvm": {
+      "halted": true,
+      "cycles": 108,
+      "output": "0000000000000000"
+    },
+    "normalize": {
+      "halted": true,
+      "cycles": 108,
+      "output": "0000000000000000"
+    },
+    "agrees": true
+  },
+  "native_canary": "short honest proof refused as true2^20 execution",
+  "verification_rows": [
+    {
+      "cycles": 1,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 156.36 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 107,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 129.17 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "107",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 108,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 121.41 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "108",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 109,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 155.18 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "109",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 4096,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 169.43 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 8192,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 143.33 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    },
+    {
+      "cycles": 1048576,
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 147.90 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/current-binding/public.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1754 @@
+{
+  "scope": "finite source-bound execution audit; no impossibility or independent-reference claim",
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=/home/agent/workspace/repo/target/release/deps",
+    "--extern",
+    "mvm=/home/agent/workspace/repo/target/release/libmvm.rlib",
+    "--extern",
+    "normalize=/home/agent/workspace/repo/target/release/libnormalize.rlib",
+    "/home/agent/workspace/repo/scripts/audit-native-cycles.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles"
+  ],
+  "instrument_source_sha256": "300157ce433ed381421f9bc9f39d91f62e09b7b326afa347eee9a64de63c9652",
+  "instrument_sha256": "e00beaf9652a70a2b413c0ca964fe323b04d31308a11e7a06230d1f6c4f0c9d1",
+  "seeds": {
+    "zero": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ascending": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  },
+  "uname": [
+    "Linux",
+    "8a16bbd2c835",
+    "6.8.0-146-generic",
+    "#146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026",
+    "x86_64"
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "cpu_max": "800000 100000\n",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "c04d91d4175b9ee1"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "c04d91d4175b9ee1"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 108,
+          "output": "c04d91d4175b9ee1"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 108,
+          "output": "c04d91d4175b9ee1"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "1000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "18090a0b0c0d0e0f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "18090a0b0c0d0e0f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 27,
+          "output": "18090a0b0c0d0e0f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 27,
+          "output": "18090a0b0c0d0e0f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 49,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 49,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 139,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 241,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 241,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 241,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 241,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0300000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0300000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0300000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 57,
+          "output": "0300000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 67,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 67,
+          "output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 414,
+          "output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 414,
+          "output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 134,
+          "output": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 638,
+          "output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 638,
+          "output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 638,
+          "output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 638,
+          "output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 3807,
+          "output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "normalize": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "normalize": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 7038,
+          "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "normalize": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "normalize": {
+          "halted": false,
+          "cycles": 4096,
+          "output": ""
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 32651,
+          "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 105,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 103,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 103,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 103,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 103,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 144,
+          "output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 137,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 137,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 137,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 137,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 584,
+          "output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 560,
+          "output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 560,
+          "output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 560,
+          "output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 560,
+          "output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed": "zero",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed": "zero",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/zero.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2500,
+          "output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed": "ascending",
+      "budget": 4096,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "4096"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 4096,
+        "mvm": {
+          "halted": true,
+          "cycles": 2490,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2490,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "agrees": true
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed": "ascending",
+      "budget": 16777216,
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/audit-native-cycles",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/cycle-matrix/ascending.bin",
+        "16777216"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "execution": {
+        "budget": 16777216,
+        "mvm": {
+          "halted": true,
+          "cycles": 2490,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "normalize": {
+          "halted": true,
+          "cycles": 2490,
+          "output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416"
+        },
+        "agrees": true
+      }
+    }
+  ],
+  "disagreements": 0,
+  "unhalted_at_4096": [
+    {
+      "guest": "keccak-f1600",
+      "seed": "zero"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "ascending"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "zero"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "ascending"
+    }
+  ]
+}
