@@ -177,6 +177,12 @@ def summarize(log, samples, proof, expect=None):
         interval = [(rss, th) for t, rss, th in sampled if m["start_mono_s"] <= t <= m["mono_s"]]
         row["sampled_rss_kib"] = max([row["sampled_rss_kib"], *[rss for rss, _ in interval]])
         row["sampled_threads_max"] = max([row["sampled_threads_max"], *[th for _, th in interval]])
+    for m in marks[1:]:
+        m["work_unit"] = "logical_padded_virtual_rows"
+        m["work_units"] = work["trace:padded_virtual_rows"]
+        if m["stage"].startswith("pcs:"):
+            m["work_unit"] = "packed_f128_elements"
+            m["work_units"] = work["pcs:packed_f128_elements"]
     for name, r in rows.items():
         r["cpu_parallelism"] = (r["user_s"] + r["system_s"]) / r["wall_s"] if r["wall_s"] else 0
         r["work_units"] = work["trace:padded_virtual_rows"]
