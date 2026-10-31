@@ -1,0 +1,28 @@
+REJECT registers-high-q: TwistRegs: twist stage: echoed q ≠ redrawn challenge
+REJECT registers-high-cycle-point: TwistRegs: twist stage: echoed r_j ≠ redrawn challenge
+REJECT registers-high-prior: TwistRegs: I2[0]: round 0 does not telescope
+REJECT registers-high-round-message: TwistRegs: I3: round 1 does not telescope
+REJECT registers-high-component-claim: TwistRegs: I3: final product does not match the carried sum
+REJECT registers-high-address-bit: TwistRegs: γ mismatch
+REJECT registers-missing-address-point: TwistRegs: Twist identity point shape
+REJECT registers-duplicate-address-id: TwistRegs: I3: noncanonical table claim ids
+REJECT registers-projected-q: TwistRegs: twist stage: echoed q ≠ redrawn challenge
+REJECT ram-high-q: TwistRam: twist stage: echoed q ≠ redrawn challenge
+REJECT ram-high-cycle-point: TwistRam: twist stage: echoed r_j ≠ redrawn challenge
+REJECT ram-high-prior: TwistRam: I2[0]: round 0 does not telescope
+REJECT ram-high-round-message: TwistRam: I3: round 1 does not telescope
+REJECT ram-high-component-claim: TwistRam: I1 ρ* mismatch
+REJECT ram-high-address-bit: TwistRam: γ mismatch
+REJECT ram-missing-address-point: TwistRam: Twist identity point shape
+REJECT ram-duplicate-address-id: TwistRam: I3: noncanonical table claim ids
+REJECT ram-projected-q: TwistRam: twist stage: echoed q ≠ redrawn challenge
+REJECT scan-high-q: tape-scan: twist stage: echoed q ≠ redrawn challenge
+REJECT scan-high-cycle-point: tape-scan: twist stage: echoed r_j ≠ redrawn challenge
+REJECT scan-high-prior: tape-scan: I2[0]: round 0 does not telescope
+REJECT scan-high-round-message: tape-scan: I3: round 1 does not telescope
+REJECT scan-high-component-claim: tape-scan: I3: final product does not match the carried sum
+REJECT scan-high-address-bit: tape-scan: γ mismatch
+REJECT scan-missing-address-point: tape-scan: Twist identity point shape
+REJECT scan-duplicate-address-id: tape-scan: I3: noncanonical table claim ids
+REJECT scan-projected-q: tape-scan: twist stage: echoed q ≠ redrawn challenge
+TWIST_NATIVE_CONTROLS_PASS honest=1 rejected=27

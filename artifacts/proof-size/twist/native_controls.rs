@@ -35,7 +35,7 @@ fn main() {
         );
         assert_eq!(*bytes, twist256::twist_stage_to_bytes(&base));
         for case in 0..9 {
-            let mut p = proof.clone();
+            let mut p = c3::c3_from_bytes(&original).unwrap();
             let mut mutated = base.clone();
             let name = match case {
                 0 => {
