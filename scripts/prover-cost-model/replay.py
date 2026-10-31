@@ -152,12 +152,31 @@ def calibrate(info):
     print(f"CANARIES_REJECTED {len(mutations)}/{len(mutations)}")
 
 
+def validate_logs(base, info):
+    for row in info["rows"]:
+        for name in ("prove", "verify"):
+            data = get(base, row["label"] + "/" + name + ".log")
+            assert h(data) == row[name]["log_sha256"], "raw log hash mismatch"
+        log = get(base, row["label"] + "/prove.log").decode()
+        outer = re.findall(r"\[c3-timing\]\s+vs:outer\s+([\d.]+) s", log)
+        assert len(outer) == 1
+        close(float(outer[0]), row["marks"]["outer_s"])
+        public = get(base, row["label"] + "/public.json")
+        assert h(public) == row["public_sha256"] and json.loads(public) == row["public"]
+        hdr = get(base, row["label"] + "/proof-header.hex").decode().strip()
+        assert hdr == row["header_hex"]
+        close(row["prove"]["avg_cpu_parallelism"],
+              (row["prove"]["user_s"] + row["prove"]["system_s"]) / row["prove"]["wall_s"])
+    print("RAW_LOG_BINDING_OK separate VS clock; no nested-mark total")
+
+
 def main():
     base = Path(sys.argv[1])
     validate_source(base)
     if len(sys.argv) == 4 and sys.argv[2] == "--scaling":
         info = json.loads(payload(sys.argv[3]))
         validate_scaling(info)
+        validate_logs(Path(sys.argv[3]).parent, info)
         calibrate(info)
         print("SCALING_RECEIPTS_OK actual headers, host/input binding, verified exits, finite accounting")
     print("ACCOUNTING_REPLAY_OK")
