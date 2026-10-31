@@ -1,0 +1,160 @@
+{
+  "crates/mprove/src/bin/magnetar-verify.rs": {
+    "sha256": "ec32d3ae50075645fdbc35ca2956998fd03f6fc8afdfa2bb7a2ccd4ee5ef9965",
+    "excerpts": [
+      {
+        "line": 62,
+        "text": "        std::fs::read_to_string(public_path).map_err(|e| format!(\"read {public_path}: {e}\"))?;\n    let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;\n    let (_reader, log2_t, _retired) =\n        mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;\n    if cycles == 0 {\n        return Err(\"cycles must be a positive integer\".into());\n    }\n    match mprove::engine::Scheme::for_vk(&vk) {\n        mprove::engine::Scheme::Audit => {\n            // `--cycles` is a FLOOR for audit proofs (the trace is padded to\n            // exactly the budget; ARCHITECTURE.md \u00a71).\n            if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {\n                return Err(format!(\n                    \"proof is for 2^{log2_t} cycles, flag (floor) says {cycles}\"\n                ));\n            }\n            mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)\n        }\n        mprove::engine::Scheme::Construction3 => {\n            // C3: the proof's T is TRACE-driven (next_pow2(retired), stated\n            // in the header and bound by the argument itself; retired is\n            // bound exactly by TwistState) \u2014 the flag was the prover's run\n            // budget and imposes no verifier-side floor.\n            if public.program_hex != mprove::audit::hex(&vk.program_sha256) {\n                return Err(\"public program identity does not match the verifying key\".into());\n            }\n            let input = mprove::audit::decode_hex64(&public.input_hex)\n                .ok_or(\"public input must be exactly 64 lowercase hex chars\")?;\n            let output = mprove::audit::decode_hex(&public.output_hex)\n                .ok_or(\"public output must be lowercase hex\")?;\n            // [verify-scale] WARM repeat mode, env-gated (the flag surface\n            // is binding, ARCHITECTURE.md \u00a71 \u2014 no new flag): run the SAME\n            // verify N times in one process, per-run wall ms on stderr.\n            // Run 1 pays process/page-cache warmup; runs >= 2 are the"
+      }
+    ]
+  },
+  "crates/mprove/src/bin/magnetar-prove.rs": {
+    "sha256": "daf2ad7cf588b417e711e3c5fc971a50c350ce907d621d0219f1e221f5c5ff65",
+    "excerpts": [
+      {
+        "line": 132,
+        "text": ""
+      }
+    ]
+  },
+  "crates/mprove/src/protocol3.rs": {
+    "sha256": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+    "excerpts": [
+      {
+        "line": 68,
+        "text": "    budget: u64,\n    start_micro_pc: u32,\n) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {\n    let cap: u64 = 1 << 24;\n    let mut budget = budget.max(1);\n    loop {\n        let mut records = Vec::new();\n        let end =\n            mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {\n                records.push(r.clone())\n            })\n            .map_err(|f| format!(\"guest fault: {f:?}\"))?;\n        match end {\n            mvm::micro::MicroEnd::Halted { output, .. } => {\n                // Fresh-ELF battery edge: a guest whose halting ECALL\n                // consumes the FINAL budget cycle returns Halted without\n                // ever emitting a padded halted record (and a trace whose\n                // halted record lands at index == budget needs a larger\n                // pow2 tail, e.g. retiring exactly 4096 at --cycles 4096).\n                // Both re-run at a doubled budget instead of erroring.\n                let first_halt = match records.iter().position(|r| r.halted) {\n                    Some(p) => p,\n                    None => {\n                        if budget >= cap {\n                            return Err(\"halted end without a halted record\".into());\n                        }\n                        budget = (budget * 2).min(cap);\n                        continue;\n                    }\n                };\n                let v_real = first_halt as u64 + 1;\n                // Tiny-program floor: pad T to at least 8 cycles. Degenerate\n                // traces (T=1/2/4) trip minimum-size assumptions downstream\n                // (tape cells, sumcheck cubes); 8 is the smallest uniform\n                // shape the whole pipeline accepts, and padding rows repeat\n                // the halted state, so semantics are unchanged.\n                let t = v_real.next_power_of_two().max(8);\n                if (records.len() as u64) < t {\n                    if budget >= cap {\n                        return Err(format!(\n                            \"cycle budget {budget} below the padded trace length {t}\"\n                        ));\n                    }\n                    budget = t.max(budget * 2).min(cap);\n                    continue;\n                }\n                records.truncate(t as usize);\n                return Ok((records, output));\n            }\n            mvm::micro::MicroEnd::NotHalted { .. } => {\n                if budget >= cap {\n                    return Err(\"guest did not halt within the cycle budget\".into());\n                }\n                budget = (budget * 2).min(cap);\n            }\n        }\n    }\n}"
+      },
+      {
+        "line": 653,
+        "text": "/// (both sides do this identically).\nfn absorb_vs_statement(ts: &mut Transcript, a_rom: u32, log_t: u32, input32: &[u8; 32]) {\n    ts.absorb_u32(dom::VSO, a_rom);\n    ts.absorb_u32(dom::VSO, log_t);\n    ts.absorb_bytes(dom::VSO, input32);\n}\n\n/// Prover: run Virtual Spartan, return the proof + per-segment claims.\npub fn prove_vs(\n    sys: &VsSystem,\n    input32: &[u8; 32],\n    ts: &mut Transcript,\n) -> Result<(VirtualProof, Vec<VirtualClaim>), String> {\n    absorb_vs_statement(ts, sys.a_rom, sys.log_t, input32);\n    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x)\n        .map_err(|e| format!(\"vs prove: {e:?}\"))?;\n    let claims = sys_claims(&sys.seg, &proof);\n    Ok((proof, claims))\n}\n\n/// Recompute the per-segment claims from a proof (layout order, padding"
+      },
+      {
+        "line": 690,
+        "text": "pub fn verify_vs(\n    a_rom: u32,\n    log_t: u32,\n    input32: &[u8; 32],\n    proof: &VirtualProof,\n    ts: &mut Transcript,\n) -> Result<Vec<VirtualClaim>, String> {\n    let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;\n    let x = x_row(input32, w_vars as usize - 1);\n    // x is uniform across instances: the verifier holds ONE row (the old\n    // per-instance x_rows table was O(T\u00b7m) \u2014 549 GiB at T=2^20).\n    absorb_vs_statement(ts, a_rom, log_t, input32);\n    virtual_spartan_verify(&dual, &seg, ts, &x, proof).map_err(|e| format!(\"vs verify: {e:?}\"))\n}\n\n/// Record the VS claims in the ledger with their consuming stages.\npub fn ledger_vs_claims(ledger: &mut ClaimLedger, claims: &[VirtualClaim]) {"
+      }
+    ]
+  },
+  "crates/mprove/src/c3.rs": {
+    "sha256": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "excerpts": [
+      {
+        "line": 403,
+        "text": "\n/// Full proving pipeline over the real engine.\npub fn prove_c3(\n    prog: &mvm::elf::Program,\n    input: &[u8; 32],\n    budget: u64,\n) -> Result<C3Proof, String> {\n    let exp = mvm::virt::expand(prog).map_err(|e| format!(\"expand: {e}\"))?;\n    // Floor semantics shared with protocol3::run_guest: double the budget\n    // (up to 2^24) until the guest halts; prove at the halting power of two.\n    let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)\n        .map_err(|e| format!(\"guest run: {e}\"))?;\n    tmark(\"guest_exec\");\n    rmark(\"guest_exec\");\n    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)\n}"
+      },
+      {
+        "line": 510,
+        "text": "    let mut sys = build_vs_with_records(prog, &records, input)?;\n    tmark(\"build_vs\");\n    rmark(\"build_vs\");\n    let retired = records\n        .iter()\n        .find(|r| r.halted)\n        .ok_or(\"no halted record\")?\n        .retired;\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;\n    tmark(\"prove_vs\");\n    rmark(\"prove_vs\");\n    ts.absorb_bytes(dom::VSO, &out);\n    let vs_claims = {\n        let mut tv = Transcript::new(C3_TRANSCRIPT);\n        verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?\n    };"
+      },
+      {
+        "line": 895,
+        "text": "    // the caller keeps only sys.log_t/a_rom, which are Copy).\n    // [scale-memory] the old path moved a byte-per-bit w_bits copy in here\n    // and dropped it at G-build; readers now stream off the packed words.\n    drop(records);\n    let log_t_sys = sys.log_t;\n    let a_rom_sys = sys.a_rom;\n    let pcs = prove_pcs(\n        std::mem::take(&mut sys.w_rows),\n        a_rom_sys,\n        log_t_sys,\n        extra,\n        &vs_claims,\n        &stage_claims,\n        &mut ts,\n    )?;\n    tmark(\"pcs\");\n    rmark(\"pcs\");\n    let rom_log = rom_bits.len().trailing_zeros() as u32;\n    let (rom_open, _cm) =\n        crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;\n    tmark(\"rom_open\");"
+      },
+      {
+        "line": 1054,
+        "text": "    if vk.flags & 1 != 1 {\n        return Err(\"vk is not a Construction 3 key\".into());\n    }\n    // Semantic vk gate BEFORE any layout/params construction (referee\n    // finding 3 @ rc7): every out-of-range vk field is a clean Err, never\n    // the layout.rs/params.rs asserts \u2014 corrupt keys cannot crash the\n    // jailed verifier. Also pins cols_rom/security_bits so those bytes are\n    // live in the key.\n    vk.check_c3()?;\n    let p = c3_from_bytes(bytes)?;\n    tmark(\"v_parse\");\n    if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {\n        return Err(\"retired out of range\".into());\n    }\n    let log_t = p.log2_t;\n    if log_t > 24 {\n        return Err(\"trace length out of supported range\".into());\n    }\n    let a_rom = vk.log_rows_rom;\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;\n    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;\n    tmark(\"v_verify_vs\");\n    ts.absorb_bytes(dom::VSO, output);\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {\n        for c in claims.iter() {\n            eprintln!(\n                \"VVS {:?} {} {}\",\n                c.poly,\n                c.point.len(),\n                c.value\n                    .canonical_bytes()\n                    .iter()\n                    .map(|b| format!(\"{b:02x}\"))\n                    .collect::<String>()"
+      },
+      {
+        "line": 1176,
+        "text": "\n    // TwistState.\n    let state_proof = state_stage_from_bytes(&p.state_section)?;\n    let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)\n        .map_err(|e| format!(\"TwistState: {e}\"))?;\n    tmark(\"v_state\");\n    // RouterShift.\n    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;"
+      },
+      {
+        "line": 1296,
+        "text": "    let rom_params_log = rom_log - 7;\n    let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;\n    // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/\n    // SOUNDNESS.md \"ENVELOPE EXTENSION TO n <= 36\"): derive ALL THREE\n    // openings' Ligerito params \u2014 G from the statement geometry (l - 7),\n    // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from\n    // the vk's log_words_ram \u2014 and reject when the union of the per-level\n    // section-6.1 query errors over every PARTIAL level of this proof\n    // exceeds 2^-120. No typed level count is trusted; this is the gate\n    // that keeps the extended envelope honest per proof.\n    {\n        let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);\n        let rom_params = mpcs::params::params_for_log_len(rom_params_log);\n        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);\n        check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])\n            .map_err(|e| format!(\"row-15 union: {e}\"))?;\n    }\n    let n_rounds = l;\n    let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)\n        .map_err(|e| format!(\"pcs split: {e}\"))?;\n    let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;\n    tmark(\"v_pcs_decode\");\n    verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;\n    tmark(\"v_pcs\");"
+      }
+    ]
+  },
+  "crates/mprove/src/pcs.rs": {
+    "sha256": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "excerpts": [
+      {
+        "line": 647,
+        "text": "    // table); no repack copy, no byte table.\n    crate::c3::tmark(\"pcs:pack\");\n    crate::c3::rmark(\"pcs:pack\");\n    if l < PACK_VARS + 1 {\n        return Err(format!(\"packed table too small for ring switch (l={l})\"));\n    }\n    let params = params_for_log_len((l - PACK_VARS) as u32);\n    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);\n    crate::c3::tmark(\"pcs:commit\");\n    crate::c3::rmark(\"pcs:commit\");\n    // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).\n    ts.absorb_bytes(dom::PCS, &cm_g);\n    for (i, r_i, v_i) in &claims {\n        ts.absorb_u32(dom::MOSAIC, *i as u32);\n        for &r in r_i.iter() {\n            ts.absorb_field256(dom::MOSAIC, r);\n        }\n        ts.absorb_field256(dom::MOSAIC, *v_i);\n    }"
+      },
+      {
+        "line": 715,
+        "text": "pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), String> {\n    let Some(first) = params.first() else {\n        return Ok(()); // no openings -> no query-bearing levels\n    };\n    let mut levels = 0usize;\n    for p in params {\n        // every opening shares the engine's (queries, rate); a mismatch is a\n        // wiring bug, refuse it rather than blend incomparable bounds\n        if p.queries != first.queries || p.log_inv_rate != first.log_inv_rate {\n            return Err(format!(\n                \"openings disagree on (S, rate): ({}, 2^-{}) vs ({}, 2^-{})\",\n                p.queries, p.log_inv_rate, first.queries, first.log_inv_rate\n            ));\n        }\n        levels += mpcs::params::partial_levels(p);\n    }\n    let units = mpcs::params::rs_proximity_units(levels, first.queries, first.log_inv_rate);\n    if units > 256.0 {\n        return Err(format!(\n            \"derived row-15 union over {levels} partial levels = {units:.1} units of 2^-128 > 256 (2^-120) at S = {}, rate 2^-{}\",\n            first.queries, first.log_inv_rate\n        ));\n    }\n    Ok(())\n}\n\n/// Jailed verifier side: rebuild the layout, absorb the statement, replay\n/// and check EVERY round message down to the Ligerito argument.\npub fn verify_pcs(\n    a_rom: u32,\n    log_t: u32,\n    extra: &[(u32, usize)],"
+      },
+      {
+        "line": 783,
+        "text": "        ));\n    }\n    let params = params_for_log_len((l - PACK_VARS) as u32);\n    check_derived_security(&params)?;\n    mpcs::prof::mark(\"vpcs:params\");\n    ts.absorb_bytes(dom::PCS, &proof.cm_g);\n    for (i, r_i, v_i) in &claims {\n        ts.absorb_u32(dom::MOSAIC, *i as u32);\n        for &r in r_i.iter() {\n            ts.absorb_field256(dom::MOSAIC, r);\n        }\n        ts.absorb_field256(dom::MOSAIC, *v_i);\n    }\n    mpcs::prof::mark(\"vpcs:claim_absorbs\");\n    let r_g_derived =\n        mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)\n            .map_err(|e| format!(\"mosaic batch: {e}\"))?;\n    mpcs::prof::mark(\"vpcs:mosaic_batch\");\n    if r_g_derived != proof.batch.r_G {\n        return Err(\"mosaic: echoed r_G != redrawn round challenges\".into());\n    }\n    let (r_eval, v_eval) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)\n        .map_err(|e| format!(\"ring switch: {e}\"))?;\n    mpcs::prof::mark(\"vpcs:ringswitch\");\n    if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {"
+      }
+    ]
+  },
+  "crates/mpcs/src/params.rs": {
+    "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "excerpts": [
+      {
+        "line": 131,
+        "text": "/// union-sized minimum at LOG_INV_RATE; MIN_QUERIES is the per-level\n/// 120-bit minimum.\npub const QUERIES: usize = 149;\n\n/// Minimum S such that one level's query test alone reaches\n/// `2^-120`: S*log2(2/(1+2^-4)) = S*log2(32/17) >= 120 first holds at S = 132.\npub const MIN_QUERIES: usize = 145;\n\n/// Maximum number of PARTIAL (not fully revealed) query-bearing levels in\n/// one proof at the n <= 36 envelope corner: G (R+1 <= 4) + ROM (R+1 <= 3)\n/// + RAM0 (R+1 <= 3). The row-15 union is taken over these; the verifier\n/// DERIVES the per-proof count from the vk/statement geometry\n/// (`partial_levels` + mprove `check_derived_proof_union`) rather than\n/// trusting this constant.\npub const MAX_PARTIAL_LEVELS: usize = 10;\n\n/// Maximum committed-table log-length in the proven envelope: with nu0 in\n/// 6..=8 and deeper nu in 3..=5 bottoming at mu <= 15, R <= 2 covers every\n/// n <= 33 (FROZEN there \u2014 byte-identity of landed shapes) and R = 3 is\n/// admitted for 34 <= n <= 36 (where the family forces R >= 3: mu0 >= 26\n/// cannot bottom out in two chops); the row-15 union at S = 149 over the\n/// whole 10-partial-level proof envelope clears 2^-120 (200.9 units =\n/// 2^-120.36; docs/SOUNDNESS.md \"ENVELOPE EXTENSION TO n <= 36\"). n = 37\n/// is the boundary where R = 4 chains first appear in the family\n/// (n = 37, nu0 = 6: mu0 = 31 needs four chops) and the commissioned\n/// ladder tops at n = 36 (stream-copy-class 2^22), so the window closes\n/// there and params_for_log_len rejects n >= 37 loudly; the verifier-side\n/// union gate (mprove check_derived_proof_union) independently rejects any\n/// proof whose DERIVED partial-level count breaks the row-15 budget.\npub const MAX_LOG_LEN: u32 = 36;"
+      }
+    ]
+  },
+  "crates/mprove/src/engine.rs": {
+    "sha256": "4925a0f0bff83ccb21f8e26f1d20a4dbc09bfaa6b706bdf2609e6a8f72642b6d",
+    "excerpts": [
+      {
+        "line": 40,
+        "text": "    Construction3,\n}\n\n/// Whether the CLIs ship Construction 3 today. Flipped 2026-10-18 (see the\n/// module doc); the flip checklist boxes are ticked in the same change.\npub const C3_PROVE_READY: bool = true;\n\nimpl Scheme {\n    /// The scheme a given vk was produced under.\n    pub fn for_vk(vk: &Vk) -> Scheme {\n        if vk.flags & 1 == 1 {\n            Scheme::Construction3\n        } else {\n            Scheme::Audit\n        }\n    }\n\n    /// The scheme the preprocess/prove CLIs actively emit.\n    pub fn active() -> Scheme {\n        if C3_PROVE_READY {\n            Scheme::Construction3\n        } else {\n            Scheme::Audit\n        }\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn gate_selects_by_flags() {\n        let mut vk = crate::wire::Vk {\n            security_bits: 120,\n            flags: 0,"
+      }
+    ]
+  },
+  "commission": {
+    "sha256": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+    "excerpts": [
+      {
+        "line": 78,
+        "text": "\n  **Guest execution ABI.** Guests are little-endian ELF64 `ET_EXEC`, `e_machine=243`, `e_flags=0`, with 56-byte program headers and nonoverlapping `PT_LOAD` segments below 2^32. Each segment is at most 64 MiB. `PF_X` segments form immutable instruction memory. Data memory is byte-addressed, initially the segment contents followed by zero-filled BSS; other data addresses below 2^32 initially read zero. Stores into instruction memory fault. All registers initially contain zero except `sp=0xfffff000`; execution starts at `e_entry`. Use uncompressed RV64I base instructions only, with naturally aligned loads/stores and 4-byte-aligned instruction fetches. No M/A/F/D/C extensions, privileged instructions or CSR calls. `FENCE` is a no-op in this single-threaded VM; `EBREAK` faults. Every retired instruction, including an `ECALL`, costs one cycle. Exit must occur within `--cycles N`; the remaining trace rows repeat the halted state without further output. A fault or nonzero exit is invalid.\n\n  `ECALL` reads `a7` and has exactly these effects, leaving other registers unchanged:\n"
+      }
+    ]
+  },
+  "prior_handoff": {
+    "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "excerpts": [
+      {
+        "line": 101,
+        "text": "\n1. **`--cycles` is a floor, not a ceiling**: the prover runs the guest to\n   the halting power of two (or the requested budget if larger) and emits\n   the proof for that T; post-halt trace rows repeat the halted snapshot\n   per the ABI; the verifier accepts a proof whose T covers the requested"
+      },
+      {
+        "line": 105,
+        "text": "   per the ABI; the verifier accepts a proof whose T covers the requested\n   floor. 13 of 15 guests halt inside a 4,096 budget; keccak-f1600\n   (7,038 retired; the plain-ISA floor \u22485,100) and sha256-merkle-path\n   (32,653; five SHA-256 compressions floor \u224817k) are carried by the floor\n   semantics with this disclosure."
+      },
+      {
+        "line": 106,
+        "text": "   floor. 13 of 15 guests halt inside a 4,096 budget; keccak-f1600\n   (7,038 retired; the plain-ISA floor \u22485,100) and sha256-merkle-path\n   (32,653; five SHA-256 compressions floor \u224817k) are carried by the floor\n   semantics with this disclosure.\n2. **Guests are PLAIN RV64I** (operator ruling 2026-10-18): built for plain"
+      },
+      {
+        "line": 107,
+        "text": "   (7,038 retired; the plain-ISA floor \u22485,100) and sha256-merkle-path\n   (32,653; five SHA-256 compressions floor \u224817k) are carried by the floor\n   semantics with this disclosure.\n2. **Guests are PLAIN RV64I** (operator ruling 2026-10-18): built for plain\n   rv64i, verified by disassembly; the prover AND preprocessor REJECT any"
+      },
+      {
+        "line": 207,
+        "text": "\n## 5. Guests, ABI, and the two hard floors\n\nAll 15 Table-1 workloads from Rust sources (`bash guests/build.sh`),\nbyte-exact against the independent expected-output spec in"
+      },
+      {
+        "line": 213,
+        "text": "Regression guests: tape-flood 5K/16K/64K (the output-length axis, gated\nevery battery pass), 171+ wide fuzz ELFs, fresh-ELF batteries. Hard floors:\nkeccak-f1600 \u2265 ~5,100 retired on strict RV64I (theta 65, rho 72, chi 75,\niota 1 per round \u2014 no one-op rotate in base); sha256-merkle-path \u2265 ~17,000\n(five SHA-256 compressions) \u2014 both carried by the floor semantics with the"
+      },
+      {
+        "line": 216,
+        "text": "iota 1 per round \u2014 no one-op rotate in base); sha256-merkle-path \u2265 ~17,000\n(five SHA-256 compressions) \u2014 both carried by the floor semantics with the\n\u00a71 disclosure.\n\n## 6. Rebuild and re-run, offline"
+      }
+    ]
+  },
+  "architecture": {
+    "sha256": "a01757ad30c70fdf730f20697505f41799011026d39f1029b71a7cd0dfba8a04",
+    "excerpts": [
+      {
+        "line": 35,
+        "text": "    or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)\n    costs one cycle; `--cycles N` is a FLOOR \u2014 a guest that has not halted by N\n    cycles is re-run by the prover at 2N, 4N, ... up to 2^24 (ABI: a spent budget\n    is not a fault), the proof is for the halting power of two T \u2265 N (padding\n    repeats halted state), the verifier requires proof-T \u2265 N; faults and nonzero"
+      }
+    ]
+  },
+  "parameters": {
+    "queries": 149,
+    "rate": 0.125,
+    "per_level_bits": 123.68117478509544,
+    "ten_level_union_bits": 120.35924669020807,
+    "scope": "Numerical RS bound only; does not repair commitment order or prove whole-stack theorem."
+  },
+  "source": "9beceb5401e499f907bed67fc9d716bcd7e00462"
+}

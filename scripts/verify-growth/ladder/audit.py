@@ -110,7 +110,15 @@ def probes(k):
     for field in ['input','output','program']:
         pub=json.loads((d/'public.json').read_text());v=bytearray.fromhex(pub[field]);v[0]^=1;pub[field]=v.hex();f=d/f'bad-{field}.json';save(f,pub)
         assert verify(k,name=f'bad-{field}',public=f)['exit']!=0
-    proof=bytearray((d/'proof.bin').read_bytes()); positions=sorted(set([0,8,12,16,len(proof)//4,len(proof)//2,len(proof)-1]))
+    proof=bytearray((d/'proof.bin').read_bytes()); positions=set([0,8,12,16,len(proof)//4,len(proof)//2,len(proof)-1])
+    section=16
+    while section<len(proof):
+        length=struct.unpack_from('<I',proof,section)[0]
+        assert length>0 and section+4+length<=len(proof)
+        positions.update([section,section+4,section+3+length])
+        section+=4+length
+    assert section==len(proof)
+    positions=sorted(positions)
     for pos in positions:
         bad=bytearray(proof);bad[pos]^=1;f=d/f'bad-byte-{pos}.bin';f.write_bytes(bad)
         assert verify(k,name=f'byte-{pos}',proof=f)['exit']!=0

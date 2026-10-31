@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/input.bin",
+    "--cycles",
+    "1",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/floor1.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/floor1.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 10816.343011,
+  "user_ms": 12492.632,
+  "system_ms": 1514.1390000000001,
+  "cpu_ms": 14006.771,
+  "maxrss_kib": 306688,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": "none"
+}
