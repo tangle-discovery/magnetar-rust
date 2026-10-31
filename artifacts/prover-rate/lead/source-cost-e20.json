@@ -1,0 +1,152 @@
+{
+  "classification": "source-bound logical accounting; unsafe baseline; no tuning",
+  "combined_retained_payload_bytes": 301989904,
+  "combined_with_prepare_clone_payload_bytes": 385876000,
+  "input": {
+    "log_l2": 3,
+    "log_t": 20,
+    "output_bytes": 8,
+    "rows": 1048576
+  },
+  "limits": [
+    "Counts logical payloads, not measured live bytes or RSS.",
+    "Does not include StepRecords, shared witness, G, RS encoding, Merkle tree or sumcheck scratch.",
+    "The prepare clone coexistence is source-derived; allocator/lifetime peaks need sampling.",
+    "Source component bits are bit-packed; full F256 arithmetic is used for some sums, F128 remains elsewhere.",
+    "Output8 and logT20 are scenario inputs, not proof that a measured trace has that shape."
+  ],
+  "paper_cost_model": {
+    "hardware": "12 M4 Max performance cores,128GiB; median3 after warmup; proving excludes execution/trace construction.",
+    "mosaic": "Only direct/aux components; zero-padding to aligned subcubes; no per-component adapter; batching degree2 with log2(G_bits) rounds.",
+    "paper_per_stage_seconds": null,
+    "reason": "Paper tables publish aggregate costs; per-stage time is unavailable, not zero.",
+    "router": "Linear prover work in trace length for fixed routing; public sparse tensor evaluated by verifier.",
+    "source": "Magnetar2026/2423 mounted text; sections2.2,5.2,5.3,5.4,6.1,Tables2/3/6/8",
+    "table3_fibonacci_e20_aggregate_prove_s_derived": 0.1390684350132626,
+    "table3_fibonacci_e20_cycles_per_s": 7540000,
+    "tape": "Current implementation-specific construction: component bits=(592+16*log_l2)*T+8*2^log_l2, packed before G.",
+    "virtual_spartan": "Two outer reductions plus one shared inner; per-segment exact linear identity; virtual claims consumed by auxiliary reductions."
+  },
+  "parameter_only": {
+    "actual_f128_4866_unit_conditional_bits": 115.75147939506157,
+    "bits_per_partial_level": 123.68117478509544,
+    "bits_ten_level_union": 120.35924669020807,
+    "queries": 149,
+    "rate": 0.125,
+    "security_bits_declared": 0,
+    "whole_system_bound_established": false
+  },
+  "prepare_extra_clone_payload_bytes": 83886096,
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "source_sha256": {
+    "crates/mfield/src/lib.rs": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854",
+    "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+    "crates/mprove/src/memstages.rs": "5aa8746ec04d8bd86014ad251dc7fae44578f214430125f0052e699a816a3a36",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "docs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+  },
+  "tape_components": [
+    {
+      "component": "AUX_OFF",
+      "log_len": 25,
+      "logical_bits": 33554432,
+      "logical_packed_bytes": 4194304,
+      "packed_payload_bytes": 4194304
+    },
+    {
+      "component": "AUX_OFFS",
+      "log_len": 25,
+      "logical_bits": 33554432,
+      "logical_packed_bytes": 4194304,
+      "packed_payload_bytes": 4194304
+    },
+    {
+      "component": "AUX_LF5",
+      "log_len": 25,
+      "logical_bits": 33554432,
+      "logical_packed_bytes": 4194304,
+      "packed_payload_bytes": 4194304
+    },
+    {
+      "component": "AUX_CL",
+      "log_len": 25,
+      "logical_bits": 33554432,
+      "logical_packed_bytes": 4194304,
+      "packed_payload_bytes": 4194304
+    },
+    {
+      "component": "AUX_PB8",
+      "log_len": 26,
+      "logical_bits": 67108864,
+      "logical_packed_bytes": 8388608,
+      "packed_payload_bytes": 8388608
+    },
+    {
+      "component": "AUX_Q8",
+      "log_len": 6,
+      "logical_bits": 64,
+      "logical_packed_bytes": 8,
+      "packed_payload_bytes": 16
+    },
+    {
+      "component": "AUX_LH",
+      "log_len": 24,
+      "logical_bits": 16777216,
+      "logical_packed_bytes": 2097152,
+      "packed_payload_bytes": 2097152
+    },
+    {
+      "component": "AUX_CJ",
+      "log_len": 28,
+      "logical_bits": 268435456,
+      "logical_packed_bytes": 33554432,
+      "packed_payload_bytes": 33554432
+    },
+    {
+      "component": "AUX_OFFW",
+      "log_len": 26,
+      "logical_bits": 67108864,
+      "logical_packed_bytes": 8388608,
+      "packed_payload_bytes": 8388608
+    },
+    {
+      "component": "AUX_OFFSW",
+      "log_len": 26,
+      "logical_bits": 67108864,
+      "logical_packed_bytes": 8388608,
+      "packed_payload_bytes": 8388608
+    },
+    {
+      "component": "AUX_EQM+0",
+      "log_len": 24,
+      "logical_bits": 16777216,
+      "logical_packed_bytes": 2097152,
+      "packed_payload_bytes": 2097152
+    },
+    {
+      "component": "AUX_EQM+1",
+      "log_len": 24,
+      "logical_bits": 16777216,
+      "logical_packed_bytes": 2097152,
+      "packed_payload_bytes": 2097152
+    },
+    {
+      "component": "AUX_EQM+2",
+      "log_len": 24,
+      "logical_bits": 16777216,
+      "logical_packed_bytes": 2097152,
+      "packed_payload_bytes": 2097152
+    }
+  ],
+  "tape_dense_f128_payload_bytes": 201326592,
+  "tape_dense_field_counts": {
+    "f_lf": 1048576,
+    "f_off": 1048576,
+    "f_offs": 1048576,
+    "f_rj": 8388608,
+    "f_rl": 1048576
+  },
+  "tape_packed_aux_payload_bytes": 83886096,
+  "tape_segment_copy_payload_bytes": 16777216
+}
