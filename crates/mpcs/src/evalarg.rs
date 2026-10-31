@@ -54,7 +54,7 @@ fn matrix_cols(params: &LigeritoParams, level: usize) -> usize {
     }
 }
 
-/// Queries drawn for level i: `queries` distinct indices in [0, 4*2^{mu_i}),
+/// Queries drawn for level i: `queries` distinct indices in [0, 2^{e+mu_i}),
 /// clamped to the row count when it is smaller.
 fn query_count(params: &LigeritoParams, level: usize) -> usize {
     let mu = params.dims[level].0 as usize;
@@ -71,7 +71,14 @@ fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
     assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
     let mut set = std::collections::BTreeSet::new();
     while set.len() < s {
-        set.insert(tr.challenge_u32(dom::PCS, n as u32) as usize);
+        // Keep the established stream for all formerly working domains.
+        // n=2^32 and above must not truncate to zero (advertised n35/36).
+        let q = if let Ok(n32) = u32::try_from(n) {
+            tr.challenge_u32(dom::PCS, n32) as usize
+        } else {
+            tr.challenge_u64(dom::PCS, n as u64) as usize
+        };
+        set.insert(q);
     }
     set.into_iter().collect()
 }
@@ -1324,6 +1331,61 @@ fn sample_queries_capped(tr: &mut Transcript, n: usize, s: usize) -> Option<Vec<
         return None;
     }
     Some(sample_queries(tr, n, s))
+}
+
+#[cfg(test)]
+mod query_index_envelope {
+    use super::*;
+
+    #[test]
+    fn wide_queries_are_distinct_sorted_full_width_and_replayable() {
+        for bits in [32, 33, 36] {
+            let n = 1usize << bits;
+            let mut prover = Transcript::new("query-index-envelope");
+            let mut verifier = Transcript::new("query-index-envelope");
+            let q = sample_queries(&mut prover, n, 149);
+            assert_eq!(q, sample_queries_capped(&mut verifier, n, 149).unwrap());
+            assert_eq!(q.len(), 149);
+            assert!(q.windows(2).all(|w| w[0] < w[1]));
+            assert!(q.iter().all(|&i| i < n));
+            assert!(q.iter().any(|&i| i >= n / 2));
+            if bits > 32 { assert!(q.iter().any(|&i| i > u32::MAX as usize)); }
+            assert_eq!(prover.challenge_field256(dom::PCS), verifier.challenge_field256(dom::PCS));
+        }
+        assert!(sample_queries_capped(&mut Transcript::new("bad"), 3, 4).is_none());
+    }
+
+    #[test]
+    fn existing_small_query_stream_and_following_challenges_are_unchanged() {
+        for n in [1usize, 128, 512, 1 << 28, u32::MAX as usize] {
+            let s = 149.min(n);
+            let mut old = Transcript::new("small-query-compatibility");
+            let mut current = Transcript::new("small-query-compatibility");
+            let mut want = std::collections::BTreeSet::new();
+            while want.len() < s { want.insert(old.challenge_u32(dom::PCS, n as u32) as usize); }
+            assert_eq!(sample_queries(&mut current, n, s), want.into_iter().collect::<Vec<_>>());
+            assert_eq!(old.challenge_field256(dom::PCS), current.challenge_field256(dom::PCS));
+        }
+    }
+
+    #[test]
+    fn malformed_proof_at_every_advertised_shape_returns_false_without_abort() {
+        // Only O(log n) storage: the verifier must reject before any large
+        // table allocation. Previously the n35/36 index draw aborted here.
+        for n in 6..=crate::params::MAX_LOG_LEN {
+            let params = crate::params::params_for_log_len(n);
+            let rr = params.r_levels();
+            let malformed = LigeritoProof {
+                roots: vec![[0; 32]; rr],
+                rows: vec![Vec::new(); rr + 1],
+                paths: vec![Vec::new(); rr + 1],
+                rounds: vec![[F256::ZERO; 3]; params.dims[0].0 as usize],
+                w: F256::ZERO,
+            };
+            assert!(!verify(&params, &[0; 32], &vec![F256::ZERO; n as usize],
+                F256::ZERO, &malformed, &mut Transcript::new("malformed-wide-envelope")), "n={n}");
+        }
+    }
 }
 
 impl LigeritoProof {
