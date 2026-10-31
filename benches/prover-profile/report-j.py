@@ -58,6 +58,9 @@ def analyze(root):
                "cumulative_hwm_kib_at_end": snap["hwm_kib"],
                "cpu_method": "in-process getrusage" if name in resource else "external /proc ticks at marker arrival",
                "rss_method": "sampled current RSS lower bound; cumulative HWM is not a stage peak"}
+        row["wall_method"] = "in-process cumulative clock difference" if name in resource and last_internal is not None else "external marker arrival"
+        if name == "guest_exec":
+            row["scope_note"] = "includes CLI preprocessing before prove_c3; first interval starts at process launch"
         row["average_parallelism"] = row["cpu_s"] / row["wall_s"] if row["wall_s"] else None
         rows.append(row)
         last_wall, last_cpu = wall, cpu
@@ -77,11 +80,22 @@ def analyze(root):
         report["post_prover_cli_cpu_s"] = finite(final["cpu_s"] - last_cpu)
         report["sum_stage_cpu_plus_cli_minus_wait4_s"] = sum(r["cpu_s"] for r in rows) + report["post_prover_cli_cpu_s"] - final["cpu_s"]
         report["cpu_reconciles"] = abs(final["wait4_minus_last_proc_cpu_s"]) <= 0.1
+        report["all_coarse_stages_have_in_process_counters"] = all(name in resource for name in TOP)
         # Current RSS in /proc includes some accounting distinctions from wait4;
         # retain both native values instead of rewriting either to make them fit.
         report["sampled_minus_wait4_peak_kib"] = final["sampled_peak_rss_kib"] - final["rss_kib_lifetime_peak"]
         report["status"] = "native receipt complete" if final["exit_code"] == 0 and labels == TOP and report["cpu_reconciles"] else "native receipt failed/incomplete"
         report["prover_coarse_wall_s"] = sum(r["wall_s"] for r in rows)
+        if labels == TOP:
+            by_stage = {row["stage"]: row for row in rows}
+            total_cpu = sum(row["cpu_s"] for row in rows)
+            groups = {"vs_plus_tape": ["prove_vs", "tape"], "early_plus_final_pcs": ["prepare_pcs", "pcs"]}
+            report["group_costs"] = {}
+            for group, stages in groups.items():
+                wall = sum(by_stage[s]["wall_s"] for s in stages)
+                cpu = sum(by_stage[s]["cpu_s"] for s in stages)
+                report["group_costs"][group] = {"wall_s": wall, "cpu_s": cpu,
+                    "wall_share": wall / report["prover_coarse_wall_s"], "cpu_share": cpu / total_cpu}
     return report
 
 
