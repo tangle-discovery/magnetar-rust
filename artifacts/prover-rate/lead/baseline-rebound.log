@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/stage-profile/frozen-bin/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/lead/rebound-vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/stage-profile/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/lead/rebound-public.json"
+  ],
+  "exit": 0,
+  "stderr": "[verify-warm] run 1/1 115.64 ms ACCEPT\n",
+  "scope": "identity integrity observation, not a forgery under honest KeyGen"
+}
