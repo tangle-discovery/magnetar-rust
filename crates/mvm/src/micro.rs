@@ -651,7 +651,15 @@ pub fn run_micro_trace_from(
     start_micro_pc: u32,
     on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
-    run_micro_trace_inner(prog, exp, input, max_virtual_cycles, start_micro_pc, None, on_step)
+    run_micro_trace_inner(
+        prog,
+        exp,
+        input,
+        max_virtual_cycles,
+        start_micro_pc,
+        None,
+        on_step,
+    )
 }
 
 /// Stop at the exact retired-instruction ceiling, or immediately after
@@ -666,8 +674,15 @@ pub fn run_micro_with_retired_budget_from(
     start_micro_pc: u32,
     on_step: &mut dyn FnMut(&StepRecord),
 ) -> Result<MicroEnd, Fault> {
-    run_micro_trace_inner(prog, exp, input, max_virtual_cycles, start_micro_pc,
-        Some(max_retired), &mut |r, _| on_step(r))
+    run_micro_trace_inner(
+        prog,
+        exp,
+        input,
+        max_virtual_cycles,
+        start_micro_pc,
+        Some(max_retired),
+        &mut |r, _| on_step(r),
+    )
 }
 
 fn run_micro_trace_inner(

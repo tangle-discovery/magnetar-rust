@@ -323,13 +323,23 @@ pub fn prove(
     let vk = preprocess_vk(&prog);
     let mut leaves = Vec::new();
     let mut final_step = None;
-    let end = interp::run_traced(&prog, *input, cycles.min(TRACE_MAX) as u64, &mut |s: StepInfo| {
-        let enc = encode_step(&s);
-        leaves.push(cycle_leaf(leaves.len() as u64, &enc));
-        if s.halted { final_step = Some(s); }
-    }).map_err(|f| format!("guest fault: {f}"))?;
+    let end = interp::run_traced(
+        &prog,
+        *input,
+        cycles.min(TRACE_MAX) as u64,
+        &mut |s: StepInfo| {
+            let enc = encode_step(&s);
+            leaves.push(cycle_leaf(leaves.len() as u64, &enc));
+            if s.halted {
+                final_step = Some(s);
+            }
+        },
+    )
+    .map_err(|f| format!("guest fault: {f}"))?;
     if !matches!(end, RunEnd::Halted { .. }) {
-        return Err(format!("guest did not halt within requested --cycles {cycles} (trace cap {TRACE_MAX})"));
+        return Err(format!(
+            "guest did not halt within requested --cycles {cycles} (trace cap {TRACE_MAX})"
+        ));
     }
     let budget = leaves.len().next_power_of_two().max(2) as u32;
     let t = budget as u64;
@@ -529,7 +539,9 @@ pub fn verify(
     let t = 1u64 << log2_t;
     let retired = retired32 as u64;
     requested.check_retired(retired32)?;
-    if retired > t { return Err("retired out of range".into()); }
+    if retired > t {
+        return Err("retired out of range".into());
+    }
 
     // Public bindings.
     let input = decode_hex64(&public.input_hex)
@@ -804,6 +816,9 @@ mod tests {
             Ok(_) => panic!("non-halting guest must fail"),
             Err(e) => e,
         };
-        assert!(err.contains("requested --cycles 128"), "unexpected error: {err}");
+        assert!(
+            err.contains("requested --cycles 128"),
+            "unexpected error: {err}"
+        );
     }
 }

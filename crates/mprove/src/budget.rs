@@ -18,14 +18,20 @@ impl CycleBudget {
 
     pub fn check_retired(self, retired: u32) -> Result<(), String> {
         if retired == 0 || retired > self.0 {
-            return Err(format!("guest retired {retired} instructions; requested --cycles {}", self.0));
+            return Err(format!(
+                "guest retired {retired} instructions; requested --cycles {}",
+                self.0
+            ));
         }
         Ok(())
     }
 
     pub fn check_requested(self, claimed: u32) -> Result<(), String> {
         if claimed != self.0 {
-            return Err(format!("proof requested --cycles {claimed}; verifier requested {}", self.0));
+            return Err(format!(
+                "proof requested --cycles {claimed}; verifier requested {}",
+                self.0
+            ));
         }
         Ok(())
     }

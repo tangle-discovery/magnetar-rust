@@ -92,7 +92,13 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             let mut last_err = None;
             for i in 1..=reps {
                 let t0 = std::time::Instant::now();
-                let res = mprove::c3::verify_c3_for_cycles(&vk, &input, &output, &proof_bytes, cycles as u64);
+                let res = mprove::c3::verify_c3_for_cycles(
+                    &vk,
+                    &input,
+                    &output,
+                    &proof_bytes,
+                    cycles as u64,
+                );
                 let ms = t0.elapsed().as_secs_f64() * 1e3;
                 match res {
                     Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),

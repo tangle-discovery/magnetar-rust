@@ -62,10 +62,24 @@ def main():
         row = {'guest': guest, 'retired_instructions': 3 if guest == 'tiny' else 2049,
                'requested': n, 'prove_exit': rc, 'verifications': []}
         if rc == 0:
+            proof_bytes = (dest / f'{name}.proof').read_bytes()
+            row['proof_log_t'], row['proof_retired'] = struct.unpack_from('<II', proof_bytes, 8)
+            assert row['proof_retired'] == row['retired_instructions'], row
             for v in verify_ns:
                 vr = run([bins / 'magnetar-verify', '--vk', dest / f'{guest}.vk', '--cycles', str(v),
                           '--proof', dest / f'{name}.proof', '--public', dest / f'{name}.json'])
                 row['verifications'].append({'requested': v, 'exit': vr})
+            if a.phase == 'after' and guest == 'tiny' and n == 12:
+                # Change the serialized request AND the verifier flag. This
+                # passes integer equality and must fail cryptographic binding.
+                changed = bytearray(proof_bytes)
+                assert struct.unpack_from('<I', changed, 16)[0] == 4
+                struct.pack_into('<I', changed, 20, n + 1)
+                (dest / 'changed-request.proof').write_bytes(changed)
+                row['changed_field_and_flag_exit'] = run([bins / 'magnetar-verify',
+                    '--vk', dest / 'tiny.vk', '--cycles', str(n + 1),
+                    '--proof', dest / 'changed-request.proof', '--public', dest / f'{name}.json'])
+                assert row['changed_field_and_flag_exit'] > 0, row
         cases.append(row)
     receipt = {'phase': a.phase, 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
                'source_status': subprocess.check_output(['git', 'status', '--short'], cwd=root, text=True),

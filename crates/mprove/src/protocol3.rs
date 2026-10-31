@@ -70,9 +70,15 @@ fn run_guest_inner(
     let cap: u64 = 1 << 24;
     let mut records = Vec::new();
     let end = mvm::micro::run_micro_with_retired_budget_from(
-        prog, exp, input, cap, budget.requested(), start_micro_pc,
+        prog,
+        exp,
+        input,
+        cap,
+        budget.requested(),
+        start_micro_pc,
         &mut |r| records.push(r.clone()),
-    ).map_err(|f| format!("guest fault: {f:?}"))?;
+    )
+    .map_err(|f| format!("guest fault: {f:?}"))?;
     match end {
         mvm::micro::MicroEnd::Halted { retired, output, .. } => {
             budget.check_retired(retired)?;
