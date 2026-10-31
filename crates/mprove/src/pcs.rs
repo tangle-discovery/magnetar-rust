@@ -624,6 +624,9 @@ pub fn prove_pcs(
     }
     // [scale-memory] G was built directly (build_g_direct) — no per-component
     // copies to fold or free.
+    crate::profile::work("pcs", "g_bits", 1usize << l);
+    crate::profile::work("pcs", "packed_f128_elements", g.len());
+    crate::profile::work("pcs", "evaluation_claims", claims.len());
     crate::c3::tmark("pcs:build_g");
     crate::c3::rmark("pcs:build_g");
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {

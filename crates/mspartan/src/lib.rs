@@ -420,7 +420,18 @@ mod tests {
 
 /// Profiling marks for the VS engine (this run's speed program): env-gated,
 /// zero cost when unset.
+static PROFILE_OBSERVER: std::sync::OnceLock<fn(&str)> = std::sync::OnceLock::new();
+
+/// Optional accounting observer, installed by the CLI profiler. It observes
+/// boundaries only and never supplies data to the proof protocol.
+pub fn set_profile_observer(observer: fn(&str)) {
+    let _ = PROFILE_OBSERVER.set(observer);
+}
+
 pub(crate) fn vs_tmark(label: &str) {
+    if let Some(observer) = PROFILE_OBSERVER.get() {
+        observer(label);
+    }
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);

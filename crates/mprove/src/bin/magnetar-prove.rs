@@ -79,6 +79,7 @@ fn main() -> ExitCode {
 }
 
 fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Result<(), String> {
+    mprove::profile::start();
     let prog = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
     let inp = std::fs::read(input).map_err(|e| format!("read {input}: {e}"))?;
     if inp.len() > 32 {
@@ -101,9 +102,12 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
         }
         mprove::engine::Scheme::Construction3 => {
             let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
+            mprove::profile::mark("cli_read_load");
             let vk = mprove::preprocess::preprocess(&elf)?.vk;
+            mprove::profile::mark("cli_preprocess");
             let p = mprove::c3::prove_c3(&elf, &seed, cycles as u64)?;
             let bytes = mprove::c3::c3_to_bytes(&p);
+            mprove::profile::mark("cli_encode");
             // Same rule as the audit path: never ship an artifact the jailed
             // verifier would reject.
             mprove::c3::verify_c3(&vk, &seed, &p.output, &bytes)
@@ -114,7 +118,9 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
                 output_hex: mprove::audit::hex(&p.output),
             };
             std::fs::write(proof, &bytes).map_err(|e| format!("write {proof}: {e}"))?;
-            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))
+            std::fs::write(public, pj.to_json() + "\n").map_err(|e| format!("write {public}: {e}"))?;
+            mprove::profile::mark("cli_output");
+            Ok(())
         }
     }
 }

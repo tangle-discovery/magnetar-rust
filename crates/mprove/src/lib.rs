@@ -15,6 +15,7 @@ pub mod memwire;
 pub mod memwire_stages;
 pub mod pcs;
 pub mod preprocess;
+pub mod profile;
 pub mod protocol;
 pub mod protocol3;
 pub mod regs;

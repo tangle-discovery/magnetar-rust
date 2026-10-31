@@ -263,6 +263,7 @@ fn assemble_claims(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    crate::profile::mark(label);
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -412,6 +413,12 @@ pub fn prove_c3(
     // (up to 2^24) until the guest halts; prove at the halting power of two.
     let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
         .map_err(|e| format!("guest run: {e}"))?;
+    crate::profile::work("trace", "requested_cycles", budget as usize);
+    crate::profile::work("trace", "padded_virtual_rows", records.len());
+    if let Some(first_halt) = records.iter().position(|r| r.halted) {
+        crate::profile::work("trace", "virtual_rows_through_first_halted", first_halt + 1);
+        crate::profile::work("trace", "retired_rv64i", records[first_halt].retired as usize);
+    }
     tmark("guest_exec");
     rmark("guest_exec");
     prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
@@ -508,6 +515,8 @@ pub fn prove_c3_with_records(
         }
     }
     let mut sys = build_vs_with_records(prog, &records, input)?;
+    crate::profile::work("trace", "witness_columns", sys.w_rows.w_vars());
+    crate::profile::work("trace", "rom_rows", 1usize << sys.a_rom);
     tmark("build_vs");
     rmark("build_vs");
     let retired = records
