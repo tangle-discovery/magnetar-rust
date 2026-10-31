@@ -1,0 +1,33 @@
+{
+  "status": "running; incomplete; no lifetime wait4 yet; native proof verification pending",
+  "completed_stage_prefix": [
+    {
+      "stage": "guest_exec",
+      "wall_s_external": 0.26392558589577675,
+      "cpu_s_sampled_delta": 0.17,
+      "rss_kib_sampled_peak": 140548,
+      "cpu_per_wall_sampled": 0.644120953347556
+    },
+    {
+      "stage": "build_vs",
+      "wall_s_external": 25.97598510235548,
+      "cpu_s_sampled_delta": 22.459999999999997,
+      "rss_kib_sampled_peak": 750684,
+      "cpu_per_wall_sampled": 0.8646447829215664
+    },
+    {
+      "stage": "prepare_pcs",
+      "wall_s_external": 124.21145528182387,
+      "cpu_s_sampled_delta": 195.58,
+      "rss_kib_sampled_peak": 6846796,
+      "cpu_per_wall_sampled": 1.5745729695884148
+    }
+  ],
+  "latest_sample": {
+    "wall_s": 347.5171334557235,
+    "cpu_s": 701.51,
+    "rss_kib": 2853492,
+    "hwm_kib_cumulative": 6846236,
+    "threads": 9
+  }
+}

@@ -51,6 +51,21 @@ result={'lifetime_wait4':final,'stages':rows,'sample_count':len(samples),
  'CPU tick resolution from meta.json; stage deltas are sampled boundary estimates.',
  'Thread count is extant threads, not active cores. CPU/wall is achieved process parallelism.',
  'C3 and mspartan timers are independent; printed deltas must not be indiscriminately summed.']}
+segments=[]; start=0.0; cpu_start=0.0
+for i,e in enumerate(marks):
+    stop=e['wall_s']; end=e.get('snapshot'); label=e['label']
+    owner=label if label in top or label.startswith('v_') else next((x['label'] for x in marks[i+1:] if x['label'] in top or x['label'].startswith('v_')),'unattributed')
+    ss=[s for s in samples if start<=s['wall_s']<=stop]
+    if end: ss.append(end)
+    cpu_end=end['cpu_s'] if end else None
+    cpu=None if cpu_end is None or cpu_start is None else cpu_end-cpu_start
+    segments.append({'end_marker':label,'owner':owner,'start_s':start,'end_s':stop,'wall_s_external':stop-start,
+      'cpu_s_sampled_delta':cpu,'cpu_per_wall_sampled':None if cpu is None else cpu/(stop-start),
+      'rss_kib_sampled_peak':max((s['rss_kib'] for s in ss),default=None),
+      'threads_sampled_peak':max((s['threads'] for s in ss),default=None),
+      'reported_interval_s_independent_timer':e['reported_interval_s']})
+    start=stop;cpu_start=cpu_end
+result['substage_segments']=segments
 (A/'stage-summary.json').write_text(json.dumps(result,indent=2)+'\n')
 lines=['stage\twall_s_external\tcpu_s_sampled\tcpu_per_wall\trss_kib_sampled_peak\tthreads_sampled_peak']
 for r in rows: lines.append('\t'.join(str(r.get(k)) for k in ['stage','wall_s_external','cpu_s_sampled_delta','cpu_per_wall_sampled','rss_kib_sampled_peak','threads_sampled_peak']))

@@ -1,0 +1,64 @@
+{
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "gates": [
+    [
+      "env",
+      "GUEST_ELF=$PWD/guests/fibonacci.elf",
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "$PWD/work/prover-rate/profile/artifacts/current-binding",
+      "--seed",
+      "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2"
+    ]
+  ],
+  "diagnostic_compile_template": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=target/release/deps",
+    "--extern",
+    "mprove=target/release/libmprove.rlib",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "--extern",
+    "marith=target/release/libmarith.rlib",
+    "work/prover-rate/profile/trace-geometry.rs",
+    "-o",
+    "work/prover-rate/profile/artifacts/trace-geometry-v2"
+  ],
+  "trace_command": [
+    "work/prover-rate/profile/artifacts/trace-geometry-v2",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "work/prover-rate/profile/artifacts/input.bin"
+  ],
+  "profile": [
+    "bash",
+    "work/prover-rate/profile/run-profile.sh"
+  ],
+  "summary": [
+    "python3",
+    "work/prover-rate/profile/summarize.py"
+  ],
+  "controls": [
+    "python3",
+    "work/prover-rate/profile/check-packet.py",
+    "--canaries"
+  ],
+  "notes": "Templates containing$PWD are shell notation; exact native measured argv appear in per-process meta.json. Environment: prepend /opt/cache/cargo/bin to PATH; unsetRUSTC_WRAPPER (absent sccache). Rust1.90.0."
+}

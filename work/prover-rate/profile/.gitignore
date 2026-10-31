@@ -1,0 +1,7 @@
+__pycache__/
+artifacts/rustup-init.sh
+artifacts/trace-geometry
+artifacts/trace-geometry-v2
+artifacts/proof-work
+artifacts/tape-support
+artifacts/current-binding/check-binding
