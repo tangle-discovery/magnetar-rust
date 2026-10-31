@@ -1,0 +1,90 @@
+{
+  "kind": "evidence",
+  "tested_source": "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d",
+  "prefix_c3": "d311d445a48eaeff29d26520b190848a7e134edd",
+  "prefix_state_sha256": "29fdaa70b073e4d5e94b467af66a037c9d33fbf422677ca473ddbc13babd53a8",
+  "cases": {
+    "base": {
+      "frames": 6,
+      "draws": 7,
+      "trace_sha256": "ebb1758ff0a959487e605a2d1ea9f85734f971188557b575250678964d7c81b0",
+      "final_state": "87071e10cb048cfe55c8a9168dfee39e53094ad1559d97982c56c8d0de23a3b7"
+    },
+    "compact-scheduled": {
+      "frames": 3,
+      "draws": 3,
+      "trace_sha256": "82736bf23bc4b1a463b9138212322100d1c6bb5bdefa004d68d3d6690ded998f",
+      "final_state": "d4e001bd96affcee2961a59d785653527609454f4a36d26fbf950015d33dbf8c"
+    },
+    "compact": {
+      "frames": 3,
+      "draws": 3,
+      "trace_sha256": "ca14fa3e52a8ad1e9c6aa24882b46b0d7c66fe94cde7bb3b84b62ed94da90a19",
+      "final_state": "c21c995077c00f52f41c7cddc80a7bffedb7007f97dec9e985f773258c3702a1"
+    },
+    "generic": {
+      "frames": 3,
+      "draws": 3,
+      "trace_sha256": "ca14fa3e52a8ad1e9c6aa24882b46b0d7c66fe94cde7bb3b84b62ed94da90a19",
+      "final_state": "c21c995077c00f52f41c7cddc80a7bffedb7007f97dec9e985f773258c3702a1"
+    },
+    "simd-0": {
+      "frames": 6,
+      "draws": 7,
+      "trace_sha256": "d2134eda84518c6dd5d1ca3160fe0b2ec1e7ec4acf8c091143f3fa89f509f214",
+      "final_state": "271b2ea68787b7f1a4951f6025fb72810b547f2358bf316984a327e50b5cd4bf"
+    },
+    "simd-1": {
+      "frames": 7,
+      "draws": 9,
+      "trace_sha256": "428281678300472617b8b552c04a345415394e4439eace4fbaeadab17a632736",
+      "final_state": "fa132164aa6f6e7dd3e8e73c333c2adc0d7be527956b6fa204d1012ed983d915"
+    },
+    "simd-2": {
+      "frames": 8,
+      "draws": 11,
+      "trace_sha256": "7f676568bdb3569d5097b72f0925fa8b4fb047f21571e1e2f8d3495edfba5aee",
+      "final_state": "59d6691d3bd4c8f700575e124775f42842ee78e4cd64144fb8d56e67dc5f8e2d"
+    },
+    "virtual-0-false": {
+      "frames": 8,
+      "draws": 16,
+      "trace_sha256": "a5c5f4e059b2fa803f45d7e949ffa3f3ef51eb737021f8934c0c3c0937c9be70",
+      "final_state": "b160758d4a2fd9f927bf6bd05c1dc9826d6609d02a04e0efa294fdd2c6677b54"
+    },
+    "virtual-0-true": {
+      "frames": 8,
+      "draws": 16,
+      "trace_sha256": "a5c5f4e059b2fa803f45d7e949ffa3f3ef51eb737021f8934c0c3c0937c9be70",
+      "final_state": "b160758d4a2fd9f927bf6bd05c1dc9826d6609d02a04e0efa294fdd2c6677b54"
+    },
+    "virtual-1-false": {
+      "frames": 10,
+      "draws": 19,
+      "trace_sha256": "10eb3b9778b76fea63c0d1f5bef131a700de6fda343ef58f2d1f5bedd5b71cfc",
+      "final_state": "13a80c130057546c1a694def5597092f36135fa328d0f046fe46f3e11046501d"
+    },
+    "virtual-1-true": {
+      "frames": 10,
+      "draws": 19,
+      "trace_sha256": "10eb3b9778b76fea63c0d1f5bef131a700de6fda343ef58f2d1f5bedd5b71cfc",
+      "final_state": "13a80c130057546c1a694def5597092f36135fa328d0f046fe46f3e11046501d"
+    },
+    "virtual-2-false": {
+      "frames": 12,
+      "draws": 22,
+      "trace_sha256": "c1c69feef8c897ff955cd601f643573ecebe1001d7841dd8680d13074027972c",
+      "final_state": "11dfdebcedb10a0e2484405edf69cc41ba95d85b4e655de8a3166576977eca44"
+    },
+    "virtual-2-true": {
+      "frames": 12,
+      "draws": 22,
+      "trace_sha256": "c1c69feef8c897ff955cd601f643573ecebe1001d7841dd8680d13074027972c",
+      "final_state": "11dfdebcedb10a0e2484405edf69cc41ba95d85b4e655de8a3166576977eca44"
+    }
+  },
+  "calibration_rejects": 21530,
+  "frames": 96,
+  "challenge_recomputations": 157,
+  "limits": "Shares production field arithmetic; separate Python hashlib SHA256/frame oracle. Toy relations and fixed precommitted cm_G fixture; no C3 CLI integration verdict."
+}

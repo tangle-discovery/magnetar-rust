@@ -1,0 +1,291 @@
+[
+  {
+    "tag": "vm-prove",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/independent-bin",
+      "vm-prove",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 0,
+    "cold_ms": 393.721282,
+    "cpu_ms": 215.023,
+    "landlock": false
+  },
+  {
+    "tag": "vm-honest-0",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 0,
+    "cold_ms": 29.570472,
+    "cpu_ms": 19.121000000000002,
+    "landlock": true
+  },
+  {
+    "tag": "vm-honest-1",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 0,
+    "cold_ms": 34.305873,
+    "cpu_ms": 19.68299999999997,
+    "landlock": true
+  },
+  {
+    "tag": "vm-honest-2",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 0,
+    "cold_ms": 41.823699,
+    "cpu_ms": 19.631,
+    "landlock": true
+  },
+  {
+    "tag": "vm-adaptive",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "adaptive.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 28.920606,
+    "cpu_ms": 16.155000000000022,
+    "landlock": true
+  },
+  {
+    "tag": "vm-wrong-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "wrong-output",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 31.132849,
+    "cpu_ms": 16.592000000000017,
+    "landlock": true
+  },
+  {
+    "tag": "vm-wrong-input",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "wrong-input",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 21.446713,
+    "cpu_ms": 15.901999999999973,
+    "landlock": true
+  },
+  {
+    "tag": "vm-cross-program",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "cross-program",
+      "honest.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 21.288444,
+    "cpu_ms": 15.579999999999982,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-0.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-0.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 5.483686,
+    "cpu_ms": 3.952000000000011,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-1.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-1.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 5.421725,
+    "cpu_ms": 3.939000000000005,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-2.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-2.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 31.480891,
+    "cpu_ms": 15.830000000000018,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-3.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-3.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 27.910298,
+    "cpu_ms": 15.883999999999968,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-4.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-4.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 37.667116,
+    "cpu_ms": 16.040000000000028,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-5.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-5.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 31.434552,
+    "cpu_ms": 18.914000000000016,
+    "landlock": true
+  },
+  {
+    "tag": "vm-flip-6.bin",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "flip-6.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 2,
+    "cold_ms": 31.449946,
+    "cpu_ms": 18.329999999999956,
+    "landlock": true
+  },
+  {
+    "tag": "vm-warm",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail/audit-bin",
+      "vm-verify",
+      "honest",
+      "honest.bin",
+      "warm"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/vm-jail",
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "returncode": 0,
+    "cold_ms": 86.721681,
+    "cpu_ms": 62.89299999999998,
+    "landlock": true
+  }
+]

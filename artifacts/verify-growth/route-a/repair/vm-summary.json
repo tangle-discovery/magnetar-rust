@@ -1,0 +1,92 @@
+{
+  "kind": "evidence",
+  "source": "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d",
+  "prefix_source": "d311d445a48eaeff29d26520b190848a7e134edd",
+  "protocol3_source": "d311d445a48eaeff29d26520b190848a7e134edd",
+  "T": 128,
+  "retired": 123,
+  "proof_bytes": 8356,
+  "input_sha256": "fe337eb6722ea0be7d1902e51f43d401251f1867c6fd40fa60c319ab9ec6f242",
+  "cold_ms": 34.305873,
+  "cpu_ms": 19.631,
+  "warm_ms": 2.5324355,
+  "warm_samples_ms": [
+    2.548624,
+    2.390295,
+    3.690146,
+    2.560969,
+    2.516247,
+    2.369786
+  ],
+  "rejects": 11,
+  "mutations": [
+    {
+      "index": 0,
+      "sha256": "7311d965581d445f9610140902c72e3f766d762a7193532af19912489576488b"
+    },
+    {
+      "index": 4,
+      "sha256": "980eeea8bb7a30838548a72063f980e28fccc6ff577bb4e447ab20afd0711522"
+    },
+    {
+      "index": 16,
+      "sha256": "0cb0def62c025fea8cdca54c9c85281829af7231f4b65fd264ee00c3281296e5"
+    },
+    {
+      "index": 2785,
+      "sha256": "d88615e38a0bde24a33353a2121ac4b0462fe146a25fbe8675ee40dec493680d"
+    },
+    {
+      "index": 4178,
+      "sha256": "8f0afc8ee1739836aeb6879d0bf3cd23bd21de5db79e381b50d338ebccb101fd"
+    },
+    {
+      "index": 8323,
+      "sha256": "86b1fd1bc1fb9ea40084bcd8094d01298d4b39b9b43d9344bf2999edacb92b83"
+    },
+    {
+      "index": 8355,
+      "sha256": "79b5788173cc6b733cbeed9403b913a90f9557dfc6b9a48077e5e75b020de3ab"
+    }
+  ],
+  "landlock_abi": 4,
+  "hashes": {
+    "honest.bin": {
+      "sha256": "bff9735727c62b5c2eb168ba15f6ebaa725c9182c71f7c8d648bfc1aacfbb24f",
+      "bytes": 8356
+    },
+    "adaptive.bin": {
+      "sha256": "2cc473aa5bf7a2713fbcbe7f904f384b7215aec06984e57fd539ba484c09f54f",
+      "bytes": 8356
+    },
+    "vk.bin": {
+      "sha256": "eca93fc115c6983286e6d477e4ebca337ad94fd917d640efc59406b80500caa7",
+      "bytes": 155
+    },
+    "input.bin": {
+      "sha256": "fe337eb6722ea0be7d1902e51f43d401251f1867c6fd40fa60c319ab9ec6f242",
+      "bytes": 32
+    },
+    "output.bin": {
+      "sha256": "c0d151d5b2f86b739c1e1b1c072785c8791fd4c51d6a93ed5d4cc4e525c3b1c8",
+      "bytes": 8
+    },
+    "cm-g.bin": {
+      "sha256": "4b80290f1d4d74e661a0ea719372cba50562116c980eda7f250ae4115017c641",
+      "bytes": 32
+    },
+    "header.bin": {
+      "sha256": "a656e0c5ac6e339886bdb13e64399fd3249ee1dfae3552a0794a0c873d0f9e1d",
+      "bytes": 8
+    },
+    "challenge.txt": {
+      "sha256": "f441e73dc3211fdb9d19e0cad60e6ba35f935cb05b2ad0a57addbbf5b99d6413",
+      "bytes": 64
+    }
+  },
+  "program_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "other_program_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+  "binary_sha256": "c218552c99ee4a9d1d86e0d7d0cf1295ba4aef5fc483928d985fb08c8536d2c7",
+  "scope": "VS stage ONLY, using exact extracted NEW complete prefix and fixed supplied precommitment cm_G/ROM/RAM roots. Roots are not opened at this boundary. No full C3 CLI acceptance, PCS, continuity-helper, or security theorem verdict. Cross-program probe substitutes exact other ELF hash in VK; no other-program preprocessing claimed.",
+  "timing": "cold includes native process startup, Landlock, key/proof IO and relation reconstruction; CPU child user+system. warm includes only repeated virtual_spartan_verify after parsing/relation/prefix, excludes C3/PCS and public relation reconstruction. Cache state/load uncontrolled."
+}

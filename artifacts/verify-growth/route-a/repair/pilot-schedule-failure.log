@@ -1,0 +1,16 @@
+BASE_FRESH_ADAPTIVE round=0 current_r=d033030520306fbab12cc6a4f1def36f4aed106ef295780fe6cb8419003730a8 reject=Some(RoundSumMismatch)
+BASE_FRESH_ADAPTIVE round=1 current_r=60d99589ce135fb015a1e2278a1064b5dd82a1950cf31486f5e87c5635de4584 reject=Some(OuterTerminalMismatch)
+BASE_OLD_MODE_D_ACCEPT
+SIMD_FRESH_HONEST_ACCEPT s=0 adaptive_reject=2
+SIMD_FRESH_HONEST_ACCEPT s=1 adaptive_reject=3
+SIMD_FRESH_HONEST_ACCEPT s=2 adaptive_reject=4
+VS_FRESH_HONEST_ACCEPT s=0 sparse=false adaptive_reject=4
+VS_FRESH_HONEST_ACCEPT s=1 sparse=false adaptive_reject=6
+VS_FRESH_HONEST_ACCEPT s=2 sparse=false adaptive_reject=8
+VS_FRESH_HONEST_ACCEPT s=0 sparse=true adaptive_reject=4
+VS_FRESH_HONEST_ACCEPT s=1 sparse=true adaptive_reject=6
+VS_FRESH_HONEST_ACCEPT s=2 sparse=true adaptive_reject=8
+
+thread 'main' (1680) panicked at /home/agent/workspace/repo/artifacts/verify-growth/route-a/repair/independent.rs:71:346:
+called `Result::unwrap()` on an `Err` value: DegreeTooHigh
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

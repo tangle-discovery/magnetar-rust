@@ -1,0 +1,2 @@
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d | fe337eb6722ea0be7d1902e51f43d401251f1867c6fd40fa60c319ab9ec6f242 | 128 | 123 | 8356 (VS-only) | 34.305873 | 19.631000 | 2.532436 | 11/11 VS-boundary

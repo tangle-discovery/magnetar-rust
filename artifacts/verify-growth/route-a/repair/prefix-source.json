@@ -1,0 +1,34 @@
+{
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/c3.rs": {
+    "sha256": "18e26ea6abd3b46a95ccafc0df7ada59dae228eb48a62a061f70116259c05df6",
+    "bytes": 86215
+  },
+  "d24bb0db9f216f69fe938f405ab10a2a86ce22cf:crates/mprove/src/pcs.rs": {
+    "sha256": "5e503bbe232dc9228edadb770afcd42e64fe12bdf696a05f24eb3a9b07b8a4aa",
+    "bytes": 61193
+  },
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/wire.rs": {
+    "sha256": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
+    "bytes": 15786
+  },
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/protocol3.rs": {
+    "sha256": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+    "bytes": 40554
+  },
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/memstages.rs": {
+    "sha256": "4f499fc69c945ebbf0e4ca6a9a25737f68a4478ee818532a55e2e39f6dc63cdb",
+    "bytes": 162661
+  },
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/memwire.rs": {
+    "sha256": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+    "bytes": 88340
+  },
+  "d311d445a48eaeff29d26520b190848a7e134edd:crates/mprove/src/ledger.rs": {
+    "sha256": "1abbe6e165d36a6474efcb2a7637a33ceecdb739310cc9db20789f00f9d72acd",
+    "bytes": 3820
+  },
+  "generated": {
+    "sha256": "e10056d617f1bef3f736554fdf5d653c6eb5c1fdceab69817b216c535f5e9956",
+    "scope": "Exact extracted prefix, geometry, wire and key gate; no mprove full C3 integration. PCS geometry/union function from independent PCS repair."
+  }
+}
