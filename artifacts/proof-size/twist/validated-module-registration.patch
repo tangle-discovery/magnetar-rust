@@ -1,0 +1,10 @@
+diff --git a/crates/mprove/src/lib.rs b/crates/mprove/src/lib.rs
+index 41688c9..b07c230 100644
+--- a/crates/mprove/src/lib.rs
++++ b/crates/mprove/src/lib.rs
+@@ -60,3 +60,5 @@ pub(crate) fn rayon_pool_init() {
+ 
+ pub mod memory256;
+ pub mod twist256;
++
++pub mod memwire_stages256;

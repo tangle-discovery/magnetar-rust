@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-10-31T20:33:13.495950+00:00",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "environment": "PATH=/nix/profile/bin:$PATH; RUSTC_WRAPPER unset",
+  "profile": {
+    "opt-level": 3,
+    "lto": "thin",
+    "codegen-units": 4,
+    "panic": "abort"
+  }
+}

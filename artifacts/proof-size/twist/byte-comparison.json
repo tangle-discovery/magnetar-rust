@@ -1,0 +1,70 @@
+{
+  "base_source": "948144a2d4f84455742c330318a9c770932569dc",
+  "protocol_source": "fedca909211c2687bf720b76199fb592c703651c",
+  "router_protocol_source": "c46288739eba31e773658f59a60c7f69105aa921",
+  "after_source_tree_sha256": "152f875e419637806a9c42016d8ccf8266185dbf6a1da731b2a2960f9d919136",
+  "after_tracked_delta_sha256": "31801ccea71b9f745197a3cc657e15d20c7a37552f0e348c17a8955d927633c2",
+  "workload": "fibonacci",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "cycles_requested": 4096,
+  "actual_log_t": 7,
+  "retired": 108,
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "before_bytes": 462812,
+  "after_bytes": 462812,
+  "delta_bytes": 0,
+  "before_sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223",
+  "after_sha256": "457f2826ceb21686e4e710a82d543a51eff08ca872d3e879ffe559c9ad29bfa0",
+  "payload_bytes": {
+    "virtual-spartan": {
+      "before": 8356,
+      "after": 8356
+    },
+    "twist-registers": {
+      "before": 48876,
+      "after": 48876
+    },
+    "twist-ram": {
+      "before": 74836,
+      "after": 74836
+    },
+    "tape": {
+      "before": 24856,
+      "after": 24856
+    },
+    "scan": {
+      "before": 22500,
+      "after": 22500
+    },
+    "state": {
+      "before": 2260,
+      "after": 2260
+    },
+    "router-shift": {
+      "before": 5388,
+      "after": 5388
+    },
+    "router-store": {
+      "before": 4312,
+      "after": 4312
+    },
+    "shout": {
+      "before": 9796,
+      "after": 9796
+    },
+    "mosaic-rom-ram0": {
+      "before": 261576,
+      "after": 261576
+    }
+  },
+  "gates": {
+    "release_build": 0,
+    "protocol_selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "live_selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "targeted_protocol_pcs_tests": 4,
+    "native_modified_proofs": 27,
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "live_inherited_c3_regressions": 25
+  },
+  "scope": "Detached validation only; actual128 rows/108 retired on4096 requested cycles. Root integration/release and whole-system bound remain open; security_bits0 unchanged."
+}

@@ -1,0 +1,113 @@
+{
+  "sandbox": "sandbox-c620320e738b",
+  "validation_source_tree_sha256": "152f875e419637806a9c42016d8ccf8266185dbf6a1da731b2a2960f9d919136",
+  "env": {
+    "PATH_prefix": "/opt/cache/cargo/bin",
+    "RUSTC_WRAPPER": "",
+    "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+  },
+  "checks": [
+    {
+      "name": "release-build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "log": "live-validation-build.log",
+      "log_sha256": "b19d7e84578e409a6962bdc65a3502fff0c3bfdf64c80978d2c1b00821816e47",
+      "decisive_stdout_or_log": "Finished `release` profile"
+    },
+    {
+      "name": "selfcheck",
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "log": "live-selfcheck.log",
+      "log_sha256": "683623955772d38f2b317367263df5153dd75d63b1556cf700cf769bf6023862",
+      "decisive_stdout_or_log": "PASS=14 FAIL=0 SKIP=0"
+    },
+    {
+      "name": "current-binding",
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "../repo/artifacts/proof-size/twist/live-current-binding",
+        "--seed",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit": 0,
+      "log": "live-current-binding.log",
+      "log_sha256": "e629455fa2a2a666e592929ef9ea3a0cc7c8e57ef2134e8c5284ba313cc18fef",
+      "decisive_stdout_or_log": "NATIVE_CURRENT_BINDING_PASS"
+    },
+    {
+      "name": "native-high-limb",
+      "argv": [
+        "python3",
+        "artifacts/proof-size/twist/native_controls.py",
+        "--repo",
+        "../twist-validation",
+        "--native-dir",
+        "artifacts/proof-size/twist/after/native",
+        "--out",
+        "artifacts/proof-size/twist/after/controls"
+      ],
+      "exit": 0,
+      "log": "live-controls.log",
+      "log_sha256": "4c9e44cd503fbb3e30b581e9ee5006afa7a7e3116e892f1f5f240d3caea9e771",
+      "decisive_stdout_or_log": "TWIST_NATIVE_CONTROLS_PASS honest=1 rejected=27"
+    },
+    {
+      "name": "inherited-c3",
+      "argv": [
+        "target/release/deps/mprove-c2160d761fe9a1ba",
+        "c3::tests",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "live-c3-regressions.log",
+      "log_sha256": "b7812ef31224953f3f2873857cd9ba6a90e46143b87d9b458d9a52975819915b",
+      "decisive_stdout_or_log": "25 passed; 0 failed"
+    },
+    {
+      "name": "protocol-and-pcs",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "twist256::tests"
+      ],
+      "exit": 0,
+      "log": "pcs-controls.log",
+      "log_sha256": "e511ac11ae7ba197f2bada589ea6257634c6b8d9838ccc0cf6e4fdf2cc7dbdfd",
+      "decisive_stdout_or_log": "4 passed; 0 failed"
+    },
+    {
+      "name": "source-reconstruction",
+      "argv": [
+        "python3",
+        "artifacts/proof-size/twist/reconstruct_validation.py",
+        "--repo",
+        ".",
+        "--out",
+        "../twist-reconstructed"
+      ],
+      "exit": 0,
+      "log": "reconstruct.log",
+      "log_sha256": "a53b84b8357d2654bf450abbd536f0722c0046c0052167585a33b6184af932fe",
+      "decisive_stdout_or_log": "TWIST_VALIDATION_SOURCE_MATCH"
+    }
+  ]
+}

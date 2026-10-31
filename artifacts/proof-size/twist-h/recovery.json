@@ -1,0 +1,7 @@
+{
+  "base": "1333707c60f2945f98d866f9796f44e921814423",
+  "inherited_ref": "refs/disco/magnetar-rust-sandbox-20261031g/sandbox-c620320e738b",
+  "inherited_commit": "11b40a3b6336835516f4f4cbb155e0df77fd99e5",
+  "inherited_validation": "152f875e419637806a9c42016d8ccf8266185dbf6a1da731b2a2960f9d919136",
+  "strategy": "selective file recovery; C3 remains root-owned; no cherry-pick of historical deletions"
+}
