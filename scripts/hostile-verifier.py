@@ -71,13 +71,15 @@ class Probe:
     def save(self):
         (self.out / "receipt.json").write_text(json.dumps(self.receipt, indent=2) + "\n")
 
-    def run(self, name, argv, expect=None, timeout=180, memory_mib=None):
+    def run(self, name, argv, expect=None, timeout=180, memory_mib=None, preexec_setup=None):
         argv = [str(a) for a in argv]
         def limits():
             resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
             if memory_mib:
                 bound = memory_mib * 1024 * 1024
                 resource.setrlimit(resource.RLIMIT_AS, (bound, bound))
+            if preexec_setup:
+                preexec_setup()
         start = time.monotonic()
         pressure_before = Path("/proc/pressure/cpu").read_text()
         with (self.out / (name + ".log")).open("wb") as log:
