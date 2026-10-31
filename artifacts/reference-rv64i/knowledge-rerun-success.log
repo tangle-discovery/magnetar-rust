@@ -1,0 +1,10 @@
+RUN /home/agent/workspace/repo/artifacts/reference-rv64i/tools/knowledge-store/rv64i-reproduction-8ab7kn0g/artifacts/reference-rv64i/provision.py
+LOCAL_QEMU_READY
+RUN /home/agent/workspace/repo/artifacts/reference-rv64i/tools/knowledge-store/rv64i-reproduction-8ab7kn0g/artifacts/reference-rv64i/compare.py
+RV64I_REFERENCE 105/105 PASS; 0 failures
+RUN /home/agent/workspace/repo/artifacts/reference-rv64i/tools/knowledge-store/rv64i-reproduction-8ab7kn0g/artifacts/reference-rv64i/semantics.py
+RV64I_SEMANTICS 385/385 PASS; 0 failures
+RUN /home/agent/workspace/repo/artifacts/reference-rv64i/tools/knowledge-store/rv64i-reproduction-8ab7kn0g/artifacts/reference-rv64i/audit.py
+RV64I_AUDIT 105/105 guests; 385/385 semantics; 6/6 canaries rejected
+REPRODUCTION_DIRECTORY /home/agent/workspace/repo/artifacts/reference-rv64i/tools/knowledge-store/rv64i-reproduction-8ab7kn0g
+RV64I_SETTLED 15 guests / 105 rows; 55 generated / 385 rows; 6 canaries
