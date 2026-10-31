@@ -13,13 +13,25 @@ fn main() {
     let p = mprove::c3::prove_c3(&prog, &input, budget).expect("prove");
     let wire = mprove::c3::c3_to_bytes(&p);
     let total = wire.len();
-    let vs = p.vs_section.len();
-    let tape = p.tape_section.len();
-    let shout = p.shout_section.len();
-    let mos = p.mosaic_section.len();
-    let head = total - vs - tape - shout - mos;
+    let sections = [
+        ("vs", p.vs_section.len()),
+        ("registers", p.regs_section.len()),
+        ("ram", p.ram_section.len()),
+        ("tape", p.tape_section.len()),
+        ("scan", p.scan_section.len()),
+        ("state", p.state_section.len()),
+        ("shift", p.shift_section.len()),
+        ("store", p.store_section.len()),
+        ("shout", p.shout_section.len()),
+        ("mosaic", p.mosaic_section.len()),
+    ];
+    let payload_bytes: usize = sections.iter().map(|(_, size)| size).sum();
+    assert_eq!(total, 16 + 4 * sections.len() + payload_bytes);
     println!(
-        "sections\t{}\tlog2_T={}\ttotal={}\theader={}\tvs={}\ttape={}\tshout={}\tmosaic={}",
-        path, p.log2_t, total, head, vs, tape, shout, mos
+        "sections\t{}\tlog2_T={}\ttotal={}\theader=16\tsection_frames={}",
+        path, p.log2_t, total, 4 * sections.len()
     );
+    for (name, size) in sections {
+        println!("section\t{name}\tbytes={size}");
+    }
 }
