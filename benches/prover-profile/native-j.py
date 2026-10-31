@@ -60,7 +60,7 @@ def main():
             "inputs": [digest(p) for p in a.identity],
             "tick_hz": os.sysconf("SC_CLK_TCK"), "sample_period_s": 0.02,
             "affinity": sorted(os.sched_getaffinity(0)),
-            "env": {k: os.environ.get(k) for k in ["RAYON_NUM_THREADS", "MAGNETAR_TIMING", "MAGNETAR_RSS", "MAGNETAR_MMAP_KIB", "RUSTFLAGS", "CARGO_BUILD_RUSTFLAGS", "RUSTC_WRAPPER"]},
+            "env": {k: os.environ.get(k) for k in ["RAYON_NUM_THREADS", "MAGNETAR_THREADS", "MAGNETAR_TIMING", "MAGNETAR_RSS", "MAGNETAR_PROFILE_J", "MAGNETAR_MMAP_KIB", "CARGO_TARGET_DIR", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER"]},
             "cpuinfo": read("/proc/cpuinfo"),
             "cgroup": {p: read("/sys/fs/cgroup/" + p) for p in ["cpu.max", "cpu.stat", "memory.max", "memory.current", "memory.events", "cpuset.cpus.effective"]},
             "scope": "unsafe-baseline diagnostics; no full-system soundness conclusion"}

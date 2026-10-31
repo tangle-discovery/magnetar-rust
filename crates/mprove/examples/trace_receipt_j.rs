@@ -34,6 +34,25 @@ fn run() -> Result<(), String> {
         records.iter().filter(|r| r.halted).count(), retired,
         first_halt as f64 / records.len() as f64, exp.a_rom,
         std::mem::size_of::<mvm::micro::StepRecord>(), output_hex);
+    let log_t = records.len().trailing_zeros();
+    let (dual, _, w_vars) = mprove::protocol3::build_dual_relation(exp.a_rom, log_t)?;
+    for (name, rel) in [("binary", &dual.bin), ("field", &dual.fld)] {
+        println!("REL {name} log_q={} log_m={} w_vars={} x_vars={} nnz_a={} nnz_b={} nnz_c={}",
+            rel.log_q, rel.base.log_m, rel.base.w_vars, rel.base.x_vars,
+            rel.base.a.entries.len(), rel.base.b.entries.len(), rel.base.c.entries.len());
+    }
+    println!("WITNESS rows={} columns={} bits={}", records.len(), w_vars,
+        records.len() as u128 * w_vars as u128);
+    let extras = mprove::c3::stage_extra_lens(log_t,
+        output.len().max(1).next_power_of_two().trailing_zeros(), exp.a_rom);
+    let (ml, codes, l) = mprove::pcs::mosaic_layout_for(exp.a_rom, log_t, &extras)?;
+    let total_component_bits: u128 = (0..ml.n_components()).map(|i| 1u128 << ml.log_len(i)).sum();
+    println!("MOSAIC log_bits={} bits={} packed_f128={} components={} component_bits={} params={:?}",
+        l, 1u128 << l, 1u128 << (l - mpcs::ringswitch::PACK_VARS), ml.n_components(),
+        total_component_bits, mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32));
+    for (i, code) in codes.iter().enumerate() {
+        println!("COMPONENT index={i} code={code} log_bits={}", ml.log_len(i));
+    }
     if records.len() != budget as usize || first_halt <= records.len() / 2 {
         return Err("trace is not a full-length active target bucket".into());
     }
