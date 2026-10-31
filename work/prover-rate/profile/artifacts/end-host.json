@@ -1,0 +1,12 @@
+{
+  "utc": "2026-10-31T18:06:08Z",
+  "hostname": "660f150e0f54",
+  "quotas": {
+    "cpu.max": "800000 100000\n",
+    "cpu.stat": "usage_usec 3380220458\nuser_usec 3232923146\nsystem_usec 147297311\ncore_sched.force_idle_usec 0\nnr_periods 22026\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "cpuset.cpus.effective": "0-11\n",
+    "memory.max": "17179869184\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "loadavg": "48.26 63.11 66.84 40/3521 26790\n"
+}

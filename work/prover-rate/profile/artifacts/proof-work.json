@@ -1,0 +1,14 @@
+{"log2_t":20,"retired":732652,"proof_bytes":914808,"stages":{
+"prove_vs":{"section_bytes":11788,"outer_rounds_per_relation":[33,33],"inner_rounds":13,"segment_values":48},
+"twist_regs":{"section_bytes":96560,"sumchecks":21,"sumcheck_rounds":492,"round_coefficients":2034,"protocol_message_fields":2420},
+"twist_ram":{"section_bytes":118204,"sumchecks":18,"sumcheck_rounds":576,"round_coefficients":2450,"protocol_message_fields":2978},
+"scan":{"section_bytes":43820,"sumchecks":10,"sumcheck_rounds":208,"round_coefficients":782,"protocol_message_fields":1074},
+"tape":{"section_bytes":40300,"sumchecks":9,"rounds_per_sumcheck":[25, 30, 32, 30, 33, 29, 33, 29, 26],"sumcheck_rounds":267},
+"state":{"section_bytes":4340,"state_rounds":20,"continuity_rounds":20,"state_column_values":33},
+"shift":{"section_bytes":7936,"sumcheck_rounds":41},
+"store":{"section_bytes":8524,"sumcheck_rounds":32},
+"shout":{"section_bytes":17128,"sumchecks":6,"rounds_per_sumcheck":[26, 26, 23, 26, 28, 14],"sumcheck_rounds":143},
+"pcs":{"combined_openings_section_bytes":566152,"section_bytes":517548,"mosaic_components":59,"G_logical_bits":8589934592,"G_packed_bytes":1073741824,"batch_rounds":33,"ringswitch_rounds":25,"ligerito_rounds":20,"opened_rows_per_level":[149, 149],"params_dims":[[20, 6], [15, 5]],"queries":149,"log_inv_rate":3},
+"rom_open":{"opening_bytes":29196,"batch_rounds":14,"ringswitch_rounds":6,"ligerito_rounds":1},
+"ram0_open":{"opening_bytes":19404,"batch_rounds":13,"ringswitch_rounds":5,"ligerito_rounds":0}
+}}

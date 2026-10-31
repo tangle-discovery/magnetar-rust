@@ -1,0 +1,5 @@
+SOURCE_BINARY_PROVENANCE_BOUND
+{"exit_code": 0, "elapsed_s": 0.09643897786736488, "cpu_user_s": 0.012451, "cpu_system_s": 0.013408, "cpu_s": 0.025859, "rss_kib_lifetime_peak": 15616, "minor_faults": 2721, "major_faults": 0, "voluntary_switches": 79, "involuntary_switches": 43, "sampler_cpu_s": 0.08249039}
+{"exit_code": 0, "elapsed_s": 1723.6904864795506, "cpu_user_s": 2710.012296, "cpu_system_s": 43.398923, "cpu_s": 2753.411219, "rss_kib_lifetime_peak": 6846236, "minor_faults": 15786939, "major_faults": 0, "voluntary_switches": 30064, "involuntary_switches": 2242615, "sampler_cpu_s": 35.565798071}
+{"exit_code": 0, "elapsed_s": 0.1252397820353508, "cpu_user_s": 0.066817, "cpu_system_s": 0.014173, "cpu_s": 0.08099, "rss_kib_lifetime_peak": 17204, "minor_faults": 3994, "major_faults": 0, "voluntary_switches": 1, "involuntary_switches": 121, "sampler_cpu_s": 0.075032427}
+EXACT_E20_NATIVE_PROOF_VERIFIED
