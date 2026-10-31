@@ -1,0 +1,7 @@
+{
+  "pid": 15955,
+  "command": "/home/agent/workspace/repo/target/release/magnetar-prove --program /home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf --input /home/agent/workspace/repo/artifacts/proof-size/current-fib20/seed.bin --cycles 1048576 --proof /home/agent/workspace/repo/artifacts/proof-size/current-fib20/proof.bin --public /home/agent/workspace/repo/artifacts/proof-size/current-fib20/public.json ",
+  "time_utc": "2026-10-31T17:48:43Z",
+  "reason": "resource guard: actual cgroup memory.max16GiB; current RSS~6.5GiB plus inherited25b e20 peak>10GiB risks repeating known collision OOM. Stop only current diagnostic; preserve native baseline and25b run. Not a source/native correctness failure.",
+  "action": "SIGTERM to owned current-fib20 diagnostic prove"
+}

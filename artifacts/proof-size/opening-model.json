@@ -1,0 +1,283 @@
+{
+  "25b": {
+    "source": "15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "native_geometry": "GEOMETRY log_t=20 log_output=3 a_rom=6 cols_rom=190 log_ram_words=7 G_bits_log=34 packed_log=27 components=60",
+    "openings": {
+      "g": {
+        "log_bits": 34,
+        "bytes": 546508,
+        "parts": {
+          "commitment": 32,
+          "batch_point_value": 1120,
+          "length_fields": 12,
+          "batch_rounds": 3264,
+          "ring_switch": 10720,
+          "ligerito": 531360
+        },
+        "ligerito": {
+          "log_elements": 27,
+          "dims": [
+            [
+              21,
+              6
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              15,
+              3
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 21,
+              "nu": 6,
+              "queries": 149,
+              "row_bytes": 152576,
+              "path_bytes": 114432
+            },
+            {
+              "mu": 18,
+              "nu": 3,
+              "queries": 149,
+              "row_bytes": 38144,
+              "path_bytes": 100128
+            },
+            {
+              "mu": 15,
+              "nu": 3,
+              "queries": 149,
+              "row_bytes": 38144,
+              "path_bytes": 85824
+            }
+          ],
+          "parts": {
+            "roots": 64,
+            "rows": 228864,
+            "paths": 300384,
+            "rounds": 2016,
+            "terminal": 32
+          },
+          "bytes": 531360
+        }
+      },
+      "rom": {
+        "log_bits": 14,
+        "bytes": 29196,
+        "parts": {
+          "commitment": 0,
+          "batch_point_value": 480,
+          "length_fields": 12,
+          "batch_rounds": 1344,
+          "ring_switch": 8800,
+          "ligerito": 18560
+        },
+        "ligerito": {
+          "log_elements": 7,
+          "dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 1,
+              "nu": 6,
+              "queries": 16,
+              "row_bytes": 16384,
+              "path_bytes": 2048
+            }
+          ],
+          "parts": {
+            "roots": 0,
+            "rows": 16384,
+            "paths": 2048,
+            "rounds": 96,
+            "terminal": 32
+          },
+          "bytes": 18560
+        }
+      },
+      "ram0": {
+        "log_bits": 13,
+        "bytes": 19404,
+        "parts": {
+          "commitment": 0,
+          "batch_point_value": 448,
+          "length_fields": 12,
+          "batch_rounds": 1248,
+          "ring_switch": 8704,
+          "ligerito": 8992
+        },
+        "ligerito": {
+          "log_elements": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 0,
+              "nu": 6,
+              "queries": 8,
+              "row_bytes": 8192,
+              "path_bytes": 768
+            }
+          ],
+          "parts": {
+            "roots": 0,
+            "rows": 8192,
+            "paths": 768,
+            "rounds": 0,
+            "terminal": 32
+          },
+          "bytes": 8992
+        }
+      },
+      "rom_length_field": 4
+    },
+    "mosaic_bytes": 595112,
+    "scope": "source-linked geometry plus independent codec-length model; native saved e20 proof pending",
+    "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  },
+  "current": {
+    "source": "948144a2d4f84455742c330318a9c770932569dc",
+    "native_geometry": "GEOMETRY log_t=20 log_output=3 a_rom=6 cols_rom=226 log_ram_words=7 G_bits_log=33 packed_log=26 components=59",
+    "openings": {
+      "g": {
+        "log_bits": 33,
+        "bytes": 517548,
+        "parts": {
+          "commitment": 32,
+          "batch_point_value": 1088,
+          "length_fields": 12,
+          "batch_rounds": 3168,
+          "ring_switch": 10624,
+          "ligerito": 502624
+        },
+        "ligerito": {
+          "log_elements": 26,
+          "dims": [
+            [
+              20,
+              6
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 20,
+              "nu": 6,
+              "queries": 149,
+              "row_bytes": 152576,
+              "path_bytes": 109664
+            },
+            {
+              "mu": 15,
+              "nu": 5,
+              "queries": 149,
+              "row_bytes": 152576,
+              "path_bytes": 85824
+            }
+          ],
+          "parts": {
+            "roots": 32,
+            "rows": 305152,
+            "paths": 195488,
+            "rounds": 1920,
+            "terminal": 32
+          },
+          "bytes": 502624
+        }
+      },
+      "rom": {
+        "log_bits": 14,
+        "bytes": 29196,
+        "parts": {
+          "commitment": 0,
+          "batch_point_value": 480,
+          "length_fields": 12,
+          "batch_rounds": 1344,
+          "ring_switch": 8800,
+          "ligerito": 18560
+        },
+        "ligerito": {
+          "log_elements": 7,
+          "dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 1,
+              "nu": 6,
+              "queries": 16,
+              "row_bytes": 16384,
+              "path_bytes": 2048
+            }
+          ],
+          "parts": {
+            "roots": 0,
+            "rows": 16384,
+            "paths": 2048,
+            "rounds": 96,
+            "terminal": 32
+          },
+          "bytes": 18560
+        }
+      },
+      "ram0": {
+        "log_bits": 13,
+        "bytes": 19404,
+        "parts": {
+          "commitment": 0,
+          "batch_point_value": 448,
+          "length_fields": 12,
+          "batch_rounds": 1248,
+          "ring_switch": 8704,
+          "ligerito": 8992
+        },
+        "ligerito": {
+          "log_elements": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "levels": [
+            {
+              "mu": 0,
+              "nu": 6,
+              "queries": 8,
+              "row_bytes": 8192,
+              "path_bytes": 768
+            }
+          ],
+          "parts": {
+            "roots": 0,
+            "rows": 8192,
+            "paths": 768,
+            "rounds": 0,
+            "terminal": 32
+          },
+          "bytes": 8992
+        }
+      },
+      "rom_length_field": 4
+    },
+    "mosaic_bytes": 566152,
+    "scope": "source-linked geometry plus independent codec-length model; native saved e20 proof pending",
+    "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  }
+}
