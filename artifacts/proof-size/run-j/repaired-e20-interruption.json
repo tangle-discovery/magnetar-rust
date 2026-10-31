@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-10-31T23:36:45.773522+00:00",
+  "state": "STOPPED UNMEASURED: process absent after Runtime re-entry; no final proof or receipt",
+  "source_local_detached": "73222dc8671e2285969332b6231dfdff3e58a44c",
+  "reconstruct_from": [
+    "f816fb8 protocol tree",
+    "45a8a1b",
+    "416b854"
+  ],
+  "requested_cycles": 1048576,
+  "guest": "guests/scale/bin/fibonacci-scale.e20.elf",
+  "input_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "threads": 8,
+  "toolchain": "Rust1.90.0",
+  "helper": "artifacts/proof-size/run-j/measure-native-review.py",
+  "helper_sha256": "5428801b1b281ced5cc24c388b9592e85935f069501b617c19d5faabede8e1b3",
+  "out": "artifacts/proof-size/run-j/native-combined-e20",
+  "root_session_id": 63386,
+  "build": "PASS",
+  "composition_tests": "77 library+4 Twist+3 state/router,0 failures/ignored",
+  "selfcheck": "14/14,0 skips",
+  "small_native_proof_bytes": 457212,
+  "small_controls": "honest accepts,13 modifications reject",
+  "baseline_e20_bytes": 914808,
+  "latest_stage_log_tail": "[c3-timing]       guest_exec     start \n[c3-timing]         build_vs    10.080 s\n[c3-timing]      pcs:build_g    17.240 s\n[c3-timing]         pcs:pack     0.000 s\n[mpcs-timing]            enc:wave-geom wave=16x1 of 64 cols (per-col 256 MiB, per-leaf-thread 96 MiB)\n[mpcs-timing]         enc:stream-split     7.170 s (groups=16 extend=6371627us absorb=798278us)\n[c3-timing]       pcs:commit    10.720 s\n[c3-timing]      prepare_pcs     0.000 s\n[c3-timing]      vs:z_tables     start \n",
+  "termination_cause": "UNKNOWN; session/process lifecycle interruption suspected, no OOM claim",
+  "next_route": "root strict-budget source, managed durable process or admitted resumed worker"
+}
