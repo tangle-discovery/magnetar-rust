@@ -1,0 +1,388 @@
+[
+  {
+    "tag": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "rc": 0,
+    "wall_ms": 11.714292,
+    "cpu_ms": 11.331999999999999,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "preprocess-other",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/other-vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "rc": 0,
+    "wall_ms": 5.792452,
+    "cpu_ms": 5.534000000000001,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "rc": 0,
+    "wall_ms": 1027.51231,
+    "cpu_ms": 1024.0529999999999,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": false
+  },
+  {
+    "tag": "cold",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 0,
+    "wall_ms": 47.927561,
+    "cpu_ms": 46.73299999999991,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "warm",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 0,
+    "wall_ms": 128.648583,
+    "cpu_ms": 127.97100000000006,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1",
+      "MAGNETAR_VERIFY_REPEAT": "7"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "wrong-output.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 10.062735,
+    "cpu_ms": 9.465000000000057,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-cross-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "other-vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 2.488135,
+    "cpu_ms": 1.9420000000001103,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-input",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "wrong-input.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 8.233719,
+    "cpu_ms": 7.61400000000001,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-0",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 2.752282,
+    "cpu_ms": 2.1379999999999733,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-4",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 3.019468,
+    "cpu_ms": 2.3689999999998435,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-8",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 10.930634,
+    "cpu_ms": 10.242000000000084,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-12",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 11.735726,
+    "cpu_ms": 10.836000000000068,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-16",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 5.853536,
+    "cpu_ms": 5.152000000000045,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-119599",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 10.30832,
+    "cpu_ms": 9.541000000000022,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-239198",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 28.05112,
+    "cpu_ms": 27.112999999999943,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-358797",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 30.62684,
+    "cpu_ms": 29.76100000000015,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  },
+  {
+    "tag": "reject-byte-478395",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "flipped.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail",
+    "rc": 1,
+    "wall_ms": 35.552609,
+    "cpu_ms": 34.67199999999959,
+    "env": {
+      "MAGNETAR_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    },
+    "landlock": true
+  }
+]

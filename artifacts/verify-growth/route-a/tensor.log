@@ -1,0 +1,3 @@
+ROOT_PRODUCT_ENCODER_OK points=3556 mu=0..6 rates=1/4,1/8,1/16
+FOLD_IDENTITY_OK mu=0..7 reversal_canary_detected=18
+ROUTE_A_INDEPENDENT_TENSOR_OK

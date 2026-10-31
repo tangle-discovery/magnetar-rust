@@ -1,0 +1,32 @@
++ cargo build --release --offline --locked
+++ find target/release/deps -name 'libmfield-*.rlib'
+++ head -1
+++ find target/release/deps -name 'libmpcs-*.rlib'
+++ head -1
++ rustc --edition=2021 -O --test artifacts/verify-growth/route-a/tensor_audit.rs -L dependency=target/release/deps --extern mfield=target/release/deps/libmfield-b8bd5769276823ef.rlib --extern mpcs=target/release/deps/libmpcs-df176a547d940d38.rlib -o artifacts/verify-growth/route-a/tensor-audit
+error: the crate `mfield` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mpcs` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mhash` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `sha2` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `digest` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `block_buffer` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `hybrid_array` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `typenum` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `crypto_common` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `cfg_if` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `cpufeatures` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mpoly` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: aborting due to 12 previous errors
+

@@ -1,0 +1,76 @@
+{
+  "name": "main",
+  "source_commit": "3dd4985dc533cc1a243fbfd25e346463b0fbddb6",
+  "source_tree": "c0edfc5864ffc8992c172dc0e403b93a47709921",
+  "tracked_diff": "",
+  "hashes": {
+    "program": {
+      "path": "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "bytes": 4232
+    },
+    "other_program": {
+      "path": "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "bytes": 4208
+    },
+    "input": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/seed.bin",
+      "sha256": "ba6dda458753b542867f76706e9d556d44e8d5b078550ce49e50099351bfe3c0",
+      "bytes": 32
+    },
+    "proof": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/proof.bin",
+      "sha256": "979fb431837827e012ef8d7ce53be5862cca5b80d1e348237059b31a3dc9bdeb",
+      "bytes": 478396
+    },
+    "vk": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/vk.bin",
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "bytes": 155
+    },
+    "other_vk": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/other-vk.bin",
+      "sha256": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+      "bytes": 155
+    },
+    "public": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/public.json",
+      "sha256": "0967421049ee0230279ab664f0added9be96247109fa945b2824073bee8fee34",
+      "bytes": 187
+    },
+    "verifier": {
+      "path": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/main/jail/magnetar-verify",
+      "sha256": "09843d34fa161ab3866916af46dba520c0f240a91360c8ddae03fdf43a33a2fd",
+      "bytes": 1823432
+    },
+    "prover": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "sha256": "6e9dfee88e4b8131adadf8577770834991fb2994c17f58d11846293fbfd639f7",
+      "bytes": 3599824
+    },
+    "preprocessor": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "sha256": "0ea52615535846265a1d7542856c66f331b0ee25dcf49885e10669e2c443c0a5",
+      "bytes": 1361464
+    }
+  },
+  "T": 256,
+  "retired": 223,
+  "proof_bytes": 478396,
+  "cold_ms": 47.927561,
+  "cpu_ms": 46.73299999999991,
+  "warm_ms": 16.34,
+  "warm_compute_ms": [
+    16.69,
+    16.86,
+    15.43,
+    16.92,
+    15.99,
+    15.42
+  ],
+  "rejects": 12,
+  "landlock_abi": 4,
+  "program_access": "denied with kernel Landlock in each verifier child",
+  "timing_scope": "fresh process wall includes spawn+Landlock setup+CLI, OS caches uncontrolled; CPU child user+system; warm median runs 2..7 inside verify_c3"
+}

@@ -15,7 +15,6 @@ fn dot(a: &[K], b: &[K]) -> K {
 }
 fn f(x: u128) -> F256 { F256 {lo: K(x), hi: K(x.rotate_left(57) ^ 0xdeadbeef)} }
 
-#[test]
 fn root_product_encoder_and_coordinate_order() {
     let mut checks = 0;
     for mu in 0..=6 {
@@ -48,7 +47,6 @@ fn root_product_encoder_and_coordinate_order() {
     println!("ROOT_PRODUCT_ENCODER_OK points={checks} mu=0..6 rates=1/4,1/8,1/16");
 }
 
-#[test]
 fn dense_eq_fold_equals_rank_one_product_and_reversal_canary() {
     let mut reversal_detected = 0;
     for mu in 0..=7u32 {
@@ -75,4 +73,10 @@ fn dense_eq_fold_equals_rank_one_product_and_reversal_canary() {
     }
     assert!(reversal_detected > 0, "coordinate-order falsifier never fired");
     println!("FOLD_IDENTITY_OK mu=0..7 reversal_canary_detected={reversal_detected}");
+}
+
+fn main() {
+    root_product_encoder_and_coordinate_order();
+    dense_eq_fold_equals_rank_one_product_and_reversal_canary();
+    println!("ROUTE_A_INDEPENDENT_TENSOR_OK");
 }
