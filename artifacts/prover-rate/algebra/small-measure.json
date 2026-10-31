@@ -1,0 +1,66 @@
+{
+  "source": "01e34d44ee98b4a3bcf3a2afccb31d0f55bbb70c",
+  "product_source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "guest_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+  "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "prove_binary_sha256": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+  "preprocess": {
+    "argv": [
+      "target/release/magnetar-preprocess",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e12.elf",
+      "--vk",
+      "artifacts/prover-rate/algebra/scratch/vk.bin"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.02072624900029041,
+    "cpu_s": 0.015022,
+    "rss_kib": 16384,
+    "threads_sampled_max": 1,
+    "rss_scope": "RUSAGE_CHILDREN high-water; may include previous child"
+  },
+  "prove": {
+    "argv": [
+      "target/release/magnetar-prove",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e12.elf",
+      "--input",
+      "artifacts/prover-rate/algebra/scratch/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/prover-rate/algebra/scratch/proof.bin",
+      "--public",
+      "artifacts/prover-rate/algebra/scratch/public.json"
+    ],
+    "exit": 0,
+    "elapsed_s": 3.694082381000044,
+    "cpu_s": 10.01526,
+    "rss_kib": 307828,
+    "threads_sampled_max": 17,
+    "rss_scope": "RUSAGE_CHILDREN high-water; may include previous child"
+  },
+  "verify": {
+    "argv": [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/prover-rate/algebra/scratch/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "artifacts/prover-rate/algebra/scratch/proof.bin",
+      "--public",
+      "artifacts/prover-rate/algebra/scratch/public.json"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.051284468005178496,
+    "cpu_s": 0.050103000000000564,
+    "rss_kib": 307828,
+    "threads_sampled_max": 1,
+    "rss_scope": "RUSAGE_CHILDREN high-water; may include previous child"
+  },
+  "thread_env": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  }
+}

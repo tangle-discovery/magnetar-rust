@@ -1,0 +1,173 @@
+UNSAT_VIRTUAL_SPARTAN_ACCEPTED=true
+DAMAGED_PROBE_REJECTED=true
+workload=guests/scale/bin/fibonacci-scale.e20.elf a_rom=6 rom_rows=33 config_threads=8
+execution input=zero32 padded_virtual_cycles=1048576 real_virtual_rows=732653 retired=732652 virtual_per_retired=1.000001365 output_bytes=8 static_blocks=33 static_expanded_rows=33
+q=1048576 m=8192 w_vars=4096 outer_rounds=33 inner_rounds=13 segments=48
+rel=Bin union_rows=4288 nnz=7454,7336,811 nnz_total=15601 matrix_entry_bytes=32
+outer_instance rel=Bin round=0 pairs=524288 union_row_pairs=2248146944
+outer_instance rel=Bin round=1 pairs=262144 union_row_pairs=1124073472
+outer_instance rel=Bin round=2 pairs=131072 union_row_pairs=562036736
+outer_instance rel=Bin round=3 pairs=65536 union_row_pairs=281018368
+outer_instance rel=Bin round=4 pairs=32768 union_row_pairs=140509184
+outer_instance rel=Bin round=5 pairs=16384 union_row_pairs=70254592
+outer_instance rel=Bin round=6 pairs=8192 union_row_pairs=35127296
+outer_instance rel=Bin round=7 pairs=4096 union_row_pairs=17563648
+outer_instance rel=Bin round=8 pairs=2048 union_row_pairs=8781824
+outer_instance rel=Bin round=9 pairs=1024 union_row_pairs=4390912
+outer_instance rel=Bin round=10 pairs=512 union_row_pairs=2195456
+outer_instance rel=Bin round=11 pairs=256 union_row_pairs=1097728
+outer_instance rel=Bin round=12 pairs=128 union_row_pairs=548864
+outer_instance rel=Bin round=13 pairs=64 union_row_pairs=274432
+outer_instance rel=Bin round=14 pairs=32 union_row_pairs=137216
+outer_instance rel=Bin round=15 pairs=16 union_row_pairs=68608
+outer_instance rel=Bin round=16 pairs=8 union_row_pairs=34304
+outer_instance rel=Bin round=17 pairs=4 union_row_pairs=17152
+outer_instance rel=Bin round=18 pairs=2 union_row_pairs=8576
+outer_instance rel=Bin round=19 pairs=1 union_row_pairs=4288
+outer_row rel=Bin round=0 pairs=4096 degree=3
+outer_row rel=Bin round=1 pairs=2048 degree=3
+outer_row rel=Bin round=2 pairs=1024 degree=3
+outer_row rel=Bin round=3 pairs=512 degree=3
+outer_row rel=Bin round=4 pairs=256 degree=3
+outer_row rel=Bin round=5 pairs=128 degree=3
+outer_row rel=Bin round=6 pairs=64 degree=3
+outer_row rel=Bin round=7 pairs=32 degree=3
+outer_row rel=Bin round=8 pairs=16 degree=3
+outer_row rel=Bin round=9 pairs=8 degree=3
+outer_row rel=Bin round=10 pairs=4 degree=3
+outer_row rel=Bin round=11 pairs=2 degree=3
+outer_row rel=Bin round=12 pairs=1 degree=3
+rel=Fld union_rows=30 nnz=68,3138,192 nnz_total=3398 matrix_entry_bytes=32
+outer_instance rel=Fld round=0 pairs=524288 union_row_pairs=15728640
+outer_instance rel=Fld round=1 pairs=262144 union_row_pairs=7864320
+outer_instance rel=Fld round=2 pairs=131072 union_row_pairs=3932160
+outer_instance rel=Fld round=3 pairs=65536 union_row_pairs=1966080
+outer_instance rel=Fld round=4 pairs=32768 union_row_pairs=983040
+outer_instance rel=Fld round=5 pairs=16384 union_row_pairs=491520
+outer_instance rel=Fld round=6 pairs=8192 union_row_pairs=245760
+outer_instance rel=Fld round=7 pairs=4096 union_row_pairs=122880
+outer_instance rel=Fld round=8 pairs=2048 union_row_pairs=61440
+outer_instance rel=Fld round=9 pairs=1024 union_row_pairs=30720
+outer_instance rel=Fld round=10 pairs=512 union_row_pairs=15360
+outer_instance rel=Fld round=11 pairs=256 union_row_pairs=7680
+outer_instance rel=Fld round=12 pairs=128 union_row_pairs=3840
+outer_instance rel=Fld round=13 pairs=64 union_row_pairs=1920
+outer_instance rel=Fld round=14 pairs=32 union_row_pairs=960
+outer_instance rel=Fld round=15 pairs=16 union_row_pairs=480
+outer_instance rel=Fld round=16 pairs=8 union_row_pairs=240
+outer_instance rel=Fld round=17 pairs=4 union_row_pairs=120
+outer_instance rel=Fld round=18 pairs=2 union_row_pairs=60
+outer_instance rel=Fld round=19 pairs=1 union_row_pairs=30
+outer_row rel=Fld round=0 pairs=4096 degree=3
+outer_row rel=Fld round=1 pairs=2048 degree=3
+outer_row rel=Fld round=2 pairs=1024 degree=3
+outer_row rel=Fld round=3 pairs=512 degree=3
+outer_row rel=Fld round=4 pairs=256 degree=3
+outer_row rel=Fld round=5 pairs=128 degree=3
+outer_row rel=Fld round=6 pairs=64 degree=3
+outer_row rel=Fld round=7 pairs=32 degree=3
+outer_row rel=Fld round=8 pairs=16 degree=3
+outer_row rel=Fld round=9 pairs=8 degree=3
+outer_row rel=Fld round=10 pairs=4 degree=3
+outer_row rel=Fld round=11 pairs=2 degree=3
+outer_row rel=Fld round=12 pairs=1 degree=3
+inner round=0 pairs=4096 degree=2
+inner round=1 pairs=2048 degree=2
+inner round=2 pairs=1024 degree=2
+inner round=3 pairs=512 degree=2
+inner round=4 pairs=256 degree=2
+inner round=5 pairs=128 degree=2
+inner round=6 pairs=64 degree=2
+inner round=7 pairs=32 degree=2
+inner round=8 pairs=16 degree=2
+inner round=9 pairs=8 degree=2
+inner round=10 pairs=4 degree=2
+inner round=11 pairs=2 degree=2
+inner round=12 pairs=1 degree=2
+packed_w_bytes=536870912 lazy_instance_repeated_scan_bytes=10200547328 repeated_scan_passes=19 dense_z_K_bytes=137438953472 dense_ABC_F256_bytes=1649267441664
+constraints_bin=4288 constraints_fld=30 next_rows_bin=0 next_rows_fld=0 step_record_bytes=144
+mosaic l=33 components=59 content_bits=7281311808 allocated_bits=8589934592 allocated_bytes=1073741824 witness_component_bits=3066036224 extras=31 output_lq=3
+component i=0 code=0 log_bits=23 bytes=1048576
+component i=1 code=1 log_bits=28 bytes=33554432
+component i=2 code=2 log_bits=26 bytes=8388608
+component i=3 code=3 log_bits=26 bytes=8388608
+component i=4 code=4 log_bits=26 bytes=8388608
+component i=5 code=5 log_bits=26 bytes=8388608
+component i=6 code=6 log_bits=25 bytes=4194304
+component i=7 code=7 log_bits=26 bytes=8388608
+component i=8 code=8 log_bits=26 bytes=8388608
+component i=9 code=9 log_bits=26 bytes=8388608
+component i=10 code=10 log_bits=26 bytes=8388608
+component i=11 code=11 log_bits=27 bytes=16777216
+component i=12 code=11 log_bits=28 bytes=33554432
+component i=13 code=11 log_bits=29 bytes=67108864
+component i=14 code=11 log_bits=29 bytes=67108864
+component i=15 code=11 log_bits=28 bytes=33554432
+component i=16 code=11 log_bits=26 bytes=8388608
+component i=17 code=11 log_bits=23 bytes=1048576
+component i=18 code=11 log_bits=22 bytes=524288
+component i=19 code=11 log_bits=21 bytes=262144
+component i=20 code=11 log_bits=20 bytes=131072
+component i=21 code=12 log_bits=25 bytes=4194304
+component i=22 code=12 log_bits=24 bytes=2097152
+component i=23 code=13 log_bits=27 bytes=16777216
+component i=24 code=14 log_bits=22 bytes=524288
+component i=25 code=14 log_bits=20 bytes=131072
+component i=26 code=15 log_bits=27 bytes=16777216
+component i=27 code=16 log_bits=26 bytes=8388608
+component i=28 code=101 log_bits=25 bytes=4194304
+component i=29 code=102 log_bits=25 bytes=4194304
+component i=30 code=110 log_bits=25 bytes=4194304
+component i=31 code=111 log_bits=25 bytes=4194304
+component i=32 code=105 log_bits=26 bytes=8388608
+component i=33 code=106 log_bits=6 bytes=8
+component i=34 code=108 log_bits=24 bytes=2097152
+component i=35 code=112 log_bits=28 bytes=33554432
+component i=36 code=113 log_bits=26 bytes=8388608
+component i=37 code=114 log_bits=26 bytes=8388608
+component i=38 code=120 log_bits=24 bytes=2097152
+component i=39 code=121 log_bits=24 bytes=2097152
+component i=40 code=122 log_bits=24 bytes=2097152
+component i=41 code=109 log_bits=26 bytes=8388608
+component i=42 code=110 log_bits=23 bytes=1048576
+component i=43 code=111 log_bits=23 bytes=1048576
+component i=44 code=112 log_bits=23 bytes=1048576
+component i=45 code=113 log_bits=23 bytes=1048576
+component i=46 code=114 log_bits=23 bytes=1048576
+component i=47 code=115 log_bits=23 bytes=1048576
+component i=48 code=122 log_bits=26 bytes=8388608
+component i=49 code=124 log_bits=29 bytes=67108864
+component i=50 code=125 log_bits=29 bytes=67108864
+component i=51 code=126 log_bits=29 bytes=67108864
+component i=52 code=127 log_bits=29 bytes=67108864
+component i=53 code=128 log_bits=29 bytes=67108864
+component i=54 code=129 log_bits=29 bytes=67108864
+component i=55 code=123 log_bits=26 bytes=8388608
+component i=56 code=124 log_bits=21 bytes=262144
+component i=57 code=125 log_bits=21 bytes=262144
+component i=58 code=150 log_bits=26 bytes=8388608
+segment name=pc width=6 alloc=8 base=0
+segment name=fetch width=226 alloc=256 base=256
+segment name=rs1v width=64 alloc=64 base=512
+segment name=rs2v width=64 alloc=64 base=576
+segment name=rdv width=64 alloc=64 base=640
+segment name=ram_r width=64 alloc=64 base=704
+segment name=ram_wa width=30 alloc=32 base=768
+segment name=ram_wv width=64 alloc=64 base=832
+segment name=shift_out width=64 alloc=64 base=896
+segment name=state_in width=39 alloc=64 base=960
+segment name=state_out width=39 alloc=64 base=1024
+segment name=alu width=1743 alloc=2048 base=1152
+segment name=flags width=48 alloc=64 base=2944
+segment name=store_copy width=128 alloc=128 base=3072
+segment name=lowbits width=5 alloc=8 base=3200
+segment name=tape width=69 alloc=128 base=3328
+segment name=inc.state width=39 alloc=64 base=3456
+PCS n=17 dims=[(11, 6)]
+PCS n=24 dims=[(18, 6), (15, 3)]
+PCS n=25 dims=[(19, 6), (15, 4)]
+PCS n=26 dims=[(20, 6), (15, 5)]
+PCS n=33 dims=[(25, 8), (20, 5), (15, 5)]
+PCS n=34 dims=[(28, 6), (23, 5), (19, 4), (15, 4)]
+PCS n=35 dims=[(29, 6), (24, 5), (19, 5), (15, 4)]
+PCS n=36 dims=[(30, 6), (25, 5), (20, 5), (15, 5)]
