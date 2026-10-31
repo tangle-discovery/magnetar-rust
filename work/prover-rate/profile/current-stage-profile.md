@@ -83,7 +83,7 @@ Rust1.90.0(1159e78c4), opt-level3, thinLTO, codegen-units4, panic abort; no RUST
 |Cargo.lock|bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851|
 |proof.bin|dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d|
 
-Exact argv, working directory, timestamps and environment: [commands](artifacts/commands.json.md), [provenance](artifacts/provenance.json.md), per-process meta.json in the transport capsule. [Completed file hashes](artifacts/completed.json.md), [decoded proof work](artifacts/proof-work.json.md), [native controls](artifacts/current-binding/receipt.json.md), and the raw capsule preserve source-to-output binding.
+Exact argv, working directory, timestamps and environment: [commands](artifacts/commands.json.md), [provenance](artifacts/provenance.json.md), per-process meta.json in the transport capsule. [Completed file hashes](artifacts/completed.json.md), [decoded proof work](artifacts/proof-work.json.md), [native controls](artifacts/current-binding/receipt.json.md), and the [raw capsule manifest](artifacts/capsule-manifest.json.md) preserve source-to-output binding.
 
 ## Inherited evidence and limits
 

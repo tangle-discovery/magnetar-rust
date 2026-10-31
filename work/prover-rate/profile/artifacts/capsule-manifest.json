@@ -1,0 +1,663 @@
+{
+  "archive_sha256": "f9b8dbcb499a45c1dd398ccbd7ec5e5f36d61a7c6a863b44dfbef0e93e7aa90c",
+  "archive_bytes": 1650729,
+  "encoding": "Concatenate fenced base64 payloads in listed order, ignoring whitespace, then standard base64-decode; bytes are gzip-compressed tar.",
+  "parts": [
+    {
+      "name": "capsule.part-000.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-000.b64.md",
+      "sha256_text": "3f50a2bc9e927632374a2d401123f7b2f5ae94cbc6500787bc516ac5583f4e97"
+    },
+    {
+      "name": "capsule.part-001.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-001.b64.md",
+      "sha256_text": "2c5f4985233edaa5f633d51f0e05548558f7d942c0cbfcfd4ab35ec11a65e96f"
+    },
+    {
+      "name": "capsule.part-002.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-002.b64.md",
+      "sha256_text": "391fbfe250f2ff345fc322bd6e4e85bea90c3762bf00c2d2c8017cfbb716a037"
+    },
+    {
+      "name": "capsule.part-003.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-003.b64.md",
+      "sha256_text": "dc33e56aca9a0fa7877563ecdfbd188922c772e28d769f16f8844a8b12f0a97a"
+    },
+    {
+      "name": "capsule.part-004.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-004.b64.md",
+      "sha256_text": "7d724260df68fcbf9089a60a47ac2aab67bab55d8b7ff6d4a92335aee2b6e4fe"
+    },
+    {
+      "name": "capsule.part-005.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-005.b64.md",
+      "sha256_text": "144bfe8c603e5773acc9a2844aa499e4f810e8797346d10bbdeffcff94f8d082"
+    },
+    {
+      "name": "capsule.part-006.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-006.b64.md",
+      "sha256_text": "d88a586fad3397ba383b877a8c8be3024f190186292a480c3252d0a26af7c911"
+    },
+    {
+      "name": "capsule.part-007.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-007.b64.md",
+      "sha256_text": "6fd466c4c130363b97d6bcef4ebbceb1013523b57c890bc7a61ddd6f16d36e88"
+    },
+    {
+      "name": "capsule.part-008.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-008.b64.md",
+      "sha256_text": "ff66c38694f7c2da8b8ffc23addec31be0f952d0cbbc91e6763a9fff24df47e1"
+    },
+    {
+      "name": "capsule.part-009.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-009.b64.md",
+      "sha256_text": "3629d27e1abc57c16979eb366ca342cd35884ec30b5daeb66cad50a253dd1c84"
+    },
+    {
+      "name": "capsule.part-010.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-010.b64.md",
+      "sha256_text": "7215d43efd5fa29639418fc6561273e0163a4f3397b78d826bd9fc974e2de05d"
+    },
+    {
+      "name": "capsule.part-011.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-011.b64.md",
+      "sha256_text": "fac4af8759d23d95a1133626f7c751d9795cccfa6aeab65b0ba40d94b4a2edb9"
+    },
+    {
+      "name": "capsule.part-012.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-012.b64.md",
+      "sha256_text": "e6d55f5adb22dac8efd3479803fec62fd3b04eab98fd73fe23911235fbc61bb3"
+    },
+    {
+      "name": "capsule.part-013.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-013.b64.md",
+      "sha256_text": "ce3a6440e8103f46f90133c301e5398bd38bd7f2240710c54e9335db6378be23"
+    },
+    {
+      "name": "capsule.part-014.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-014.b64.md",
+      "sha256_text": "a9143a480747ccbc36967059f7435a4aa485294ee7b0ed2a858103df0e8b57a5"
+    },
+    {
+      "name": "capsule.part-015.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-015.b64.md",
+      "sha256_text": "fe62fd5560df6d1f4a0070fa83e349321bdbe7363c42049dba1221c8f27c8f59"
+    },
+    {
+      "name": "capsule.part-016.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-016.b64.md",
+      "sha256_text": "cd6f7bf444ead704bc7f60b165d9d8265b9f021f754ff969595e950ed30ca624"
+    },
+    {
+      "name": "capsule.part-017.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-017.b64.md",
+      "sha256_text": "5e08284b2848cb0310d9a19be12c80c80c8c12a9c2453e6ce8292b553387a4dc"
+    },
+    {
+      "name": "capsule.part-018.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-018.b64.md",
+      "sha256_text": "de682ca5e5934e9006261af465f876f51ea8672d5e33711412783d199b8085d8"
+    },
+    {
+      "name": "capsule.part-019.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-019.b64.md",
+      "sha256_text": "d797f624b2d2571fb7a2ef3930b6e639824d62f5402854fbb4c8226ae7f7f33c"
+    },
+    {
+      "name": "capsule.part-020.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-020.b64.md",
+      "sha256_text": "c3577923e5baac33a4f8762ade04e578e287703981465992e51813f93ffe4de5"
+    },
+    {
+      "name": "capsule.part-021.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-021.b64.md",
+      "sha256_text": "4e61089662a3590adbec87bec0d28f46b2d1efb1f38573998481b141fb8cdf20"
+    },
+    {
+      "name": "capsule.part-022.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-022.b64.md",
+      "sha256_text": "4991920a70fbad89439a2dde5379a62cfa7a53f2bf8489605182b80f53273c13"
+    },
+    {
+      "name": "capsule.part-023.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-023.b64.md",
+      "sha256_text": "627c97e8a1bdcedb635e866fe0fd606d086aca248f89589081b58daa563d6811"
+    },
+    {
+      "name": "capsule.part-024.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-024.b64.md",
+      "sha256_text": "be0f48e5be90d53a0721f14d60748b3b5a77bd8c736710ebfa7757a9da4381c2"
+    },
+    {
+      "name": "capsule.part-025.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-025.b64.md",
+      "sha256_text": "1a2369b0a5e84ef6ce28eb0082d6c8f1967eafafc78190991f681b942578059c"
+    },
+    {
+      "name": "capsule.part-026.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-026.b64.md",
+      "sha256_text": "dc0707aa359dd0c683a5e718be8500e925b2ace0ff52c432afb8e9c9c1348e12"
+    },
+    {
+      "name": "capsule.part-027.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-027.b64.md",
+      "sha256_text": "688fa9b6292c73dac7ffe3f40dd7fbd6817c00fdaa63ba3689d57be2d622be4c"
+    },
+    {
+      "name": "capsule.part-028.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-028.b64.md",
+      "sha256_text": "e631d9a718633d8286f741b90412a89d2a150bca8cdccae2c2dd892aa502a589"
+    },
+    {
+      "name": "capsule.part-029.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-029.b64.md",
+      "sha256_text": "59e2fb0788f005fd49b302c83745ceb90cfdb325d44f56c679dfdfb4f82764b6"
+    },
+    {
+      "name": "capsule.part-030.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-030.b64.md",
+      "sha256_text": "ac56d3cb51f4d8c658de0a9447ad18afbc34c22d13f071b5756b5b2e00dc3c73"
+    },
+    {
+      "name": "capsule.part-031.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-031.b64.md",
+      "sha256_text": "fce548f295c80b96e7a1a23ac73da2601e6e6f71d59aaae75c65736a3403308a"
+    },
+    {
+      "name": "capsule.part-032.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-032.b64.md",
+      "sha256_text": "d6c358c1303c5a697611a3ffaaa2cf6edf6ef22568847cf9e2b96cc0b575f209"
+    },
+    {
+      "name": "capsule.part-033.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-033.b64.md",
+      "sha256_text": "c39ebeed8e8e43b32fd822af1d2e442567bbf80007e6b0d6ba2e035f908489c1"
+    },
+    {
+      "name": "capsule.part-034.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-034.b64.md",
+      "sha256_text": "2e95e5febc6ab4fa9fafc83499af355ec9436cae530b06857a8b3b4df9911328"
+    },
+    {
+      "name": "capsule.part-035.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-035.b64.md",
+      "sha256_text": "64470f115a3bb69ceea0762eadbb63cf1ebfa0b2b144d6699c3635f2195655d3"
+    },
+    {
+      "name": "capsule.part-036.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-036.b64.md",
+      "sha256_text": "6d6d36c9d4ddffcc6fa81bfd5dcbb579c3ac24cb80bef862ff8fd7d8a5ef60fe"
+    },
+    {
+      "name": "capsule.part-037.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-037.b64.md",
+      "sha256_text": "a5a46e4a056883c33292b291046dbe3acda45bbea95fe94e3b15e743730c5c09"
+    },
+    {
+      "name": "capsule.part-038.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-038.b64.md",
+      "sha256_text": "872e96ea91f589adda159c2acad70f96f7e1b74304c2321c6a1008e99927f623"
+    },
+    {
+      "name": "capsule.part-039.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-039.b64.md",
+      "sha256_text": "aba9ab0581edd535ba91dcd78179f506974398e4be6714213385d7336632e262"
+    },
+    {
+      "name": "capsule.part-040.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-040.b64.md",
+      "sha256_text": "e07f5069efd255e536cb9c9ed557e8f020ecc19cffd08adffb2c9588c056c7b1"
+    },
+    {
+      "name": "capsule.part-041.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-041.b64.md",
+      "sha256_text": "15e8acfe8c0e7981ca0004c82f73ebb79483cc9f51c758990594fa085183240c"
+    },
+    {
+      "name": "capsule.part-042.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-042.b64.md",
+      "sha256_text": "f88c90eb311d980d26285ec120bac9fda68022ece69d7f60c61202d7a7c2a314"
+    },
+    {
+      "name": "capsule.part-043.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-043.b64.md",
+      "sha256_text": "20e6cc6adb8edef2237148b69a6e360780bfc9373978d83fb7d68827d85381eb"
+    },
+    {
+      "name": "capsule.part-044.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-044.b64.md",
+      "sha256_text": "8a1074387d65c6f06c2a146d1bb5858a7315677f104c7deb547d1dda8cc3e27d"
+    },
+    {
+      "name": "capsule.part-045.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-045.b64.md",
+      "sha256_text": "6abd554bd26af3cc2fd3940ce466904e699172bb5b5435c2f84453e3a08aae4a"
+    },
+    {
+      "name": "capsule.part-046.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-046.b64.md",
+      "sha256_text": "417143d9704a8a710abd4890a6ec97ddc57c1558c66d1b8ba8247bde92437220"
+    },
+    {
+      "name": "capsule.part-047.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-047.b64.md",
+      "sha256_text": "147e848536998b889d406ecc7bf754c2f642e60a42bb03879dbb3f188c9ae11a"
+    },
+    {
+      "name": "capsule.part-048.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-048.b64.md",
+      "sha256_text": "3cdf65cc0f68e42c5b2d53344855eff98f1327aa69fd88c7945da55e5385b773"
+    },
+    {
+      "name": "capsule.part-049.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-049.b64.md",
+      "sha256_text": "74a513bc498f690985871f1e80361c5a336f8308633b4ac2fe3c3ea2056a5d0e"
+    },
+    {
+      "name": "capsule.part-050.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-050.b64.md",
+      "sha256_text": "c33041d8dda1abd6c80dc63fbee312fd3f9555c3fb1bf38e05c1de95d7e72989"
+    },
+    {
+      "name": "capsule.part-051.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-051.b64.md",
+      "sha256_text": "6ccb45def5ca9f3ea4b528f64847961f8f5c3752147eed5ceb876f57254f4ad9"
+    },
+    {
+      "name": "capsule.part-052.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-052.b64.md",
+      "sha256_text": "49dc0a9a96d8caf99326fb575701297963ecbeb146cc211ff2b0be70e3a1d372"
+    },
+    {
+      "name": "capsule.part-053.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-053.b64.md",
+      "sha256_text": "aa4c600e2218f1b0323b3fee76f7c12992f42f722ba6ad55933760862d59bdba"
+    },
+    {
+      "name": "capsule.part-054.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-054.b64.md",
+      "sha256_text": "84213bbd482629bb10d602ec3216878d4f04eab665b27e2dba591dc139f1e129"
+    },
+    {
+      "name": "capsule.part-055.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-055.b64.md",
+      "sha256_text": "61bb8b79a4507eea4da59392566c45e6f991daa581a384581123cb2c97bff9e2"
+    },
+    {
+      "name": "capsule.part-056.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-056.b64.md",
+      "sha256_text": "41127e0a70093522d1b226c3da76470ac1e028546f606cba8e31e6b46589e06a"
+    },
+    {
+      "name": "capsule.part-057.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-057.b64.md",
+      "sha256_text": "3026856e2adb7d890ca4e9380fc4b2485d0452fbc0eab2524c98e1e0d86a47a7"
+    },
+    {
+      "name": "capsule.part-058.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-058.b64.md",
+      "sha256_text": "1a845d1895106fc0ade1905896cfb0794fbe079218e5aca0a1f513e1c725d9f8"
+    },
+    {
+      "name": "capsule.part-059.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-059.b64.md",
+      "sha256_text": "272d7deac1a59b27ebe93e1683c1f0d9c62fcc3341b5ad86f8dd8d6cd0ed687d"
+    },
+    {
+      "name": "capsule.part-060.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-060.b64.md",
+      "sha256_text": "f1226402f96b4b17baaa9e23b2dedd7ea5ccea44a848ccfa472a0f9101b4e035"
+    },
+    {
+      "name": "capsule.part-061.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-061.b64.md",
+      "sha256_text": "348c6f0ae60fdd57d3d8aa2ec770b0604aee12376f2f8f1d00309b0a7f4c1b9d"
+    },
+    {
+      "name": "capsule.part-062.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-062.b64.md",
+      "sha256_text": "79b0f9fd4e592b9ef2802c5bd8bcee9d66af294733780fbb6c93c76bf4e154cb"
+    },
+    {
+      "name": "capsule.part-063.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-063.b64.md",
+      "sha256_text": "dbc8acf2f744ac89517f8ee493ac4b6b0a6005f85a67164dee03a9ec33c27e32"
+    },
+    {
+      "name": "capsule.part-064.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-064.b64.md",
+      "sha256_text": "8a15dfa1a84d3810640bb93d1dec6268fa839b08275e6b5c7c2dd46bbb06a4d7"
+    },
+    {
+      "name": "capsule.part-065.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-065.b64.md",
+      "sha256_text": "39abd340b1ea94f90125c101cbf4aea6f216f5c8b16f22bbfd975b1f9c3a76fb"
+    },
+    {
+      "name": "capsule.part-066.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-066.b64.md",
+      "sha256_text": "a0d00d56e4bcc2cfdd01b8e5e2e7cbbeb197d56310e97c7ee827a4fdb6c5738b"
+    },
+    {
+      "name": "capsule.part-067.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-067.b64.md",
+      "sha256_text": "cfa1e7781ac28697381d9397f8ad8d0a782f1478b03d683fbeec2406b1022c6b"
+    },
+    {
+      "name": "capsule.part-068.b64",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/profile/artifacts/transport/capsule.part-068.b64.md",
+      "sha256_text": "5f50d257a864179e81bf6d0cd110db05846f64160590fde1f26c18c8ae736f3c"
+    }
+  ],
+  "files": {
+    "work/prover-rate/profile/registration.md": {
+      "bytes": 3211,
+      "sha256": "a3ce7784db7b2c789c60be3d207ae0168f08438cc9b6644d96262dc61e4ceded"
+    },
+    "work/prover-rate/profile/trace-geometry.rs": {
+      "bytes": 2646,
+      "sha256": "d7bf03494c1c4940ac515e6fbbd893c76896d07bb994f53074e72f07bc5fb0ff"
+    },
+    "work/prover-rate/profile/provenance.py": {
+      "bytes": 2860,
+      "sha256": "04d77f55f79b03f87eefe7322bdb447c3283d15af21185b365d80f484f229003"
+    },
+    "work/prover-rate/profile/run-profile.sh": {
+      "bytes": 1899,
+      "sha256": "5d4e6d08392d968addeb44b6e45a9b2b62c854be6363bac76f56a048df37c962"
+    },
+    "work/prover-rate/profile/summarize.py": {
+      "bytes": 4804,
+      "sha256": "ca09b3be26046a862a303911a311bd74f7c5094b4ccf978eb6f3df1b8c009bd4"
+    },
+    "work/prover-rate/profile/representation.py": {
+      "bytes": 3255,
+      "sha256": "7216d182acef674a28a6260e4f30a44cc4216a24423215d7f0cef7a863e2814e"
+    },
+    "work/prover-rate/profile/paper-costs.py": {
+      "bytes": 3731,
+      "sha256": "9f8a0e86e025a2a428e886e6bf7dffb573055ee70d49ec4b069fa9b65afd3957"
+    },
+    "work/prover-rate/profile/proof-work.rs": {
+      "bytes": 5495,
+      "sha256": "cd6356af5739f38030f92ee026d0564af8c1e197fdad7ca7b3e888c18c787e01"
+    },
+    "work/prover-rate/profile/check-packet.py": {
+      "bytes": 3695,
+      "sha256": "05d0494e36d5c9d8f7add3cf12c2ca2bfabeb81aafe533a0f2552cfc3f01e90e"
+    },
+    "work/prover-rate/profile/tape-support.rs": {
+      "bytes": 864,
+      "sha256": "4ff3c38bef09c57805c53c0856e8a210d38fb2716c2fe086ecdfc6cf36bb1ba0"
+    },
+    "work/prover-rate/profile/paper-stage-models.json": {
+      "bytes": 3204,
+      "sha256": "f7511d08adfc4d37fcc4335e25b482c9adf1f1db8ba93cc4610b66e2106db691"
+    },
+    "work/prover-rate/profile/.gitignore": {
+      "bytes": 175,
+      "sha256": "dbcc00b74d0c0ec445655a54904f27ff039182f913ec19c02a4af57641429ac0"
+    },
+    "work/prover-rate/profile/write-report.py": {
+      "bytes": 12135,
+      "sha256": "6c253df75c66a85d32764b32a6a2f20e5468d9f0c1f14dc1302ce16d31162283"
+    },
+    "work/prover-rate/profile/diagnostics.sh": {
+      "bytes": 1171,
+      "sha256": "714a69b0cfbbddbf96a58728538bb5e89b6f7c9219e858bd2196bb77f563727f"
+    },
+    "work/prover-rate/profile/make-capsule.py": {
+      "bytes": 2239,
+      "sha256": "eb2d117d22fb71e770e876c90b426a9ac88af1d7f8bd0e16394bf0a4a6b35045"
+    },
+    "work/prover-rate/profile/materialize-capsule.py": {
+      "bytes": 1699,
+      "sha256": "8887c821cbb61e7ffbfdd5fbf9017d9e5255a9eb2fff82dd07773ed27b0ca7d4"
+    },
+    "work/prover-rate/profile/current-stage-profile.md": {
+      "bytes": 11190,
+      "sha256": "162656e9b362ae8f82fe90b4c46359098db37bff0ce8ab466cd9303c4dd4ffba"
+    },
+    "work/prover-rate/profile/artifacts/build.log": {
+      "bytes": 44,
+      "sha256": "a326558a932a2a67436a997ada30bbb04a637812287a7435cac205a7a51c6e71"
+    },
+    "work/prover-rate/profile/artifacts/toolchain.log": {
+      "bytes": 1531,
+      "sha256": "efe802f5666f5abc1f0b3468a071598ef9683a118b061698499bc33266012496"
+    },
+    "work/prover-rate/profile/artifacts/build-exact.log": {
+      "bytes": 190,
+      "sha256": "a63555ef68d20078b0f953e36b2cb9bc6fcaed9200625ca49212891b3ace3ce3"
+    },
+    "work/prover-rate/profile/artifacts/build-exact-clean-wrapper.log": {
+      "bytes": 36418,
+      "sha256": "6a47b262480d1551723abf507551b5be9c76813c7d2b792f27759e76ddc04899"
+    },
+    "work/prover-rate/profile/artifacts/input.bin": {
+      "bytes": 32,
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+    },
+    "work/prover-rate/profile/artifacts/trace-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/trace-geometry.json": {
+      "bytes": 1198,
+      "sha256": "1207a0c8529f14da1397bf6773729e16395cb6a4a79e78f1a5a5c1091cb81458"
+    },
+    "work/prover-rate/profile/artifacts/trace-geometry.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/selfcheck.log": {
+      "bytes": 795,
+      "sha256": "b60e8be5ede82bd28433114407ce6e4a8608ff14d459177e6a0f325e7a417311"
+    },
+    "work/prover-rate/profile/artifacts/trace-build-v2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/inherited-evidence.json": {
+      "bytes": 1511,
+      "sha256": "ecf862e5b0046dcea41828ea5d0ee9a47850fbce29e107b57805198eff4aacb2"
+    },
+    "work/prover-rate/profile/artifacts/current-binding.log": {
+      "bytes": 179,
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    "work/prover-rate/profile/artifacts/trace-geometry-v2.json": {
+      "bytes": 1314,
+      "sha256": "a88fd850dec1b994ab8a7baea1bb7bf76fc9a2e25d94767a32e26ca5f74db3e3"
+    },
+    "work/prover-rate/profile/artifacts/trace-geometry-v2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/run-profile.log": {
+      "bytes": 912,
+      "sha256": "43885ea4bae3a41740d6d2fcd8683eb0ae5a473009c2bfa861a7d8fdd59361a6"
+    },
+    "work/prover-rate/profile/artifacts/provenance.json": {
+      "bytes": 29707,
+      "sha256": "f0c6f8c19e9b1c3080d5f53ce8785ec068c3e6dbf186dd98661f854d5cd641f9"
+    },
+    "work/prover-rate/profile/artifacts/vk.bin": {
+      "bytes": 155,
+      "sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b"
+    },
+    "work/prover-rate/profile/artifacts/representation.json": {
+      "bytes": 6064,
+      "sha256": "4be73e03d1f20ba9a1760363e81a710f7087f6e446276306522c1c22bbf99902"
+    },
+    "work/prover-rate/profile/artifacts/paper-costs.json": {
+      "bytes": 10983,
+      "sha256": "61bb719b33f44e98235bd43871489426ee34e59b0eab189f04822eb149a30853"
+    },
+    "work/prover-rate/profile/artifacts/checkpoint.json": {
+      "bytes": 928,
+      "sha256": "2a9492f68719c29760da6495a986c03a62aec1263b3941adbf5c77b5351b9625"
+    },
+    "work/prover-rate/profile/artifacts/commands.json": {
+      "bytes": 1667,
+      "sha256": "6c3f722fbdeda19180a11b8a51bd140379123236305589118160dc57ead5b733"
+    },
+    "work/prover-rate/profile/artifacts/skills.json": {
+      "bytes": 1004,
+      "sha256": "aecefb734b3d47525db4bbdd4ef58b8084dc5a13d492082dd0ae8e14984b4ab5"
+    },
+    "work/prover-rate/profile/artifacts/skill-run-log.log": {
+      "bytes": 52,
+      "sha256": "2b09d37ffe2aa329a921e02276f873ad544f8192617666effc5601d61864e956"
+    },
+    "work/prover-rate/profile/artifacts/proof.bin": {
+      "bytes": 914808,
+      "sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+    },
+    "work/prover-rate/profile/artifacts/public.json": {
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    },
+    "work/prover-rate/profile/artifacts/completed.json": {
+      "bytes": 8357,
+      "sha256": "6cb8abe78ef4e911fc89418867af53f54eb44dbb20d8a73b6ec9f73bf334ce83"
+    },
+    "work/prover-rate/profile/artifacts/diagnostics.log": {
+      "bytes": 193,
+      "sha256": "6329944180c84aed9c56ec7cd778cbeebef6bb660a5f8e946455653dc04289ca"
+    },
+    "work/prover-rate/profile/artifacts/end-host.json": {
+      "bytes": 523,
+      "sha256": "2ea0dedf86c35e88f1745b225c225567a7db0f5192d6a3cbe69443d4a1769d1e"
+    },
+    "work/prover-rate/profile/artifacts/proof-work.json": {
+      "bytes": 1516,
+      "sha256": "3f2b8abf5081183626abf45542894a419a572cbcfc7e5c4ae3340d36b086aac2"
+    },
+    "work/prover-rate/profile/artifacts/tape-support.json": {
+      "bytes": 167,
+      "sha256": "9f63c558eaecfee0f98799505d0bafeb8c30be794ff578a95ff9287acb04709a"
+    },
+    "work/prover-rate/profile/artifacts/stage-summary.json": {
+      "bytes": 52386,
+      "sha256": "acb9e27b7ff78c24ff8622821a46d8fc4c022bb50d35e8da5a78923196371b5b"
+    },
+    "work/prover-rate/profile/artifacts/stage-summary.tsv": {
+      "bytes": 2253,
+      "sha256": "29d07e7528efab15e68fe3ef410e4f8aafcb0cccb766216682d58599e80b575f"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/input.bin": {
+      "bytes": 32,
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/vk.bin": {
+      "bytes": 155,
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/public.json": {
+      "bytes": 187,
+      "sha256": "ab4c29761c8280b819632fe89bff0649b61a3e0269bd1cd1024dcb484de38377"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-3.log": {
+      "bytes": 39,
+      "sha256": "496d1edde6e8d744bf973d636cd45c454c1b79fa8c57b148e00c53cceb92a225"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-4.log": {
+      "bytes": 151,
+      "sha256": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/command-5.log": {
+      "bytes": 94,
+      "sha256": "2ac7d9829d11eea6282a04b6355642922c102023f95fe7e32dbc5084a4f4045b"
+    },
+    "work/prover-rate/profile/artifacts/current-binding/receipt.json": {
+      "bytes": 5367,
+      "sha256": "32150ef1bb5b0f89e6da5ddbebf48edc91c2416f26afa4f468b77c3d2b5cb9f4"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/samples.jsonl": {
+      "bytes": 427,
+      "sha256": "8825a79f9d182c5000c5a76325e7bea860006c8a835d58d32a263bf9de35d4eb"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/events.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/meta.json": {
+      "bytes": 736,
+      "sha256": "5f0daba027ce1164e5fc9c990b180f63a355d8fee3b066317708b73f129157ef"
+    },
+    "work/prover-rate/profile/artifacts/preprocess/final.json": {
+      "bytes": 300,
+      "sha256": "2a1344e7b9826226eee728f0e47184ddc633b58a1d9813778c09ad1111f836d5"
+    },
+    "work/prover-rate/profile/artifacts/prove/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/prove/stderr.log": {
+      "bytes": 41179,
+      "sha256": "1588db8963b358e5a17adf0be5b861b63731ba4b0bebd5a317130a43f2c07014"
+    },
+    "work/prover-rate/profile/artifacts/prove/samples.jsonl": {
+      "bytes": 8431886,
+      "sha256": "3e03e5e05b823fbf80611f59cc7fd7fd4781d9502b0d3b4025b242fd5cc9ec89"
+    },
+    "work/prover-rate/profile/artifacts/prove/events.jsonl": {
+      "bytes": 143654,
+      "sha256": "de57b44eb2a837d5d1f8a97b7d3a731723b6f2d1cbce3e31072f2759b67dcba8"
+    },
+    "work/prover-rate/profile/artifacts/prove/meta.json": {
+      "bytes": 1012,
+      "sha256": "46b64e6b9652fcd5dd47232763f86a17f3993137b19875a41067a4cff84fe622"
+    },
+    "work/prover-rate/profile/artifacts/prove/final.json": {
+      "bytes": 322,
+      "sha256": "bf20a451c4b9abf69ed2b3237c2bd909d1b209dbae8310e3a13c58e517e89029"
+    },
+    "work/prover-rate/profile/artifacts/verify/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "work/prover-rate/profile/artifacts/verify/stderr.log": {
+      "bytes": 39,
+      "sha256": "548b8adfaef27921185ae3e2cf617515978fb00dac52df0508ed96d957bf867b"
+    },
+    "work/prover-rate/profile/artifacts/verify/samples.jsonl": {
+      "bytes": 738,
+      "sha256": "9662add82a49685b7ee8f2cba04874fedde26e9899ad7cca238d60d1961a908e"
+    },
+    "work/prover-rate/profile/artifacts/verify/events.jsonl": {
+      "bytes": 195,
+      "sha256": "da2ee74a7c5268cdc6c2c94b3b6bbbc31537aaf8400b043aa02d71e9e0022da7"
+    },
+    "work/prover-rate/profile/artifacts/verify/meta.json": {
+      "bytes": 862,
+      "sha256": "b3e1970afaac67f3486631e4f03354bc70b7619de52ad0221501672563b2b784"
+    },
+    "work/prover-rate/profile/artifacts/verify/final.json": {
+      "bytes": 299,
+      "sha256": "57fd14538d6fe2737740920f20a0a98694576ec73fdd81c303f1203c7617fa77"
+    }
+  },
+  "exclusions": "Compiled diagnostic binaries/rustup bootstrap and temporary Python caches excluded. Current-binding proof/control executable excluded; its logs, receipt and unchanged source checker reproduce it. Exact timed native proof/key/input/public and all raw samples/events/meta/finals included."
+}

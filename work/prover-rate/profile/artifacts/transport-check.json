@@ -1,0 +1,28 @@
+{
+  "tamper_command": [
+    "python3",
+    "/home/agent/workspace/repo/work/prover-rate/profile/materialize-capsule.py",
+    "--knowledge-root",
+    "/home/agent/workspace/repo/work/prover-rate/profile-recovery-check/knowledge",
+    "--out",
+    "/home/agent/workspace/repo/work/prover-rate/profile-recovery-check/bad"
+  ],
+  "tampered_transport_exit": 1,
+  "tamper_stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/work/prover-rate/profile/materialize-capsule.py\", line 30, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/home/agent/workspace/repo/work/prover-rate/profile/materialize-capsule.py\", line 17, in main\n    assert hashlib.sha256(text.encode()).hexdigest()==part['sha256_text']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "verify_command": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "work/prover-rate/profile/artifacts/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "work/prover-rate/profile/artifacts/proof.bin",
+    "--public",
+    "work/prover-rate/profile/artifacts/public.json"
+  ],
+  "verify_cwd": "/home/agent/workspace/repo/work/prover-rate/profile-recovery-check/recovered",
+  "verify_exit": 0,
+  "verify_stdout": "",
+  "verify_stderr": "[verify-warm] run 1/1 93.65 ms ACCEPT\n",
+  "scope": "Recovered exact native proof accepts in a directory without guest ELF; no OS-enforced file-read denial claimed."
+}
