@@ -1,0 +1,267 @@
+{
+  "registration": {
+    "created_utc": "2026-10-31T16:18:19Z",
+    "cases": [
+      "honest",
+      "wrong_point_order",
+      "broken_input",
+      "broken_output",
+      "wrong_initial",
+      "tamper_high_limb",
+      "omitted_auth_control"
+    ],
+    "sources": {
+      "state-continuity-1de9f93.rs": {
+        "commit": "1de9f93a538baecb5e50b6c9f39d02a7f3a5dced",
+        "path": "crates/mprove/src/state_continuity.rs",
+        "sha256": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+        "bytes": 11827
+      },
+      "pcs-d6ce20b.rs": {
+        "commit": "d6ce20b9ce6c12d7468d78ffab8ceeaa4937db31",
+        "path": "crates/mprove/src/pcs.rs",
+        "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+        "bytes": 70693
+      }
+    },
+    "compile_argv": [
+      "rustc",
+      "--edition=2021",
+      "-O",
+      "-C",
+      "panic=abort",
+      "-Awarnings",
+      "-L",
+      "dependency=target/release/deps",
+      "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/seam.rs",
+      "-o",
+      "artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+      "--extern",
+      "mprove=target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "marith=target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "mfield=target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "msumcheck=target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mpoly=target/release/deps/libmpoly-0111543d2c556284.rlib",
+      "--extern",
+      "mpcs=target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+      "--extern",
+      "mspartan=target/release/deps/libmspartan-96df263b05f7dc99.rlib"
+    ],
+    "libraries": {
+      "mprove": {
+        "path": "target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+        "sha256": "f4e49d4c7ab6c507209c5479aeb126f12b375ed5fb24f540447c6cf67b88b79f"
+      },
+      "marith": {
+        "path": "target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+        "sha256": "d2bc970fc433deafc6e3aedb644de04aca094f4ad9129500e800eeb64e7705b8"
+      },
+      "mfield": {
+        "path": "target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+        "sha256": "8ddf036b1f22c9972cd84030c36b3cc67b79b9a74bf499d7d16624f712a1bf89"
+      },
+      "mhash": {
+        "path": "target/release/deps/libmhash-ad046c072c81bc49.rlib",
+        "sha256": "c47bd3b6b62f2c8fbf91fe385ff752e44aa429de8cbe8ca8948a3b564dde3b13"
+      },
+      "msumcheck": {
+        "path": "target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+        "sha256": "86a329e6071d89ebff43b1ece5b464ea3d32146ff1c62821ecd623e0f72162aa"
+      },
+      "mpoly": {
+        "path": "target/release/deps/libmpoly-0111543d2c556284.rlib",
+        "sha256": "96ab9c3e80cb2c9cc43009b0a2351422ea2477c64673b0598b231db9e9bf965d"
+      },
+      "mpcs": {
+        "path": "target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+        "sha256": "2819e2293e0c570ab412790fa8df9fdd94df58b3550cf1a4854f7379d2048e49"
+      },
+      "mspartan": {
+        "path": "target/release/deps/libmspartan-96df263b05f7dc99.rlib",
+        "sha256": "3866b2f9467350b93f07f12fceb9ff6ed6ab7b20881e01be458aaf71b4079bfd"
+      }
+    },
+    "harness_sha256": "8ef7e38cf636fc52338c48d922af788316ac408961626c06b42e3598c3edd52d",
+    "runner_sha256": "0dbc5039a967fb076426e55140f88fe11f4917ff5d93f44f57ecef903de60613",
+    "scope": "Isolated actual owner modules, default shared primitives, diagnostic timing adapter only. Not integrated C3 or hidden acceptance."
+  },
+  "rows": [
+    {
+      "case": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "honest"
+      ],
+      "exit": 0,
+      "elapsed_ns": 81643281,
+      "stdout": "{\"case\":\"honest\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":true,\"accepted\":true,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+      "observations": {
+        "case": "honest",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": true,
+        "pcs_ok": true,
+        "accepted": true,
+        "direct_broken_trace_rejected": false,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "wrong_point_order",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "wrong_point_order"
+      ],
+      "exit": 0,
+      "elapsed_ns": 92263206,
+      "stdout": "{\"case\":\"wrong_point_order\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+      "observations": {
+        "case": "wrong_point_order",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": true,
+        "pcs_ok": false,
+        "accepted": false,
+        "direct_broken_trace_rejected": false,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "broken_input",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "broken_input"
+      ],
+      "exit": 0,
+      "elapsed_ns": 91558497,
+      "stdout": "{\"case\":\"broken_input\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":true,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+      "observations": {
+        "case": "broken_input",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": true,
+        "pcs_ok": false,
+        "accepted": false,
+        "direct_broken_trace_rejected": true,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "broken_output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "broken_output"
+      ],
+      "exit": 0,
+      "elapsed_ns": 78286764,
+      "stdout": "{\"case\":\"broken_output\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":true,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+      "observations": {
+        "case": "broken_output",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": true,
+        "pcs_ok": false,
+        "accepted": false,
+        "direct_broken_trace_rejected": true,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "wrong_initial",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "wrong_initial"
+      ],
+      "exit": 0,
+      "elapsed_ns": 52755446,
+      "stdout": "{\"case\":\"wrong_initial\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":false,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n",
+      "observations": {
+        "case": "wrong_initial",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": false,
+        "pcs_ok": false,
+        "accepted": false,
+        "direct_broken_trace_rejected": false,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "tamper_high_limb",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "tamper_high_limb"
+      ],
+      "exit": 0,
+      "elapsed_ns": 42689295,
+      "stdout": "{\"case\":\"tamper_high_limb\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":false,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n",
+      "observations": {
+        "case": "tamper_high_limb",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": false,
+        "pcs_ok": false,
+        "accepted": false,
+        "direct_broken_trace_rejected": false,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    },
+    {
+      "case": "omitted_auth_control",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+        "omitted_auth_control"
+      ],
+      "exit": 0,
+      "elapsed_ns": 107453691,
+      "stdout": "{\"case\":\"omitted_auth_control\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":true,\"accepted\":true,\"direct_broken_trace_rejected\":true,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+      "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+      "observations": {
+        "case": "omitted_auth_control",
+        "a_rom": 6,
+        "width": 39,
+        "log_t": 4,
+        "trusted_entry": 17,
+        "module_ok": true,
+        "pcs_ok": true,
+        "accepted": true,
+        "direct_broken_trace_rejected": true,
+        "proof_bytes": 448,
+        "high_limbs_nonzero": true
+      }
+    }
+  ],
+  "faults": [],
+  "passed": true,
+  "binary_sha256": "ddbc1381f9273449a59b56ec2edfd1cd94da39c03a366ec9a043b075c6955ae7"
+}

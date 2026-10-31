@@ -1,0 +1,24 @@
+{
+  "case": "tamper_high_limb",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+    "tamper_high_limb"
+  ],
+  "exit": 0,
+  "elapsed_ns": 42689295,
+  "stdout": "{\"case\":\"tamper_high_limb\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":false,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+  "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n",
+  "observations": {
+    "case": "tamper_high_limb",
+    "a_rom": 6,
+    "width": 39,
+    "log_t": 4,
+    "trusted_entry": 17,
+    "module_ok": false,
+    "pcs_ok": false,
+    "accepted": false,
+    "direct_broken_trace_rejected": false,
+    "proof_bytes": 448,
+    "high_limbs_nonzero": true
+  }
+}

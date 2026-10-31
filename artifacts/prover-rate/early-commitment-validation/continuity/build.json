@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-Awarnings",
+    "-L",
+    "dependency=target/release/deps",
+    "artifacts/prover-rate/early-commitment-validation/continuity/seam.rs",
+    "-o",
+    "artifacts/prover-rate/early-commitment-validation/continuity/seam",
+    "--extern",
+    "mprove=target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+    "--extern",
+    "marith=target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+    "--extern",
+    "mfield=target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+    "--extern",
+    "mhash=target/release/deps/libmhash-ad046c072c81bc49.rlib",
+    "--extern",
+    "msumcheck=target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+    "--extern",
+    "mpoly=target/release/deps/libmpoly-0111543d2c556284.rlib",
+    "--extern",
+    "mpcs=target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+    "--extern",
+    "mspartan=target/release/deps/libmspartan-96df263b05f7dc99.rlib"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "error[E0603]: function `tmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:439:16\n    |\n439 |     crate::c3::tmark(\"pcs:build_g\");\n    |                ^^^^^ private function\n    |\nnote: the function `tmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:265:1\n    |\n265 | pub(crate) fn tmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `rmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:440:16\n    |\n440 |     crate::c3::rmark(\"pcs:build_g\");\n    |                ^^^^^ private function\n    |\nnote: the function `rmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:313:1\n    |\n313 | pub(crate) fn rmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `tmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:459:16\n    |\n459 |     crate::c3::tmark(\"pcs:pack\");\n    |                ^^^^^ private function\n    |\nnote: the function `tmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:265:1\n    |\n265 | pub(crate) fn tmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `rmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:460:16\n    |\n460 |     crate::c3::rmark(\"pcs:pack\");\n    |                ^^^^^ private function\n    |\nnote: the function `rmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:313:1\n    |\n313 | pub(crate) fn rmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `tmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:466:16\n    |\n466 |     crate::c3::tmark(\"pcs:commit\");\n    |                ^^^^^ private function\n    |\nnote: the function `tmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:265:1\n    |\n265 | pub(crate) fn tmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `rmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:467:16\n    |\n467 |     crate::c3::rmark(\"pcs:commit\");\n    |                ^^^^^ private function\n    |\nnote: the function `rmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:313:1\n    |\n313 | pub(crate) fn rmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `tmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:721:16\n    |\n721 |     crate::c3::tmark(\"pcs:batch\");\n    |                ^^^^^ private function\n    |\nnote: the function `tmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:265:1\n    |\n265 | pub(crate) fn tmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `rmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:722:16\n    |\n722 |     crate::c3::rmark(\"pcs:batch\");\n    |                ^^^^^ private function\n    |\nnote: the function `rmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:313:1\n    |\n313 | pub(crate) fn rmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `tmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:724:16\n    |\n724 |     crate::c3::tmark(\"pcs:ringswitch\");\n    |                ^^^^^ private function\n    |\nnote: the function `tmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:265:1\n    |\n265 | pub(crate) fn tmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror[E0603]: function `rmark` is private\n   --> artifacts/prover-rate/early-commitment-validation/continuity/pcs-d6ce20b.rs:725:16\n    |\n725 |     crate::c3::rmark(\"pcs:ringswitch\");\n    |                ^^^^^ private function\n    |\nnote: the function `rmark` is defined here\n   --> /home/agent/workspace/repo/crates/mprove/src/c3.rs:313:1\n    |\n313 | pub(crate) fn rmark(label: &str) {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 10 previous errors\n\nFor more information about this error, try `rustc --explain E0603`.\n"
+}
