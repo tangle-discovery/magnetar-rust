@@ -32,11 +32,14 @@ Sources, all mounted in-repo at `docs/sources/`:
     (audit::strict_rv64i_gate);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
-    costs one cycle; `--cycles N` is a FLOOR — a guest that has not halted by N
-    cycles is re-run by the prover at 2N, 4N, ... up to 2^24 (ABI: a spent budget
-    is not a fault), the proof is for the halting power of two T ≥ N (padding
-    repeats halted state), the verifier requires proof-T ≥ N; faults and nonzero
-    exits are invalid executions (cannot be proven).
+    costs one cycle; `--cycles N` is the exact positive RV64I instruction ceiling.
+    The guest must halt within N retired instructions; faults, nonzero exits and
+    overruns reject. Virtual instruction expansion and halted padding determine
+    a separate power-of-two proof geometry, with at least eight C3 rows and a
+    supported maximum of 2^24 virtual rows. The exact requested N is serialized
+    and bound before reduction challenges; verification at any changed N rejects,
+    including requests with identical padded geometry. Both native CLIs and the
+    legacy audit library use the shared `budget::CycleBudget` checks.
    ECALL (reads `a7`): 1 → `a0=32`; 2 → read ≤8 input bytes at offset `a0`,
    zero-pad right, LE u64 into `a0` (offset ≥32 gives 0); 3 → append low `a1`
    bytes of `a0` LE to public output, `1<=a1<=8`, output ≤ 1 MiB; 93 → halt iff `a0=0`.
@@ -203,8 +206,9 @@ zero-tail identity M̂0(r) = (Π_{high i}(1−r_i))·Î(r_low)); commit → `cm_
 vk = { magic, version, security_bits, program_sha256, cm_ROM+params, cm_RAM0+params,
 entry micro-pc, machine-config hash (hash of s1,s2,Rsh,Rst serializations) } ≤ 4096 B.
 
-Prove: run the interpreter for N cycles (fault ⇒ abort); virtual trace of length
-V; T = smallest pow2 ≥ V (halted-state padding rows); build W + aux; G = mosaic of
+Prove: run the interpreter until halt within N retired instructions (fault or
+overrun ⇒ abort); virtual trace of length V includes the first halted row;
+T = max(8, smallest pow2 ≥ V) (halted-state padding rows); build W + aux; G = mosaic of
 direct segments + aux polys; cm_G = Commit(P_G); then, in exact transcript order:
  1. Virtual Spartan (dual relation, lockstep outer, shared rinst, one batched inner)
     → one claim per segment at common rinst.
@@ -300,3 +304,15 @@ decides: reduce rounds, or raise the challenge field to the GF(2^256) tower step
    mspartan drops its local mirror traits.
 6. msumcheck exposes verify-side fold/round_with; mspartan deletes its
    ScVerifier mirror and consumes msumcheck directly.
+
+### Requested-budget framing revision
+
+Construction 3 now places a four-byte little-endian exact requested N in the
+first length-prefixed proof section, before VS. Its shared transcript domain is
+`magnetar-m3-c3-requested-cycles-v2`; the exact N is absorbed before the header
+and early witness commitment. The legacy audit section also begins with N and
+uses `magnetar-m1-exec-audit-requested-cycles-v2`. Keys and the common MAGP header
+layout are unchanged. Proofs from the former floor semantics are incompatible
+and must be regenerated. `verify_c3_for_cycles` checks the external request and
+enters the same cryptographic implementation as `verify_c3`; raw `verify_c3`
+verifies the budget carried by its statement.
