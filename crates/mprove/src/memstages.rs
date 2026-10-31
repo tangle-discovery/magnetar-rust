@@ -733,6 +733,7 @@ pub fn sc_prove(
                     let mut rp = ReplayBridge {
                         chal: rho.clone(),
                         next: 0,
+                        messages: 0,
                         dom: spec.domv,
                     };
                     let (er, _) =
@@ -931,14 +932,17 @@ impl msumcheck::ChallengeSource for RecordingBridge<'_> {
 struct ReplayBridge {
     chal: Vec<F256>,
     next: usize,
+    messages: usize,
     dom: u32,
 }
 impl msumcheck::ChallengeSource for ReplayBridge {
     fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {
-        // Diagnostic fixed-challenge oracle only, used to localize an
-        // already detected materialized/compact mismatch. Never a proof's
-        // Fiat-Shamir source: production Ts/Recording bridges absorb above.
-        let _ = (domv, bytes);
+        // This fixed-challenge diagnostic deliberately follows an existing
+        // path, but still requires one framed message before each draw.
+        assert_eq!(domv, self.dom, "diagnostic replay message domain");
+        assert!(bytes.starts_with(b"MAGNETAR-FS-FRAME-V1"), "diagnostic replay framing");
+        assert_eq!(self.messages, self.next, "diagnostic replay duplicate message");
+        self.messages += 1;
     }
 
     fn challenge_field(&mut self, _domv: u32) -> K {
@@ -947,7 +951,8 @@ impl msumcheck::ChallengeSource for ReplayBridge {
 
     fn challenge_field256(&mut self, domv: u32) -> F256 {
         if domv == self.dom {
-            let v = self.chal[self.next.min(self.chal.len() - 1)];
+            assert_eq!(self.messages, self.next + 1, "diagnostic replay missing message");
+            let v = self.chal[self.next];
             self.next += 1;
             v
         } else {
