@@ -1,0 +1,13 @@
+baseline-preprocess 0 21.985
+baseline-prove 0 5607.626
+baseline-cold-0 0 37.619
+baseline-cold-1 0 40.84
+baseline-cold-2 0 37.157
+baseline-warm 0 135.792
+baseline-other-key 0 6.677
+baseline-wrong-output 1 10.291
+baseline-byte-tamper 1 30.132
+baseline-cross-program 1 1.43
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+9a945f651e3b2f2e1b1e78901c497ea10b9872e5 | c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0 | 4096 | 3141 | 543724 | 37.618502 | 37.306 | 27.18 | {'wrong-output': True, 'byte-tamper': True, 'cross-program': True}
+SMALL_HONEST_REJECTIONS_OK

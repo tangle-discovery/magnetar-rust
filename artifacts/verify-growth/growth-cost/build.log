@@ -1,0 +1,28 @@
+   Compiling typenum v1.20.1
+   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.0
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+error[E0463]: can't find crate for `std`
+  |
+  = note: the `x86_64-unknown-linux-gnu` target may not be installed
+  = help: consider downloading the target with `rustup target add x86_64-unknown-linux-gnu`
+
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `x86_64-unknown-linux-gnu` target may not be installed
+  = help: consider downloading the target with `rustup target add x86_64-unknown-linux-gnu`
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `cpufeatures` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `mfield` (lib) due to 1 previous error
+error: could not compile `crossbeam-epoch` (build script) due to 1 previous error
+error: could not compile `crossbeam-utils` (build script) due to 1 previous error
+error: could not compile `crossbeam-deque` (build script) due to 1 previous error
+error: could not compile `cfg-if` (lib) due to 1 previous error
+error: could not compile `mvm` (lib) due to 1 previous error
+error: could not compile `typenum` (lib) due to 1 previous error
