@@ -1,0 +1,6 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.006 s
+[c3-timing]     v_twist_regs     0.002 s
+[c3-timing]      v_twist_ram     0.002 s
+[verify-warm] run 1/1 14.24 ms REJECT
+magnetar-verify: REJECT — tape sc0 (25 vars): sumcheck: RoundSumMismatch

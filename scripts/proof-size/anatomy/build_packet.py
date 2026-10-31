@@ -27,7 +27,11 @@ def main():
     for path in ['inherited-25b/v6', 'inherited-25b/diet6', 'fresh-e12', 'fresh-e20']:
         p = own / 'artifacts' / path
         if (p / 'proof.bin').exists():
-            samples['artifacts/' + path] = parse((p / 'proof.bin').read_bytes(), (p / 'vk.bin').read_bytes())
+            r = parse((p / 'proof.bin').read_bytes(), (p / 'vk.bin').read_bytes())
+            samples['artifacts/' + path] = dict(
+                report_sha256=hashlib.sha256(json.dumps(r, sort_keys=True,
+                    separators=(',', ':')).encode()).hexdigest(),
+                total=r['total'], T=r['T'], retired=r['retired'], proof_sha256=r['proof_sha256'])
     packet = dict(schema='magnetar-byte-evidence-packet-v1', files=files, samples=samples,
                   warning='Captured CLI receipts are evidence, not independently rerun cryptographic gates. '
                           'Full security remains unestablished; no promotion.')

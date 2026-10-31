@@ -1,0 +1,5 @@
+artifacts/inherited-25b/v6: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 123, "exact_total": 956804, "good_proof_sha256": "cb761f3639a0b88abce3b84133e006c76bab51429deb6b0a5029ead1ee5df95c", "report_canaries_rejected": 19, "verdict": "PASS"}
+artifacts/inherited-25b/diet6: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 123, "exact_total": 956804, "good_proof_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a", "report_canaries_rejected": 19, "verdict": "PASS"}
+artifacts/fresh-e12: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 117, "exact_total": 543724, "good_proof_sha256": "48b6810f72f512f787ea69d0d693297b40ffe1eecddad3915cf207fdf7d8d6fe", "report_canaries_rejected": 19, "verdict": "PASS"}
+artifacts/fresh-e20: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 121, "exact_total": 912812, "good_proof_sha256": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7", "report_canaries_rejected": 19, "verdict": "PASS"}
+WIRE ACCOUNTING REPLAY PASS

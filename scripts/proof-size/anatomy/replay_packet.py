@@ -55,7 +55,9 @@ def main():
         for sample, expected in packet['samples'].items():
             d = tmp / sample
             report = module.parse((d / 'proof.bin').read_bytes(), (d / 'vk.bin').read_bytes())
-            module.validate_report(report, expected)
+            canonical = json.dumps(report, sort_keys=True, separators=(',', ':')).encode()
+            if hashlib.sha256(canonical).hexdigest() != expected['report_sha256']:
+                raise ValueError('recomputed report differs: ' + sample)
             result = subprocess.run([sys.executable, str(tmp / 'test_accountant.py'),
                                      str(d / 'proof.bin'), '--vk', str(d / 'vk.bin')],
                                     text=True, capture_output=True)

@@ -1,0 +1,4 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.004 s
+[verify-warm] run 1/1 9.70 ms REJECT
+magnetar-verify: REJECT — TwistRegs: nonempty[1]: nonempty ρ* mismatch
