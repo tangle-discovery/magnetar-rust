@@ -1,0 +1,12 @@
+{
+  "source_compatibility": "VALIDATED",
+  "historical_generation_binary": "UNKNOWN",
+  "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+  "seed_hex": "8d0b4da9f1812d8ccfcbd85524b5f45412350140e2f0a74319f7c735957f53ec",
+  "hashes": {
+    "proof.bin": "a727f0d4b5661d58ff5c3a4d43a59e70eabc5624791d6c994bdec972b68ef01e",
+    "public.json": "7e5b6478325a7a34e0bae0a41050d7c0a639e938362cee27b11ff7249f094f94",
+    "vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+    "fresh-vk.bin": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19"
+  }
+}
