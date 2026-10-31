@@ -299,12 +299,14 @@ pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {
         Ok(out)
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
+    if nr > 64 { return Err("state round count exceeds limit".into()); }
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let v = rd(&mut sr, 2)?;
         rounds.push([v[0], v[1]]);
     }
     let nb = sr.u32().map_err(|e| e.to_string())? as usize;
+    if nb > 128 { return Err("state column count exceeds limit".into()); }
     let bits = rd(&mut sr, nb)?;
     if !sr.done() {
         return Err("trailing bytes in state stage".into());

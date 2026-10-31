@@ -12,7 +12,7 @@ fn state_full_width_codec_and_coordinated_claim_control() {
     let p=state_stage_prove(&mut Transcript::new(TS),&bits,5);
     assert!(p.rho.iter().copied().any(high));
     assert!(p.proof.bits.iter().copied().any(high));
-    let bytes=state_stage_to_bytes(&p.proof);let decoded=state_stage_from_bytes(&bytes).unwrap();
+    let bytes=state_stage_to_bytes(&p.proof);assert!(state_stage_from_bytes(&u32::MAX.to_le_bytes()).is_err());let decoded=state_stage_from_bytes(&bytes).unwrap();
     assert_eq!(bytes,state_stage_to_bytes(&decoded));
     state_stage_verify(&mut Transcript::new(TS),5,33,3,&decoded).unwrap();
     for i in 0..p.proof.n_messages() {let mut q=p.proof.clone();assert!(q.flip_message(i));assert!(state_stage_verify(&mut Transcript::new(TS),5,33,3,&q).is_err());}
