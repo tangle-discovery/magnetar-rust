@@ -1,0 +1,23 @@
+{
+  "root_source_commit": "9ecd492fcfdd46078d6e175eed0ce1a9994cb243",
+  "seeds": {
+    "fresh0": "6693556270a5cee75771184dab19a947cddc2ff6b4ed4ce1058116dd6971c1ae",
+    "fresh1": "e9c8b5928402dc94b179c61bf4e52494d272fa92671e8f45b18c2a92c8053e86",
+    "fresh2": "c3f18c8f9f86e5a9504af7ef9c86293458f0dc2e6deadd4b28167eea983317e0",
+    "zero": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ff": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "seq": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "alt": "55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa"
+  },
+  "manifest_guests": 15,
+  "private_interpreter_agreement": "UNKNOWN",
+  "hashes": {
+    "seeds.json": "261dcc1ce5524a7f545a91bac943017c811728ce896eb61fdd350f647ce13454",
+    "fixtures.json": "11109632b97e0722f0d06f6b360000cb606d263bb1e46b8e062c1d9a0685c43e",
+    "qemu_abi.py": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "frozen/rvref.py": "f06da7637ee33f1fe8ed3bab23fb2a8a102a20123e56864fe340cc8477269b2a",
+    "corrected/rvref.py": "2706eb4799a082b75ae023908ef3c8a444d7d8901ef82fc6fc7d2a4daf899a18",
+    "run/results.json": "476b5247a088fc2fe15e37e57946ffa91dbfa03ae5c133b2f5f738dab81e9e8c",
+    "semantics-run/results.json": "574cba0fd8d2fb73165b483635c30beafb75d9628362fcc0c46c09eb18c95246"
+  }
+}

@@ -1,0 +1,4 @@
+RV64I_REFERENCE 105/105 PASS; 0 failures
+RV64I_SEMANTICS 385/385 PASS; 0 failures
+RV64I_AUDIT 105/105 guests; 385/385 semantics; 6/6 canaries rejected
+ROOT_RV64I_REPLAY_PASS /home/agent/workspace/review/artifacts/root-qemu-fresh/root-receipt.json

@@ -22,7 +22,7 @@
       "reference-rv64i",
       "reference-second-zkvm"
     ],
-    "evidence": "20261031f initial source audit: no bound independent revm/geth, official Spike/QEMU, or second-zkVM proving evidence found in inherited handoff or reference scripts. Own Python/Rust models and public check outputs do not settle these required external-reference regimes. Dedicated Runtime workers own actual same-input executions/proofs; current status unassessed pending their artifacts."
+    "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending."
   },
   {
     "id": "cycle-budget-binding",
@@ -87,14 +87,6 @@
       "shout-bytecode"
     ],
     "evidence": "Source H1 Boolean square-sum alone admits odd-weight bit rows. Sufficiency of H2/H4 and the complete source one-hotness refinement needs independent proof or repair; do not treat H1 alone as exact-one."
-  },
-  {
-    "id": "pcs-query-index-envelope",
-    "claims": [
-      "ligerito-evaluation",
-      "mosaic-pcs"
-    ],
-    "evidence": "Tiny malformed proofs at advertised packed n35/n36 abort after2^32/2^33 row counts truncate to u32 zero in sample_queries. Operational supported envelope needs full-width sampling and no abort; n34 observed false rather than abort."
   },
   {
     "id": "noninteractive-soundness-loss",
