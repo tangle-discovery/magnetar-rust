@@ -1,0 +1,4 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.009 s
+[verify-warm] run 1/1 23.22 ms REJECT
+magnetar-verify: REJECT — TwistRegs: ∆⋆[1]: round 0 does not telescope

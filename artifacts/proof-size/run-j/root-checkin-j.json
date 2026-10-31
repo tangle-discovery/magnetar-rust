@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-10-31T23:48:29.805175+00:00",
+  "observed_utc": "2026-10-31T23:50:40.820759+00:00",
   "purpose": "root assessment and continuation handoff; no whole-system acceptance",
   "source_refs": {
     "accounting": "2636c7f",
@@ -31,13 +31,24 @@
     "field_delta": 24,
     "Shout_delta": -5624,
     "combined_delta": -5600,
-    "small_current_strict_budget": 457220
+    "small_current_strict_budget": 457220,
+    "current2^20": 905316,
+    "current_Mosaic_section": 566152,
+    "current_Shout": 7604,
+    "large_field_delta": 24,
+    "large_Shout_delta": -9524,
+    "large_budget_delta": 8,
+    "large_combined_delta": -9492
   },
   "prebudget_composition_checks": "77 library+4 Twist+3 state/router pass,14selfcheck,4cases each honest+13modified controls",
   "current_managed_process": {
     "sandbox": "sandbox-b233675c7f2c",
     "pid": 176828,
-    "script": "artifacts/proof-size/run-j/run-current-checks.sh"
+    "script": "artifacts/proof-size/run-j/run-current-checks.sh",
+    "running": false,
+    "exitCode": 0,
+    "receipt": "native-current-e20/receipt.json",
+    "large_proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048"
   },
   "initial_worker_terminal_outrefs": {
     "s1:s0": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
@@ -46,19 +57,11 @@
   },
   "outref_scope": "Runtime returned null terminal output after budget stops; assess retained Git commits,code pages and executed receipts instead; unassessed is not success",
   "resumption": {
-    "old_key_failure": "spawn_worker#9 key-conflict; altered tasks use new unique keys",
-    "accounting": {
-      "worker": "magnetar-rust-sandbox-20261031j:s1:s3",
-      "key": "j-proof-size-accounting-current-v2",
-      "state": "acquiring"
-    },
-    "F256": {
-      "receipt": "spawn_worker#10",
-      "state": "admission pending"
-    },
-    "Shout": {
-      "state": "next serialized admission"
-    }
+    "accounting": "magnetar-rust-sandbox-20261031j:s1:s3",
+    "F256": "magnetar-rust-sandbox-20261031j:s1:s4",
+    "Shout": "magnetar-rust-sandbox-20261031j:s1:s5",
+    "concurrent_live": 3,
+    "Shout_resume": "continuity resume; successorOf s1:s2; no key; exact profile.name"
   },
   "publication_blocker": "knowledge_record#6 failed after900s behind sharedwriter,knowledge_read#7 failed; last successfulrun-j page digest3f1d9b... is stale. Complete newer report staged locally and exact artifacts pushed on assignedbranch. Root canonical source pages were not overwritten by lead.",
   "current_small": {
