@@ -1,0 +1,10 @@
+# Regenerate native mutation inputs from the frozen bundle and probe script.
+*.bin
+*.vk
+*.stdout
+honest.json
+mosaic-root.json
+header-retired.json
+public-*.json
+coordinated-key-identity.json
+vk-rom-root.json
