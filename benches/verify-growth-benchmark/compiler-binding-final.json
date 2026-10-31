@@ -1,0 +1,24 @@
+{
+  "time": "2026-10-31T02:51:40.918930+00:00",
+  "actual_rustc_path": "/nix/store/sk6q51mp2b04g21rdl00vfqcfwb7apip-rust-minimal-1.99.1/bin/rustc",
+  "actual_rustc_sha256": "b719e7d28d3ca805366086ead0c02d14f3ccf60b8cde178209a216198d829e66",
+  "wrapper_path": "/nix/profile/bin/rustc",
+  "wrapper_sha256": "b719e7d28d3ca805366086ead0c02d14f3ccf60b8cde178209a216198d829e66",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "profile": {
+    "opt-level": 3,
+    "lto": "thin",
+    "codegen-units": 4,
+    "panic": "abort"
+  },
+  "native_source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "code_change_scope": "benchmark scripts only",
+  "per_stage_CPU": "UNKNOWN tensor owner scope",
+  "soundness": "UNKNOWN full outside audit; parameters unchanged"
+}
