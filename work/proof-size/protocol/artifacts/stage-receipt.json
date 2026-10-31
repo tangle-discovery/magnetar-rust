@@ -1,0 +1,141 @@
+{
+  "scope": "partial protocol field lift; not security closure",
+  "baseline": {
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "source_tree": "c643731484cfd562d1985c8df2eeef7fa142bb39",
+    "T": 1048576,
+    "retired": 732652,
+    "proof_sha256": "c24f7a070f53e78263639e965fc90ebd134a44814cfe5e908392d32f4087ecb7",
+    "seed_sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "prover_sha256": "8669b20198913d45fea22d169d0791e2d80e91d9801985eb8a65cbd829295e2b",
+    "preprocess_sha256": "be669f79a07c6079b1d2f1f569ae3a8297cf5bb9c4a8d539c1975c8458ef2927",
+    "verify_sha256": "4c5b362637988c8e3d21f28e7c0eccdf7916e63751d9774dac1ce3e2176dfd01"
+  },
+  "components": [
+    {
+      "component": "header",
+      "bytes_before": 16,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "section_length_prefixes",
+      "bytes_before": 40,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "virtual_spartan",
+      "bytes_before": 11788,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "twist_regs",
+      "bytes_before": 96560,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "twist_ram",
+      "bytes_before": 118204,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "twist_tape",
+      "bytes_before": 40300,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "tape_scan",
+      "bytes_before": 43820,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "twist_state",
+      "bytes_before": 2344,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "router_shift",
+      "bytes_before": 7936,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "router_store",
+      "bytes_before": 8524,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "shout",
+      "bytes_before": 17128,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "mosaic",
+      "bytes_before": 566152,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    },
+    {
+      "component": "total",
+      "bytes_before": 912812,
+      "bytes_after": "UNKNOWN",
+      "source": "baseline 9a945f6 / proof c24f7a070f53 (anatomy; inherited, not reproduced here)",
+      "security_effect": "actual F256 repair incomplete; no promotion"
+    }
+  ],
+  "after": {
+    "T": "UNKNOWN",
+    "retired": "UNKNOWN",
+    "source_for_full_proof": "UNKNOWN",
+    "binary_sha256": "UNKNOWN",
+    "elf_sha256": "UNKNOWN",
+    "input_sha256": "UNKNOWN",
+    "proof_sha256": "UNKNOWN",
+    "full_error_bound": "UNKNOWN"
+  },
+  "stage_checks": {
+    "passed": 6,
+    "failed": 0,
+    "T_max": 4,
+    "retired": "UNKNOWN (synthetic fixtures); state fixture uses explicit retired=4",
+    "full_cli": "NOT_RUN: build failed",
+    "selfcheck": "PASS=0 FAIL=2 SKIP=0; compiler API blockers"
+  },
+  "hardware": {
+    "cpu": "Intel Core i9-9900K @3.60GHz",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "arch": "x86_64"
+  },
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "source_files": {
+    "crates/mprove/src/memwire.rs": "e2e56bbda98049a3ee829db47cd9cf3a10d7f893ccf7d2304c90cba85ead0c7c",
+    "crates/mprove/src/memwire_stages.rs": "91d947702f943b06517e0887ca8d7d51e52770aa98b8310b7c5e180bb5d8a749",
+    "crates/mprove/src/memstages.rs": "ea9684bfc3e9d4a816f0e0bdccb76c904c2432ac9fcb256901512ba41787e583",
+    "crates/mprove/src/memstages_stages.rs": "66909dc56d6b0bb71e27fc9f393e852c0b4a209aedae6ef41c7620b7ee23fedc",
+    "crates/mprove/tests/field256_stages.rs": "0a46233943d698e6d7564eac5131105ad018ca2f27b98c79c7030d8f47833c44"
+  },
+  "test_binary_sha256": "01364cdbc32a127790fc4c1b70e5f65e2c23e15cf41856c568c9265cd9d2641a"
+}

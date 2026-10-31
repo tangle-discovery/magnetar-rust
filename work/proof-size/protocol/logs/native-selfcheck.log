@@ -1,0 +1,9 @@
+=== 1. offline build (cargo build --release --offline --locked)
+FAIL offline build (see selfcheck-build.log)
+Some errors have detailed explanations: E0277, E0308, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+warning: `mprove` (lib) generated 48 warnings
+error: could not compile `mprove` (lib) due to 76 previous errors; 48 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+FAIL CLI binaries present (magnetar-preprocess/prove/verify)
+=== RESULT: PASS=0 FAIL=2 SKIP=0 — CLIs missing; later stages cannot run.

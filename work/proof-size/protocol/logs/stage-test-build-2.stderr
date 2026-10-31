@@ -1,0 +1,4 @@
+   Compiling protocol-stage-check v0.1.0 (/home/agent/workspace/repo/work/proof-size/protocol/stage-check)
+error: could not compile `protocol-stage-check` (lib) due to 2 previous errors; 35 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `protocol-stage-check` (lib test) due to 14 previous errors; 38 warnings emitted

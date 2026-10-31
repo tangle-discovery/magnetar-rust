@@ -1,0 +1,21 @@
+   Compiling typenum v1.20.1
+   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling either v1.19.0
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+   Compiling libc v0.2.191
+   Compiling mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
+   Compiling mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
+   Compiling mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+   Compiling marith v0.1.0 (/home/agent/workspace/repo/crates/marith)
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling hybrid-array v0.4.15
+   Compiling rayon-core v1.13.0
+   Compiling rayon v1.12.0
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.1
+error: could not compile `mprove` (lib) due to 76 previous errors; 48 warnings emitted
+warning: build failed, waiting for other jobs to finish...

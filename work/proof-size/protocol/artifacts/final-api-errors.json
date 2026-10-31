@@ -1,0 +1,990 @@
+[
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:91:51\n    |\n 91 |                 pt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                                    -------------- ^ expected `F256`, found `u128`\n    |                                    |\n    |                                    arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 91,
+        "column": 51,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:92:32\n    |\n 92 |                 memwire::fk256(value),\n    |                 -------------- ^^^^^ expected `F256`, found `u128`\n    |                 |\n    |                 arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 92,
+        "column": 32,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:182:44\n    |\n182 |         ypt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 182,
+        "column": 44,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:183:24\n    |\n183 |         memwire::fk256(shift_y),\n    |         -------------- ^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 183,
+        "column": 24,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:189:44\n    |\n189 |         xpt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 189,
+        "column": 44,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:190:24\n    |\n190 |         memwire::fk256(shift_rs1v),\n    |         -------------- ^^^^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 190,
+        "column": 24,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:218:44\n    |\n218 |         spt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 218,
+        "column": 44,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:219:24\n    |\n219 |         memwire::fk256(store_x),\n    |         -------------- ^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 219,
+        "column": 24,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "a value of type `Vec<(Vec<u128>, u128)>` cannot be built from an iterator over elements of type `(Vec<F256>, F256)`",
+    "rendered": "error[E0277]: a value of type `Vec<(Vec<u128>, u128)>` cannot be built from an iterator over elements of type `(Vec<F256>, F256)`\n   --> crates/mprove/src/c3.rs:253:10\n    |\n253 |         .collect();\n    |          ^^^^^^^ value of type `Vec<(Vec<u128>, u128)>` cannot be built from `std::iter::Iterator<Item=(Vec<F256>, F256)>`\n    |\n    = help: the trait `FromIterator<(Vec<F256>, F256)>` is not implemented for `Vec<(Vec<u128>, u128)>`\n            but trait `FromIterator<(Vec<u128>, u128)>` is implemented for it\n    = help: for that trait implementation, expected `u128`, found `F256`\nnote: the method call chain might not have had the expected associated types\n   --> crates/mprove/src/c3.rs:241:10\n    |\n240 |       let iota: Vec<(Vec<u128>, u128)> = (0..=1)\n    |                                          ------- this expression has type `RangeInclusive<usize>`\n241 |           .map(|k| {\n    |  __________^\n242 | |             let src = if k == 0 {\n243 | |                 &ram_proof.i2[0].rho\n244 | |             } else {\n...   |\n252 | |         })\n    | |__________^ `Iterator::Item` is `(Vec<F256>, F256)` here\nnote: required by a bound in `std::iter::Iterator::collect`\n   --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/iter/traits/iterator.rs:2014:5\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 253,
+        "column": 10,
+        "label": "value of type `Vec<(Vec<u128>, u128)>` cannot be built from `std::iter::Iterator<Item=(Vec<F256>, F256)>`"
+      }
+    ]
+  },
+  {
+    "code": "E0609",
+    "message": "no field `0` on type `F256`",
+    "rendered": "error[E0609]: no field `0` on type `F256`\n   --> crates/mprove/src/c3.rs:637:30\n    |\n637 |         .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)\n    |                              ^ unknown field\n    |\nhelp: some of the expressions' fields have a field of the same name\n    |\n637 |         .map(|u| tt.f_off[u].hi.0 as u64 ^ tt.f_offs[u].0 as u64)\n    |                              +++\n637 |         .map(|u| tt.f_off[u].lo.0 as u64 ^ tt.f_offs[u].0 as u64)\n    |                              +++\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 637,
+        "column": 30,
+        "label": "unknown field"
+      }
+    ]
+  },
+  {
+    "code": "E0609",
+    "message": "no field `0` on type `F256`",
+    "rendered": "error[E0609]: no field `0` on type `F256`\n   --> crates/mprove/src/c3.rs:637:54\n    |\n637 |         .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].0 as u64)\n    |                                                      ^ unknown field\n    |\nhelp: some of the expressions' fields have a field of the same name\n    |\n637 |         .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].hi.0 as u64)\n    |                                                      +++\n637 |         .map(|u| tt.f_off[u].0 as u64 ^ tt.f_offs[u].lo.0 as u64)\n    |                                                      +++\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 637,
+        "column": 54,
+        "label": "unknown field"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:736:35\n    |\n736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n    |             --------------------- ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n    |             |\n    |             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mmem/src/dep/field.rs:19:8\n    |\n 19 | pub fn add(a: K, b: K) -> K {\n    |        ^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 736,
+        "column": 35,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:736:13\n    |\n733 |     let mut fresh_compressed: u128 = 0;\n    |                               ---- expected due to this type\n...\n736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u128`, found `F256`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 736,
+        "column": 13,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:745:66\n     |\n 745 |     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);\n     |                 -----------------                                ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |                 |\n     |                 arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire_stages.rs:1298:8\n     |\n1298 | pub fn store_stage_prove(\n     |        ^^^^^^^^^^^^^^^^^\n...\n1303 |     claim: K,\n     |     --------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 745,
+        "column": 66,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "arguments to this function are incorrect",
+    "rendered": "error[E0308]: arguments to this function are incorrect\n   --> crates/mprove/src/c3.rs:791:15\n    |\n791 |     let asm = assemble_claims(\n    |               ^^^^^^^^^^^^^^^\n...\n806 |         shift.proof.y_claim,\n    |         ------------------- expected `u128`, found `F256`\n807 |         shift.proof.rs1v_claim,\n    |         ---------------------- expected `u128`, found `F256`\n...\n811 |         store.g_claim,\n    |         ------------- expected `u128`, found `F256`\n812 |         store.x_claim,\n    |         ------------- expected `u128`, found `F256`\n    |\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:801:9\n    |\n801 |         &state.rho,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`\n   --> crates/mprove/src/c3.rs:802:9\n    |\n802 |         &state.cols,\n    |         ^^^^^^^^^^^\n    = note: expected reference `&[(u32, u128)]`\n               found reference `&Vec<(u32, F256)>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:803:9\n    |\n803 |         &shift.r_o,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:804:9\n    |\n804 |         &shift.r_j,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:805:9\n    |\n805 |         &shift.proof.sc.rho,\n    |         ^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:808:9\n    |\n808 |         &shift.proof.hlo_lanes,\n    |         ^^^^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:809:9\n    |\n809 |         &shift.proof.hhi_lanes,\n    |         ^^^^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:810:9\n    |\n810 |         &store.rho,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:813:9\n    |\n813 |         &store.proof.lb,\n    |         ^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> crates/mprove/src/c3.rs:108:4\n    |\n108 | fn assemble_claims(\n    |    ^^^^^^^^^^^^^^^\n...\n118 |     state_rho: &[u128],\n    |     ------------------\n119 |     state_cols: &[(u32, u128)],\n    |     --------------------------\n120 |     shift_r_o: &[u128],\n    |     ------------------\n121 |     shift_r_j: &[u128],\n    |     ------------------\n122 |     shift_rho: &[u128],\n    |     ------------------\n123 |     shift_y: u128,\n    |     -------------\n124 |     shift_rs1v: u128,\n    |     ----------------\n125 |     shift_hlo: &[u128],\n    |     ------------------\n126 |     shift_hhi: &[u128],\n    |     ------------------\n127 |     store_rho: &[u128],\n    |     ------------------\n128 |     store_g: u128,\n    |     -------------\n129 |     store_x: u128,\n    |     -------------\n130 |     store_lb: &[u128],\n    |     -----------------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 791,
+        "column": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:869:58\n    |\n869 |                         .map(|&k| F256::from_k(mfield::K(k)))\n    |                                                --------- ^ expected `u128`, found `F256`\n    |                                                |\n    |                                                arguments to this struct are incorrect\n    |\nnote: tuple struct defined here\n   --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n    |\n 15 | pub struct K(pub u128);\n    |            ^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 869,
+        "column": 58,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:871:44\n    |\n871 |                     F256::from_k(mfield::K(c.value)),\n    |                                  --------- ^^^^^^^ expected `u128`, found `F256`\n    |                                  |\n    |                                  arguments to this struct are incorrect\n    |\nnote: tuple struct defined here\n   --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n    |\n 15 | pub struct K(pub u128);\n    |            ^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 871,
+        "column": 44,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:923:50\n    |\n923 |                 p.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                                   -------------- ^ expected `F256`, found `u128`\n    |                                   |\n    |                                   arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 923,
+        "column": 50,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:924:32\n    |\n924 |                 memwire::fk256(*v),\n    |                 -------------- ^^ expected `F256`, found `u128`\n    |                 |\n    |                 arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:116:8\n    |\n116 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 924,
+        "column": 32,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1201:35\n     |\n1201 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n     |             --------------------- ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |             |\n     |             arguments to this function are incorrect\n     |\nnote: function defined here\n    --> /home/agent/workspace/repo/crates/mmem/src/dep/field.rs:19:8\n     |\n  19 | pub fn add(a: K, b: K) -> K {\n     |        ^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1201,
+        "column": 35,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1201:13\n     |\n1198 |     let mut fresh_compressed: u128 = 0;\n     |                               ---- expected due to this type\n...\n1201 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u128`, found `F256`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1201,
+        "column": 13,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1204:52\n     |\n1204 |     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)\n     |              ------------------                    ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |              |\n     |              arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire_stages.rs:1686:8\n     |\n1686 | pub fn store_stage_verify(\n     |        ^^^^^^^^^^^^^^^^^^\n...\n1690 |     claim: K,\n     |     --------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1204,
+        "column": 52,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "arguments to this function are incorrect",
+    "rendered": "error[E0308]: arguments to this function are incorrect\n    --> crates/mprove/src/c3.rs:1236:15\n     |\n1236 |     let asm = assemble_claims(\n     |               ^^^^^^^^^^^^^^^\n...\n1251 |         sh.y_claim,\n     |         ---------- expected `u128`, found `F256`\n1252 |         sh.rs1v_claim,\n     |         ------------- expected `u128`, found `F256`\n...\n1256 |         st.g_claim,\n     |         ---------- expected `u128`, found `F256`\n1257 |         st.x_claim,\n     |         ---------- expected `u128`, found `F256`\n     |\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1246:9\n     |\n1246 |         &state_rho,\n     |         ^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`\n    --> crates/mprove/src/c3.rs:1247:9\n     |\n1247 |         &state_cols,\n     |         ^^^^^^^^^^^\n     = note: expected reference `&[(u32, u128)]`\n                found reference `&Vec<(u32, F256)>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1248:9\n     |\n1248 |         &sh.r_o,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1249:9\n     |\n1249 |         &sh.r_j,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1250:9\n     |\n1250 |         &sh.rho,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1253:9\n     |\n1253 |         &sh.hlo_lanes,\n     |         ^^^^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1254:9\n     |\n1254 |         &sh.hhi_lanes,\n     |         ^^^^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1255:9\n     |\n1255 |         &st.rho,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1258:9\n     |\n1258 |         &st.lb,\n     |         ^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: function defined here\n    --> crates/mprove/src/c3.rs:108:4\n     |\n 108 | fn assemble_claims(\n     |    ^^^^^^^^^^^^^^^\n...\n 118 |     state_rho: &[u128],\n     |     ------------------\n 119 |     state_cols: &[(u32, u128)],\n     |     --------------------------\n 120 |     shift_r_o: &[u128],\n     |     ------------------\n 121 |     shift_r_j: &[u128],\n     |     ------------------\n 122 |     shift_rho: &[u128],\n     |     ------------------\n 123 |     shift_y: u128,\n     |     -------------\n 124 |     shift_rs1v: u128,\n     |     ----------------\n 125 |     shift_hlo: &[u128],\n     |     ------------------\n 126 |     shift_hhi: &[u128],\n     |     ------------------\n 127 |     store_rho: &[u128],\n     |     ------------------\n 128 |     store_g: u128,\n     |     -------------\n 129 |     store_x: u128,\n     |     -------------\n 130 |     store_lb: &[u128],\n     |     -----------------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1236,
+        "column": 15,
+        "label": null
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1269:58\n     |\n1269 |                         .map(|&k| F256::from_k(mfield::K(k)))\n     |                                                --------- ^ expected `u128`, found `F256`\n     |                                                |\n     |                                                arguments to this struct are incorrect\n     |\nnote: tuple struct defined here\n    --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n     |\n  15 | pub struct K(pub u128);\n     |            ^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1269,
+        "column": 58,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1271:44\n     |\n1271 |                     F256::from_k(mfield::K(c.value)),\n     |                                  --------- ^^^^^^^ expected `u128`, found `F256`\n     |                                  |\n     |                                  arguments to this struct are incorrect\n     |\nnote: tuple struct defined here\n    --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n     |\n  15 | pub struct K(pub u128);\n     |            ^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1271,
+        "column": 44,
+        "label": "expected `u128`, found `F256`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1344:51\n     |\n1344 |                 pt.iter().map(|&x| memwire::fk256(x)).collect(),\n     |                                    -------------- ^ expected `F256`, found `u128`\n     |                                    |\n     |                                    arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire.rs:116:8\n     |\n 116 | pub fn fk256(x: K) -> F256 {\n     |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1344,
+        "column": 51,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1345:32\n     |\n1345 |                 memwire::fk256(*v),\n     |                 -------------- ^^ expected `F256`, found `u128`\n     |                 |\n     |                 arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire.rs:116:8\n     |\n 116 | pub fn fk256(x: K) -> F256 {\n     |        ^^^^^ ----\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/c3.rs",
+        "line": 1345,
+        "column": 32,
+        "label": "expected `F256`, found `u128`"
+      }
+    ]
+  },
+  {
+    "code": "E0599",
+    "message": "no variant or associated item named `eq256` found for enum `CFactor` in the current scope",
+    "rendered": "error[E0599]: no variant or associated item named `eq256` found for enum `CFactor` in the current scope\n   --> crates/mprove/src/memstages.rs:584:33\n    |\n584 |         cf: msumcheck::CFactor::eq256(pt, pos),\n    |                                 ^^^^^ variant or associated item not found in `CFactor`\n    |\nnote: if you're trying to build a new `CFactor` consider using one of the following associated functions:\n      CFactor::tab\n      CFactor::tab8\n      CFactor::tab8s\n      CFactor::tab8p\n      and 5 others\n   --> /home/agent/workspace/repo/crates/msumcheck/src/compact.rs:147:5\n    |\n147 |     pub fn tab(src: Vec<K>, pos: Vec<usize>) -> CFactor {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n157 |     pub fn tab8(src: &[u8], pos: Vec<usize>) -> CFactor {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n165 |     pub fn tab8s(src: Arc<Vec<u8>>, pos: Vec<usize>) -> CFactor {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n170 |     pub fn tab8p(src: Arc<BitTab>, pos: Vec<usize>) -> CFactor {\n    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/memstages.rs",
+        "line": 584,
+        "column": 33,
+        "label": "variant or associated item not found in `CFactor`"
+      }
+    ]
+  },
+  {
+    "code": "E0599",
+    "message": "no variant named `Eq256` found for enum `CFactor`",
+    "rendered": "error[E0599]: no variant named `Eq256` found for enum `CFactor`\n   --> crates/mprove/src/memstages.rs:640:22\n    |\n640 |             CFactor::Eq256 { pt, pos, scalar } => {\n    |                      ^^^^^ variant not found in `CFactor`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/memstages.rs",
+        "line": 640,
+        "column": 22,
+        "label": "variant not found in `CFactor`"
+      }
+    ]
+  },
+  {
+    "code": "E0599",
+    "message": "no variant named `Eq256` found for enum `CFactor`",
+    "rendered": "error[E0599]: no variant named `Eq256` found for enum `CFactor`\n   --> crates/mprove/src/memstages.rs:864:49\n    |\n864 | ...                   msumcheck::CFactor::Eq256 { pt, pos, scalar } => {\n    |                                           ^^^^^ variant not found in `CFactor`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/memstages.rs",
+        "line": 864,
+        "column": 49,
+        "label": "variant not found in `CFactor`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:238:40\n    |\n238 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                               -------- ^^^ expected `&[K]`, found `&Vec<F256>`\n    |                               |\n    |                               arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 238,
+        "column": 40,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:238:30\n    |\n238 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                    --------- ^^^^^^^^^^^^^^ expected `&[F256]`, found `&Vec<K>`\n    |                    |\n    |                    arguments to this function are incorrect\n    |\n    = note: expected reference `&[F256]`\n               found reference `&Vec<mfield::K>`\nnote: function defined here\n   --> crates/mprove/src/memstages.rs:203:8\n    |\n203 | pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {\n    |        ^^^^^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 238,
+        "column": 30,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/regs.rs:257:25\n     |\n 257 |         let rep = rep_u(tab, lt, cube);\n     |                   ----- ^^^ expected `&[F256]`, found `&Vec<K>`\n     |                   |\n     |                   arguments to this function are incorrect\n     |\n     = note: expected reference `&[F256]`\n                found reference `&Vec<mfield::K>`\nnote: function defined here\n    --> crates/mprove/src/memstages.rs:1296:8\n     |\n1296 | pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {\n     |        ^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 257,
+        "column": 25,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:260:20\n    |\n260 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 260,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:265:42\n    |\n265 |                     fac(FacKind::Public, db.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 265,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:270:69\n    |\n270 |                     fac(FacKind::Base(code, seg_positions.clone()), segbits),\n    |                     --- required by a bound introduced by this call ^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 270,
+        "column": 69,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:271:42\n    |\n271 |                     fac(FacKind::Public, gb.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 271,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:274:51\n    |\n274 |             public_tabs: vec![eq_u.clone(), eq_u, db, gb],\n    |                                                   ^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 274,
+        "column": 51,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:285:41\n    |\n285 |         let eq_uj = expand_to(&eq_table(&puj), &(0..cube_uj).collect::<Vec<_>>(), cube);\n    |                                -------- ^^^^ expected `&[K]`, found `&Vec<F256>`\n    |                                |\n    |                                arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 285,
+        "column": 41,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:285:31\n    |\n285 |         let eq_uj = expand_to(&eq_table(&puj), &(0..cube_uj).collect::<Vec<_>>(), cube);\n    |                     --------- ^^^^^^^^^^^^^^^ expected `&[F256]`, found `&Vec<K>`\n    |                     |\n    |                     arguments to this function are incorrect\n    |\n    = note: expected reference `&[F256]`\n               found reference `&Vec<mfield::K>`\nnote: function defined here\n   --> crates/mprove/src/memstages.rs:203:8\n    |\n203 | pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {\n    |        ^^^^^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 285,
+        "column": 31,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:293:29\n    |\n293 |         let rep = expand_to(tab, &(0..cube_uj).collect::<Vec<_>>(), cube);\n    |                   --------- ^^^ expected `&[F256]`, found `&Vec<K>`\n    |                   |\n    |                   arguments to this function are incorrect\n    |\n    = note: expected reference `&[F256]`\n               found reference `&Vec<mfield::K>`\nnote: function defined here\n   --> crates/mprove/src/memstages.rs:203:8\n    |\n203 | pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {\n    |        ^^^^^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 293,
+        "column": 29,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:296:20\n    |\n296 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 296,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:301:42\n    |\n301 |                     fac(FacKind::Public, db.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 301,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:307:42\n    |\n307 |                     fac(FacKind::Public, gb.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 307,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:310:53\n    |\n310 |             public_tabs: vec![eq_uj.clone(), eq_uj, db, gb],\n    |                                                     ^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 310,
+        "column": 53,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:321:28\n    |\n321 |         let eqt = eq_table(&pt);\n    |                   -------- ^^^ expected `&[K]`, found `&Vec<F256>`\n    |                   |\n    |                   arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 321,
+        "column": 28,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:329:20\n    |\n329 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 329,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:333:42\n    |\n333 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 333,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:334:42\n    |\n334 |                     fac(FacKind::Public, du.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 334,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:338:42\n    |\n338 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 338,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:339:42\n    |\n339 |                     fac(FacKind::Public, du.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 339,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:340:42\n    |\n340 |                     fac(FacKind::Public, initv.clone()),\n    |                     ---                  ^^^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 340,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:343:31\n    |\n343 |             public_tabs: vec![eqt.clone(), eqt, du.clone(), du, initv],\n    |                               ^^^^^^^^^^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 343,
+        "column": 31,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:354:28\n    |\n354 |         let eqt = eq_table(&pt);\n    |                   -------- ^^^ expected `&[K]`, found `&Vec<F256>`\n    |                   |\n    |                   arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 354,
+        "column": 28,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/regs.rs:356:29\n     |\n 356 |         let rdg_rep = rep_u(&rdg, lt, cube);\n     |                       ----- ^^^^ expected `&[F256]`, found `&Vec<K>`\n     |                       |\n     |                       arguments to this function are incorrect\n     |\n     = note: expected reference `&[F256]`\n                found reference `&Vec<mfield::K>`\nnote: function defined here\n    --> crates/mprove/src/memstages.rs:1296:8\n     |\n1296 | pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {\n     |        ^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 356,
+        "column": 29,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:361:20\n    |\n361 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 361,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:365:42\n    |\n365 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 365,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:366:55\n    |\n366 |                     fac(FacKind::Derived(pref(cube)), vg2.clone()),\n    |                     ---                               ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 366,
+        "column": 55,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:369:42\n    |\n369 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 369,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:370:55\n    |\n370 |                     fac(FacKind::Derived(pref(cube)), vpg2.clone()),\n    |                     ---                               ^^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 370,
+        "column": 55,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:373:42\n    |\n373 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 373,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:375:55\n    |\n375 |                     fac(FacKind::Derived(pref(cube)), vg2),\n    |                     ---                               ^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 375,
+        "column": 55,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:378:42\n    |\n378 |                     fac(FacKind::Public, eqt.clone()),\n    |                     ---                  ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 378,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:383:31\n    |\n383 |             public_tabs: vec![eqt.clone(), eqt.clone(), eqt.clone(), eqt],\n    |                               ^^^^^^^^^^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 383,
+        "column": 31,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:394:40\n    |\n394 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                               -------- ^^^ expected `&[K]`, found `&Vec<F256>`\n    |                               |\n    |                               arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 394,
+        "column": 40,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:394:30\n    |\n394 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                    --------- ^^^^^^^^^^^^^^ expected `&[F256]`, found `&Vec<K>`\n    |                    |\n    |                    arguments to this function are incorrect\n    |\n    = note: expected reference `&[F256]`\n               found reference `&Vec<mfield::K>`\nnote: function defined here\n   --> crates/mprove/src/memstages.rs:203:8\n    |\n203 | pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {\n    |        ^^^^^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 394,
+        "column": 30,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/regs.rs:399:29\n     |\n 399 |         let tab_rep = rep_u(tab, lt, cube);\n     |                       ----- ^^^ expected `&[F256]`, found `&Vec<K>`\n     |                       |\n     |                       arguments to this function are incorrect\n     |\n     = note: expected reference `&[F256]`\n                found reference `&Vec<mfield::K>`\nnote: function defined here\n    --> crates/mprove/src/memstages.rs:1296:8\n     |\n1296 | pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {\n     |        ^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 399,
+        "column": 29,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:402:20\n    |\n402 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 402,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:408:55\n    |\n408 |                     fac(FacKind::Derived(pref(cube)), vpg.clone()),\n    |                     ---                               ^^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 408,
+        "column": 55,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:412:42\n    |\n412 |                     fac(FacKind::Public, dj.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 412,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:416:51\n    |\n416 |             public_tabs: vec![eq_u.clone(), eq_u, dj],\n    |                                                   ^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 416,
+        "column": 51,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:429:40\n    |\n429 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                               -------- ^^^ expected `&[K]`, found `&Vec<F256>`\n    |                               |\n    |                               arguments to this function are incorrect\n    |\n    = note: expected reference `&[mfield::K]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mpoly/src/lib.rs:24:8\n    |\n 24 | pub fn eq_table(r: &[K]) -> Vec<K> {\n    |        ^^^^^^^^\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 429,
+        "column": 40,
+        "label": "expected `&[K]`, found `&Vec<F256>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:429:30\n    |\n429 |         let eq_u = expand_to(&eq_table(&pu), &(0..lt).collect::<Vec<_>>(), cube);\n    |                    --------- ^^^^^^^^^^^^^^ expected `&[F256]`, found `&Vec<K>`\n    |                    |\n    |                    arguments to this function are incorrect\n    |\n    = note: expected reference `&[F256]`\n               found reference `&Vec<mfield::K>`\nnote: function defined here\n   --> crates/mprove/src/memstages.rs:203:8\n    |\n203 | pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {\n    |        ^^^^^^^^^ ---------\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 429,
+        "column": 30,
+        "label": "expected `&[F256]`, found `&Vec<K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:439:20\n    |\n439 |             claim: K::ZERO,\n    |                    ^^^^^^^ expected `F256`, found `K`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 439,
+        "column": 20,
+        "label": "expected `F256`, found `K`"
+      }
+    ]
+  },
+  {
+    "code": "E0277",
+    "message": "the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied",
+    "rendered": "error[E0277]: the trait bound `Vec<mfield::K>: IntoStageFactor` is not satisfied\n   --> crates/mprove/src/regs.rs:453:42\n    |\n453 |                     fac(FacKind::Public, dj.clone()),\n    |                     ---                  ^^^^^^^^^^ the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`\n    |                     |\n    |                     required by a bound introduced by this call\n    |\n    = help: the trait `IntoStageFactor` is implemented for `Vec<F256>`\nnote: required by a bound in `fac`\n   --> crates/mprove/src/memstages.rs:565:36\n    |\n565 | pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {\n    |                                    ^^^^^^^^^^^^^^^ required by this bound in `fac`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 453,
+        "column": 42,
+        "label": "the trait `IntoStageFactor` is not implemented for `Vec<mfield::K>`"
+      }
+    ]
+  },
+  {
+    "code": "E0308",
+    "message": "mismatched types",
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/regs.rs:457:59\n    |\n457 |             public_tabs: vec![e1.clone(), e2.clone(), e3, dj, ones(cube)],\n    |                                                           ^^ expected `Vec<F256>`, found `Vec<K>`\n    |\n    = note: expected struct `Vec<F256>`\n               found struct `Vec<mfield::K>`\n\n",
+    "primary_spans": [
+      {
+        "file": "crates/mprove/src/regs.rs",
+        "line": 457,
+        "column": 59,
+        "label": "expected `Vec<F256>`, found `Vec<K>`"
+      }
+    ]
+  }
+]

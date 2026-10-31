@@ -1,0 +1,27 @@
+   Compiling typenum v1.20.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling libc v0.2.191
+   Compiling either v1.19.0
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+   Compiling mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
+   Compiling mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+   Compiling marith v0.1.0 (/home/agent/workspace/repo/crates/marith)
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.1
+   Compiling block-buffer v0.12.0
+   Compiling rayon v1.12.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
+   Compiling msumcheck v0.1.0 (/home/agent/workspace/repo/crates/msumcheck)
+   Compiling mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
+   Compiling mspartan v0.1.0 (/home/agent/workspace/repo/crates/mspartan)
+   Compiling protocol-stage-check v0.1.0 (/home/agent/workspace/repo/work/proof-size/protocol/stage-check)
+error: could not compile `protocol-stage-check` (lib) due to 35 previous errors; 30 warnings emitted
+warning: build failed, waiting for other jobs to finish...

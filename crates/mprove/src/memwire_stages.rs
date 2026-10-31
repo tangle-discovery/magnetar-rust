@@ -36,7 +36,7 @@ use crate::memwire::{
 };
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mhash::{dom, Transcript};
-use mmem::dep::field::{add, mul, from_u128, ZERO, ONE};
+use mmem::dep::field::{add, from_u128, mul, ONE, ZERO};
 use mmem::dep::mle::{eq_table, eval_mle};
 use mmem::dep::sumcheck::{
     Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
@@ -81,7 +81,11 @@ fn mle7_pair(pt: &[K], old: u64, src: u64) -> K {
 
 /// A single-column MLE over the cycle vars: Sum_j eq(rho_j, j)*bit(j).
 pub(crate) fn col_mle(bits: &[u8], rho_j: &[K]) -> K {
-    let tab: Vec<K> = bits.iter().map(|&b| (b & 1) as u128).map(from_u128).collect();
+    let tab: Vec<K> = bits
+        .iter()
+        .map(|&b| (b & 1) as u128)
+        .map(from_u128)
+        .collect();
     eval_mle(&tab, rho_j)
 }
 
@@ -381,7 +385,10 @@ pub(crate) fn lanes_of(kind: usize, m: usize) -> (usize, usize) {
 fn eq4(pt: &[K], lane: usize) -> K {
     let mut acc: K = ONE;
     for t in 0..4 {
-        acc = mul(acc, add(add(ONE, pt[t]), from_u128(((lane >> t) & 1) as u128)));
+        acc = mul(
+            acc,
+            add(add(ONE, pt[t]), from_u128(((lane >> t) & 1) as u128)),
+        );
     }
     acc
 }
@@ -411,10 +418,16 @@ pub fn wired_rsh_mle(pt: &[K]) -> K {
                 }
                 let mut e = mul(w4, wh4);
                 for t in 0..7 {
-                    e = mul(e, add(add(ONE, pt[8 + t]), from_u128(((u >> t) & 1) as u128)));
+                    e = mul(
+                        e,
+                        add(add(ONE, pt[8 + t]), from_u128(((u >> t) & 1) as u128)),
+                    );
                 }
                 for t in 0..6 {
-                    e = mul(e, add(add(ONE, pt[15 + t]), from_u128(((o >> t) & 1) as u128)));
+                    e = mul(
+                        e,
+                        add(add(ONE, pt[15 + t]), from_u128(((o >> t) & 1) as u128)),
+                    );
                 }
                 acc = add(acc, e);
             }
@@ -558,7 +571,10 @@ pub fn shift_stage_prove(
                                     for tp in 0..tv {
                                         w = mul(
                                             w,
-                                            add(add(ONE, lo_bnd[tp]), from_u128(((l_lo >> tp) & 1) as u128)),
+                                            add(
+                                                add(ONE, lo_bnd[tp]),
+                                                from_u128(((l_lo >> tp) & 1) as u128),
+                                            ),
                                         );
                                     }
                                     let d = route_dot(kind, m, src_words[j], eqo);
@@ -569,11 +585,15 @@ pub fn shift_stage_prove(
                             for tp in 0..tv {
                                 qpre = mul(
                                     qpre,
-                                    add(add(ONE, lo_bnd[tp]), from_u128(((lane_lo >> tp) & 1) as u128)),
+                                    add(
+                                        add(ONE, lo_bnd[tp]),
+                                        from_u128(((lane_lo >> tp) & 1) as u128),
+                                    ),
                                 );
                             }
                             for (pi, &x) in pts3.iter().enumerate() {
-                                let qlo_x = add(add(ONE, x), from_u128(((lane_lo >> tv) & 1) as u128));
+                                let qlo_x =
+                                    add(add(ONE, x), from_u128(((lane_lo >> tv) & 1) as u128));
                                 let mut sum: K = ZERO;
                                 for &(w, lb, d) in &cands {
                                     let r_t = add(add(ONE, x), from_u128(lb as u128));
@@ -637,7 +657,10 @@ pub fn shift_stage_prove(
                                     for tp in 0..tv {
                                         w = mul(
                                             w,
-                                            add(add(ONE, hi_bnd[tp]), from_u128(((l_hi >> tp) & 1) as u128)),
+                                            add(
+                                                add(ONE, hi_bnd[tp]),
+                                                from_u128(((l_hi >> tp) & 1) as u128),
+                                            ),
                                         );
                                     }
                                     let d = route_dot(kind, m, src_words[j], eqo);
@@ -650,11 +673,15 @@ pub fn shift_stage_prove(
                             for tp in 0..tv {
                                 qpre = mul(
                                     qpre,
-                                    add(add(ONE, hi_bnd[tp]), from_u128(((lane_hi >> tp) & 1) as u128)),
+                                    add(
+                                        add(ONE, hi_bnd[tp]),
+                                        from_u128(((lane_hi >> tp) & 1) as u128),
+                                    ),
                                 );
                             }
                             for (pi, &x) in pts3.iter().enumerate() {
-                                let qhi_x = add(add(ONE, x), from_u128(((lane_hi >> tv) & 1) as u128));
+                                let qhi_x =
+                                    add(add(ONE, x), from_u128(((lane_hi >> tv) & 1) as u128));
                                 let mut sum: K = ZERO;
                                 for &(w, lb, d) in &cands {
                                     let r_t = add(add(ONE, x), from_u128(lb as u128));
@@ -727,7 +754,10 @@ pub fn shift_stage_prove(
             .map(|low| {
                 let mut w: K = ONE;
                 for tp in 0..tv {
-                    w = mul(w, add(add(ONE, u_bnd[tp]), from_u128(((low >> tp) & 1) as u128)));
+                    w = mul(
+                        w,
+                        add(add(ONE, u_bnd[tp]), from_u128(((low >> tp) & 1) as u128)),
+                    );
                 }
                 w
             })
@@ -747,7 +777,10 @@ pub fn shift_stage_prove(
                         let c = u >> (tv + 1);
                         let mut pu: K = ONE;
                         for tp in 0..tv {
-                            pu = mul(pu, add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)));
+                            pu = mul(
+                                pu,
+                                add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)),
+                            );
                         }
                         let r_t = add(add(ONE, x), from_u128(((u >> tv) & 1) as u128));
                         rsum[c] = add(rsum[c], mul(mul(mul(w, eqo[o]), pu), r_t));
@@ -846,7 +879,10 @@ pub fn shift_stage_prove(
                 for tp in (tv + 1)..6 {
                     s = mul(
                         s,
-                        add(add(ONE, r_o[tp]), from_u128(((idx >> (tp - tv - 1)) & 1) as u128)),
+                        add(
+                            add(ONE, r_o[tp]),
+                            from_u128(((idx >> (tp - tv - 1)) & 1) as u128),
+                        ),
                     );
                 }
                 s
@@ -866,12 +902,18 @@ pub fn shift_stage_prove(
                         }
                         let mut wu: K = ONE;
                         for tp in 0..7 {
-                            wu = mul(wu, add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)));
+                            wu = mul(
+                                wu,
+                                add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)),
+                            );
                         }
                         let idx = o >> (tv + 1);
                         let mut po: K = ONE;
                         for tp in 0..tv {
-                            po = mul(po, add(add(ONE, o_bnd[tp]), from_u128(((o >> tp) & 1) as u128)));
+                            po = mul(
+                                po,
+                                add(add(ONE, o_bnd[tp]), from_u128(((o >> tp) & 1) as u128)),
+                            );
                         }
                         let r_t = add(add(ONE, x), from_u128(((o >> tv) & 1) as u128));
                         so = add(so, mul(mul(mul(w, wu), mul(po, r_t)), sfx[idx]));
@@ -1303,7 +1345,10 @@ pub fn store_stage_prove(
                         // Wb_{1-tv} selector.
                         let mut wgo: K = ONE;
                         for tp in 0..tv {
-                            wgo = mul(wgo, add(add(ONE, h_bnd[tp]), from_u128(((h >> tp) & 1) as u128)));
+                            wgo = mul(
+                                wgo,
+                                add(add(ONE, h_bnd[tp]), from_u128(((h >> tp) & 1) as u128)),
+                            );
                         }
                         if 1 - tv > tv {
                             // Wb_{1-tv} at Boolean h_{1-tv}
@@ -1324,8 +1369,12 @@ pub fn store_stage_prove(
         h_bnd.push(r);
     }
     let rho_h = h_bnd.clone();
-    let wb0_s: Vec<K> = (0..nc).map(|j| add(add(ONE, rho_h[0]), wbit(j, 0))).collect();
-    let wb1_s: Vec<K> = (0..nc).map(|j| add(add(ONE, rho_h[1]), wbit(j, 1))).collect();
+    let wb0_s: Vec<K> = (0..nc)
+        .map(|j| add(add(ONE, rho_h[0]), wbit(j, 0)))
+        .collect();
+    let wb1_s: Vec<K> = (0..nc)
+        .map(|j| add(add(ONE, rho_h[1]), wbit(j, 1)))
+        .collect();
     // ---- u rounds: X mixed (per-j folded array); per-(a, class) R sums ----
     // [keccak-memory DIET#18] the 128-per-row xfold cache never
     // materializes: round 0 reads the (old,src) bits directly and the
@@ -1362,7 +1411,10 @@ pub fn store_stage_prove(
                         let c = u >> (tv + 1);
                         let mut pu: K = ONE;
                         for tp in 0..tv {
-                            pu = mul(pu, add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)));
+                            pu = mul(
+                                pu,
+                                add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)),
+                            );
                         }
                         let r_t = add(add(ONE, x), from_u128(((u >> tv) & 1) as u128));
                         rs[a][c] = add(rs[a][c], mul(mul(e2, pu), mul(r_t, v)));
@@ -1373,7 +1425,10 @@ pub fn store_stage_prove(
         }
         let mut ys = vec![ZERO; 3];
         for j in 0..nc {
-            let base = mul(mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]), wb1_s[j]);
+            let base = mul(
+                mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]),
+                wb1_s[j],
+            );
             for (pi, &x) in pts3.iter().enumerate() {
                 let mut s: K = ZERO;
                 for e in 0..nclass {
@@ -1435,7 +1490,10 @@ pub fn store_stage_prove(
                 for u in 0..128usize {
                     let mut wu: K = ONE;
                     for tp in 0..7 {
-                        wu = mul(wu, add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)));
+                        wu = mul(
+                            wu,
+                            add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)),
+                        );
                     }
                     for a in 0..8usize {
                         let v = rc_val(&wts, h, u, a);
@@ -1453,7 +1511,10 @@ pub fn store_stage_prove(
             let mut base = mul(
                 mul(
                     mul(
-                        mul(mul(eqj[j], from_u128(w.store[j] as u128)), mul(wb0_s[j], wb1_s[j])),
+                        mul(
+                            mul(eqj[j], from_u128(w.store[j] as u128)),
+                            mul(wb0_s[j], wb1_s[j]),
+                        ),
                         xs[j],
                     ),
                     ONE,
@@ -1461,7 +1522,10 @@ pub fn store_stage_prove(
                 ONE,
             );
             base = mul(
-                mul(mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]), wb1_s[j]),
+                mul(
+                    mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]),
+                    wb1_s[j],
+                ),
                 xs[j],
             );
             for tp in 0..tv {
@@ -1477,7 +1541,10 @@ pub fn store_stage_prove(
                     }
                     let mut po: K = ONE;
                     for tp in 0..tv {
-                        po = mul(po, add(add(ONE, a_bnd[tp]), from_u128(((a2 >> tp) & 1) as u128)));
+                        po = mul(
+                            po,
+                            add(add(ONE, a_bnd[tp]), from_u128(((a2 >> tp) & 1) as u128)),
+                        );
                     }
                     let r_t = add(add(ONE, x), from_u128(((a2 >> tv) & 1) as u128));
                     s = add(s, mul(mul(po, r_t), rcvs[pi][a2]));
@@ -1781,7 +1848,10 @@ mod tests {
                     ((src >> (u - 64)) & 1) as u128
                 }
             };
-            let r0 = (s ^ (s >> 31)) as u128;
+            let r0 = K {
+                lo: mfield::K((s ^ (s >> 31)) as u128),
+                hi: mfield::K((s.rotate_left(17) | 1) as u128),
+            };
             // old path: full 128-wide materialization, one bind_leading
             let mut mat: Vec<K> = (0..128).map(bits).collect();
             mmem::dep::mle::bind_leading(&mut mat, r0);
@@ -1800,7 +1870,10 @@ mod tests {
             // later rounds: both shapes bind with the same helper and stay
             // equal element-for-element
             for rd in 1..7 {
-                let r = ((s >> rd) ^ (s << rd)) as u128;
+                let r = K {
+                    lo: mfield::K(((s >> rd) ^ (s << rd)) as u128),
+                    hi: mfield::K((s.rotate_left(31) | 1) as u128),
+                };
                 mmem::dep::mle::bind_leading(&mut mat, r);
                 mmem::dep::mle::bind_leading(&mut lazy, r);
                 assert_eq!(mat, lazy, "round {rd} bind diverged");

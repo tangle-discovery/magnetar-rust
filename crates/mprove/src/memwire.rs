@@ -53,9 +53,8 @@ use crate::memstages_stages::{
 };
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
-use mfield::K as FK;
 use mhash::{dom, Transcript};
-use mmem::dep::field::{add, inv, mul, from_u128, ZERO, ONE};
+use mmem::dep::field::{add, from_u128, inv, mul, ONE, ZERO};
 use mmem::dep::mle::{bind_leading, eq_table, eval_mle, lt_mle};
 use mmem::dep::sumcheck::{
     Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
@@ -119,7 +118,10 @@ pub fn fk256(x: K) -> F256 {
 }
 
 pub(crate) fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
-    for &v in vs { tr.absorb_field256(d, v); }
+    tr.absorb_u32(d, u32::try_from(vs.len()).expect("field slice length"));
+    for &v in vs {
+        tr.absorb_field256(d, v);
+    }
 }
 
 pub(crate) fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
@@ -367,7 +369,13 @@ impl Iota0 {
             Iota0::Regs { wts } => {
                 let mut e: K = ONE;
                 for (t, &mt) in pt.iter().enumerate() {
-                    e = mul(e, add(add(ONE, mt), from_u128(((twist::REG_SP_INDEX >> t) & 1) as u128)));
+                    e = mul(
+                        e,
+                        add(
+                            add(ONE, mt),
+                            from_u128(((twist::REG_SP_INDEX >> t) & 1) as u128),
+                        ),
+                    );
                 }
                 mul(e, compress(wts, twist::REG_SP_WORD))
             }
@@ -411,7 +419,10 @@ fn eq_range(u: usize, y: usize, lo: usize, hi: usize) -> K {
     for t in lo..hi {
         acc = mul(
             acc,
-            add(add(ONE, from_u128(((u >> t) & 1) as u128)), from_u128(((y >> t) & 1) as u128)),
+            add(
+                add(ONE, from_u128(((u >> t) & 1) as u128)),
+                from_u128(((y >> t) & 1) as u128),
+            ),
         );
     }
     acc
@@ -460,7 +471,13 @@ fn iota0_affine(
                     eqv(rho, twist::REG_SP_INDEX),
                     eq_range(u, twist::REG_SP_INDEX, v + 1, a),
                 );
-                iw0[b] = mul(e, mul(add(ONE, from_u128(((twist::REG_SP_INDEX >> v) & 1) as u128)), cw));
+                iw0[b] = mul(
+                    e,
+                    mul(
+                        add(ONE, from_u128(((twist::REG_SP_INDEX >> v) & 1) as u128)),
+                        cw,
+                    ),
+                );
                 iw1[b] = mul(e, cw);
             }
         }
@@ -596,7 +613,10 @@ fn sparse_kv(
                     }
                     let yb = w_bkt[j];
                     let wbase = wlo[j];
-                    let e0 = mul(wbase, mul(add(ONE, from_u128(((wa[j] >> v) & 1) as u128)), incw[j]));
+                    let e0 = mul(
+                        wbase,
+                        mul(add(ONE, from_u128(((wa[j] >> v) & 1) as u128)), incw[j]),
+                    );
                     let e1 = mul(wbase, incw[j]);
                     if pull {
                         d0[yb] = add(d0[yb], e0);
@@ -670,7 +690,10 @@ fn sparse_kv(
                     if incw[j] != ZERO {
                         let yb = w_bkt[j];
                         let wbase = wlo[j];
-                        let e0 = mul(wbase, mul(add(ONE, from_u128(((wa[j] >> v) & 1) as u128)), incw[j]));
+                        let e0 = mul(
+                            wbase,
+                            mul(add(ONE, from_u128(((wa[j] >> v) & 1) as u128)), incw[j]),
+                        );
                         let e1 = mul(wbase, incw[j]);
                         if pull {
                             p0[yb] = add(p0[yb], e0);
@@ -707,8 +730,14 @@ fn sparse_kv(
         // extend the incremental prefixes with coordinate v
         let rv = rho[v];
         for j in 0..t {
-            rlo[j] = mul(rlo[j], add(add(ONE, rv), from_u128(((addrs[j] >> v) & 1) as u128)));
-            wlo[j] = mul(wlo[j], add(add(ONE, rv), from_u128(((wa[j] >> v) & 1) as u128)));
+            rlo[j] = mul(
+                rlo[j],
+                add(add(ONE, rv), from_u128(((addrs[j] >> v) & 1) as u128)),
+            );
+            wlo[j] = mul(
+                wlo[j],
+                add(add(ONE, rv), from_u128(((wa[j] >> v) & 1) as u128)),
+            );
         }
     }
     // ---- j rounds: fold (eq, d comps, Vs[, W2]) separately ----
@@ -850,7 +879,10 @@ fn sparse_i1(
                     // UNBOUND coordinates' eq(r_k, ·) evaluation at the selected address.
                     let mut soft = eqv(&rho, aj);
                     for t2 in (v + 1)..a {
-                        soft = mul(soft, add(add(ONE, r_k[t2]), from_u128(((aj >> t2) & 1) as u128)));
+                        soft = mul(
+                            soft,
+                            add(add(ONE, r_k[t2]), from_u128(((aj >> t2) & 1) as u128)),
+                        );
                     }
                     let gw = mul(g[j], incw[j]);
                     let s = mul(mul(gw, soft), bpre);
@@ -1596,7 +1628,10 @@ pub fn twist_stage_prove(
             for (t2, &rk) in r_k.iter().enumerate() {
                 e = mul(
                     e,
-                    add(add(ONE, rk), from_u128(((twist::REG_SP_INDEX >> t2) & 1) as u128)),
+                    add(
+                        add(ONE, rk),
+                        from_u128(((twist::REG_SP_INDEX >> t2) & 1) as u128),
+                    ),
                 );
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
@@ -1650,7 +1685,10 @@ pub fn twist_stage_prove(
         let bits: Vec<K> = (0..64)
             .into_par_iter()
             .map(|c| {
-                let col: Vec<K> = (0..t).map(|j| ((trace.incs[j] >> c) & 1) as u128).map(from_u128).collect();
+                let col: Vec<K> = (0..t)
+                    .map(|j| ((trace.incs[j] >> c) & 1) as u128)
+                    .map(from_u128)
+                    .collect();
                 eval_mle(&col, ptj)
             })
             .collect();
@@ -1675,7 +1713,10 @@ pub fn twist_stage_prove(
         let bits: Vec<K> = (0..64)
             .into_par_iter()
             .map(|c| {
-                let col: Vec<K> = (0..t).map(|j| ((trace.incs[j] >> c) & 1) as u128).map(from_u128).collect();
+                let col: Vec<K> = (0..t)
+                    .map(|j| ((trace.incs[j] >> c) & 1) as u128)
+                    .map(from_u128)
+                    .collect();
                 eval_mle(&col, &fj)
             })
             .collect();
@@ -1713,7 +1754,10 @@ pub fn twist_stage_prove(
         let bits: Vec<K> = (0..a)
             .into_par_iter()
             .map(|tt| {
-                let col: Vec<K> = (0..t).map(|j| ((seqs[s][j] >> tt) & 1) as u128).map(from_u128).collect();
+                let col: Vec<K> = (0..t)
+                    .map(|j| ((seqs[s][j] >> tt) & 1) as u128)
+                    .map(from_u128)
+                    .collect();
                 eval_mle(&col, &rho)
             })
             .collect();
@@ -1980,7 +2024,10 @@ pub fn twist_stage_verify(
             for (t2, &rk) in r_k.iter().enumerate() {
                 e = mul(
                     e,
-                    add(add(ONE, rk), from_u128(((twist::REG_SP_INDEX >> t2) & 1) as u128)),
+                    add(
+                        add(ONE, rk),
+                        from_u128(((twist::REG_SP_INDEX >> t2) & 1) as u128),
+                    ),
                 );
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
@@ -2227,9 +2274,7 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
 }
 
 pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
-    let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> {
-        Ok(*f)
-    };
+    let rd_k = |f: &mfield::tower256::F256| -> Result<K, String> { Ok(*f) };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
@@ -2295,13 +2340,12 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     }
     let (fresh, fresh_pts) = match sr.u32().map_err(|e| e.to_string())? {
         1 => {
-        let fq = rd_k(&mut sr, 6)?;
-        let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
-        let fj = rd_k(&mut sr, nj2)?;
-        let v = sr
-            .field256().map_err(|e| e.to_string())?;
-        let bits = rd_k(&mut sr, 64)?;
-        (Some((v, bits)), Some((fq, fj)))
+            let fq = rd_k(&mut sr, 6)?;
+            let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
+            let fj = rd_k(&mut sr, nj2)?;
+            let v = sr.field256().map_err(|e| e.to_string())?;
+            let bits = rd_k(&mut sr, 64)?;
+            (Some((v, bits)), Some((fq, fj)))
         }
         0 => (None, None),
         _ => return Err("invalid fresh option tag".into()),
@@ -2315,8 +2359,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
             let r = rd_k(&mut sr, nr)?;
             let r_prime = rd_k(&mut sr, nr)?;
-            let big_c = sr
-                .field256().map_err(|e| e.to_string())?;
+            let big_c = sr.field256().map_err(|e| e.to_string())?;
             let sc = get_sc(&mut sr)?;
             ohs.push(OnehotSc {
                 sc,

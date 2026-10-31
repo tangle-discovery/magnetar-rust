@@ -1,0 +1,4 @@
+   Compiling protocol-stage-check v0.1.0 (/home/agent/workspace/repo/work/proof-size/protocol/stage-check)
+error: could not compile `protocol-stage-check` (test "memwire_props") due to 68 previous errors; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `protocol-stage-check` (test "memstages_props") due to 62 previous errors

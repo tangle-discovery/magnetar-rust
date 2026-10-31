@@ -42,17 +42,21 @@
 //! one-hot WPJ cube (G block 2^(log_t+3+lq) bits) is GONE: the routing
 //! lives in lq EQM_k(u,j,qt) components of log_len log_t+4 each.
 
-use crate::wire::{put_field, put_fields256, put_u32, SectionReader};
+use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
-use mfield::K;
+use mfield::K as PackedK;
+type K = F256;
 use mhash::dom;
 use mhash::transcript::Transcript;
-use mpoly::{eq_table, mle_eval, mle_eval256, PolyId};
+use mmem::dep::field::from_u128 as kf;
+use mpoly::{
+    eq_table256 as eq_table, fold_table256 as mle_eval, fold_table256 as mle_eval256, PolyId,
+};
 
 /// Embed a K challenge point into F256 (claim-point lifting at stage
 /// boundaries; D6: points/values are F256).
 pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {
-    pt.iter().map(|&x| F256::from_k(x)).collect()
+    pt.to_vec()
 }
 
 pub const AUX_OFF: u32 = 101;
@@ -110,7 +114,7 @@ pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {
 }
 
 pub fn kb(b: u8) -> K {
-    K((b & 1) as u128)
+    kf((b & 1) as u128)
 }
 
 pub fn as_k(bits: &[u8]) -> Vec<K> {
@@ -137,8 +141,8 @@ pub fn mle_eval_bits(table: &msumcheck::BitTab, point: &[K]) -> K {
     // Halve the cube so both eq tables stay tiny (<= 2^ceil(n/2) entries).
     let k = n / 2;
     let hi = n - k;
-    let eq_low = mpoly::eq_table(&point[..k]);
-    let eq_high = mpoly::eq_table(&point[k..]);
+    let eq_low = mpoly::eq_table256(&point[..k]);
+    let eq_high = mpoly::eq_table256(&point[k..]);
     let mut acc = K::ZERO;
     for (h, &eh) in eq_high.iter().enumerate() {
         if eh == K::ZERO {
@@ -250,7 +254,7 @@ pub struct TapeTables {
     pub f_offs: Vec<K>,
     pub f_lf: Vec<K>,
     /// Carry residuals R(a,b) = sum_i 2^i c_i of the integer additions below
-    /// (characteristic 2: K(a) + K(b) + K(a+b) = K(R) — see `carry_residual`).
+    /// (characteristic 2: kf(a) + kf(b) + kf(a+b) = kf(R) — see `carry_residual`).
     /// f_rl[u] = R(f_off[u], f_lf[u]); f_rj[u + (j<<log_t)] = R(f_off[u], j).
     pub f_rl: Vec<K>,
     pub f_rj: Vec<K>,
@@ -271,7 +275,7 @@ pub struct TapeTables {
 /// c_i is the carry INTO bit i (c_0 = 0, c_{i+1} = maj(a_i, b_i, c_i)).
 /// The sum bits satisfy (a+b)_i = a_i XOR b_i XOR c_i, so as field
 /// embeddings in characteristic 2:
-///   K(a) + K(b) + K(a+b) = K(a^b^(a+b)) = K(R).
+///   kf(a) + kf(b) + kf(a+b) = kf(a^b^(a+b)) = kf(R).
 /// This is the exact correction term for field-valued sumchecks that state
 /// integer-successor identities (S1: OFFS = OFF + LF; S4: q = OFF + j) —
 /// without it the identities fail on any witness whose addition carries
@@ -286,7 +290,7 @@ pub fn carry_residual(a: u64, b: u64) -> K {
         // maj(ai, bi, c&1)
         c = (ai & bi) | (ai & c) | (bi & c);
     }
-    K(r)
+    kf(r)
 }
 
 pub fn build_tape_tables(
@@ -323,10 +327,10 @@ pub fn build_tape_tables(
     let mut f_lf = Vec::with_capacity(t);
     let mut acc = 0u64;
     for u in 0..t {
-        f_off[u] = K(acc as u128);
-        f_lf.push(K(len(u) as u128));
+        f_off[u] = kf(acc as u128);
+        f_lf.push(kf(len(u) as u128));
         acc += len(u);
-        f_offs[u] = K(acc as u128);
+        f_offs[u] = kf(acc as u128);
     }
     if acc as usize != out_len {
         return Err(format!(
@@ -335,12 +339,20 @@ pub fn build_tape_tables(
     }
     // Carry residuals for the field-valued integer-successor identities.
     let f_rl: Vec<K> = (0..t)
-        .map(|u| carry_residual(f_off[u].0 as u64, f_lf[u].0 as u64))
+        .map(|u| {
+            carry_residual(
+                f_off[u].to_k().expect("packed witness integer").0 as u64,
+                f_lf[u].to_k().expect("packed witness integer").0 as u64,
+            )
+        })
         .collect();
     let mut f_rj = vec![K::ZERO; t * 8];
     for u in 0..t {
         for j in 0..8usize {
-            f_rj[u + (j << log_t as usize)] = carry_residual(f_off[u].0 as u64, j as u64);
+            f_rj[u + (j << log_t as usize)] = carry_residual(
+                f_off[u].to_k().expect("packed witness integer").0 as u64,
+                j as u64,
+            );
         }
     }
     // Carry-BIT tables (committed): cl[u][i] = carry into bit i of
@@ -348,8 +360,8 @@ pub fn build_tape_tables(
     let maj3 = |a: u64, b: u64, c: u64| (a & b) | (a & c) | (b & c);
     let mut cl = msumcheck::BitTab::zeroed(t * 32);
     for u in 0..t {
-        let a = f_off[u].0 as u64;
-        let b = f_lf[u].0 as u64;
+        let a = f_off[u].to_k().expect("packed witness integer").0 as u64;
+        let b = f_lf[u].to_k().expect("packed witness integer").0 as u64;
         let mut c = 0u64;
         for i in 0..32usize {
             if c & 1 == 1 {
@@ -361,7 +373,7 @@ pub fn build_tape_tables(
     let mut cj = msumcheck::BitTab::zeroed(t * 8 * 32);
     for u in 0..t {
         for j in 0..8usize {
-            let a = f_off[u].0 as u64;
+            let a = f_off[u].to_k().expect("packed witness integer").0 as u64;
             let jj = j as u64;
             let mut c = 0u64;
             for i in 0..32usize {
@@ -385,7 +397,9 @@ pub fn build_tape_tables(
         let mut t8 = msumcheck::BitTab::zeroed(t * 8 * 2);
         for u in 0..t {
             for j in 0..8usize {
-                let qb = ((f_off[u].0 as u64 + j as u64) >> k) & 1;
+                let qb = ((f_off[u].to_k().expect("packed witness integer").0 as u64 + j as u64)
+                    >> k)
+                    & 1;
                 let base = u + (j << log_t as usize);
                 if qb == 0 {
                     t8.set_bit(base); // qt = 0
@@ -436,17 +450,26 @@ pub fn build_tape_tables(
     }
     let mut bits = vec![
         std::sync::Arc::new(enc_bits(
-            &f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(),
+            &f_off
+                .iter()
+                .map(|k| k.to_k().expect("packed witness integer").0 as u64)
+                .collect::<Vec<_>>(),
             32,
             log_t,
         )),
         std::sync::Arc::new(enc_bits(
-            &f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(),
+            &f_offs
+                .iter()
+                .map(|k| k.to_k().expect("packed witness integer").0 as u64)
+                .collect::<Vec<_>>(),
             32,
             log_t,
         )),
         std::sync::Arc::new(enc_bits(
-            &f_lf.iter().map(|k| k.0 as u64).collect::<Vec<_>>(),
+            &f_lf
+                .iter()
+                .map(|k| k.to_k().expect("packed witness integer").0 as u64)
+                .collect::<Vec<_>>(),
             32,
             log_t,
         )),
@@ -456,12 +479,18 @@ pub fn build_tape_tables(
         std::sync::Arc::new(lh),
         std::sync::Arc::new(cj),
         std::sync::Arc::new(enc_bits(
-            &f_off.iter().map(|k| k.0 as u64).collect::<Vec<_>>(),
+            &f_off
+                .iter()
+                .map(|k| k.to_k().expect("packed witness integer").0 as u64)
+                .collect::<Vec<_>>(),
             64,
             log_t,
         )),
         std::sync::Arc::new(enc_bits(
-            &f_offs.iter().map(|k| k.0 as u64).collect::<Vec<_>>(),
+            &f_offs
+                .iter()
+                .map(|k| k.to_k().expect("packed witness integer").0 as u64)
+                .collect::<Vec<_>>(),
             64,
             log_t,
         )),
@@ -513,10 +542,30 @@ pub fn pref(n: usize) -> Vec<usize> {
     (0..n).collect()
 }
 
-pub fn fac(kind: FacKind, cf: impl Into<msumcheck::CFactor>) -> Factor {
+pub trait IntoStageFactor {
+    fn into_stage_factor(self) -> msumcheck::CFactor;
+}
+impl IntoStageFactor for msumcheck::CFactor {
+    fn into_stage_factor(self) -> msumcheck::CFactor {
+        self
+    }
+}
+impl IntoStageFactor for Vec<F256> {
+    fn into_stage_factor(self) -> msumcheck::CFactor {
+        let n = self.len().trailing_zeros() as usize;
+        field_table(self, (0..n).collect())
+    }
+}
+fn field_table(src: Vec<F256>, pos: Vec<usize>) -> msumcheck::CFactor {
+    msumcheck::CFactor::Tab {
+        src: std::sync::Arc::new(src),
+        pos,
+    }
+}
+pub fn fac(kind: FacKind, cf: impl IntoStageFactor) -> Factor {
     Factor {
         kind,
-        cf: cf.into(),
+        cf: cf.into_stage_factor(),
     }
 }
 
@@ -524,7 +573,7 @@ pub fn fac(kind: FacKind, cf: impl Into<msumcheck::CFactor>) -> Factor {
 pub fn fac_t(kind: FacKind, src: Vec<K>, pos: Vec<usize>) -> Factor {
     Factor {
         kind,
-        cf: msumcheck::CFactor::tab(src, pos),
+        cf: field_table(src, pos),
     }
 }
 
@@ -532,7 +581,7 @@ pub fn fac_t(kind: FacKind, src: Vec<K>, pos: Vec<usize>) -> Factor {
 pub fn fac_eq(kind: FacKind, pt: Vec<K>, pos: Vec<usize>) -> Factor {
     Factor {
         kind,
-        cf: msumcheck::CFactor::eq(pt, pos),
+        cf: msumcheck::CFactor::eq256(pt, pos),
     }
 }
 
@@ -554,7 +603,7 @@ pub fn bexp(
 /// Naive full-cube materialization of a compact factor onto the K lattice
 /// (diagnostic diff harness only): out[e] = value of the factor at cube
 /// point e, with bit k of the source index = cube variable pos[k].
-fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
+fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<F256> {
     use msumcheck::CFactor;
     let gather = |pos: &[usize], e: usize| -> usize {
         let mut idx = 0usize;
@@ -565,25 +614,36 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
     };
     let mut out = Vec::with_capacity(1usize << num_vars);
     for e in 0..(1usize << num_vars) {
-        let v: mfield::K = match cf {
-            CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),
-            CFactor::Tab8 { src, pos } => mfield::K(src[gather(pos, e)] as u128),
-            CFactor::Tab8p { src, pos } => mfield::K(src.bit(gather(pos, e)) as u128),
+        let v: F256 = match cf {
+            CFactor::Tab { src, pos } => src[gather(pos, e)],
+            CFactor::Tab8 { src, pos } => kf(src[gather(pos, e)] as u128),
+            CFactor::Tab8p { src, pos } => kf(src.bit(gather(pos, e)) as u128),
             CFactor::Sparse8 { sup, pos } => {
                 let idx = gather(pos, e) as u64;
                 match sup.binary_search_by_key(&idx, |(i, _)| *i) {
-                    Ok(k) => mfield::K(sup[k].1.lo.0 as u128),
-                    Err(_) => mfield::K::ZERO,
+                    Ok(k) => sup[k].1,
+                    Err(_) => F256::ZERO,
                 }
             }
             CFactor::Eq { pt, pos, scalar } => {
-                let mut v = mfield::K(scalar.lo.0 as u128);
+                let mut v = *scalar;
                 for (k, &p) in pos.iter().enumerate() {
                     let bit = (e >> p) & 1;
                     v = v * if bit == 1 {
+                        F256::from_k(pt[k])
+                    } else {
+                        F256::ONE.add(F256::from_k(pt[k]))
+                    };
+                }
+                v
+            }
+            CFactor::Eq256 { pt, pos, scalar } => {
+                let mut v = *scalar;
+                for (k, &p) in pos.iter().enumerate() {
+                    v = v * if (e >> p) & 1 == 1 {
                         pt[k]
                     } else {
-                        mfield::K(1u128).add(pt[k])
+                        F256::ONE + pt[k]
                     };
                 }
                 v
@@ -593,15 +653,15 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
                 weights,
                 offset,
             } => {
-                let mut v = mfield::K(offset.lo.0 as u128);
+                let mut v = *offset;
                 for (k, &p) in pos.iter().enumerate() {
                     if (e >> p) & 1 == 1 {
-                        v = v + weights[k];
+                        v = v + F256::from_k(weights[k]);
                     }
                 }
                 v
             }
-            CFactor::Const { v } => mfield::K(v.lo.0 as u128),
+            CFactor::Const { v } => *v,
         };
         out.push(v);
     }
@@ -632,7 +692,7 @@ pub struct ScProof {
 
 pub struct TsBridge<'a>(pub &'a mut Transcript);
 impl msumcheck::ChallengeSource for TsBridge<'_> {
-    fn challenge_field(&mut self, domv: u32) -> K {
+    fn challenge_field(&mut self, domv: u32) -> PackedK {
         self.0.challenge_field(domv)
     }
 
@@ -691,7 +751,7 @@ pub fn sc_prove(
     // same factors and diff every round polynomial. Localizes compact-
     // engine shape bugs without touching outputs.
     if std::env::var("MAGNETAR_DIFF_REF").is_ok() {
-        let mat: Vec<Vec<Vec<mfield::K>>> = spec
+        let mat: Vec<Vec<Vec<F256>>> = spec
             .products
             .iter()
             .map(|p| {
@@ -700,7 +760,7 @@ pub fn sc_prove(
                     .collect()
             })
             .collect();
-        let mut b = msumcheck::SumcheckBuilder::try_new(mat)
+        let mut b = msumcheck::SumcheckBuilder::try_new256(mat)
             .unwrap()
             .with_threads(1);
         let mut mismatched = false;
@@ -734,7 +794,7 @@ pub fn sc_prove(
                     let (er, _) =
                         msumcheck::prove_compact(cfs, spec.num_vars, &mut rp, spec.domv, 1)
                             .unwrap();
-                    let mut b2 = msumcheck::SumcheckBuilder::try_new(vec![prod
+                    let mut b2 = msumcheck::SumcheckBuilder::try_new256(vec![prod
                         .iter()
                         .map(|f| materialize_k(&f.cf, spec.num_vars))
                         .collect::<Vec<_>>()])
@@ -794,6 +854,18 @@ pub fn sc_prove(
                                 put_u64(&mut f, pt.len() as u64);
                                 for k in pt {
                                     f.write_all(&k.0.to_le_bytes()).unwrap();
+                                }
+                                put_u64(&mut f, pos.len() as u64);
+                                for p in pos {
+                                    put_u64(&mut f, *p as u64);
+                                }
+                                put_f256(&mut f, *scalar);
+                            }
+                            msumcheck::CFactor::Eq256 { pt, pos, scalar } => {
+                                f.write_all(&[7u8]).unwrap();
+                                put_u64(&mut f, pt.len() as u64);
+                                for k in pt {
+                                    put_f256(&mut f, *k);
                                 }
                                 put_u64(&mut f, pos.len() as u64);
                                 for p in pos {
@@ -904,7 +976,7 @@ pub struct RecordingBridge<'a> {
     pub dom: u32,
 }
 impl msumcheck::ChallengeSource for RecordingBridge<'_> {
-    fn challenge_field(&mut self, domv: u32) -> K {
+    fn challenge_field(&mut self, domv: u32) -> PackedK {
         self.ts.challenge_field(domv)
     }
 
@@ -926,8 +998,8 @@ struct ReplayBridge {
     dom: u32,
 }
 impl msumcheck::ChallengeSource for ReplayBridge {
-    fn challenge_field(&mut self, _domv: u32) -> K {
-        K::ONE
+    fn challenge_field(&mut self, _domv: u32) -> PackedK {
+        PackedK::ONE
     }
 
     fn challenge_field256(&mut self, domv: u32) -> F256 {
@@ -991,7 +1063,7 @@ impl PubTab {
             PubTab::EqAt { point, positions } => {
                 let mut acc = F256::ONE;
                 for (k, &pos) in positions.iter().enumerate() {
-                    let a = F256::from_k(point[k]);
+                    let a = point[k];
                     let b = rho[pos];
                     acc = acc.mul(a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b))));
                 }
@@ -1008,7 +1080,7 @@ impl PubTab {
             PubTab::BitsLinear { from, to } => {
                 let mut acc = F256::ZERO;
                 for (k, j) in (*from..*to).enumerate() {
-                    acc = acc.add(F256::from_k(K(1u128 << k)).mul(rho[j]));
+                    acc = acc.add(std::convert::identity(kf(1u128 << k)).mul(rho[j]));
                 }
                 acc
             }
@@ -1020,7 +1092,7 @@ impl PubTab {
                 // identical by the MLE definition (pinned by
                 // pubtab_shapes_match_materialized).
                 let mut pts: Vec<F256> = vars.iter().map(|&p| rho[p]).collect();
-                let mut t: Vec<F256> = table.iter().map(|&v| F256::from_k(v)).collect();
+                let mut t: Vec<F256> = table.clone();
                 mpoly::mle_bind_all256(&mut t, &pts);
                 let _ = &mut pts;
                 t[0]
@@ -1217,7 +1289,7 @@ pub struct TapeStageProof {
 
 /// Draw a fresh point of n challenges.
 pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
-    (0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()
+    (0..n).map(|_| ts.challenge_field256(dom::TWIST)).collect()
 }
 
 /// Field-value table over the (u) cube replicated into `cube`.
@@ -1230,7 +1302,7 @@ pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
     for idx in 0..(1usize << cube) {
         let i = idx >> lt;
-        v.push(K(1u128 << (i.min(per - 1) + (i / per) * 0)));
+        v.push(kf(1u128 << (i.min(per - 1) + (i / per) * 0)));
     }
     v
 }
@@ -1240,7 +1312,7 @@ fn jf_ujq(cube: usize, lt: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
     for idx in 0..(1usize << cube) {
         let j = (idx >> lt) & 7;
-        v.push(K(j as u128));
+        v.push(kf(j as u128));
     }
     v
 }
@@ -1250,14 +1322,14 @@ fn qf_ujq(cube: usize, lt: usize) -> Vec<K> {
     let mut v = Vec::with_capacity(1 << cube);
     for idx in 0..(1usize << cube) {
         let q = idx >> (lt + 3);
-        v.push(K(q as u128));
+        v.push(kf(q as u128));
     }
     v
 }
 
 /// 2^i over the i:5 subcube (32 entries).
 fn pow2_i_tab() -> Vec<K> {
-    (0..32usize).map(|i| K(1u128 << i)).collect()
+    (0..32usize).map(|i| kf(1u128 << i)).collect()
 }
 
 /// pow2 expanded over a (.., i:5) cube with the i vars at [lt..lt+5).
@@ -1309,7 +1381,7 @@ fn c0_delta_tab(cb: usize) -> Vec<K> {
 
 /// 2^i over i:6 (64 entries).
 fn pow2_64_tab() -> Vec<K> {
-    (0..64usize).map(|i| K(1u128 << i)).collect()
+    (0..64usize).map(|i| kf(1u128 << i)).collect()
 }
 
 /// 1-var delta at zero (gates the 6th i-var): [1, 0].
@@ -1336,7 +1408,7 @@ fn j_bit_tab() -> Vec<K> {
     let mut v = vec![K::ZERO; 256];
     for j in 0..8usize {
         for i in 0..3usize {
-            v[j | (i << 3)] = K(((j >> i) & 1) as u128);
+            v[j | (i << 3)] = kf(((j >> i) & 1) as u128);
         }
     }
     v
@@ -1616,8 +1688,8 @@ pub fn prove_tape(
     // silent value change). Router own-index: q | j<<lq | u<<(lq+3).
     let mut router_idx: Vec<u64> = Vec::with_capacity(st.out_len);
     for u in 0..(1usize << st.lt) {
-        let off = tt.f_off[u].0 as u64;
-        let len = tt.f_lf[u].0 as u64;
+        let off = tt.f_off[u].to_k().expect("packed witness integer").0 as u64;
+        let len = tt.f_lf[u].to_k().expect("packed witness integer").0 as u64;
         for j in 0..len {
             let q = off + j;
             debug_assert!(q < (1u64 << st.lq));
@@ -1833,7 +1905,7 @@ pub fn prove_tape(
             products.push(vec![
                 eqt.clone(),
                 dk0.clone(),
-                fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE)),
+                fac(FacKind::Public, msumcheck::CFactor::Const { v: K::ONE }),
             ]);
             products.push(vec![
                 eqt.clone(),
@@ -2017,7 +2089,7 @@ pub fn prove_tape(
                     eqt.clone(),
                     dl.clone(),
                     d0i.clone(),
-                    fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE)),
+                    fac(FacKind::Public, msumcheck::CFactor::Const { v: K::ONE }),
                 ],
                 vec![
                     eqt.clone(),
@@ -2112,7 +2184,7 @@ pub fn prove_tape(
             q8_public_mle(&tt.output, tt.log_l2, &pt),
             "D1: Q8 table must equal the public output"
         );
-        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(v)));
+        claims.push((AUX_Q8, embed_point(&pt), std::convert::identity(v)));
     }
     // ---- D2: OFF row 0 = 0 (u-vars boolean-zero, i-vars random) ----
     {
@@ -2126,11 +2198,11 @@ pub fn prove_tape(
         let r5 = fresh_point(5, ts);
         let mut v = K::ZERO;
         for i in 0..32usize {
-            v = v + mpoly::eq_eval(&r5, i as u64) * K(((tt.out_len as u128 >> i) & 1));
+            v = v + mpoly::eq_eval256(&r5, i as u64) * kf(((tt.out_len as u128 >> i) & 1));
         }
         let mut pt = vec![K::ONE; st.lt];
         pt.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, embed_point(&pt), F256::from_k(v)));
+        claims.push((AUX_OFFS, embed_point(&pt), std::convert::identity(v)));
     }
     // ---- D4: PB8 == W tape bytes (paired claims) ----
     {
@@ -2148,8 +2220,8 @@ pub fn prove_tape(
         pt_tape.extend_from_slice(&p[..st.lt]); // u vars (high)
         let v2 = mle_eval_bits(tape_bits, &pt_tape);
         assert_eq!(v, v2, "D4: PB8 copy must equal the tape segment bytes");
-        claims.push((AUX_PB8, embed_point(&p), F256::from_k(v)));
-        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(v)));
+        claims.push((AUX_PB8, embed_point(&p), std::convert::identity(v)));
+        claims.push((tape_code, embed_point(&pt_tape), std::convert::identity(v)));
         d4_value = v;
     }
     Ok((TapeStageProof { scs, d4: d4_value }, claims))
@@ -2790,7 +2862,7 @@ pub fn verify_tape(
     {
         let pt = fresh_point(lq + 3, ts);
         let q8_mle = q8_public_mle(output, log_l2, &pt);
-        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(q8_mle)));
+        claims.push((AUX_Q8, embed_point(&pt), std::convert::identity(q8_mle)));
     }
     // D2: OFF row 0 = 0.
     {
@@ -2804,11 +2876,11 @@ pub fn verify_tape(
         let r5 = fresh_point(5, ts);
         let mut val = K::ZERO;
         for i in 0..32usize {
-            val = val + mpoly::eq_eval(&r5, i as u64) * K(((out_len as u128 >> i) & 1));
+            val = val + mpoly::eq_eval256(&r5, i as u64) * kf(((out_len as u128 >> i) & 1));
         }
         let mut full = vec![K::ONE; lt];
         full.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, embed_point(&full), F256::from_k(val)));
+        claims.push((AUX_OFFS, embed_point(&full), std::convert::identity(val)));
     }
     // D4: PB8 == W tape bytes (paired claims, value from the proof).
     {
@@ -2819,8 +2891,12 @@ pub fn verify_tape(
             pt_tape.push(K::ZERO);
         }
         pt_tape.extend_from_slice(&p[..lt]);
-        claims.push((AUX_PB8, embed_point(&p), F256::from_k(proof.d4)));
-        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(proof.d4)));
+        claims.push((AUX_PB8, embed_point(&p), std::convert::identity(proof.d4)));
+        claims.push((
+            tape_code,
+            embed_point(&pt_tape),
+            std::convert::identity(proof.d4),
+        ));
     }
     Ok(claims)
 }
@@ -2868,7 +2944,7 @@ pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
 
 pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {
     let mut b = Vec::new();
-    put_field(&mut b, p.d4);
+    put_field256(&mut b, p.d4);
     put_u32(&mut b, p.scs.len() as u32);
     for sc in &p.scs {
         let scb = sc_to_bytes(sc);
@@ -2880,7 +2956,7 @@ pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {
 
 pub fn tape_stage_from_bytes(bytes: &[u8]) -> Result<TapeStageProof, String> {
     let mut sr = SectionReader::new(bytes);
-    let d4 = sr.field().map_err(|e| e.to_string())?;
+    let d4 = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
     let mut scs = Vec::with_capacity(n);
     for _ in 0..n {
@@ -2990,7 +3066,7 @@ mod tape_tests {
         let mut ts = Transcript::new("magnetar-m3-tape");
         let (proof, claims_p) =
             prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).expect("prove");
-        let fp1 = ts.challenge_field(0x9999_0001);
+        let fp1 = ts.challenge_field256(0x9999_0001);
         let wire = tape_stage_to_bytes(&proof);
         let proof2 = tape_stage_from_bytes(&wire).expect("codec");
         assert_eq!(tape_stage_to_bytes(&proof2), wire);
@@ -3041,7 +3117,7 @@ mod tape_tests {
     }
 
     /// The characteristic-2 carry identity behind the S1/S4 residual terms:
-    /// K(a) + K(b) + K(a+b) = K(carry_residual(a,b)) for ALL integers —
+    /// kf(a) + kf(b) + kf(a+b) = kf(carry_residual(a,b)) for ALL integers —
     /// including carrying additions, where the bare three-term sum is
     /// nonzero (the pre-5276b1b S1/S4 failed e2e on exactly those).
     #[test]
@@ -3057,11 +3133,11 @@ mod tape_tests {
             (143, 1),
         ];
         for (a, b) in cases {
-            let lhs = K(a as u128) + K(b as u128) + K((a + b) as u128);
+            let lhs = kf(a as u128) + kf(b as u128) + kf((a + b) as u128);
             let r = carry_residual(a, b);
             assert_eq!(lhs, r, "({a}+{b}): K-sum must equal the residual");
             assert_eq!(
-                K(a as u128) + K(b as u128) + K((a + b) as u128) + r,
+                kf(a as u128) + kf(b as u128) + kf((a + b) as u128) + r,
                 K::ZERO,
                 "corrected identity must vanish"
             );
@@ -3102,7 +3178,7 @@ mod tape_tests {
         assert_ne!(raw, K::ZERO, "fixture must carry (bare S1 sum nonzero)");
         assert_eq!(
             raw,
-            K(0x4),
+            kf(0x4),
             "rows 1 and 3 carry: 1^1^2=2, 3^1^4=6, xor-sum 4"
         );
         let mut res = K::ZERO;
@@ -3149,7 +3225,7 @@ mod embed_tests {
             s
         };
         let src: Vec<K> = (0..(1usize << 4))
-            .map(|_| K((nx() as u128) << 64 | nx() as u128))
+            .map(|_| kf((nx() as u128) << 64 | nx() as u128))
             .collect();
         // src own vars: 4 (s0..s3) -> cube positions: s0->var4(c0), s1->var5,
         // s2->var0(a0), s3->var1
@@ -3176,7 +3252,7 @@ mod embed_tests {
         let (code, cpt, cv) = &claims[0];
         assert_eq!(*code, 999);
         // the mapped point: cpt[k] = rho[positions[k]]
-        let want = mpoly::mle_eval256(&src, cpt);
+        let want = mpoly::fold_table256(&src, cpt);
         assert_eq!(*cv, want, "final must equal source MLE at mapped point");
         let _ = proof;
     }
@@ -3346,13 +3422,13 @@ pub fn prove_shout(
 
     // derived tables
     let gam: Vec<K> = (0..(1usize << lw))
-        .map(|_| ts.challenge_field(dom::SHOUT))
+        .map(|_| ts.challenge_field256(dom::SHOUT))
         .collect();
     let pf: Vec<K> = (0..t)
         .map(|u| {
             let mut v = K::ZERO;
             for i in 0..la {
-                v = v + K(1u128 << i) * K(pc_bits[u + (i << lt)] as u128);
+                v = v + kf(1u128 << i) * kf(pc_bits[u + (i << lt)] as u128);
             }
             v
         })
@@ -3362,7 +3438,7 @@ pub fn prove_shout(
             let mut v = K::ZERO;
             for b in 0..(1usize << lw) {
                 let bit = fetch_bits.get(u + (b << lt)).copied().unwrap_or(0) & 1;
-                v = v + gam[b] * K(bit as u128);
+                v = v + gam[b] * kf(bit as u128);
             }
             v
         })
@@ -3372,7 +3448,7 @@ pub fn prove_shout(
             let mut v = K::ZERO;
             for b in 0..(1usize << lw) {
                 let bit = rom_bits.get(m + (b << st.la)).copied().unwrap_or(0) & 1;
-                v = v + gam[b] * K(bit as u128);
+                v = v + gam[b] * kf(bit as u128);
             }
             v
         })
@@ -3400,7 +3476,7 @@ pub fn prove_shout(
             (lt..cube).collect(),
         );
         let ohf_k = fac(FacKind::Base(AUX_OHF, pref(cube)), ohf8.clone());
-        let ones_cf = fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE));
+        let ones_cf = fac(FacKind::Public, msumcheck::CFactor::Const { v: K::ONE });
         let spec = ScSpec {
             num_vars: cube,
             claim: K::ZERO,
@@ -3472,7 +3548,7 @@ pub fn prove_shout(
         let per = 1usize << pc_alloc_vars;
         let pow2 = fac_t(
             FacKind::Public,
-            (0..per).map(|i| K(1u128 << i.min(per - 1))).collect(),
+            (0..per).map(|i| kf(1u128 << i.min(per - 1))).collect(),
             (lt..cube).collect(),
         );
         // pcbits: value = pc bit (u, i) — identity gather over the cube.
@@ -3606,12 +3682,12 @@ pub fn prove_shout(
                 (tab, 0)
             } else if *code == pc_code {
                 (
-                    pc_bits.iter().map(|&b| K(b as u128)).collect(),
+                    pc_bits.iter().map(|&b| kf(b as u128)).collect(),
                     pc_bits.len() / (1usize << (pt.len() - pc_alloc_vars)),
                 )
             } else if *code == fetch_code {
                 (
-                    fetch_bits.iter().map(|&b| K(b as u128)).collect(),
+                    fetch_bits.iter().map(|&b| kf(b as u128)).collect(),
                     fetch_bits.len() / (1usize << (pt.len() - fetch_alloc_vars)),
                 )
             } else {
@@ -3633,7 +3709,7 @@ pub fn prove_shout(
 }
 
 fn fresh_point_shout(n: usize, ts: &mut Transcript) -> Vec<K> {
-    (0..n).map(|_| ts.challenge_field(dom::SHOUT)).collect()
+    (0..n).map(|_| ts.challenge_field256(dom::SHOUT)).collect()
 }
 
 /// 1 iff all `n` own bits are zero (the shout dm/di/db delta tables).
@@ -3654,8 +3730,8 @@ fn shout_tab8(src: &[u8], cube: usize) -> msumcheck::CFactor {
     if src.len() == 1usize << cube {
         msumcheck::CFactor::tab8(src, pref(cube))
     } else {
-        msumcheck::CFactor::tab(
-            (0..(1usize << cube)).map(|i| K(src[i] as u128)).collect(),
+        field_table(
+            (0..(1usize << cube)).map(|i| kf(src[i] as u128)).collect(),
             pref(cube),
         )
     }
@@ -3715,7 +3791,7 @@ pub fn verify_shout(
     let _ = rom_log_len;
     // The gamma vector is drawn FIRST (H5/H6 depend on it).
     let gam: Vec<K> = (0..(1usize << lw))
-        .map(|_| ts.challenge_field(dom::SHOUT))
+        .map(|_| ts.challenge_field256(dom::SHOUT))
         .collect();
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
     let mut rom_claims: Vec<(Vec<F256>, F256)> = Vec::new();
@@ -4148,7 +4224,7 @@ mod pubtab_tests {
     }
 
     fn rand_k(s: &mut u64) -> K {
-        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+        kf(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
     fn rand_f256(s: &mut u64) -> F256 {
@@ -4173,12 +4249,12 @@ mod pubtab_tests {
                 .collect(),
             PubTab::Ones => vec![K::ONE; 1 << cube],
             PubTab::BitsLinear { from, to } => (0..(1usize << cube))
-                .map(|idx| K(((idx >> from) & ((1usize << (to - from)) - 1)) as u128))
+                .map(|idx| kf(((idx >> from) & ((1usize << (to - from)) - 1)) as u128))
                 .collect(),
             PubTab::LessThan { from, to, bound } => (0..(1usize << cube))
                 .map(|idx| {
                     let v = (idx >> from) & ((1usize << (to - from)) - 1);
-                    K(if v < *bound { 1 } else { 0 })
+                    kf(if v < *bound { 1 } else { 0 })
                 })
                 .collect(),
             PubTab::Small { vars, table } => {
@@ -4300,7 +4376,10 @@ mod pubtab_tests {
             assert_eq!(tab.len(), t * 8 * 2);
             for u in 0..t {
                 for j in 0..8usize {
-                    let qb = ((tt.f_off[u].0 as u64 + j as u64) >> k) & 1;
+                    let qb = ((tt.f_off[u].to_k().expect("packed witness integer").0 as u64
+                        + j as u64)
+                        >> k)
+                        & 1;
                     let base = u + (j << log_t as usize);
                     assert_eq!(tab.bit(base) as u64, 1 ^ qb, "EQM_{k}({u},{j},qt=0) = 1^qb");
                     assert_eq!(
@@ -4374,7 +4453,7 @@ mod diet7_eval_bits {
     }
 
     fn rand_k(s: &mut u64) -> K {
-        K(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
+        kf(((splitmix(s) as u128) << 64) | splitmix(s) as u128)
     }
 
     /// [DIET#7 pin] the streaming bit eval equals mle_eval over the
