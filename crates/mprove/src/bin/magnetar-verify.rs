@@ -61,27 +61,30 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let public_str =
         std::fs::read_to_string(public_path).map_err(|e| format!("read {public_path}: {e}"))?;
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
-    let (_reader, log2_t, _retired) =
+    let (_reader, log2_t, retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
-    if cycles == 0 {
-        return Err("cycles must be a positive integer".into());
-    }
+    // Invoke only after cryptographic verification authenticates the header.
+    // N bounds retired ISA instructions, not virtual cycles or padding T.
+    let check_bound = || {
+        if retired > cycles {
+            Err(format!("authenticated retired count {retired} exceeds --cycles {cycles}"))
+        } else {
+            Ok(())
+        }
+    };
     match mprove::engine::Scheme::for_vk(&vk) {
         mprove::engine::Scheme::Audit => {
-            // `--cycles` is a FLOOR for audit proofs (the trace is padded to
-            // exactly the budget; ARCHITECTURE.md §1).
-            if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
-                return Err(format!(
-                    "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
-                ));
+            // The legacy library's floor parameter is internal. Verify at
+            // the proof's own shape, then apply the authenticated ISA bound.
+            if log2_t > 31 {
+                return Err(format!("proof trace length 2^{log2_t} out of supported range"));
             }
-            mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
+            mprove::audit::verify(&vk.to_bytes(), 1u32 << log2_t, &proof_bytes, &public)?;
+            check_bound()
         }
         mprove::engine::Scheme::Construction3 => {
-            // C3: the proof's T is TRACE-driven (next_pow2(retired), stated
-            // in the header and bound by the argument itself; retired is
-            // bound exactly by TwistState) — the flag was the prover's run
-            // budget and imposes no verifier-side floor.
+            // C3 authenticates retired through its state argument. A valid
+            // proof establishes every upper bound N >= retired, even N > T.
             if public.program_hex != mprove::audit::hex(&vk.program_sha256) {
                 return Err("public program identity does not match the verifying key".into());
             }
@@ -103,7 +106,8 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             let mut last_err = None;
             for i in 1..=reps {
                 let t0 = std::time::Instant::now();
-                let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
+                let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes)
+                    .and_then(|()| check_bound());
                 let ms = t0.elapsed().as_secs_f64() * 1e3;
                 match res {
                     Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),
