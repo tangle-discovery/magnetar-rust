@@ -95,7 +95,10 @@ def main():
         case.mkdir(exist_ok=True)
         (case / "proof.bin").write_bytes(proof)
         (case / "vk.bin").write_bytes(vk)
-        (case / "public.json").write_text(json.dumps(pub, separators=(",", ":")) + "\n")
+        # PublicJson currently accepts the prover's spaced JSON encoding only.
+        # Keep mutations in that encoding so honest control reaches the proof
+        # verifier, and rejections cannot be credited to a formatting mismatch.
+        (case / "public.json").write_text(json.dumps(pub) + "\n")
         run(name, [bins["verify"], "--vk", case / "vk.bin", "--cycles", args.cycles,
                    "--proof", case / "proof.bin", "--public", case / "public.json"], expected)
 
