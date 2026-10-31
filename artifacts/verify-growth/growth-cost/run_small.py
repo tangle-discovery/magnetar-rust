@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Serial native measurements, full hashes, explicit scope and literal argv."""
 import hashlib,json,os,pathlib,platform,re,shutil,struct,subprocess,time
+from landlock import restrict
 
 ROOT=pathlib.Path(__file__).resolve().parents[3]
 HERE=pathlib.Path(__file__).resolve().parent
@@ -9,13 +10,15 @@ def textcmd(a): return subprocess.check_output(a,cwd=ROOT,text=True).strip()
 def run(name,argv,env,cwd=ROOT):
     argv=list(map(str,argv)); out=HERE/(name+'.stdout'); err=HERE/(name+'.stderr')
     with out.open('wb') as o,err.open('wb') as e:
-        t=time.perf_counter_ns(); p=subprocess.Popen(argv,cwd=cwd,env=env,stdout=o,stderr=e)
+        jailed=pathlib.Path(argv[0]).name=='magnetar-verify'
+        pre=(lambda:restrict(cwd,argv[0],ROOT/'guests/scale/bin/fibonacci-scale.e12.elf')) if jailed else None
+        t=time.perf_counter_ns(); p=subprocess.Popen(argv,cwd=cwd,env=env,stdout=o,stderr=e,preexec_fn=pre)
         _,status,r=os.wait4(p.pid,0); wall=(time.perf_counter_ns()-t)/1e6
         p.returncode=os.waitstatus_to_exitcode(status)
     row=dict(name=name,argv=argv,cwd=str(cwd),exit=p.returncode,cold_ms=wall,
              cpu_ms=(r.ru_utime+r.ru_stime)*1000,user_ms=r.ru_utime*1000,
              system_ms=r.ru_stime*1000,peak_rss_kib=r.ru_maxrss,
-             stdout=out.name,stderr=err.name)
+             stdout=out.name,stderr=err.name,landlock=jailed)
     with (HERE/'commands.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
     print(name,p.returncode,round(wall,3),flush=True)
     return row

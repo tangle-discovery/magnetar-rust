@@ -263,6 +263,7 @@ fn assemble_claims(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    mpcs::prof::audit_mark("c3", label);
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -1051,6 +1052,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
 
 /// Jailed verification: vk (Construction 3 flavor) + proof + public input.
 pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
+    mpcs::prof::audit_reset("c3");
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }

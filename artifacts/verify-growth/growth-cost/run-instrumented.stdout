@@ -1,0 +1,13 @@
+instrumented-preprocess 0 12.313
+instrumented-prove 0 6019.692
+instrumented-cold-0 0 39.797
+instrumented-cold-1 0 41.28
+instrumented-cold-2 0 39.406
+instrumented-warm 0 131.233
+instrumented-other-key 0 6.706
+instrumented-wrong-output 1 12.709
+instrumented-byte-tamper 1 35.18
+instrumented-cross-program 1 4.121
+source | input_sha256 | T | retired | proof_bytes | cold_ms | cpu_ms | warm_ms | rejects
+029e43bcc983da04005b29b2bae1dbf0cdec6ed7 | c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0 | 4096 | 3141 | 543724 | 39.797242 | 39.144 | 28.32 | {'wrong-output': True, 'byte-tamper': True, 'cross-program': True}
+SMALL_HONEST_REJECTIONS_OK

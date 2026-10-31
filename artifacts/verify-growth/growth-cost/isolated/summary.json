@@ -1,0 +1,131 @@
+{
+  "source": "029e43bcc983da04005b29b2bae1dbf0cdec6ed7",
+  "input_sha256": "c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0",
+  "T": 4096,
+  "retired": 3141,
+  "proof_bytes": 543724,
+  "cold_ms": 49.764631,
+  "cpu_ms": 48.954,
+  "warm_ms": 33.66,
+  "rejects": {
+    "wrong-output": true,
+    "byte-tamper": true,
+    "cross-program": true
+  },
+  "cold_trials": [
+    {
+      "name": "isolated-cold-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/isolated/jail",
+      "exit": 0,
+      "cold_ms": 50.783516,
+      "cpu_ms": 49.898999999999994,
+      "user_ms": 43.788999999999994,
+      "system_ms": 6.11,
+      "peak_rss_kib": 14924,
+      "stdout": "isolated-cold-0.stdout",
+      "stderr": "isolated-cold-0.stderr",
+      "landlock": true
+    },
+    {
+      "name": "isolated-cold-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/isolated/jail",
+      "exit": 0,
+      "cold_ms": 49.764631,
+      "cpu_ms": 48.954,
+      "user_ms": 40.961999999999996,
+      "system_ms": 7.991999999999999,
+      "peak_rss_kib": 14760,
+      "stdout": "isolated-cold-1.stdout",
+      "stderr": "isolated-cold-1.stderr",
+      "landlock": true
+    },
+    {
+      "name": "isolated-cold-2",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/isolated/jail",
+      "exit": 0,
+      "cold_ms": 48.125063,
+      "cpu_ms": 47.348,
+      "user_ms": 42.311,
+      "system_ms": 5.037,
+      "peak_rss_kib": 14776,
+      "stdout": "isolated-cold-2.stdout",
+      "stderr": "isolated-cold-2.stderr",
+      "landlock": true
+    }
+  ],
+  "warm_trial": {
+    "name": "isolated-warm",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/isolated/jail",
+    "exit": 0,
+    "cold_ms": 154.704325,
+    "cpu_ms": 153.46300000000002,
+    "user_ms": 136.3,
+    "system_ms": 17.162999999999997,
+    "peak_rss_kib": 14608,
+    "stdout": "isolated-warm.stdout",
+    "stderr": "isolated-warm.stderr",
+    "landlock": true
+  },
+  "warm_compute_ms": [
+    48.19,
+    36.93,
+    33.66,
+    29.79
+  ],
+  "hashes": {
+    "program.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "seed.bin": "c9446e8ac70c10d5d80612a7321854402f5eb5c705cf3323fe97952609b2f6b0",
+    "proof.bin": "c6ee0d9342ef11038b80d032bb804b53211c0dd83e05e9107b4033878eb6e389",
+    "public.json": "2be29f4f3e704c1ec75252aa30c0fad82e78b346f5f26b612d162ddc728917aa",
+    "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+  },
+  "binary_hashes": {
+    "preprocess": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161",
+    "prove": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+    "verify": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37"
+  }
+}

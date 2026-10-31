@@ -1,0 +1,2 @@
+LANDLOCK_ABI=4 PROGRAM_READ_DENIED
+magnetar-verify: REJECT — public program identity does not match the verifying key

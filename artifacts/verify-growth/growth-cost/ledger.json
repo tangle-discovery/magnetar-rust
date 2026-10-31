@@ -1,0 +1,123 @@
+{
+  "RS_per_level_exact": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889/259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336",
+  "RS_per_level_bits": 123.68117478509546,
+  "RS_union10_exact": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445/129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+  "RS_union10_bits": 120.3592466902081,
+  "RS_union10_pass": true,
+  "digest_equations": 35760,
+  "digest_union_classical_ROM_bits": 240.87394088392932,
+  "warning": "ROM/QROM theorem applicability and message binding remain open; these are conditional ledger prices.",
+  "sc_degrees": {
+    "12": {
+      "groups": {
+        "regs": {
+          "identities": 396,
+          "onehot_sc": 288,
+          "nonempty_sc": 162,
+          "bitbind_sc": 162,
+          "total": 1008,
+          "priced_bits": 118.02272007650008
+        },
+        "ram": {
+          "identities": 672,
+          "onehot_sc": 288,
+          "nonempty_sc": 198,
+          "bitbind_sc": 312,
+          "total": 1470,
+          "priced_bits": 117.47839956027627
+        },
+        "scan": {
+          "identities": 152,
+          "onehot_sc": 96,
+          "nonempty_sc": 50,
+          "bitbind_sc": 52,
+          "total": 350,
+          "priced_bits": 119.54878888816768
+        }
+      },
+      "other": {
+        "state_sc": 12,
+        "shift_sc": 90,
+        "store_sc": 120
+      },
+      "F128_SC_units_only": 3050,
+      "F128_SC_priced_bits": 116.42540647266239,
+      "over_2^-120_budget": true,
+      "excluded": "initial random-polynomial detection, one-hot r choice, batching/compression, tape/Shout/VS/PCS/hash/FS; all would add terms"
+    },
+    "20": {
+      "groups": {
+        "regs": {
+          "identities": 588,
+          "onehot_sc": 480,
+          "nonempty_sc": 258,
+          "bitbind_sc": 234,
+          "total": 1560,
+          "priced_bits": 117.39266968625039
+        },
+        "ram": {
+          "identities": 832,
+          "onehot_sc": 480,
+          "nonempty_sc": 294,
+          "bitbind_sc": 376,
+          "total": 1982,
+          "priced_bits": 117.04725875281352
+        },
+        "scan": {
+          "identities": 248,
+          "onehot_sc": 160,
+          "nonempty_sc": 82,
+          "bitbind_sc": 84,
+          "total": 574,
+          "priced_bits": 118.83509307332432
+        }
+      },
+      "other": {
+        "state_sc": 20,
+        "shift_sc": 122,
+        "store_sc": 184
+      },
+      "F128_SC_units_only": 4442,
+      "F128_SC_priced_bits": 115.88300632245301,
+      "over_2^-120_budget": true,
+      "excluded": "initial random-polynomial detection, one-hot r choice, batching/compression, tape/Shout/VS/PCS/hash/FS; all would add terms"
+    },
+    "24": {
+      "groups": {
+        "regs": {
+          "identities": 684,
+          "onehot_sc": 576,
+          "nonempty_sc": 306,
+          "bitbind_sc": 270,
+          "total": 1836,
+          "priced_bits": 117.15764965658619
+        },
+        "ram": {
+          "identities": 912,
+          "onehot_sc": 576,
+          "nonempty_sc": 342,
+          "bitbind_sc": 408,
+          "total": 2238,
+          "priced_bits": 116.8720056790236
+        },
+        "scan": {
+          "identities": 296,
+          "onehot_sc": 192,
+          "nonempty_sc": 98,
+          "bitbind_sc": 100,
+          "total": 686,
+          "priced_bits": 118.57793523382719
+        }
+      },
+      "other": {
+        "state_sc": 24,
+        "shift_sc": 138,
+        "store_sc": 216
+      },
+      "F128_SC_units_only": 5138,
+      "F128_SC_priced_bits": 115.67300882509919,
+      "over_2^-120_budget": true,
+      "excluded": "initial random-polynomial detection, one-hot r choice, batching/compression, tape/Shout/VS/PCS/hash/FS; all would add terms"
+    }
+  }
+}

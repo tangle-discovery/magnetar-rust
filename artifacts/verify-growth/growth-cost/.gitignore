@@ -1,3 +1,5 @@
 probe
 rustup-init.sh
 rustup-install.log
+
+shapes

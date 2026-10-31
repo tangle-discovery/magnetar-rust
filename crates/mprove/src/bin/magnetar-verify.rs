@@ -6,6 +6,7 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
+    mpcs::prof::audit_reset("cli");
     let mut vk: Option<String> = None;
     let mut cycles: Option<u32> = None;
     let mut proof: Option<String> = None;
@@ -45,6 +46,7 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    mpcs::prof::audit_mark("cli", "arguments");
     match run(&vk, cycles, &proof, &public) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
@@ -61,6 +63,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let public_str =
         std::fs::read_to_string(public_path).map_err(|e| format!("read {public_path}: {e}"))?;
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
+    mpcs::prof::audit_mark("cli", "read_decode");
     let (_reader, log2_t, _retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
     if cycles == 0 {
@@ -102,6 +105,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 .unwrap_or(1);
             let mut last_err = None;
             for i in 1..=reps {
+                mpcs::prof::audit_reset("mpcs");
                 let t0 = std::time::Instant::now();
                 let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
                 let ms = t0.elapsed().as_secs_f64() * 1e3;
@@ -121,6 +125,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             if let Some(e) = last_err {
                 return Err(e);
             }
+            mpcs::prof::audit_mark("cli", "verify_repeats");
             return Ok(());
         }
     }

@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "artifacts/verify-growth/growth-cost/shapes",
+      "domain",
+      "34"
+    ],
+    "returncode": 0,
+    "stdout": "QUERY_DOMAIN n=34 rows=2147483648 narrowed=2147483648\nQUERY_DOMAIN_OK\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "artifacts/verify-growth/growth-cost/shapes",
+      "domain",
+      "35"
+    ],
+    "returncode": -6,
+    "stdout": "QUERY_DOMAIN n=35 rows=4294967296 narrowed=0\n",
+    "stderr": "\nthread 'main' panicked at crates/mhash/src/transcript.rs:145:9:\nchallenge_u32 needs n >= 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "argv": [
+      "artifacts/verify-growth/growth-cost/shapes",
+      "domain",
+      "36"
+    ],
+    "returncode": -6,
+    "stdout": "QUERY_DOMAIN n=36 rows=8589934592 narrowed=0\n",
+    "stderr": "\nthread 'main' panicked at crates/mhash/src/transcript.rs:145:9:\nchallenge_u32 needs n >= 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  }
+]
