@@ -2,7 +2,7 @@
   "observed_utc": "2026-10-31T23:48:51.302676+00:00",
   "role": "resumed exact proof-byte accountant",
   "sandbox": "sandbox-b95e24b0dcb1",
-  "worker": "runtime worker identity not exposed; retained session 4df432f623dfe92a5cfa4a7519e71ac6508c16215396f28aad332badd83d8a19",
+  "worker": "magnetar-rust-sandbox-20261031j:s1:s3",
   "hostname": "c340f05a257a",
   "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-b95e24b0dcb1",
   "base": "e516379",
@@ -13,11 +13,11 @@
     "a7d45150ed90156dc557994b5ca29e8ec2c843e8"
   ],
   "current_source_requested": "9a12003a149c16b07badc60b36f7f4911c13152e",
-  "current_source_available": false,
+  "current_source_available": "producer object unavailable; identical protocol aggregate independently reconstructed at e14f523",
   "hypothesis": "independent parser and active native codecs partition the repaired strict proof exactly",
   "rival": "inherited ten-section or inner-v1 assumptions misclassify current bytes",
   "decisive_check": "sum-to-length plus per-stage native canonical roundtrips, full verify, malformed table and proof rejection",
-  "next": "reconstruct root464ca04 plus isolated field and Shout source for small-only current controls; await lead current large bytes through Git",
+  "next": "run malformed accounting-table controls and exact opening-category comparison; publish current evidence batch",
   "large_run": "do not duplicate PID176828 in sandbox-b233675c7f2c",
   "knowledge_pending": [
     "knowledge_read#1"
@@ -28,5 +28,10 @@
   "commands_executed": [
     "git -C repo fetch origin +refs/disco/magnetar-rust-sandbox-20261031j/*:refs/disco/magnetar-rust-sandbox-20261031j/*",
     "git -C repo restore --source=a7d4515 -- artifacts/proof-size/accounting-j"
-  ]
+  ],
+  "knowledge_state_write": "confirmed",
+  "checks": {
+    "small": "457220 bytes independently reproduced;63 accounting controls;34 native controls pass",
+    "large": "lead3d52ff3 imported905316B; local native verify and complete partition pass; no duplicate prove"
+  }
 }

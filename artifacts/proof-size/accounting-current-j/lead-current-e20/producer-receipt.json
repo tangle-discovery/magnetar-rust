@@ -1,0 +1,428 @@
+{
+  "source_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "protocol_files_sha256": "10f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7",
+  "dirty_tracked_files": [],
+  "input_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "guest_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "guest_path": "guests/scale/bin/fibonacci-scale.e20.elf",
+  "requested_cycles": 1048576,
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "environment": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+  "proof_bytes": 905316,
+  "vk_bytes": 155,
+  "log2_t": 20,
+  "retired": 732652,
+  "sections": [
+    {
+      "name": "requested_cycles",
+      "start": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "start": 28,
+      "bytes": 11788
+    },
+    {
+      "name": "registers",
+      "start": 11820,
+      "bytes": 96564
+    },
+    {
+      "name": "RAM",
+      "start": 108388,
+      "bytes": 118208
+    },
+    {
+      "name": "tape",
+      "start": 226600,
+      "bytes": 40300
+    },
+    {
+      "name": "scan",
+      "start": 266904,
+      "bytes": 43824
+    },
+    {
+      "name": "state",
+      "start": 310732,
+      "bytes": 4344
+    },
+    {
+      "name": "shift",
+      "start": 315080,
+      "bytes": 7940
+    },
+    {
+      "name": "store",
+      "start": 323024,
+      "bytes": 8528
+    },
+    {
+      "name": "Shout",
+      "start": 331556,
+      "bytes": 7604
+    },
+    {
+      "name": "Mosaic",
+      "start": 339164,
+      "bytes": 566152
+    }
+  ],
+  "budget_frame": "section",
+  "framing_bytes": 60,
+  "binary_sha256": {
+    "magnetar-preprocess": "205f35ea4630c17e890a9021c4ff80ba123d7a333dfe080c86499bedc79fec26",
+    "magnetar-prove": "bb44c6f9c55576ce1d867e6fc7ea3538b809f11bb387a1feb76010ab1b702a25",
+    "magnetar-verify": "4158127e4bbc2664604441aedc821de328008d1ab56f7dac3b08e5fd8b65afeb"
+  },
+  "manifest_security_bits": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/review-current/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.04215956799816922,
+      "log": "command-0.log",
+      "user_cpu_s": 0.0027719999999999997,
+      "system_cpu_s": 0.017556,
+      "peak_rss_KiB": 20736
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/review-current/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 562.7877990080015,
+      "log": "command-1.log",
+      "user_cpu_s": 1930.600185,
+      "system_cpu_s": 70.66729,
+      "peak_rss_KiB": 6845992
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.0799859459984873,
+      "log": "command-2.log",
+      "user_cpu_s": 0.053496999999999996,
+      "system_cpu_s": 0.018168999999999998,
+      "peak_rss_KiB": 20864
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/requested_cycles-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.007873070000641746,
+      "log": "command-3.log",
+      "user_cpu_s": 0.002078,
+      "system_cpu_s": 0.005196999999999999,
+      "peak_rss_KiB": 20864
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/VS-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.019515158001013333,
+      "log": "command-4.log",
+      "user_cpu_s": 0.0049689999999999995,
+      "system_cpu_s": 0.013913,
+      "peak_rss_KiB": 21504
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/registers-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.026751106001029257,
+      "log": "command-5.log",
+      "user_cpu_s": 0.022022,
+      "system_cpu_s": 0.004004,
+      "peak_rss_KiB": 21504
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/RAM-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.020716670998808695,
+      "log": "command-6.log",
+      "user_cpu_s": 0.013774,
+      "system_cpu_s": 0.005902999999999999,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/tape-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.02162101499925484,
+      "log": "command-7.log",
+      "user_cpu_s": 0.016772,
+      "system_cpu_s": 0.003946,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/scan-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.022565639999811538,
+      "log": "command-8.log",
+      "user_cpu_s": 0.015757,
+      "system_cpu_s": 0.005908,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/state-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.022165406997373793,
+      "log": "command-9.log",
+      "user_cpu_s": 0.015198,
+      "system_cpu_s": 0.006078999999999999,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/shift-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.045197901999927126,
+      "log": "command-10.log",
+      "user_cpu_s": 0.029099999999999997,
+      "system_cpu_s": 0.015052,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/store-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.025477684997895267,
+      "log": "command-11.log",
+      "user_cpu_s": 0.024496,
+      "system_cpu_s": 0.0,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/Shout-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.025917918999766698,
+      "log": "command-12.log",
+      "user_cpu_s": 0.018043,
+      "system_cpu_s": 0.007016,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/Mosaic-middle-flip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.030940998000005493,
+      "log": "command-13.log",
+      "user_cpu_s": 0.025432999999999997,
+      "system_cpu_s": 0.0048909999999999995,
+      "peak_rss_KiB": 21516
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/truncated.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.010148623001441592,
+      "log": "command-14.log",
+      "user_cpu_s": 0.004184,
+      "system_cpu_s": 0.005229999999999999,
+      "peak_rss_KiB": 22284
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/extended.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.011151137001434108,
+      "log": "command-15.log",
+      "user_cpu_s": 0.001921,
+      "system_cpu_s": 0.008645,
+      "peak_rss_KiB": 22284
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-current/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public-wrong-output.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.023709746998065384,
+      "log": "command-16.log",
+      "user_cpu_s": 0.009009999999999999,
+      "system_cpu_s": 0.014015999999999999,
+      "peak_rss_KiB": 22284
+    }
+  ],
+  "hardware": {
+    "cpu": "AMD EPYC-Genoa Processor",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.42",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "scope": "native diagnostic and local rejection controls; check actual header geometry; full-system theorem unestablished"
+}
