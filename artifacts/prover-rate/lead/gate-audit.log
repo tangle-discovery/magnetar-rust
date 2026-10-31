@@ -1,0 +1,78 @@
+{
+  "kind": "evidence",
+  "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "observations": {
+    "prover_vs_call_precedes_pcs_call": true,
+    "pcs_commit_precedes_cm_absorb_in_pcs_only": true,
+    "c3_has_no_cm_g_transcript_absorb": true,
+    "memory_K_alias_is_u128": true,
+    "memory_challenge_draw_is_128_bit_field": true,
+    "memory_to_f256_uses_subfield_embedding": true
+  },
+  "sources": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+      "lines": [
+        {
+          "line": 518,
+          "text": "    let mut ts = Transcript::new(C3_TRANSCRIPT);"
+        },
+        {
+          "line": 519,
+          "text": "    let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;"
+        },
+        {
+          "line": 901,
+          "text": "    let pcs = prove_pcs("
+        },
+        {
+          "line": 1073,
+          "text": "    let mut ts = Transcript::new(C3_TRANSCRIPT);"
+        },
+        {
+          "line": 1075,
+          "text": "    let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+      "lines": [
+        {
+          "line": 654,
+          "text": "    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);"
+        },
+        {
+          "line": 658,
+          "text": "    ts.absorb_bytes(dom::PCS, &cm_g);"
+        }
+      ]
+    },
+    {
+      "path": "crates/mprove/src/memwire.rs",
+      "sha256": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+      "lines": [
+        {
+          "line": 115,
+          "text": "pub(crate) type K = u128;"
+        },
+        {
+          "line": 118,
+          "text": "    F256::from_k(FK(x))"
+        },
+        {
+          "line": 123,
+          "text": "    tr.absorb_fields(d, &owned);"
+        },
+        {
+          "line": 131,
+          "text": "    tr.challenge_field(d).0"
+        }
+      ]
+    }
+  ],
+  "scope": "Static source observations only. Does not demonstrate an accepting forgery or derive total error. Paper Construction 3 early-commit premise and actual field terms require root adjudication."
+}
+SOURCE_GATE_CANDIDATES_OBSERVED
