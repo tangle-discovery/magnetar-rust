@@ -1,9 +1,8 @@
 //! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
 //! Flag surface is binding (ARCHITECTURE.md §1):
 //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
-//! `--cycles N` is a FLOOR: if the guest has not halted by N cycles the
-//! prover doubles the budget (up to 2^24) and proves at the halting power
-//! of two; the proof header carries the actual length.
+//! `--cycles N` is the exact RV64I instruction ceiling. The guest must halt
+//! within N retired instructions; virtual expansion and padding are separate.
 
 use std::process::ExitCode;
 
@@ -106,7 +105,7 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
             let bytes = mprove::c3::c3_to_bytes(&p);
             // Same rule as the audit path: never ship an artifact the jailed
             // verifier would reject.
-            mprove::c3::verify_c3(&vk, &seed, &p.output, &bytes)
+            mprove::c3::verify_c3_for_cycles(&vk, &seed, &p.output, &bytes, cycles as u64)
                 .map_err(|e| format!("internal: self-check failed: {e}"))?;
             let pj = mprove::wire::PublicJson {
                 program_hex: mprove::audit::hex(&vk.program_sha256),

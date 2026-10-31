@@ -22,7 +22,7 @@ fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Pro
     let m = dual.log_m();
     assert!(s > 0, "fixture must have an instance round");
     let mut ts = Transcript::new(c3::C3_TRANSCRIPT);
-    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, &opening.cm_g).unwrap();
+    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.cm_g).unwrap();
     ts.absorb_u32(dom::VSO, vk.log_rows_rom);
     ts.absorb_u32(dom::VSO, p.log2_t);
     ts.absorb_bytes(dom::VSO, input);
