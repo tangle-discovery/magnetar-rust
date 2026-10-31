@@ -1,0 +1,7 @@
+ARCHITECTURAL_EXECUTION tiny requested=2 end=NotHalted { cycles: 2, output: [] }
+ARCHITECTURAL_EXECUTION tiny requested=3 end=Halted { cycles: 3, output: [] }
+ARCHITECTURAL_EXECUTION tiny requested=4 end=Halted { cycles: 3, output: [] }
+ARCHITECTURAL_EXECUTION loop2049 requested=2048 end=NotHalted { cycles: 2048, output: [] }
+ARCHITECTURAL_EXECUTION loop2049 requested=2049 end=Halted { cycles: 2049, output: [] }
+ARCHITECTURAL_EXECUTION loop2049 requested=2050 end=Halted { cycles: 2049, output: [] }
+INDEPENDENT_ARCHITECTURAL_BUDGET_PASS

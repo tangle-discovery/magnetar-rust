@@ -1,0 +1,202 @@
+[
+  {
+    "stage": "prove",
+    "guest": "tiny",
+    "proof_requested": 1,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 1,
+    "verify_requested": 1,
+    "before_exit": 0,
+    "after_exit": "proof not emitted"
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 1,
+    "verify_requested": 2,
+    "before_exit": 0,
+    "after_exit": "proof not emitted"
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 1,
+    "verify_requested": 3,
+    "before_exit": 0,
+    "after_exit": "proof not emitted"
+  },
+  {
+    "stage": "prove",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": 3,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": 2,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": 4,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": 12,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 3,
+    "verify_requested": 0,
+    "before_exit": 1,
+    "after_exit": 1
+  },
+  {
+    "stage": "prove",
+    "guest": "tiny",
+    "proof_requested": 12,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 12,
+    "verify_requested": 12,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 12,
+    "verify_requested": 11,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 12,
+    "verify_requested": 13,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "prove",
+    "guest": "loop2049",
+    "proof_requested": 2048,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "loop2049",
+    "proof_requested": 2048,
+    "verify_requested": 2048,
+    "before_exit": 0,
+    "after_exit": "proof not emitted"
+  },
+  {
+    "stage": "prove",
+    "guest": "loop2049",
+    "proof_requested": 2049,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "loop2049",
+    "proof_requested": 2049,
+    "verify_requested": 2049,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "loop2049",
+    "proof_requested": 2049,
+    "verify_requested": 2048,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "loop2049",
+    "proof_requested": 2049,
+    "verify_requested": 2050,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "prove",
+    "guest": "tiny",
+    "proof_requested": 2049,
+    "verify_requested": null,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 2049,
+    "verify_requested": 2049,
+    "before_exit": 0,
+    "after_exit": 0
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 2049,
+    "verify_requested": 2048,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify",
+    "guest": "tiny",
+    "proof_requested": 2049,
+    "verify_requested": 2050,
+    "before_exit": 0,
+    "after_exit": 1
+  },
+  {
+    "stage": "verify modified field and flag",
+    "guest": "tiny",
+    "proof_requested": 12,
+    "verify_requested": 13,
+    "before_exit": "not applicable: no budget field",
+    "after_exit": 1
+  }
+]

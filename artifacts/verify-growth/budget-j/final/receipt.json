@@ -1,0 +1,578 @@
+{
+  "phase": "after",
+  "source_commit": "aff11f9f0140adcd6012d898f277f7f452d0547a",
+  "source_status": "?? artifacts/verify-growth/budget-j/after-build.log\n?? artifacts/verify-growth/budget-j/after-driver.log\n?? artifacts/verify-growth/budget-j/after/\n?? artifacts/verify-growth/budget-j/architectural-execution.log\n?? artifacts/verify-growth/budget-j/audit-budget-tests.log\n?? artifacts/verify-growth/budget-j/before-bins/\n?? artifacts/verify-growth/budget-j/before-build.log\n?? artifacts/verify-growth/budget-j/before-driver.log\n?? artifacts/verify-growth/budget-j/before/\n?? artifacts/verify-growth/budget-j/binding-driver.log\n?? artifacts/verify-growth/budget-j/binding/\n?? artifacts/verify-growth/budget-j/check-execution\n?? artifacts/verify-growth/budget-j/final-build.log\n?? artifacts/verify-growth/budget-j/final-driver.log\n?? artifacts/verify-growth/budget-j/final/\n?? artifacts/verify-growth/budget-j/rustfmt-install.log\n?? artifacts/verify-growth/budget-j/rustup-init.sh\n?? artifacts/verify-growth/budget-j/selfcheck.log\n?? artifacts/verify-growth/budget-j/test-compile.log\n?? artifacts/verify-growth/budget-j/toolchain-install.log\n",
+  "uname": {
+    "system": "Linux",
+    "node": "27aaee35d5a1",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.029957310001918813,
+      "log": "command-0.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.vk"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.027923841000301763,
+      "log": "command-1.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "1",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-1.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-1.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.05492259599850513,
+      "log": "command-2.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 1.3835118089991738,
+      "log": "command-3.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "3",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.0946529200009536,
+      "log": "command-4.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "2",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.01188114600154222,
+      "log": "command-5.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "4",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.017955884999537375,
+      "log": "command-6.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "12",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.018744254997727694,
+      "log": "command-7.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "0",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-3.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.009047166997333989,
+      "log": "command-8.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "12",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.9132592940004542,
+      "log": "command-9.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "12",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.14962538100007805,
+      "log": "command-10.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "11",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.011676985999656608,
+      "log": "command-11.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "13",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.008964141001342796,
+      "log": "command-12.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "13",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/changed-request.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-12.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.018623170999489957,
+      "log": "command-13.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "2048",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2048.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2048.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.0167685310007073,
+      "log": "command-14.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "2049",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 9.704669529997773,
+      "log": "command-15.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.vk",
+        "--cycles",
+        "2049",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.07041398900037166,
+      "log": "command-16.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.vk",
+        "--cycles",
+        "2048",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.00707338799838908,
+      "log": "command-17.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049.vk",
+        "--cycles",
+        "2050",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/loop2049-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.00451197100119316,
+      "log": "command-18.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/input.bin",
+        "--cycles",
+        "2049",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.516789538996818,
+      "log": "command-19.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "2049",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 0,
+      "wall_seconds": 0.06471355499888887,
+      "log": "command-20.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "2048",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.007408562996715773,
+      "log": "command-21.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny.vk",
+        "--cycles",
+        "2050",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final/tiny-2049.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/budget-j/final",
+      "exit": 1,
+      "wall_seconds": 0.006929720999323763,
+      "log": "command-22.log"
+    }
+  ],
+  "cases": [
+    {
+      "guest": "tiny",
+      "retired_instructions": 3,
+      "requested": 1,
+      "prove_exit": 1,
+      "verifications": []
+    },
+    {
+      "guest": "tiny",
+      "retired_instructions": 3,
+      "requested": 3,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 3,
+          "exit": 0
+        },
+        {
+          "requested": 2,
+          "exit": 1
+        },
+        {
+          "requested": 4,
+          "exit": 1
+        },
+        {
+          "requested": 12,
+          "exit": 1
+        },
+        {
+          "requested": 0,
+          "exit": 1
+        }
+      ],
+      "proof_log_t": 3,
+      "proof_retired": 3
+    },
+    {
+      "guest": "tiny",
+      "retired_instructions": 3,
+      "requested": 12,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 12,
+          "exit": 0
+        },
+        {
+          "requested": 11,
+          "exit": 1
+        },
+        {
+          "requested": 13,
+          "exit": 1
+        }
+      ],
+      "proof_log_t": 3,
+      "proof_retired": 3,
+      "changed_field_and_flag_exit": 1
+    },
+    {
+      "guest": "loop2049",
+      "retired_instructions": 2049,
+      "requested": 2048,
+      "prove_exit": 1,
+      "verifications": []
+    },
+    {
+      "guest": "loop2049",
+      "retired_instructions": 2049,
+      "requested": 2049,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 2049,
+          "exit": 0
+        },
+        {
+          "requested": 2048,
+          "exit": 1
+        },
+        {
+          "requested": 2050,
+          "exit": 1
+        }
+      ],
+      "proof_log_t": 12,
+      "proof_retired": 2049
+    },
+    {
+      "guest": "tiny",
+      "retired_instructions": 3,
+      "requested": 2049,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 2049,
+          "exit": 0
+        },
+        {
+          "requested": 2048,
+          "exit": 1
+        },
+        {
+          "requested": 2050,
+          "exit": 1
+        }
+      ],
+      "proof_log_t": 3,
+      "proof_retired": 3
+    }
+  ],
+  "hashes": {
+    "tiny.elf": "9cf61f2ee461dc4456dcdb8d90c8fa7317273874ae1e3d3957db7e19aec4c324",
+    "loop2049.elf": "2fabc759e7ffb3dd14977386cc6a8f64660659df313b6f2301fdcf6ff153e060",
+    "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tiny.vk": "c21e7f442cf9504d9e7cb88c2ef58ad469f159b9f3800b870d712793fcac2c2d",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "loop2049.vk": "e0700a2737c0a4e78406d0e45c5462a65119e697d8ea4610ee928616bc6c3332",
+    "command-2.log": "fd0b05fc7823c57a43a6623279c7309c1aed2d5679bfe1bb670999b9d7d1fb5f",
+    "command-3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tiny-3.proof": "821e68fd259bc76cf7f73946f96db3df640466c1b14ec0c382f506525ae14ca2",
+    "tiny-3.json": "f95d69bb71a41e32ddc6c5e1be5dd9069cfae477f2b936ba76f5acf8f979ddd1",
+    "command-4.log": "6cef0a96c80b9dd62b6a3a425ff994bbb80562795d4dce0f849b91b2d50afc66",
+    "command-5.log": "3bcba950774e0f35115a05f2ee1c47c8b828c92c485dd360f64bfc79c41a5386",
+    "command-6.log": "b2d07efc0d785a4e27cb3c621848f62ba90be2340b6651e10e589082250f032e",
+    "command-7.log": "32d7f6837c1978d976f8931408365a8ab2c39d84038ead4a5ee2fb57f640ae03",
+    "command-8.log": "b9f4cba675c2e5ec9d85edb1dfd60e651a726ec59bb2f02e2925b7c957d65910",
+    "command-9.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tiny-12.proof": "99484c7d4c0e1b283a822e81226b11e9a88772349a8bead8ca11a86084670216",
+    "tiny-12.json": "f95d69bb71a41e32ddc6c5e1be5dd9069cfae477f2b936ba76f5acf8f979ddd1",
+    "command-10.log": "76928cd061f4e3d40034fee290b3bf3512629465c4bfd7d8af27d3c606361e92",
+    "command-11.log": "81302bb52a8c7b5d5cce25e642b461229beb5826b4f662e077efa39edde6fdf2",
+    "command-12.log": "a6ce02b1c6fe4672164b67332d527542a28d2b0a488d011760a3be6d56f12c64",
+    "changed-request.proof": "0000e59f19cae5bd4a513f129ec22b30719592308bbfe5b1f278f520e55c8976",
+    "command-13.log": "2575ddda30e081f9592df9b6afd6993590905d7c06fcdd4b2790078c3a674f43",
+    "command-14.log": "1f7023206a3baf03a7678680f467d518c4b81aadbb56fa0deca4a2b08cabf008",
+    "command-15.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "loop2049-2049.proof": "5cee485184ae53f7fcc1e51a31f5a53dc7e7ad58dfb5f5e3f4d7f4b44daa241c",
+    "loop2049-2049.json": "38b180e5a5df0876e9f0d67b3c9091802bcbd684777899367de18a397a6e5016",
+    "command-16.log": "c1116da5875d85d098d54e36c713de78a62980ef74f05b763340d532fc1dee5e",
+    "command-17.log": "a3c01eeab0e7fbf971e9f9f481f9d1fb06080a276e11475bb470f0cf5183f92b",
+    "command-18.log": "87a98f44ab23f75a1056ad5baf4bdbb0def4b86822d4315953c4566b16d08587",
+    "command-19.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tiny-2049.proof": "8464ccc33b4c676cfc86f12b9009ca4548a21ce800afb58b4a9a2ea3e6a95a1b",
+    "tiny-2049.json": "f95d69bb71a41e32ddc6c5e1be5dd9069cfae477f2b936ba76f5acf8f979ddd1",
+    "command-20.log": "8fd13849793280cfbdae55c7fa27b3a0e995cee9f3b9ec34f771e7b915beec5d",
+    "command-21.log": "8ca270996fb7d8684f230498af8403e7482bea8769c4a705a6378bcbd1a6943b",
+    "command-22.log": "63bbba2f622605ddb21a70269e5a20a29ad22073eb267e03c2218387a57d7697"
+  },
+  "binary_hashes": {
+    "magnetar-preprocess": "5d2555f9960e43ce0300d12501c006c52430558da7217eda13379c515b30fc98",
+    "magnetar-prove": "05f16e54e4c9c6ea503d3dc35ba2d9976e42e66116af6da88b28e34de73086d6",
+    "magnetar-verify": "fc74e5dfba06ee1240b459456684eab705b4f96ffff8440a096325d8ee870e79"
+  },
+  "source_hashes": {
+    "crates/mprove/src/c3.rs": "2cbbe38e38bd7ccc9ba8a3ca89308e0ed0cc5b510de291f8d35728697eb4f095",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mprove/src/bin/magnetar-prove.rs": "a3a7e55fb1dafe1b07dfce717db5b391a235e6ce2c6476d81d6ba69fb80808b5",
+    "crates/mprove/src/bin/magnetar-verify.rs": "4513477f4c04023aab6234c5582564dea5e7b5a453ce0b63a7c6055310844c22"
+  },
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 12\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 12\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 12\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 12\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 12\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 6\ncpu cores\t: 12\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 7\ncpu cores\t: 12\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 8\ncpu cores\t: 12\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 9\ncpu cores\t: 12\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 10\ncpu cores\t: 12\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 11\ncpu cores\t: 12\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\n",
+  "cpu_max": "800000 100000\n",
+  "memory_max": "17179869184\n",
+  "cpuset": "0-11\n"
+}
