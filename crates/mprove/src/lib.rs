@@ -17,6 +17,7 @@ pub mod pcs;
 pub mod preprocess;
 pub mod protocol;
 pub mod protocol3;
+mod public_json;
 pub mod regs;
 pub mod state_continuity;
 pub mod wire;

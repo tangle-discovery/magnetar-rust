@@ -369,18 +369,14 @@ impl PublicJson {
         )
     }
 
-    /// Minimal std-only parser for the exact shape we write (order fixed).
+    /// Parse one complete JSON object; required fields are unique strings.
     pub fn from_json(s: &str) -> Result<PublicJson, WireError> {
-        let get = |key: &str| -> Result<String, WireError> {
-            let pat = format!("\"{key}\": \"");
-            let i = s.find(&pat).ok_or(WireError::Json)? + pat.len();
-            let j = s[i..].find('"').ok_or(WireError::Json)? + i;
-            Ok(s[i..j].to_string())
-        };
+        let [program_hex, input_hex, output_hex] =
+            crate::public_json::fields(s).map_err(|_| WireError::Json)?;
         Ok(PublicJson {
-            program_hex: get("program")?,
-            input_hex: get("input")?,
-            output_hex: get("output")?,
+            program_hex,
+            input_hex,
+            output_hex,
         })
     }
 }
@@ -462,5 +458,14 @@ mod tests {
         assert_eq!(q.input_hex, p.input_hex);
         assert_eq!(q.output_hex, p.output_hex);
         assert!(PublicJson::from_json("{\"nope\": 1}").is_err());
+    }
+
+    #[test]
+    fn impossible_counts_and_overflow_are_errors() {
+        let mut sr = SectionReader::new(&[0; 32]);
+        assert!(sr.fields(usize::MAX).is_err());
+        assert!(sr.fields256(usize::MAX).is_err());
+        sr.take(1).unwrap();
+        assert!(sr.take(usize::MAX).is_err());
     }
 }
