@@ -1,0 +1,8 @@
+artifacts/audit
+artifacts/*.bin
+artifacts/*.mpd
+artifacts/*.pdf
+artifacts/*.elf
+artifacts/*public*.json
+artifacts/rustup-init.sh
+__pycache__/
