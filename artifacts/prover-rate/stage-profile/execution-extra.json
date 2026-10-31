@@ -1,0 +1,32 @@
+{
+  "getconf GNU_LIBC_VERSION": {
+    "rc": 0,
+    "output": "glibc 2.41\n"
+  },
+  "ldd artifacts/prover-rate/stage-profile/frozen-bin/magnetar-prove": {
+    "rc": 0,
+    "output": "\tlinux-vdso.so.1 (0x00007ffe9c0a4000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f8510bf3000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f8510710000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f851051c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f8510c25000)\n"
+  },
+  "/opt/cache/cargo/bin/rustup which rustc": {
+    "rc": 0,
+    "output": "/home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc\n"
+  },
+  "git rev-parse HEAD": {
+    "rc": 0,
+    "output": "56c882191718b27cca099a824a9701dfb9c703b6\n"
+  },
+  "git status --short": {
+    "rc": 0,
+    "output": ""
+  },
+  "compiler_binary": {
+    "path": "/home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa"
+  },
+  "/lib/x86_64-linux-gnu/libc.so.6": {
+    "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+  },
+  "/lib/x86_64-linux-gnu/libm.so.6": {
+    "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+  }
+}
