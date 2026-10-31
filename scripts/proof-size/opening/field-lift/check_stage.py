@@ -58,7 +58,8 @@ def main():
     raw_table = json.loads((root / 'scripts/proof-size/opening/artifacts/bytes.json').read_text())
     table = {'columns': raw_table['columns'], 'rows': []}
     for row in raw_table['rows']:
-        table['rows'].append([row[0], row[1], 'UNKNOWN', row[3], 'F256 integration not measured; no tuning promotion'])
+        source = 'before: bound 9a945f6 proof; after: unmeasured' if row[0] == 'total' else row[3]
+        table['rows'].append([row[0], row[1], 'UNKNOWN', source, 'F256 integration not measured; no tuning promotion'])
     (artifacts / 'bytes.json').write_text(json.dumps(table, indent=2) + '\n')
     sources = sorted((root / 'crates/mmem/src').rglob('*.rs'))
     sources += [root / x for x in ['Cargo.toml', 'Cargo.lock', 'crates/mfield/src/tower256.rs',

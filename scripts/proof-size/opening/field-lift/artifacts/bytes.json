@@ -193,7 +193,7 @@
       "total",
       462064,
       "UNKNOWN",
-      "measured fixture; prototype arithmetic only",
+      "before: bound 9a945f6 proof; after: unmeasured",
       "F256 integration not measured; no tuning promotion"
     ]
   ]
