@@ -1,0 +1,111 @@
+{
+  "recorded_utc": "2026-10-31T23:17:42Z",
+  "kind": "evidence",
+  "worker": "s2:s0",
+  "sandbox": "sandbox-134ceb73ebda",
+  "page": "pages/magnetar-rust-sandbox/work/verify-growth/routea-j.md",
+  "artifact_prefix": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/",
+  "assessment": {
+    "kind": "evidence",
+    "native_controls": "PASS",
+    "source_commit": "837d34acf061ba8557e2b74d2219f6f4760fd012",
+    "source_tree": "27be3c7aa78bc35f01feb9d0f85f79f04d8309f8",
+    "rungs": [
+      {
+        "k": 12,
+        "magic_hex": "4d414750",
+        "version": 1,
+        "log2_t": 12,
+        "retired": 3141,
+        "proof_bytes": 544952,
+        "proof_sha256": "84a9f734015dacb5ca65c039265430796b7306dc48a9dee9cccb7c1678c969af",
+        "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+      },
+      {
+        "k": 20,
+        "magic_hex": "4d414750",
+        "version": 1,
+        "log2_t": 20,
+        "retired": 732652,
+        "proof_bytes": 914808,
+        "proof_sha256": "caec3668fa877642372ae799f9ee8e6fef133b1457d8a9a6f51eb0d2db934ad5",
+        "public_sha256": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+        "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b"
+      }
+    ],
+    "scope": "Assessment of executed unsafe-baseline diagnostics; full-system soundness and strict cycle-budget claims remain open.",
+    "wall_growth": 0.8592423335094945,
+    "compute_growth": 1.1507177033492824,
+    "paired_controls": [
+      12,
+      20
+    ],
+    "status": "PASS",
+    "validity": "MEASURED_PAIR",
+    "medians": {
+      "12": {
+        "wall_s": 0.04511948199979088,
+        "cpu_s": 0.044181,
+        "peak_rss_bytes": 31461376
+      },
+      "20": {
+        "wall_s": 0.03876856900023995,
+        "cpu_s": 0.038285,
+        "peak_rss_bytes": 31461376
+      }
+    },
+    "wall_growth_le_8": true,
+    "median_compute_ms": {
+      "12": 12.54,
+      "20": 14.43
+    },
+    "compute_growth_le_8": true
+  },
+  "archive": {
+    "kind": "evidence",
+    "archive_sha256": "4d30f4be9cc0a81e2b49f462db84b1189bcbd21dbaff118e6ca2101e749f4514",
+    "archive_bytes": 1298696,
+    "parts": [
+      {
+        "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/final-evidence.part000.b64.md",
+        "bytes": 262144,
+        "sha256": "6b2dee5d8a6313788489a5ba4827d213f9d11bb6077a52d43988da6aec8f03c6"
+      },
+      {
+        "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/final-evidence.part001.b64.md",
+        "bytes": 262144,
+        "sha256": "6da509d2573f6a90654d1bf3f4712bc746bcb18584bfbf5f23a9bbaa35e0cf21"
+      },
+      {
+        "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/final-evidence.part002.b64.md",
+        "bytes": 262144,
+        "sha256": "74f869da035cb752e935c5b50ac4f304b1563d76537b0bdeeb2c4dd45df99f42"
+      },
+      {
+        "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/final-evidence.part003.b64.md",
+        "bytes": 262144,
+        "sha256": "ccafd7b2d36a3b9fc8b03d0461522033d5ead60aa40bb6f3917a64f6d7b31997"
+      },
+      {
+        "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-j/final-evidence.part004.b64.md",
+        "bytes": 250120,
+        "sha256": "05dc2541e5d2f4dad5f214aa50bd51a317111ec53350a94ad9f2d8fd4192f069"
+      }
+    ],
+    "native_verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3",
+    "members": 184,
+    "excluded": "Native executable bytes are represented by exact hashes. The helper is reproducible from included source. Current proof, modified proofs, keys, public inputs, ELF bytes, logs and process snapshots are included."
+  },
+  "knowledge_delivery": {
+    "status": "PENDING",
+    "large_proposal_error": "tool call failed for agent-runtime-coordination/knowledge_record: timed out awaiting tools/call after300s",
+    "report_blocked": "One recovery attempted with exact arguments; waiting exec cell stopped without a confirmed result. No success claimed.",
+    "pending_receipts": [
+      "knowledge_read#6",
+      "knowledge_record#7"
+    ],
+    "next": "Wait for completion receipts; confirm the requested page, final index and five packet parts. Avoid retrying pending operations."
+  },
+  "scope": "Native measurements and controls pass; whole-system security/cycle-budget and outside acceptance remain open. No protocol changes or tuning."
+}
