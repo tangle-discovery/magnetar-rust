@@ -1,0 +1,340 @@
+{
+  "source": {
+    "mounted_text": "docs/sources/magnetar-2026-2423.txt",
+    "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "public_pdf": "https://eprint.iacr.org/2026/2423.pdf",
+    "printed_pages": [
+      35,
+      36,
+      37
+    ],
+    "pdf_status": "UNVERIFIED: web open returned inaccessible; arithmetic binds mounted extracted text only"
+  },
+  "paper_regime": {
+    "hardware": "12 performance cores, M4 Max MacBook Pro",
+    "memory_gib": 128,
+    "runs": "median3 after1warmup",
+    "security": "120bits claimed in paper; current sandbox0established",
+    "table2_scale_log2": 22,
+    "proof_size_max_kib": 599,
+    "verify_time_max_ms": 13,
+    "verify_time_range_ms": [
+      11,
+      13
+    ],
+    "peak_rss_max_gib": 6
+  },
+  "formula": "proof_generation_seconds = trace_rows / (printed_million_cycles_per_second * 1000000); us/operation =1000000/Table2_ops_per_s",
+  "rows": [
+    {
+      "workload": "fibonacci",
+      "unit": "steps",
+      "table2_proving_ops_per_s_e22": 1454419,
+      "table2_end_to_end_ops_per_s_e22": 1326305,
+      "table3_million_cycles_per_s": {
+        "20": 7.54,
+        "22": 8.73,
+        "23": 8.9,
+        "24": 8.83
+      },
+      "derived_proof_generation_s": {
+        "20": 0.1390684350132626,
+        "22": 0.48044719358533794,
+        "23": 0.9425402247191011,
+        "24": 1.900024462061155
+      },
+      "derived_proving_us_per_operation": 0.6875597747279154,
+      "approx_ops_per_e22_run_from_rounded_rows": 698771.5268471936
+    },
+    {
+      "workload": "hot-cell-increment",
+      "unit": "updates",
+      "table2_proving_ops_per_s_e22": 1386435,
+      "table2_end_to_end_ops_per_s_e22": 1242999,
+      "table3_million_cycles_per_s": {
+        "20": 7.18,
+        "22": 8.32,
+        "23": 8.56,
+        "24": 8.37
+      },
+      "derived_proof_generation_s": {
+        "20": 0.14604122562674093,
+        "22": 0.5041230769230769,
+        "23": 0.979977570093458,
+        "24": 2.004446356033453
+      },
+      "derived_proving_us_per_operation": 0.7212743475171933,
+      "approx_ops_per_e22_run_from_rounded_rows": 698933.8781538461
+    },
+    {
+      "workload": "stream-copy",
+      "unit": "words",
+      "table2_proving_ops_per_s_e22": 1212866,
+      "table2_end_to_end_ops_per_s_e22": 1109764,
+      "table3_million_cycles_per_s": {
+        "20": 6.53,
+        "22": 7.51,
+        "23": 7.6,
+        "24": 7.41
+      },
+      "derived_proof_generation_s": {
+        "20": 0.16057825421133232,
+        "22": 0.5584958721704394,
+        "23": 1.1037642105263157,
+        "24": 2.264131713900135
+      },
+      "derived_proving_us_per_operation": 0.824493390036492,
+      "approx_ops_per_e22_run_from_rounded_rows": 677380.6544958721
+    },
+    {
+      "workload": "pointer-chase",
+      "unit": "chases",
+      "table2_proving_ops_per_s_e22": 2183642,
+      "table2_end_to_end_ops_per_s_e22": 1951046,
+      "table3_million_cycles_per_s": {
+        "20": 7.43,
+        "22": 8.74,
+        "23": 9.0,
+        "24": 8.78
+      },
+      "derived_proof_generation_s": {
+        "20": 0.14112732166890982,
+        "22": 0.4798974828375286,
+        "23": 0.9320675555555555,
+        "24": 1.9108446469248292
+      },
+      "derived_proving_us_per_operation": 0.45795052485709653,
+      "approx_ops_per_e22_run_from_rounded_rows": 1047924.2992183066
+    },
+    {
+      "workload": "binary-search",
+      "unit": "searches",
+      "table2_proving_ops_per_s_e22": 102997,
+      "table2_end_to_end_ops_per_s_e22": 93019,
+      "table3_million_cycles_per_s": {
+        "20": 7.0,
+        "22": 8.06,
+        "23": 8.34,
+        "24": 7.97
+      },
+      "derived_proof_generation_s": {
+        "20": 0.14979657142857142,
+        "22": 0.520385111662531,
+        "23": 1.0058282973621102,
+        "24": 2.105045922208281
+      },
+      "derived_proving_us_per_operation": 9.709020651086925,
+      "approx_ops_per_e22_run_from_rounded_rows": 53598.10534590571
+    },
+    {
+      "workload": "radix-sort-u64",
+      "unit": "keys",
+      "table2_proving_ops_per_s_e22": 13172,
+      "table2_end_to_end_ops_per_s_e22": 11968,
+      "table3_million_cycles_per_s": {
+        "20": 6.43,
+        "22": 7.19,
+        "23": 7.45,
+        "24": 7.13
+      },
+      "derived_proof_generation_s": {
+        "20": 0.1630755832037325,
+        "22": 0.5833524339360222,
+        "23": 1.1259876510067115,
+        "24": 2.3530457223001404
+      },
+      "derived_proving_us_per_operation": 75.91861524445794,
+      "approx_ops_per_e22_run_from_rounded_rows": 7683.918259805285
+    },
+    {
+      "workload": "lz4-decode",
+      "unit": "bytes",
+      "table2_proving_ops_per_s_e22": 550207,
+      "table2_end_to_end_ops_per_s_e22": 499288,
+      "table3_million_cycles_per_s": {
+        "20": 6.62,
+        "22": 7.62,
+        "23": 7.37,
+        "24": 7.26
+      },
+      "derived_proof_generation_s": {
+        "20": 0.158395166163142,
+        "22": 0.550433595800525,
+        "23": 1.138210040705563,
+        "24": 2.31091129476584
+      },
+      "derived_proving_us_per_operation": 1.8174977781089663,
+      "approx_ops_per_e22_run_from_rounded_rows": 302852.41744461947
+    },
+    {
+      "workload": "varint-decode",
+      "unit": "values",
+      "table2_proving_ops_per_s_e22": 96491,
+      "table2_end_to_end_ops_per_s_e22": 88168,
+      "table3_million_cycles_per_s": {
+        "20": 6.64,
+        "22": 7.68,
+        "23": 7.73,
+        "24": 7.38
+      },
+      "derived_proof_generation_s": {
+        "20": 0.15791807228915664,
+        "22": 0.5461333333333334,
+        "23": 1.085201552393273,
+        "24": 2.2733355013550134
+      },
+      "derived_proving_us_per_operation": 10.363660859562032,
+      "approx_ops_per_e22_run_from_rounded_rows": 52696.95146666667
+    },
+    {
+      "workload": "sha256",
+      "unit": "hashes",
+      "table2_proving_ops_per_s_e22": 1356,
+      "table2_end_to_end_ops_per_s_e22": 1249,
+      "table3_million_cycles_per_s": {
+        "20": 6.53,
+        "22": 7.55,
+        "23": 7.68,
+        "24": 7.31
+      },
+      "derived_proof_generation_s": {
+        "20": 0.16057825421133232,
+        "22": 0.5555369536423841,
+        "23": 1.0922666666666667,
+        "24": 2.295104787961696
+      },
+      "derived_proving_us_per_operation": 737.4631268436578,
+      "approx_ops_per_e22_run_from_rounded_rows": 753.3081091390728
+    },
+    {
+      "workload": "keccak-f1600",
+      "unit": "permutations",
+      "table2_proving_ops_per_s_e22": 888,
+      "table2_end_to_end_ops_per_s_e22": 807,
+      "table3_million_cycles_per_s": {
+        "20": 6.36,
+        "22": 7.33,
+        "23": 7.34,
+        "24": 6.92
+      },
+      "derived_proof_generation_s": {
+        "20": 0.16487044025157233,
+        "22": 0.5722106412005457,
+        "23": 1.1428621253405995,
+        "24": 2.4244531791907513
+      },
+      "derived_proving_us_per_operation": 1126.126126126126,
+      "approx_ops_per_e22_run_from_rounded_rows": 508.1230493860845
+    },
+    {
+      "workload": "sha256-merkle-path",
+      "unit": "nodes",
+      "table2_proving_ops_per_s_e22": 530,
+      "table2_end_to_end_ops_per_s_e22": 486,
+      "table3_million_cycles_per_s": {
+        "20": 6.45,
+        "22": 7.31,
+        "23": 7.4,
+        "24": 6.94
+      },
+      "derived_proof_generation_s": {
+        "20": 0.16256992248062016,
+        "22": 0.573776196990424,
+        "23": 1.1335956756756758,
+        "24": 2.417466282420749
+      },
+      "derived_proving_us_per_operation": 1886.7924528301887,
+      "approx_ops_per_e22_run_from_rounded_rows": 304.1013844049247
+    },
+    {
+      "workload": "erc20-transfer",
+      "unit": "transactions",
+      "table2_proving_ops_per_s_e22": 111236,
+      "table2_end_to_end_ops_per_s_e22": 101016,
+      "table3_million_cycles_per_s": {
+        "20": 6.86,
+        "22": 8.01,
+        "23": 8.06,
+        "24": 7.64
+      },
+      "derived_proof_generation_s": {
+        "20": 0.1528536443148688,
+        "22": 0.5236334581772784,
+        "23": 1.040770223325062,
+        "24": 2.1959706806282724
+      },
+      "derived_proving_us_per_operation": 8.989895357618037,
+      "approx_ops_per_e22_run_from_rounded_rows": 58246.89135380773
+    },
+    {
+      "workload": "erc20-transfer-from",
+      "unit": "transactions",
+      "table2_proving_ops_per_s_e22": 79357,
+      "table2_end_to_end_ops_per_s_e22": 72144,
+      "table3_million_cycles_per_s": {
+        "20": 6.62,
+        "22": 7.7,
+        "23": 7.79,
+        "24": 7.29
+      },
+      "derived_proof_generation_s": {
+        "20": 0.158395166163142,
+        "22": 0.5447148051948052,
+        "23": 1.0768431322207959,
+        "24": 2.3014013717421125
+      },
+      "derived_proving_us_per_operation": 12.601282810590119,
+      "approx_ops_per_e22_run_from_rounded_rows": 43226.93279584416
+    },
+    {
+      "workload": "erc20-mixed-block",
+      "unit": "transactions",
+      "table2_proving_ops_per_s_e22": 94416,
+      "table2_end_to_end_ops_per_s_e22": 86009,
+      "table3_million_cycles_per_s": {
+        "20": 6.7,
+        "22": 7.66,
+        "23": 7.66,
+        "24": 7.29
+      },
+      "derived_proof_generation_s": {
+        "20": 0.15650388059701492,
+        "22": 0.5475592689295039,
+        "23": 1.0951185378590078,
+        "24": 2.3014013717421125
+      },
+      "derived_proving_us_per_operation": 10.591425182172513,
+      "approx_ops_per_e22_run_from_rounded_rows": 51698.355935248044
+    },
+    {
+      "workload": "evm-erc20-transfer",
+      "unit": "transactions",
+      "table2_proving_ops_per_s_e22": 21665,
+      "table2_end_to_end_ops_per_s_e22": 19418,
+      "table3_million_cycles_per_s": {
+        "20": 6.66,
+        "22": 7.8,
+        "23": 7.84,
+        "24": 7.46
+      },
+      "derived_proof_generation_s": {
+        "20": 0.15744384384384386,
+        "22": 0.5377312820512821,
+        "23": 1.0699755102040815,
+        "24": 2.248956568364611
+      },
+      "derived_proving_us_per_operation": 46.157396722824835,
+      "approx_ops_per_e22_run_from_rounded_rows": 11649.948225641027
+    }
+  ],
+  "limits": [
+    "Table2 proof/verify/RSS are maxima across workloads/runs, not a matched fibonacci row.",
+    "Table3 rate divides padded trace length by proof generation; it excludes guest execution/trace construction.",
+    "Our CLI includes preprocess, trace construction, proof generation, self-verification and file I/O; total is a distinct scope.",
+    "Fibonacci paper calibration6virtual cycles/step; our scale146525iterations retires732652instructions with69.87%trace fill.",
+    "No paper per-stage CPU/RSS/timing is printed in Tables2/3. Those values are unknown; do not infer allocation of total wall across stages.",
+    "No paper CPU-time or achieved parallelism is given;12performance cores is a hardware allocation, not measured12xCPU/wall.",
+    "Different security, machine, workload fill and run statistics preclude a measured speedup claim.",
+    "Table8 optimized rates are a separate configuration; no row substituted here."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "trace": {
+    "trace_rows": 1048576,
+    "first_halted_index": 732652,
+    "nonhalt_rows": 732652,
+    "halted_tail_rows": 315924,
+    "retired_instructions": 732652,
+    "distinct_micro_pcs": 32,
+    "a_rom": 6,
+    "w_vars": 4096,
+    "padded_cols": 4096,
+    "packed_witness_bytes": 536870912,
+    "step_record_bytes": 144,
+    "output_hex": "7f511615282440b6",
+    "output_bytes": 8,
+    "log_l2": 3,
+    "tape_alloc_bits_per_row": 128
+  },
+  "virtual_spartan": {
+    "relations": [
+      {
+        "log_m": 13,
+        "union_rows": 4288,
+        "nnz": [
+          7454,
+          7336,
+          811
+        ],
+        "instance_round_pair_union_visits_model": 4496289600
+      },
+      {
+        "log_m": 13,
+        "union_rows": 30,
+        "nnz": [
+          68,
+          3138,
+          192
+        ],
+        "instance_round_pair_union_visits_model": 31457250
+      }
+    ],
+    "instance_rounds": 20,
+    "row_rounds_each_relation": 13,
+    "instance_pair_union_visits_model": 4527746850,
+    "later_instance_original_witness_row_visits_model": 19922944,
+    "later_instance_original_witness_64bit_word_loads_model": 1275068416,
+    "scope": "Loop/cardinality model from sparse_outer.rs::round_polynomial_pair and accum_blocks; not runtime instruction, field-op or hardware counters. Zero eq weights may skip rows. Excludes row-round, inner, segment and other scans."
+  },
+  "tape": {
+    "components": [
+      {
+        "code": 101,
+        "log_len": 25,
+        "bits": 33554432,
+        "packed_bytes": 4194304
+      },
+      {
+        "code": 102,
+        "log_len": 25,
+        "bits": 33554432,
+        "packed_bytes": 4194304
+      },
+      {
+        "code": 110,
+        "log_len": 25,
+        "bits": 33554432,
+        "packed_bytes": 4194304
+      },
+      {
+        "code": 111,
+        "log_len": 25,
+        "bits": 33554432,
+        "packed_bytes": 4194304
+      },
+      {
+        "code": 105,
+        "log_len": 26,
+        "bits": 67108864,
+        "packed_bytes": 8388608
+      },
+      {
+        "code": 106,
+        "log_len": 6,
+        "bits": 64,
+        "packed_bytes": 8
+      },
+      {
+        "code": 108,
+        "log_len": 24,
+        "bits": 16777216,
+        "packed_bytes": 2097152
+      },
+      {
+        "code": 112,
+        "log_len": 28,
+        "bits": 268435456,
+        "packed_bytes": 33554432
+      },
+      {
+        "code": 113,
+        "log_len": 26,
+        "bits": 67108864,
+        "packed_bytes": 8388608
+      },
+      {
+        "code": 114,
+        "log_len": 26,
+        "bits": 67108864,
+        "packed_bytes": 8388608
+      },
+      {
+        "code": 120,
+        "log_len": 24,
+        "bits": 16777216,
+        "packed_bytes": 2097152
+      },
+      {
+        "code": 121,
+        "log_len": 24,
+        "bits": 16777216,
+        "packed_bytes": 2097152
+      },
+      {
+        "code": 122,
+        "log_len": 24,
+        "bits": 16777216,
+        "packed_bytes": 2097152
+      }
+    ],
+    "aux_component_count": 13,
+    "aux_logical_bits": 671088704,
+    "aux_packed_bytes": 83886088,
+    "aux_byte_per_bit_counterfactual_bytes": 671088704,
+    "field_table_K_entries": 12582912,
+    "field_table_bytes": 201326592,
+    "W_tape_packed_bytes": 16777216,
+    "clone_into_pcs_extra_payload_bytes": 83886088,
+    "output_bytes": 8,
+    "emit_payload_bytes_per_row_capacity": 8,
+    "S2_logical_cube_variables": 30,
+    "S2_logical_cube_assignments": 1073741824,
+    "S3_logical_cube_variables": 33,
+    "S3_logical_cube_assignments": 8589934592,
+    "scope": "Exact logical lengths and payload byte counts, excluding Vec/Arc/allocator overhead and compact-engine scratch. f_off/f_offs/f_lf/f_rl have T K entries each; f_rj has8T. W tape allocation is128 bits/row. C3 clones aux bits into extra while TapeTables remains live; lifetime overlap is source-derived, not continuous RSS measurement. Router support avoids dense cube enumeration; logical cube assignments are not actual loop/operation counts."
+  },
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "source_files": {
+    "crates/mprove/src/memstages.rs": "5aa8746ec04d8bd86014ad251dc7fae44578f214430125f0052e699a816a3a36",
+    "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+    "crates/mspartan/src/sparse_outer.rs": "5dcdfe2766a424156842b5fb179d4c12c76ac5b2631072381b79ae18ff37fe84",
+    "crates/mspartan/src/zbits.rs": "e3f3779ef465987d54f40b510ee894c019cafa79d67c4db3f8a337767c39c091"
+  }
+}
