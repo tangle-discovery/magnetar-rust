@@ -100,11 +100,14 @@ def manifest(repo, bindir):
             "boot_id": read("/proc/sys/kernel/random/boot_id")}
     return {"time": stamp(), "repo": str(repo), "host": host,
             "source": shellout(["git", "show", "-s", "--format=%H %T %P", "HEAD"], repo),
+            "crates_tree": shellout(["git", "rev-parse", "HEAD:crates"], repo),
+            "vendor_tree": shellout(["git", "rev-parse", "HEAD:vendor"], repo),
             "dirty": shellout(["git", "status", "--porcelain"], repo),
             "rustc": shellout(["rustc", "-vV"]), "cargo": shellout(["cargo", "-V"]),
             "compiler_env": {k: os.environ.get(k, "unset") for k in
                              ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER",
                               "CARGO_TARGET_DIR", "RAYON_NUM_THREADS", "MAGNETAR_THREADS"]},
+            "compiler_binaries": {k: digest(shutil.which(k)) for k in ["rustc", "cargo"]},
             "files": {p: digest(repo / p) for p in files if (repo / p).is_file()},
             "binaries": {p: digest(bindir / p) for p in
                          ["magnetar-preprocess", "magnetar-prove", "magnetar-verify", "rvrun"]}}
@@ -145,6 +148,10 @@ def prepare(a):
         if r["exit"]:
             raise RuntimeError("prove failed; partial evidence retained")
         p = (d / "proof.bin").read_bytes()
+        public = json.loads((d / "public.json").read_text())
+        reference = (d / "rvrun.stdout").read_text().strip()
+        if public["input"] != seed.hex() or public["program"] != digest(elf) or public["output"] != reference:
+            raise RuntimeError("proof public input/program/output disagrees with bound independent interpreter")
         info.update({"proof_bytes": len(p), "vk_bytes": (d / "vk.bin").stat().st_size,
                      "proof_log2_t": int.from_bytes(p[8:12], "little"),
                      "header_retired": int.from_bytes(p[12:16], "little"),
