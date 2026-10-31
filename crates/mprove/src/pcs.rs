@@ -19,7 +19,7 @@ use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
 use mhash::transcript::Transcript;
-use mpcs::commit::LigeritoParams;
+use mpcs::commit::{EncodedMatrix, LigeritoParams};
 use mpcs::evalarg::{verify as lig_verify, LigeritoProof, LigeritoProver};
 use mpcs::mosaic::{
     build_g, prove_batch as mosaic_prove_batch, prove_batch_packed as mosaic_prove_batch_packed,
@@ -352,7 +352,12 @@ pub fn vs_claims_to_components(
             PolyId::Segment(c) => c,
             other => return Err(format!("not a segment claim: {other:?}")),
         };
-        let k = c.point.len() - s; // local column vars
+        let k = c.point.len().checked_sub(s).ok_or_else(|| {
+            format!(
+                "VS point has {} coordinates, needs at least {s}",
+                c.point.len()
+            )
+        })?;
         let i = codes[next..]
             .iter()
             .zip(comp_lens[next..].iter())
@@ -393,14 +398,87 @@ pub struct PcsProof {
     pub lig: LigeritoProof,
 }
 
-/// Prover side. `ts` must be the SAME transcript object the VS stage used
-/// (stage order binding); the statement (cm_G + claims) is absorbed here.
-/// The `extra` mosaic tables are MOVED in (callers keep only their lengths).
-/// [scale-memory] the witness is MOVED in (by value) and DROPPED right after
-/// `build_g_direct` — its packed bits are 2^(log_t + log_w_vars)/8 bytes
-/// (1 GiB at T=2^20, w_vars=2^13) that the commit/open leg no longer holds.
-/// The bits are placed from the packed words exactly as before, so every
-/// downstream byte is unchanged.
+/// Challenge-free commitment state. The packed G and its encoded matrix are
+/// owned here and moved into the opening prover; no second top-level commitment
+/// is made. Only the commitment is public, so callers cannot mutate its table.
+pub struct PreparedPcs {
+    pub cm_g: [u8; 32],
+    g: Vec<K>,
+    matrix: EncodedMatrix,
+    ml: MosaicLayout,
+    codes: Vec<u32>,
+    comp_lens: Vec<usize>,
+    params: LigeritoParams,
+    log_t: u32,
+    l: usize,
+}
+
+/// Build and commit the deterministic witness mosaic before any verifier
+/// challenge. There is deliberately no transcript or evaluation-claim input.
+/// Auxiliary tables must also be prepared without challenge draws.
+pub fn prepare_pcs(
+    w_bits: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
+    extra: Vec<(u32, ExtraTab)>,
+) -> Result<PreparedPcs, String> {
+    let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
+    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    // [scale-memory] g IS the packed committed table (128 bits/K — the old
+    // byte-per-bit table was 8x this): the commit input, the batch's and
+    // ringswitch's read source, and the Ligerito prover's `t` — one
+    // allocation end to end instead of byte-table + p_g + chop copies.
+    let (g, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
+    let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
+    if codes != codes2 {
+        return Err("mosaic component order mismatch".into());
+    }
+    // [scale-memory] G was built directly (build_g_direct) — no per-component
+    // copies to fold or free.
+    crate::c3::tmark("pcs:build_g");
+    crate::c3::rmark("pcs:build_g");
+    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+        let mut hist = std::collections::BTreeMap::new();
+        for i in 0..ml.n_components() {
+            *hist.entry(ml.log_len(i)).or_insert(0usize) += 1;
+        }
+        let sum: u128 = (0..ml.n_components()).map(|i| 1u128 << ml.log_len(i)).sum();
+        eprintln!(
+            "GDBG geom l={} comps={} sum_2^li={} g_bits={}MiB h={}GiB hist={:?}",
+            l,
+            ml.n_components(),
+            sum,
+            (1usize << l) / (1 << 20),
+            ((1usize << l) * 32) / (1 << 30),
+            hist
+        );
+    }
+    // [scale-memory] p_g == g (the packed build IS pack_bits of the byte
+    // table); no repack copy, no byte table.
+    crate::c3::tmark("pcs:pack");
+    crate::c3::rmark("pcs:pack");
+    if l < PACK_VARS + 1 {
+        return Err(format!("packed table too small for ring switch (l={l})"));
+    }
+    let params = params_for_log_len((l - PACK_VARS) as u32);
+    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
+    crate::c3::tmark("pcs:commit");
+    crate::c3::rmark("pcs:commit");
+    Ok(PreparedPcs {
+        cm_g,
+        g,
+        matrix,
+        ml,
+        codes,
+        comp_lens,
+        params,
+        log_t,
+        l,
+    })
+}
+
+/// Standalone compatibility wrapper. Protocols that require an early commitment
+/// call prepare_pcs, absorb cm_g before their first challenge, then open it.
 pub fn prove_pcs(
     w_bits: mspartan::WitnessBits,
     a_rom: u32,
@@ -410,18 +488,32 @@ pub fn prove_pcs(
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
-    let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
-    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
-    // [scale-memory] g IS the packed committed table (128 bits/K — the old
-    // byte-per-bit table was 8x this): the commit input, the batch's and
-    // ringswitch's read source, and the Ligerito prover's `t` — one
-    // allocation end to end instead of byte-table + p_g + chop copies.
-    let (g, codes) = build_g_direct(&w_bits, a_rom, log_t, extra, &ml)?;
-    // [scale-memory] the packed witness is dead once G is built: free it
-    // before the commit leg (1 GiB at T=2^20) instead of holding it through
-    // commit + batch + ringswitch + open like the old borrow did.
+    let prepared = prepare_pcs(&w_bits, a_rom, log_t, extra)?;
     drop(w_bits);
-    let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
+    ts.absorb_bytes(dom::PCS, &prepared.cm_g);
+    open_prepared_pcs(prepared, vs_claims, stage_claims, ts)
+}
+
+/// Open exactly the previously committed G. The caller must already have
+/// absorbed prepared.cm_g into the shared transcript before deriving claims.
+/// This function absorbs the evaluation claims, never the commitment itself.
+pub fn open_prepared_pcs(
+    prepared: PreparedPcs,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    ts: &mut Transcript,
+) -> Result<PcsProof, String> {
+    let PreparedPcs {
+        cm_g,
+        g,
+        matrix,
+        ml,
+        codes,
+        comp_lens,
+        params,
+        log_t,
+        l,
+    } = prepared;
     // [attack-sumcheck] heavy diagnostics (unpack G + MLE-eval whole
     // component tables for DUP-DIAG/STAGECLAIMVAL — minutes at scale, they
     // polluted the pcs:build_g stage wall) moved behind =2; =1 keeps the
@@ -447,9 +539,6 @@ pub fn prove_pcs(
                 }
             }
         }
-        if codes != codes2 {
-            eprintln!("GDBG CODE ORDER MISMATCH: {:?} vs {:?}", codes, codes2);
-        }
         for j in 0..comps.len().min(ml.n_components()) {
             let actual = comps[j].len().trailing_zeros() as usize;
             let declared = ml.log_len(j);
@@ -461,7 +550,6 @@ pub fn prove_pcs(
             }
         }
     }
-    debug_assert_eq!(codes, codes2);
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
     if deep_dbg {
@@ -622,40 +710,7 @@ pub fn prove_pcs(
             );
         }
     }
-    // [scale-memory] G was built directly (build_g_direct) — no per-component
-    // copies to fold or free.
-    crate::c3::tmark("pcs:build_g");
-    crate::c3::rmark("pcs:build_g");
-    if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
-        let mut hist = std::collections::BTreeMap::new();
-        for i in 0..ml.n_components() {
-            *hist.entry(ml.log_len(i)).or_insert(0usize) += 1;
-        }
-        let sum: u128 = (0..ml.n_components()).map(|i| 1u128 << ml.log_len(i)).sum();
-        eprintln!(
-            "GDBG geom l={} comps={} sum_2^li={} claims={} g_bits={}MiB h={}GiB hist={:?}",
-            l,
-            ml.n_components(),
-            sum,
-            claims.len(),
-            (1usize << l) / (1 << 20),
-            ((1usize << l) * 32) / (1 << 30),
-            hist
-        );
-    }
-    // [scale-memory] p_g == g (the packed build IS pack_bits of the byte
-    // table); no repack copy, no byte table.
-    crate::c3::tmark("pcs:pack");
-    crate::c3::rmark("pcs:pack");
-    if l < PACK_VARS + 1 {
-        return Err(format!("packed table too small for ring switch (l={l})"));
-    }
-    let params = params_for_log_len((l - PACK_VARS) as u32);
-    let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
-    crate::c3::tmark("pcs:commit");
-    crate::c3::rmark("pcs:commit");
-    // Statement absorb (F256 framing: 32-byte lo||hi per field, D6).
-    ts.absorb_bytes(dom::PCS, &cm_g);
+    // Claim absorb (cm_G was bound by the caller before challenges).
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
         for &r in r_i.iter() {
@@ -738,9 +793,23 @@ pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), Strin
     Ok(())
 }
 
-/// Jailed verifier side: rebuild the layout, absorb the statement, replay
-/// and check EVERY round message down to the Ligerito argument.
+/// Standalone compatibility verifier: absorb cm_G, then verify the opening.
 pub fn verify_pcs(
+    a_rom: u32,
+    log_t: u32,
+    extra: &[(u32, usize)],
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    proof: &PcsProof,
+    ts: &mut Transcript,
+) -> Result<(), String> {
+    ts.absorb_bytes(dom::PCS, &proof.cm_g);
+    verify_pcs_after_commit(a_rom, log_t, extra, vs_claims, stage_claims, proof, ts)
+}
+
+/// Verify with cm_G already bound to the shared transcript before challenges.
+/// Rebuild the layout and check every opening message without reabsorbing cm_G.
+pub fn verify_pcs_after_commit(
     a_rom: u32,
     log_t: u32,
     extra: &[(u32, usize)],
@@ -785,7 +854,6 @@ pub fn verify_pcs(
     let params = params_for_log_len((l - PACK_VARS) as u32);
     check_derived_security(&params)?;
     mpcs::prof::mark("vpcs:params");
-    ts.absorb_bytes(dom::PCS, &proof.cm_g);
     for (i, r_i, v_i) in &claims {
         ts.absorb_u32(dom::MOSAIC, *i as u32);
         for &r in r_i.iter() {
