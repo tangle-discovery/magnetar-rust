@@ -1051,6 +1051,21 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
 
 /// Jailed verification: vk (Construction 3 flavor) + proof + public input.
 pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
+    let mut profile = crate::verify_profile::Session::new("c3");
+    profile.dimension("proof_bytes", bytes.len() as u64);
+    profile.dimension("output_bytes", output.len() as u64);
+    let result = verify_c3_profiled(vk, input, output, bytes, &mut profile);
+    profile.finish(result.is_ok());
+    result
+}
+
+fn verify_c3_profiled(
+    vk: &Vk,
+    input: &[u8; 32],
+    output: &[u8],
+    bytes: &[u8],
+    profile: &mut crate::verify_profile::Session,
+) -> Result<(), String> {
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }
@@ -1061,6 +1076,9 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     // live in the key.
     vk.check_c3()?;
     let p = c3_from_bytes(bytes)?;
+    profile.mark("key_and_outer_decode");
+    profile.dimension("log2_t", p.log2_t as u64);
+    profile.dimension("retired", p.retired as u64);
     tmark("v_parse");
     if p.log2_t >= 32 || (1u64 << p.log2_t) < p.retired as u64 {
         return Err("retired out of range".into());
@@ -1073,6 +1091,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let mut ts = Transcript::new(C3_TRANSCRIPT);
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
+    profile.mark("virtual_spartan");
     tmark("v_verify_vs");
     ts.absorb_bytes(dom::VSO, output);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
@@ -1090,6 +1109,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         }
     }
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    profile.mark("layout");
     let lt = log_t as usize;
     // TwistRegs.
     let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
@@ -1111,6 +1131,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
         .map_err(|e| format!("TwistRegs: {e}"))?;
     tmark("v_twist_regs");
+    profile.mark("twist_regs");
     // TwistRam.
     let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
     let log_words = vk.log_words_ram as usize;
@@ -1131,6 +1152,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
         .map_err(|e| format!("TwistRam: {e}"))?;
     tmark("v_twist_ram");
+    profile.mark("twist_ram");
     // TwistTape.
     let l2 = output.len().max(1).next_power_of_two();
     let log_l2 = l2.trailing_zeros();
@@ -1154,6 +1176,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &mut ts,
     )?;
     tmark("v_tape");
+    profile.mark("tape");
     // ---- tape-scan (STAGE 4b) ----
     let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
     let scan_params = memwire::TwistStageParams {
@@ -1173,17 +1196,20 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let scan_claims = memwire::twist_stage_verify(&mut ts, &scan_params, &scan_codes, &scan_proof)
         .map_err(|e| format!("tape-scan: {e}"))?;
     tmark("v_scan");
+    profile.mark("scan");
 
     // TwistState.
     let state_proof = state_stage_from_bytes(&p.state_section)?;
     let (state_rho, state_cols) = state_stage_verify(&mut ts, p.retired, 33, lt, &state_proof)
         .map_err(|e| format!("TwistState: {e}"))?;
     tmark("v_state");
+    profile.mark("state");
     // RouterShift.
     let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
     let sh =
         shift_stage_verify(&mut ts, lt, &shift_proof).map_err(|e| format!("RouterShift: {e}"))?;
     tmark("v_shift");
+    profile.mark("shift");
     // RouterStore: claim + points from the RAM stage's fresh claim.
     let (fq, fj) = ram_proof
         .fresh_pts
@@ -1204,6 +1230,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
         .map_err(|e| format!("RouterStore: {e}"))?;
     tmark("v_store");
+    profile.mark("store");
     // Shout.
     let pc_spec = layout
         .segs
@@ -1232,6 +1259,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     )
     .map_err(|e| format!("Shout: {e}"))?;
     tmark("v_shout");
+    profile.mark("shout");
     // ---- identical claim assembly ----
     let asm = assemble_claims(
         &layout,
@@ -1289,6 +1317,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     }
     // PCS over segments + aux.
     tmark("v_assemble");
+    profile.mark("claim_assembly");
     let extra = stage_extra_lens(log_t, log_l2, a_rom);
     let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())
         .max(1 << 13)
@@ -1311,12 +1340,18 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
             .map_err(|e| format!("row-15 union: {e}"))?;
     }
     let n_rounds = l;
+    profile.dimension("mosaic_bit_log_len", l as u64);
+    profile.dimension("log_rows_rom", a_rom as u64);
+    profile.dimension("log_words_ram", log_words as u64);
+    profile.mark("pcs_geometry_and_security");
     let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
         .map_err(|e| format!("pcs split: {e}"))?;
     let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
     tmark("v_pcs_decode");
+    profile.mark("pcs_decode");
     verify_pcs(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
     tmark("v_pcs");
+    profile.mark("mosaic_pcs");
     // ROM opening against vk.cm_rom.
     let rom_len = {
         let mut tail = SectionReader::new(&p.mosaic_section[pcs_len..]);
@@ -1333,6 +1368,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &mut ts,
     )?;
     tmark("v_rom_open");
+    profile.mark("rom_open_decode_and_verify");
     // RAM0 opening against vk.cm_ram0 (the Î claims).
     let ram0_bits_log = (log_words as u32) + 6;
     let ram0_params_log = ram0_bits_log - 7;
@@ -1356,6 +1392,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         &mut ts,
     )?;
     tmark("v_ram0_open");
+    profile.mark("ram0_open_decode_and_verify");
     Ok(())
 }
 

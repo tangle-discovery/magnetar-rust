@@ -55,6 +55,19 @@ fn main() -> ExitCode {
 }
 
 fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Result<(), String> {
+    let mut profile = mprove::verify_profile::Session::new("cli_run");
+    let result = run_profiled(vk_path, cycles, proof_path, public_path, &mut profile);
+    profile.finish(result.is_ok());
+    result
+}
+
+fn run_profiled(
+    vk_path: &str,
+    cycles: u32,
+    proof_path: &str,
+    public_path: &str,
+    profile: &mut mprove::verify_profile::Session,
+) -> Result<(), String> {
     let vk_bytes = std::fs::read(vk_path).map_err(|e| format!("read {vk_path}: {e}"))?;
     let vk = mprove::wire::Vk::from_bytes(&vk_bytes).map_err(|e| e.to_string())?;
     let proof_bytes = std::fs::read(proof_path).map_err(|e| format!("read {proof_path}: {e}"))?;
@@ -63,6 +76,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
     let (_reader, log2_t, _retired) =
         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
+    profile.mark("read_files_and_decode_public");
     if cycles == 0 {
         return Err("cycles must be a positive integer".into());
     }
@@ -89,6 +103,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
                 .ok_or("public input must be exactly 64 lowercase hex chars")?;
             let output = mprove::audit::decode_hex(&public.output_hex)
                 .ok_or("public output must be lowercase hex")?;
+            profile.mark("bind_public_and_decode_hex");
             // [verify-scale] WARM repeat mode, env-gated (the flag surface
             // is binding, ARCHITECTURE.md §1 — no new flag): run the SAME
             // verify N times in one process, per-run wall ms on stderr.
@@ -121,6 +136,7 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             if let Some(e) = last_err {
                 return Err(e);
             }
+            profile.mark("verify_repeats_including_nested_profile_emit");
             return Ok(());
         }
     }
