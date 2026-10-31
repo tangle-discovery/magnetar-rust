@@ -1,7 +1,7 @@
 {
   "name": "main",
-  "source_commit": "3dd4985dc533cc1a243fbfd25e346463b0fbddb6",
-  "source_tree": "c0edfc5864ffc8992c172dc0e403b93a47709921",
+  "source_commit": "4b8d68933ae78e711ff07702b82f2e2126f1d261",
+  "source_tree": "f25b4fbcb1551dbf63b33ec48361e6fcc5aed003",
   "tracked_diff": "",
   "hashes": {
     "program": {
@@ -58,16 +58,16 @@
   "T": 256,
   "retired": 223,
   "proof_bytes": 478396,
-  "cold_ms": 47.927561,
-  "cpu_ms": 46.73299999999991,
-  "warm_ms": 16.34,
+  "cold_ms": 33.750642,
+  "cpu_ms": 32.89599999999992,
+  "warm_ms": 16.375,
   "warm_compute_ms": [
-    16.69,
-    16.86,
-    15.43,
-    16.92,
-    15.99,
-    15.42
+    16.02,
+    16.76,
+    15.66,
+    15.65,
+    20.85,
+    16.73
   ],
   "rejects": 12,
   "landlock_abi": 4,

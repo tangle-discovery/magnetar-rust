@@ -10,8 +10,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3-source",
     "rc": 0,
-    "wall_ms": 28.061469,
-    "cpu_ms": 15.056999999999997,
+    "wall_ms": 9.784582,
+    "cpu_ms": 9.363999999999999,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -29,8 +29,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3-source",
     "rc": 0,
-    "wall_ms": 30.850903,
-    "cpu_ms": 9.697000000000001,
+    "wall_ms": 6.200198,
+    "cpu_ms": 5.936,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -54,8 +54,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3-source",
     "rc": 0,
-    "wall_ms": 2645.924759,
-    "cpu_ms": 1796.698,
+    "wall_ms": 1282.420608,
+    "cpu_ms": 1273.375,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -77,8 +77,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 0,
-    "wall_ms": 65.545368,
-    "cpu_ms": 62.38399999999977,
+    "wall_ms": 61.774644,
+    "cpu_ms": 60.12099999999987,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -100,8 +100,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 0,
-    "wall_ms": 361.196907,
-    "cpu_ms": 305.62,
+    "wall_ms": 323.246996,
+    "cpu_ms": 290.349,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1",
@@ -124,8 +124,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 37.448427,
-    "cpu_ms": 21.35100000000012,
+    "wall_ms": 23.016281,
+    "cpu_ms": 21.400000000000084,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -147,8 +147,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 4.355225,
-    "cpu_ms": 3.2489999999998354,
+    "wall_ms": 4.892596,
+    "cpu_ms": 3.71800000000011,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -170,8 +170,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 22.029531,
-    "cpu_ms": 16.755000000000297,
+    "wall_ms": 20.253834,
+    "cpu_ms": 17.335999999999796,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -193,8 +193,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 8.83639,
-    "cpu_ms": 3.4489999999998133,
+    "wall_ms": 4.47898,
+    "cpu_ms": 3.4680000000000266,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -216,8 +216,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 9.441011,
-    "cpu_ms": 3.658000000000161,
+    "wall_ms": 7.799298,
+    "cpu_ms": 4.01499999999988,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -239,8 +239,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 24.104004,
-    "cpu_ms": 17.11299999999971,
+    "wall_ms": 18.950594,
+    "cpu_ms": 17.63000000000026,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -262,8 +262,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 30.568851,
-    "cpu_ms": 24.780999999999942,
+    "wall_ms": 27.525586,
+    "cpu_ms": 25.190999999999963,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -285,8 +285,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 12.439177,
-    "cpu_ms": 10.075000000000056,
+    "wall_ms": 11.536279,
+    "cpu_ms": 10.556999999999928,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -308,8 +308,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 20.488663,
-    "cpu_ms": 18.397999999999914,
+    "wall_ms": 15.478929,
+    "cpu_ms": 14.61200000000007,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -331,8 +331,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 49.353715,
-    "cpu_ms": 42.953000000000685,
+    "wall_ms": 24.110529,
+    "cpu_ms": 23.506999999999945,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -354,8 +354,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 59.394878,
-    "cpu_ms": 48.98399999999947,
+    "wall_ms": 27.074129,
+    "cpu_ms": 26.17500000000006,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -377,8 +377,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/rc3/jail",
     "rc": 1,
-    "wall_ms": 82.859693,
-    "cpu_ms": 62.1719999999999,
+    "wall_ms": 48.213831,
+    "cpu_ms": 47.92900000000011,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"

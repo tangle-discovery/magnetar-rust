@@ -1,0 +1,29 @@
++ cargo build --release --offline --locked
+++ find target/release/deps -name 'libmfield-*.rlib'
+++ head -1
+++ find target/release/deps -name 'libmpcs-*.rlib'
+++ head -1
++ rustc --edition=2021 -O -C panic=abort artifacts/verify-growth/route-a/tensor_audit.rs -L dependency=target/release/deps --extern mfield=target/release/deps/libmfield-b8bd5769276823ef.rlib --extern mpcs=target/release/deps/libmpcs-df176a547d940d38.rlib -o artifacts/verify-growth/route-a/tensor-audit
++ artifacts/verify-growth/route-a/tensor-audit
++ cargo test --release --offline --locked -p mpcs --lib tensor -- --test-threads=1
++ cargo test --release --offline --locked -p mpcs --lib g_closed_form_matches_materialized -- --test-threads=1
++ GUEST_ELF=/home/agent/workspace/repo/guests/fibonacci.elf
++ GUEST_ELF2=/home/agent/workspace/repo/guests/hot-cell-increment.elf
++ bash scripts/selfcheck.sh
++ printf 'ROUTE_A_PART_CHECKS_OK\n'
+ROUTE_A_PART_CHECKS_OK
+warning: unused import: `K`
+ --> artifacts/verify-growth/route-a/mutate_round.rs:2:14
+  |
+2 | use mfield::{K, tower256::F256};
+  |              ^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+ROOT_PRODUCT_ENCODER_OK points=3556 mu=0..6 rates=1/4,1/8,1/16
+FOLD_IDENTITY_OK mu=0..7 reversal_canary_detected=18
+ROUTE_A_INDEPENDENT_TENSOR_OK
+RC3_RC4_SAME_KEY_PUBLIC_OWN_ACCEPT_CROSS_REJECT
+ADAPTIVE_ROUND_MUTATION_ACCEPTED_RC3_RC4_MAIN

@@ -1,7 +1,3 @@
-   Compiling typenum v1.20.1
-   Compiling cpufeatures v0.3.0
-   Compiling cfg-if v1.0.5
-   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
 warning: function `clmul64_instr` is never used
   --> crates/mfield/src/intrinsics.rs:60:11
    |
@@ -16,14 +12,7 @@ warning: function `addmul_slice_vpcl` is never used
 261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     |                      ^^^^^^^^^^^^^^^^^
 
-   Compiling mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
 warning: `mfield` (lib) generated 2 warnings
-   Compiling hybrid-array v0.4.15
-   Compiling block-buffer v0.12.0
-   Compiling crypto-common v0.2.1
-   Compiling digest v0.11.3
-   Compiling sha2 v0.11.1
-   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -48,7 +37,6 @@ warning: unnecessary `unsafe` block
     = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 warning: `mhash` (lib) generated 2 warnings
-   Compiling mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
 warning: unused doc comment
    --> crates/mpcs/src/commit.rs:711:1
     |
@@ -371,7 +359,7 @@ warning: variable `v_G` should have a snake case name
      |                               ^^^ help: convert the identifier to snake case: `v_g`
 
 warning: `mpcs` (lib test) generated 45 warnings (run `cargo fix --lib -p mpcs --tests` to apply 12 suggestions)
-    Finished `release` profile [optimized] target(s) in 16.48s
+    Finished `release` profile [optimized] target(s) in 0.01s
      Running unittests src/lib.rs (target/release/deps/mpcs-1b07f25ead26fcee)
 
 running 9 tests
@@ -385,5 +373,5 @@ test rs::tests::tensor_encode_matches_naive_eval ... ok
 test rs::tests::tensor_row_matches_encoder ... ok
 test rs::tests::tensor_same_code_as_lagrange ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.22s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.04s
 

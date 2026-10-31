@@ -14,8 +14,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
     "rc": 0,
-    "wall_ms": 62.410042,
-    "cpu_ms": 56.87,
+    "wall_ms": 43.368034,
+    "cpu_ms": 42.849,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -37,8 +37,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
     "rc": 1,
-    "wall_ms": 57.008169,
-    "cpu_ms": 55.53199999999999,
+    "wall_ms": 41.732242,
+    "cpu_ms": 41.549,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -60,8 +60,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
     "rc": 1,
-    "wall_ms": 58.85376,
-    "cpu_ms": 57.83400000000001,
+    "wall_ms": 41.150079,
+    "cpu_ms": 40.535000000000004,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
@@ -83,8 +83,8 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/route-a/cross/jail",
     "rc": 0,
-    "wall_ms": 54.470685,
-    "cpu_ms": 53.64999999999998,
+    "wall_ms": 44.19158,
+    "cpu_ms": 43.563,
     "env": {
       "MAGNETAR_THREADS": "1",
       "RAYON_NUM_THREADS": "1"
