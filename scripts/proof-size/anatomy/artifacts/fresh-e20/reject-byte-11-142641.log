@@ -1,0 +1,5 @@
+[c3-timing]          v_parse     start 
+[c3-timing]      v_verify_vs     0.007 s
+[c3-timing]     v_twist_regs     0.002 s
+[verify-warm] run 1/1 15.36 ms REJECT
+magnetar-verify: REJECT — TwistRam: I1[1]: round 19 does not telescope

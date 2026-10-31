@@ -1,0 +1,2 @@
+artifacts/inherited-25b/v6: {"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 123, "exact_total": 956804, "good_proof_sha256": "cb761f3639a0b88abce3b84133e006c76bab51429deb6b0a5029ead1ee5df95c", "report_canaries_rejected": 19, "verdict": "PASS"}
+WIRE ACCOUNTING REPLAY PASS

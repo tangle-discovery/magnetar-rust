@@ -1,0 +1,26 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "command_environment_override": {
+    "RUSTC_WRAPPER": ""
+  },
+  "observed_environment": {
+    "RUSTFLAGS": "UNSET",
+    "CARGO_ENCODED_RUSTFLAGS": "UNSET",
+    "CARGO_TARGET_DIR": "UNSET",
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": "UNSET",
+    "RUSTC_WRAPPER": "sccache",
+    "RUSTUP_TOOLCHAIN": "UNSET",
+    "CARGO_BUILD_JOBS": "UNSET",
+    "RUSTUP_HOME": "UNSET",
+    "CARGO_HOME": "/opt/cache/cargo"
+  },
+  "build_log_sha256": "6e724b2f284b3826f3571b29bbffe9b75e89b81bfc783340b738c5defb4e5425",
+  "production_change_check": "git diff --name-only 9a945f6 --; every path under scripts/proof-size/anatomy/",
+  "toolchain_install": "Rust was absent; installed stable minimal before offline build. No project dependency download at build time."
+}

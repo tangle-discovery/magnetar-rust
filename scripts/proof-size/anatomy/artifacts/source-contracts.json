@@ -1,0 +1,97 @@
+{
+  "Cargo.toml": {
+    "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "bytes": 733,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "Cargo.lock": {
+    "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "bytes": 3266,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  ".cargo/config.toml": {
+    "sha256": "77e9219c27274120197571fd165cbe4121963b5ad3bc0b20b383c86ef0ce6c2b",
+    "bytes": 101,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/c3.rs": {
+    "sha256": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "bytes": 79557,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/pcs.rs": {
+    "sha256": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "bytes": 59593,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/wire.rs": {
+    "sha256": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
+    "bytes": 15786,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/protocol3.rs": {
+    "sha256": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426",
+    "bytes": 40554,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/memwire.rs": {
+    "sha256": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+    "bytes": 88340,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/memwire_stages.rs": {
+    "sha256": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+    "bytes": 65241,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mprove/src/memstages.rs": {
+    "sha256": "4f499fc69c945ebbf0e4ca6a9a25737f68a4478ee818532a55e2e39f6dc63cdb",
+    "bytes": 162661,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mpcs/src/params.rs": {
+    "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "bytes": 32520,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mpcs/src/evalarg.rs": {
+    "sha256": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+    "bytes": 114782,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mpcs/src/ringswitch.rs": {
+    "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "bytes": 69964,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mmem/src/dep/field.rs": {
+    "sha256": "9c4c289f3d8db180379975c3368b608dfab49e9bb958722c930332db2ed4444a",
+    "bytes": 7116,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "crates/mhash/src/transcript.rs": {
+    "sha256": "4d79924bd2a5fa2af3d4a49fa2825bcf1fc9b69a315528c76f65ed3cb9325ec2",
+    "bytes": 21629,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "docs/SOUNDNESS.md": {
+    "sha256": "be3ce7d8ff2eac2be392a842263951812f2380e7be4713a811c2a038d87ea8ea",
+    "bytes": 60720,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "guests/scale/src/fibonacci-scale/main.rs": {
+    "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+    "bytes": 1494,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "guests/scale/calib.csv": {
+    "sha256": "a5c8697f093c6dae0089010de6a25c684fcbfdc09cbb361eced70f4eb352c54a",
+    "bytes": 2027,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  },
+  "guests/scale/bin/fibonacci-scale.e20.elf": {
+    "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "bytes": 4228,
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5"
+  }
+}
