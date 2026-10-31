@@ -24,12 +24,13 @@ encoded=''.join(json.loads(fenced(Path(sys.argv[2]).parent/name,'json'))['data']
                 for name in capsule['parts'])
 raw=zlib.decompress(base64.b64decode(encoded))
 assert hashlib.sha256(raw).hexdigest()==capsule['sha256']
-files=json.loads(raw)
+payload=json.loads(raw)
+files=payload['files']
 root=Path(tempfile.mkdtemp(prefix='rv64i-reproduction-',dir=Path.cwd()))
 for name,item in files.items():
     relative=Path(name)
     assert not relative.is_absolute() and '..' not in relative.parts
-    data=base64.b64decode(item['base64'])
+    data=''.join(payload['chunks'][i] for i in item['chunks']).encode('utf-8')
     assert hashlib.sha256(data).hexdigest()==item['sha256'],name
     dest=root/relative
     dest.parent.mkdir(parents=True,exist_ok=True)
