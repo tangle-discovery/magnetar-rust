@@ -1,0 +1,135 @@
+{
+  "source": "948144a2d4f84455742c330318a9c770932569dc",
+  "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tracked_dirty": false,
+  "cycles": 4096,
+  "workload": "fibonacci",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/baseline948/target/release/magnetar-preprocess",
+      "sha256": "7266b547c51edcebbd013cf9965567079f3d6674edd9c2f07bc46e36c24555b4"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/baseline948/target/release/magnetar-prove",
+      "sha256": "834e0b150e1af2895989bcf11939445c8bb21b359c759c492bd0966cadb2bd24"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/baseline948/target/release/magnetar-verify",
+      "sha256": "2eb432908f91f027bf04b5cf85e8ec44ee4b5c5abc09a60faddcf8741c433dbd"
+    }
+  },
+  "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/baseline948/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/baseline948/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/baseline948",
+      "exit": 0,
+      "elapsed_s": 0.10503918305039406,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/baseline948/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/baseline948/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/public.json"
+      ],
+      "cwd": "/home/agent/workspace/baseline948",
+      "exit": 0,
+      "elapsed_s": 6.627604596316814,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/baseline948/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/twist/before/native",
+      "exit": 0,
+      "elapsed_s": 0.27941304445266724,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 267.33 ms ACCEPT\n"
+    }
+  ],
+  "pass": true,
+  "proof_bytes": 462812,
+  "proof_sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223",
+  "log_t": 7,
+  "retired": 108,
+  "section_payloads": {
+    "virtual-spartan": {
+      "payload_bytes": 8356,
+      "sha256": "3e4c023e6c274c0cf4d045fdd458c2b219b090ed26ddd95fd3b9dda64b0f8e43"
+    },
+    "twist-registers": {
+      "payload_bytes": 48876,
+      "sha256": "4c1f49662f481f1e30574adc25ed916302e16638c2f69d72836b0ff8a190aed0"
+    },
+    "twist-ram": {
+      "payload_bytes": 74836,
+      "sha256": "ae1f9322d020cf094ec26b3e1989d82b9e7a6641b3afc998b871feb3697b6a4f"
+    },
+    "tape": {
+      "payload_bytes": 24856,
+      "sha256": "4434e0ceee7928240f4768dada416b5532a21a6266cc3d798c6186d54004a404"
+    },
+    "scan": {
+      "payload_bytes": 22500,
+      "sha256": "8b5fa9115a43ed088caf622f821f6aecefd228ac8e2e619be586a8f662e8e6ea"
+    },
+    "state": {
+      "payload_bytes": 2260,
+      "sha256": "a706464be50546adfb3dd7dffee5a3892fb9f75a9bb9fba5dfbb501d4c93de9d"
+    },
+    "router-shift": {
+      "payload_bytes": 5388,
+      "sha256": "f8d3d5c4ec391d0820046d1251aaef9daa81f0552282c846130e8d5677479b44"
+    },
+    "router-store": {
+      "payload_bytes": 4312,
+      "sha256": "6f775113c1b14ff99e797de0b073407c2136f10869011a53da9d59477dfbb000"
+    },
+    "shout": {
+      "payload_bytes": 9796,
+      "sha256": "667dc891e93976f0e8a322da4ddf1dd3bc1fa309f75148c2a21583826c69c981"
+    },
+    "mosaic-rom-ram0": {
+      "payload_bytes": 261576,
+      "sha256": "f3b51641a3901025cbc37a22de7dce6b80f3bf68fa0b307d4b46ab839b6c1f7c"
+    }
+  },
+  "framing_bytes": 56,
+  "vk.bin": {
+    "bytes": 155,
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+  },
+  "public.json": {
+    "bytes": 187,
+    "sha256": "caedbc5d2c11d9738fd1e3a3f5cc52e7ae6d37e7754df9b89bfce8e7b492cfc8"
+  }
+}

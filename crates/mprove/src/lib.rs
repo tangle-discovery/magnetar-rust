@@ -57,3 +57,6 @@ pub(crate) fn rayon_pool_init() {
             .build_global();
     });
 }
+
+pub mod memory256;
+pub mod twist256;
