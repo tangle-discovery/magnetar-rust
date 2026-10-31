@@ -22,6 +22,52 @@ pub const VK_VERSION: u32 = 1;
 pub const PROOF_VERSION: u32 = 1;
 pub const VK_SERIALIZED_LEN: usize = 155;
 
+/// Actual `c3_to_bytes` order, including the tape-scan link. These names
+/// describe framing only; inspecting a proof does not verify its claims.
+pub const C3_SECTION_NAMES: [&str; 10] = [
+    "virtual_spartan", "twist_regs", "twist_ram", "twist_tape", "tape_scan",
+    "twist_state", "router_shift", "router_store", "shout", "mosaic",
+];
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SectionSpan {
+    pub name: &'static str,
+    pub prefix_offset: usize,
+    pub payload_offset: usize,
+    pub payload_bytes: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct C3Anatomy {
+    pub log2_t: u32,
+    pub retired: u32,
+    pub file_bytes: usize,
+    pub sections: Vec<SectionSpan>,
+}
+
+/// Account for every byte of the C3 envelope, refusing missing sections,
+/// truncated lengths/payloads and any trailing bytes. No codec or verifier
+/// behavior is changed by this read-only instrumentation.
+pub fn inspect_c3_framing(bytes: &[u8]) -> Result<C3Anatomy, WireError> {
+    let (mut reader, log2_t, retired) = ProofReader::new(bytes)?;
+    let mut offset = 16usize;
+    let mut sections = Vec::with_capacity(C3_SECTION_NAMES.len());
+    for name in C3_SECTION_NAMES {
+        let payload = reader.next_section().ok_or(WireError::Truncated)??;
+        sections.push(SectionSpan {
+            name,
+            prefix_offset: offset,
+            payload_offset: offset + 4,
+            payload_bytes: payload.len(),
+        });
+        offset += 4 + payload.len();
+    }
+    if reader.remaining() != 0 || offset != bytes.len() {
+        return Err(WireError::BadLength);
+    }
+    Ok(C3Anatomy { log2_t, retired, file_bytes: bytes.len(), sections })
+}
+
 use mfield::tower256::F256;
 use mfield::K;
 
@@ -435,6 +481,34 @@ mod tests {
         let (mut r2, _, _) = ProofReader::new(&truncated).unwrap();
         assert!(r2.next_section().unwrap().is_ok()); // section 1 intact
         assert!(matches!(r2.next_section(), Some(Err(WireError::Truncated))));
+    }
+
+    #[test]
+    fn c3_anatomy_accounts_and_rejects_degraded_envelopes() {
+        let mut w = ProofWriter::new(12, 4090);
+        for (i, _) in C3_SECTION_NAMES.iter().enumerate() {
+            w.section(|b| b.extend(vec![i as u8; i + 1]));
+        }
+        let bytes = w.finish();
+        let a = inspect_c3_framing(&bytes).unwrap();
+        assert_eq!(16 + a.sections.iter().map(|s| 4 + s.payload_bytes).sum::<usize>(), bytes.len());
+        for cut in 0..bytes.len() {
+            assert!(inspect_c3_framing(&bytes[..cut]).is_err(), "accepted prefix {cut}");
+        }
+        for suffix in [&[0u8][..], &[0u8; 4][..]] {
+            let mut bad = bytes.clone();
+            bad.extend(suffix);
+            assert!(inspect_c3_framing(&bad).is_err());
+        }
+        let mut bad = bytes.clone();
+        bad[16..20].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert!(inspect_c3_framing(&bad).is_err());
+        let mut bad = bytes.clone();
+        bad[0] ^= 1;
+        assert!(inspect_c3_framing(&bad).is_err());
+        let mut bad = bytes;
+        bad[4] ^= 1;
+        assert!(inspect_c3_framing(&bad).is_err());
     }
 
     #[test]
