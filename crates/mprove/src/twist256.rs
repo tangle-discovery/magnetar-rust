@@ -2635,4 +2635,97 @@ mod tests {
         ))
         .is_err());
     }
+    #[test]
+    fn authenticated_pcs_consumers_preserve_high_limbs_and_reject_changes() {
+        use crate::pcs::{open_bit_table_claims, verify_bit_table_claims};
+        let (trace, params, words) = fixture(6, 2, 2, true);
+        let out = twist_stage_prove(
+            &mut Transcript::new("twist256-pcs-protocol"),
+            &trace,
+            &params,
+            &words,
+            vec![1000, 1001, 1002],
+        );
+        let (code, table) = &out.aux[0];
+        let mut bits = table.to_bytes();
+        bits.resize(8192, 0);
+        let claims: Vec<(Vec<K>, K)> = out
+            .claims
+            .iter()
+            .filter(|c| c.code == *code)
+            .map(|c| (c.point.clone(), c.value))
+            .collect();
+        assert!(!claims.is_empty());
+        assert!(claims
+            .iter()
+            .all(|(p, _)| p.iter().any(|x| x.hi != Base::ZERO)));
+        let (opening, cm) =
+            open_bit_table_claims(&bits, &claims, 6, &mut Transcript::new("twist256-pcs")).unwrap();
+        verify_bit_table_claims(
+            &claims,
+            &cm,
+            &opening,
+            6,
+            &mut Transcript::new("twist256-pcs"),
+        )
+        .unwrap();
+        let mut bad = claims.clone();
+        bad[0].0[0].hi = bad[0].0[0].hi + Base::ONE;
+        assert!(verify_bit_table_claims(
+            &bad,
+            &cm,
+            &opening,
+            6,
+            &mut Transcript::new("twist256-pcs")
+        )
+        .is_err());
+        let mut bad = claims.clone();
+        bad[0].1.hi = bad[0].1.hi + Base::ONE;
+        assert!(verify_bit_table_claims(
+            &bad,
+            &cm,
+            &opening,
+            6,
+            &mut Transcript::new("twist256-pcs")
+        )
+        .is_err());
+        let projected: Vec<_> = claims
+            .iter()
+            .map(|(p, v)| (p.iter().map(|x| K::from_k(x.lo)).collect(), K::from_k(v.lo)))
+            .collect();
+        assert!(verify_bit_table_claims(
+            &projected,
+            &cm,
+            &opening,
+            6,
+            &mut Transcript::new("twist256-pcs")
+        )
+        .is_err());
+        let mut wrong_bits = bits.clone();
+        wrong_bits[0] ^= 1;
+        let wrong_values: Vec<K> = wrong_bits.iter().map(|&b| bit(b as usize)).collect();
+        let wrong_claims: Vec<_> = claims
+            .iter()
+            .map(|(p, _)| {
+                let mut padded = p.clone();
+                padded.resize(13, K::ZERO);
+                (p.clone(), eval_mle(&wrong_values, &padded))
+            })
+            .collect();
+        let (wrong_opening, _) = open_bit_table_claims(
+            &wrong_bits,
+            &wrong_claims,
+            6,
+            &mut Transcript::new("twist256-pcs"),
+        )
+        .unwrap();
+        assert!(verify_bit_table_claims(
+            &claims,
+            &cm,
+            &wrong_opening,
+            6,
+            &mut Transcript::new("twist256-pcs")
+        )
+        .is_err());
+    }
 }

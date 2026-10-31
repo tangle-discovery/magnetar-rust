@@ -10,8 +10,11 @@ def run(argv,cwd):
     return result
 source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()
 diff=subprocess.check_output(['git','diff','--binary','HEAD'],cwd=repo)
+files=subprocess.check_output(['git','ls-files','-co','--exclude-standard','--','Cargo.toml','Cargo.lock','.cargo/config.toml','crates'],cwd=repo,text=True).splitlines()
+source_files={f:digest(repo/f) for f in sorted(set(files)) if (repo/f).is_file()}
+source_tree_sha256=hashlib.sha256(json.dumps(source_files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 seed=out/'seed.bin';seed.write_bytes(bytes(32));guest=repo/'guests/fibonacci.elf';bins={n:repo/'target/release'/('magnetar-'+n) for n in ['preprocess','prove','verify']}
-receipt={'source':source,'tracked_diff_sha256':hashlib.sha256(diff).hexdigest(),'tracked_dirty':bool(diff),'cycles':a.cycles,'workload':'fibonacci','seed_hex':seed.read_bytes().hex(),'guest_sha256':digest(guest),'binaries':{n:{'path':str(f),'sha256':digest(f)} for n,f in bins.items()},'platform':platform.platform(),'machine':platform.machine(),'commands':[]}
+receipt={'source':source,'source_files':source_files,'source_tree_sha256':source_tree_sha256,'tracked_diff_sha256':hashlib.sha256(diff).hexdigest(),'tracked_dirty':bool(diff),'cycles':a.cycles,'workload':'fibonacci','seed_hex':seed.read_bytes().hex(),'guest_sha256':digest(guest),'binaries':{n:{'path':str(f),'sha256':digest(f)} for n,f in bins.items()},'platform':platform.platform(),'machine':platform.machine(),'commands':[]}
 commands=[([bins['preprocess'],'--program',guest,'--vk',out/'vk.bin'],repo),([bins['prove'],'--program',guest,'--input',seed,'--cycles',a.cycles,'--proof',out/'proof.bin','--public',out/'public.json'],repo),([bins['verify'],'--vk',out/'vk.bin','--cycles',a.cycles,'--proof',out/'proof.bin','--public',out/'public.json'],out)]
 for argv,cwd in commands:
     r=run(argv,cwd);receipt['commands'].append(r)
