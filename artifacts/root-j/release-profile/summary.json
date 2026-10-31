@@ -1,0 +1,28 @@
+{
+  "source": "464ca042f9626e9634f90935f566061d1c5c75d6",
+  "native_prover_sha256": "0943d40856f2dbe6771b92b38e497d983a249435680ed6966decb7b8880520ac",
+  "cli_wall_seconds": 447.89521825500196,
+  "cli_cpu_seconds": 1579.820492,
+  "kernel_peak_rss_kib": 6846260,
+  "nominal_trace_cycles_per_cli_second": 2341.118987796405,
+  "retired_rv64i_per_cli_second": 1635.7665144415012,
+  "proof_phase_seconds_selected_boundaries": 437.32657073299924,
+  "paper_table3_fibonacci_e20_million_cycles_per_second": 7.54,
+  "paper_table3_fibonacci_e20_seconds": 0.1390684350132626,
+  "raw_cli_ratio_different_hardware_and_scope": 3220.682092325892,
+  "proof_bytes": 914816,
+  "proof_sha256": "a1db13fa50dc0f8c9ee358ac6f479c3b7a9ed71086ad0db7d2894bda26808d4d",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "scope": "One diagnostic run; current full-system security unestablished. No paper hardware normalization, no median-of-three or controlled speedup. Sampled stage peaks are lower bounds; kernel lifetime peak exact."
+}
