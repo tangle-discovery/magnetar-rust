@@ -1,0 +1,4 @@
+commit-bench: args ["--sanity"] sections explicit
+== sanity (n_index=14, commit determinism + verify) ==
+cb: sanity              OK (root deterministic, 149/149 verify)
+commit-bench: done

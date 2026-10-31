@@ -1,0 +1,5 @@
+F128 mul     ours (PCLMUL):   12.456 ns/mul (best)   12.995 (median)
+F128 mul     polyval      :   80.582 ns/mul (best)   83.153 (median)  [portable Mul impl]
+F128 uhf-stream ours      :   12.787 ns/block ( 1251 MiB/s)
+F128 uhf-stream polyval   :    2.620 ns/block ( 6106 MiB/s) [PCLMUL R/F, fixed-H]
+F128 basis check: polyval(a)*polyval(b) == ours(a)*ours(b) on same u128 bits: 1000 of 1000 differ (expected: all — encodings differ)
