@@ -15,6 +15,7 @@ import struct
 import subprocess
 import tempfile
 import time
+import uuid
 
 HERE = Path(__file__).resolve().parent
 
@@ -127,11 +128,13 @@ def execute(path, seed, log_path, timeout=30):
               for i in range(0, len(data)-3, 4) if data[i:i+4] == b'\x73\0\0\0'}
     assert ecalls
     with tempfile.TemporaryDirectory(prefix='rv64-', dir=HERE / 'tools') as td:
-        sock_path = str(Path(td) / 'gdb.sock')
+        # Linux abstract Unix sockets avoid the 108-byte filesystem socket
+        # limit when an independent reviewer materializes a deeply nested kit.
+        sock_path = 'magnetar-rv64i-' + uuid.uuid4().hex
         command = [str(engine_path()), '-machine', 'none', '-cpu', 'rv64i', '-m', '4G',
                    '-accel', 'tcg,thread=single', '-display', 'none', '-monitor', 'none',
                    '-serial', 'none', '-nodefaults', '-S',
-                   '-chardev', f'socket,path={sock_path},server=on,wait=off,id=gdb0',
+                   '-chardev', f'socket,path={sock_path},abstract=on,server=on,wait=off,id=gdb0',
                    '-gdb', 'chardev:gdb0', '-device', f'loader,file={path},cpu-num=0']
         with open(log_path, 'w') as log, open(str(log_path)+'.stderr', 'w+') as stderr:
             proc = subprocess.Popen(command, env=engine_env(), stdout=stderr, stderr=stderr)
@@ -139,14 +142,17 @@ def execute(path, seed, log_path, timeout=30):
             s.settimeout(timeout)
             try:
                 until = time.monotonic() + timeout
-                while not Path(sock_path).exists():
+                while True:
                     if proc.poll() is not None:
                         stderr.seek(0)
                         raise RuntimeError(stderr.read())
                     if time.monotonic() > until:
                         raise TimeoutError('QEMU startup')
-                    time.sleep(.01)
-                s.connect(sock_path)
+                    try:
+                        s.connect('\0'+sock_path)
+                        break
+                    except ConnectionRefusedError:
+                        time.sleep(.01)
                 r = RSP(s, log)
                 r.event({'command': command, 'elf_sha256': sha(image), 'seed_hex': seed.hex()})
                 r.cmd('qSupported')

@@ -1695,6 +1695,10 @@
     "sha256": "be7de63fbd0a8bf11cad7abeb8b3b9200d1c40165e39c77f521007504c0cef4f",
     "bytes": 163
   },
+  "artifacts/reference-rv64i/knowledge-rerun.log": {
+    "sha256": "5378fbc8bc923d170c242627e02e3cd1c8709a5ce999a950db399bf90941d6f5",
+    "bytes": 5308
+  },
   "artifacts/reference-rv64i/ldd.log": {
     "sha256": "df1ccf274371f1970e9301b721404dcbec810284097cef65ac161b2c5c577a3b",
     "bytes": 4584
@@ -1764,12 +1768,16 @@
     "bytes": 12462
   },
   "artifacts/reference-rv64i/qemu_abi.py": {
-    "sha256": "fe126e27ab3c86b85c94e3b6f9ef6736a23355205abc597f6240068e90d73deb",
-    "bytes": 9126
+    "sha256": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "bytes": 9413
   },
   "artifacts/reference-rv64i/reproduce.py": {
-    "sha256": "6bc0113baa43243ff4804e5f9aab28c6bdc9595926763681cc1836417597ef77",
-    "bytes": 2013
+    "sha256": "fab0b4ab31ab0c8a9024d2bcf09f2e9291eef1913974235253887c800d5348c1",
+    "bytes": 2132
+  },
+  "artifacts/reference-rv64i/reproduction-failure.json": {
+    "sha256": "534df3ca2a3635c41f19a4e6b17724c7474d0cb3ccfa5cb7d62bad13524e7770",
+    "bytes": 1308
   },
   "artifacts/reference-rv64i/run/logs/binary-search.alt.jsonl": {
     "sha256": "6ca809cec5c5a9e557b43e6fb6978915212b3da110f3f747b346ebd01d422388",
@@ -5722,5 +5730,69 @@
   "artifacts/reference-rv64i/sha256.divergence.json": {
     "sha256": "1379da72580699bbbacf1f2e55c3eb6760140a03d7fff7b980a63492d353e52d",
     "bytes": 155
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.alt.jsonl": {
+    "sha256": "3423568c61272945a54ac38272e39bc64893dd5ea81a7bb8d01f3b7bdfc76079",
+    "bytes": 10669
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.alt.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.ff.jsonl": {
+    "sha256": "9de1796108427b4546dbce7fe23a0abd7373eaba3544348c7e159a74743b5f1e",
+    "bytes": 10670
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.ff.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh0.jsonl": {
+    "sha256": "ee088c4096e387416375b597fbdfa0f4c50b58ca81fae540c2e8b353e3703d67",
+    "bytes": 10667
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh0.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh1.jsonl": {
+    "sha256": "7eebf234c78e21359482f6fe1fc52cf6ff349e51a2588a99ae29b2eeb363d598",
+    "bytes": 10666
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh1.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh2.jsonl": {
+    "sha256": "29e985ffa1b5673ded2aae98ff6369e028aae8f79c0f82f1b7bc8f84ac45553c",
+    "bytes": 10668
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.fresh2.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.seq.jsonl": {
+    "sha256": "2146bb99ca385bf2c87134d3888fbe0415e130eaf7ed02d4a2319dab0cd76862",
+    "bytes": 10665
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.seq.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.zero.jsonl": {
+    "sha256": "837a0925b37d7d2fe1be30e902320089155f95bd0f4119232d1241667f446c89",
+    "bytes": 10575
+  },
+  "artifacts/reference-rv64i/socket-scenario/logs/fibonacci.zero.jsonl.stderr": {
+    "sha256": "2a0bcc3cf8a5de6b7552ecc0351326ddf1ae6c9974954364fdfeca61dde391e9",
+    "bytes": 139
+  },
+  "artifacts/reference-rv64i/socket-scenario/results.json": {
+    "sha256": "5b083f12a773d4958b3a65bff9d6bb64f3bb5be221ecbd13116016df443836b3",
+    "bytes": 3342
+  },
+  "artifacts/reference-rv64i/socket-scenario.log": {
+    "sha256": "3a16bb00e7b92280bc648b4c93d1f0b066c645caf774f6d4f5f788ef3615fe06",
+    "bytes": 1894
   }
 }

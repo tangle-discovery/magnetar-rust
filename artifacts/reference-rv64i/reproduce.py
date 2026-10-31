@@ -20,7 +20,9 @@ def fenced(path, language):
     return text.split('```'+language+'\n',1)[1].rsplit('\n```',1)[0]
 
 capsule=json.loads(fenced(sys.argv[2],'json'))
-raw=zlib.decompress(base64.b64decode(capsule['data']))
+encoded=''.join(json.loads(fenced(Path(sys.argv[2]).parent/name,'json'))['data']
+                for name in capsule['parts'])
+raw=zlib.decompress(base64.b64decode(encoded))
 assert hashlib.sha256(raw).hexdigest()==capsule['sha256']
 files=json.loads(raw)
 root=Path(tempfile.mkdtemp(prefix='rv64i-reproduction-',dir=Path.cwd()))
