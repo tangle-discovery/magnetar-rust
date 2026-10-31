@@ -1,0 +1,22 @@
+{
+ "pages": [
+  "handoff.md"
+ ],
+ "words": null,
+ "exemplars": [],
+ "jargon": [
+  "Mode A",
+  "Mode B",
+  "release candidate",
+  "success check",
+  "checker",
+  "readback",
+  "hash",
+  "handoff",
+  "Knowledge page",
+  "run id",
+  "subagent"
+ ],
+ "glossary": null,
+ "traced": true
+}
