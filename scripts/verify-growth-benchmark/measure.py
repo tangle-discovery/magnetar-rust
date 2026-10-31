@@ -181,12 +181,16 @@ def measure(a):
                 if f.suffix == ".elf":
                     raise RuntimeError("program present in clean verification directory")
             b = (d / "proof.bin").read_bytes()
+            prepared_manifest = json.loads((Path(root).resolve() / "manifest.json").read_text())
+            original_elf = Path(prepared_manifest["repo"]) / f"guests/scale/bin/fibonacci-scale.e{k}.elf"
             row = {"arm": label, "point": k, "cycles": 1 << k, "proof_log2_t": int.from_bytes(b[8:12], "little"),
                    "retired": int.from_bytes(b[12:16], "little"), "proof_bytes": len(b),
                    "key_bytes": (d / "vk.bin").stat().st_size,
                    "output_bytes": len(bytes.fromhex(json.loads((d / "public.json").read_text())["output"])),
                    "hashes": {f: digest(d / f) for f in ["vk.bin", "proof.bin", "public.json", "magnetar-verify"]},
-                   "cold_ms": [], "warm_ms": [], "honest": True, "probes": {}, "no_program": True}
+                   "prepared_source": prepared_manifest["source"],
+                   "original_program": str(original_elf),
+                   "cold_ms": [], "warm_ms": [], "honest": True, "probes": {}, "no_program": "UNKNOWN"}
             arms.append((row, d))
     # One complete fresh-process warmup per endpoint, then round-robin fresh CLIs.
     for row, d in arms:
@@ -200,6 +204,10 @@ def measure(a):
             row["cold_ms"].append(r["wall_ms"])
     # Each warm block includes one warmup and >=3 entire verify_c3 calls.
     for row, d in arms:
+        jail = Path(__file__).resolve().with_name("jail.py")
+        r, log = run(d, "no-program", [sys.executable, str(jail), "--root", str(d),
+                      "--deny", row["original_program"], "--", *verify_args(d, row["point"])], d)
+        row["no_program"] = r["exit"] == 0 and "LANDLOCK program_read_denied" in log and "confinement_installed" in log and "ms ACCEPT" in log
         reps = a.samples + 1
         r, log = run(d, "warm", verify_args(d, row["point"]), d, {"MAGNETAR_VERIFY_REPEAT": str(reps)})
         matches = re.findall(r"\[verify-warm\] run (\d+)/(\d+) ([0-9.]+) ms (ACCEPT|REJECT)", log)
