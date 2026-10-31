@@ -35,7 +35,7 @@ fn matrix(n: u32, streamed: bool) {
     let v = phase("oracle_mle", || mpoly::mle_eval256(&t, &r));
     let (cm, mat) = phase("commit", || commit::commit(&t, &p));
     let rows = mat.rows_total(); let width = mat.row_width();
-    println!("MATRIX n={n} dims={:?} streamed={} packed_bytes={} encoded_values={} encoded_bytes={} row_bytes={} leaf_hashes={} node_hashes={} digest_tree_bytes={} queries={} rate_log={}", p.dims, mat.is_streamed(), t.len()*16, rows*width, rows*width*16, width*16, rows, rows-1, (2*rows-1)*32, p.queries, p.log_inv_rate);
+    println!("MATRIX n={n} dims={:?} streamed={} packed_bytes={} encoded_values={} encoded_bytes={} row_bytes={} leaf_hashes={} node_hashes={} digest_tree_bytes={} sha256_compression_blocks={} queries={} rate_log={}", p.dims, mat.is_streamed(), t.len()*16, rows*width, rows*width*16, width*16, rows, rows-1, (2*rows-1)*32, rows*((width*16+18).div_ceil(64))+(rows-1)*2, p.queries, p.log_inv_rate);
     let q: Vec<usize> = (0..p.queries.min(rows)).map(|i| i * rows / p.queries.min(rows)).collect();
     let opened = phase("rows_extract", || mat.open_rows(&q, &t));
     for (&qi, (row,path)) in q.iter().zip(&opened) {
@@ -44,6 +44,7 @@ fn matrix(n: u32, streamed: bool) {
     }
     let mut prover = evalarg::LigeritoProver::with_matrix(p.clone(), t, mat);
     let proof = phase("evaluation_open", || prover.open(&mut seed_tr(&cm, &r, v), &r, v));
+    println!("PROOF bytes={} sha256={:02x?}", proof.to_bytes(&p).len(), mhash::sha2::sha256(&proof.to_bytes(&p)));
     let check = |cm: &[u8;32], r: &[F256], v: F256, pr: &evalarg::LigeritoProof| evalarg::verify(&p, cm, r, v, pr, &mut seed_tr(cm,r,v));
     assert!(phase("evaluation_verify", || check(&cm, &r, v, &proof)));
     let mut bad_cm = cm; bad_cm[0] ^= 1;
@@ -95,6 +96,32 @@ fn geometry(a: u32, lt: u32, ll: u32) {
     for i in 0..ml.n_components() { let bits=1u128<<ml.log_len(i); sum+=bits; println!("COMP code={} log_bits={} bits={bits} packed_bytes={}",codes[i],ml.log_len(i),bits/8); }
     println!("GEOMETRY a_rom={a} log_t={lt} log_l2={ll} w_vars={} l={l} components={} active_bits={sum} padded_bits={} packed_g_bytes={} witness_bytes={} tape_clone_bytes={}",lay.total_cols(),ml.n_components(),1u128<<l,(1u128<<l)/8,(lay.total_cols() as u128)*(1u128<<lt)/8,mprove::memstages::tape_component_lens(lt,ll).iter().map(|(_,n)|(1u128<<n)/8).sum::<u128>());
     println!("PARAMS {:?}",params::params_for_log_len((l-7) as u32));
+    // Proposal arithmetic only. No production layout or protocol changes.
+    // Hold all non-RAM components fixed and replace the six 9-bit chunks
+    // by eighteen 3-bit chunks (27 address bits, still exact one-hot factors).
+    let mut lens: Vec<usize>=(0..ml.n_components()).map(|i|ml.log_len(i)).collect();
+    let ram_start=lay.seg_subcubes().len()+extras.len()-10;
+    assert!(lens[ram_start..ram_start+6].iter().all(|&x|x==lt as usize+9));
+    lens.splice(ram_start..ram_start+6, std::iter::repeat_n(lt as usize+3,18));
+    let mut lp=l;
+    for candidate in (lt as usize+lay.log_total_cols() as usize)..=l {
+        if mosaic::MosaicLayout::with_log_len(&lens,candidate).is_ok() { lp=candidate;break; }
+    }
+    let proposed_active=lens.iter().map(|&x|1u128<<x).sum::<u128>();
+    println!("PROPOSAL_ONLY ram_d=9 ram_width=3 active_bits={proposed_active} l={lp} packed_g_bytes={} top_encoded_bytes={} gains=UNKNOWN",(1u128<<lp)/8,1u128<<lp);
+}
+fn tape(elf: &str, budget: u64, output: &str) {
+    let prog=mvm::elf::load(&std::fs::read(elf).unwrap()).unwrap();
+    let sys=phase("build_vs", || mprove::protocol3::build_vs(&prog,&[0;32],budget).unwrap());
+    let layout=marith::layout::Layout::new(sys.a_rom,30,sys.log_t);
+    let base=layout.segs.iter().find(|s| s.id==marith::layout::SegId::Tape).unwrap().base;
+    let output=std::fs::read(output).unwrap();
+    let tt=phase("build_tape_tables", || mprove::memstages::build_tape_tables(&sys.w_rows,base as usize,&output,sys.log_t).unwrap());
+    let bytes=tt.bits.iter().map(|b| (b.bits+7)/8).sum::<usize>();
+    let copies=phase("clone_tape_for_early_commit", || tt.bits.iter().map(|b| (**b).clone()).collect::<Vec<_>>());
+    assert_eq!(copies.len(),tt.bits.len());
+    for (x,y) in copies.iter().zip(&tt.bits) { for i in 0..x.bits { assert_eq!(x.bit(i),y.bit(i)); } }
+    println!("TAPE a_rom={} log_t={} log_l2={} tables={} copied_bytes={bytes} packed_live_plus_copy_bytes={}",sys.a_rom,sys.log_t,tt.log_l2,tt.bits.len(),bytes*2);
 }
 fn main() {
     let a: Vec<_>=std::env::args().collect();
@@ -102,6 +129,7 @@ fn main() {
         "matrix" => matrix(a[2].parse().unwrap(),a[3]=="stream"),
         "batch" => batch(a[2].parse().unwrap(),a[3].parse().unwrap()),
         "geometry" => geometry(a[2].parse().unwrap(),a[3].parse().unwrap(),a[4].parse().unwrap()),
+        "tape" => tape(&a[2],a[3].parse().unwrap(),&a[4]),
         _=>panic!("matrix n stream|material; batch l cap; geometry a_rom log_t log_l2"),
     }
 }
