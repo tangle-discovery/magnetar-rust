@@ -1,0 +1,33 @@
+{
+  "retrieved_utc": "2026-10-31T17:35:41.764271+00:00",
+  "source": "Knowledge magnetar-rust-sandbox-handoff, digest sha256:40eccd4578d8a80f84dd50e66294389826145b7335a0169656759f09701e9008",
+  "incumbent": {
+    "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+    "wall_s": 625.462636,
+    "cpu_s": 2705.859327,
+    "rss_kib_lifetime_peak": 6215484,
+    "proof_bytes": 912812,
+    "vk_bytes": 155,
+    "trace_rows": 1048576,
+    "retired_instructions": 732652,
+    "hardware": "Intel i9-9900K@3.60GHz",
+    "cpu_quota": 8,
+    "memory_gib": 16,
+    "rustc": "1.90.0",
+    "profile_page_status": "UNAVAILABLE: direct/qualified Knowledge reads and resolve returned missing"
+  },
+  "pending_repaired_9882": {
+    "source": "9882a679",
+    "prover_sha256": "e2470b854969b7885c1f1fef140e3bd46c3ceab583ae52d63ad40ac3fb43546c",
+    "input_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+    "elf_sha256_prefix": "a69fac2d",
+    "hardware": "Intel i7-8700,8CPU quota,16GiB",
+    "results": "UNAVAILABLE: inherited handoff says pending; no native results/logs mounted or visible in Knowledge"
+  },
+  "historical_caveats": {
+    "rc3": "Cargo source opt-level3; precise native binary/host binding missing",
+    "verify_scale": "1.216->4.482s is older2026-10-20 series, true doubling factor1.919858; not bound22a rc3",
+    "about1000x": "historical diagnosis not independently bound to exactrc3 source/input/hardware",
+    "cross_machine_speedup": "ineligible; no such claim"
+  }
+}
