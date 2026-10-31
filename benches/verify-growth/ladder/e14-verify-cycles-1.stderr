@@ -1,1 +1,2 @@
-[verify-warm] run 1/1 82.06 ms ACCEPT
+LANDLOCK ABI 4 forbidden program/source open: EACCES
+[verify-warm] run 1/1 66.46 ms ACCEPT

@@ -1,0 +1,69 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/vk.bin",
+    "--cycles",
+    "16384",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/bad-byte-84780.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "cold_ms": 12.195356,
+  "user_ms": 4.644,
+  "system_ms": 5.805999999999999,
+  "cpu_ms": 10.45,
+  "maxrss_kib": 17788,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/vk.bin": {
+      "sha256": "a4ae85f8c3ded07d26cd30805dde0f642ef79f7b57ef67fc2b3bb75b0d8f2a8a",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/bad-byte-84780.bin": {
+      "sha256": "b33e260f83e429d49e79dc87df077ccfe5fa801dc0a2f079c3aa7b5aca7498d9",
+      "bytes": 671092
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/public.json": {
+      "sha256": "611a4246a300d01423212b313b7985498dda60b7b0feb81f372d403b1b746230",
+      "bytes": 187
+    }
+  },
+  "executable_sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "56adaf65bb84f071bc9b629dcc1d461bd86912ff50647df15e28bb5dcd469dab",
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "kind": "Landlock ABI4 read/execute allowlist",
+    "allowed_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/bad-byte-84780.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/public.json"
+    ],
+    "forbidden_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ]
+  }
+}

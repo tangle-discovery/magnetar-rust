@@ -1,2 +1,3 @@
-[verify-warm] run 1/1 12.27 ms REJECT
+LANDLOCK ABI 4 forbidden program/source open: EACCES
+[verify-warm] run 1/1 14.78 ms REJECT
 magnetar-verify: REJECT — vs verify: RoundSumMismatch

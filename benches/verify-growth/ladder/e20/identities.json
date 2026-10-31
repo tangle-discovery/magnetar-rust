@@ -1,0 +1,32 @@
+{
+  "proof_T": 1048576,
+  "retired": 786431,
+  "version": 1,
+  "proof_bytes": 902588,
+  "files": {
+    "program.elf": {
+      "sha256": "722ca4bed209ff12e5b23c54d6e756ad8e5d3a00f7e03ae567e29e9e2bb7683a",
+      "bytes": 204
+    },
+    "input.bin": {
+      "sha256": "1e9a0007210190c2c8930dd56e49015e56d76937f2830aea699faf2c4e5ebec8",
+      "bytes": 32
+    },
+    "independent.json": {
+      "sha256": "946d9a7b7c7c476a75a16e8d1bfd75bf6553cbe37c207378699a5ade50cfb62f",
+      "bytes": 265
+    },
+    "vk.bin": {
+      "sha256": "8e3f3349744531e6f706d7750f4a914b3327cde40f5d3d842dd06cd728985f0d",
+      "bytes": 155
+    },
+    "proof.bin": {
+      "sha256": "41b49ca923d758a757475ff52d89774f3c0e67fcb24ddaef6bf87d6b024e0e2f",
+      "bytes": 902588
+    },
+    "public.json": {
+      "sha256": "36224bcf34b77ee22027ddd535ac59370f6fce6524f7015060db7d9942b49f4d",
+      "bytes": 187
+    }
+  }
+}

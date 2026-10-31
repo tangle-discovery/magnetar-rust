@@ -12,6 +12,13 @@ O.mkdir(parents=True, exist_ok=True)
 def digest(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def save(p,v): pathlib.Path(p).write_text(json.dumps(v,indent=2)+'\n')
 def run(label, argv, env=None, jail_info=None):
+    # Identity checks happen outside CLI timing; only launch-to-wait is timed.
+    input_artifacts={}
+    for n,arg in enumerate(argv[:-1]):
+        if str(arg) in ['--program','--input','--proof','--public','--vk']:
+            path=pathlib.Path(argv[n+1])
+            if path.is_file():input_artifacts[str(path)]={'sha256':digest(path),'bytes':path.stat().st_size}
+    binary=pathlib.Path(argv[0]);binary_sha=digest(binary) if binary.is_file() else None
     t=time.perf_counter_ns()
     with open(O/(label+'.stdout'),'wb') as out, open(O/(label+'.stderr'),'wb') as err:
         preexec=None
@@ -24,6 +31,10 @@ def run(label, argv, env=None, jail_info=None):
     rec={'argv':list(map(str,argv)), 'cwd':str(R),'exit':p.returncode,'cold_ms':(time.perf_counter_ns()-t)/1e6,
          'user_ms':ru.ru_utime*1000,'system_ms':ru.ru_stime*1000,'cpu_ms':(ru.ru_utime+ru.ru_stime)*1000,'maxrss_kib':ru.ru_maxrss,
          'affinity':sorted(os.sched_getaffinity(0)),'settings':{k:ENV[k] for k in ('MAGNETAR_THREADS','RAYON_NUM_THREADS','RUSTC_WRAPPER')}}
+    rec['input_artifacts']=input_artifacts
+    rec['executable_sha256']=binary_sha
+    rec['stdout_sha256']=digest(O/(label+'.stdout'))
+    rec['stderr_sha256']=digest(O/(label+'.stderr'))
     rec['effective_settings']={k:v for k,v in (env or ENV).items() if k.startswith('MAGNETAR_') or k in ['RAYON_NUM_THREADS','RUSTC_WRAPPER']}
     rec['isolation']=jail_info or 'none'
     save(O/(label+'.json'),rec)

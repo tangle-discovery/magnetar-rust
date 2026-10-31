@@ -37,6 +37,9 @@ def assess():
         cold=[read(O/f'e{k}-verify-final-cold-{n}.json') for n in range(3)]
         for n,c in enumerate(cold):
             assert c['exit']==0 and isinstance(c['isolation'],dict)
+            assert c['executable_sha256']==read(O/'binary-files.json')['target/release/magnetar-verify']
+            for path,item in c['input_artifacts'].items():assert sha(path)==item['sha256']
+            assert sha(O/f'e{k}-verify-final-cold-{n}.stderr')==c['stderr_sha256']
             log=(O/f'e{k}-verify-final-cold-{n}.stderr').read_text()
             assert 'LANDLOCK ABI 4 forbidden program/source open: EACCES' in log and 'ACCEPT' in log
         warm=(O/f'e{k}-verify-final-warm.stderr').read_text()
@@ -45,7 +48,12 @@ def assess():
         rejects=[]
         for p in O.glob(f'e{k}-verify-*.json'):
             if any(x in p.name for x in ['-bad-','-cross-key','-byte-']):
-                rec=read(p);assert rec['exit']!=0;rejects.append(p.name)
+                rec=read(p);assert rec['exit']==1
+                reject_log=p.with_suffix('.stderr').read_text()
+                assert 'REJECT' in reject_log and 'LANDLOCK ABI 4' in reject_log
+                assert sha(p.with_suffix('.stderr'))==rec['stderr_sha256']
+                for path,item in rec['input_artifacts'].items():assert sha(path)==item['sha256']
+                rejects.append(p.name)
         row=dict(source=read(O/'environment-0.json')['argv'],input_sha256=sha(d/'input.bin'),T=1<<logt,retired=ret,proof_bytes=(d/'proof.bin').stat().st_size,
                  cold_ms=median([v['cold_ms'] for v in cold]),cpu_ms=median([v['cpu_ms'] for v in cold]),warm_ms=median(ms),rejects=len(rejects),honest=True)
         assert valid(row);row['source']=(O/'environment-0.stdout').read_text().strip()

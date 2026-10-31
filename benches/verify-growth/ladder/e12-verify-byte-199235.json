@@ -1,0 +1,69 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-byte-199235.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "cold_ms": 18.144359,
+  "user_ms": 14.402999999999999,
+  "system_ms": 2.057,
+  "cpu_ms": 16.459999999999997,
+  "maxrss_kib": 17380,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin": {
+      "sha256": "3b0804db29349f872ed752711f55ee38968c429ccff96157ad6eebd4615a3662",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-byte-199235.bin": {
+      "sha256": "fea72e19eb0dffa214b24461e426c6a2db42a6f70b71604725e2899bef899cb1",
+      "bytes": 533500
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/public.json": {
+      "sha256": "d7eba27baeed363a7eecf2ac14053afcd8e142482329aa9c07ca117c8989a49b",
+      "bytes": 187
+    }
+  },
+  "executable_sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b3d1ba09f7095ce84bf5cbe8f5d61d8c085db404487f4d3e4678c2b0ff3176d3",
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "kind": "Landlock ABI4 read/execute allowlist",
+    "allowed_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-byte-199235.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/public.json"
+    ],
+    "forbidden_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "rows": [
+    {
+      "source": "52a6dcde02527e7f42cdd67240d0f6c5ae71e6d9",
+      "input_sha256": "6e4fd9a05d5f9e06d94406803e086cb1235da26472c9c62e4bdb25fe3004f62d",
+      "T": 4096,
+      "retired": 3071,
+      "proof_bytes": 533500,
+      "cold_ms": 72.509766,
+      "cpu_ms": 62.452999999999996,
+      "warm_ms": 37.37,
+      "rejects": 40,
+      "honest": true,
+      "user_ms_samples": [
+        51.916,
+        52.54,
+        53.56699999999999
+      ],
+      "system_ms_samples": [
+        12.979,
+        9.913,
+        7.7909999999999995
+      ],
+      "cold_samples": [
+        85.93328,
+        68.411401,
+        72.509766
+      ],
+      "warm_samples": [
+        33.94,
+        37.37,
+        39.1
+      ],
+      "cycle_probes": {
+        "0": 1,
+        "1": 0,
+        "3070": 0,
+        "3071": 0,
+        "4096": 0,
+        "4097": 0,
+        "8192": 0
+      }
+    },
+    {
+      "source": "52a6dcde02527e7f42cdd67240d0f6c5ae71e6d9",
+      "input_sha256": "dfd6725b52b1e16694c300ce0ab0ab4b53481006a69b7f6871dad0836b580a8a",
+      "T": 16384,
+      "retired": 12286,
+      "proof_bytes": 671092,
+      "cold_ms": 79.119395,
+      "cpu_ms": 67.15499999999999,
+      "warm_ms": 38.53,
+      "rejects": 40,
+      "honest": true,
+      "user_ms_samples": [
+        58.266999999999996,
+        54.565,
+        58.077
+      ],
+      "system_ms_samples": [
+        8.888,
+        12.124999999999998,
+        10.013
+      ],
+      "cold_samples": [
+        79.119395,
+        73.004678,
+        88.006426
+      ],
+      "warm_samples": [
+        44.7,
+        38.53,
+        37.38
+      ],
+      "cycle_probes": {
+        "0": 1,
+        "1": 0,
+        "12285": 0,
+        "12286": 0,
+        "16384": 0,
+        "16385": 0,
+        "32768": 0
+      }
+    },
+    {
+      "source": "52a6dcde02527e7f42cdd67240d0f6c5ae71e6d9",
+      "input_sha256": "1e9a0007210190c2c8930dd56e49015e56d76937f2830aea699faf2c4e5ebec8",
+      "T": 1048576,
+      "retired": 786431,
+      "proof_bytes": 902588,
+      "cold_ms": 86.035085,
+      "cpu_ms": 74.972,
+      "warm_ms": 50.79,
+      "rejects": 40,
+      "honest": true,
+      "user_ms_samples": [
+        62.181,
+        61.80199999999999,
+        63.644999999999996
+      ],
+      "system_ms_samples": [
+        14.754999999999999,
+        13.17,
+        9.498999999999999
+      ],
+      "cold_samples": [
+        84.00772,
+        86.035085,
+        97.662402
+      ],
+      "warm_samples": [
+        46.65,
+        51.59,
+        50.79
+      ],
+      "cycle_probes": {
+        "0": 1,
+        "1": 0,
+        "786430": 0,
+        "786431": 0,
+        "1048576": 0,
+        "1048577": 0,
+        "2097152": 0
+      }
+    }
+  ],
+  "proof_T4x_ratio": 1.257904404873477,
+  "cold_T256x_ratio": 1.186530997769321,
+  "cpu_T256x_ratio": 1.2004547419659584,
+  "warm_T256x_ratio": 1.3591115868343593,
+  "proof_bar_pass": true,
+  "cold_growth_bar_pass": true,
+  "cycle_ceiling_binding": "FAIL",
+  "hidden_verdict": "UNKNOWN",
+  "scope": "development evidence, fresh process with OS page cache unspecified; Landlock enforced program unreadability, namespace unavailable"
+}

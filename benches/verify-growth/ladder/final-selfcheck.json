@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "bash",
+    "scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 5072.273825,
+  "user_ms": 2772.757,
+  "system_ms": 1373.6960000000001,
+  "cpu_ms": 4146.453,
+  "maxrss_kib": 159744,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "input_artifacts": {},
+  "executable_sha256": null,
+  "stdout_sha256": "1b10753e7bbb41f990d0525d3ffb746d48a96ba5e57cce2fc313d7612f99c614",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": "none"
+}

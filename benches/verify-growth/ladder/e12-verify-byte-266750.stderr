@@ -1,3 +1,3 @@
 LANDLOCK ABI 4 forbidden program/source open: EACCES
-[verify-warm] run 1/1 29.59 ms REJECT
+[verify-warm] run 1/1 25.63 ms REJECT
 magnetar-verify: REJECT — ring switch: ringswitch: eq check failed (s inconsistent with claimed v)

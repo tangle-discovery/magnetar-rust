@@ -12,11 +12,11 @@
   ],
   "cwd": "/home/agent/workspace/repo",
   "exit": 1,
-  "cold_ms": 22.097192,
-  "user_ms": 14.629999999999999,
-  "system_ms": 5.225,
-  "cpu_ms": 19.854999999999997,
-  "maxrss_kib": 15416,
+  "cold_ms": 17.324785,
+  "user_ms": 11.882,
+  "system_ms": 3.96,
+  "cpu_ms": 15.842000000000002,
+  "maxrss_kib": 17380,
   "affinity": [
     0,
     1,
@@ -32,6 +32,23 @@
     "RAYON_NUM_THREADS": "8",
     "RUSTC_WRAPPER": ""
   },
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin": {
+      "sha256": "3b0804db29349f872ed752711f55ee38968c429ccff96157ad6eebd4615a3662",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-byte-133375.bin": {
+      "sha256": "96fc4f6a18b46b2680eecf6b2c97df32ee7aac517033b5e3525db71df3551548",
+      "bytes": 533500
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/public.json": {
+      "sha256": "d7eba27baeed363a7eecf2ac14053afcd8e142482329aa9c07ca117c8989a49b",
+      "bytes": 187
+    }
+  },
+  "executable_sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "2cbfb3d068ec3923873d729d9fb0f9610a3ad4d3eb4275acb1634c04e45d2b9e",
   "effective_settings": {
     "RUSTC_WRAPPER": "",
     "MAGNETAR_THREADS": "8",
