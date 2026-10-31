@@ -15,6 +15,8 @@ def main():
     ap.add_argument('--repo', type=Path, required=True)
     ap.add_argument('--control-bin', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--worker', default='UNKNOWN', help='actual Runtime actor for this execution')
+    ap.add_argument('--sandbox', default='UNKNOWN', help='platform-confirmed sandbox for this execution')
     args = ap.parse_args()
     repo, out = args.repo.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -23,7 +25,7 @@ def main():
     guest = repo / 'guests/scale/bin/fibonacci-scale.e12.elf'
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     receipt = dict(source=subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip(),
-                   sandbox='sandbox-78b4367e22fc', worker='magnetar-rust-sandbox-20261031b:s4',
+                   sandbox=args.sandbox, worker=args.worker,
                    hostname=platform.node(), guest_sha256=sha(guest), seed_sha256=sha(seed),
                    checks=[], arms={}, composed_security='UNKNOWN')
 
