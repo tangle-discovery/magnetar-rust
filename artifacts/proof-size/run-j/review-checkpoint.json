@@ -1,0 +1,13 @@
+{
+  "f256_source": "ac105ac",
+  "f256_build": "PASS",
+  "f256_tests": "4 Twist tests pass; state and shift pass; store decode fails sumcheck coefficient count",
+  "f256_native": "honest prover rejects internally with sumcheck coefficient count",
+  "shout_source": "416b854",
+  "shout_build": "PASS",
+  "shout_focused": "5 pass",
+  "shout_native": "honest accepts,13 modified cases reject",
+  "review_only_composition": "1ac77ac local detached; not published",
+  "knowledge_blocker": "shared writer mutation epoch,23 queued writers; report_blocked recovery requested",
+  "primary_protocol_merged": false
+}

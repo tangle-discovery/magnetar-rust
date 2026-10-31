@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-j/measure-native-review.py", line 101, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-j/measure-native-review.py", line 45, in main
+    run('magnetar-prove',['--program',root/'guests/fibonacci.elf','--input',seed,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         '--cycles',4096,'--proof',proof,'--public',public],True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-j/measure-native-review.py", line 43, in run
+    assert (result.returncode == 0) == accepts, commands[-1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'argv': ['/home/agent/workspace/review-f256/target/release/magnetar-prove', '--program', '/home/agent/workspace/review-f256/guests/fibonacci.elf', '--input', '/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-range-seed/seed.bin', '--cycles', '4096', '--proof', '/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-range-seed/proof.bin', '--public', '/home/agent/workspace/repo/artifacts/proof-size/run-j/native-f256-range-seed/public.json'], 'exit': 1, 'wall_s': 2.227761843998451, 'log': 'command-1.log'}

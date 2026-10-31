@@ -1,0 +1,76 @@
+{
+  "classification": "paired small-workload Shout repair; not2^20 or security certification",
+  "before_source": "0f166384874b8540a2681570048438a8c5f3bf7a",
+  "after_source": "416b8545635ec6f1584d1d2d4b94ea11ac4beac0",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "log2_t": 7,
+  "retired": 108,
+  "before_total_bytes": 462812,
+  "after_total_bytes": 457188,
+  "delta_bytes": -5624,
+  "rows": [
+    {
+      "section": "VS",
+      "before_bytes": 8356,
+      "after_bytes": 8356,
+      "delta_bytes": 0
+    },
+    {
+      "section": "registers",
+      "before_bytes": 48876,
+      "after_bytes": 48876,
+      "delta_bytes": 0
+    },
+    {
+      "section": "RAM",
+      "before_bytes": 74836,
+      "after_bytes": 74836,
+      "delta_bytes": 0
+    },
+    {
+      "section": "tape",
+      "before_bytes": 24856,
+      "after_bytes": 24856,
+      "delta_bytes": 0
+    },
+    {
+      "section": "scan",
+      "before_bytes": 22500,
+      "after_bytes": 22500,
+      "delta_bytes": 0
+    },
+    {
+      "section": "state",
+      "before_bytes": 2260,
+      "after_bytes": 2260,
+      "delta_bytes": 0
+    },
+    {
+      "section": "shift",
+      "before_bytes": 5388,
+      "after_bytes": 5388,
+      "delta_bytes": 0
+    },
+    {
+      "section": "store",
+      "before_bytes": 4312,
+      "after_bytes": 4312,
+      "delta_bytes": 0
+    },
+    {
+      "section": "Shout",
+      "before_bytes": 9796,
+      "after_bytes": 4172,
+      "delta_bytes": -5624
+    },
+    {
+      "section": "Mosaic",
+      "before_bytes": 261576,
+      "after_bytes": 261576,
+      "delta_bytes": 0
+    }
+  ],
+  "controls_before": 13,
+  "controls_after": 13,
+  "field_repair_status": "BLOCKED on ac105ac store decoder coefficient count, independent test/native failure"
+}
