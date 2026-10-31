@@ -1,0 +1,25 @@
+{
+  "utc": "2026-10-31T23:13:17.740005+00:00",
+  "root_box": "sandbox-4459e7c60f22",
+  "hostname": "a461db04007b",
+  "source": "7e49baa57172d50387283c8dab08c6137976a00e",
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "target_dir": "/home/agent/workspace/virtual-review-target-j",
+  "native_binary_paths": {
+    "magnetar-preprocess": {
+      "path": "/home/agent/workspace/virtual-review-target-j/release/magnetar-preprocess",
+      "sha256": "0925652535b08219078071bcb7d89ff129c478b1286f0a108eadf071fdb0e806"
+    },
+    "magnetar-prove": {
+      "path": "/home/agent/workspace/virtual-review-target-j/release/magnetar-prove",
+      "sha256": "849e3f20afe2f76440e396f50f3dea10b1390d5fc26ece77492d5c6492867c9a"
+    },
+    "magnetar-verify": {
+      "path": "/home/agent/workspace/virtual-review-target-j/release/magnetar-verify",
+      "sha256": "1daf10f1d454e0287aada5416449e4708626a947a6e4800131083c2ca67a01bd"
+    }
+  },
+  "scope": "independent rerun of worker-designed controls; partial Pc/Fetch virtualization, not independent cryptographic acceptance",
+  "native_gate": "offline build PASS; virtual_bytecode3/3; selfcheck14/14; fresh-point kernel and current binding rejection PASS",
+  "remaining": "register/RAM/shift/state virtualization and whole-system security remain open"
+}

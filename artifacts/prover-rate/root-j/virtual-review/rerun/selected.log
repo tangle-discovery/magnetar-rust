@@ -1,0 +1,46 @@
+COMMAND 0: ["cargo", "build", "--release", "--offline", "--locked"]
+EXIT 0
+COMMAND 1: ["cargo", "test", "--release", "--offline", "--locked", "-p", "mprove", "--lib", "virtual_bytecode", "--", "--nocapture"]
+EXIT 0
+VIRTUAL_BYTECODE Pc/Fetch changes leave G identical; direct Alu change changes G
+VIRTUAL_BYTECODE original F256 inputs consumed; OHF/ROM oracle agrees; modified values/points/terminals/prefix rejected
+VIRTUAL_BYTECODE native rejected round high limb: virtual bytecode round: round polynomial sum mismatch
+VIRTUAL_BYTECODE native rejected OHF terminal: virtual bytecode terminal: final value mismatch
+VIRTUAL_BYTECODE native rejected ROM terminal high limb: virtual bytecode terminal: final value mismatch
+VIRTUAL_BYTECODE native rejected last ROM terminal: virtual bytecode terminal: final value mismatch
+VIRTUAL_BYTECODE matrix premise a_rom=3 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=4 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=8 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=15 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE native honest proof accepted with Pc/Fetch absent from G; modified consumer proofs rejected
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.95s
+COMMAND 2: ["bash", "scripts/selfcheck.sh"]
+EXIT 0
+PASS offline build
+PASS CLI binaries present
+PASS preprocess
+PASS vk < 4096 B (155)
+PASS prove 2^12
+PASS verify
+PASS declared parameters reach 120 provable bits (123.681175)
+PASS jail-verify accepts
+PASS all 17 single-byte flips rejected
+PASS tampered output rejected
+PASS cross-key rejected
+PASS prove 2^14
+PASS proof growth 2^12->2^14 = 1.0x (<4x)
+PASS verify time 46ms -> 48ms (<=8x)
+PASS=14 FAIL=0 SKIP=0
+COMMAND 3: ["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "panic=abort", "-L", "dependency=/home/agent/workspace/virtual-review-target-j/release/deps", "--extern", "mfield=/home/agent/workspace/virtual-review-target-j/release/libmfield.rlib", "--extern", "mhash=/home/agent/workspace/virtual-review-target-j/release/libmhash.rlib", "--extern", "mpoly=/home/agent/workspace/virtual-review-target-j/release/libmpoly.rlib", "/home/agent/workspace/virtual-review-j/artifacts/prover-rate/virtual-j/fresh-point-kernel.rs", "-o", "/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/fresh-point-kernel"]
+EXIT 0
+COMMAND 4: ["/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/fresh-point-kernel"]
+EXIT 0
+FRESH_POINT_KERNEL fresh_evaluation_zero=true original_F256_evaluation_nonzero=true differing_bits=75
+kernel_mask=0000000000000001bda6ad34832d58bf8ecfc8ecaeeef9d4
+scope=one native F128 evaluation cannot discharge the original F256 evaluation of an uncommitted bit table; not a full modified-proof acceptance
+COMMAND 5: ["python3", "scripts/check-current-binding.py", "--out", "/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/binding", "--seed", "0909090909090909090909090909090909090909090909090909090909090909"]
+EXIT 0
+CURRENT_UNSAT_RELATION_REJECTED=true
+CURRENT_PREFIX_ADAPTIVE_POLYNOMIAL edits=65 challenge_changed=true accepted=false
+CURRENT_BINDING_REGRESSION_PASS
+NATIVE_CURRENT_BINDING_PASS

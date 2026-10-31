@@ -1,0 +1,27 @@
+{
+  "utc": "2026-10-31T23:04:57.362869+00:00",
+  "kind": "evidence",
+  "status": "STOPPED_UNVERIFIED",
+  "native_pid": 10738,
+  "native_proc_present": false,
+  "original_hostname": "a461db04007b",
+  "current_hostname": "a461db04007b",
+  "final_receipt_present": false,
+  "last_partial": {
+    "complete": false,
+    "latest": {
+      "wall_s": 330.36196829000255,
+      "cpu_s": 853.77,
+      "rss_kib": 2712048,
+      "hwm_kib": 6844712,
+      "threads": 12,
+      "state": "S"
+    },
+    "samples": 15251,
+    "sampled_peak_rss_kib": 6845472,
+    "max_threads": 17
+  },
+  "exit_code": "UNKNOWN",
+  "reason": "exec session not retained across Runtime turn; native PID and final wait4 receipt unavailable; root cause not established",
+  "policy": "do not repeat same failed persistence route; use surviving worker native run and short independent validation"
+}

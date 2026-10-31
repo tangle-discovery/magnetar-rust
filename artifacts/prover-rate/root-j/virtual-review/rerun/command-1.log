@@ -1,0 +1,1115 @@
+   Compiling typenum v1.20.1
+   Compiling mfield v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mfield)
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.3.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling mvm v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mvm)
+   Compiling either v1.19.0
+   Compiling libc v0.2.191
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+   Compiling mpoly v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mpoly)
+   Compiling mmem v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mmem)
+warning: `mfield` (lib) generated 2 warnings
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:165:5
+    |
+165 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:234:5
+    |
+234 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:21
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                     ^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:544:5
+    |
+544 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+   Compiling marith v0.1.0 (/home/agent/workspace/virtual-review-j/crates/marith)
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:274:13
+    |
+274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:494:5
+    |
+494 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:547:13
+    |
+547 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:564:21
+    |
+564 |             let mut want: K = 0;
+    |                     ^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+   Compiling crossbeam-epoch v0.9.21
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+   Compiling crossbeam-deque v0.8.8
+   Compiling hybrid-array v0.4.15
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
+   Compiling rayon-core v1.13.0
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+   Compiling crypto-common v0.2.1
+   Compiling block-buffer v0.12.0
+   Compiling rayon v1.12.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling mhash v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mhash)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+   Compiling msumcheck v0.1.0 (/home/agent/workspace/virtual-review-j/crates/msumcheck)
+   Compiling mpcs v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mpcs)
+warning: `mhash` (lib) generated 2 warnings
+warning: unused doc comment
+   --> crates/mpcs/src/commit.rs:711:1
+    |
+711 | / /// Streaming-encode threshold: codeword byte sizes above this take the
+712 | | /// column-streamed virtual-matrix path. Default 6 GiB; the knob
+713 | | /// MAGNETAR_STREAM_COLS_MB overrides (tests force it low to exercise the
+714 | | /// path at small shapes). The override is THREAD-LOCAL: the dispatch runs
+715 | | /// on the caller's thread, so tests forcing the streaming path cannot
+716 | | /// perturb concurrent tests' dispatch.
+    | |_--------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` on by default
+
+warning: unused import: `std::sync::Mutex`
+   --> crates/mpcs/src/mosaic.rs:482:9
+    |
+482 |     use std::sync::Mutex;
+    |         ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: unnecessary parentheses around pattern
+   --> crates/mpcs/src/mosaic.rs:608:17
+    |
+608 |             for ((&(st, en), res)) in ranges.iter().zip(results.iter_mut()) {
+    |                 ^                ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+608 -             for ((&(st, en), res)) in ranges.iter().zip(results.iter_mut()) {
+608 +             for (&(st, en), res) in ranges.iter().zip(results.iter_mut()) {
+    |
+
+warning: unused import: `mfield::K`
+  --> crates/mpcs/src/tower.rs:48:9
+   |
+48 |     use mfield::K;
+   |         ^^^^^^^^^
+
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1487:24
+     |
+1487 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+   Compiling mspartan v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mspartan)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:11:68
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused variable: `per_thread_k`
+   --> crates/mpcs/src/commit.rs:834:9
+    |
+834 |     let per_thread_k = 8 * col_len; // [DIET#16] poly/stmp/es via the dead interp scratch + 4n eval scratch
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_per_thread_k`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mpcs/src/commitbench.rs:112:9
+    |
+112 |     let mut feat =
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `log_inv_rate`
+   --> crates/mpcs/src/commitbench.rs:654:33
+    |
+654 | fn landed_butterfly(vals: &[K], log_inv_rate: u32, out: &mut [K]) {
+    |                                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_log_inv_rate`
+
+warning: variable does not need to be mutable
+    --> crates/mspartan/src/sparse_outer.rs:1303:29
+     |
+1303 |                         let mut accum = |block: usize, row: &mut [F256]| {
+     |                             ----^^^^^
+     |                             |
+     |                             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` on by default
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:237:19
+    |
+202 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+237 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+290 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: unused variable: `i`
+   --> crates/mpcs/src/mosaic.rs:643:25
+    |
+643 |                 .map(|&(i, ref pt, _)| {
+    |                         ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `m`
+   --> crates/mpcs/src/ringswitch.rs:830:13
+    |
+830 |         let m = 1usize << r; // bound patterns so far
+    |             ^ help: if this is intentional, prefix it with an underscore: `_m`
+
+warning: `msumcheck` (lib) generated 1 warning
+warning: variable does not need to be mutable
+    --> crates/mpcs/src/rs.rs:1660:9
+     |
+1660 |     let mut advance_to = |w: &mut K, w_at: &mut usize, hblk: usize| {
+     |         ----^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: function `digest_tree_levels` is never used
+  --> crates/mpcs/src/commit.rs:19:4
+   |
+19 | fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
+   |    ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `digest_tree_root` is never used
+  --> crates/mpcs/src/commit.rs:87:4
+   |
+87 | fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `digest_tree_open` is never used
+  --> crates/mpcs/src/commit.rs:93:4
+   |
+93 | fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: method `at` is never used
+   --> crates/mpcs/src/mosaic.rs:432:8
+    |
+413 | impl EqFac {
+    | ---------- method in this implementation
+...
+432 |     fn at(&self, j: usize) -> F256 {
+    |        ^^
+
+warning: function `bind_var_buf256` is never used
+   --> crates/mpcs/src/ringswitch.rs:226:15
+    |
+226 | pub(crate) fn bind_var_buf256(table: &[F256], j: usize, r: F256) -> Vec<F256> {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `bind_var_bits0` is never used
+   --> crates/mpcs/src/ringswitch.rs:573:15
+    |
+573 | pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: F256) -> Vec<F256> {
+    |               ^^^^^^^^^^^^^^
+
+warning: function `s_vector` is never used
+   --> crates/mpcs/src/ringswitch.rs:602:4
+    |
+602 | fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
+    |    ^^^^^^^^
+
+warning: function `cmul_kind` is never used
+  --> crates/mpcs/src/rs.rs:66:15
+   |
+66 | pub(crate) fn cmul_kind(gamma: ConstKind, src: K) -> K {
+   |               ^^^^^^^^^
+
+warning: function `poly_shift` is never used
+  --> crates/mpcs/src/rs.rs:82:15
+   |
+82 | pub(crate) fn poly_shift(c: &mut [K], s: K) {
+   |               ^^^^^^^^^^
+
+warning: function `pi_cached` is never used
+    --> crates/mpcs/src/rs.rs:1021:4
+     |
+1021 | fn pi_cached(k: u32) -> &'static [u32] {
+     |    ^^^^^^^^^
+
+warning: function `eval_coset` is never used
+    --> crates/mpcs/src/rs.rs:1029:15
+     |
+1029 | pub(crate) fn eval_coset(c: &[K], a: K) -> Vec<K> {
+     |               ^^^^^^^^^^
+
+warning: constant `TAIL_D` is never used
+    --> crates/mpcs/src/rs.rs:1036:7
+     |
+1036 | const TAIL_D: u32 = 8;
+     |       ^^^^^^
+
+warning: function `tail_tables` is never used
+    --> crates/mpcs/src/rs.rs:1039:4
+     |
+1039 | fn tail_tables(dom: u32, d: u32) -> std::sync::Arc<Vec<Vec<K>>> {
+     |    ^^^^^^^^^^^
+
+warning: function `eval_deg` is never used
+    --> crates/mpcs/src/rs.rs:1083:4
+     |
+1083 | fn eval_deg(c: &[K], a: K, dom: u32) -> Vec<K> {
+     |    ^^^^^^^^
+
+warning: struct `Span` is never constructed
+  --> crates/mpcs/src/tower.rs:73:8
+   |
+73 | struct Span {
+   |        ^^^^
+
+warning: associated items `new`, `reduce`, `contains`, and `insert` are never used
+  --> crates/mpcs/src/tower.rs:78:8
+   |
+77 | impl Span {
+   | --------- associated items in this implementation
+78 |     fn new() -> Self {
+   |        ^^^
+...
+83 |     fn reduce(&self, mut v: u128) -> u128 {
+   |        ^^^^^^
+...
+93 |     fn contains(&self, v: u128) -> bool {
+   |        ^^^^^^^^
+...
+96 |     fn insert(&mut self, v: u128) {
+   |        ^^^^^^
+
+warning: function `build_tower_algo` is never used
+   --> crates/mpcs/src/tower.rs:179:4
+    |
+179 | fn build_tower_algo() -> TowerData {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:511:48
+    |
+511 |     pub fn open_rows(&self, queries: &[usize], T: &[K]) -> Vec<(Vec<K>, Vec<[u8; 32]>)> {
+    |                                                ^ help: convert the identifier to snake case: `t`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:572:28
+    |
+572 |     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
+    |                            ^ help: convert the identifier to snake case: `t`
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:753:5
+    |
+753 |     T: &[K],
+    |     ^ help: convert the identifier to snake case: `t`
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates/mpcs/src/commitbench.rs:130:5
+    |
+130 |     drop(feat);
+    |     ^^^^^----^
+    |          |
+    |          argument has type `{closure@crates/mpcs/src/commitbench.rs:113:9: 113:31}`
+    |
+    = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+130 -     drop(feat);
+130 +     let _ = feat;
+    |
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1398:13
+     |
+1398 |     let mut v_G = F256::ZERO;
+     |             ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: structure field `r_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1410:9
+     |
+1410 |     pub r_G: Vec<F256>,
+     |         ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: structure field `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1411:9
+     |
+1411 |     pub v_G: F256,
+     |         ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1506:30
+     |
+1506 |     let (round_msgs, _chals, v_G) = blockwise_batch(
+     |                              ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1530:5
+     |
+1530 |     v_G: F256,
+     |     ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `r_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1566:13
+     |
+1566 |     let mut r_G = Vec::with_capacity(layout.l());
+     |             ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: `mspartan` (lib) generated 4 warnings (run `cargo fix --lib -p mspartan` to apply 2 suggestions)
+warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 5 suggestions)
+   Compiling mprove v0.1.0 (/home/agent/workspace/virtual-review-j/crates/mprove)
+warning: unused import: `TapeStageProof`
+  --> crates/mprove/src/c3.rs:22:47
+   |
+22 |     verify_tape, ShoutStage, ShoutStageProof, TapeStageProof,
+   |                                               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused imports: `ShiftStageProof` and `StoreStageProof`
+  --> crates/mprove/src/c3.rs:29:5
+   |
+29 |     ShiftStageProof, StateStageProof, StoreStageProof,
+   |     ^^^^^^^^^^^^^^^                   ^^^^^^^^^^^^^^^
+
+warning: unused imports: `PcsProof`, `bit_table_opening_to_bytes`, `open_bit_table_claims`, `pcs_proof_from_bytes`, `pcs_proof_to_bytes`, and `verify_bit_table_claims`
+  --> crates/mprove/src/c3.rs:32:35
+   |
+32 |     bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+33 |     open_bit_table_claims, open_prepared_pcs, pcs_proof_from_bytes, pcs_proof_to_bytes,
+   |     ^^^^^^^^^^^^^^^^^^^^^                     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+34 |     prepare_pcs, verify_bit_table_claims, verify_pcs_after_commit, PcsProof,
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^                           ^^^^^^^^
+
+warning: unused imports: `SECTION_MOSAIC` and `SECTION_VS`
+  --> crates/mprove/src/c3.rs:40:71
+   |
+40 |     put_u32, ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
+   |                                                                       ^^^^^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused import: `super::*`
+    --> crates/mprove/src/c3.rs:2843:9
+     |
+2843 |     use super::*;
+     |         ^^^^^^^^
+
+warning: unused import: `PolyId`
+  --> crates/mprove/src/memstages.rs:50:46
+   |
+50 | use mpoly::{eq_table, mle_eval, mle_eval256, PolyId};
+   |                                              ^^^^^^
+
+warning: unnecessary parentheses around function argument
+    --> crates/mprove/src/memstages.rs:2149:55
+     |
+2149 |             v = v + mpoly::eq_eval(&r5, i as u64) * K(((tt.out_len as u128 >> i) & 1));
+     |                                                       ^                             ^
+     |
+     = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+     |
+2149 -             v = v + mpoly::eq_eval(&r5, i as u64) * K(((tt.out_len as u128 >> i) & 1));
+2149 +             v = v + mpoly::eq_eval(&r5, i as u64) * K((tt.out_len as u128 >> i) & 1);
+     |
+
+warning: unnecessary parentheses around function argument
+    --> crates/mprove/src/memstages.rs:2827:59
+     |
+2827 |             val = val + mpoly::eq_eval(&r5, i as u64) * K(((out_len as u128 >> i) & 1));
+     |                                                           ^                          ^
+     |
+help: remove these parentheses
+     |
+2827 -             val = val + mpoly::eq_eval(&r5, i as u64) * K(((out_len as u128 >> i) & 1));
+2827 +             val = val + mpoly::eq_eval(&r5, i as u64) * K((out_len as u128 >> i) & 1);
+     |
+
+warning: unused import: `put_fields256`
+  --> crates/mprove/src/memwire.rs:54:33
+   |
+54 | use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+   |                                 ^^^^^^^^^^^^^
+
+warning: unused import: `inv`
+  --> crates/mprove/src/memwire.rs:58:29
+   |
+58 | use mmem::dep::field::{add, inv, mul};
+   |                             ^^^
+
+warning: unused import: `mmem::onehot::Component`
+  --> crates/mprove/src/memwire.rs:63:5
+   |
+63 | use mmem::onehot::Component;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ELL`
+  --> crates/mprove/src/memwire.rs:64:37
+   |
+64 | use mmem::twist::{self, TwistTrace, ELL};
+   |                                     ^^^
+
+warning: unused import: `StageClaim`
+  --> crates/mprove/src/memwire_stages.rs:35:72
+   |
+35 |     absorb_fld, absorb_flds, challenge_fld, challenge_vec, eqv, fk256, StageClaim, K,
+   |                                                                        ^^^^^^^^^^
+
+warning: unused import: `super::*`
+  --> crates/mprove/src/protocol.rs:40:9
+   |
+40 |     use super::*;
+   |         ^^^^^^^^
+
+warning: unused import: `mle_eval`
+  --> crates/mprove/src/regs.rs:30:23
+   |
+30 | use mpoly::{eq_table, mle_eval};
+   |                       ^^^^^^^^
+
+warning: unused imports: `Factor`, `pow2_u_i`, and `sc_verify`
+  --> crates/mprove/src/regs.rs:33:46
+   |
+33 |     as_k, expand_to, fac, fresh_point, ones, pow2_u_i, pref, rep_u, sc_prove, sc_verify, FacKind,
+   |                                              ^^^^^^^^                         ^^^^^^^^^
+34 |     Factor, ScProof, ScSpec,
+   |     ^^^^^^
+
+warning: unused variable: `enc_j`
+   --> crates/mprove/src/audit.rs:445:17
+    |
+445 |             let enc_j: Vec<u8> = if j < retired {
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_enc_j`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/audit.rs:339:22
+    |
+339 |     let (mut leaves, mut final_step, mut end) = loop {
+    |                      ----^^^^^^^^^^
+    |                      |
+    |                      help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/audit.rs:339:38
+    |
+339 |     let (mut leaves, mut final_step, mut end) = loop {
+    |                                      ----^^^
+    |                                      |
+    |                                      help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/audit.rs:590:9
+    |
+590 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/c3.rs:543:13
+    |
+543 |         let mut g = LAST.lock().unwrap();
+    |             ----^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/c3.rs:721:13
+    |
+721 |         let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `hi`
+   --> crates/mprove/src/memstages.rs:139:9
+    |
+139 |     let hi = n - k;
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_hi`
+
+warning: unused variable: `cbits`
+   --> crates/mprove/src/memstages.rs:400:9
+    |
+400 |     let cbits = (log_t as usize + 4).next_power_of_two();
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_cbits`
+
+warning: unused variable: `tape_map`
+   --> crates/mprove/src/memstages.rs:650:5
+    |
+650 |     tape_map: Option<(u32, usize, usize, usize)>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tape_map`
+
+warning: unused variable: `tape_map`
+    --> crates/mprove/src/memstages.rs:1162:5
+     |
+1162 |     tape_map: Option<(u32, usize, usize, usize)>, // (seg code, lt, lq, alloc)
+     |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tape_map`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memstages.rs:1218:9
+     |
+1218 |     let mut claims: Vec<(u32, Vec<F256>, F256)> = base_occ
+     |         ----^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `d4_value` is never read
+    --> crates/mprove/src/memstages.rs:1436:13
+     |
+1436 |     let mut d4_value = K::ZERO;
+     |             ^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `lt4_jl3`
+    --> crates/mprove/src/memstages.rs:2211:9
+     |
+2211 |     let lt4_jl3: Vec<usize> = (st.lq + 3..st.lq + 6)
+     |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl3`
+
+warning: unused variable: `lt4_jl`
+    --> crates/mprove/src/memstages.rs:2214:9
+     |
+2214 |     let lt4_jl: Vec<usize> = (s2_jq..s2_jq + 3).chain(s2_jl..s2n_cube).collect();
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl`
+
+warning: unused variable: `s4b_jb`
+    --> crates/mprove/src/memstages.rs:2232:9
+     |
+2232 |     let s4b_jb: Vec<usize> = (st.lt..st.lt + 3).chain(kvars.iter().copied()).collect();
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_s4b_jb`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memstages.rs:3029:14
+     |
+3029 |         let (mut a, mut b) = (norm(claims_p.clone()), norm(claims_v));
+     |              ----^
+     |              |
+     |              help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memstages.rs:3029:21
+     |
+3029 |         let (mut a, mut b) = (norm(claims_p.clone()), norm(claims_v));
+     |                     ----^
+     |                     |
+     |                     help: remove this `mut`
+
+warning: unused variable: `cls`
+    --> crates/mprove/src/memstages.rs:3611:19
+     |
+3611 |         let (scf, cls) = sc_prove_rom(&spec, &mut rom_claims, ts);
+     |                   ^^^ help: if this is intentional, prefix it with an underscore: `_cls`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memstages.rs:4347:13
+     |
+4347 |         let mut out = vec![0xabu8; out_len];
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:535:5
+    |
+535 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:825:5
+    |
+825 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:972:5
+    |
+972 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `g`
+   --> crates/mprove/src/memwire.rs:983:47
+    |
+983 |     let gpre: K = gamma.iter().fold(0, |acc, &g| acc); // placeholder unused
+    |                                               ^ help: if this is intentional, prefix it with an underscore: `_g`
+
+warning: unused variable: `v`
+    --> crates/mprove/src/memwire.rs:1269:22
+     |
+1269 |         if let Some((v, bits)) = &self.fresh {
+     |                      ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire.rs:1295:13
+     |
+1295 |         let mut flip_slice = |sl: &mut [K], i: &mut usize| -> Option<()> {
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire.rs:1793:9
+     |
+1793 |     let mut push_comp_claim =
+     |         ----^^^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire_stages.rs:174:9
+    |
+174 |     let claim: K = 1u128 | ((retired as u128) << 1);
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/memwire_stages.rs:163:9
+    |
+163 |     let mut cur: Vec<K> = (0..nc)
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `base` is never read
+    --> crates/mprove/src/memwire_stages.rs:1453:21
+     |
+1453 |             let mut base = mul(
+     |                     ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: unused variable: `claim`
+    --> crates/mprove/src/memwire_stages.rs:1261:5
+     |
+1261 |     claim: K,
+     |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `layout`
+   --> crates/mprove/src/pcs.rs:180:9
+    |
+180 |     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_layout`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:205:9
+    |
+205 |     let mut set = |g: &mut [K], i: usize| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:616:13
+    |
+616 |         let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:988:9
+    |
+988 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `w_bits`
+    --> crates/mprove/src/pcs.rs:1361:13
+     |
+1361 |         let w_bits = sys_w_bits(&sys);
+     |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_w_bits`
+
+warning: unused variable: `params_log_len`
+    --> crates/mprove/src/pcs.rs:1445:5
+     |
+1445 |     params_log_len: u32,
+     |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_params_log_len`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/protocol3.rs:939:9
+    |
+939 |     let mut entry = |c: u32, v: T, b: &mut Vec<u8>| {
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `rs1v_base`
+  --> crates/mprove/src/regs.rs:77:5
+   |
+77 |     rs1v_base: usize,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rs1v_base`
+
+warning: unused variable: `rs2v_base`
+  --> crates/mprove/src/regs.rs:78:5
+   |
+78 |     rs2v_base: usize,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rs2v_base`
+
+warning: unused variable: `a_rom`
+   --> crates/mprove/src/regs.rs:168:5
+    |
+168 |     a_rom: u32,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_a_rom`
+
+warning: unused variable: `log_t`
+   --> crates/mprove/src/regs.rs:169:5
+    |
+169 |     log_t: u32,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_log_t`
+
+warning: unused variable: `fetch_base`
+   --> crates/mprove/src/regs.rs:173:5
+    |
+173 |     fetch_base: usize,
+    |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_base`
+
+warning: unused variable: `fetch_alloc_vars`
+   --> crates/mprove/src/regs.rs:174:5
+    |
+174 |     fetch_alloc_vars: usize,
+    |     ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_alloc_vars`
+
+warning: unused variable: `fetch_code`
+   --> crates/mprove/src/regs.rs:178:5
+    |
+178 |     fetch_code: u32,
+    |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_code`
+
+warning: unused variable: `u`
+   --> crates/mprove/src/regs.rs:211:21
+    |
+211 |                 let u = idx & (t - 1);
+    |                     ^ help: if this is intentional, prefix it with an underscore: `_u`
+
+warning: unused variable: `j`
+   --> crates/mprove/src/regs.rs:212:21
+    |
+212 |                 let j = (idx >> lt) & 63;
+    |                     ^ help: if this is intentional, prefix it with an underscore: `_j`
+
+warning: field `extra_codes` is never read
+   --> crates/mprove/src/c3.rs:283:5
+    |
+282 | struct Assembled {
+    |        --------- field in this struct
+283 |     extra_codes: Vec<(u32, Vec<u8>)>,
+    |     ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `eq_high` is never used
+   --> crates/mprove/src/memstages.rs:229:4
+    |
+229 | fn eq_high(total: usize, n: usize, point: &[K]) -> Vec<K> {
+    |    ^^^^^^^
+
+warning: function `jf_ujq` is never used
+    --> crates/mprove/src/memstages.rs:1259:4
+     |
+1259 | fn jf_ujq(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^
+
+warning: function `qf_ujq` is never used
+    --> crates/mprove/src/memstages.rs:1269:4
+     |
+1269 | fn qf_ujq(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^
+
+warning: function `pow2_u_pub` is never used
+    --> crates/mprove/src/memstages.rs:1284:4
+     |
+1284 | fn pow2_u_pub(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^^^^^
+
+warning: function `c0_delta_tab` is never used
+    --> crates/mprove/src/memstages.rs:1324:4
+     |
+1324 | fn c0_delta_tab(cb: usize) -> Vec<K> {
+     |    ^^^^^^^^^^^^
+
+warning: methods `c_u`, `c_ui`, `c_ujq`, `c_ujqb`, `c_ujql`, and `c_qc` are never used
+    --> crates/mprove/src/memstages.rs:1403:8
+     |
+1392 | impl TapeStage {
+     | -------------- methods in this implementation
+...
+1403 |     fn c_u(&self) -> usize {
+     |        ^^^
+...
+1407 |     fn c_ui(&self, bits: usize) -> usize {
+     |        ^^^^
+...
+1410 |     fn c_ujq(&self) -> usize {
+     |        ^^^^^
+...
+1413 |     fn c_ujqb(&self) -> usize {
+     |        ^^^^^^
+...
+1416 |     fn c_ujql(&self) -> usize {
+     |        ^^^^^^
+...
+1419 |     fn c_qc(&self) -> usize {
+     |        ^^^^
+
+warning: method `c_ui` is never used
+    --> crates/mprove/src/memstages.rs:3323:8
+     |
+3312 | impl ShoutStage {
+     | --------------- method in this implementation
+...
+3323 |     fn c_ui(&self) -> usize {
+     |        ^^^^
+
+warning: function `fetch_positions` is never used
+    --> crates/mprove/src/memstages.rs:3713:4
+     |
+3713 | fn fetch_positions(lt: usize, alloc: usize, lw: usize) -> Vec<usize> {
+     |    ^^^^^^^^^^^^^^^
+
+warning: function `protocol3_vs_logt` is never used
+    --> crates/mprove/src/pcs.rs:1745:4
+     |
+1745 | fn protocol3_vs_logt(_vs: &[mpoly::VirtualClaim]) -> usize {
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `regs_sc_degs` is never used
+   --> crates/mprove/src/regs.rs:471:4
+    |
+471 | fn regs_sc_degs(n: usize) -> usize {
+    |    ^^^^^^^^^^^^
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mprove/src/memstages_stages.rs:4018:9
+     |
+4018 |     let v_G = r.field256()?;
+     |         ^^^ help: convert the identifier to snake case: `v_g`
+     |
+     = note: `#[warn(non_snake_case)]` on by default
+
+warning: variable `r_G` should have a snake case name
+    --> crates/mprove/src/memstages_stages.rs:4020:9
+     |
+4020 |     let r_G = r.fields256(nrg)?;
+     |         ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: calls to `std::mem::drop` with a reference instead of an owned value does nothing
+    --> crates/mprove/src/pcs.rs:1085:13
+     |
+1085 |             drop(claim);
+     |             ^^^^^-----^
+     |                  |
+     |                  argument has type `&mpoly::VirtualClaim`
+     |
+     = note: `#[warn(dropping_references)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+     |
+1085 -             drop(claim);
+1085 +             let _ = claim;
+     |
+
+warning: `mprove` (lib test) generated 76 warnings (run `cargo fix --lib -p mprove --tests` to apply 32 suggestions)
+    Finished `release` profile [optimized] target(s) in 34.52s
+     Running unittests src/lib.rs (/home/agent/workspace/virtual-review-target-j/release/deps/mprove-264550f6d6b475a4)
+
+running 3 tests
+VIRTUAL_BYTECODE Pc/Fetch changes leave G identical; direct Alu change changes G
+test virtual_bytecode::tests::virtual_bytecode_bits_are_absent_from_commitment ... ok
+VIRTUAL_BYTECODE original F256 inputs consumed; OHF/ROM oracle agrees; modified values/points/terminals/prefix rejected
+test virtual_bytecode::tests::original_f256_evaluations_reduce_to_ohf_and_rom ... ok
+H3 prover pu [87, 61, 34, 43]
+H3 verifier pu [87, 61, 34, 43]
+VCLAIMS [(0, 10, [207, 2, 125, 2, 41, 41, 174, 60, 99, 71, 167, 160, 103, 96, 114, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (0, 10, [210, 117, 10, 88, 186, 221, 118, 201, 187, 60, 137, 30, 184, 86, 219, 36, 228, 35, 70, 29, 217, 154, 11, 203, 33, 49, 207, 239, 171, 74, 216, 233]), (0, 10, [64, 245, 114, 233, 181, 115, 86, 175, 51, 12, 86, 26, 65, 26, 18, 125, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (1, 10, [253, 175, 248, 12, 55, 208, 200, 122, 29, 216, 51, 42, 191, 52, 130, 64, 198, 58, 145, 46, 29, 157, 142, 94, 137, 124, 47, 125, 135, 5, 224, 137]), (1, 10, [60, 214, 175, 183, 166, 251, 61, 46, 226, 231, 185, 191, 234, 207, 9, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (2, 10, [175, 14, 44, 60, 221, 79, 15, 255, 203, 157, 87, 111, 14, 136, 0, 0, 150, 197, 70, 189, 237, 14, 186, 31, 103, 193, 102, 96, 175, 113, 51, 30]), (2, 10, [4, 160, 233, 75, 143, 199, 187, 137, 109, 250, 211, 144, 24, 190, 63, 105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (3, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (3, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (4, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (5, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (5, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (6, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (6, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 10, [10, 166, 190, 131, 0, 176, 125, 85, 20, 18, 59, 77, 116, 148, 177, 60, 168, 200, 48, 19, 110, 154, 218, 174, 20, 95, 175, 11, 148, 123, 7, 246]), (7, 10, [73, 242, 215, 85, 241, 105, 69, 252, 15, 74, 13, 141, 149, 158, 206, 167, 129, 207, 3, 103, 21, 75, 30, 222, 64, 72, 173, 39, 157, 200, 104, 212]), (8, 10, [198, 158, 123, 200, 118, 144, 120, 80, 35, 139, 62, 247, 7, 14, 182, 224, 221, 5, 48, 169, 148, 7, 202, 207, 197, 74, 104, 100, 1, 79, 42, 174]), (8, 10, [212, 23, 19, 215, 244, 194, 203, 177, 195, 106, 175, 145, 14, 5, 195, 104, 2, 192, 41, 154, 44, 1, 234, 50, 41, 254, 254, 89, 34, 119, 46, 147]), (9, 11, [220, 248, 216, 112, 251, 193, 165, 58, 194, 228, 34, 30, 90, 207, 3, 234, 88, 239, 148, 157, 168, 211, 165, 79, 54, 89, 43, 216, 1, 161, 211, 51]), (10, 12, [207, 249, 103, 244, 190, 95, 140, 72, 157, 132, 147, 235, 244, 197, 125, 61, 83, 75, 211, 249, 198, 235, 42, 143, 45, 221, 72, 241, 106, 33, 242, 31]), (11, 13, [27, 10, 242, 206, 67, 129, 31, 21, 191, 129, 238, 56, 186, 12, 145, 29, 3, 13, 125, 80, 19, 205, 68, 67, 174, 248, 255, 9, 106, 240, 19, 237]), (12, 13, [114, 67, 220, 17, 123, 134, 40, 230, 219, 145, 75, 60, 20, 46, 107, 144, 45, 107, 186, 137, 109, 138, 35, 158, 90, 48, 80, 224, 127, 213, 3, 84]), (13, 12, [183, 113, 43, 181, 88, 206, 57, 52, 46, 171, 16, 15, 154, 216, 200, 148, 13, 37, 48, 222, 52, 65, 113, 78, 91, 164, 82, 47, 141, 127, 149, 69]), (14, 10, [53, 154, 30, 151, 110, 149, 42, 55, 54, 3, 63, 211, 95, 115, 57, 38, 55, 71, 20, 68, 13, 187, 159, 143, 140, 50, 117, 50, 53, 179, 118, 232]), (15, 7, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (16, 6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (17, 5, [198, 142, 63, 169, 46, 49, 75, 192, 1, 25, 69, 184, 229, 44, 176, 178, 119, 122, 108, 239, 91, 8, 50, 34, 11, 98, 229, 16, 96, 167, 114, 221]), (18, 4, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (19, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (19, 9, [11, 17, 149, 103, 233, 54, 1, 245, 5, 238, 229, 86, 206, 159, 18, 76, 164, 171, 127, 74, 129, 131, 245, 127, 200, 52, 33, 126, 81, 122, 206, 139]), (20, 8, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (21, 11, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (21, 11, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (22, 6, [47, 238, 122, 232, 27, 141, 160, 140, 246, 161, 230, 176, 112, 24, 60, 168, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (22, 6, [155, 193, 19, 4, 20, 68, 130, 221, 99, 187, 171, 131, 182, 9, 158, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (22, 6, [104, 137, 230, 89, 60, 134, 121, 89, 31, 222, 108, 4, 22, 222, 75, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (22, 6, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (22, 6, [229, 93, 185, 213, 24, 144, 249, 254, 42, 58, 198, 129, 138, 48, 3, 3, 131, 216, 24, 234, 48, 166, 126, 212, 10, 173, 188, 197, 135, 41, 171, 108]), (23, 4, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (23, 4, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (24, 11, [153, 60, 115, 133, 207, 61, 115, 59, 100, 12, 42, 166, 12, 134, 143, 203, 100, 14, 114, 99, 178, 162, 2, 208, 108, 249, 118, 246, 21, 19, 227, 245]), (24, 11, [22, 41, 163, 20, 27, 245, 222, 243, 179, 88, 224, 165, 213, 13, 58, 186, 62, 244, 68, 109, 191, 228, 116, 223, 95, 80, 61, 148, 201, 24, 165, 215]), (24, 11, [85, 147, 247, 63, 77, 45, 179, 104, 231, 13, 95, 202, 53, 193, 210, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [131, 167, 197, 154, 185, 163, 232, 180, 176, 63, 136, 56, 81, 52, 80, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [141, 189, 189, 173, 133, 203, 177, 138, 154, 223, 59, 57, 151, 137, 98, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [237, 38, 205, 61, 9, 54, 97, 132, 58, 227, 77, 47, 81, 218, 108, 249, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [248, 231, 132, 199, 250, 240, 121, 6, 251, 83, 165, 37, 192, 249, 239, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [6, 51, 228, 63, 243, 237, 230, 217, 207, 113, 38, 184, 62, 86, 93, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (25, 10, [204, 56, 197, 75, 118, 32, 5, 5, 55, 153, 5, 186, 115, 154, 7, 220, 117, 205, 0, 186, 250, 157, 16, 97, 209, 21, 199, 111, 149, 52, 45, 88]), (26, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (26, 9, [248, 255, 93, 55, 122, 245, 45, 74, 0, 73, 203, 108, 87, 167, 95, 68, 53, 171, 137, 142, 254, 12, 106, 31, 16, 179, 226, 67, 162, 33, 223, 105]), (26, 9, [223, 190, 246, 65, 51, 157, 244, 45, 48, 61, 226, 188, 164, 23, 200, 96, 33, 250, 61, 112, 213, 94, 239, 27, 5, 169, 79, 80, 126, 232, 89, 87]), (26, 9, [254, 88, 205, 57, 108, 160, 236, 136, 32, 140, 29, 61, 249, 52, 29, 91, 245, 99, 65, 22, 32, 124, 217, 224, 153, 173, 246, 221, 39, 234, 22, 93]), (26, 9, [254, 88, 205, 57, 108, 160, 236, 136, 32, 140, 29, 61, 249, 52, 29, 91, 245, 99, 65, 22, 32, 124, 217, 224, 153, 173, 246, 221, 39, 234, 22, 93]), (26, 9, [254, 88, 205, 57, 108, 160, 236, 136, 32, 140, 29, 61, 249, 52, 29, 91, 245, 99, 65, 22, 32, 124, 217, 224, 153, 173, 246, 221, 39, 234, 22, 93]), (26, 9, [224, 194, 85, 76, 35, 198, 69, 84, 248, 235, 144, 207, 250, 127, 116, 210, 234, 130, 64, 51, 40, 234, 235, 213, 214, 68, 253, 131, 216, 247, 94, 24]), (26, 9, [204, 131, 44, 140, 81, 92, 113, 204, 45, 205, 160, 119, 25, 28, 99, 105, 95, 229, 230, 238, 141, 222, 131, 65, 175, 87, 34, 38, 125, 189, 62, 158]), (26, 9, [204, 131, 44, 140, 81, 92, 113, 204, 45, 205, 160, 119, 25, 28, 99, 105, 95, 229, 230, 238, 141, 222, 131, 65, 175, 87, 34, 38, 125, 189, 62, 158]), (26, 9, [204, 131, 44, 140, 81, 92, 113, 204, 45, 205, 160, 119, 25, 28, 99, 105, 95, 229, 230, 238, 141, 222, 131, 65, 175, 87, 34, 38, 125, 189, 62, 158]), (27, 9, [39, 107, 99, 68, 5, 30, 17, 171, 186, 40, 249, 115, 127, 174, 101, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (27, 9, [103, 73, 160, 177, 44, 70, 234, 77, 17, 15, 6, 50, 138, 119, 221, 29, 80, 214, 74, 161, 190, 196, 131, 171, 53, 107, 84, 74, 79, 4, 22, 167]), (27, 9, [20, 251, 20, 181, 47, 253, 231, 163, 67, 128, 255, 7, 223, 13, 182, 70, 82, 98, 19, 217, 247, 129, 172, 198, 159, 77, 152, 1, 220, 102, 167, 47]), (28, 9, [203, 69, 226, 244, 28, 96, 19, 142, 115, 189, 29, 187, 123, 26, 126, 38, 115, 152, 46, 169, 34, 223, 67, 221, 154, 228, 215, 81, 162, 142, 254, 120]), (28, 9, [71, 18, 23, 173, 159, 91, 173, 82, 114, 84, 5, 9, 122, 51, 87, 52, 16, 138, 28, 100, 129, 76, 200, 21, 213, 151, 198, 117, 192, 206, 9, 194]), (28, 9, [71, 18, 23, 173, 159, 91, 173, 82, 114, 84, 5, 9, 122, 51, 87, 52, 16, 138, 28, 100, 129, 76, 200, 21, 213, 151, 198, 117, 192, 206, 9, 194]), (28, 9, [139, 35, 237, 145, 103, 171, 246, 141, 205, 152, 123, 84, 103, 23, 90, 37, 124, 61, 97, 83, 209, 32, 125, 184, 166, 141, 40, 204, 0, 86, 107, 12]), (28, 9, [82, 145, 169, 115, 142, 113, 115, 8, 94, 84, 135, 237, 6, 184, 119, 129, 63, 13, 70, 218, 220, 120, 132, 91, 166, 3, 180, 199, 222, 236, 199, 198]), (28, 9, [82, 145, 169, 115, 142, 113, 115, 8, 94, 84, 135, 237, 6, 184, 119, 129, 63, 13, 70, 218, 220, 120, 132, 91, 166, 3, 180, 199, 222, 236, 199, 198]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (29, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (30, 10, [219, 237, 190, 144, 188, 34, 177, 218, 19, 11, 167, 223, 255, 232, 193, 36, 192, 205, 103, 100, 73, 205, 77, 212, 105, 9, 11, 10, 108, 98, 137, 65]), (30, 10, [85, 147, 247, 63, 77, 45, 179, 104, 231, 13, 95, 202, 53, 193, 210, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (31, 6, [75, 61, 9, 95, 13, 163, 229, 217, 166, 57, 217, 134, 17, 245, 190, 186, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (31, 6, [235, 240, 198, 166, 93, 11, 33, 148, 183, 207, 52, 164, 153, 123, 179, 204, 76, 14, 86, 252, 62, 116, 246, 219, 28, 204, 148, 15, 91, 142, 137, 85]), (32, 8, [96, 148, 67, 140, 193, 107, 121, 108, 20, 217, 132, 198, 156, 153, 156, 68, 131, 190, 64, 162, 107, 202, 54, 157, 152, 72, 199, 17, 187, 249, 59, 48]), (32, 8, [208, 231, 158, 202, 250, 159, 219, 90, 164, 220, 55, 29, 127, 94, 158, 4, 131, 89, 124, 37, 5, 131, 246, 70, 105, 110, 57, 18, 222, 210, 255, 139]), (32, 8, [208, 231, 158, 202, 250, 159, 219, 90, 164, 220, 55, 29, 127, 94, 158, 4, 131, 89, 124, 37, 5, 131, 246, 70, 105, 110, 57, 18, 222, 210, 255, 139]), (32, 8, [208, 231, 158, 202, 250, 159, 219, 90, 164, 220, 55, 29, 127, 94, 158, 4, 131, 89, 124, 37, 5, 131, 246, 70, 105, 110, 57, 18, 222, 210, 255, 139]), (32, 8, [208, 231, 158, 202, 250, 159, 219, 90, 164, 220, 55, 29, 127, 94, 158, 4, 131, 89, 124, 37, 5, 131, 246, 70, 105, 110, 57, 18, 222, 210, 255, 139]), (32, 8, [208, 231, 158, 202, 250, 159, 219, 90, 164, 220, 55, 29, 127, 94, 158, 4, 131, 89, 124, 37, 5, 131, 246, 70, 105, 110, 57, 18, 222, 210, 255, 139]), (32, 8, [120, 28, 218, 226, 133, 91, 139, 42, 77, 92, 146, 52, 43, 124, 43, 124, 45, 26, 106, 87, 43, 72, 241, 42, 48, 216, 99, 202, 199, 159, 168, 173]), (32, 8, [120, 28, 218, 226, 133, 91, 139, 42, 77, 92, 146, 52, 43, 124, 43, 124, 45, 26, 106, 87, 43, 72, 241, 42, 48, 216, 99, 202, 199, 159, 168, 173]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (33, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (34, 10, [235, 67, 143, 145, 121, 156, 192, 186, 136, 186, 138, 162, 63, 241, 9, 103, 157, 48, 33, 94, 122, 147, 30, 81, 146, 224, 14, 138, 233, 200, 120, 29]), (34, 10, [235, 67, 143, 145, 121, 156, 192, 186, 136, 186, 138, 162, 63, 241, 9, 103, 157, 48, 33, 94, 122, 147, 30, 81, 146, 224, 14, 138, 233, 200, 120, 29]), (34, 10, [175, 24, 182, 200, 229, 126, 86, 185, 225, 178, 66, 123, 39, 21, 128, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (35, 10, [208, 16, 25, 30, 47, 195, 187, 70, 149, 51, 96, 21, 156, 166, 83, 234, 51, 77, 212, 55, 82, 191, 87, 227, 89, 185, 86, 87, 200, 154, 1, 200]), (35, 10, [208, 16, 25, 30, 47, 195, 187, 70, 149, 51, 96, 21, 156, 166, 83, 234, 51, 77, 212, 55, 82, 191, 87, 227, 89, 185, 86, 87, 200, 154, 1, 200]), (35, 10, [174, 149, 16, 28, 194, 136, 197, 72, 191, 166, 57, 201, 219, 173, 192, 181, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (36, 8, [122, 15, 196, 46, 17, 166, 109, 123, 200, 181, 143, 67, 54, 236, 86, 19, 146, 103, 52, 136, 200, 60, 91, 100, 246, 10, 194, 138, 254, 217, 104, 44]), (36, 8, [227, 235, 41, 202, 120, 158, 93, 221, 228, 15, 127, 4, 90, 65, 64, 27, 237, 108, 179, 171, 222, 73, 198, 149, 244, 197, 15, 228, 124, 216, 57, 225]), (36, 8, [234, 29, 177, 174, 167, 226, 138, 90, 154, 238, 45, 127, 188, 180, 132, 27, 13, 210, 176, 113, 58, 144, 141, 188, 70, 131, 57, 21, 99, 249, 94, 181]), (36, 8, [234, 29, 177, 174, 167, 226, 138, 90, 154, 238, 45, 127, 188, 180, 132, 27, 13, 210, 176, 113, 58, 144, 141, 188, 70, 131, 57, 21, 99, 249, 94, 181]), (37, 8, [80, 102, 77, 176, 62, 82, 100, 252, 55, 23, 84, 229, 120, 46, 110, 34, 41, 158, 20, 74, 163, 239, 223, 109, 108, 168, 204, 239, 127, 199, 117, 239]), (37, 8, [125, 11, 11, 153, 90, 19, 137, 204, 226, 119, 115, 72, 228, 112, 153, 170, 117, 16, 174, 188, 78, 176, 202, 222, 72, 121, 198, 191, 124, 167, 4, 38]), (37, 8, [94, 122, 129, 16, 203, 25, 55, 138, 157, 116, 168, 191, 155, 104, 74, 129, 33, 23, 59, 85, 249, 101, 88, 187, 21, 47, 120, 226, 173, 36, 64, 116]), (37, 8, [94, 122, 129, 16, 203, 25, 55, 138, 157, 116, 168, 191, 155, 104, 74, 129, 33, 23, 59, 85, 249, 101, 88, 187, 21, 47, 120, 226, 173, 36, 64, 116]), (38, 8, [219, 185, 85, 54, 104, 218, 222, 192, 62, 86, 27, 149, 115, 41, 233, 44, 243, 84, 147, 50, 206, 65, 182, 206, 242, 229, 102, 120, 62, 49, 239, 163]), (38, 8, [195, 150, 5, 46, 47, 163, 156, 76, 226, 145, 193, 149, 37, 254, 20, 14, 163, 126, 34, 108, 3, 85, 39, 168, 162, 97, 220, 139, 186, 15, 71, 143]), (38, 8, [230, 239, 154, 134, 86, 228, 235, 78, 6, 41, 8, 93, 44, 113, 133, 140, 192, 163, 141, 41, 139, 82, 131, 107, 148, 174, 27, 239, 132, 84, 214, 149]), (38, 8, [230, 239, 154, 134, 86, 228, 235, 78, 6, 41, 8, 93, 44, 113, 133, 140, 192, 163, 141, 41, 139, 82, 131, 107, 148, 174, 27, 239, 132, 84, 214, 149]), (39, 8, [186, 100, 101, 73, 41, 74, 178, 87, 8, 104, 105, 243, 81, 229, 160, 141, 184, 185, 9, 216, 159, 158, 201, 149, 196, 216, 42, 173, 97, 95, 10, 73]), (39, 8, [53, 133, 181, 40, 26, 132, 161, 122, 58, 88, 65, 179, 244, 88, 175, 19, 141, 122, 209, 143, 241, 18, 71, 219, 217, 34, 202, 151, 74, 38, 103, 252]), (39, 8, [53, 133, 181, 40, 26, 132, 161, 122, 58, 88, 65, 179, 244, 88, 175, 19, 141, 122, 209, 143, 241, 18, 71, 219, 217, 34, 202, 151, 74, 38, 103, 252]), (39, 8, [53, 133, 181, 40, 26, 132, 161, 122, 58, 88, 65, 179, 244, 88, 175, 19, 141, 122, 209, 143, 241, 18, 71, 219, 217, 34, 202, 151, 74, 38, 103, 252]), (39, 8, [53, 133, 181, 40, 26, 132, 161, 122, 58, 88, 65, 179, 244, 88, 175, 19, 141, 122, 209, 143, 241, 18, 71, 219, 217, 34, 202, 151, 74, 38, 103, 252]), (39, 8, [163, 90, 207, 104, 109, 255, 3, 216, 87, 161, 166, 68, 65, 84, 209, 193, 161, 136, 11, 212, 35, 108, 92, 218, 77, 249, 96, 188, 116, 247, 140, 221]), (39, 8, [163, 90, 207, 104, 109, 255, 3, 216, 87, 161, 166, 68, 65, 84, 209, 193, 161, 136, 11, 212, 35, 108, 92, 218, 77, 249, 96, 188, 116, 247, 140, 221]), (39, 8, [23, 215, 112, 69, 113, 53, 191, 246, 112, 236, 189, 124, 24, 216, 245, 60, 77, 2, 24, 82, 247, 80, 103, 51, 73, 3, 1, 227, 179, 166, 147, 229]), (40, 7, [243, 126, 47, 169, 241, 157, 131, 60, 128, 20, 145, 200, 194, 243, 250, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (40, 7, [86, 227, 175, 205, 116, 248, 135, 7, 41, 244, 62, 111, 80, 115, 19, 197, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (40, 7, [247, 96, 108, 123, 7, 28, 94, 125, 14, 13, 3, 221, 42, 172, 203, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (40, 7, [27, 117, 142, 158, 229, 243, 203, 214, 173, 142, 26, 132, 245, 251, 105, 136, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (40, 7, [232, 32, 32, 22, 51, 114, 65, 35, 209, 200, 86, 120, 224, 48, 232, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (41, 7, [136, 189, 125, 199, 174, 185, 32, 155, 197, 123, 212, 76, 254, 222, 44, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (41, 7, [247, 16, 79, 162, 160, 135, 229, 99, 189, 1, 164, 235, 67, 229, 222, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (41, 7, [56, 226, 116, 204, 90, 47, 41, 170, 225, 107, 132, 71, 102, 46, 166, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (41, 7, [190, 252, 34, 67, 151, 224, 119, 123, 135, 249, 116, 199, 85, 17, 248, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (41, 7, [206, 202, 112, 172, 62, 217, 204, 69, 251, 175, 1, 162, 37, 183, 52, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (42, 7, [176, 240, 195, 10, 177, 30, 164, 222, 69, 80, 193, 213, 137, 202, 219, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (42, 7, [241, 153, 105, 156, 17, 98, 151, 107, 4, 246, 113, 148, 118, 243, 27, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (42, 7, [204, 47, 232, 50, 127, 0, 227, 15, 144, 89, 165, 199, 66, 209, 233, 243, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (42, 7, [166, 185, 213, 129, 44, 186, 218, 225, 0, 165, 86, 57, 181, 162, 64, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (42, 7, [230, 83, 173, 106, 12, 140, 19, 49, 54, 231, 205, 177, 238, 67, 152, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (43, 7, [46, 188, 69, 203, 15, 30, 135, 2, 61, 32, 119, 68, 211, 255, 167, 208, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (43, 7, [117, 63, 215, 144, 89, 227, 21, 137, 118, 54, 251, 117, 49, 148, 182, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (43, 7, [236, 218, 254, 187, 184, 250, 220, 83, 84, 128, 102, 213, 57, 73, 86, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (43, 7, [216, 161, 120, 60, 10, 60, 39, 19, 15, 3, 144, 238, 160, 244, 124, 177, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (43, 7, [209, 227, 192, 155, 123, 202, 111, 54, 51, 202, 241, 192, 216, 226, 61, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [128, 25, 19, 116, 159, 141, 216, 138, 7, 109, 18, 59, 238, 166, 127, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [163, 62, 146, 23, 117, 253, 107, 64, 90, 78, 120, 24, 31, 176, 192, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [224, 49, 48, 115, 92, 60, 225, 122, 45, 128, 88, 202, 136, 189, 237, 159, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [60, 58, 70, 113, 209, 3, 15, 78, 169, 209, 129, 188, 35, 67, 231, 246, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [41, 198, 252, 155, 113, 101, 206, 133, 96, 135, 221, 171, 37, 49, 210, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [218, 75, 36, 79, 75, 44, 189, 113, 104, 199, 124, 78, 95, 233, 214, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [243, 48, 179, 6, 251, 170, 55, 176, 255, 13, 167, 205, 100, 78, 220, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (44, 7, [129, 107, 36, 148, 210, 155, 175, 11, 234, 94, 79, 252, 163, 116, 4, 206, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [221, 171, 171, 101, 201, 251, 245, 44, 177, 47, 234, 181, 190, 213, 136, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [251, 209, 228, 191, 139, 127, 234, 110, 175, 223, 126, 199, 193, 149, 122, 123, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [210, 74, 30, 105, 156, 47, 119, 185, 73, 165, 59, 3, 38, 117, 81, 185, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [5, 208, 122, 18, 100, 250, 212, 120, 252, 70, 160, 17, 57, 76, 102, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [192, 40, 64, 133, 17, 97, 121, 188, 59, 171, 222, 227, 243, 136, 92, 103, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [150, 51, 108, 247, 239, 15, 122, 137, 175, 104, 246, 14, 72, 123, 120, 173, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [185, 139, 98, 99, 154, 187, 145, 54, 176, 146, 76, 113, 85, 72, 103, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (45, 7, [152, 115, 125, 136, 154, 179, 181, 29, 163, 152, 45, 108, 164, 119, 77, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (46, 10, [235, 16, 122, 129, 219, 198, 100, 220, 72, 129, 244, 83, 163, 84, 14, 193, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (46, 10, [49, 74, 217, 173, 52, 17, 83, 16, 238, 240, 115, 161, 102, 40, 241, 221, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (46, 10, [161, 23, 60, 4, 225, 85, 15, 229, 22, 211, 195, 225, 123, 42, 155, 242, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (46, 10, [102, 168, 89, 153, 26, 195, 164, 35, 166, 191, 12, 133, 219, 20, 60, 182, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (47, 13, [42, 70, 253, 111, 7, 69, 219, 171, 161, 69, 74, 133, 49, 70, 45, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (47, 13, [138, 22, 137, 213, 79, 152, 32, 49, 173, 155, 228, 27, 130, 50, 237, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (47, 13, [37, 28, 237, 60, 0, 119, 187, 109, 147, 227, 187, 3, 35, 218, 201, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (47, 13, [207, 229, 28, 88, 103, 226, 186, 237, 239, 179, 97, 187, 202, 0, 147, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (47, 13, [80, 140, 160, 105, 5, 113, 251, 21, 140, 232, 93, 250, 30, 189, 166, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (48, 13, [228, 107, 168, 205, 152, 233, 198, 182, 48, 145, 132, 141, 230, 163, 196, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (48, 13, [113, 71, 84, 185, 30, 131, 239, 105, 32, 253, 193, 22, 132, 244, 100, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (48, 13, [51, 223, 223, 236, 116, 237, 144, 157, 54, 28, 1, 130, 232, 198, 218, 159, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (48, 13, [211, 52, 229, 39, 66, 185, 251, 35, 116, 33, 160, 95, 73, 109, 191, 183, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (48, 13, [220, 59, 19, 171, 162, 117, 208, 220, 81, 70, 46, 89, 139, 89, 10, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (49, 13, [80, 147, 95, 118, 8, 241, 105, 99, 88, 206, 87, 31, 111, 98, 161, 167, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (49, 13, [2, 45, 80, 108, 72, 110, 115, 202, 61, 100, 106, 140, 94, 192, 78, 253, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (49, 13, [146, 60, 142, 215, 172, 231, 85, 9, 190, 162, 176, 109, 97, 35, 115, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (49, 13, [170, 229, 109, 60, 35, 67, 148, 29, 73, 80, 67, 129, 2, 201, 126, 215, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (49, 13, [206, 139, 145, 97, 43, 32, 100, 57, 8, 250, 93, 164, 18, 237, 218, 241, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [242, 84, 55, 126, 19, 180, 249, 208, 92, 184, 102, 33, 186, 125, 42, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [255, 74, 121, 61, 54, 114, 224, 104, 196, 172, 88, 21, 115, 228, 9, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [1, 7, 142, 39, 119, 150, 40, 195, 108, 50, 10, 14, 116, 184, 168, 153, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [222, 216, 2, 98, 34, 146, 13, 60, 174, 186, 166, 18, 165, 223, 158, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [82, 252, 160, 45, 4, 4, 166, 159, 22, 154, 129, 204, 61, 17, 73, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [137, 80, 213, 162, 49, 114, 252, 3, 107, 204, 37, 32, 20, 172, 81, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (50, 13, [251, 211, 88, 20, 49, 161, 245, 73, 204, 112, 47, 91, 3, 227, 73, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [169, 24, 79, 23, 9, 47, 37, 19, 220, 111, 72, 151, 85, 231, 187, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [197, 151, 223, 82, 99, 229, 144, 241, 109, 118, 47, 133, 210, 91, 192, 179, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [95, 114, 16, 4, 250, 85, 15, 17, 210, 130, 223, 117, 69, 208, 98, 227, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [170, 56, 84, 90, 107, 98, 200, 174, 163, 248, 73, 55, 34, 199, 141, 145, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [140, 168, 224, 65, 177, 41, 224, 57, 101, 78, 233, 17, 59, 182, 89, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [211, 136, 99, 21, 53, 182, 57, 177, 195, 214, 191, 184, 39, 231, 122, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (51, 13, [144, 132, 172, 152, 179, 195, 233, 236, 96, 157, 36, 43, 138, 36, 95, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [25, 88, 25, 167, 211, 176, 158, 34, 101, 175, 90, 66, 159, 244, 243, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [112, 54, 96, 41, 184, 115, 95, 48, 96, 170, 44, 161, 96, 104, 102, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [242, 87, 218, 140, 132, 185, 191, 32, 35, 181, 118, 98, 7, 220, 22, 185, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [238, 126, 63, 122, 205, 234, 93, 81, 24, 164, 208, 37, 114, 73, 102, 145, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [240, 0, 169, 69, 8, 157, 225, 123, 127, 200, 180, 111, 3, 225, 149, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [152, 251, 208, 81, 117, 20, 98, 52, 49, 232, 84, 220, 196, 108, 100, 247, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (52, 13, [217, 201, 213, 9, 237, 82, 19, 167, 254, 162, 146, 181, 81, 135, 201, 212, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (53, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (53, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (53, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (53, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (54, 5, [51, 139, 187, 68, 31, 207, 124, 196, 71, 37, 81, 18, 10, 181, 156, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (54, 5, [72, 166, 240, 29, 189, 89, 99, 108, 78, 24, 122, 200, 9, 102, 138, 186, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (54, 5, [105, 101, 158, 20, 1, 189, 128, 45, 175, 224, 201, 0, 25, 96, 168, 238, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (54, 5, [147, 149, 95, 158, 179, 67, 126, 188, 223, 202, 246, 128, 144, 190, 234, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (54, 5, [227, 207, 7, 121, 215, 134, 169, 92, 229, 54, 155, 134, 197, 20, 58, 153, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [14, 112, 232, 90, 77, 96, 238, 100, 200, 154, 218, 205, 26, 212, 39, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [58, 57, 180, 205, 150, 201, 206, 221, 208, 245, 221, 253, 210, 242, 41, 141, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [65, 23, 102, 119, 190, 230, 57, 117, 23, 158, 7, 147, 11, 22, 19, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [66, 208, 140, 57, 254, 168, 192, 118, 36, 140, 55, 142, 84, 49, 134, 197, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [115, 215, 166, 186, 63, 39, 211, 129, 98, 127, 132, 175, 102, 74, 202, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [218, 172, 242, 238, 39, 11, 172, 128, 190, 175, 59, 97, 105, 140, 236, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (55, 5, [223, 110, 139, 241, 181, 4, 82, 7, 191, 226, 28, 196, 179, 237, 166, 225, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (56, 10, [63, 193, 226, 89, 55, 133, 193, 173, 245, 210, 73, 101, 155, 40, 188, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (56, 10, [126, 101, 254, 150, 67, 113, 200, 234, 136, 119, 243, 188, 34, 192, 157, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (56, 10, [43, 27, 70, 3, 123, 150, 19, 27, 216, 197, 162, 216, 222, 12, 32, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (56, 10, [123, 136, 112, 248, 246, 244, 132, 117, 93, 98, 137, 184, 235, 24, 6, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])]
+H3 verifier pu [87, 61, 34, 43]
+VIRTUAL_BYTECODE native rejected round high limb: virtual bytecode round: round polynomial sum mismatch
+H3 verifier pu [87, 61, 34, 43]
+VIRTUAL_BYTECODE native rejected OHF terminal: virtual bytecode terminal: final value mismatch
+H3 verifier pu [87, 61, 34, 43]
+VIRTUAL_BYTECODE native rejected ROM terminal high limb: virtual bytecode terminal: final value mismatch
+H3 verifier pu [87, 61, 34, 43]
+VIRTUAL_BYTECODE native rejected last ROM terminal: virtual bytecode terminal: final value mismatch
+H3 verifier pu [87, 61, 34, 43]
+VIRTUAL_BYTECODE matrix premise a_rom=3 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=4 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=8 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE matrix premise a_rom=15 log_q=4 log_m=13 binary_coefficients=true shared_shape=true
+VIRTUAL_BYTECODE native honest proof accepted with Pc/Fetch absent from G; modified consumer proofs rejected
+test c3::tests::virtual_bytecode_native_proof_and_modified_proof_rejection ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.95s
+

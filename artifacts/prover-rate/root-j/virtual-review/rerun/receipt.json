@@ -1,0 +1,112 @@
+{
+  "source": "7e49baa57172d50387283c8dab08c6137976a00e",
+  "worker_branch": "",
+  "hostname": "a461db04007b",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-0.log",
+      "sha256": "fa8ec00eed640c58f1f23268c6da0210b8076fbc0b44809f14f425f70687e157"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "virtual_bytecode",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-1.log",
+      "sha256": "97d017928114b3546d714d8efd6c62e26dbc85c80cdb1d636e503f709d2d5067"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-2.log",
+      "sha256": "e6711b411330ce34c7884d1d196d018007de003768add132e673b6460ce82afa"
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/virtual-review-target-j/release/deps",
+        "--extern",
+        "mfield=/home/agent/workspace/virtual-review-target-j/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/virtual-review-target-j/release/libmhash.rlib",
+        "--extern",
+        "mpoly=/home/agent/workspace/virtual-review-target-j/release/libmpoly.rlib",
+        "/home/agent/workspace/virtual-review-j/artifacts/prover-rate/virtual-j/fresh-point-kernel.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/fresh-point-kernel"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/fresh-point-kernel"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-4.log",
+      "sha256": "3d463bd95f215e2415e72cf10fd8e16743861e5864b8ed88e664a01b7c406081"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/root-j/virtual-review/rerun/binding",
+        "--seed",
+        "0909090909090909090909090909090909090909090909090909090909090909"
+      ],
+      "cwd": "/home/agent/workspace/virtual-review-j",
+      "exit": 0,
+      "log": "command-5.log",
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    }
+  ],
+  "scope": "partial Pc/Fetch consumer repair; Virtual Spartan REQUIRED GAP; security unestablished",
+  "label": "unsafe-baseline diagnostics",
+  "files": {
+    "crates/mprove/src/virtual_bytecode.rs": "0a5271f49b17d86f328a8e2b4a9f005309c18a0bb81ee137aa092bd4752d4fbf",
+    "crates/mprove/src/c3.rs": "0baa48f47dd1d6b540409bed1b2910080aef253568997f1f7b8897e4eb5a1de9",
+    "crates/mprove/src/pcs.rs": "2d8f0467d26447b96528d4436b3a281638271539b240d3c19826a1079e1067d1",
+    "crates/mprove/src/lib.rs": "f251ea4d065ff7ecc834f6a888769b6ec090bf1411b75d1bd76d1010e9326fba",
+    "scripts/check-current-binding.rs": "8982334245d980c0e183787decbd62a4b52f973cf1f85c9b5353b28b18d37028",
+    "artifacts/prover-rate/virtual-j/fresh-point-kernel.rs": "512538a85847007a9bfcc50c34a0e4865c686b2702fde629d81184ff82fb4a33",
+    "artifacts/prover-rate/virtual-j/rerun.py": "da563a787e342d3dab4d5b4669f0a9b470682899a30d587711c45035c1850fde",
+    "target/release/magnetar-preprocess": "0925652535b08219078071bcb7d89ff129c478b1286f0a108eadf071fdb0e806",
+    "target/release/magnetar-prove": "849e3f20afe2f76440e396f50f3dea10b1390d5fc26ece77492d5c6492867c9a",
+    "target/release/magnetar-verify": "1daf10f1d454e0287aada5416449e4708626a947a6e4800131083c2ca67a01bd"
+  },
+  "filter": "only lines with listed prefixes in rerun.py; raw command logs identified by SHA256"
+}

@@ -1,0 +1,3 @@
+FRESH_POINT_KERNEL fresh_evaluation_zero=true original_F256_evaluation_nonzero=true differing_bits=75
+kernel_mask=0000000000000001bda6ad34832d58bf8ecfc8ecaeeef9d4
+scope=one native F128 evaluation cannot discharge the original F256 evaluation of an uncommitted bit table; not a full modified-proof acceptance
