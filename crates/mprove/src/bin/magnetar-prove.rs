@@ -96,14 +96,17 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
     {
         mvm::interp::RunEnd::Halted { cycles, output } => (cycles as u32, output),
         mvm::interp::RunEnd::NotHalted { .. } => {
-            return Err(format!("guest did not halt within --cycles {cycles} retired instructions"));
+            return Err(format!(
+                "guest did not halt within --cycles {cycles} retired instructions"
+            ));
         }
     };
     match mprove::engine::Scheme::active() {
         mprove::engine::Scheme::Audit => {
             // The legacy library takes a power-of-two trace floor. Keep
             // that internal shape separate from the public ISA ceiling.
-            let trace_budget = retired.checked_next_power_of_two()
+            let trace_budget = retired
+                .checked_next_power_of_two()
                 .ok_or("retired count exceeds the supported trace length")?;
             let out = mprove::audit::prove(&prog, &seed, trace_budget)?;
             // The prover re-verifies its own proof before emitting it: never ship an
@@ -112,7 +115,8 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
                 .map_err(|e| format!("internal: self-check failed: {e}"))?;
             let (_, _, proved_retired) = mprove::wire::ProofReader::new(&out.proof)
                 .map_err(|e| format!("internal: proof header: {e}"))?;
-            if proved_retired > cycles || proved_retired != retired
+            if proved_retired > cycles
+                || proved_retired != retired
                 || out.public.output_hex != mprove::audit::hex(&expected_output)
             {
                 return Err("internal: proof disagrees with bounded ISA preflight".into());

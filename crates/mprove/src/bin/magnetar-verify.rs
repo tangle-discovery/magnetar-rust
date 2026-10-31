@@ -67,7 +67,9 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     // N bounds retired ISA instructions, not virtual cycles or padding T.
     let check_bound = || {
         if retired > cycles {
-            Err(format!("authenticated retired count {retired} exceeds --cycles {cycles}"))
+            Err(format!(
+                "authenticated retired count {retired} exceeds --cycles {cycles}"
+            ))
         } else {
             Ok(())
         }
@@ -77,7 +79,9 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
             // The legacy library's floor parameter is internal. Verify at
             // the proof's own shape, then apply the authenticated ISA bound.
             if log2_t > 31 {
-                return Err(format!("proof trace length 2^{log2_t} out of supported range"));
+                return Err(format!(
+                    "proof trace length 2^{log2_t} out of supported range"
+                ));
             }
             mprove::audit::verify(&vk.to_bytes(), 1u32 << log2_t, &proof_bytes, &public)?;
             check_bound()
