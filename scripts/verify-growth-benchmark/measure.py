@@ -310,16 +310,20 @@ def report(rows):
         selected = {r.get("point"): r for r in rows if str(r.get("arm")) == name}
         if len(selected) != sum(str(r.get("arm")) == name for r in rows):
             issues.append(name + ": duplicate endpoint")
-        if 12 not in selected or 20 not in selected:
-            issues.append(name + ": missing endpoint")
         if not any(i.startswith(name + ":") for i in issues):
-            lo, hi = selected[12], selected[20]
-            results[name] = {scope: statistics.median(hi[scope]) / statistics.median(lo[scope]) for scope in ["cold_ms", "warm_ms"]}
-            results[name]["within_8x"] = all(x <= 8 for x in results[name].values())
-            if 14 in selected:
+            results[name] = {}
+            if 12 in selected and 20 in selected:
+                lo, hi = selected[12], selected[20]
+                results[name] = {scope: statistics.median(hi[scope]) / statistics.median(lo[scope]) for scope in ["cold_ms", "warm_ms"]}
+                results[name]["within_8x"] = all(x <= 8 for x in results[name].values())
+            else:
+                results[name]["verify_growth"] = "UNKNOWN missing 2^12 or 2^20 endpoint"
+            if 12 in selected and 14 in selected:
                 ratio = selected[14]["proof_bytes"] / selected[12]["proof_bytes"]
                 results[name]["proof_4x_bytes_ratio"] = ratio
                 results[name]["proof_within_2x"] = ratio <= 2
+        if 12 not in selected or 20 not in selected:
+            issues.append(name + ": missing endpoint")
     return {"validity": "UNKNOWN" if issues else "COMPLETE_LOCAL_MEASUREMENT", "issues": issues, "arms": results,
             "official_acceptance": "UNKNOWN", "proof_4x_size_gate": "UNKNOWN unless independently measured e14", "soundness": "UNKNOWN pending independent audit"}
 
@@ -336,7 +340,9 @@ def calibrate():
              "zero_timing": [dict(base, cold_ms=[0, 0, 0]), hi], "false_retired": [dict(base, retired=5), hi]}
     for label, rows in cases.items():
         assert report(rows)["validity"] == "UNKNOWN", label
-    print("CALIBRATION PASS: known complete fixture accepted; 9 missing/NaN/failed/early-exit degradations UNKNOWN")
+    size_only = report([base, dict(base, point=14, proof_log2_t=14, retired=11727, proof_bytes=150)])
+    assert size_only["validity"] == "UNKNOWN" and size_only["arms"]["canary"]["proof_within_2x"] is True
+    print("CALIBRATION PASS: known complete fixture accepted; 9 missing/NaN/failed/early-exit degradations UNKNOWN; partial size result cannot pass growth")
 
 
 def main():
