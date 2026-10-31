@@ -256,6 +256,21 @@ mod tests {
     }
 
     #[test]
+    fn trace_helper_honors_native_nonpower_and_active_budgets() {
+        let prog = load_fibonacci();
+        let exp = mvm::virt::expand(&prog).unwrap();
+        for budget in [1, 3, 7, 107, 108, 109, 4097] {
+            let native = mvm::interp::run(&prog, [0;32], budget).unwrap();
+            let (records, output) = run_guest_with_end(&prog,&exp,[0;32],budget).unwrap();
+            assert_eq!(records.last().unwrap().retired as u64,native.cycles());
+            assert_eq!(output,native.output());
+            assert!(records.len().is_power_of_two());
+        }
+        assert!(run_guest(&prog,&exp,[0;32],0).is_err());
+        assert!(run_guest(&prog,&exp,[0;32],(1<<24)+1).is_err());
+    }
+
+    #[test]
     fn real_guest_micro_pipeline_smoke() {
         let prog = load_fibonacci();
         let exp = mvm::virt::expand(&prog).unwrap();
