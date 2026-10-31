@@ -1,0 +1,11 @@
+REJECTED missing cpu_s
+REJECTED NaN cpu_s
+REJECTED missing elapsed_s
+REJECTED NaN elapsed_s
+REJECTED missing rss_kib_lifetime_peak
+REJECTED NaN rss_kib_lifetime_peak
+REJECTED truncated stages
+REJECTED missing sample CPU
+REJECTED NaN native timing
+REJECTED truncated JSONL
+CALIBRATION PASS: valid accepted; 10 degraded inputs rejected

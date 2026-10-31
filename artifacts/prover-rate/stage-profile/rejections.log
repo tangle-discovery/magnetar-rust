@@ -1,0 +1,10 @@
+honest ACCEPT
+flip-0 REJECT
+flip-456406 REJECT
+flip-912811 REJECT
+wrong-output REJECT
+wrong-input REJECT
+wrong-program REJECT
+truncated REJECT
+cross-key REJECT
+honest accepted; 8 negative probes rejected

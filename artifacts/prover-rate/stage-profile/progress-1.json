@@ -1,0 +1,18 @@
+{
+  "partial_sample": {
+    "wall_s": 405.2414649630082,
+    "cpu_s": 1758.57,
+    "rss_kib": 2343000,
+    "hwm_kib_cumulative": 2626260,
+    "threads": 17
+  },
+  "commit": "5022c8f",
+  "status": "native full run in progress, no timeout",
+  "clocks": "ram/seq marks reset coarse c3 clock; external primary endpoints define whole stages",
+  "limitations": [
+    "coarse stage RSS is sampled current process RSS, not allocations or lifetime high-water",
+    "brief audit compile and source archive creation overlapped run; no competing prove launched in this sandbox",
+    "host contention and host affinity exclusivity unknown",
+    "single run; no median or warmup claim"
+  ]
+}

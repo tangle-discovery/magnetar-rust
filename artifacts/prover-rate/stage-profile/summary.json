@@ -1,0 +1,93 @@
+{
+  "cli_elapsed_s": 625.4626362969866,
+  "cli_cpu_s": 2705.859327,
+  "rss_kib_lifetime_peak": 6215484,
+  "trace_cycles_per_cli_s": 1676.4806387285262,
+  "retired_instructions_per_cli_s": 1171.3761262185403,
+  "exclusive_wall_coverage_s": 625.4626362969866,
+  "top_proving_intervals": [
+    {
+      "stage": "prove_vs",
+      "elapsed_s": 203.22230917599518,
+      "native_elapsed_s": 203.222,
+      "cpu_s": 1032.19,
+      "rss_kib": 750684,
+      "threads": 9,
+      "boundary_after_rss_release": false,
+      "samples": 9495
+    },
+    {
+      "stage": "tape",
+      "elapsed_s": 148.91186812799424,
+      "native_elapsed_s": 0.542,
+      "cpu_s": 659.4299999999998,
+      "rss_kib": 3397456,
+      "threads": 17,
+      "boundary_after_rss_release": false,
+      "samples": 6999
+    },
+    {
+      "stage": "shout",
+      "elapsed_s": 47.5379941840074,
+      "native_elapsed_s": 47.538,
+      "cpu_s": 268.48000000000025,
+      "rss_kib": 2671056,
+      "threads": 17,
+      "boundary_after_rss_release": false,
+      "samples": 2252
+    },
+    {
+      "stage": "pcs:batch",
+      "elapsed_s": 38.590669429017,
+      "native_elapsed_s": 38.591,
+      "cpu_s": 131.94000000000005,
+      "rss_kib": 3108200,
+      "threads": 17,
+      "boundary_after_rss_release": false,
+      "samples": 1889
+    },
+    {
+      "stage": "twist_ram",
+      "elapsed_s": 37.87933867701213,
+      "native_elapsed_s": 0.216,
+      "cpu_s": 104.92000000000007,
+      "rss_kib": 1244096,
+      "threads": 9,
+      "boundary_after_rss_release": false,
+      "samples": 1809
+    },
+    {
+      "stage": "pcs:commit",
+      "elapsed_s": 32.88863995100837,
+      "native_elapsed_s": 32.889,
+      "cpu_s": 229.30000000000018,
+      "rss_kib": 6216264,
+      "threads": 25,
+      "boundary_after_rss_release": false,
+      "samples": 1405
+    },
+    {
+      "stage": "twist_regs",
+      "elapsed_s": 22.008809981984086,
+      "native_elapsed_s": 0.122,
+      "cpu_s": 44.77999999999997,
+      "rss_kib": 1119092,
+      "threads": 9,
+      "boundary_after_rss_release": false,
+      "samples": 1085
+    },
+    {
+      "stage": "pcs:build_g",
+      "elapsed_s": 20.990212580014486,
+      "native_elapsed_s": 20.991,
+      "cpu_s": 20.980000000000018,
+      "rss_kib": 2602116,
+      "threads": 9,
+      "boundary_after_rss_release": false,
+      "samples": 1030
+    }
+  ],
+  "native_exact_stage_cpu_s": "UNKNOWN: external CPU endpoint samples only",
+  "true_stage_continuous_peak_rss": "UNKNOWN: 20ms samples plus boundary observations; wait4 reports a separate lifetime peak counter",
+  "paper_scope_comparison": "single i9-9900K Tangle run; different CPU/field/guest fill; not median after warmup; no speedup claim"
+}

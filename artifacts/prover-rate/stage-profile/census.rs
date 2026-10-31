@@ -25,5 +25,10 @@ fn main() {
     for (name, simd) in [("bin", &dual.bin), ("fld", &dual.fld)] {
         println!("relation={} q={} m={} w_vars={} A_nnz={} B_nnz={} C_nnz={}", name, 1usize << simd.log_q, simd.base.m(), simd.base.w_vars, simd.base.a.entries.len(), simd.base.b.entries.len(), simd.base.c.entries.len());
     }
+    let log_l2 = output.len().max(2).next_power_of_two().trailing_zeros();
+    let extra = mprove::c3::stage_extra_lens(t.trailing_zeros(), log_l2, exp.a_rom);
+    let (ml, codes, l) = mprove::pcs::mosaic_layout_for(exp.a_rom, t.trailing_zeros(), &extra).unwrap();
+    println!("mosaic_log_bits={} packed_log_elements={} components={} codes={:?} extra_lens={:?}", l, l-7, ml.n_components(), codes, extra);
+    println!("ligerito_params={:?}", mpcs::params::params_for_log_len((l-7) as u32));
     println!("output={}", output.iter().map(|b| format!("{b:02x}")).collect::<String>());
 }

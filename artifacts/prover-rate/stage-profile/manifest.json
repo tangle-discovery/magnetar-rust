@@ -1,0 +1,57 @@
+{
+  "files": {
+    "proof.bin": {
+      "sha256": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+      "bytes": 912812
+    },
+    "vk.bin": {
+      "sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "bytes": 155
+    },
+    "public.json": {
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+      "bytes": 187
+    },
+    "fibonacci-scale.e20.elf": {
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "bytes": 4228
+    },
+    "seed.bin": {
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "bytes": 32
+    },
+    "buildable-source.tar.gz": {
+      "sha256": "cc74ff9886f92174b5fcf371ac90d572eba7d56521a84de4bfe4a22b0693a272",
+      "bytes": 2338636
+    },
+    "census": {
+      "sha256": "99121a1c21dac6f7f81ad1a146e2439f34078e5ae6a63bea9e0921c8fc68cfb0",
+      "bytes": 4061472
+    },
+    "census-v2": {
+      "sha256": "d50563deee5f9a0d3e240580645ceeaff28fef4e06666eea8d58b664c3b032ce",
+      "bytes": 4098280
+    },
+    "frozen-bin/magnetar-prove": {
+      "sha256": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+      "bytes": 3588016
+    },
+    "frozen-bin/magnetar-verify": {
+      "sha256": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+      "bytes": 1859264
+    },
+    "frozen-bin/magnetar-preprocess": {
+      "sha256": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161",
+      "bytes": 1362584
+    },
+    "frozen-bin/rvrun": {
+      "sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+      "bytes": 485632
+    }
+  },
+  "end_cgroup": {
+    "/sys/fs/cgroup/cpu.stat": "usage_usec 3086193201\nuser_usec 3003583529\nsystem_usec 82609672\ncore_sched.force_idle_usec 0\nnr_periods 10487\nnr_throttled 677\nthrottled_usec 57981719\nnr_bursts 0\nburst_usec 0\n",
+    "/sys/fs/cgroup/memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "/sys/fs/cgroup/memory.current": "2151047168\n"
+  }
+}
