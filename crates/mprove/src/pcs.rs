@@ -34,6 +34,23 @@ use mpcs::ringswitch::{
 };
 use mpoly::PolyId;
 
+/// Commitment selection is explicit at every geometry/codec boundary.
+/// VirtualBytecode is a partial repair: Pc and Fetch have consuming reductions;
+/// the other inherited virtual-segment gaps remain open.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WitnessCommitments { Full, VirtualBytecode }
+
+impl WitnessCommitments {
+    fn includes(self, code: u32) -> bool {
+        self == Self::Full || !crate::virtual_bytecode::owns(code)
+    }
+}
+
+fn committed_subcubes(a_rom: u32, log_t: u32, policy: WitnessCommitments) -> Vec<marith::layout::Subcube> {
+    marith::layout::Layout::new(a_rom, 30, log_t).seg_subcubes().into_iter()
+        .filter(|sc| policy.includes(sc.id.unwrap().code())).collect()
+}
+
 /// The deterministic mosaic layout for (a_rom, log_t, log_l2?): one
 /// component per REAL marith segment subcube (log_len = log_q + subcube
 /// log_len; registry v2: pinned segments are one alloc-wide subcube,
@@ -46,9 +63,18 @@ pub fn mosaic_layout_for(
     log_t: u32,
     extra: &[(u32, usize)], // (component code, log_len) after segments
 ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
+    mosaic_layout_for_policy(a_rom, log_t, extra, WitnessCommitments::Full)
+}
+
+pub fn mosaic_layout_for_policy(
+    a_rom: u32,
+    log_t: u32,
+    extra: &[(u32, usize)], // (component code, log_len) after segments
+    policy: WitnessCommitments,
+) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let base_l = log_t as usize + layout.log_total_cols() as usize;
-    let scs = layout.seg_subcubes();
+    let scs = committed_subcubes(a_rom, log_t, policy);
     let mut comp_lens: Vec<usize> = scs
         .iter()
         .map(|sc| log_t as usize + sc.log_len as usize)
@@ -83,13 +109,9 @@ pub fn mosaic_layout_for(
 
 /// Segment-component table log-lens (log_t + subcube log_len), registry
 /// order — the verifier-side counterpart of g_components' lengths.
-fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
-    layout
-        .seg_subcubes()
-        .iter()
-        .map(|sc| log_t as usize + sc.log_len as usize)
-        .collect()
+fn seg_comp_lens(a_rom: u32, log_t: u32, policy: WitnessCommitments) -> Vec<usize> {
+    committed_subcubes(a_rom, log_t, policy).iter()
+        .map(|sc| log_t as usize + sc.log_len as usize).collect()
 }
 
 /// A mosaic `extra` table's bytes. [w3-ohf] Usually a materialized byte
@@ -138,8 +160,19 @@ pub fn build_g_direct(
     w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
+    extra: Vec<(u32, ExtraTab)>,
+    ml: &mpcs::mosaic::MosaicLayout,
+) -> Result<(Vec<K>, Vec<u32>), String> {
+    build_g_direct_policy(w_bits, a_rom, log_t, extra, ml, WitnessCommitments::Full)
+}
+
+pub fn build_g_direct_policy(
+    w_bits: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
     mut extra: Vec<(u32, ExtraTab)>,
     ml: &mpcs::mosaic::MosaicLayout,
+    policy: WitnessCommitments,
 ) -> Result<(Vec<K>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
@@ -151,7 +184,7 @@ pub fn build_g_direct(
     }
     let l = ml.l();
     assert!(l >= 7, "packed G needs at least one K word");
-    let scs = layout.seg_subcubes();
+    let scs = committed_subcubes(a_rom, log_t, policy);
     if ml.n_components() != scs.len() + extra.len() {
         return Err(format!(
             "mosaic has {} components for {} subcubes + {} extras",
@@ -423,13 +456,23 @@ pub fn prepare_pcs(
     log_t: u32,
     extra: Vec<(u32, ExtraTab)>,
 ) -> Result<PreparedPcs, String> {
+    prepare_pcs_policy(w_bits, a_rom, log_t, extra, WitnessCommitments::Full)
+}
+
+pub fn prepare_pcs_policy(
+    w_bits: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
+    extra: Vec<(u32, ExtraTab)>,
+    policy: WitnessCommitments,
+) -> Result<PreparedPcs, String> {
     let lens: Vec<(u32, usize)> = extra.iter().map(|(c, b)| (*c, b.log_len())).collect();
-    let (ml, codes2, l) = mosaic_layout_for(a_rom, log_t, &lens)?;
+    let (ml, codes2, l) = mosaic_layout_for_policy(a_rom, log_t, &lens, policy)?;
     // [scale-memory] g IS the packed committed table (128 bits/K — the old
     // byte-per-bit table was 8x this): the commit input, the batch's and
     // ringswitch's read source, and the Ligerito prover's `t` — one
     // allocation end to end instead of byte-table + p_g + chop copies.
-    let (g, codes) = build_g_direct(w_bits, a_rom, log_t, extra, &ml)?;
+    let (g, codes) = build_g_direct_policy(w_bits, a_rom, log_t, extra, &ml, policy)?;
     let comp_lens: Vec<usize> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     if codes != codes2 {
         return Err("mosaic component order mismatch".into());
@@ -817,9 +860,22 @@ pub fn verify_pcs_after_commit(
     proof: &PcsProof,
     ts: &mut Transcript,
 ) -> Result<(), String> {
-    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+    verify_pcs_after_commit_policy(a_rom, log_t, extra, vs_claims, stage_claims, proof, ts, WitnessCommitments::Full)
+}
+
+pub fn verify_pcs_after_commit_policy(
+    a_rom: u32,
+    log_t: u32,
+    extra: &[(u32, usize)],
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    proof: &PcsProof,
+    ts: &mut Transcript,
+    policy: WitnessCommitments,
+) -> Result<(), String> {
+    let (ml, codes, l) = mosaic_layout_for_policy(a_rom, log_t, extra, policy)?;
     mpcs::prof::mark("vpcs:layout");
-    let mut comp_lens = seg_comp_lens(a_rom, log_t);
+    let mut comp_lens = seg_comp_lens(a_rom, log_t, policy);
     comp_lens.extend(extra.iter().map(|(_, len)| *len));
     debug_assert_eq!(codes.len(), comp_lens.len());
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
@@ -881,7 +937,11 @@ pub fn verify_pcs_after_commit(
 // ---- SECTION_MOSAIC codec ----
 
 pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, usize)]) -> Vec<u8> {
-    let (_, _, l) = mosaic_layout_for(a_rom, log_t, extra).expect("layout known at encode time");
+    pcs_proof_to_bytes_policy(p, log_t, a_rom, extra, WitnessCommitments::Full)
+}
+
+pub fn pcs_proof_to_bytes_policy(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, usize)], policy: WitnessCommitments) -> Vec<u8> {
+    let (_, _, l) = mosaic_layout_for_policy(a_rom, log_t, extra, policy).expect("layout known at encode time");
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let mut b = Vec::new();
     b.extend_from_slice(&p.cm_g);
@@ -906,14 +966,24 @@ pub fn pcs_proof_from_bytes(
     a_rom: u32,
     extra: &[(u32, usize)],
 ) -> Result<PcsProof, String> {
-    let (_, _, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+    pcs_proof_from_bytes_policy(bytes, log_t, a_rom, extra, WitnessCommitments::Full)
+}
+
+pub fn pcs_proof_from_bytes_policy(
+    bytes: &[u8],
+    log_t: u32,
+    a_rom: u32,
+    extra: &[(u32, usize)],
+    policy: WitnessCommitments,
+) -> Result<PcsProof, String> {
+    let (_, _, l) = mosaic_layout_for_policy(a_rom, log_t, extra, policy)?;
     let params = params_for_log_len((l - PACK_VARS) as u32);
     let mut sr = SectionReader::new(bytes);
     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
         sr.take(n).map(<[u8]>::to_vec).map_err(|e| e.to_string())
     };
     let cm_g: [u8; 32] = take(&mut sr, 32)?.try_into().unwrap();
-    let ml = mosaic_layout_for(a_rom, log_t, extra)?.0;
+    let ml = mosaic_layout_for_policy(a_rom, log_t, extra, policy)?.0;
     let nr = ml.l();
     let r_g = sr.fields256(nr).map_err(|e| e.to_string())?;
     let v_g = sr.field256().map_err(|e| e.to_string())?;
