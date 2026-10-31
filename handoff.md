@@ -25,7 +25,7 @@ The active construction joins the dual SIMD R1CS and Virtual Spartan, BinaryTwis
 
 The verifier receives only a compact key, public instance and proof. It never receives the program. The intended succinct construction uses one Mosaic witness commitment and one evaluation argument, with ROM and initial-memory commitments in the key. Current virtual-segment handling still needs the paper's uncommitted consumer discharge. Committing those segments does not establish that required reduction.
 
-The CLI also still permits adaptive extension beyond a requested execution budget, and positive verifier cycle counts are insufficiently enforced. Those are open semantic defects. The verify-growth team owns strict budget repair and the separate guest-cost conflict; the commission's ceiling remains fixed.
+The exact requested instruction ceiling is now enforced and bound into the proof. An independent native truth table checks under-budget rejection, exact-boundary acceptance and changed-request rejection; the merged native controls also pass. This repair adds [eight proof bytes](artifacts/root-j/budget-byte-account/receipt.json). The existing Keccak and SHA-256 Merkle-path guests still exceed the prescribed 4,096-instruction check budget on known inputs. Their implementations need improvement; the instruction ceiling remains fixed.
 
 ## Security and dependencies
 
@@ -33,7 +33,7 @@ Actual PCS parameters are [149 queries at rate 1/8](magnetar.json). Exact intege
 
 Open obligations include actual field/point/weight/codec lifts, Virtual Spartan consumer discharge, BinaryShout's complete exact-one refinement, and a concrete Fiat–Shamir theorem with all losses and its adversary regime. Per-round parameter arithmetic supplies no complete security certificate. SHA-256 remains the standard digest across transcripts and Merkle commitments; no trusted setup, curve, lattice or algebraic digest is introduced.
 
-The [library ledger](docs/library-choices.md) preserves licences, vendored RustCrypto SHA-256 and Rayon choices, measured field alternatives and basis compatibility. Hardware execution on aarch64 remains unmeasured. Inherited QEMU evidence is retained; fresh real-EVM and second-zkVM references remain required.
+The [library ledger](docs/library-choices.md) preserves licences, vendored RustCrypto SHA-256 and Rayon choices, measured field alternatives and basis compatibility. Hardware execution on aarch64 remains unmeasured. Inherited QEMU evidence is retained. Fresh independent references now include [72 output cases with Geth](docs/reference-evm-j.md) and [105 output and instruction-count cases with Jolt](docs/reference-jolt-j.md). Their explicit ABI adapters and exact source/input receipts are retained for external review; they supply execution comparisons rather than proof-security certificates.
 
 ## Measurements and next decision
 

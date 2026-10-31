@@ -1,0 +1,2543 @@
+{
+  "utc": "2026-10-31T23:10:00.590099+00:00",
+  "jolt_source": "7a052796e37311205cfc0add809bc012c44baa02",
+  "magnetar_source": "bfe2588c083f193b00674b6f27de7903a187f5af",
+  "seeds": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+    "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+    "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667"
+  ],
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=108\n",
+      "native_stderr": "cycles: 108\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c0f572e1feffffff",
+      "native_output": "c0f572e1feffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=263\n",
+      "native_stderr": "cycles: 263\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c04d91d4175b9ee1",
+      "native_output": "c04d91d4175b9ee1",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=108\n",
+      "native_stderr": "cycles: 108\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "b83cd533525b646d",
+      "native_output": "b83cd533525b646d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=263\n",
+      "native_stderr": "cycles: 263\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0d4ed04625c85178",
+      "native_output": "0d4ed04625c85178",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=258\n",
+      "native_stderr": "cycles: 258\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "361e8564a78a180e",
+      "native_output": "361e8564a78a180e",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=158\n",
+      "native_stderr": "cycles: 158\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "d1e1f2d7d0f19c39",
+      "native_output": "d1e1f2d7d0f19c39",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=188\n",
+      "native_stderr": "cycles: 188\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1000000000000000",
+      "native_output": "1000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "2e00000000000000",
+      "native_output": "2e00000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "18090a0b0c0d0e0f",
+      "native_output": "18090a0b0c0d0e0f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "4616151413121110",
+      "native_output": "4616151413121110",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "961a3ef74e535729",
+      "native_output": "961a3ef74e535729",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c402de960948d584",
+      "native_output": "c402de960948d584",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "b38bae3bf9bd9cf5",
+      "native_output": "b38bae3bf9bd9cf5",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "native_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "native_output": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "native_output": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "native_output": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "native_output": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=325\n",
+      "native_stderr": "cycles: 325\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=241\n",
+      "native_stderr": "cycles: 241\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=157\n",
+      "native_stderr": "cycles: 157\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=181\n",
+      "native_stderr": "cycles: 181\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=65\n",
+      "native_stderr": "cycles: 65\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0200000000000000",
+      "native_output": "0200000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=64\n",
+      "native_stderr": "cycles: 64\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000",
+      "native_output": "0100000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=64\n",
+      "native_stderr": "cycles: 64\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "native_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "07060504030201000f0e0d0c0b0a090817161514131211101f1e1d1c1b1a1918",
+      "native_output": "07060504030201000f0e0d0c0b0a090817161514131211101f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e53572935ae10309dda683ae356339b9acbb758",
+      "native_output": "fea5258e00401c00681a3ef74e53572935ae10309dda683ae356339b9acbb758",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "aca600b2715f810d0ada718bac733b53aa02de960948d584026afd4e452e7d85",
+      "native_output": "aca600b2715f810d0ada718bac733b53aa02de960948d584026afd4e452e7d85",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "62c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5",
+      "native_output": "62c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213",
+      "native_output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c",
+      "native_output": "1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00fea5258e00401c00fea5258e681a3ef74e535729e356339b",
+      "native_output": "fea5258e00401c00fea5258e00401c00fea5258e681a3ef74e535729e356339b",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b530ada718bac733b530ada718baa02de960948d584aca600b2",
+      "native_output": "0ada718bac733b530ada718bac733b530ada718baa02de960948d584aca600b2",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde1451734e670c4dde1451734e670c4dde1938bae3bf9bd9cf562c28420",
+      "native_output": "70c4dde1451734e670c4dde1451734e670c4dde1938bae3bf9bd9cf562c28420",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=134\n",
+      "native_stderr": "cycles: 134\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "native_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00",
+      "native_output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a190017161514131211000f0e0d0c0b0a09000706050403020100",
+      "native_output": "1f1e1d1c1b1a190017161514131211000f0e0d0c0b0a09000706050403020100",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=620\n",
+      "native_stderr": "cycles: 620\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e535700e356339b9acbb70035ae10309dda6800",
+      "native_output": "fea5258e00401c00681a3ef74e535700e356339b9acbb70035ae10309dda6800",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b00aa02de960948d500aca600b2715f8100026afd4e452e7d00",
+      "native_output": "0ada718bac733b00aa02de960948d500aca600b2715f8100026afd4e452e7d00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde145173400938bae3bf9bd9c0062c28420ccd1d2007ffea7ddd0d2a600",
+      "native_output": "70c4dde145173400938bae3bf9bd9c0062c28420ccd1d2007ffea7ddd0d2a600",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "native_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "native_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "native_output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+      "native_output": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f12c4884827b36888f47f01263ea9a4c5399ee8761f18ec99b44889cb565e17",
+      "native_output": "1f12c4884827b36888f47f01263ea9a4c5399ee8761f18ec99b44889cb565e17",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "041b8cdd2eb28ef967d26e8ec48d6230ba3c627f79e591a8a89bf8ce4e2e5932",
+      "native_output": "041b8cdd2eb28ef967d26e8ec48d6230ba3c627f79e591a8a89bf8ce4e2e5932",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "af5b4c0a1c536c11132b6726401175eb5cb1c705042a9ed29814fb2f2820bd7f",
+      "native_output": "af5b4c0a1c536c11132b6726401175eb5cb1c705042a9ed29814fb2f2820bd7f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "native_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "native_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "native_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+      "native_output": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "bf4bf5406652b3ca6f0040ee675dab09f0373e0f718dd0a8919730bb5d688731c752a55c17594b27a91c6d4bb0f8df1c522389ba2290046a86ed743bc7838c7c3c4f464712f6c4dc90e4359eb1645fcc0c9828fb3506b1561511e27a68a99504a2fc85497e1f82a0bb0de669ac7ddaf8686dc999d87f71b102e1a570a2922d03db547d9a674efa631339f3f50b259f1c3b18511d0b289c6d328b5a43e3c4c028245c99461a60425fbfa70b557dfad047f68950968e0eba05ca41a56bfe65147695439366601b3293",
+      "native_output": "bf4bf5406652b3ca6f0040ee675dab09f0373e0f718dd0a8919730bb5d688731c752a55c17594b27a91c6d4bb0f8df1c522389ba2290046a86ed743bc7838c7c3c4f464712f6c4dc90e4359eb1645fcc0c9828fb3506b1561511e27a68a99504a2fc85497e1f82a0bb0de669ac7ddaf8686dc999d87f71b102e1a570a2922d03db547d9a674efa631339f3f50b259f1c3b18511d0b289c6d328b5a43e3c4c028245c99461a60425fbfa70b557dfad047f68950968e0eba05ca41a56bfe65147695439366601b3293",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "53446a119c291312c61abad6f27d86c562824ddc7628dc9fc837c525f9c41012af2b7377c70535b67cdd365b3119e7f768c9696123e5fe749d2850013118a4d1de64cc007df9de1a3d69ac883309e29121eea6721b6dc8cffda3c04885d0f653f111187b8a61c7f898fcf0fd5c7e3b451595fbbe22a6f0b49fe43dbee933b5b7e09a90da92f067e22fd549bff75b767344dabea96e920bca12be5bdd30140226efe5643832795e9d8cd31e35dfcfa0f835764072f16ac50380271f281880b1378788200bb2d470b7",
+      "native_output": "53446a119c291312c61abad6f27d86c562824ddc7628dc9fc837c525f9c41012af2b7377c70535b67cdd365b3119e7f768c9696123e5fe749d2850013118a4d1de64cc007df9de1a3d69ac883309e29121eea6721b6dc8cffda3c04885d0f653f111187b8a61c7f898fcf0fd5c7e3b451595fbbe22a6f0b49fe43dbee933b5b7e09a90da92f067e22fd549bff75b767344dabea96e920bca12be5bdd30140226efe5643832795e9d8cd31e35dfcfa0f835764072f16ac50380271f281880b1378788200bb2d470b7",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "7b68d50ea735cbc1aa7b98ffe52a37d81b8c8df27a8b7b35d92086b4380ba1f69587e38c1908e1070b62d8fef11b8d31f9b32911995a088b62951de7fc204b050a5333ddfcc53afb41b9ab2369776b9e97d168de0c7a2d439259e595f58d7fa4cf7d9dc3c46343f40c3681ac2046a622295ddc874dbfac0e196de74dc6f9b2a01eaf86725d6f84b8e5f875083bdbbda87f438fbc88aebe42af463260a6119b83e4b1facd283a2b577bb4d1e77e6a17e65822acd318238d53867e07887fac29603f59df78b31e3e37",
+      "native_output": "7b68d50ea735cbc1aa7b98ffe52a37d81b8c8df27a8b7b35d92086b4380ba1f69587e38c1908e1070b62d8fef11b8d31f9b32911995a088b62951de7fc204b050a5333ddfcc53afb41b9ab2369776b9e97d168de0c7a2d439259e595f58d7fa4cf7d9dc3c46343f40c3681ac2046a622295ddc874dbfac0e196de74dc6f9b2a01eaf86725d6f84b8e5f875083bdbbda87f438fbc88aebe42af463260a6119b83e4b1facd283a2b577bb4d1e77e6a17e65822acd318238d53867e07887fac29603f59df78b31e3e37",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "native_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "native_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32653\n",
+      "native_stderr": "cycles: 32653\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "native_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+      "native_output": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32653\n",
+      "native_stderr": "cycles: 32653\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "35ac297a0ba94bd9d5daa3e4af023e5cd2728e2778c4fbed3bffb7680143783e",
+      "native_output": "35ac297a0ba94bd9d5daa3e4af023e5cd2728e2778c4fbed3bffb7680143783e",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "222ca14f2360a0523f40a4b9d882b188fc7ed8e9efb6d52856570f17a82063c4",
+      "native_output": "222ca14f2360a0523f40a4b9d882b188fc7ed8e9efb6d52856570f17a82063c4",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "9ca10d5a5a9421817dd7f4e45b5ee65ce7bfd8e3954b10ee698f4d61d7d22fc3",
+      "native_output": "9ca10d5a5a9421817dd7f4e45b5ee65ce7bfd8e3954b10ee698f4d61d7d22fc3",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=105\n",
+      "native_stderr": "cycles: 105\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=71\n",
+      "native_stderr": "cycles: 71\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=68\n",
+      "native_stderr": "cycles: 68\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "native_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=68\n",
+      "native_stderr": "cycles: 68\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=144\n",
+      "native_stderr": "cycles: 144\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=97\n",
+      "native_stderr": "cycles: 97\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=137\n",
+      "native_stderr": "cycles: 137\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191807060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191807060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=93\n",
+      "native_stderr": "cycles: 93\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f9373295257dd94020fb1e1c8f7145e6365b3c5697418694e133b297b3cf5a34b78602f",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f9373295257dd94020fb1e1c8f7145e6365b3c5697418694e133b297b3cf5a34b78602f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=137\n",
+      "native_stderr": "cycles: 137\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000000ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85aa02de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b53026afd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "native_output": "00000000000000000ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85aa02de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b53026afd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=114\n",
+      "native_stderr": "cycles: 114\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e67ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e67ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=93\n",
+      "native_stderr": "cycles: 93\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=584\n",
+      "native_stderr": "cycles: 584\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=416\n",
+      "native_stderr": "cycles: 416\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "native_output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff00000000000000191e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010019161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918110e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312111009060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "native_output": "ff00000000000000191e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010019161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918110e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312111009060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff000000000000008ea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a811a3ef74e535729e356339b9acbb75835ae10309dda683afea5258e00401c008757339b9acbb75835ae10309dda683afea5258e00401c00681a3ef74e535729e8ad10309dda683afea5258e00401c00681a3ef74e535729e356339b9acbb758",
+      "native_output": "ff000000000000008ea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a811a3ef74e535729e356339b9acbb75835ae10309dda683afea5258e00401c008757339b9acbb75835ae10309dda683afea5258e00401c00681a3ef74e535729e8ad10309dda683afea5258e00401c00681a3ef74e535729e356339b9acbb758",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff0000000000000032da718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d851302de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b534da700b2715f810d026afd4e452e7d850ada718bac733b53aa02de960948d584d069fd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "native_output": "ff0000000000000032da718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d851302de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b534da700b2715f810d026afd4e452e7d850ada718bac733b53aa02de960948d584d069fd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff0000000000000082c5dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a6676d8bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e62cc28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5c9fda7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "native_output": "ff0000000000000082c5dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a6676d8bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e62cc28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5c9fda7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2500\n",
+      "native_stderr": "cycles: 2500\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2500\n",
+      "native_stderr": "cycles: 2500\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=1000\n",
+      "native_stderr": "cycles: 1000\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "native_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=1000\n",
+      "native_stderr": "cycles: 1000\n"
+    }
+  ],
+  "hashes": {
+    "reference_executable": "532bd81f004a338993f175421cdfafbf85e5bda28acb5d4aca6a1070749698b6",
+    "native_executable": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "adapter": "2bf0c719895df2aacc9c76fa3d1c26129aa7b72bdafc56cef7ef85918bfd6233",
+    "patch": "3cabc6500347c6950def03a8d5a8abc55bf8a147887df58e04f7713ccf3cb9c5"
+  },
+  "scope": "Outputs only, same delivered RV64I ELFs and inputs; Jolt tracer execution with commission memory/ECALL ABI adapter, not a Jolt proof or same proof construction. ISA operations are upstream Jolt unchanged."
+}

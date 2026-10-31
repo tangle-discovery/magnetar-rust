@@ -1,0 +1,2989 @@
+{
+  "utc": "2026-10-31T23:11:58.079095+00:00",
+  "host": "e1bc9474d1d0",
+  "jolt_source": "7a052796e37311205cfc0add809bc012c44baa02",
+  "magnetar_source": "bfe2588c083f193b00674b6f27de7903a187f5af",
+  "seeds": [
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+    "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+    "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667"
+  ],
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=108\n",
+      "native_stderr": "cycles: 108\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c0f572e1feffffff",
+      "native_output": "c0f572e1feffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=263\n",
+      "native_stderr": "cycles: 263\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c04d91d4175b9ee1",
+      "native_output": "c04d91d4175b9ee1",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=108\n",
+      "native_stderr": "cycles: 108\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "b83cd533525b646d",
+      "native_output": "b83cd533525b646d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=263\n",
+      "native_stderr": "cycles: 263\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0d4ed04625c85178",
+      "native_output": "0d4ed04625c85178",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=258\n",
+      "native_stderr": "cycles: 258\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "361e8564a78a180e",
+      "native_output": "361e8564a78a180e",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=158\n",
+      "native_stderr": "cycles: 158\n"
+    },
+    {
+      "guest": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "d1e1f2d7d0f19c39",
+      "native_output": "d1e1f2d7d0f19c39",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=188\n",
+      "native_stderr": "cycles: 188\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1000000000000000",
+      "native_output": "1000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "2e00000000000000",
+      "native_output": "2e00000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "18090a0b0c0d0e0f",
+      "native_output": "18090a0b0c0d0e0f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "4616151413121110",
+      "native_output": "4616151413121110",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "961a3ef74e535729",
+      "native_output": "961a3ef74e535729",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c402de960948d584",
+      "native_output": "c402de960948d584",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "b38bae3bf9bd9cf5",
+      "native_output": "b38bae3bf9bd9cf5",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=27\n",
+      "native_stderr": "cycles: 27\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "native_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "native_output": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "native_output": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "native_output": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "native_output": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=49\n",
+      "native_stderr": "cycles: 49\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=325\n",
+      "native_stderr": "cycles: 325\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=241\n",
+      "native_stderr": "cycles: 241\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=157\n",
+      "native_stderr": "cycles: 157\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=139\n",
+      "native_stderr": "cycles: 139\n"
+    },
+    {
+      "guest": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/pointer-chase.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=181\n",
+      "native_stderr": "cycles: 181\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000",
+      "native_output": "0000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=65\n",
+      "native_stderr": "cycles: 65\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0200000000000000",
+      "native_output": "0200000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=57\n",
+      "native_stderr": "cycles: 57\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0300000000000000",
+      "native_output": "0300000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=64\n",
+      "native_stderr": "cycles: 64\n"
+    },
+    {
+      "guest": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/binary-search.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000",
+      "native_output": "0100000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=64\n",
+      "native_stderr": "cycles: 64\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "native_output": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "07060504030201000f0e0d0c0b0a090817161514131211101f1e1d1c1b1a1918",
+      "native_output": "07060504030201000f0e0d0c0b0a090817161514131211101f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e53572935ae10309dda683ae356339b9acbb758",
+      "native_output": "fea5258e00401c00681a3ef74e53572935ae10309dda683ae356339b9acbb758",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "aca600b2715f810d0ada718bac733b53aa02de960948d584026afd4e452e7d85",
+      "native_output": "aca600b2715f810d0ada718bac733b53aa02de960948d584026afd4e452e7d85",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "62c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5",
+      "native_output": "62c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=67\n",
+      "native_stderr": "cycles: 67\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213",
+      "native_output": "000102030405060700010203040506070001020308090a0b0c0d0e0f10111213",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c",
+      "native_output": "1f1e1d1c1b1a19181f1e1d1c1b1a19181f1e1d1c17161514131211100f0e0d0c",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00fea5258e00401c00fea5258e681a3ef74e535729e356339b",
+      "native_output": "fea5258e00401c00fea5258e00401c00fea5258e681a3ef74e535729e356339b",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b530ada718bac733b530ada718baa02de960948d584aca600b2",
+      "native_output": "0ada718bac733b530ada718bac733b530ada718baa02de960948d584aca600b2",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/lz4-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde1451734e670c4dde1451734e670c4dde1938bae3bf9bd9cf562c28420",
+      "native_output": "70c4dde1451734e670c4dde1451734e670c4dde1938bae3bf9bd9cf562c28420",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=414\n",
+      "native_stderr": "cycles: 414\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=134\n",
+      "native_stderr": "cycles: 134\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "native_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00",
+      "native_output": "000102030405060008090a0b0c0d0e00101112131415160018191a1b1c1d1e00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f1e1d1c1b1a190017161514131211000f0e0d0c0b0a09000706050403020100",
+      "native_output": "1f1e1d1c1b1a190017161514131211000f0e0d0c0b0a09000706050403020100",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=620\n",
+      "native_stderr": "cycles: 620\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "fea5258e00401c00681a3ef74e535700e356339b9acbb70035ae10309dda6800",
+      "native_output": "fea5258e00401c00681a3ef74e535700e356339b9acbb70035ae10309dda6800",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0ada718bac733b00aa02de960948d500aca600b2715f8100026afd4e452e7d00",
+      "native_output": "0ada718bac733b00aa02de960948d500aca600b2715f8100026afd4e452e7d00",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/varint-decode.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "70c4dde145173400938bae3bf9bd9c0062c28420ccd1d2007ffea7ddd0d2a600",
+      "native_output": "70c4dde145173400938bae3bf9bd9c0062c28420ccd1d2007ffea7ddd0d2a600",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=638\n",
+      "native_stderr": "cycles: 638\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "native_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "native_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "native_output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+      "native_output": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1f12c4884827b36888f47f01263ea9a4c5399ee8761f18ec99b44889cb565e17",
+      "native_output": "1f12c4884827b36888f47f01263ea9a4c5399ee8761f18ec99b44889cb565e17",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "041b8cdd2eb28ef967d26e8ec48d6230ba3c627f79e591a8a89bf8ce4e2e5932",
+      "native_output": "041b8cdd2eb28ef967d26e8ec48d6230ba3c627f79e591a8a89bf8ce4e2e5932",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "af5b4c0a1c536c11132b6726401175eb5cb1c705042a9ed29814fb2f2820bd7f",
+      "native_output": "af5b4c0a1c536c11132b6726401175eb5cb1c705042a9ed29814fb2f2820bd7f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=3807\n",
+      "native_stderr": "cycles: 3807\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "native_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "native_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "native_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+      "native_output": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "bf4bf5406652b3ca6f0040ee675dab09f0373e0f718dd0a8919730bb5d688731c752a55c17594b27a91c6d4bb0f8df1c522389ba2290046a86ed743bc7838c7c3c4f464712f6c4dc90e4359eb1645fcc0c9828fb3506b1561511e27a68a99504a2fc85497e1f82a0bb0de669ac7ddaf8686dc999d87f71b102e1a570a2922d03db547d9a674efa631339f3f50b259f1c3b18511d0b289c6d328b5a43e3c4c028245c99461a60425fbfa70b557dfad047f68950968e0eba05ca41a56bfe65147695439366601b3293",
+      "native_output": "bf4bf5406652b3ca6f0040ee675dab09f0373e0f718dd0a8919730bb5d688731c752a55c17594b27a91c6d4bb0f8df1c522389ba2290046a86ed743bc7838c7c3c4f464712f6c4dc90e4359eb1645fcc0c9828fb3506b1561511e27a68a99504a2fc85497e1f82a0bb0de669ac7ddaf8686dc999d87f71b102e1a570a2922d03db547d9a674efa631339f3f50b259f1c3b18511d0b289c6d328b5a43e3c4c028245c99461a60425fbfa70b557dfad047f68950968e0eba05ca41a56bfe65147695439366601b3293",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "53446a119c291312c61abad6f27d86c562824ddc7628dc9fc837c525f9c41012af2b7377c70535b67cdd365b3119e7f768c9696123e5fe749d2850013118a4d1de64cc007df9de1a3d69ac883309e29121eea6721b6dc8cffda3c04885d0f653f111187b8a61c7f898fcf0fd5c7e3b451595fbbe22a6f0b49fe43dbee933b5b7e09a90da92f067e22fd549bff75b767344dabea96e920bca12be5bdd30140226efe5643832795e9d8cd31e35dfcfa0f835764072f16ac50380271f281880b1378788200bb2d470b7",
+      "native_output": "53446a119c291312c61abad6f27d86c562824ddc7628dc9fc837c525f9c41012af2b7377c70535b67cdd365b3119e7f768c9696123e5fe749d2850013118a4d1de64cc007df9de1a3d69ac883309e29121eea6721b6dc8cffda3c04885d0f653f111187b8a61c7f898fcf0fd5c7e3b451595fbbe22a6f0b49fe43dbee933b5b7e09a90da92f067e22fd549bff75b767344dabea96e920bca12be5bdd30140226efe5643832795e9d8cd31e35dfcfa0f835764072f16ac50380271f281880b1378788200bb2d470b7",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "7b68d50ea735cbc1aa7b98ffe52a37d81b8c8df27a8b7b35d92086b4380ba1f69587e38c1908e1070b62d8fef11b8d31f9b32911995a088b62951de7fc204b050a5333ddfcc53afb41b9ab2369776b9e97d168de0c7a2d439259e595f58d7fa4cf7d9dc3c46343f40c3681ac2046a622295ddc874dbfac0e196de74dc6f9b2a01eaf86725d6f84b8e5f875083bdbbda87f438fbc88aebe42af463260a6119b83e4b1facd283a2b577bb4d1e77e6a17e65822acd318238d53867e07887fac29603f59df78b31e3e37",
+      "native_output": "7b68d50ea735cbc1aa7b98ffe52a37d81b8c8df27a8b7b35d92086b4380ba1f69587e38c1908e1070b62d8fef11b8d31f9b32911995a088b62951de7fc204b050a5333ddfcc53afb41b9ab2369776b9e97d168de0c7a2d439259e595f58d7fa4cf7d9dc3c46343f40c3681ac2046a622295ddc874dbfac0e196de74dc6f9b2a01eaf86725d6f84b8e5f875083bdbbda87f438fbc88aebe42af463260a6119b83e4b1facd283a2b577bb4d1e77e6a17e65822acd318238d53867e07887fac29603f59df78b31e3e37",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=7038\n",
+      "native_stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "native_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "native_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32653\n",
+      "native_stderr": "cycles: 32653\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "native_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+      "native_output": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32653\n",
+      "native_stderr": "cycles: 32653\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "35ac297a0ba94bd9d5daa3e4af023e5cd2728e2778c4fbed3bffb7680143783e",
+      "native_output": "35ac297a0ba94bd9d5daa3e4af023e5cd2728e2778c4fbed3bffb7680143783e",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "222ca14f2360a0523f40a4b9d882b188fc7ed8e9efb6d52856570f17a82063c4",
+      "native_output": "222ca14f2360a0523f40a4b9d882b188fc7ed8e9efb6d52856570f17a82063c4",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "9ca10d5a5a9421817dd7f4e45b5ee65ce7bfd8e3954b10ee698f4d61d7d22fc3",
+      "native_output": "9ca10d5a5a9421817dd7f4e45b5ee65ce7bfd8e3954b10ee698f4d61d7d22fc3",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=32651\n",
+      "native_stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=105\n",
+      "native_stderr": "cycles: 105\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=71\n",
+      "native_stderr": "cycles: 71\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=68\n",
+      "native_stderr": "cycles: 68\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "native_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=103\n",
+      "native_stderr": "cycles: 103\n"
+    },
+    {
+      "guest": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=68\n",
+      "native_stderr": "cycles: 68\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=144\n",
+      "native_stderr": "cycles: 144\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=97\n",
+      "native_stderr": "cycles: 97\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e101214160808080808080808e8e7e7e7e7e7e7e707080808080808080808080808080808",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=137\n",
+      "native_stderr": "cycles: 137\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191807060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a191807060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=93\n",
+      "native_stderr": "cycles: 93\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f9373295257dd94020fb1e1c8f7145e6365b3c5697418694e133b297b3cf5a34b78602f",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f9373295257dd94020fb1e1c8f7145e6365b3c5697418694e133b297b3cf5a34b78602f",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=137\n",
+      "native_stderr": "cycles: 137\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000000ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85aa02de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b53026afd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "native_output": "00000000000000000ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85aa02de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b53026afd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=114\n",
+      "native_stderr": "cycles: 114\n"
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e67ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e67ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=93\n",
+      "native_stderr": "cycles: 93\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=584\n",
+      "native_stderr": "cycles: 584\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=416\n",
+      "native_stderr": "cycles: 416\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "native_output": "ff00000000000000060102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f06090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00010203040506070e1112131415161718191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f16191a1b1c1d1e1f000102030405060708090a0b0c0d0e0f1011121314151617",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff00000000000000191e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010019161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918110e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312111009060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "native_output": "ff00000000000000191e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010019161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918110e0d0c0b0a090807060504030201001f1e1d1c1b1a1918171615141312111009060504030201001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff000000000000008ea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a811a3ef74e535729e356339b9acbb75835ae10309dda683afea5258e00401c008757339b9acbb75835ae10309dda683afea5258e00401c00681a3ef74e535729e8ad10309dda683afea5258e00401c00681a3ef74e535729e356339b9acbb758",
+      "native_output": "ff000000000000008ea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a811a3ef74e535729e356339b9acbb75835ae10309dda683afea5258e00401c008757339b9acbb75835ae10309dda683afea5258e00401c00681a3ef74e535729e8ad10309dda683afea5258e00401c00681a3ef74e535729e356339b9acbb758",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff0000000000000032da718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d851302de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b534da700b2715f810d026afd4e452e7d850ada718bac733b53aa02de960948d584d069fd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "native_output": "ff0000000000000032da718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d851302de960948d584aca600b2715f810d026afd4e452e7d850ada718bac733b534da700b2715f810d026afd4e452e7d850ada718bac733b53aa02de960948d584d069fd4e452e7d850ada718bac733b53aa02de960948d584aca600b2715f810d",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "ff0000000000000082c5dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a6676d8bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e62cc28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5c9fda7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "native_output": "ff0000000000000082c5dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a6676d8bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e62cc28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf5c9fda7ddd0d2a66770c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d250",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=560\n",
+      "native_stderr": "cycles: 560\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "native_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2500\n",
+      "native_stderr": "cycles: 2500\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2500\n",
+      "native_stderr": "cycles: 2500\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "native_output": "0100000000000000f0efefefefefefefefefefefefefefef0f101010101010101010101010101010181a1c1e20222426282a2c2e30323436181a1c1e20222426080a0c0e10121416",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "native_output": "00000000000000001f1e1d1c1b1a191817161514131211100f0e0d0c0b0a0908070605040302010017161514131211100f0e0d0c0b0a090807060504030201001f1e1d1c1b1a1918",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=1000\n",
+      "native_stderr": "cycles: 1000\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "fea5258e00401c00681a3ef74e535729e356339b9acbb75835ae10309dda683a",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "native_output": "01000000000000001b4ff2f2657464a7326c2dc7b178eeeee4b00d0d9a8b9b58cd93d2384e8711114b717192e91e0f82180544cb37a62093335436be9d1a853a66c063854f937329",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "0ada718bac733b53aa02de960948d584aca600b2715f810d026afd4e452e7d85",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "native_output": "01000000000000005e3371d93a14ba45a898e047c41958ffa1cc8e26c5eb45ba57671fb83be6a70056a9de487ba75692ae10fe00b78dfe920c446fdaf1a1b8d8b4dc4f22b6bb10d8",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=2490\n",
+      "native_stderr": "cycles: 2490\n"
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "seed_hex": "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+      "reference_argv": [
+        "/home/agent/workspace/tools/jolt/target/release/examples/magnetar_abi",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "1048576"
+      ],
+      "native_argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+        "70c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667",
+        "--cycles",
+        "1048576"
+      ],
+      "reference_exit": 0,
+      "native_exit": 0,
+      "reference_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "native_output": "000000000000000070c4dde1451734e6938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a667938bae3bf9bd9cf562c28420ccd1d2507ffea7ddd0d2a66770c4dde1451734e6",
+      "reference_stderr": "JOLT_REFERENCE_RETIRED=1000\n",
+      "native_stderr": "cycles: 1000\n"
+    }
+  ],
+  "calibration": [
+    {
+      "name": "changed-output",
+      "rejected": true
+    },
+    {
+      "name": "empty-output",
+      "rejected": true
+    },
+    {
+      "name": "missing-case",
+      "rejected": true
+    },
+    {
+      "name": "failed-reference",
+      "rejected": true
+    },
+    {
+      "name": "changed-retirement",
+      "rejected": true
+    }
+  ],
+  "hashes": {
+    "reference_executable": "532bd81f004a338993f175421cdfafbf85e5bda28acb5d4aca6a1070749698b6",
+    "native_executable": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "adapter": "2bf0c719895df2aacc9c76fa3d1c26129aa7b72bdafc56cef7ef85918bfd6233",
+    "patch": "3cabc6500347c6950def03a8d5a8abc55bf8a147887df58e04f7713ccf3cb9c5",
+    "script": "d0f201e390998a24f08c7e5ac9afdc0b386437455b130514d194aa20cca5e2c5"
+  },
+  "scope": "Output and retired-instruction agreement for the same guest ELFs/inputs. Jolt instruction operations are unchanged; memory map, ELF loading and ECALL ABI are explicit adapter code. No Jolt proofs, proof-security, strict4096 fit or full ISA-equivalence claim.",
+  "artifacts": {
+    "fibonacci-0-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "fibonacci-0-jolt.stderr": "ab721a578902f82b7f65a743a6c846db920751a40d039242a0723b2dafcb9fb1",
+    "fibonacci-0-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "fibonacci-0-native.stderr": "2ccfeca823b83569e70733ec9fcd2f259fdf8835931a5865f4744a2103ee9476",
+    "fibonacci-1-jolt.stdout": "a40f47fb7116121f97fbe848ccbd0a9482b577a75d8c9bd014f6e4ce006e5b66",
+    "fibonacci-1-jolt.stderr": "59e83535b897119c6f688ec6f876090c8bd94fbfa55c1636e92be3d0bb1bac70",
+    "fibonacci-1-native.stdout": "a40f47fb7116121f97fbe848ccbd0a9482b577a75d8c9bd014f6e4ce006e5b66",
+    "fibonacci-1-native.stderr": "6da2786dc66b0ecb71943df74522664a3f3ad5619d1414be237d647da3cb0d43",
+    "fibonacci-2-jolt.stdout": "48811672701016f627f209396ff35685ab03cad09c9e87340b9c106d59906a31",
+    "fibonacci-2-jolt.stderr": "ab721a578902f82b7f65a743a6c846db920751a40d039242a0723b2dafcb9fb1",
+    "fibonacci-2-native.stdout": "48811672701016f627f209396ff35685ab03cad09c9e87340b9c106d59906a31",
+    "fibonacci-2-native.stderr": "2ccfeca823b83569e70733ec9fcd2f259fdf8835931a5865f4744a2103ee9476",
+    "fibonacci-3-jolt.stdout": "2435b32d0f92fcf348321e70c98e7fdb8cec5a96c538c06a6721779f3881bcd2",
+    "fibonacci-3-jolt.stderr": "59e83535b897119c6f688ec6f876090c8bd94fbfa55c1636e92be3d0bb1bac70",
+    "fibonacci-3-native.stdout": "2435b32d0f92fcf348321e70c98e7fdb8cec5a96c538c06a6721779f3881bcd2",
+    "fibonacci-3-native.stderr": "6da2786dc66b0ecb71943df74522664a3f3ad5619d1414be237d647da3cb0d43",
+    "fibonacci-4-jolt.stdout": "9746e94986cbad3eb5591839a9296c9b7b4f94acd3aa764a9bb10725b310d0b2",
+    "fibonacci-4-jolt.stderr": "7fe15fc78b87b3779fdd00d20d8bf419d85b05437cee4ab434f1c86a5168aed7",
+    "fibonacci-4-native.stdout": "9746e94986cbad3eb5591839a9296c9b7b4f94acd3aa764a9bb10725b310d0b2",
+    "fibonacci-4-native.stderr": "ce6de2e634adb6fdec00a5f48cf3b4c2a662fb13e41618556ec3c8c9cdae211a",
+    "fibonacci-5-jolt.stdout": "549a699b01ae12ae2d3400caaa1b31049b40ccbcbc5188bf6c5b0f69ea9c8fab",
+    "fibonacci-5-jolt.stderr": "d128c173298bebccea4f357d51fcd5b9f55d117d9bd6ee90299edef3edef8823",
+    "fibonacci-5-native.stdout": "549a699b01ae12ae2d3400caaa1b31049b40ccbcbc5188bf6c5b0f69ea9c8fab",
+    "fibonacci-5-native.stderr": "9685ae41977a19d76f85f5a02f78ae740bd5f1187119bc8554a9b69ba52ab48a",
+    "fibonacci-6-jolt.stdout": "4d5b798982d9becd49dbbb25a50d2c8e5cc76704a0f8afe6621722186acee540",
+    "fibonacci-6-jolt.stderr": "bd011d2a30f7129e815dae96b3094471eac0322a6456563749ccadc4cf3a834d",
+    "fibonacci-6-native.stdout": "4d5b798982d9becd49dbbb25a50d2c8e5cc76704a0f8afe6621722186acee540",
+    "fibonacci-6-native.stderr": "229886b87b3f0be81ef039bfdc5179d56af65a6afbba016f2635477822ad5ddc",
+    "hot-cell-increment-0-jolt.stdout": "9bdb927de8a0a39cee716776fa76143b15ca2576548728829f4400ea54a59647",
+    "hot-cell-increment-0-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-0-native.stdout": "9bdb927de8a0a39cee716776fa76143b15ca2576548728829f4400ea54a59647",
+    "hot-cell-increment-0-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-1-jolt.stdout": "69438a1b681b65bb19ef0a089a8a0a3455b7f0948e30b4a0b3960932c9f5f36e",
+    "hot-cell-increment-1-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-1-native.stdout": "69438a1b681b65bb19ef0a089a8a0a3455b7f0948e30b4a0b3960932c9f5f36e",
+    "hot-cell-increment-1-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-2-jolt.stdout": "918b72b64bdf98a167d2240e5d46f49afa0cf549a843c2fb07e78ea96b426e70",
+    "hot-cell-increment-2-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-2-native.stdout": "918b72b64bdf98a167d2240e5d46f49afa0cf549a843c2fb07e78ea96b426e70",
+    "hot-cell-increment-2-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-3-jolt.stdout": "f3808aeed8008a9565e33fa08daf33a9e0a8ec4a326107f50462e2307853bba1",
+    "hot-cell-increment-3-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-3-native.stdout": "f3808aeed8008a9565e33fa08daf33a9e0a8ec4a326107f50462e2307853bba1",
+    "hot-cell-increment-3-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-4-jolt.stdout": "a054f0448d5b1e58c13d6a6f48573a71512adbba67841a2298418925ecb6f197",
+    "hot-cell-increment-4-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-4-native.stdout": "a054f0448d5b1e58c13d6a6f48573a71512adbba67841a2298418925ecb6f197",
+    "hot-cell-increment-4-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-5-jolt.stdout": "67b60a352e157e38dd3fce0b71fc18aad11272b17bdf4af34965131a7b20f98f",
+    "hot-cell-increment-5-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-5-native.stdout": "67b60a352e157e38dd3fce0b71fc18aad11272b17bdf4af34965131a7b20f98f",
+    "hot-cell-increment-5-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "hot-cell-increment-6-jolt.stdout": "2ecd303819f523cd133d2b0bfd0961d0fcdd38c11cf04b2d499c12510b5fa296",
+    "hot-cell-increment-6-jolt.stderr": "e9494e99b197395b586ddc1132aeb1a11ab63acd1eda7663f15e6f53637f4f15",
+    "hot-cell-increment-6-native.stdout": "2ecd303819f523cd133d2b0bfd0961d0fcdd38c11cf04b2d499c12510b5fa296",
+    "hot-cell-increment-6-native.stderr": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+    "stream-copy-0-jolt.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "stream-copy-0-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-0-native.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "stream-copy-0-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-1-jolt.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "stream-copy-1-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-1-native.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "stream-copy-1-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-2-jolt.stdout": "46268c8f3e4d5291cfd71ffc476063a199beff7f3a5f87a5552a6e3985eccd90",
+    "stream-copy-2-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-2-native.stdout": "46268c8f3e4d5291cfd71ffc476063a199beff7f3a5f87a5552a6e3985eccd90",
+    "stream-copy-2-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-3-jolt.stdout": "b6d2281ee50e5939364ee75eb6022669300dcc41308434882696b977bb803707",
+    "stream-copy-3-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-3-native.stdout": "b6d2281ee50e5939364ee75eb6022669300dcc41308434882696b977bb803707",
+    "stream-copy-3-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-4-jolt.stdout": "228ca53c8d272e30ef9bddef79e81bbd0e04aee08222baad1c425fad96b68c36",
+    "stream-copy-4-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-4-native.stdout": "228ca53c8d272e30ef9bddef79e81bbd0e04aee08222baad1c425fad96b68c36",
+    "stream-copy-4-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-5-jolt.stdout": "ed5b6df88d2998377465ce196ff6d24397834eb4f8fc6ab678e3367a0e992d5f",
+    "stream-copy-5-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-5-native.stdout": "ed5b6df88d2998377465ce196ff6d24397834eb4f8fc6ab678e3367a0e992d5f",
+    "stream-copy-5-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "stream-copy-6-jolt.stdout": "119f9e580ed21487e303b38a0376061a460d157e711adc0818f95a018d1b3b21",
+    "stream-copy-6-jolt.stderr": "6038a5db8eb92be33652ce8785fe0b0ee9723476ab476062ee4b86029df61229",
+    "stream-copy-6-native.stdout": "119f9e580ed21487e303b38a0376061a460d157e711adc0818f95a018d1b3b21",
+    "stream-copy-6-native.stderr": "954254e9816e2e5266a898d127f1c651712169292f2eade227f81f00760409c6",
+    "pointer-chase-0-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-0-jolt.stderr": "f8cf28dba87f514d915dcb0ed8194bb7c85d27a15ac08c80867dfbf592a76943",
+    "pointer-chase-0-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-0-native.stderr": "0bdafab1e73cff37ea038f34adfdc0d6119c91cb753c5500962456c69b0585b2",
+    "pointer-chase-1-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-1-jolt.stderr": "18a2581bbbb25fc40af322f9ca0e332866600dc58dfbf17f45213532dfc2cc59",
+    "pointer-chase-1-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-1-native.stderr": "8d24b7878eb4e373f74bff0c513df8f15279644b60acd1116da8aa3ba24fd620",
+    "pointer-chase-2-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-2-jolt.stderr": "ee7d5bacea16e2e6b7bcdaaa614abca81640b0f60799f157b2aece3592cfa433",
+    "pointer-chase-2-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-2-native.stderr": "68c622021092632c027687785fd61f849a963a433c3bc44aaddcff99225dd5fc",
+    "pointer-chase-3-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-3-jolt.stderr": "f8cf28dba87f514d915dcb0ed8194bb7c85d27a15ac08c80867dfbf592a76943",
+    "pointer-chase-3-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-3-native.stderr": "0bdafab1e73cff37ea038f34adfdc0d6119c91cb753c5500962456c69b0585b2",
+    "pointer-chase-4-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-4-jolt.stderr": "c0198f667277105d8e07e02538c9120568aa89c8f6450a6f1b667e99fc681374",
+    "pointer-chase-4-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-4-native.stderr": "62c08888394c12522b7de7a6b9989ee19f425cba0a15b54bd4e86ecf39213c94",
+    "pointer-chase-5-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-5-jolt.stderr": "f8cf28dba87f514d915dcb0ed8194bb7c85d27a15ac08c80867dfbf592a76943",
+    "pointer-chase-5-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "pointer-chase-5-native.stderr": "0bdafab1e73cff37ea038f34adfdc0d6119c91cb753c5500962456c69b0585b2",
+    "pointer-chase-6-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-6-jolt.stderr": "3e09f44562044427a3bf8a2802d8c12c67ea266fed418387b160a24e9f510168",
+    "pointer-chase-6-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "pointer-chase-6-native.stderr": "9cc6adf05d5c4c358eeb857fe8bd896f554cdc7211900035df9031ce5441082e",
+    "binary-search-0-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-0-jolt.stderr": "c0b1fa060684ecdd0ccb67cac616d1a15999752064be054b67ebd5227e21c59f",
+    "binary-search-0-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-0-native.stderr": "19a229a27b21d937a51a04c76b9b748c91fa8fff6e5dc9b1a0a98766988d111a",
+    "binary-search-1-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-1-jolt.stderr": "c0b1fa060684ecdd0ccb67cac616d1a15999752064be054b67ebd5227e21c59f",
+    "binary-search-1-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-1-native.stderr": "19a229a27b21d937a51a04c76b9b748c91fa8fff6e5dc9b1a0a98766988d111a",
+    "binary-search-2-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "binary-search-2-jolt.stderr": "c0b1fa060684ecdd0ccb67cac616d1a15999752064be054b67ebd5227e21c59f",
+    "binary-search-2-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "binary-search-2-native.stderr": "19a229a27b21d937a51a04c76b9b748c91fa8fff6e5dc9b1a0a98766988d111a",
+    "binary-search-3-jolt.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-3-jolt.stderr": "e785bbfa3be61de4d27380299841759e23dd3020fe5fd3a626e805ba1f44d846",
+    "binary-search-3-native.stdout": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+    "binary-search-3-native.stderr": "1f5c9301d8baf69b96c2ae9ef59718fbeadf519b6833df14060f93081b49399a",
+    "binary-search-4-jolt.stdout": "250e3af6c95695c8973c0935c659a7f94bfc72e98c8e12887447c020e0821783",
+    "binary-search-4-jolt.stderr": "c0b1fa060684ecdd0ccb67cac616d1a15999752064be054b67ebd5227e21c59f",
+    "binary-search-4-native.stdout": "250e3af6c95695c8973c0935c659a7f94bfc72e98c8e12887447c020e0821783",
+    "binary-search-4-native.stderr": "19a229a27b21d937a51a04c76b9b748c91fa8fff6e5dc9b1a0a98766988d111a",
+    "binary-search-5-jolt.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "binary-search-5-jolt.stderr": "725ee7a4c78efc33cd9723eabbf039b5daa44689bc7c664d184d1199a1e81650",
+    "binary-search-5-native.stdout": "459da6141f79935dd166d3694297df9ba5373fc318d68e57e5277d22554f1a83",
+    "binary-search-5-native.stderr": "259a958ef8ac5cfde6c7c4732aad8304ad325173b4d56c9f04a90c01b7385d92",
+    "binary-search-6-jolt.stdout": "a0d59e00abbbfe0292d9db7f335516cde3a5127c6fd06683d2a4e7898d2987df",
+    "binary-search-6-jolt.stderr": "725ee7a4c78efc33cd9723eabbf039b5daa44689bc7c664d184d1199a1e81650",
+    "binary-search-6-native.stdout": "a0d59e00abbbfe0292d9db7f335516cde3a5127c6fd06683d2a4e7898d2987df",
+    "binary-search-6-native.stderr": "259a958ef8ac5cfde6c7c4732aad8304ad325173b4d56c9f04a90c01b7385d92",
+    "radix-sort-u64-0-jolt.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "radix-sort-u64-0-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-0-native.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "radix-sort-u64-0-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-1-jolt.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "radix-sort-u64-1-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-1-native.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "radix-sort-u64-1-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-2-jolt.stdout": "46268c8f3e4d5291cfd71ffc476063a199beff7f3a5f87a5552a6e3985eccd90",
+    "radix-sort-u64-2-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-2-native.stdout": "46268c8f3e4d5291cfd71ffc476063a199beff7f3a5f87a5552a6e3985eccd90",
+    "radix-sort-u64-2-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-3-jolt.stdout": "46429ff2fee60a1d88e06bb81c164e4ae1c4dfc12750109d7172065c6e449186",
+    "radix-sort-u64-3-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-3-native.stdout": "46429ff2fee60a1d88e06bb81c164e4ae1c4dfc12750109d7172065c6e449186",
+    "radix-sort-u64-3-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-4-jolt.stdout": "ccb744e827f1c37abdd8bb2584496b443aeac0b70d5590a45d35ff10a9149f48",
+    "radix-sort-u64-4-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-4-native.stdout": "ccb744e827f1c37abdd8bb2584496b443aeac0b70d5590a45d35ff10a9149f48",
+    "radix-sort-u64-4-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-5-jolt.stdout": "7222258d7e0c9e69a9806b970058f3844366410d731ebc62525aab9ce8c9480f",
+    "radix-sort-u64-5-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-5-native.stdout": "7222258d7e0c9e69a9806b970058f3844366410d731ebc62525aab9ce8c9480f",
+    "radix-sort-u64-5-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "radix-sort-u64-6-jolt.stdout": "f143b48eab05f896e476ce45d53c7c9ded8ae813d9471c4280995ffcfe0d2378",
+    "radix-sort-u64-6-jolt.stderr": "970a6f4a7f67b7cbd97da57fa7df877651a3600ed404d551196dd5f64c88e7d4",
+    "radix-sort-u64-6-native.stdout": "f143b48eab05f896e476ce45d53c7c9ded8ae813d9471c4280995ffcfe0d2378",
+    "radix-sort-u64-6-native.stderr": "f14a0c847ef02d4a617f787888d8c028ec436cb47965ed37da32c5c96e2a50a6",
+    "lz4-decode-0-jolt.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "lz4-decode-0-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-0-native.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "lz4-decode-0-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-1-jolt.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "lz4-decode-1-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-1-native.stdout": "f2363c9e122462f7ce9aabb44384f945eb39e65b8f0be40c754e85336dee359e",
+    "lz4-decode-1-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-2-jolt.stdout": "18d218916718d4f618153d01d014323bdcfd5bc7de5e75f701e59e2ab4004f2d",
+    "lz4-decode-2-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-2-native.stdout": "18d218916718d4f618153d01d014323bdcfd5bc7de5e75f701e59e2ab4004f2d",
+    "lz4-decode-2-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-3-jolt.stdout": "a795052386366aa8bd2ef499575b75bbfe48cddc1c827a1f3701325e77fee527",
+    "lz4-decode-3-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-3-native.stdout": "a795052386366aa8bd2ef499575b75bbfe48cddc1c827a1f3701325e77fee527",
+    "lz4-decode-3-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-4-jolt.stdout": "b59c663f1a2d6b0cf63df6a2d898d4d5c2a67fe8dad0ec879f0afb9c9bd864ad",
+    "lz4-decode-4-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-4-native.stdout": "b59c663f1a2d6b0cf63df6a2d898d4d5c2a67fe8dad0ec879f0afb9c9bd864ad",
+    "lz4-decode-4-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-5-jolt.stdout": "122bf13d839ec90c13501eea6ce0bb59927e8c07b0af7f919fb977c18d7dff0c",
+    "lz4-decode-5-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-5-native.stdout": "122bf13d839ec90c13501eea6ce0bb59927e8c07b0af7f919fb977c18d7dff0c",
+    "lz4-decode-5-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "lz4-decode-6-jolt.stdout": "976cb59175d8bb8c1194887d1417336deb31a318ff153770300049fb3b21b322",
+    "lz4-decode-6-jolt.stderr": "7cab196452b331c8d9970ba24e1c4f507fc84daf40c7dabd3d57193fadf18d55",
+    "lz4-decode-6-native.stdout": "976cb59175d8bb8c1194887d1417336deb31a318ff153770300049fb3b21b322",
+    "lz4-decode-6-native.stderr": "bcd431bce50ec210f2c4648d01693901828dc66bd2e5c300b5a4e295f3d922ea",
+    "varint-decode-0-jolt.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "varint-decode-0-jolt.stderr": "2d1742e141f0f45bcd8bdba8a24e2f0312848b4326e216a23d13c8156b565d80",
+    "varint-decode-0-native.stdout": "827d096d92f3deeaa0e8070d79f45beb176768e57a958a1cd325f5f4b754b048",
+    "varint-decode-0-native.stderr": "80ab6e13ca5847eefd368c7fe1d7ccd3632e5980205d3e79feb254ad8411b34e",
+    "varint-decode-1-jolt.stdout": "8dd07144fb16a256e3a7f0f1c946303cc6e1a471dd79db1760a1ad2b43947eea",
+    "varint-decode-1-jolt.stderr": "e92ee63d797ac4e6ad3aa3ec4e0fed49ec72e7746bd7f6e493a7c7e7a812064f",
+    "varint-decode-1-native.stdout": "8dd07144fb16a256e3a7f0f1c946303cc6e1a471dd79db1760a1ad2b43947eea",
+    "varint-decode-1-native.stderr": "da57a58e48c8e9749f9954cc41ee147b4be87878ca1e032d9719a430ec499918",
+    "varint-decode-2-jolt.stdout": "f43c6863528fd55d35e447ad8742ce02a53e4216cb18bb8d0a35de1e45f00caa",
+    "varint-decode-2-jolt.stderr": "e92ee63d797ac4e6ad3aa3ec4e0fed49ec72e7746bd7f6e493a7c7e7a812064f",
+    "varint-decode-2-native.stdout": "f43c6863528fd55d35e447ad8742ce02a53e4216cb18bb8d0a35de1e45f00caa",
+    "varint-decode-2-native.stderr": "da57a58e48c8e9749f9954cc41ee147b4be87878ca1e032d9719a430ec499918",
+    "varint-decode-3-jolt.stdout": "15dd3401125bf1435cf67eb60d73f10162d117aab0d6e919b88c64c8f0006529",
+    "varint-decode-3-jolt.stderr": "90ea379b9364135c7b6d78134d7ed753cbde6ff810616936dd05b2bf2a1b3ab3",
+    "varint-decode-3-native.stdout": "15dd3401125bf1435cf67eb60d73f10162d117aab0d6e919b88c64c8f0006529",
+    "varint-decode-3-native.stderr": "7746a11e79042c946ae1be6c2c543773256f892afab3186390e09d0af2544914",
+    "varint-decode-4-jolt.stdout": "90493668c3d71a00542b43a21d51cc3ed4cf63fe790283a1a3452593f7277f47",
+    "varint-decode-4-jolt.stderr": "e92ee63d797ac4e6ad3aa3ec4e0fed49ec72e7746bd7f6e493a7c7e7a812064f",
+    "varint-decode-4-native.stdout": "90493668c3d71a00542b43a21d51cc3ed4cf63fe790283a1a3452593f7277f47",
+    "varint-decode-4-native.stderr": "da57a58e48c8e9749f9954cc41ee147b4be87878ca1e032d9719a430ec499918",
+    "varint-decode-5-jolt.stdout": "7039e8334dad672add30d313c1d4ba7e8cf80ae70ce5ddeb1e8d5ad4918a0cf6",
+    "varint-decode-5-jolt.stderr": "e92ee63d797ac4e6ad3aa3ec4e0fed49ec72e7746bd7f6e493a7c7e7a812064f",
+    "varint-decode-5-native.stdout": "7039e8334dad672add30d313c1d4ba7e8cf80ae70ce5ddeb1e8d5ad4918a0cf6",
+    "varint-decode-5-native.stderr": "da57a58e48c8e9749f9954cc41ee147b4be87878ca1e032d9719a430ec499918",
+    "varint-decode-6-jolt.stdout": "c675950bc0710241b1abe2835acbfa64fe06f98875cf13968a0aa565d37afca9",
+    "varint-decode-6-jolt.stderr": "e92ee63d797ac4e6ad3aa3ec4e0fed49ec72e7746bd7f6e493a7c7e7a812064f",
+    "varint-decode-6-native.stdout": "c675950bc0710241b1abe2835acbfa64fe06f98875cf13968a0aa565d37afca9",
+    "varint-decode-6-native.stderr": "da57a58e48c8e9749f9954cc41ee147b4be87878ca1e032d9719a430ec499918",
+    "sha256-0-jolt.stdout": "6503348c84180c97a8bf4a3a9c5c80c4ac3374a1b75cb16e36a55f5fadcb2236",
+    "sha256-0-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-0-native.stdout": "6503348c84180c97a8bf4a3a9c5c80c4ac3374a1b75cb16e36a55f5fadcb2236",
+    "sha256-0-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-1-jolt.stdout": "1d40c14bb194221370e689d869539bf550a37056aec0656ce27f201c507fbd75",
+    "sha256-1-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-1-native.stdout": "1d40c14bb194221370e689d869539bf550a37056aec0656ce27f201c507fbd75",
+    "sha256-1-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-2-jolt.stdout": "a4889ce1982dac766afa11655c557d00bb43c0f0b893d682a4b6c045383d4281",
+    "sha256-2-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-2-native.stdout": "a4889ce1982dac766afa11655c557d00bb43c0f0b893d682a4b6c045383d4281",
+    "sha256-2-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-3-jolt.stdout": "5d4f3d8b03132f76af111ac622fa82d7bb1f4ab4a2f1be8afdb4b89363a1eb48",
+    "sha256-3-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-3-native.stdout": "5d4f3d8b03132f76af111ac622fa82d7bb1f4ab4a2f1be8afdb4b89363a1eb48",
+    "sha256-3-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-4-jolt.stdout": "4d57f06aed4da62fa2856df38ceac9cc3de956bf99e1893db5cfccb49118c4f5",
+    "sha256-4-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-4-native.stdout": "4d57f06aed4da62fa2856df38ceac9cc3de956bf99e1893db5cfccb49118c4f5",
+    "sha256-4-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-5-jolt.stdout": "51462e1d2a4509e1ccdc7faf2156d291434ec35ff3f01d02c21c4047118e2ad6",
+    "sha256-5-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-5-native.stdout": "51462e1d2a4509e1ccdc7faf2156d291434ec35ff3f01d02c21c4047118e2ad6",
+    "sha256-5-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "sha256-6-jolt.stdout": "b00b5440b677cc6ccde85a9475c9d9542799568eb3d67c645b19305efa5af461",
+    "sha256-6-jolt.stderr": "53db6434bc3ef15cfb0ffb974d6bd9942ceab32faff787709744c7f48195a715",
+    "sha256-6-native.stdout": "b00b5440b677cc6ccde85a9475c9d9542799568eb3d67c645b19305efa5af461",
+    "sha256-6-native.stderr": "d873f83017279108d24f4c1eac89f5cca13f3065f5940e39096023050a0476e3",
+    "keccak-f1600-0-jolt.stdout": "e29afce52730be885a719e22462886172f972690992c23a100a3589d2722fbe6",
+    "keccak-f1600-0-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-0-native.stdout": "e29afce52730be885a719e22462886172f972690992c23a100a3589d2722fbe6",
+    "keccak-f1600-0-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-1-jolt.stdout": "41984aa3cad6044ea1e6b5c14ab4d2643651fbf5e9519188232c75a784a1470a",
+    "keccak-f1600-1-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-1-native.stdout": "41984aa3cad6044ea1e6b5c14ab4d2643651fbf5e9519188232c75a784a1470a",
+    "keccak-f1600-1-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-2-jolt.stdout": "f8a1f3843364f6615da4a2f00b6e16dd31842d7d698fa3f7c45c1e0acdf9d256",
+    "keccak-f1600-2-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-2-native.stdout": "f8a1f3843364f6615da4a2f00b6e16dd31842d7d698fa3f7c45c1e0acdf9d256",
+    "keccak-f1600-2-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-3-jolt.stdout": "9f4921d825a824573b472981d9ac094e748327f16dc83e1e18dc372b4ffbf446",
+    "keccak-f1600-3-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-3-native.stdout": "9f4921d825a824573b472981d9ac094e748327f16dc83e1e18dc372b4ffbf446",
+    "keccak-f1600-3-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-4-jolt.stdout": "dcf35bf29fbda663f0f5f17be632f09c0fca007baaf6f1794b0056307650a94b",
+    "keccak-f1600-4-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-4-native.stdout": "dcf35bf29fbda663f0f5f17be632f09c0fca007baaf6f1794b0056307650a94b",
+    "keccak-f1600-4-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-5-jolt.stdout": "4fbfede0330378617dd8f2aa259516e2848855d5f23c73d0b20db6605944dd60",
+    "keccak-f1600-5-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-5-native.stdout": "4fbfede0330378617dd8f2aa259516e2848855d5f23c73d0b20db6605944dd60",
+    "keccak-f1600-5-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "keccak-f1600-6-jolt.stdout": "cae9c85e334d084c82d5309265576dfc373021ad39966b9ba3e054b315759c42",
+    "keccak-f1600-6-jolt.stderr": "a99bd2a8a9820bbe5f44de102e9e9b02aa0ee62ef7d553abb0e3f491df8f98ce",
+    "keccak-f1600-6-native.stdout": "cae9c85e334d084c82d5309265576dfc373021ad39966b9ba3e054b315759c42",
+    "keccak-f1600-6-native.stderr": "0a4d3b72831ba4040857daf60b38d8c9339130bbba781cac259351840ecbeabb",
+    "sha256-merkle-path-0-jolt.stdout": "467da690db7d4df25c35dc3974a5f9ca733a7d8a99a7d2aafa2ce6c699e0eefd",
+    "sha256-merkle-path-0-jolt.stderr": "95ac8db268d1584087c492850b310a1acdbfe5a45e95a5046b6343bc6bd931df",
+    "sha256-merkle-path-0-native.stdout": "467da690db7d4df25c35dc3974a5f9ca733a7d8a99a7d2aafa2ce6c699e0eefd",
+    "sha256-merkle-path-0-native.stderr": "80b8a1e5ebc8afd36cd4ddcef20de6927bc89b1272f38c134a54f5409cf86126",
+    "sha256-merkle-path-1-jolt.stdout": "9a2794697102f2f12d7fb74b78dd51abeb6468847c3b303ccb53c8ae28705970",
+    "sha256-merkle-path-1-jolt.stderr": "943d81848664e56956cef689ba7f179d84a378eb7761dbf7c62c55c93cb25170",
+    "sha256-merkle-path-1-native.stdout": "9a2794697102f2f12d7fb74b78dd51abeb6468847c3b303ccb53c8ae28705970",
+    "sha256-merkle-path-1-native.stderr": "0b37fade5080dd902b8322a6fce18d15d45ad7792306c84a0e35e0b90bb16b48",
+    "sha256-merkle-path-2-jolt.stdout": "f3aab71803f608f8d2bf681e6b5c75ad883fb6c67a13a1e80867899d562d0923",
+    "sha256-merkle-path-2-jolt.stderr": "95ac8db268d1584087c492850b310a1acdbfe5a45e95a5046b6343bc6bd931df",
+    "sha256-merkle-path-2-native.stdout": "f3aab71803f608f8d2bf681e6b5c75ad883fb6c67a13a1e80867899d562d0923",
+    "sha256-merkle-path-2-native.stderr": "80b8a1e5ebc8afd36cd4ddcef20de6927bc89b1272f38c134a54f5409cf86126",
+    "sha256-merkle-path-3-jolt.stdout": "fca7115fece9b073f571a1f42af7a322847ddf06b506c982930e4af4da8c5ef1",
+    "sha256-merkle-path-3-jolt.stderr": "943d81848664e56956cef689ba7f179d84a378eb7761dbf7c62c55c93cb25170",
+    "sha256-merkle-path-3-native.stdout": "fca7115fece9b073f571a1f42af7a322847ddf06b506c982930e4af4da8c5ef1",
+    "sha256-merkle-path-3-native.stderr": "0b37fade5080dd902b8322a6fce18d15d45ad7792306c84a0e35e0b90bb16b48",
+    "sha256-merkle-path-4-jolt.stdout": "bd5b5e2133fd093611b6dfd54788aa7d1055bc0c89a687048640dcc73b48b19f",
+    "sha256-merkle-path-4-jolt.stderr": "95ac8db268d1584087c492850b310a1acdbfe5a45e95a5046b6343bc6bd931df",
+    "sha256-merkle-path-4-native.stdout": "bd5b5e2133fd093611b6dfd54788aa7d1055bc0c89a687048640dcc73b48b19f",
+    "sha256-merkle-path-4-native.stderr": "80b8a1e5ebc8afd36cd4ddcef20de6927bc89b1272f38c134a54f5409cf86126",
+    "sha256-merkle-path-5-jolt.stdout": "85466335a82305f86168a24f84696b3c44e7564a26b9772da2fff9a4fb122eb8",
+    "sha256-merkle-path-5-jolt.stderr": "95ac8db268d1584087c492850b310a1acdbfe5a45e95a5046b6343bc6bd931df",
+    "sha256-merkle-path-5-native.stdout": "85466335a82305f86168a24f84696b3c44e7564a26b9772da2fff9a4fb122eb8",
+    "sha256-merkle-path-5-native.stderr": "80b8a1e5ebc8afd36cd4ddcef20de6927bc89b1272f38c134a54f5409cf86126",
+    "sha256-merkle-path-6-jolt.stdout": "06220045ab92326c3340bfe1bce0117d6fadcf7d4530d42c9c6012f2cedd2ab4",
+    "sha256-merkle-path-6-jolt.stderr": "95ac8db268d1584087c492850b310a1acdbfe5a45e95a5046b6343bc6bd931df",
+    "sha256-merkle-path-6-native.stdout": "06220045ab92326c3340bfe1bce0117d6fadcf7d4530d42c9c6012f2cedd2ab4",
+    "sha256-merkle-path-6-native.stderr": "80b8a1e5ebc8afd36cd4ddcef20de6927bc89b1272f38c134a54f5409cf86126",
+    "erc20-transfer-0-jolt.stdout": "6a296f974f6f5f751fcd356ac4ed6507b71c160d23ccf40ae96ba9e284566ab9",
+    "erc20-transfer-0-jolt.stderr": "3034f0fc4e97cd763d50e50391726013e54838e4fe9d5c1890dd344050dc196c",
+    "erc20-transfer-0-native.stdout": "6a296f974f6f5f751fcd356ac4ed6507b71c160d23ccf40ae96ba9e284566ab9",
+    "erc20-transfer-0-native.stderr": "0f422d8e96821d463f7af52c3278f7df4558d6e1dccbf71b27ddc0b1f247c9c8",
+    "erc20-transfer-1-jolt.stdout": "959d0ae59f5db2e82c57828057f51cf54c715cc2a40ca4ae144aadd532bf2047",
+    "erc20-transfer-1-jolt.stderr": "c81fe54b5f0119c4c870b591cab90a636d68fede357b58aba1300357dd31ddc4",
+    "erc20-transfer-1-native.stdout": "959d0ae59f5db2e82c57828057f51cf54c715cc2a40ca4ae144aadd532bf2047",
+    "erc20-transfer-1-native.stderr": "ca78979993a2609906557e9212aadb03aadb60d18f32d8442aab59b6fb209d3a",
+    "erc20-transfer-2-jolt.stdout": "7d55327a4436a5baf4243aa3687eb2c6a63e800c1d074f9d0a0702667d3120d9",
+    "erc20-transfer-2-jolt.stderr": "76004e97612f0b2c4ec07a3f054f8709a46f83ca05a91810246ba83d4ae63269",
+    "erc20-transfer-2-native.stdout": "7d55327a4436a5baf4243aa3687eb2c6a63e800c1d074f9d0a0702667d3120d9",
+    "erc20-transfer-2-native.stderr": "daea679603944b9a39ebe6a8b296265a1833d211bcd6c0f3672fcc2750456e0a",
+    "erc20-transfer-3-jolt.stdout": "aadb2acfca115a96883c1bb451f9285664d402ee5eaa53e1eec7789c23614410",
+    "erc20-transfer-3-jolt.stderr": "cff0ad2788ec59702647965367077191f19fd7d6c2041e3d940438c268c76ac8",
+    "erc20-transfer-3-native.stdout": "aadb2acfca115a96883c1bb451f9285664d402ee5eaa53e1eec7789c23614410",
+    "erc20-transfer-3-native.stderr": "2bf8d6f0fdb86a4c5723b6052387c71e6df1804f291d4fbbf458a47f15c6286f",
+    "erc20-transfer-4-jolt.stdout": "33cb52e475319c648d204021448d16b253457e5d637c45b3e135c2e170e7b87b",
+    "erc20-transfer-4-jolt.stderr": "76004e97612f0b2c4ec07a3f054f8709a46f83ca05a91810246ba83d4ae63269",
+    "erc20-transfer-4-native.stdout": "33cb52e475319c648d204021448d16b253457e5d637c45b3e135c2e170e7b87b",
+    "erc20-transfer-4-native.stderr": "daea679603944b9a39ebe6a8b296265a1833d211bcd6c0f3672fcc2750456e0a",
+    "erc20-transfer-5-jolt.stdout": "9aa942972c1a96bcb1906a7f051a4c9d21ae7640ab7732a0b8e1107bff1c823b",
+    "erc20-transfer-5-jolt.stderr": "76004e97612f0b2c4ec07a3f054f8709a46f83ca05a91810246ba83d4ae63269",
+    "erc20-transfer-5-native.stdout": "9aa942972c1a96bcb1906a7f051a4c9d21ae7640ab7732a0b8e1107bff1c823b",
+    "erc20-transfer-5-native.stderr": "daea679603944b9a39ebe6a8b296265a1833d211bcd6c0f3672fcc2750456e0a",
+    "erc20-transfer-6-jolt.stdout": "1e90d3f14bde8b7dcff5608e8a1d3b8d32ea925a3fc63f3807c2ab08be18b30a",
+    "erc20-transfer-6-jolt.stderr": "cff0ad2788ec59702647965367077191f19fd7d6c2041e3d940438c268c76ac8",
+    "erc20-transfer-6-native.stdout": "1e90d3f14bde8b7dcff5608e8a1d3b8d32ea925a3fc63f3807c2ab08be18b30a",
+    "erc20-transfer-6-native.stderr": "2bf8d6f0fdb86a4c5723b6052387c71e6df1804f291d4fbbf458a47f15c6286f",
+    "erc20-transfer-from-0-jolt.stdout": "f756e45a6ce05618fd1e7af2153fe19e6457577a19c695269f634bdf895b340d",
+    "erc20-transfer-from-0-jolt.stderr": "98269fa1eae3ff5ab195cc24540b899cf5e6a0eb48292e8fbf21e4d961fb45f6",
+    "erc20-transfer-from-0-native.stdout": "f756e45a6ce05618fd1e7af2153fe19e6457577a19c695269f634bdf895b340d",
+    "erc20-transfer-from-0-native.stderr": "dbb991bd109686113f4963d41975a8d6734cac11d5d385f2f3589a168582baba",
+    "erc20-transfer-from-1-jolt.stdout": "d62c8b9767d18ed90486ef6e356c1a98b23bc41af683f85eeaf274bc26739cd6",
+    "erc20-transfer-from-1-jolt.stderr": "2a604afee853aebcfa3341c5d5163772b0de45033bb4749cd6b7f8c20f7fbe22",
+    "erc20-transfer-from-1-native.stdout": "d62c8b9767d18ed90486ef6e356c1a98b23bc41af683f85eeaf274bc26739cd6",
+    "erc20-transfer-from-1-native.stderr": "1521fb921e9523739c67e50a6ac93e46ded230e6414eb7c55889827f599c2b5a",
+    "erc20-transfer-from-2-jolt.stdout": "535b80a09410fd309ce18f455726c748dd2d17bc9b0776575a1d76822647322c",
+    "erc20-transfer-from-2-jolt.stderr": "a50153c4112a49b3a3cabe04d2035bd110e59b9e9ba484e6ed87e0a46d44dd9d",
+    "erc20-transfer-from-2-native.stdout": "535b80a09410fd309ce18f455726c748dd2d17bc9b0776575a1d76822647322c",
+    "erc20-transfer-from-2-native.stderr": "2ff01182eeb4e8bc9f6d38fb71ec6f75604870897237825611aee65be52006d8",
+    "erc20-transfer-from-3-jolt.stdout": "b2183fc5d851ad7ca76c44715a3fe3c86b36e61aacd7c1da6cd4437e04ca51be",
+    "erc20-transfer-from-3-jolt.stderr": "b2f50d2f232ac849faafe81d7de8a2e9ca304e65972bd65e0fca94b2431cdd28",
+    "erc20-transfer-from-3-native.stdout": "b2183fc5d851ad7ca76c44715a3fe3c86b36e61aacd7c1da6cd4437e04ca51be",
+    "erc20-transfer-from-3-native.stderr": "1a7a55cf55fdd45edc554730f7c1787e53cfd3c3af002d8e1c334af75a2ce511",
+    "erc20-transfer-from-4-jolt.stdout": "8df2d856f606d6b2781d3c7767bda6f033bc8c77b8c34e551a20452098359ca6",
+    "erc20-transfer-from-4-jolt.stderr": "a50153c4112a49b3a3cabe04d2035bd110e59b9e9ba484e6ed87e0a46d44dd9d",
+    "erc20-transfer-from-4-native.stdout": "8df2d856f606d6b2781d3c7767bda6f033bc8c77b8c34e551a20452098359ca6",
+    "erc20-transfer-from-4-native.stderr": "2ff01182eeb4e8bc9f6d38fb71ec6f75604870897237825611aee65be52006d8",
+    "erc20-transfer-from-5-jolt.stdout": "fc62a014dec52b8900ca5af4b2c085a4669bcc4fc44e86fe927d87195a5771e7",
+    "erc20-transfer-from-5-jolt.stderr": "307b77528a3243a182ad30d8f445f22c63539ad06024805583b53f6d3cff1382",
+    "erc20-transfer-from-5-native.stdout": "fc62a014dec52b8900ca5af4b2c085a4669bcc4fc44e86fe927d87195a5771e7",
+    "erc20-transfer-from-5-native.stderr": "8eef4d2bd59d0a89991c51face77b4b5732e7b774d4e80a358b1c4b0b9b937bb",
+    "erc20-transfer-from-6-jolt.stdout": "eeb38eee05c487571d54bd37f991a62f549ec3568e0b729e06e6bd81fffb8968",
+    "erc20-transfer-from-6-jolt.stderr": "b2f50d2f232ac849faafe81d7de8a2e9ca304e65972bd65e0fca94b2431cdd28",
+    "erc20-transfer-from-6-native.stdout": "eeb38eee05c487571d54bd37f991a62f549ec3568e0b729e06e6bd81fffb8968",
+    "erc20-transfer-from-6-native.stderr": "1a7a55cf55fdd45edc554730f7c1787e53cfd3c3af002d8e1c334af75a2ce511",
+    "erc20-mixed-block-0-jolt.stdout": "a58555db812a606b71a2a5d6a4603e6e205f77c602e38f3e84f779164d6fd0d4",
+    "erc20-mixed-block-0-jolt.stderr": "244bf9d45d581cdfa37c0daae733ba0d165a4c4d0a87f1010c26b1e4fc470588",
+    "erc20-mixed-block-0-native.stdout": "a58555db812a606b71a2a5d6a4603e6e205f77c602e38f3e84f779164d6fd0d4",
+    "erc20-mixed-block-0-native.stderr": "c152d679a8472d79d4f0decfcb2606c2fe6c3f4b6df06eb9c1f9592642fa8b94",
+    "erc20-mixed-block-1-jolt.stdout": "2a1c6df0279b4576ae368682bc96fe8034341663dd9f647f113bcc37527d66cf",
+    "erc20-mixed-block-1-jolt.stderr": "6f410e3d4ad631c7c0ae14ffb2b8771d9e1313a059242005f2c2addbfe3812c1",
+    "erc20-mixed-block-1-native.stdout": "2a1c6df0279b4576ae368682bc96fe8034341663dd9f647f113bcc37527d66cf",
+    "erc20-mixed-block-1-native.stderr": "3e82f38b925ad8e76e887b43edd1340bc470e523dff1be75f2b862778f4f11c3",
+    "erc20-mixed-block-2-jolt.stdout": "9a94ab8a9e0042e51ddbe208d7267110f713a91d43a35239dcebb091796a8883",
+    "erc20-mixed-block-2-jolt.stderr": "d2f2e620962a53d2b535493c61c44cef80d27a33d5276659c82ed0187cf55132",
+    "erc20-mixed-block-2-native.stdout": "9a94ab8a9e0042e51ddbe208d7267110f713a91d43a35239dcebb091796a8883",
+    "erc20-mixed-block-2-native.stderr": "b0e2ae2a03e6f9f51213abb9490aea8eeec83276799a20d03008d17bf868d0e1",
+    "erc20-mixed-block-3-jolt.stdout": "bc5a392a387f1e2b3390ec7a9dd51b452d830a510459d83321319d3b73bc2347",
+    "erc20-mixed-block-3-jolt.stderr": "d2f2e620962a53d2b535493c61c44cef80d27a33d5276659c82ed0187cf55132",
+    "erc20-mixed-block-3-native.stdout": "bc5a392a387f1e2b3390ec7a9dd51b452d830a510459d83321319d3b73bc2347",
+    "erc20-mixed-block-3-native.stderr": "b0e2ae2a03e6f9f51213abb9490aea8eeec83276799a20d03008d17bf868d0e1",
+    "erc20-mixed-block-4-jolt.stdout": "1767cd85097e089405f72ffdbbac2cd7ae081760e8bad903fa3c764bab3c6313",
+    "erc20-mixed-block-4-jolt.stderr": "d2f2e620962a53d2b535493c61c44cef80d27a33d5276659c82ed0187cf55132",
+    "erc20-mixed-block-4-native.stdout": "1767cd85097e089405f72ffdbbac2cd7ae081760e8bad903fa3c764bab3c6313",
+    "erc20-mixed-block-4-native.stderr": "b0e2ae2a03e6f9f51213abb9490aea8eeec83276799a20d03008d17bf868d0e1",
+    "erc20-mixed-block-5-jolt.stdout": "af15124da4590f3103a42237d7a7080f3d84694b07cdc6bee9ff3b1e0dbcfa85",
+    "erc20-mixed-block-5-jolt.stderr": "d2f2e620962a53d2b535493c61c44cef80d27a33d5276659c82ed0187cf55132",
+    "erc20-mixed-block-5-native.stdout": "af15124da4590f3103a42237d7a7080f3d84694b07cdc6bee9ff3b1e0dbcfa85",
+    "erc20-mixed-block-5-native.stderr": "b0e2ae2a03e6f9f51213abb9490aea8eeec83276799a20d03008d17bf868d0e1",
+    "erc20-mixed-block-6-jolt.stdout": "98cf17645710f8daaf4299a71298c7b6678c545123a39f75525475a4633387c8",
+    "erc20-mixed-block-6-jolt.stderr": "d2f2e620962a53d2b535493c61c44cef80d27a33d5276659c82ed0187cf55132",
+    "erc20-mixed-block-6-native.stdout": "98cf17645710f8daaf4299a71298c7b6678c545123a39f75525475a4633387c8",
+    "erc20-mixed-block-6-native.stderr": "b0e2ae2a03e6f9f51213abb9490aea8eeec83276799a20d03008d17bf868d0e1",
+    "evm-erc20-transfer-0-jolt.stdout": "6a296f974f6f5f751fcd356ac4ed6507b71c160d23ccf40ae96ba9e284566ab9",
+    "evm-erc20-transfer-0-jolt.stderr": "3b2ec36540d14f454cd6ac2b0fbb58f17f7b16c5568343fbf4148c08b15c2617",
+    "evm-erc20-transfer-0-native.stdout": "6a296f974f6f5f751fcd356ac4ed6507b71c160d23ccf40ae96ba9e284566ab9",
+    "evm-erc20-transfer-0-native.stderr": "1a19aa32ade57fbc492d27a6b695d35538f95d63418ccd499f483c77daf47728",
+    "evm-erc20-transfer-1-jolt.stdout": "5c792551b797acdce9863cb18511684db8715dbec89821bd250f5d11689e7d4d",
+    "evm-erc20-transfer-1-jolt.stderr": "3b2ec36540d14f454cd6ac2b0fbb58f17f7b16c5568343fbf4148c08b15c2617",
+    "evm-erc20-transfer-1-native.stdout": "5c792551b797acdce9863cb18511684db8715dbec89821bd250f5d11689e7d4d",
+    "evm-erc20-transfer-1-native.stderr": "1a19aa32ade57fbc492d27a6b695d35538f95d63418ccd499f483c77daf47728",
+    "evm-erc20-transfer-2-jolt.stdout": "7d55327a4436a5baf4243aa3687eb2c6a63e800c1d074f9d0a0702667d3120d9",
+    "evm-erc20-transfer-2-jolt.stderr": "00ffc2f92e20affae2fce6b633de23e96b9abe94a6a9cb93cd6cd94322616d47",
+    "evm-erc20-transfer-2-native.stdout": "7d55327a4436a5baf4243aa3687eb2c6a63e800c1d074f9d0a0702667d3120d9",
+    "evm-erc20-transfer-2-native.stderr": "f9d0a29dbc0a8cc7cd6c20b77302696b19c4af4c3f9ec55a57a139310eb55e8a",
+    "evm-erc20-transfer-3-jolt.stdout": "aadb2acfca115a96883c1bb451f9285664d402ee5eaa53e1eec7789c23614410",
+    "evm-erc20-transfer-3-jolt.stderr": "5cc0a9e5b2904b97ca62563acfbb86bd9a7ee626a4b1eb9a1f2fa07acd378e2f",
+    "evm-erc20-transfer-3-native.stdout": "aadb2acfca115a96883c1bb451f9285664d402ee5eaa53e1eec7789c23614410",
+    "evm-erc20-transfer-3-native.stderr": "aef9014d952269b5fcf37b776843b16ddb24538a4b167fcfb7c7886290f8841b",
+    "evm-erc20-transfer-4-jolt.stdout": "33cb52e475319c648d204021448d16b253457e5d637c45b3e135c2e170e7b87b",
+    "evm-erc20-transfer-4-jolt.stderr": "00ffc2f92e20affae2fce6b633de23e96b9abe94a6a9cb93cd6cd94322616d47",
+    "evm-erc20-transfer-4-native.stdout": "33cb52e475319c648d204021448d16b253457e5d637c45b3e135c2e170e7b87b",
+    "evm-erc20-transfer-4-native.stderr": "f9d0a29dbc0a8cc7cd6c20b77302696b19c4af4c3f9ec55a57a139310eb55e8a",
+    "evm-erc20-transfer-5-jolt.stdout": "9aa942972c1a96bcb1906a7f051a4c9d21ae7640ab7732a0b8e1107bff1c823b",
+    "evm-erc20-transfer-5-jolt.stderr": "00ffc2f92e20affae2fce6b633de23e96b9abe94a6a9cb93cd6cd94322616d47",
+    "evm-erc20-transfer-5-native.stdout": "9aa942972c1a96bcb1906a7f051a4c9d21ae7640ab7732a0b8e1107bff1c823b",
+    "evm-erc20-transfer-5-native.stderr": "f9d0a29dbc0a8cc7cd6c20b77302696b19c4af4c3f9ec55a57a139310eb55e8a",
+    "evm-erc20-transfer-6-jolt.stdout": "1e90d3f14bde8b7dcff5608e8a1d3b8d32ea925a3fc63f3807c2ab08be18b30a",
+    "evm-erc20-transfer-6-jolt.stderr": "5cc0a9e5b2904b97ca62563acfbb86bd9a7ee626a4b1eb9a1f2fa07acd378e2f",
+    "evm-erc20-transfer-6-native.stdout": "1e90d3f14bde8b7dcff5608e8a1d3b8d32ea925a3fc63f3807c2ab08be18b30a",
+    "evm-erc20-transfer-6-native.stderr": "aef9014d952269b5fcf37b776843b16ddb24538a4b167fcfb7c7886290f8841b"
+  }
+}

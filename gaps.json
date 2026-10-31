@@ -18,18 +18,17 @@
   {
     "id": "external-reference-evidence",
     "claims": [
-      "reference-rv64i",
-      "reference-second-zkvm"
+      "reference-rv64i"
     ],
-    "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending. Run j: official Geth1.17.10 agrees with the delivered EVM guest on72 exact bytecode/calldata/storage outputs (37success,35exceptional), with5degraded-report canaries rejected; docs/reference-evm-j.md and artifacts/root-j/evm/run/receipt.json. This closes missing real-EVM execution evidence for these cases; external claims review remains pending. Second-zkVM evidence and ISA-auditor acceptance remain open."
+    "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending. Run j: official Geth1.17.10 agrees with the delivered EVM guest on72 exact bytecode/calldata/storage outputs (37success,35exceptional), with5degraded-report canaries rejected; docs/reference-evm-j.md and artifacts/root-j/evm/run/receipt.json. This closes missing real-EVM execution evidence for these cases; external claims review remains pending. Second-zkVM evidence and ISA-auditor acceptance remain open. Jolt tracer at the paper baseline7a052796e37311205cfc0add809bc012c44baa02, with explicit commission ELF/memory/ECALL ABI adapter and unchanged instruction operations, agrees with all15 unchanged guest ELFs on7 seeds/105 outputs AND retired counts; repeated by scripts/reference-jolt.py with5degraded-report canaries. docs/reference-jolt-j.md and artifacts/root-j/jolt/rerun/receipt.json. Required comparison is outputs only, not Jolt proofs. Independent audit remains pending."
   },
   {
     "id": "cycle-budget-binding",
     "claims": [
-      "rv64i-harvard",
-      "succinct-verifier"
+      "correctness-keccak-f1600",
+      "correctness-sha256-merkle-path"
     ],
-    "evidence": "Current 9a945f6 crates/mprove/src/c3.rs prove_c3 calls adaptive protocol3::run_guest_with_end with floor semantics; crates/mprove/src/bin/magnetar-verify.rs ignores requested --cycles for C3 beyond positivity. Commission requires halt within N and verification at that count. Root rvrun zero-seed keccak-f1600 reports 7038 retired instructions. Binding audit assigned to verify-growth; inherited floor disclosure is not treated as a resolution of this contract mismatch."
+    "evidence": "Strict requested-cycle binding was repaired and independently reproduced in run j: under-budget programs reject; exact halting boundary accepts; altered flags or jointly changed encoded request+flag reject cryptographically. Root truth table23commands/6cases plus current-binding controls and merged native14check gate pass. The remaining workload gap is different: existing delivered keccak and SHA256-Merkle guests exceed4096 retired instructions on known inputs; no faithful instruction-ceiling bypass is used. Optimize those guest implementations or obtain a proven check dispute; their mandated check-length fits remain open."
   },
   {
     "id": "active-field-ledger-mismatch",

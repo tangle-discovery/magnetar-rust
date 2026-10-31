@@ -1,0 +1,41 @@
+diff --git a/tracer/src/emulator/cpu.rs b/tracer/src/emulator/cpu.rs
+index cc318f3..a83b7dd 100644
+--- a/tracer/src/emulator/cpu.rs
++++ b/tracer/src/emulator/cpu.rs
+@@ -599,6 +599,9 @@ impl Cpu {
+         self.pc
+     }
+ 
++    /// Host ABI adapter: update PC after a handled ECALL.
++    pub fn reference_set_pc(&mut self, pc: u64) { self.pc = pc; }
++
+     /// Sets the reservation address for atomic memory operations
+     pub fn set_reservation(&mut self, address: u64, width: ReservationWidth) {
+         self.reservation = address;
+diff --git a/tracer/src/emulator/memory.rs b/tracer/src/emulator/memory.rs
+index def3df6..0360ac8 100644
+--- a/tracer/src/emulator/memory.rs
++++ b/tracer/src/emulator/memory.rs
+@@ -186,6 +186,10 @@ pub struct Memory {
+ }
+ 
+ impl Memory {
++    /// Host ABI adapter: use existing sparse backing for the full32-bit address space.
++    pub fn reference_init_sparse(&mut self, capacity: u64) {
++        self.data = MemoryData { backing: MemoryBacking::Sparse(HashMap::new()), num_doublewords: capacity.div_ceil(8) as usize, high_water: 0, checkpoint: None };
++    }
+     /// Creates a new empty memory with a capacity of 0.
+     pub(crate) fn empty() -> Self {
+         Self {
+diff --git a/tracer/src/emulator/mmu.rs b/tracer/src/emulator/mmu.rs
+index 5d4e196..1d5c535 100644
+--- a/tracer/src/emulator/mmu.rs
++++ b/tracer/src/emulator/mmu.rs
+@@ -1,6 +1,6 @@
+ /// DRAM base address. Offset from this base address
+ /// is the address in main memory.
+-pub const DRAM_BASE: u64 = RAM_START_ADDRESS;
++pub const DRAM_BASE: u64 = 0; // Magnetar reference ABI: sparse full32-bit RAM.
+ 
+ use crate::emulator::decode_cache::DecodeCache;
+ use crate::emulator::memory::Memory;

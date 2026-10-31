@@ -1,0 +1,11 @@
+{
+  "before_source": "a72a28c8a05ca5b2c5dfd7dc07c204d81592d558",
+  "after_source": "bfe2588c083f193b00674b6f27de7903a187f5af",
+  "guest": "guests/fibonacci.elf",
+  "input_sha256": "ae8aab7736856dc07c90538e436834e251a7863dd6ad4dc7f97015166a1d2e49",
+  "requested_cycles": 8192,
+  "before_bytes": 479240,
+  "after_bytes": 479248,
+  "delta_bytes": 8,
+  "reason": "One four-byte section length and one four-byte exact requested budget; same workload and input. Conditional binding repair, not a full-system security certificate."
+}
