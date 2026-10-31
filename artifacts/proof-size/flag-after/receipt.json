@@ -1,0 +1,27 @@
+[
+  {
+    "section": "registers",
+    "offset": 32124,
+    "before": 0,
+    "after": 2,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "[verify-warm] run 1/1 44.36 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical Twist fresh-binding flag\n",
+    "changed_proof": {
+      "path": "artifacts/proof-size/flag-after/registers-flag2.bin",
+      "bytes": 462812,
+      "sha256": "7f0730c4c707b6765c8697fb05a82c05aa2550056a97bca9a3cf33708730153b"
+    },
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/vk.bin",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/flag-after/registers-flag2.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/baseline-fib4096/public.json",
+      "--cycles",
+      "4096"
+    ]
+  }
+]
