@@ -44,7 +44,7 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-early-v1";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-v2";
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.
@@ -66,8 +66,10 @@ pub fn bind_c3_statement(
     output: &[u8],
     log_t: u32,
     retired: u32,
+    requested_cycles: u32,
     cm_g: &[u8; 32],
 ) -> Result<(), String> {
+    crate::budget::CycleBudget::new(requested_cycles as u64)?.check_retired(retired)?;
     vk.check_c3()?;
     if vk.flags != 1 || log_t > 24 || (retired as u64) > (1u64 << log_t) {
         return Err("unsupported Construction 3 statement header".into());
@@ -129,6 +131,8 @@ pub fn bind_c3_statement(
     ts.absorb_bytes(dom::PROOF_INIT, &geometry);
     ts.absorb_bytes(dom::PROOF_INIT, input);
     ts.absorb_bytes(dom::PROOF_INIT, output);
+    // Exact requested RV64I ceiling is distinct from padded virtual geometry.
+    ts.absorb_u32(dom::PROOF_INIT, requested_cycles);
     // Exactly the canonical on-wire magic/version/logT/retired header.
     ts.absorb_bytes(dom::PROOF_INIT, &ProofWriter::new(log_t, retired).finish());
     ts.absorb_u32(dom::PROOF_INIT, log_l2);
@@ -137,6 +141,7 @@ pub fn bind_c3_statement(
 }
 
 pub struct C3Proof {
+    pub requested_cycles: u32,
     pub log2_t: u32,
     pub retired: u32,
     pub log_l2: u32,
@@ -589,13 +594,12 @@ pub fn prove_c3(
     budget: u64,
 ) -> Result<C3Proof, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    // Floor semantics shared with protocol3::run_guest: double the budget
-    // (up to 2^24) until the guest halts; prove at the halting power of two.
+    // Exact RV64I instruction ceiling; virtual expansion/padding is separate.
     let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
         .map_err(|e| format!("guest run: {e}"))?;
     tmark("guest_exec");
     rmark("guest_exec");
-    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
+    prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc, budget)
 }
 
 /// Records-injectable proving core (shared by the honest path above and the
@@ -613,7 +617,12 @@ pub fn prove_c3_with_records(
     out: Vec<u8>,
     input: &[u8; 32],
     entry_pc: u32,
+    requested_cycles: u64,
 ) -> Result<C3Proof, String> {
+    let budget = crate::budget::CycleBudget::new(requested_cycles)?;
+    let requested_cycles = budget.requested();
+    let retired = records.iter().find(|r| r.halted).ok_or("no halted record")?.retired;
+    budget.check_retired(retired)?;
     // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
     // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
     // aliases to its word index mod 2^27 — sound and green as long as NO
@@ -873,6 +882,7 @@ pub fn prove_c3_with_records(
         &out,
         sys.log_t,
         retired as u32,
+        requested_cycles,
         &prepared.cm_g,
     )?;
     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
@@ -887,6 +897,7 @@ pub fn prove_c3_with_records(
             &out,
             sys.log_t,
             retired as u32,
+            requested_cycles,
             &prepared.cm_g,
         )?;
         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
@@ -1150,6 +1161,7 @@ pub fn prove_c3_with_records(
     tmark("serialize");
     rmark("serialize");
     Ok(C3Proof {
+        requested_cycles,
         log2_t: sys.log_t,
         retired: retired as u32,
         log_l2,
@@ -1203,9 +1215,10 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
     out
 }
 
-/// Serialize to the proof.bin framing (header + 9 sections in protocol order).
+/// Serialize the exact requested budget followed by stages in protocol order.
 pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {
     let mut w = ProofWriter::new(p.log2_t, p.retired);
+    w.section(|b| put_u32(b, p.requested_cycles));
     w.section(|b| b.extend_from_slice(&p.vs_section));
     w.section(|b| b.extend_from_slice(&p.regs_section));
     w.section(|b| b.extend_from_slice(&p.ram_section));
@@ -1228,6 +1241,10 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
             .map(|s| s.to_vec())
             .ok_or_else(|| format!("missing {name} section"))
     };
+    let budget_bytes = sect("requested cycles")?;
+    let requested_cycles = u32::from_le_bytes(budget_bytes.as_slice().try_into()
+        .map_err(|_| "requested cycles section must contain exactly four bytes")?);
+    crate::budget::CycleBudget::new(requested_cycles as u64)?.check_retired(retired)?;
     let vs = sect("VS")?;
     let regs = sect("TwistRegs")?;
     let ram = sect("TwistRam")?;
@@ -1242,6 +1259,7 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
         return Err("unexpected trailing section".into());
     }
     Ok(C3Proof {
+        requested_cycles,
         log2_t,
         retired,
         log_l2: 0,
@@ -1261,6 +1279,19 @@ pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {
 
 /// Jailed verification: vk (Construction 3 flavor) + proof + public input.
 pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {
+    verify_c3_inner(vk, input, output, bytes, None)
+}
+
+/// Verify against the caller's exact requested instruction budget. The CLI
+/// and prover self-check both enter this same cryptographic implementation.
+pub fn verify_c3_for_cycles(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8],
+    requested_cycles: u64) -> Result<(), String> {
+    let budget = crate::budget::CycleBudget::new(requested_cycles)?;
+    verify_c3_inner(vk, input, output, bytes, Some(budget))
+}
+
+fn verify_c3_inner(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8],
+    budget: Option<crate::budget::CycleBudget>) -> Result<(), String> {
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }
@@ -1271,6 +1302,10 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     // live in the key.
     vk.check_c3()?;
     let mut p = c3_from_bytes(bytes)?;
+    if let Some(budget) = budget {
+        budget.check_requested(p.requested_cycles)?;
+        budget.check_retired(p.retired)?;
+    }
     // log_l2 is not an on-wire field. Never bind the decoder's placeholder:
     // the canonical value comes from the full authenticated public output.
     p.log_l2 = output_log_l2(output)?;
@@ -1290,7 +1325,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .try_into()
         .unwrap();
     let mut ts = Transcript::new(C3_TRANSCRIPT);
-    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, &cm_g)?;
+    bind_c3_statement(&mut ts, vk, input, output, log_t, p.retired, p.requested_cycles, &cm_g)?;
     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
     tmark("v_verify_vs");
@@ -1830,6 +1865,7 @@ mod tests {
             out.clone(),
             &input,
             exp.entry_micro_pc,
+            1 << 13,
         )
         .unwrap();
         let vk = vk_of(&prog);
@@ -1893,7 +1929,7 @@ mod tests {
         drop(good_sys);
         drop(bad_sys);
         let error =
-            match prove_c3_with_records(&prog, &exp, forged, out, &input, exp.entry_micro_pc) {
+            match prove_c3_with_records(&prog, &exp, forged, out, &input, exp.entry_micro_pc, 1 << 13) {
                 Err(error) => error,
                 Ok(_) => panic!("XOR-preserving broken C3 record chain produced a proof"),
             };
@@ -1999,7 +2035,7 @@ mod tests {
         let cm_g = [0x81; 32];
         let first = |vk: &Vk, input: &[u8; 32], output: &[u8], log_t, retired, cm_g: &[u8; 32]| {
             let mut ts = Transcript::new(C3_TRANSCRIPT);
-            bind_c3_statement(&mut ts, vk, input, output, log_t, retired, cm_g)?;
+            bind_c3_statement(&mut ts, vk, input, output, log_t, retired, 1 << 13, cm_g)?;
             Ok::<_, String>(ts.challenge_field256(dom::VSO))
         };
         let baseline = first(&vk, &input, &output, 8, 108, &cm_g).unwrap();
@@ -2183,7 +2219,7 @@ mod tests {
             let prev_hook = std::panic::take_hook();
             std::panic::set_hook(Box::new(|_| {}));
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                prove_c3_with_records(&prog, &exp, records, out, &input, entry)
+                prove_c3_with_records(&prog, &exp, records, out, &input, entry, 1 << 13)
             }));
             std::panic::set_hook(prev_hook);
             r.ok().and_then(|r| r.ok())
