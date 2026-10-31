@@ -1,0 +1,10 @@
+{"label": "source-freeze", "argv": ["git", "diff", "--exit-code", "464ca04", "--", "crates", "vendor", "Cargo.toml", "Cargo.lock", ".cargo", "magnetar.json"], "cwd": "/home/agent/workspace/repo", "environment_additions": {}, "expected_exit": 0, "log": "source-freeze.log", "started_utc": "2026-10-31T23:49:48Z", "status": "FINISHED", "pid": 2516, "exit": 0, "wall_s": 0.019974001001173747, "user_s": 0.00605, "sys_s": 0.021176, "cpu_s": 0.027226, "peak_rss_bytes": 30871552, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"label": "build", "argv": ["cargo", "build", "--release", "--offline", "--locked"], "cwd": "/home/agent/workspace/repo", "environment_additions": {}, "expected_exit": 0, "log": "build.log", "started_utc": "2026-10-31T23:49:48Z", "status": "FINISHED", "pid": 2527, "exit": 0, "wall_s": 0.09088181700099085, "user_s": 0.024326, "sys_s": 0.06655699999999999, "cpu_s": 0.09088299999999999, "peak_rss_bytes": 36155392, "log_sha256": "bbc0e9f0388be06bfb024d9728296033bb1ca80ac50d5b4b2303e4fa3ac0ef6c"}
+{"label": "selfcheck", "argv": ["bash", "scripts/selfcheck.sh"], "cwd": "/home/agent/workspace/repo", "environment_additions": {}, "expected_exit": 0, "log": "selfcheck.log", "started_utc": "2026-10-31T23:49:48Z", "status": "FINISHED", "pid": 2538, "exit": 0, "wall_s": 3.838994855999772, "user_s": 3.068308, "sys_s": 2.013488, "cpu_s": 5.081796000000001, "peak_rss_bytes": 57942016, "log_sha256": "b12a151b09fe37270721b4c4d5049c747c8fe1cdf945849a72f68d02d2af724e"}
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/remeasure.py", line 92, in <module>
+    main()
+  File "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/remeasure.py", line 58, in main
+    assert 'PASS=19 FAIL=0 SKIP=0' in (out / 'selfcheck.log').read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

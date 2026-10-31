@@ -1,0 +1,14 @@
+tensor k=0 query_points=3 materialized_entries=1 parity=PASS
+tensor k=1 query_points=4 materialized_entries=2 parity=PASS
+tensor k=2 query_points=5 materialized_entries=4 parity=PASS
+tensor k=3 query_points=6 materialized_entries=8 parity=PASS
+tensor k=4 query_points=7 materialized_entries=16 parity=PASS
+tensor k=5 query_points=8 materialized_entries=32 parity=PASS
+tensor k=6 query_points=9 materialized_entries=64 parity=PASS
+tensor k=7 query_points=10 materialized_entries=128 parity=PASS
+tensor k=8 query_points=11 materialized_entries=256 parity=PASS
+tensor k=9 query_points=12 materialized_entries=512 parity=PASS
+tensor k=10 query_points=13 materialized_entries=1024 parity=PASS
+tensor k=11 query_points=14 materialized_entries=2048 parity=PASS
+tensor k=12 query_points=15 materialized_entries=4096 parity=PASS
+SOURCE_EXTRACTED_TENSOR_PARITY_PASS cells=13 changed_coordinate_rejects=12

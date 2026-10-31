@@ -1,0 +1,1 @@
+{"requested":16384,"retired":11727,"virtual_unpadded_rows":11728,"padded_virtual_rows":16384,"log_t":14,"a_rom":6,"output_bytes":8,"mosaic_bits_log":27,"mosaic_components":59,"packed_g_log":20,"basis":"Tensor","dims":[[14, 6], [11, 3]],"queries":149,"log_inv_rate":3}

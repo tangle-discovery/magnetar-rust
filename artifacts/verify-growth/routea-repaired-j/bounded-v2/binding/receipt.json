@@ -1,0 +1,117 @@
+{
+  "source_commit": "0dc3a0b15097359157f0bc57f9820796e16b8107",
+  "input_hex": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/repo/target/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/repo/target/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/repo/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/repo/target/release/libmhash.rlib",
+        "/home/agent/workspace/repo/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/check-binding",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/vk.bin",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/public.json",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/proof.bin",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "0f658065af085be5c76f3ffb4f352efbceb0a0acb873d65f0f218fcdd5c0874a",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "6a9321a37ec14b4eedcb360d842d7423c291754bd74c5a2cbb096a31597ee54b",
+    "public.json": "cfc67dea2d0b7b828319ca12dd72b44a22d8053fc18990dbfb9d3ac93b635d90",
+    "command-3.log": "58124f0423b8f6efe48948aa2584ee8d4865231978037135b6c92e1c7ac12b7f",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "f7caac45e54818b0cf6ae8edcf30069bd959afdc1c6285f10c35f5ca8181d0bb",
+    "command-5.log": "f45a1caf25db64b6c2ad7f35623d3de15914c8ad7d4dd92f9989f86b25700ae2",
+    "magnetar-preprocess": "e5eca5d24b699b886c60e1d1172103a535fd0be6b3a5444eeddf24d8c34251b3",
+    "magnetar-prove": "5895fca5b186ccb784338f7e464ef10672b10a3c1766272e18319cabf0a3fc34",
+    "magnetar-verify": "d5b8426b56d530b043c262fd3f8c447053e3c6010eea7e43c9c488323c64b0a4",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}
