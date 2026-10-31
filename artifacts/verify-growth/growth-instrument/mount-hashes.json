@@ -1,0 +1,23 @@
+{
+  "inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+  "inputs/commission.md": "16028497eb19002d36e5364763765168fcaabe62d56184904c83fb7f648bd7c8",
+  "inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+  "inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+  "inputs/reader-standard.json": "6dd38097ef095483b22e8408ad2b52cea93a531ee359815b29362326e46b3811",
+  "inputs/repository.md": "6be9af86d68f0a25977a4d30c964fb6a12cdeecfbf3bb6fc12cf90b55380fa78",
+  "inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+  "inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+  "inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+  "inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+  "inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+  "inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+  "skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+  "skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+  "skills/profile-authoring/references/acceptance-examples.md": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+  "skills/profile-authoring/references/execution-and-credentials.md": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+  "skills/profile-authoring/references/research-directors.md": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+  "skills/reader-quality/SKILL.md": "ead6e7f5466e8ccddfa2484e334e8117a17c4222a8cd82a0a399d4855ddf4c10",
+  "skills/reader-quality/audit.mjs": "a02ced3b5b2872874b560caef677f90592ae4ac4cd43c64209a3872eb91935b8",
+  "skills/reader-quality/prose.mjs": "9e3e7d35144d39fc6bd2d7f30038287b7c6b4cc47e4143e7d67a670ac1c41ad1",
+  "skills/research-director/SKILL.md": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d"
+}
