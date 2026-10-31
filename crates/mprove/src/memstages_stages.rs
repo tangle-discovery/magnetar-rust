@@ -26,7 +26,7 @@ use mfield::tower256::F256;
 use mfield::K as FK;
 use mhash::{dom, Transcript};
 use mmem::addr::expand_component;
-use mmem::dep::field::{add, inv, mul};
+use mmem::dep::field::{add, inv, mul, from_u128, ZERO, ONE};
 use mmem::dep::mle::{bind_leading, eq, eq_table, eval_mle, lt_mle};
 use mmem::dep::sumcheck::{
     eval_poly, Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
@@ -40,30 +40,29 @@ use mmem::tape as mtape;
 use mmem::twist::{self, TwistTrace, ELL};
 use mpoly::{PolyId, VirtualClaim};
 
-type K = u128; // mmem stub field == mfield::K bits (mmem claims.rs cross-check)
+type K = F256;
 
 // ─── transcript plumbing ─────────────────────────────────────────────────────
 
 /// Canonical K -> F256 embedding for ledger VirtualClaims (D6 family).
 fn fk256(x: K) -> F256 {
-    F256::from_k(FK(x))
+    x
 }
 
 fn f256_to_k(x: F256) -> K {
-    x.to_k().expect("ledger claims embed K canonically").0
+    x
 }
 
 fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {
-    let owned: Vec<FK> = vs.iter().map(|&x| FK(x)).collect();
-    tr.absorb_fields(d, &owned);
+    for &v in vs { tr.absorb_field256(d, v); }
 }
 
 fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
-    tr.absorb_field(d, FK(v));
+    tr.absorb_field256(d, v);
 }
 
 fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
-    tr.challenge_field(d).0
+    tr.challenge_field256(d)
 }
 
 fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {
@@ -78,7 +77,7 @@ pub struct FsChallenges<'a> {
 }
 
 impl ChallengeSource for FsChallenges<'_> {
-    fn challenge_field(&mut self) -> u128 {
+    fn challenge_field(&mut self) -> K {
         challenge_fld(self.tr, self.dom_tag)
     }
 }
@@ -141,24 +140,24 @@ fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
 
 pub(crate) fn sample_point(j: usize) -> K {
     match j {
-        0 => 0,
-        1 => 1,
-        _ => 1u128 << (j + 2),
+        0 => ZERO,
+        1 => ONE,
+        _ => from_u128(1u128 << (j + 2)),
     }
 }
 
 pub(crate) fn interpolate(ys: &[K]) -> Vec<K> {
     let n = ys.len();
     let xs: Vec<K> = (0..n).map(sample_point).collect();
-    let mut coeffs = vec![0u128; n];
+    let mut coeffs = vec![ZERO; n];
     for j in 0..n {
-        let mut num: Vec<K> = vec![1u128];
-        let mut den: K = 1;
+        let mut num: Vec<K> = vec![ONE];
+        let mut den: K = ONE;
         for k in 0..n {
             if k == j {
                 continue;
             }
-            let mut next = vec![0u128; num.len() + 1];
+            let mut next = vec![ZERO; num.len() + 1];
             for (i, &c) in num.iter().enumerate() {
                 next[i] = add(next[i], mul(c, xs[k]));
                 next[i + 1] = add(next[i + 1], c);
@@ -192,7 +191,7 @@ fn round_message(
     assert!(d < 8, "driver degree cap 7 exceeded");
     let remaining = inst.num_vars - v - 1;
     let n_entries = 1usize << remaining;
-    let mut ys = vec![0u128; d + 1];
+    let mut ys = vec![ZERO; d + 1];
     for (pi, p) in inst.products.iter().enumerate() {
         let mut plans: Vec<(&FoldedFactor, Option<u32>, Vec<Gather>)> = Vec::new();
         for f in &folded[pi] {
@@ -209,8 +208,8 @@ fn round_message(
                 .collect();
             plans.push((f, pos, g));
         }
-        let mut slots: Vec<[K; 8]> = vec![[0u128; 8]; p.factors.len()];
-        let mut const_vals: Vec<K> = vec![0u128; p.factors.len()];
+        let mut slots: Vec<[K; 8]> = vec![[ZERO; 8]; p.factors.len()];
+        let mut const_vals: Vec<K> = vec![ZERO; p.factors.len()];
         for e in 0..n_entries {
             let mut fi = 0usize;
             let mut ci = 0usize;
@@ -250,7 +249,7 @@ fn round_message(
                 }
             }
             for (j, y) in ys.iter_mut().enumerate() {
-                let mut acc: K = 1;
+                let mut acc: K = ONE;
                 for (k, f) in p.factors.iter().enumerate() {
                     let val = match f {
                         Factor::Const(_) => const_vals[k],
@@ -370,7 +369,7 @@ pub fn sc_verify_bound(
         }
         absorb_flds(tr, d, &msg.0);
         let p0 = msg.0[0];
-        let p1 = eval_poly(&msg.0, 1);
+        let p1 = eval_poly(&msg.0, ONE);
         if add(p0, p1) != expected {
             return Err(format!("round {v} does not telescope"));
         }
@@ -382,9 +381,9 @@ pub fn sc_verify_bound(
     for c in &proof.claims {
         claim_map.insert(c.id, c.value);
     }
-    let mut total: K = 0;
+    let mut total: K = ZERO;
     for p in &inst.products {
-        let mut acc: K = 1;
+        let mut acc: K = ONE;
         for f in &p.factors {
             let val = match f {
                 Factor::Table(t) => *claim_map.get(&t.id).ok_or("missing table claim")?,
@@ -584,16 +583,16 @@ impl StageCtx {
 }
 
 fn eq_weight(r_o: &[K], o: usize) -> K {
-    let mut acc: K = 1;
+    let mut acc: K = ONE;
     for t in 0..ELL {
-        let bit = ((o >> t) & 1) as u128;
-        acc = mul(acc, add(add(1, r_o[t]), bit));
+        let bit = from_u128(((o >> t) & 1) as u128);
+        acc = mul(acc, add(add(ONE, r_o[t]), bit));
     }
     acc
 }
 
 fn pack_weight(o: usize) -> K {
-    1u128 << o
+    from_u128(1u128 << o)
 }
 
 fn bit_col(incs: &[u64], o: usize) -> Vec<u8> {
@@ -601,7 +600,7 @@ fn bit_col(incs: &[u64], o: usize) -> Vec<u8> {
 }
 
 fn bits_of(tab: &[K]) -> Vec<u8> {
-    tab.iter().map(|&x| (x & 1) as u8).collect()
+    tab.iter().map(|&x| { assert!(x == ZERO || x == ONE); (x == ONE) as u8 }).collect()
 }
 
 // ─── one-hot / non-emptiness / bit-binding wrappers ──────────────────────────
@@ -628,7 +627,7 @@ pub fn onehot_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize) -
     let a_rp = onehot::fix_address_block(comp, w, n, &params.r_prime);
     let inst = SumcheckInstance {
         num_vars: n,
-        claim: 0,
+        claim: ZERO,
         products: vec![
             Product {
                 factors: vec![
@@ -693,7 +692,7 @@ pub fn onehot_verify(
     };
     let inst = SumcheckInstance {
         num_vars: n,
-        claim: 0,
+        claim: ZERO,
         products: vec![
             Product {
                 factors: vec![
@@ -731,7 +730,7 @@ pub fn nonempty_prove(tr: &mut Transcript, comp: &Component, w: usize, n: usize)
     let rho = challenge_vec(tr, dom::TWIST, n);
     let inst = SumcheckInstance {
         num_vars: w + n,
-        claim: 1,
+        claim: ONE,
         products: vec![Product {
             factors: vec![
                 Factor::Eq {
@@ -755,7 +754,7 @@ pub fn nonempty_verify(
     // Structure-only (see onehot_verify): no table values enter the check.
     let inst = SumcheckInstance {
         num_vars: w + n,
-        claim: 1,
+        claim: ONE,
         products: vec![Product {
             factors: vec![
                 Factor::Eq {
@@ -821,7 +820,7 @@ pub fn onehot_prove_at(
     let a_rp = fix_address_block_at(addrs, i, w, n, &params.r_prime);
     let inst = SumcheckInstance {
         num_vars: n,
-        claim: 0,
+        claim: ZERO,
         products: vec![
             Product {
                 factors: vec![
@@ -878,17 +877,17 @@ pub fn nonempty_prove_at(
     let deg = 2usize;
     let pts: Vec<K> = (0..=deg).map(sample_point).collect();
     let mut eqf = eq_table(&rho);
-    let mut cvals: Vec<K> = vec![1u128; t];
+    let mut cvals: Vec<K> = vec![ONE; t];
     // ---- u rounds (variables 0..w): degree 1, table factor only ----
     for v in 0..w {
-        let mut m0: K = 0;
-        let mut m1: K = 0;
+        let mut m0: K = ZERO;
+        let mut m1: K = ZERO;
         for j in 0..t {
             let e = mul(eqf[j], cvals[j]);
-            if e != 0 {
+            if e != ZERO {
                 m0 = add(
                     m0,
-                    mul(e, add(1, ((chunk_of(addrs, j, i, w) >> v) & 1) as u128)),
+                    mul(e, add(ONE, from_u128(((chunk_of(addrs, j, i, w) >> v) & 1) as u128))),
                 );
                 m1 = add(m1, e);
             }
@@ -901,13 +900,13 @@ pub fn nonempty_prove_at(
         for (j, c) in cvals.iter_mut().enumerate() {
             *c = mul(
                 *c,
-                add(add(1, r), ((chunk_of(addrs, j, i, w) >> v) & 1) as u128),
+                add(add(ONE, r), from_u128(((chunk_of(addrs, j, i, w) >> v) & 1) as u128)),
             );
         }
     }
     // ---- j rounds (variables w..w+n): degree 2, (eq, C) pair fold ----
     for _ in 0..n {
-        let mut ys = vec![0u128; deg + 1];
+        let mut ys = vec![ZERO; deg + 1];
         let half = eqf.len() / 2;
         for e in 0..half {
             let (elo, ehi) = (eqf[2 * e], eqf[2 * e + 1]);
@@ -959,9 +958,9 @@ pub fn bitbind_prove(tr: &mut Transcript, comps: &[Component], a: usize, n: usiz
     let full = mmem::addr::full_onehot(comps, a, n);
     let mut bits = Vec::with_capacity(a);
     for t in 0..a {
-        let mut jt = vec![0u128; 1 << n];
+        let mut jt = vec![ZERO; 1 << n];
         for idx in 0..(1usize << (a + n)) {
-            if full[idx] != 0 {
+            if full[idx] != ZERO {
                 let k = idx & ((1 << a) - 1);
                 if (k >> t) & 1 == 1 {
                     jt[idx >> a] = add(jt[idx >> a], full[idx]);
@@ -975,10 +974,10 @@ pub fn bitbind_prove(tr: &mut Transcript, comps: &[Component], a: usize, n: usiz
     let claim: K = bits
         .iter()
         .zip(gamma.iter())
-        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
-    let mut wtab = vec![0u128; 1 << a];
+        .fold(ZERO, |acc, (v, g)| add(acc, mul(*v, *g)));
+    let mut wtab = vec![ZERO; 1 << a];
     for k in 0..(1usize << a) {
-        let mut acc: K = 0;
+        let mut acc: K = ZERO;
         for t in 0..a {
             if (k >> t) & 1 == 1 {
                 acc = add(acc, gamma[t]);
@@ -1021,10 +1020,10 @@ pub fn bitbind_verify(
         .bits
         .iter()
         .zip(proof.gamma.iter())
-        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
-    let mut wtab = vec![0u128; 1 << a];
+        .fold(ZERO, |acc, (v, g)| add(acc, mul(*v, *g)));
+    let mut wtab = vec![ZERO; 1 << a];
     for k in 0..(1usize << a) {
-        let mut acc: K = 0;
+        let mut acc: K = ZERO;
         for t in 0..a {
             if (k >> t) & 1 == 1 {
                 acc = add(acc, gamma[t]);
@@ -1042,7 +1041,7 @@ pub fn bitbind_verify(
             i,
             0,
             a + n,
-            vec![0u128; 1 << (a + n)],
+            vec![ZERO; 1 << (a + n)],
         )));
     }
     let inst = SumcheckInstance {
@@ -1055,7 +1054,7 @@ pub fn bitbind_verify(
         return Err("bitbind ρ* mismatch".into());
     }
     let wclaim = proof.sc.claim(d)?;
-    let closed: K = (0..a).fold(0, |acc, t| add(acc, mul(gamma[t], got[t])));
+    let closed: K = (0..a).fold(ZERO, |acc, t| add(acc, mul(gamma[t], got[t])));
     if wclaim != closed {
         return Err("W claim ≠ Σ γ_t ρ*_t".into());
     }
@@ -1135,7 +1134,7 @@ pub fn i3_instance(
 pub fn g_table(n: usize, r_j: &[K]) -> Vec<K> {
     (0..(1usize << n))
         .map(|u| {
-            let bits: Vec<K> = (0..n).map(|t| ((u >> t) & 1) as u128).collect();
+            let bits: Vec<K> = (0..n).map(|t| ((u >> t) & 1) as u128).map(from_u128).collect();
             lt_mle(&bits, r_j)
         })
         .collect()
@@ -1218,7 +1217,7 @@ fn compressed_iota_at(words: &[u64], r_o: &[K], r_low: &[K]) -> K {
     let tab: Vec<K> = words
         .iter()
         .map(|&v| {
-            let mut acc: K = 0;
+            let mut acc: K = ZERO;
             for o in 0..ELL {
                 if (v >> o) & 1 == 1 {
                     acc = add(acc, wts[o]);
@@ -1232,9 +1231,9 @@ fn compressed_iota_at(words: &[u64], r_o: &[K], r_low: &[K]) -> K {
 
 /// Tail product of the zero-tail identity: Π_{i≥w}(1 + r_i).
 fn ram0_tail(r_k: &[K], log_words: usize) -> K {
-    let mut tail: K = 1;
+    let mut tail: K = ONE;
     for i in log_words..r_k.len() {
-        tail = mul(tail, add(1, r_k[i]));
+        tail = mul(tail, add(ONE, r_k[i]));
     }
     tail
 }
@@ -1244,7 +1243,7 @@ fn push_component_claim(ctx: &mut StageCtx, comp: &Component, point: &[K], value
     ctx.ids.next_aux += 1;
     ctx.push_g(
         poly,
-        comp.iter().map(|&x| (x & 1) as u8).collect(),
+        bits_of(comp),
         point,
         value,
     );
@@ -1295,7 +1294,7 @@ pub fn twist_mem_prove(
     // prior claims (VS stand-ins): êrv_s and êwv.
     let wts = twist::word_weights(&r_o);
     let compress = |v: u64| -> K {
-        let mut acc: K = 0;
+        let mut acc: K = ZERO;
         for o in 0..ELL {
             if (v >> o) & 1 == 1 {
                 acc = add(acc, wts[o]);
@@ -1353,19 +1352,14 @@ pub fn twist_mem_prove(
     let mut ram0_cm = None;
     let mut ram0_table = None;
     if let M0Kind::Ram { log_words } = params.m0 {
-        let wts0 = twist::word_weights(&r_o);
-        let mut tab: Vec<FK> = (0..(1usize << log_words))
-            .map(|k| {
+        // Commit the challenge-independent RAM0 bit table; evaluations use
+        // r_o || r_k, so arbitrary high-limb compression remains intact.
+        let ram_bits: Vec<u8> = (0..(1usize << log_words))
+            .flat_map(|k| {
                 let word = ram_words.get(k).copied().unwrap_or(0);
-                let mut acc: K = 0;
-                for o in 0..ELL {
-                    if (word >> o) & 1 == 1 {
-                        acc = add(acc, wts0[o]);
-                    }
-                }
-                FK(acc)
-            })
-            .collect();
+                (0..64).map(move |o| ((word >> o) & 1) as u8)
+            }).collect();
+        let mut tab = mpcs::ringswitch::pack_bits(&ram_bits);
         while tab.len() < 64 {
             tab.push(FK::ZERO);
         }
@@ -1419,12 +1413,12 @@ pub fn twist_mem_prove(
         let mut bits = Vec::with_capacity(ELL);
         for o in 0..ELL {
             let col: Vec<K> = (0..(1usize << n))
-                .map(|j| ((trace.incs[j] >> o) & 1) as u128)
+                .map(|j| ((trace.incs[j] >> o) & 1) as u128).map(from_u128)
                 .collect();
             bits.push(eval_mle(&col, &incw_points[k]));
         }
         absorb_flds(tr, dom::TWIST, &bits);
-        let chk: K = (0..ELL).fold(0, |acc, o| add(acc, mul(eq_weight(&r_o, o), bits[o])));
+        let chk: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(eq_weight(&r_o, o), bits[o])));
         assert_eq!(chk, incw_values[k], "IncW bit decomposition mismatch");
         push_inc_bits(ctx, &trace.incs, &bits, &incw_points[k], stage);
         ctx.record_internal(&incw_points[k], incw_values[k], stage);
@@ -1437,22 +1431,22 @@ pub fn twist_mem_prove(
     if matches!(params.m0, M0Kind::Ram { .. }) {
         let fr_o = challenge_vec(tr, dom::TWIST, ELL);
         let fr_j = challenge_vec(tr, dom::TWIST, n);
-        let packed: Vec<K> = trace.incs.iter().map(|&v| v as K).collect();
+        let packed: Vec<K> = trace.incs.iter().map(|&v| from_u128(v as u128)).collect();
         let v = eval_mle(&packed, &fr_j);
         let mut bits = Vec::with_capacity(ELL);
         for o in 0..ELL {
             let col: Vec<K> = (0..(1usize << n))
-                .map(|j| ((trace.incs[j] >> o) & 1) as u128)
+                .map(|j| ((trace.incs[j] >> o) & 1) as u128).map(from_u128)
                 .collect();
             bits.push(eval_mle(&col, &fr_j));
         }
         absorb_fld(tr, dom::TWIST, v);
         absorb_flds(tr, dom::TWIST, &bits);
-        let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), bits[o])));
+        let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), bits[o])));
         assert_eq!(pack, v, "fresh claim packing check");
         // the consumed claim is the eq-compressed inc at (fr_o, fr_j); the
         // packed value stays bound by the packing check above.
-        let compressed: K = (0..ELL).fold(0, |acc, o| add(acc, mul(eq_weight(&fr_o, o), bits[o])));
+        let compressed: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(eq_weight(&fr_o, o), bits[o])));
         ctx.record(
             PolyId::Packed(ctx.ids.next_packed),
             &fr_j,
@@ -1558,7 +1552,7 @@ pub fn twist_mem_prove(
         for (i, iota) in ram0_iota.iter().enumerate() {
             ctx.record(
                 PolyId::Ram0,
-                &src_points[i][..log_words],
+                &[r_o.clone(), src_points[i][..log_words].to_vec()].concat(),
                 *iota,
                 stage,
                 Stage::Mosaic,
@@ -1712,7 +1706,7 @@ pub fn twist_mem_verify(
             return Err("IncW bit width".into());
         }
         absorb_flds(tr, dom::TWIST, bits);
-        let chk: K = (0..ELL).fold(0, |acc, o| add(acc, mul(eq_weight(&r_o, o), bits[o])));
+        let chk: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(eq_weight(&r_o, o), bits[o])));
         if chk != incw_vals[k] {
             return Err("IncW eq-weight check failed".into());
         }
@@ -1729,11 +1723,11 @@ pub fn twist_mem_verify(
         if bits.len() != ELL {
             return Err("fresh bit width".into());
         }
-        let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), bits[o])));
+        let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), bits[o])));
         if pack != *v {
             return Err("fresh claim packing check failed".into());
         }
-        let compressed: K = (0..ELL).fold(0, |acc, o| {
+        let compressed: K = (0..ELL).fold(ZERO, |acc, o| {
             add(
                 acc,
                 mul(eq_weight(&fresh_pts_ref(&fresh_pts).0, o), bits[o]),
@@ -1792,14 +1786,14 @@ pub struct TwistTapeProof {
 }
 
 /// The placed-byte (k, j) table of the tape segment.
-fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<K> {
-    let mut pb = vec![0u128; 1 << (3 + n)];
+fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<u8> {
+    let mut pb = vec![0u8; 1 << (3 + n)];
     for j in 0..(1usize << n) {
         let e = &trace.emissions[j];
         for k in 0..8usize {
             let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
             pb[(j << 3) | k] = if in_range {
-                e.bytes[k - e.off] as u128
+                e.bytes[k - e.off]
             } else {
                 0
             };
@@ -1811,10 +1805,10 @@ fn tape_placed_table(trace: &mtape::TapeTrace, n: usize) -> Vec<K> {
 fn tau_weights(tau: &[K]) -> Vec<K> {
     (0..8usize)
         .map(|k| {
-            let mut wt: K = 1;
+            let mut wt: K = ONE;
             for t in 0..3 {
-                let bit = ((k >> t) & 1) as u128;
-                wt = mul(wt, add(add(1, tau[t]), bit));
+                let bit = from_u128(((k >> t) & 1) as u128);
+                wt = mul(wt, add(add(ONE, tau[t]), bit));
             }
             wt
         })
@@ -1860,12 +1854,12 @@ pub fn twist_tape_prove(
     let mut inc_bits = Vec::with_capacity(ELL);
     for o in 0..ELL {
         let col: Vec<K> = (0..(1usize << n))
-            .map(|j| ((incs[j] >> o) & 1) as u128)
+            .map(|j| ((incs[j] >> o) & 1) as u128).map(from_u128)
             .collect();
         inc_bits.push(eval_mle(&col, &rho_j));
     }
     absorb_flds(tr, dom::TWIST, &inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
+    let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
     assert_eq!(pack, final_sc.claim(d).unwrap(), "tape IncP packing check");
 
     let mut onehot_v = Vec::with_capacity(d);
@@ -1881,9 +1875,9 @@ pub fn twist_tape_prove(
     let tau = challenge_vec(tr, dom::TWIST, 3);
     let pb = tape_placed_table(trace, n);
     let wts = tau_weights(&tau);
-    let mut cval: K = 0;
+    let mut cval: K = ZERO;
     for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, inc_bits[8 * k + b])));
+        let byte_val: K = (0..8).fold(ZERO, |acc, b| add(acc, mul(from_u128(1u128 << b), inc_bits[8 * k + b])));
         cval = add(cval, mul(wts[k], byte_val));
     }
     let placing_inst = SumcheckInstance {
@@ -1896,7 +1890,7 @@ pub fn twist_tape_prove(
                     tau: rho_j.clone(),
                     first_var: 3,
                 },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, pb.clone())),
+                Factor::Table(TableFactor::span(0, 0, 3 + n, pb.iter().map(|&b| from_u128(b as u128)).collect())),
             ],
         }],
     };
@@ -1905,12 +1899,12 @@ pub fn twist_tape_prove(
     let mut seg_bits = Vec::with_capacity(8);
     for b in 0..8 {
         let col: Vec<K> = (0..(1usize << (3 + n)))
-            .map(|idx| ((pb[idx] >> b) & 1) as u128)
+            .map(|idx| ((pb[idx] >> b) & 1) as u128).map(from_u128)
             .collect();
         seg_bits.push(eval_mle(&col, &placing.rho));
     }
     absorb_flds(tr, dom::TWIST, &seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, seg_bits[b])));
+    let seg_pack: K = (0..8).fold(ZERO, |acc, b| add(acc, mul(from_u128(1u128 << b), seg_bits[b])));
     assert_eq!(seg_pack, pb_claim, "tape segment packing check");
 
     // Ledger + G components.
@@ -1991,7 +1985,7 @@ pub fn twist_tape_verify(
     tr.absorb_bytes(dom::TWIST, output);
     let r_k = challenge_vec(tr, dom::TWIST, a);
     let claim = mtape::final_memory_eval(&r_k, output);
-    let phv = vec![0u128; 1 << (a + n)];
+    let phv = vec![ZERO; 1 << (a + n)];
     let mut fs = vec![Factor::Eq {
         tau: r_k,
         first_var: 0,
@@ -2003,7 +1997,7 @@ pub fn twist_tape_verify(
         d,
         a,
         n,
-        vec![0u128; 1 << n],
+        vec![ZERO; 1 << n],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -2020,7 +2014,7 @@ pub fn twist_tape_verify(
         return Err("tape inc bit width".into());
     }
     absorb_flds(tr, dom::TWIST, &proof.inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
+    let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
     if pack != proof.final_sc.claim(d)? {
         return Err("tape IncP packing check failed".into());
     }
@@ -2041,10 +2035,10 @@ pub fn twist_tape_verify(
         return Err("τ mismatch".into());
     }
     let wts = tau_weights(&tau);
-    let mut cval: K = 0;
+    let mut cval: K = ZERO;
     for k in 0..8usize {
-        let byte_val: K = (0..8).fold(0, |acc, b| {
-            add(acc, mul(1u128 << b, proof.inc_bits[8 * k + b]))
+        let byte_val: K = (0..8).fold(ZERO, |acc, b| {
+            add(acc, mul(from_u128(1u128 << b), proof.inc_bits[8 * k + b]))
         });
         cval = add(cval, mul(wts[k], byte_val));
     }
@@ -2058,7 +2052,7 @@ pub fn twist_tape_verify(
                     tau: rho_j,
                     first_var: 3,
                 },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
+                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![ZERO; 1 << (3 + n)])),
             ],
         }],
     };
@@ -2074,7 +2068,7 @@ pub fn twist_tape_verify(
         return Err("tape segment bit width".into());
     }
     absorb_flds(tr, dom::TWIST, &proof.seg_bits);
-    let seg_pack: K = (0..8).fold(0, |acc, b| add(acc, mul(1u128 << b, proof.seg_bits[b])));
+    let seg_pack: K = (0..8).fold(ZERO, |acc, b| add(acc, mul(from_u128(1u128 << b), proof.seg_bits[b])));
     if seg_pack != proof.placing.claim(0)? {
         return Err("tape segment packing check failed".into());
     }
@@ -2120,8 +2114,8 @@ pub fn twist_state_prove(
     tr.absorb_bytes(dom::TWIST, &wit.m0.to_le_bytes());
     let final_state = wit.final_state();
     tr.absorb_bytes(dom::TWIST, &final_state.to_le_bytes());
-    let incs_k: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
-    let claim = add(final_state as K, wit.m0 as K);
+    let incs_k: Vec<K> = wit.incs().iter().map(|&v| from_u128(v as u128)).collect();
+    let claim = add(from_u128(final_state as u128), from_u128(wit.m0 as u128));
     let inst = SumcheckInstance {
         num_vars: n,
         claim,
@@ -2134,12 +2128,12 @@ pub fn twist_state_prove(
     let mut inc_bits = Vec::with_capacity(ELL);
     for o in 0..ELL {
         let col: Vec<K> = (0..(1usize << n))
-            .map(|j| ((raw[j] >> o) & 1) as u128)
+            .map(|j| ((raw[j] >> o) & 1) as u128).map(from_u128)
             .collect();
         inc_bits.push(eval_mle(&col, &sc.rho));
     }
     absorb_flds(tr, dom::TWIST, &inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
+    let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), inc_bits[o])));
     assert_eq!(pack, sc.claim(0).unwrap(), "state inc packing check");
     push_inc_bits(ctx, &raw, &inc_bits, &sc.rho, Stage::TwistState);
     TwistStateProof {
@@ -2165,7 +2159,7 @@ pub fn twist_state_verify(
     if state_retired(proof.final_state) > cycles {
         return Err("retired exceeds --cycles".into());
     }
-    let claim = add(proof.final_state as K, m0 as K);
+    let claim = add(from_u128(proof.final_state as u128), from_u128(m0 as u128));
     let inst = SumcheckInstance {
         num_vars: n,
         claim,
@@ -2174,7 +2168,7 @@ pub fn twist_state_verify(
                 0,
                 0,
                 n,
-                vec![0u128; 1 << n],
+                vec![ZERO; 1 << n],
             ))],
         }],
     };
@@ -2186,7 +2180,7 @@ pub fn twist_state_verify(
         return Err("state inc bit width".into());
     }
     absorb_flds(tr, dom::TWIST, &proof.inc_bits);
-    let pack: K = (0..ELL).fold(0, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
+    let pack: K = (0..ELL).fold(ZERO, |acc, o| add(acc, mul(pack_weight(o), proof.inc_bits[o])));
     if pack != proof.sc.claim(0)? {
         return Err("state inc packing check failed".into());
     }
@@ -2213,10 +2207,10 @@ pub fn router_shift_prove(
     let r_o = challenge_vec(tr, dom::ROUTER, router::SH_O);
     let r_j = challenge_vec(tr, dom::ROUTER, n);
     let (x, qlo, qhi, y) = router::shift_tables(wit, n);
-    let mut yt = vec![0u128; 1 << (router::SH_O + n)];
+    let mut yt = vec![ZERO; 1 << (router::SH_O + n)];
     for j in 0..(1usize << n) {
         for o in 0..64usize {
-            yt[(j << router::SH_O) | o] = ((y[j] >> o) & 1) as u128;
+            yt[(j << router::SH_O) | o] = from_u128(((y[j] >> o) & 1) as u128);
         }
     }
     let mut pt = r_o.clone();
@@ -2318,7 +2312,7 @@ pub fn router_shift_verify(
     let js = 21;
     // structure-only factor table; the public claim is checked via the
     // sparse closed form (eval_rsh_public).
-    let rsh = vec![0u128; 1 << 21];
+    let rsh = vec![ZERO; 1 << 21];
     let inst = SumcheckInstance {
         num_vars: js + n,
         claim: proof.claim,
@@ -2335,17 +2329,17 @@ pub fn router_shift_verify(
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (14..14 + router::SH_U).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (router::SH_U + n)],
+                    vals: vec![ZERO; 1 << (router::SH_U + n)],
                 }),
                 Factor::Table(TableFactor {
                     id: 1,
                     vars: (6..6 + router::SH_HLO).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (router::SH_HLO + n)],
+                    vals: vec![ZERO; 1 << (router::SH_HLO + n)],
                 }),
                 Factor::Table(TableFactor {
                     id: 2,
                     vars: (8..8 + router::SH_HHI).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (router::SH_HHI + n)],
+                    vals: vec![ZERO; 1 << (router::SH_HHI + n)],
                 }),
                 Factor::Table(TableFactor::span(3, 0, 21, rsh.clone())),
             ],
@@ -2367,12 +2361,12 @@ pub fn router_shift_verify(
 /// of a 2^21 dense-table evaluation (the verifier never touches the table).
 pub fn eval_rsh_public(pt: &[K]) -> K {
     assert_eq!(pt.len(), 21);
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for (idx, one) in router::rsh_support() {
-        if one == 1 {
-            let mut e: K = 1;
+        if one == ONE {
+            let mut e: K = ONE;
             for t in 0..21 {
-                e = mul(e, add(add(1, pt[t]), ((idx >> t) & 1) as u128));
+                e = mul(e, add(add(ONE, pt[t]), from_u128(((idx >> t) & 1) as u128)));
             }
             acc = add(acc, e);
         }
@@ -2403,10 +2397,10 @@ pub fn router_store_prove(
 ) -> RouterStoreProof {
     let (x, q) = router::store_tables(wit, n);
     let wts = twist::word_weights(r_o);
-    let mut inc = vec![0u128; 1 << n];
+    let mut inc = vec![ZERO; 1 << n];
     for j in 0..(1usize << n) {
         let v = router::store_inc(wit, j);
-        let mut cw: K = 0;
+        let mut cw: K = ZERO;
         for o in 0..64usize {
             if (v >> o) & 1 == 1 {
                 cw = add(cw, wts[o]);
@@ -2437,10 +2431,10 @@ pub fn router_store_prove(
         Factor::Table(TableFactor::span(2, 0, js, rc)),
     ];
     for t in 0..router::ST_A {
-        let mut et = vec![0u128; 1 << (1 + n)];
+        let mut et = vec![ZERO; 1 << (1 + n)];
         for j in 0..(1usize << n) {
             for b in 0..2usize {
-                et[(j << 1) | b] = add(add(1, b as u128), wit.lowbits[j][t] as u128);
+                et[(j << 1) | b] = add(add(ONE, from_u128(b as u128)), from_u128(wit.lowbits[j][t] as u128));
             }
         }
         fs.push(Factor::Table(TableFactor {
@@ -2459,16 +2453,16 @@ pub fn router_store_prove(
     };
     let sc = sc_prove_bound(tr, dom::ROUTER, &inst);
     let rho = &sc.rho;
-    let mut lb = [0u128; router::ST_A];
+    let mut lb = [ZERO; router::ST_A];
     for t in 0..router::ST_A {
         let col: Vec<K> = (0..(1usize << n))
-            .map(|j| wit.lowbits[j][t] as u128)
+            .map(|j| wit.lowbits[j][t] as u128).map(from_u128)
             .collect();
         lb[t] = eval_mle(&col, &rho[js..]);
     }
     absorb_flds(tr, dom::ROUTER, &lb);
     for t in 0..router::ST_A {
-        let expected = add(add(1, rho[router::ST_H + router::ST_U + t]), lb[t]);
+        let expected = add(add(ONE, rho[router::ST_H + router::ST_U + t]), lb[t]);
         assert_eq!(sc.claim(3 + t).unwrap(), expected, "lowbits eq-binding");
     }
 
@@ -2521,12 +2515,12 @@ pub fn router_store_verify(
             vars: (router::ST_H..router::ST_H + router::ST_U)
                 .chain(js..js + n)
                 .collect(),
-            vals: vec![0u128; 1 << (router::ST_U + n)],
+            vals: vec![ZERO; 1 << (router::ST_U + n)],
         }),
         Factor::Table(TableFactor {
             id: 1,
             vars: (0..router::ST_H).chain(js..js + n).collect(),
-            vals: vec![0u128; 1 << (router::ST_H + n)],
+            vals: vec![ZERO; 1 << (router::ST_H + n)],
         }),
         Factor::Table(TableFactor::span(2, 0, js, rc.clone())),
     ];
@@ -2537,7 +2531,7 @@ pub fn router_store_verify(
                 .into_iter()
                 .chain(js..js + n)
                 .collect(),
-            vals: vec![0u128; 1 << (1 + n)],
+            vals: vec![ZERO; 1 << (1 + n)],
         }));
     }
     let inst = SumcheckInstance {
@@ -2555,7 +2549,7 @@ pub fn router_store_verify(
     }
     absorb_flds(tr, dom::ROUTER, &proof.lb);
     for t in 0..router::ST_A {
-        let expected = add(add(1, rho[router::ST_H + router::ST_U + t]), proof.lb[t]);
+        let expected = add(add(ONE, rho[router::ST_H + router::ST_U + t]), proof.lb[t]);
         if proof.sc.claim(3 + t)? != expected {
             return Err("lowbits eq-binding failed".into());
         }
@@ -2588,7 +2582,7 @@ pub struct ShoutStageProof {
 fn nonzero_fld(tr: &mut Transcript, d: u32) -> K {
     loop {
         let x = challenge_fld(tr, d);
-        if x != 0 {
+        if x != ZERO {
             return x;
         }
     }
@@ -2630,7 +2624,7 @@ pub fn shout_stage_prove(
     let alpha0 = nonzero_fld(tr, dom::SHOUT);
     let alpha = challenge_vec(tr, dom::SHOUT, a);
     let gamma = challenge_vec(tr, dom::SHOUT, c);
-    let mut phi = vec![0u128; 1 << a];
+    let mut phi = vec![ZERO; 1 << a];
     for k in 0..(1usize << a) {
         let mut acc: K = alpha0;
         for t in 0..a {
@@ -2692,7 +2686,7 @@ pub fn shout_stage_prove(
     for (h, &rcv) in rom_cols.iter().enumerate() {
         let mut pt = addr_pt.clone();
         for b in 0..col_bits {
-            pt.push(((h >> b) & 1) as u128);
+            pt.push(from_u128(((h >> b) & 1) as u128));
         }
         ctx.record(PolyId::Rom(h as u32), &pt, rcv, Stage::Shout, Stage::Mosaic);
     }
@@ -2711,7 +2705,7 @@ fn fetch_addrs(comps: &[Component], w: usize, n: usize) -> Vec<usize> {
     let mut addrs = vec![0usize; 1 << n];
     for j in 0..(1usize << n) {
         for u in 0..(1usize << w) {
-            if comp[(j << w) | u] == 1 {
+            if comp[(j << w) | u] == ONE {
                 addrs[j] = u;
             }
         }
@@ -2758,14 +2752,14 @@ pub fn shout_stage_verify(
             i,
             0,
             a + n,
-            vec![0u128; 1 << (a + n)],
+            vec![ZERO; 1 << (a + n)],
         )));
     }
     fs.push(Factor::Table(TableFactor::span(
         d,
         0,
         a,
-        vec![0u128; 1 << a],
+        vec![ZERO; 1 << a],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -2872,7 +2866,7 @@ pub fn toy_commit_params(len: usize) -> LigeritoParams {
 fn pad_point(point: &[K], log_len: usize) -> Vec<K> {
     let mut pt = point.to_vec();
     while pt.len() < log_len {
-        pt.push(0);
+        pt.push(ZERO);
     }
     pt
 }
@@ -2907,8 +2901,8 @@ pub fn mosaic_stage_prove(
         .map(|(i, c)| {
             (
                 i,
-                c.point.iter().map(|&x| F256::from_k(FK(x))).collect(),
-                F256::from_k(FK(c.value)),
+                c.point.iter().map(|&x| x).collect(),
+                c.value,
             )
         })
         .collect();
@@ -2935,9 +2929,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.rom_log_len);
         absorb_flds(tr, dom::ROM, &pt);
         absorb_fld(tr, dom::ROM, *value);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
         let mut p = LigeritoProver::new(public.rom_params.clone(), tables.rom.clone());
-        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
+        let pf = p.open(tr, &pt_k, *value);
         eval_rom.push((pt, *value, pf));
     }
     let ram0_claims = ctx
@@ -2950,9 +2944,9 @@ pub fn mosaic_stage_prove(
         let pt = pad_point(point, public.ram0_log_len);
         absorb_flds(tr, dom::RAM0, &pt);
         absorb_fld(tr, dom::RAM0, *value);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
         let mut p = LigeritoProver::new(public.ram0_params.clone(), tables.ram0.clone());
-        let pf = p.open(tr, &pt_k, F256::from_k(FK(*value)));
+        let pf = p.open(tr, &pt_k, *value);
         eval_ram0.push((pt, *value, pf));
     }
 
@@ -3003,8 +2997,8 @@ pub fn mosaic_stage_verify(
         .map(|(i, (p, v))| {
             (
                 i,
-                p.iter().map(|&x| F256::from_k(FK(x))).collect(),
-                F256::from_k(FK(*v)),
+                p.iter().map(|&x| x).collect(),
+                *v,
             )
         })
         .collect();
@@ -3046,12 +3040,12 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::ROM, pt);
         absorb_fld(tr, dom::ROM, *v);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
         if !eval_verify(
             &public.rom_params,
             &public.cm_rom,
             &pt_k,
-            F256::from_k(FK(*v)),
+            *v,
             pf,
             tr,
         ) {
@@ -3072,12 +3066,12 @@ pub fn mosaic_stage_verify(
         }
         absorb_flds(tr, dom::RAM0, pt);
         absorb_fld(tr, dom::RAM0, *v);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| F256::from_k(FK(x))).collect();
+        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
         if !eval_verify(
             &public.ram0_params,
             &public.cm_ram0,
             &pt_k,
-            F256::from_k(FK(*v)),
+            *v,
             pf,
             tr,
         ) {
@@ -3129,7 +3123,7 @@ impl RouterStoreProof {
 
 impl TwistStateProof {
     pub fn messages(&self) -> Vec<K> {
-        let mut v = vec![self.final_state as K];
+        let mut v = vec![from_u128(self.final_state as u128)];
         v.extend(self.inc_bits.clone());
         v.extend(sc_msgs(&self.sc.sc));
         v
@@ -3149,7 +3143,7 @@ impl TwistStateProof {
         if j >= msgs.len() {
             return false;
         }
-        *msgs[j] = add(*msgs[j], 1);
+        *msgs[j] = add(*msgs[j], ONE);
         true
     }
 }
@@ -3161,7 +3155,7 @@ impl RouterShiftProof {
         if i >= msgs.len() {
             return false;
         }
-        *msgs[i] = add(*msgs[i], 1);
+        *msgs[i] = add(*msgs[i], ONE);
         true
     }
 }
@@ -3174,7 +3168,7 @@ impl RouterStoreProof {
         if i >= msgs.len() {
             return false;
         }
-        *msgs[i] = add(*msgs[i], 1);
+        *msgs[i] = add(*msgs[i], ONE);
         true
     }
 }
@@ -3259,7 +3253,7 @@ impl TwistMemProof {
         if i >= msgs.len() {
             return false;
         }
-        *msgs[i] = add(*msgs[i], 1);
+        *msgs[i] = add(*msgs[i], ONE);
         true
     }
 }
@@ -3304,7 +3298,7 @@ impl TwistTapeProof {
         if i >= msgs.len() {
             return false;
         }
-        *msgs[i] = add(*msgs[i], 1);
+        *msgs[i] = add(*msgs[i], ONE);
         true
     }
 }
@@ -3335,7 +3329,7 @@ impl ShoutStageProof {
         if i >= msgs.len() {
             return false;
         }
-        *msgs[i] = add(*msgs[i], 1);
+        *msgs[i] = add(*msgs[i], ONE);
         true
     }
 }
@@ -3344,7 +3338,7 @@ impl ShoutStageProof {
 /// limb per step; every byte of the canonical serialization is covered since
 /// each limb flip changes canonical bytes).
 fn f256_words(x: F256) -> [K; 2] {
-    [x.lo.0, x.hi.0]
+    [from_u128(x.lo.0), from_u128(x.hi.0)]
 }
 
 fn flip_f256_limb(x: &mut F256, limb: usize) {
@@ -3419,14 +3413,14 @@ impl MosaicStageProof {
         for (p_i, p) in self.comp_points.iter_mut().enumerate() {
             let _ = p_i;
             if idx < p.len() {
-                p[idx] = add(p[idx], 1);
+                p[idx] = add(p[idx], ONE);
                 return true;
             }
             idx -= p.len();
         }
         if idx < self.comp_values.len() {
             let c = &mut self.comp_values[idx];
-            *c = add(*c, 1);
+            *c = add(*c, ONE);
             return true;
         }
         idx -= self.comp_values.len();
@@ -3488,11 +3482,11 @@ impl MosaicStageProof {
                 (pt, val)
             };
             if idx < pt.len() {
-                pt[idx] = add(pt[idx], 1);
+                pt[idx] = add(pt[idx], ONE);
                 return true;
             }
             if idx == pt.len() {
-                *val = add(*val, 1);
+                *val = add(*val, ONE);
                 return true;
             }
             idx -= pt.len() + 1;
@@ -3504,13 +3498,13 @@ impl MosaicStageProof {
 // ─── canonical wire serialization (stage-proof payloads) ─────────────────────
 //
 // Little-endian, length-prefixed, matching wire.rs field-element framing
-// (16-byte canonical K). The section headers themselves belong to wire.rs;
+// (32-byte canonical F256). The section headers themselves belong to wire.rs;
 // these methods give the CLIs the payload bytes per stage section.
 
 use crate::wire::{put_u32, SectionReader, WireError};
 
 fn put_k(b: &mut Vec<u8>, v: K) {
-    b.extend_from_slice(&FK(v).canonical_bytes());
+    b.extend_from_slice(&v.canonical_bytes());
 }
 
 fn put_f256(b: &mut Vec<u8>, v: F256) {
@@ -3524,12 +3518,12 @@ fn put_ks(b: &mut Vec<u8>, vs: &[K]) {
 }
 
 fn get_ks(r: &mut SectionReader, n: usize) -> Result<Vec<K>, WireError> {
-    // wire-input hygiene: every element is 16 bytes; refuse counts that
+    // wire-input hygiene: every element is 32 bytes; refuse counts that
     // cannot fit in the remaining section (prevents allocation DoS).
-    if n > (r.buf.len() - r.pos) / 16 {
+    if n > (r.buf.len() - r.pos) / 32 {
         return Err(WireError::BadLength);
     }
-    Ok(r.fields(n)?.iter().map(|&x| x.0).collect())
+    r.fields256(n)
 }
 
 fn put_sc(b: &mut Vec<u8>, sc: &SumcheckProof) {
@@ -3556,7 +3550,7 @@ fn get_sc(rd: &mut SectionReader) -> Result<SumcheckProof, WireError> {
     let mut claims = Vec::new();
     for _ in 0..ncl {
         let id = rd.u32()? as usize;
-        let value = rd.field()?.0;
+        let value = rd.field256()?;
         claims.push(TableClaim { id, value });
     }
     Ok(SumcheckProof { rounds, claims })
@@ -3590,7 +3584,7 @@ fn get_onehot(rd: &mut SectionReader) -> Result<OnehotSc, WireError> {
     let rr = get_ks(rd, n1)?;
     let n2 = rd.u32()? as usize;
     let rp = get_ks(rd, n2)?;
-    let big_c = rd.field()?.0;
+    let big_c = rd.field256()?;
     Ok(OnehotSc {
         sc,
         r: rr,
@@ -3705,6 +3699,7 @@ pub fn twist_mem_from_bytes(bytes: &[u8]) -> Result<TwistMemProof, WireError> {
     let niota = r.u32()? as usize;
     let ram0_iota = get_ks(&mut r, niota)?;
     let has_cm = r.u32()?;
+    if has_cm > 1 { return Err(WireError::BadLength); }
     let ram0_cm = if has_cm == 1 {
         Some(r.take(32)?.try_into().unwrap())
     } else {
@@ -3721,14 +3716,16 @@ pub fn twist_mem_from_bytes(bytes: &[u8]) -> Result<TwistMemProof, WireError> {
         incw_bits.push(get_ks(&mut r, n)?);
     }
     let hf = r.u32()?;
+    if hf > 1 { return Err(WireError::BadLength); }
     let fresh = if hf == 1 {
-        let v = r.field()?.0;
+        let v = r.field256()?;
         let n = r.u32()? as usize;
         Some((v, get_ks(&mut r, n)?))
     } else {
         None
     };
     let hfp = r.u32()?;
+    if hfp > 1 { return Err(WireError::BadLength); }
     let fresh_pts = if hfp == 1 {
         let na = r.u32()? as usize;
         let a = get_ks(&mut r, na)?;
@@ -3874,7 +3871,7 @@ pub fn router_shift_to_bytes(p: &RouterShiftProof) -> Vec<u8> {
 
 pub fn router_shift_from_bytes(bytes: &[u8]) -> Result<RouterShiftProof, WireError> {
     let mut r = SectionReader::new(bytes);
-    let claim = r.field()?.0;
+    let claim = r.field256()?;
     let sc = get_bound(&mut r)?;
     if !r.done() {
         return Err(WireError::BadLength);
@@ -3892,7 +3889,7 @@ pub fn router_store_to_bytes(p: &RouterStoreProof) -> Vec<u8> {
 pub fn router_store_from_bytes(bytes: &[u8]) -> Result<RouterStoreProof, WireError> {
     let mut r = SectionReader::new(bytes);
     let sc = get_bound(&mut r)?;
-    let lb = [r.field()?.0, r.field()?.0, r.field()?.0];
+    let lb = [r.field256()?, r.field256()?, r.field256()?];
     if !r.done() {
         return Err(WireError::BadLength);
     }
@@ -3922,7 +3919,7 @@ pub fn shout_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, WireError> {
     let bits = get_ks(&mut r, n1)?;
     let n2 = r.u32()? as usize;
     let values = get_ks(&mut r, n2)?;
-    let alpha0 = r.field()?.0;
+    let alpha0 = r.field256()?;
     let n3 = r.u32()? as usize;
     let alpha = get_ks(&mut r, n3)?;
     let n4 = r.u32()? as usize;
@@ -4029,7 +4026,7 @@ pub fn mosaic_from_bytes(
     for _ in 0..ner {
         let n = r.u32()? as usize;
         let pt = get_ks(&mut r, n)?;
-        let v = r.field()?.0;
+        let v = r.field256()?;
         let pl = r.u32()? as usize;
         let pb = r.take(pl)?;
         let pf = LigeritoProof::from_bytes(pb, rom_params).ok_or(WireError::BadLength)?;
@@ -4040,7 +4037,7 @@ pub fn mosaic_from_bytes(
     for _ in 0..nea {
         let n = r.u32()? as usize;
         let pt = get_ks(&mut r, n)?;
-        let v = r.field()?.0;
+        let v = r.field256()?;
         let pl = r.u32()? as usize;
         let pb = r.take(pl)?;
         let pf = LigeritoProof::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;

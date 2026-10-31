@@ -1,0 +1,3835 @@
+[
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:91:51\n    |\n 91 |                 pt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                                    -------------- ^ expected `F256`, found `u128`\n    |                                    |\n    |                                    arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 3786,
+        "byte_start": 3785,
+        "column_end": 52,
+        "column_start": 51,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 91,
+        "line_start": 91,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 52,
+            "highlight_start": 51,
+            "text": "                pt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 3784,
+        "byte_start": 3770,
+        "column_end": 50,
+        "column_start": 36,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 91,
+        "line_start": 91,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 50,
+            "highlight_start": 36,
+            "text": "                pt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:92:32\n    |\n 92 |                 memwire::fk256(value),\n    |                 -------------- ^^^^^ expected `F256`, found `u128`\n    |                 |\n    |                 arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 3836,
+        "byte_start": 3831,
+        "column_end": 37,
+        "column_start": 32,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 92,
+        "line_start": 92,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 37,
+            "highlight_start": 32,
+            "text": "                memwire::fk256(value),"
+          }
+        ]
+      },
+      {
+        "byte_end": 3830,
+        "byte_start": 3816,
+        "column_end": 31,
+        "column_start": 17,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 92,
+        "line_start": 92,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 17,
+            "text": "                memwire::fk256(value),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:182:44\n    |\n182 |         ypt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 7121,
+        "byte_start": 7120,
+        "column_end": 45,
+        "column_start": 44,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 182,
+        "line_start": 182,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 45,
+            "highlight_start": 44,
+            "text": "        ypt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 7119,
+        "byte_start": 7105,
+        "column_end": 43,
+        "column_start": 29,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 182,
+        "line_start": 182,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 43,
+            "highlight_start": 29,
+            "text": "        ypt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:183:24\n    |\n183 |         memwire::fk256(shift_y),\n    |         -------------- ^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 7165,
+        "byte_start": 7158,
+        "column_end": 31,
+        "column_start": 24,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 183,
+        "line_start": 183,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 24,
+            "text": "        memwire::fk256(shift_y),"
+          }
+        ]
+      },
+      {
+        "byte_end": 7157,
+        "byte_start": 7143,
+        "column_end": 23,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 183,
+        "line_start": 183,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 23,
+            "highlight_start": 9,
+            "text": "        memwire::fk256(shift_y),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:189:44\n    |\n189 |         xpt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 7387,
+        "byte_start": 7386,
+        "column_end": 45,
+        "column_start": 44,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 189,
+        "line_start": 189,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 45,
+            "highlight_start": 44,
+            "text": "        xpt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 7385,
+        "byte_start": 7371,
+        "column_end": 43,
+        "column_start": 29,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 189,
+        "line_start": 189,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 43,
+            "highlight_start": 29,
+            "text": "        xpt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:190:24\n    |\n190 |         memwire::fk256(shift_rs1v),\n    |         -------------- ^^^^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 7434,
+        "byte_start": 7424,
+        "column_end": 34,
+        "column_start": 24,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 190,
+        "line_start": 190,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 24,
+            "text": "        memwire::fk256(shift_rs1v),"
+          }
+        ]
+      },
+      {
+        "byte_end": 7423,
+        "byte_start": 7409,
+        "column_end": 23,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 190,
+        "line_start": 190,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 23,
+            "highlight_start": 9,
+            "text": "        memwire::fk256(shift_rs1v),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:218:44\n    |\n218 |         spt.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                             -------------- ^ expected `F256`, found `u128`\n    |                             |\n    |                             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 8387,
+        "byte_start": 8386,
+        "column_end": 45,
+        "column_start": 44,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 218,
+        "line_start": 218,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 45,
+            "highlight_start": 44,
+            "text": "        spt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 8385,
+        "byte_start": 8371,
+        "column_end": 43,
+        "column_start": 29,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 218,
+        "line_start": 218,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 43,
+            "highlight_start": 29,
+            "text": "        spt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:219:24\n    |\n219 |         memwire::fk256(store_x),\n    |         -------------- ^^^^^^^ expected `F256`, found `u128`\n    |         |\n    |         arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 8431,
+        "byte_start": 8424,
+        "column_end": 31,
+        "column_start": 24,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 219,
+        "line_start": 219,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 24,
+            "text": "        memwire::fk256(store_x),"
+          }
+        ]
+      },
+      {
+        "byte_end": 8423,
+        "byte_start": 8409,
+        "column_end": 23,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 219,
+        "line_start": 219,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 23,
+            "highlight_start": 9,
+            "text": "        memwire::fk256(store_x),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0277]: a value of type `Vec<(Vec<u128>, u128)>` cannot be built from an iterator over elements of type `(Vec<F256>, F256)`\n   --> crates/mprove/src/c3.rs:253:10\n    |\n253 |         .collect();\n    |          ^^^^^^^ value of type `Vec<(Vec<u128>, u128)>` cannot be built from `std::iter::Iterator<Item=(Vec<F256>, F256)>`\n    |\n    = help: the trait `FromIterator<(Vec<F256>, F256)>` is not implemented for `Vec<(Vec<u128>, u128)>`\n            but trait `FromIterator<(Vec<u128>, u128)>` is implemented for it\n    = help: for that trait implementation, expected `u128`, found `F256`\nnote: the method call chain might not have had the expected associated types\n   --> crates/mprove/src/c3.rs:241:10\n    |\n240 |       let iota: Vec<(Vec<u128>, u128)> = (0..=1)\n    |                                          ------- this expression has type `RangeInclusive<usize>`\n241 |           .map(|k| {\n    |  __________^\n242 | |             let src = if k == 0 {\n243 | |                 &ram_proof.i2[0].rho\n244 | |             } else {\n...   |\n252 | |         })\n    | |__________^ `Iterator::Item` is `(Vec<F256>, F256)` here\nnote: required by a bound in `std::iter::Iterator::collect`\n   --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/iter/traits/iterator.rs:2014:5\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "help",
+        "message": "the trait `FromIterator<(Vec<F256>, F256)>` is not implemented for `Vec<(Vec<u128>, u128)>`\nbut trait `FromIterator<(Vec<u128>, u128)>` is implemented for it",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "help",
+        "message": "for that trait implementation, expected `u128`, found `F256`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "the method call chain might not have had the expected associated types",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 9120,
+            "byte_start": 9113,
+            "column_end": 47,
+            "column_start": 40,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "this expression has type `RangeInclusive<usize>`",
+            "line_end": 240,
+            "line_start": 240,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 47,
+                "highlight_start": 40,
+                "text": "    let iota: Vec<(Vec<u128>, u128)> = (0..=1)"
+              }
+            ]
+          },
+          {
+            "byte_end": 9480,
+            "byte_start": 9130,
+            "column_end": 11,
+            "column_start": 10,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": "`Iterator::Item` is `(Vec<F256>, F256)` here",
+            "line_end": 252,
+            "line_start": 241,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 10,
+                "text": "        .map(|k| {"
+              },
+              {
+                "highlight_end": 34,
+                "highlight_start": 1,
+                "text": "            let src = if k == 0 {"
+              },
+              {
+                "highlight_end": 37,
+                "highlight_start": 1,
+                "text": "                &ram_proof.i2[0].rho"
+              },
+              {
+                "highlight_end": 21,
+                "highlight_start": 1,
+                "text": "            } else {"
+              },
+              {
+                "highlight_end": 34,
+                "highlight_start": 1,
+                "text": "                &ram_proof.i3.rho"
+              },
+              {
+                "highlight_end": 15,
+                "highlight_start": 1,
+                "text": "            };"
+              },
+              {
+                "highlight_end": 60,
+                "highlight_start": 1,
+                "text": "            let pt = &src[..log_words.min(memwire::RAM_A)];"
+              },
+              {
+                "highlight_end": 14,
+                "highlight_start": 1,
+                "text": "            ("
+              },
+              {
+                "highlight_end": 61,
+                "highlight_start": 1,
+                "text": "                [ram_proof.q.clone(), pt.to_vec()].concat(),"
+              },
+              {
+                "highlight_end": 40,
+                "highlight_start": 1,
+                "text": "                ram_proof.ram0_iota[k],"
+              },
+              {
+                "highlight_end": 14,
+                "highlight_start": 1,
+                "text": "            )"
+              },
+              {
+                "highlight_end": 11,
+                "highlight_start": 1,
+                "text": "        })"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "required by a bound in `std::iter::Iterator::collect`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 68001,
+            "byte_start": 67920,
+            "column_end": 21,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "/rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/iter/traits/iterator.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 2016,
+            "line_start": 2014,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": []
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0277",
+      "explanation": "You tried to use a type which doesn't implement some trait in a place which\nexpected that trait.\n\nErroneous code example:\n\n```compile_fail,E0277\n// here we declare the Foo trait with a bar method\ntrait Foo {\n    fn bar(&self);\n}\n\n// we now declare a function which takes an object implementing the Foo trait\nfn some_func<T: Foo>(foo: T) {\n    foo.bar();\n}\n\nfn main() {\n    // we now call the method with the i32 type, which doesn't implement\n    // the Foo trait\n    some_func(5i32); // error: the trait bound `i32 : Foo` is not satisfied\n}\n```\n\nIn order to fix this error, verify that the type you're using does implement\nthe trait. Example:\n\n```\ntrait Foo {\n    fn bar(&self);\n}\n\n// we implement the trait on the i32 type\nimpl Foo for i32 {\n    fn bar(&self) {}\n}\n\nfn some_func<T: Foo>(foo: T) {\n    foo.bar(); // we can now use this method since i32 implements the\n               // Foo trait\n}\n\nfn main() {\n    some_func(5i32); // ok!\n}\n```\n\nOr in a generic context, an erroneous code example would look like:\n\n```compile_fail,E0277\nfn some_func<T>(foo: T) {\n    println!(\"{:?}\", foo); // error: the trait `core::fmt::Debug` is not\n                           //        implemented for the type `T`\n}\n\nfn main() {\n    // We now call the method with the i32 type,\n    // which *does* implement the Debug trait.\n    some_func(5i32);\n}\n```\n\nNote that the error here is in the definition of the generic function. Although\nwe only call it with a parameter that does implement `Debug`, the compiler\nstill rejects the function. It must work with all possible input types. In\norder to make this example compile, we need to restrict the generic type we're\naccepting:\n\n```\nuse std::fmt;\n\n// Restrict the input type to types that implement Debug.\nfn some_func<T: fmt::Debug>(foo: T) {\n    println!(\"{:?}\", foo);\n}\n\nfn main() {\n    // Calling the method is still fine, as i32 implements Debug.\n    some_func(5i32);\n\n    // This would fail to compile now:\n    // struct WithoutDebug;\n    // some_func(WithoutDebug);\n}\n```\n\nRust only looks at the signature of the called function, as such it must\nalready specify all requirements that will be used for every type parameter.\n"
+    },
+    "level": "error",
+    "message": "a value of type `Vec<(Vec<u128>, u128)>` cannot be built from an iterator over elements of type `(Vec<F256>, F256)`",
+    "spans": [
+      {
+        "byte_end": 9497,
+        "byte_start": 9490,
+        "column_end": 17,
+        "column_start": 10,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "value of type `Vec<(Vec<u128>, u128)>` cannot be built from `std::iter::Iterator<Item=(Vec<F256>, F256)>`",
+        "line_end": 253,
+        "line_start": 253,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 17,
+            "highlight_start": 10,
+            "text": "        .collect();"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:736:35\n    |\n736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n    |             --------------------- ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n    |             |\n    |             arguments to this function are incorrect\n    |\nnote: function defined here\n   --> /home/agent/workspace/repo/crates/mmem/src/dep/field.rs:19:8\n    |\n 19 | pub fn add(a: K, b: K) -> K {\n    |        ^^^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 552,
+            "byte_start": 549,
+            "column_end": 11,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mmem/src/dep/field.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 19,
+            "line_start": 19,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 11,
+                "highlight_start": 8,
+                "text": "pub fn add(a: K, b: K) -> K {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 29013,
+        "byte_start": 28997,
+        "column_end": 51,
+        "column_start": 35,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 736,
+        "line_start": 736,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 51,
+            "highlight_start": 35,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      },
+      {
+        "byte_end": 28996,
+        "byte_start": 28975,
+        "column_end": 34,
+        "column_start": 13,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 736,
+        "line_start": 736,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 13,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:736:13\n    |\n733 |     let mut fresh_compressed: u128 = 0;\n    |                               ---- expected due to this type\n...\n736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u128`, found `F256`\n\n",
+    "$message_type": "diagnostic",
+    "children": [],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 29055,
+        "byte_start": 28975,
+        "column_end": 93,
+        "column_start": 13,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 736,
+        "line_start": 736,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 93,
+            "highlight_start": 13,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      },
+      {
+        "byte_end": 28909,
+        "byte_start": 28905,
+        "column_end": 35,
+        "column_start": 31,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected due to this type",
+        "line_end": 733,
+        "line_start": 733,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 35,
+            "highlight_start": 31,
+            "text": "    let mut fresh_compressed: u128 = 0;"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:745:66\n     |\n 745 |     let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);\n     |                 -----------------                                ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |                 |\n     |                 arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire_stages.rs:1256:8\n     |\n1256 | pub fn store_stage_prove(\n     |        ^^^^^^^^^^^^^^^^^\n...\n1261 |     claim: K,\n     |     --------\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 46281,
+            "byte_start": 46273,
+            "column_end": 13,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire_stages.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 1261,
+            "line_start": 1261,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 5,
+                "text": "    claim: K,"
+              }
+            ]
+          },
+          {
+            "byte_end": 46196,
+            "byte_start": 46179,
+            "column_end": 25,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire_stages.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1256,
+            "line_start": 1256,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 25,
+                "highlight_start": 8,
+                "text": "pub fn store_stage_prove("
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 29305,
+        "byte_start": 29289,
+        "column_end": 82,
+        "column_start": 66,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 745,
+        "line_start": 745,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 82,
+            "highlight_start": 66,
+            "text": "    let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);"
+          }
+        ]
+      },
+      {
+        "byte_end": 29257,
+        "byte_start": 29240,
+        "column_end": 34,
+        "column_start": 17,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 745,
+        "line_start": 745,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 17,
+            "text": "    let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: arguments to this function are incorrect\n   --> crates/mprove/src/c3.rs:791:15\n    |\n791 |     let asm = assemble_claims(\n    |               ^^^^^^^^^^^^^^^\n...\n806 |         shift.proof.y_claim,\n    |         ------------------- expected `u128`, found `F256`\n807 |         shift.proof.rs1v_claim,\n    |         ---------------------- expected `u128`, found `F256`\n...\n811 |         store.g_claim,\n    |         ------------- expected `u128`, found `F256`\n812 |         store.x_claim,\n    |         ------------- expected `u128`, found `F256`\n    |\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:801:9\n    |\n801 |         &state.rho,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`\n   --> crates/mprove/src/c3.rs:802:9\n    |\n802 |         &state.cols,\n    |         ^^^^^^^^^^^\n    = note: expected reference `&[(u32, u128)]`\n               found reference `&Vec<(u32, F256)>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:803:9\n    |\n803 |         &shift.r_o,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:804:9\n    |\n804 |         &shift.r_j,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:805:9\n    |\n805 |         &shift.proof.sc.rho,\n    |         ^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:808:9\n    |\n808 |         &shift.proof.hlo_lanes,\n    |         ^^^^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:809:9\n    |\n809 |         &shift.proof.hhi_lanes,\n    |         ^^^^^^^^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:810:9\n    |\n810 |         &store.rho,\n    |         ^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n   --> crates/mprove/src/c3.rs:813:9\n    |\n813 |         &store.proof.lb,\n    |         ^^^^^^^^^^^^^^^\n    = note: expected reference `&[u128]`\n               found reference `&Vec<F256>`\nnote: function defined here\n   --> crates/mprove/src/c3.rs:108:4\n    |\n108 | fn assemble_claims(\n    |    ^^^^^^^^^^^^^^^\n...\n118 |     state_rho: &[u128],\n    |     ------------------\n119 |     state_cols: &[(u32, u128)],\n    |     --------------------------\n120 |     shift_r_o: &[u128],\n    |     ------------------\n121 |     shift_r_j: &[u128],\n    |     ------------------\n122 |     shift_rho: &[u128],\n    |     ------------------\n123 |     shift_y: u128,\n    |     -------------\n124 |     shift_rs1v: u128,\n    |     ----------------\n125 |     shift_hlo: &[u128],\n    |     ------------------\n126 |     shift_hhi: &[u128],\n    |     ------------------\n127 |     store_rho: &[u128],\n    |     ------------------\n128 |     store_g: u128,\n    |     -------------\n129 |     store_x: u128,\n    |     -------------\n130 |     store_lb: &[u128],\n    |     -----------------\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31039,
+            "byte_start": 31029,
+            "column_end": 19,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 801,
+            "line_start": 801,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 9,
+                "text": "        &state.rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31060,
+            "byte_start": 31049,
+            "column_end": 20,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 802,
+            "line_start": 802,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 20,
+                "highlight_start": 9,
+                "text": "        &state.cols,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[(u32, u128)]`\n   found reference `&Vec<(u32, F256)>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31080,
+            "byte_start": 31070,
+            "column_end": 19,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 803,
+            "line_start": 803,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 9,
+                "text": "        &shift.r_o,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31100,
+            "byte_start": 31090,
+            "column_end": 19,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 804,
+            "line_start": 804,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 9,
+                "text": "        &shift.r_j,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31129,
+            "byte_start": 31110,
+            "column_end": 28,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 805,
+            "line_start": 805,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 28,
+                "highlight_start": 9,
+                "text": "        &shift.proof.sc.rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31222,
+            "byte_start": 31200,
+            "column_end": 31,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 808,
+            "line_start": 808,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 31,
+                "highlight_start": 9,
+                "text": "        &shift.proof.hlo_lanes,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31254,
+            "byte_start": 31232,
+            "column_end": 31,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 809,
+            "line_start": 809,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 31,
+                "highlight_start": 9,
+                "text": "        &shift.proof.hhi_lanes,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31274,
+            "byte_start": 31264,
+            "column_end": 19,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 810,
+            "line_start": 810,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 9,
+                "text": "        &store.rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 31345,
+            "byte_start": 31330,
+            "column_end": 24,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 813,
+            "line_start": 813,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 24,
+                "highlight_start": 9,
+                "text": "        &store.proof.lb,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 4523,
+            "byte_start": 4505,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 118,
+            "line_start": 118,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    state_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4555,
+            "byte_start": 4529,
+            "column_end": 31,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 119,
+            "line_start": 119,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 31,
+                "highlight_start": 5,
+                "text": "    state_cols: &[(u32, u128)],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4579,
+            "byte_start": 4561,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 120,
+            "line_start": 120,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_r_o: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4603,
+            "byte_start": 4585,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 121,
+            "line_start": 121,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_r_j: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4627,
+            "byte_start": 4609,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 122,
+            "line_start": 122,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4646,
+            "byte_start": 4633,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 123,
+            "line_start": 123,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    shift_y: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4668,
+            "byte_start": 4652,
+            "column_end": 21,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 124,
+            "line_start": 124,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 21,
+                "highlight_start": 5,
+                "text": "    shift_rs1v: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4692,
+            "byte_start": 4674,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 125,
+            "line_start": 125,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_hlo: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4716,
+            "byte_start": 4698,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 126,
+            "line_start": 126,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_hhi: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4740,
+            "byte_start": 4722,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 127,
+            "line_start": 127,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    store_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4759,
+            "byte_start": 4746,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 128,
+            "line_start": 128,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    store_g: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4778,
+            "byte_start": 4765,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 129,
+            "line_start": 129,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    store_x: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4801,
+            "byte_start": 4784,
+            "column_end": 22,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 130,
+            "line_start": 130,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 22,
+                "highlight_start": 5,
+                "text": "    store_lb: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4243,
+            "byte_start": 4228,
+            "column_end": 19,
+            "column_start": 4,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 108,
+            "line_start": 108,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 4,
+                "text": "fn assemble_claims("
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "arguments to this function are incorrect",
+    "spans": [
+      {
+        "byte_end": 31158,
+        "byte_start": 31139,
+        "column_end": 28,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 806,
+        "line_start": 806,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 28,
+            "highlight_start": 9,
+            "text": "        shift.proof.y_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 31190,
+        "byte_start": 31168,
+        "column_end": 31,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 807,
+        "line_start": 807,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 9,
+            "text": "        shift.proof.rs1v_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 31297,
+        "byte_start": 31284,
+        "column_end": 22,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 811,
+        "line_start": 811,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 22,
+            "highlight_start": 9,
+            "text": "        store.g_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 31320,
+        "byte_start": 31307,
+        "column_end": 22,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 812,
+        "line_start": 812,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 22,
+            "highlight_start": 9,
+            "text": "        store.x_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 30842,
+        "byte_start": 30827,
+        "column_end": 30,
+        "column_start": 15,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": null,
+        "line_end": 791,
+        "line_start": 791,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 30,
+            "highlight_start": 15,
+            "text": "    let asm = assemble_claims("
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:869:58\n    |\n869 |                         .map(|&k| F256::from_k(mfield::K(k)))\n    |                                                --------- ^ expected `u128`, found `F256`\n    |                                                |\n    |                                                arguments to this struct are incorrect\n    |\nnote: tuple struct defined here\n   --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n    |\n 15 | pub struct K(pub u128);\n    |            ^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "tuple struct defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 640,
+            "byte_start": 639,
+            "column_end": 13,
+            "column_start": 12,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mfield/src/lib.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 15,
+            "line_start": 15,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 12,
+                "text": "pub struct K(pub u128);"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 33388,
+        "byte_start": 33387,
+        "column_end": 59,
+        "column_start": 58,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 869,
+        "line_start": 869,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 59,
+            "highlight_start": 58,
+            "text": "                        .map(|&k| F256::from_k(mfield::K(k)))"
+          }
+        ]
+      },
+      {
+        "byte_end": 33386,
+        "byte_start": 33377,
+        "column_end": 57,
+        "column_start": 48,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this struct are incorrect",
+        "line_end": 869,
+        "line_start": 869,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 57,
+            "highlight_start": 48,
+            "text": "                        .map(|&k| F256::from_k(mfield::K(k)))"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:871:44\n    |\n871 |                     F256::from_k(mfield::K(c.value)),\n    |                                  --------- ^^^^^^^ expected `u128`, found `F256`\n    |                                  |\n    |                                  arguments to this struct are incorrect\n    |\nnote: tuple struct defined here\n   --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n    |\n 15 | pub struct K(pub u128);\n    |            ^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "tuple struct defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 640,
+            "byte_start": 639,
+            "column_end": 13,
+            "column_start": 12,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mfield/src/lib.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 15,
+            "line_start": 15,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 12,
+                "text": "pub struct K(pub u128);"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 33478,
+        "byte_start": 33471,
+        "column_end": 51,
+        "column_start": 44,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 871,
+        "line_start": 871,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 51,
+            "highlight_start": 44,
+            "text": "                    F256::from_k(mfield::K(c.value)),"
+          }
+        ]
+      },
+      {
+        "byte_end": 33470,
+        "byte_start": 33461,
+        "column_end": 43,
+        "column_start": 34,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this struct are incorrect",
+        "line_end": 871,
+        "line_start": 871,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 43,
+            "highlight_start": 34,
+            "text": "                    F256::from_k(mfield::K(c.value)),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:923:50\n    |\n923 |                 p.iter().map(|&x| memwire::fk256(x)).collect(),\n    |                                   -------------- ^ expected `F256`, found `u128`\n    |                                   |\n    |                                   arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 35369,
+        "byte_start": 35368,
+        "column_end": 51,
+        "column_start": 50,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 923,
+        "line_start": 923,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 51,
+            "highlight_start": 50,
+            "text": "                p.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 35367,
+        "byte_start": 35353,
+        "column_end": 49,
+        "column_start": 35,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 923,
+        "line_start": 923,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 49,
+            "highlight_start": 35,
+            "text": "                p.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n   --> crates/mprove/src/c3.rs:924:32\n    |\n924 |                 memwire::fk256(*v),\n    |                 -------------- ^^ expected `F256`, found `u128`\n    |                 |\n    |                 arguments to this function are incorrect\n    |\nnote: function defined here\n   --> crates/mprove/src/memwire.rs:117:8\n    |\n117 | pub fn fk256(x: K) -> F256 {\n    |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 35416,
+        "byte_start": 35414,
+        "column_end": 34,
+        "column_start": 32,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 924,
+        "line_start": 924,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 32,
+            "text": "                memwire::fk256(*v),"
+          }
+        ]
+      },
+      {
+        "byte_end": 35413,
+        "byte_start": 35399,
+        "column_end": 31,
+        "column_start": 17,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 924,
+        "line_start": 924,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 17,
+            "text": "                memwire::fk256(*v),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1201:35\n     |\n1201 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n     |             --------------------- ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |             |\n     |             arguments to this function are incorrect\n     |\nnote: function defined here\n    --> /home/agent/workspace/repo/crates/mmem/src/dep/field.rs:19:8\n     |\n  19 | pub fn add(a: K, b: K) -> K {\n     |        ^^^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 552,
+            "byte_start": 549,
+            "column_end": 11,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mmem/src/dep/field.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 19,
+            "line_start": 19,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 11,
+                "highlight_start": 8,
+                "text": "pub fn add(a: K, b: K) -> K {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 45746,
+        "byte_start": 45730,
+        "column_end": 51,
+        "column_start": 35,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 1201,
+        "line_start": 1201,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 51,
+            "highlight_start": 35,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      },
+      {
+        "byte_end": 45729,
+        "byte_start": 45708,
+        "column_end": 34,
+        "column_start": 13,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 1201,
+        "line_start": 1201,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 13,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1201:13\n     |\n1198 |     let mut fresh_compressed: u128 = 0;\n     |                               ---- expected due to this type\n...\n1201 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));\n     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u128`, found `F256`\n\n",
+    "$message_type": "diagnostic",
+    "children": [],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 45788,
+        "byte_start": 45708,
+        "column_end": 93,
+        "column_start": 13,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1201,
+        "line_start": 1201,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 93,
+            "highlight_start": 13,
+            "text": "            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));"
+          }
+        ]
+      },
+      {
+        "byte_end": 45642,
+        "byte_start": 45638,
+        "column_end": 35,
+        "column_start": 31,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected due to this type",
+        "line_end": 1198,
+        "line_start": 1198,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 35,
+            "highlight_start": 31,
+            "text": "    let mut fresh_compressed: u128 = 0;"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1204:52\n     |\n1204 |     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)\n     |              ------------------                    ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`\n     |              |\n     |              arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire_stages.rs:1619:8\n     |\n1619 | pub fn store_stage_verify(\n     |        ^^^^^^^^^^^^^^^^^^\n...\n1623 |     claim: K,\n     |     --------\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 59527,
+            "byte_start": 59519,
+            "column_end": 13,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire_stages.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 1623,
+            "line_start": 1623,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 5,
+                "text": "    claim: K,"
+              }
+            ]
+          },
+          {
+            "byte_end": 59460,
+            "byte_start": 59442,
+            "column_end": 26,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire_stages.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1619,
+            "line_start": 1619,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 26,
+                "highlight_start": 8,
+                "text": "pub fn store_stage_verify("
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 45928,
+        "byte_start": 45912,
+        "column_end": 68,
+        "column_start": 52,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 1204,
+        "line_start": 1204,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 68,
+            "highlight_start": 52,
+            "text": "    let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)"
+          }
+        ]
+      },
+      {
+        "byte_end": 45892,
+        "byte_start": 45874,
+        "column_end": 32,
+        "column_start": 14,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 1204,
+        "line_start": 1204,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 32,
+            "highlight_start": 14,
+            "text": "    let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: arguments to this function are incorrect\n    --> crates/mprove/src/c3.rs:1236:15\n     |\n1236 |     let asm = assemble_claims(\n     |               ^^^^^^^^^^^^^^^\n...\n1251 |         sh.y_claim,\n     |         ---------- expected `u128`, found `F256`\n1252 |         sh.rs1v_claim,\n     |         ------------- expected `u128`, found `F256`\n...\n1256 |         st.g_claim,\n     |         ---------- expected `u128`, found `F256`\n1257 |         st.x_claim,\n     |         ---------- expected `u128`, found `F256`\n     |\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1246:9\n     |\n1246 |         &state_rho,\n     |         ^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`\n    --> crates/mprove/src/c3.rs:1247:9\n     |\n1247 |         &state_cols,\n     |         ^^^^^^^^^^^\n     = note: expected reference `&[(u32, u128)]`\n                found reference `&Vec<(u32, F256)>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1248:9\n     |\n1248 |         &sh.r_o,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1249:9\n     |\n1249 |         &sh.r_j,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1250:9\n     |\n1250 |         &sh.rho,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1253:9\n     |\n1253 |         &sh.hlo_lanes,\n     |         ^^^^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1254:9\n     |\n1254 |         &sh.hhi_lanes,\n     |         ^^^^^^^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1255:9\n     |\n1255 |         &st.rho,\n     |         ^^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: expected `&[u128]`, found `&Vec<F256>`\n    --> crates/mprove/src/c3.rs:1258:9\n     |\n1258 |         &st.lb,\n     |         ^^^^^^\n     = note: expected reference `&[u128]`\n                found reference `&Vec<F256>`\nnote: function defined here\n    --> crates/mprove/src/c3.rs:108:4\n     |\n 108 | fn assemble_claims(\n     |    ^^^^^^^^^^^^^^^\n...\n 118 |     state_rho: &[u128],\n     |     ------------------\n 119 |     state_cols: &[(u32, u128)],\n     |     --------------------------\n 120 |     shift_r_o: &[u128],\n     |     ------------------\n 121 |     shift_r_j: &[u128],\n     |     ------------------\n 122 |     shift_rho: &[u128],\n     |     ------------------\n 123 |     shift_y: u128,\n     |     -------------\n 124 |     shift_rs1v: u128,\n     |     ----------------\n 125 |     shift_hlo: &[u128],\n     |     ------------------\n 126 |     shift_hhi: &[u128],\n     |     ------------------\n 127 |     store_rho: &[u128],\n     |     ------------------\n 128 |     store_g: u128,\n     |     -------------\n 129 |     store_x: u128,\n     |     -------------\n 130 |     store_lb: &[u128],\n     |     -----------------\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47179,
+            "byte_start": 47169,
+            "column_end": 19,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1246,
+            "line_start": 1246,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 9,
+                "text": "        &state_rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[(u32, u128)]`, found `&Vec<(u32, F256)>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47200,
+            "byte_start": 47189,
+            "column_end": 20,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1247,
+            "line_start": 1247,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 20,
+                "highlight_start": 9,
+                "text": "        &state_cols,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[(u32, u128)]`\n   found reference `&Vec<(u32, F256)>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47217,
+            "byte_start": 47210,
+            "column_end": 16,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1248,
+            "line_start": 1248,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 16,
+                "highlight_start": 9,
+                "text": "        &sh.r_o,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47234,
+            "byte_start": 47227,
+            "column_end": 16,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1249,
+            "line_start": 1249,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 16,
+                "highlight_start": 9,
+                "text": "        &sh.r_j,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47251,
+            "byte_start": 47244,
+            "column_end": 16,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1250,
+            "line_start": 1250,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 16,
+                "highlight_start": 9,
+                "text": "        &sh.rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47317,
+            "byte_start": 47304,
+            "column_end": 22,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1253,
+            "line_start": 1253,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 22,
+                "highlight_start": 9,
+                "text": "        &sh.hlo_lanes,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47340,
+            "byte_start": 47327,
+            "column_end": 22,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1254,
+            "line_start": 1254,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 22,
+                "highlight_start": 9,
+                "text": "        &sh.hhi_lanes,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47357,
+            "byte_start": 47350,
+            "column_end": 16,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1255,
+            "line_start": 1255,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 16,
+                "highlight_start": 9,
+                "text": "        &st.rho,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected `&[u128]`, found `&Vec<F256>`",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 47413,
+            "byte_start": 47407,
+            "column_end": 15,
+            "column_start": 9,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 1258,
+            "line_start": 1258,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 15,
+                "highlight_start": 9,
+                "text": "        &st.lb,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "expected reference `&[u128]`\n   found reference `&Vec<F256>`",
+        "rendered": null,
+        "spans": []
+      },
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 4523,
+            "byte_start": 4505,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 118,
+            "line_start": 118,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    state_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4555,
+            "byte_start": 4529,
+            "column_end": 31,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 119,
+            "line_start": 119,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 31,
+                "highlight_start": 5,
+                "text": "    state_cols: &[(u32, u128)],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4579,
+            "byte_start": 4561,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 120,
+            "line_start": 120,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_r_o: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4603,
+            "byte_start": 4585,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 121,
+            "line_start": 121,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_r_j: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4627,
+            "byte_start": 4609,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 122,
+            "line_start": 122,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4646,
+            "byte_start": 4633,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 123,
+            "line_start": 123,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    shift_y: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4668,
+            "byte_start": 4652,
+            "column_end": 21,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 124,
+            "line_start": 124,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 21,
+                "highlight_start": 5,
+                "text": "    shift_rs1v: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4692,
+            "byte_start": 4674,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 125,
+            "line_start": 125,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_hlo: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4716,
+            "byte_start": 4698,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 126,
+            "line_start": 126,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    shift_hhi: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4740,
+            "byte_start": 4722,
+            "column_end": 23,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 127,
+            "line_start": 127,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 23,
+                "highlight_start": 5,
+                "text": "    store_rho: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4759,
+            "byte_start": 4746,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 128,
+            "line_start": 128,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    store_g: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4778,
+            "byte_start": 4765,
+            "column_end": 18,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 129,
+            "line_start": 129,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 5,
+                "text": "    store_x: u128,"
+              }
+            ]
+          },
+          {
+            "byte_end": 4801,
+            "byte_start": 4784,
+            "column_end": 22,
+            "column_start": 5,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 130,
+            "line_start": 130,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 22,
+                "highlight_start": 5,
+                "text": "    store_lb: &[u128],"
+              }
+            ]
+          },
+          {
+            "byte_end": 4243,
+            "byte_start": 4228,
+            "column_end": 19,
+            "column_start": 4,
+            "expansion": null,
+            "file_name": "crates/mprove/src/c3.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 108,
+            "line_start": 108,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 19,
+                "highlight_start": 4,
+                "text": "fn assemble_claims("
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "arguments to this function are incorrect",
+    "spans": [
+      {
+        "byte_end": 47271,
+        "byte_start": 47261,
+        "column_end": 19,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1251,
+        "line_start": 1251,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 19,
+            "highlight_start": 9,
+            "text": "        sh.y_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 47294,
+        "byte_start": 47281,
+        "column_end": 22,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1252,
+        "line_start": 1252,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 22,
+            "highlight_start": 9,
+            "text": "        sh.rs1v_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 47377,
+        "byte_start": 47367,
+        "column_end": 19,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1256,
+        "line_start": 1256,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 19,
+            "highlight_start": 9,
+            "text": "        st.g_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 47397,
+        "byte_start": 47387,
+        "column_end": 19,
+        "column_start": 9,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1257,
+        "line_start": 1257,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 19,
+            "highlight_start": 9,
+            "text": "        st.x_claim,"
+          }
+        ]
+      },
+      {
+        "byte_end": 46981,
+        "byte_start": 46966,
+        "column_end": 30,
+        "column_start": 15,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": null,
+        "line_end": 1236,
+        "line_start": 1236,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 30,
+            "highlight_start": 15,
+            "text": "    let asm = assemble_claims("
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1269:58\n     |\n1269 |                         .map(|&k| F256::from_k(mfield::K(k)))\n     |                                                --------- ^ expected `u128`, found `F256`\n     |                                                |\n     |                                                arguments to this struct are incorrect\n     |\nnote: tuple struct defined here\n    --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n     |\n  15 | pub struct K(pub u128);\n     |            ^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "tuple struct defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 640,
+            "byte_start": 639,
+            "column_end": 13,
+            "column_start": 12,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mfield/src/lib.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 15,
+            "line_start": 15,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 12,
+                "text": "pub struct K(pub u128);"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 47721,
+        "byte_start": 47720,
+        "column_end": 59,
+        "column_start": 58,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1269,
+        "line_start": 1269,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 59,
+            "highlight_start": 58,
+            "text": "                        .map(|&k| F256::from_k(mfield::K(k)))"
+          }
+        ]
+      },
+      {
+        "byte_end": 47719,
+        "byte_start": 47710,
+        "column_end": 57,
+        "column_start": 48,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this struct are incorrect",
+        "line_end": 1269,
+        "line_start": 1269,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 57,
+            "highlight_start": 48,
+            "text": "                        .map(|&k| F256::from_k(mfield::K(k)))"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1271:44\n     |\n1271 |                     F256::from_k(mfield::K(c.value)),\n     |                                  --------- ^^^^^^^ expected `u128`, found `F256`\n     |                                  |\n     |                                  arguments to this struct are incorrect\n     |\nnote: tuple struct defined here\n    --> /home/agent/workspace/repo/crates/mfield/src/lib.rs:15:12\n     |\n  15 | pub struct K(pub u128);\n     |            ^\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "tuple struct defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 640,
+            "byte_start": 639,
+            "column_end": 13,
+            "column_start": 12,
+            "expansion": null,
+            "file_name": "/home/agent/workspace/repo/crates/mfield/src/lib.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 15,
+            "line_start": 15,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 12,
+                "text": "pub struct K(pub u128);"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 47811,
+        "byte_start": 47804,
+        "column_end": 51,
+        "column_start": 44,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `u128`, found `F256`",
+        "line_end": 1271,
+        "line_start": 1271,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 51,
+            "highlight_start": 44,
+            "text": "                    F256::from_k(mfield::K(c.value)),"
+          }
+        ]
+      },
+      {
+        "byte_end": 47803,
+        "byte_start": 47794,
+        "column_end": 43,
+        "column_start": 34,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this struct are incorrect",
+        "line_end": 1271,
+        "line_start": 1271,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 43,
+            "highlight_start": 34,
+            "text": "                    F256::from_k(mfield::K(c.value)),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1344:51\n     |\n1344 |                 pt.iter().map(|&x| memwire::fk256(x)).collect(),\n     |                                    -------------- ^ expected `F256`, found `u128`\n     |                                    |\n     |                                    arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire.rs:117:8\n     |\n 117 | pub fn fk256(x: K) -> F256 {\n     |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 51041,
+        "byte_start": 51040,
+        "column_end": 52,
+        "column_start": 51,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 1344,
+        "line_start": 1344,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 52,
+            "highlight_start": 51,
+            "text": "                pt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      },
+      {
+        "byte_end": 51039,
+        "byte_start": 51025,
+        "column_end": 50,
+        "column_start": 36,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 1344,
+        "line_start": 1344,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 50,
+            "highlight_start": 36,
+            "text": "                pt.iter().map(|&x| memwire::fk256(x)).collect(),"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "rendered": "error[E0308]: mismatched types\n    --> crates/mprove/src/c3.rs:1345:32\n     |\n1345 |                 memwire::fk256(*v),\n     |                 -------------- ^^ expected `F256`, found `u128`\n     |                 |\n     |                 arguments to this function are incorrect\n     |\nnote: function defined here\n    --> crates/mprove/src/memwire.rs:117:8\n     |\n 117 | pub fn fk256(x: K) -> F256 {\n     |        ^^^^^ ----\n\n",
+    "$message_type": "diagnostic",
+    "children": [
+      {
+        "children": [],
+        "code": null,
+        "level": "note",
+        "message": "function defined here",
+        "rendered": null,
+        "spans": [
+          {
+            "byte_end": 5390,
+            "byte_start": 5386,
+            "column_end": 18,
+            "column_start": 14,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": false,
+            "label": "",
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 18,
+                "highlight_start": 14,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          },
+          {
+            "byte_end": 5385,
+            "byte_start": 5380,
+            "column_end": 13,
+            "column_start": 8,
+            "expansion": null,
+            "file_name": "crates/mprove/src/memwire.rs",
+            "is_primary": true,
+            "label": null,
+            "line_end": 117,
+            "line_start": 117,
+            "suggested_replacement": null,
+            "suggestion_applicability": null,
+            "text": [
+              {
+                "highlight_end": 13,
+                "highlight_start": 8,
+                "text": "pub fn fk256(x: K) -> F256 {"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "code": {
+      "code": "E0308",
+      "explanation": "Expected type did not match the received type.\n\nErroneous code examples:\n\n```compile_fail,E0308\nfn plus_one(x: i32) -> i32 {\n    x + 1\n}\n\nplus_one(\"Not a number\");\n//       ^^^^^^^^^^^^^^ expected `i32`, found `&str`\n\nif \"Not a bool\" {\n// ^^^^^^^^^^^^ expected `bool`, found `&str`\n}\n\nlet x: f32 = \"Not a float\";\n//     ---   ^^^^^^^^^^^^^ expected `f32`, found `&str`\n//     |\n//     expected due to this\n```\n\nThis error occurs when an expression was used in a place where the compiler\nexpected an expression of a different type. It can occur in several cases, the\nmost common being when calling a function and passing an argument which has a\ndifferent type than the matching type in the function declaration.\n"
+    },
+    "level": "error",
+    "message": "mismatched types",
+    "spans": [
+      {
+        "byte_end": 51088,
+        "byte_start": 51086,
+        "column_end": 34,
+        "column_start": 32,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": true,
+        "label": "expected `F256`, found `u128`",
+        "line_end": 1345,
+        "line_start": 1345,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 34,
+            "highlight_start": 32,
+            "text": "                memwire::fk256(*v),"
+          }
+        ]
+      },
+      {
+        "byte_end": 51085,
+        "byte_start": 51071,
+        "column_end": 31,
+        "column_start": 17,
+        "expansion": null,
+        "file_name": "crates/mprove/src/c3.rs",
+        "is_primary": false,
+        "label": "arguments to this function are incorrect",
+        "line_end": 1345,
+        "line_start": 1345,
+        "suggested_replacement": null,
+        "suggestion_applicability": null,
+        "text": [
+          {
+            "highlight_end": 31,
+            "highlight_start": 17,
+            "text": "                memwire::fk256(*v),"
+          }
+        ]
+      }
+    ]
+  }
+]

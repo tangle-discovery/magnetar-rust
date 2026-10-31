@@ -36,7 +36,7 @@ use crate::memwire::{
 };
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mhash::{dom, Transcript};
-use mmem::dep::field::{add, mul};
+use mmem::dep::field::{add, mul, from_u128, ZERO, ONE};
 use mmem::dep::mle::{eq_table, eval_mle};
 use mmem::dep::sumcheck::{
     Factor, Product, RoundMsg, SumcheckInstance, SumcheckProof, TableClaim, TableFactor,
@@ -46,12 +46,12 @@ use mmem::router::ShiftKind;
 /// MLE of a 64-bit word's bits over 6 coordinates (u < 64; the zero source
 /// u = 64 is 0 and enters via the caller's (1 + pt[6]) factor).
 fn mle6_word(pt: &[K], word: u64) -> K {
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for u in 0..64usize {
         if (word >> u) & 1 == 1 {
-            let mut e: K = 1;
+            let mut e: K = ONE;
             for t in 0..6 {
-                e = mul(e, add(add(1, pt[t]), ((u >> t) & 1) as u128));
+                e = mul(e, add(add(ONE, pt[t]), from_u128(((u >> t) & 1) as u128)));
             }
             acc = add(acc, e);
         }
@@ -61,7 +61,7 @@ fn mle6_word(pt: &[K], word: u64) -> K {
 
 /// MLE of a 128-bit pair (old || src) over 7 coordinates.
 fn mle7_pair(pt: &[K], old: u64, src: u64) -> K {
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for u in 0..128usize {
         let bit = if u < 64 {
             (old >> u) & 1
@@ -69,9 +69,9 @@ fn mle7_pair(pt: &[K], old: u64, src: u64) -> K {
             (src >> (u - 64)) & 1
         };
         if bit == 1 {
-            let mut e: K = 1;
+            let mut e: K = ONE;
             for t in 0..7 {
-                e = mul(e, add(add(1, pt[t]), ((u >> t) & 1) as u128));
+                e = mul(e, add(add(ONE, pt[t]), from_u128(((u >> t) & 1) as u128)));
             }
             acc = add(acc, e);
         }
@@ -81,7 +81,7 @@ fn mle7_pair(pt: &[K], old: u64, src: u64) -> K {
 
 /// A single-column MLE over the cycle vars: Sum_j eq(rho_j, j)*bit(j).
 pub(crate) fn col_mle(bits: &[u8], rho_j: &[K]) -> K {
-    let tab: Vec<K> = bits.iter().map(|&b| (b & 1) as u128).collect();
+    let tab: Vec<K> = bits.iter().map(|&b| (b & 1) as u128).map(from_u128).collect();
     eval_mle(&tab, rho_j)
 }
 
@@ -110,7 +110,7 @@ fn j_round(
 ) -> (Vec<K>, K) {
     let pts: Vec<K> = (0..=deg).map(sample_point).collect();
     let half = arrays[0].len() / 2;
-    let mut ys = vec![0u128; deg + 1];
+    let mut ys = vec![ZERO; deg + 1];
     for e in 0..half {
         let pairs: Vec<(K, K)> = arrays.iter().map(|f| (f[2 * e], f[2 * e + 1])).collect();
         for (pi, &x) in pts.iter().enumerate() {
@@ -168,10 +168,10 @@ pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) ->
                     v |= 1u128 << k;
                 }
             }
-            v
+            from_u128(v)
         })
         .collect();
-    let claim: K = 1u128 | ((retired as u128) << 1);
+    let claim: K = from_u128(1u128 | ((retired as u128) << 1));
     let mut rounds = Vec::with_capacity(n);
     let mut rho = Vec::with_capacity(n);
     // bind variable 0 FIRST (LSB-first table convention, matching eval_mle
@@ -180,8 +180,8 @@ pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) ->
     let mut m = nc;
     for _ in 0..n {
         let half = m / 2;
-        let mut y0: K = 0;
-        let mut y1: K = 0;
+        let mut y0: K = ZERO;
+        let mut y1: K = ZERO;
         for e in 0..half {
             let lo = cur[2 * e];
             let hi = cur[2 * e + 1];
@@ -199,9 +199,9 @@ pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) ->
         .map(|k| bits.iter().map(|b| b[k]).collect())
         .collect();
     let colvals: Vec<K> = cols_bits.iter().map(|c| col_mle(c, &rho)).collect();
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for (k, &b) in colvals.iter().enumerate() {
-        acc = add(acc, mul(1u128 << k, b));
+        acc = add(acc, mul(from_u128(1u128 << k), b));
     }
     assert_eq!(acc, final_claim, "state packed identity");
     absorb_flds(tr, dom::TWIST, &colvals);
@@ -225,7 +225,7 @@ pub fn state_stage_verify(
     if proof.rounds.len() != n || proof.bits.len() != nw {
         return Err("state shape mismatch".into());
     }
-    let claim: K = 1u128 | ((retired as u128) << 1);
+    let claim: K = from_u128(1u128 | ((retired as u128) << 1));
     let mut expected = claim;
     let mut rho = Vec::with_capacity(n);
     for (v, r) in proof.rounds.iter().enumerate() {
@@ -239,9 +239,9 @@ pub fn state_stage_verify(
         expected = add(r[0], mul(ch, r[1]));
     }
     absorb_flds(tr, dom::TWIST, &proof.bits);
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for (k, &b) in proof.bits.iter().enumerate() {
-        acc = add(acc, mul(1u128 << k, b));
+        acc = add(acc, mul(from_u128(1u128 << k), b));
     }
     if acc != expected {
         return Err("state packed identity failed".into());
@@ -261,7 +261,7 @@ impl StateStageProof {
         for r in self.rounds.iter_mut() {
             for c in r.iter_mut() {
                 if i == 0 {
-                    *c = add(*c, 1);
+                    *c = add(*c, ONE);
                     return true;
                 }
                 i -= 1;
@@ -269,7 +269,7 @@ impl StateStageProof {
         }
         for b in self.bits.iter_mut() {
             if i == 0 {
-                *b = add(*b, 1);
+                *b = add(*b, ONE);
                 return true;
             }
             i -= 1;
@@ -299,7 +299,7 @@ pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {
         let fs = sr.fields256(n).map_err(|e| e.to_string())?;
         let mut out = Vec::with_capacity(n);
         for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+            out.push(*x);
         }
         Ok(out)
     };
@@ -379,9 +379,9 @@ pub(crate) fn lanes_of(kind: usize, m: usize) -> (usize, usize) {
 }
 
 fn eq4(pt: &[K], lane: usize) -> K {
-    let mut acc: K = 1;
+    let mut acc: K = ONE;
     for t in 0..4 {
-        acc = mul(acc, add(add(1, pt[t]), ((lane >> t) & 1) as u128));
+        acc = mul(acc, add(add(ONE, pt[t]), from_u128(((lane >> t) & 1) as u128)));
     }
     acc
 }
@@ -398,7 +398,7 @@ pub fn route_pub(kind: usize, m: usize, o: usize) -> usize {
 }
 
 pub fn wired_rsh_mle(pt: &[K]) -> K {
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for kind in 1..=4usize {
         for m in 0..64usize {
             let (l_lo, l_hi) = lanes_of(kind, m);
@@ -411,10 +411,10 @@ pub fn wired_rsh_mle(pt: &[K]) -> K {
                 }
                 let mut e = mul(w4, wh4);
                 for t in 0..7 {
-                    e = mul(e, add(add(1, pt[8 + t]), ((u >> t) & 1) as u128));
+                    e = mul(e, add(add(ONE, pt[8 + t]), from_u128(((u >> t) & 1) as u128)));
                 }
                 for t in 0..6 {
-                    e = mul(e, add(add(1, pt[15 + t]), ((o >> t) & 1) as u128));
+                    e = mul(e, add(add(ONE, pt[15 + t]), from_u128(((o >> t) & 1) as u128)));
                 }
                 acc = add(acc, e);
             }
@@ -425,13 +425,13 @@ pub fn wired_rsh_mle(pt: &[K]) -> K {
 
 /// Sum_o eqo[o] * bit(route(kind,m,o), word) — the (kind,m) routing dot.
 fn route_dot(kind: usize, m: usize, word: u64, eqo: &[K]) -> K {
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for o in 0..64usize {
         let u = route_source(kind, m, o);
         if u == 64 {
             continue;
         }
-        acc = add(acc, mul(eqo[o], ((word >> u) & 1) as u128));
+        acc = add(acc, mul(eqo[o], from_u128(((word >> u) & 1) as u128)));
     }
     acc
 }
@@ -511,7 +511,7 @@ pub fn shift_stage_prove(
     // component-sum rearrangement (the same mle6_word the X claim uses).
     let y_claim: K = (0..nc)
         .map(|j| mul(eqj[j], mle6_word(&r_o, outs[j])))
-        .fold(0, add);
+        .fold(ZERO, add);
     absorb_fld(tr, dom::ROUTER, y_claim);
 
     let mut rho: Vec<K> = Vec::with_capacity(21 + n);
@@ -527,7 +527,7 @@ pub fn shift_stage_prove(
         // the round message is bit-identical for any thread count.
         let nthreads = crate::fill_threads().min(nc.max(1));
         let clen = nc.div_ceil(nthreads).max(1);
-        let mut partials = vec![0u128; 3 * nthreads];
+        let mut partials = vec![ZERO; 3 * nthreads];
         {
             let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
             std::thread::scope(|s| {
@@ -554,29 +554,29 @@ pub fn shift_stage_prove(
                                     {
                                         continue;
                                     }
-                                    let mut w: K = 1;
+                                    let mut w: K = ONE;
                                     for tp in 0..tv {
                                         w = mul(
                                             w,
-                                            add(add(1, lo_bnd[tp]), ((l_lo >> tp) & 1) as u128),
+                                            add(add(ONE, lo_bnd[tp]), from_u128(((l_lo >> tp) & 1) as u128)),
                                         );
                                     }
                                     let d = route_dot(kind, m, src_words[j], eqo);
                                     cands.push((w, ((l_lo >> tv) & 1) as u8, d));
                                 }
                             }
-                            let mut qpre: K = 1;
+                            let mut qpre: K = ONE;
                             for tp in 0..tv {
                                 qpre = mul(
                                     qpre,
-                                    add(add(1, lo_bnd[tp]), ((lane_lo >> tp) & 1) as u128),
+                                    add(add(ONE, lo_bnd[tp]), from_u128(((lane_lo >> tp) & 1) as u128)),
                                 );
                             }
                             for (pi, &x) in pts3.iter().enumerate() {
-                                let qlo_x = add(add(1, x), ((lane_lo >> tv) & 1) as u128);
-                                let mut sum: K = 0;
+                                let qlo_x = add(add(ONE, x), from_u128(((lane_lo >> tv) & 1) as u128));
+                                let mut sum: K = ZERO;
                                 for &(w, lb, d) in &cands {
-                                    let r_t = add(add(1, x), lb as u128);
+                                    let r_t = add(add(ONE, x), from_u128(lb as u128));
                                     sum = add(sum, mul(mul(w, r_t), d));
                                 }
                                 ch[pi] = add(ch[pi], mul(mul(mul(eqj[j], qpre), qlo_x), sum));
@@ -589,7 +589,7 @@ pub fn shift_stage_prove(
                 }
             });
         }
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for c in 0..nthreads {
             for t in 0..3 {
                 ys[t] = add(ys[t], partials[c * 3 + t]);
@@ -606,7 +606,7 @@ pub fn shift_stage_prove(
     for tv in 0..4 {
         let nthreads = crate::fill_threads().min(nc.max(1));
         let clen = nc.div_ceil(nthreads).max(1);
-        let mut partials = vec![0u128; 3 * nthreads];
+        let mut partials = vec![ZERO; 3 * nthreads];
         {
             let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
             std::thread::scope(|s| {
@@ -633,11 +633,11 @@ pub fn shift_stage_prove(
                                         continue;
                                     }
                                     let w_lo = eq4(rho_lo, l_lo);
-                                    let mut w: K = 1;
+                                    let mut w: K = ONE;
                                     for tp in 0..tv {
                                         w = mul(
                                             w,
-                                            add(add(1, hi_bnd[tp]), ((l_hi >> tp) & 1) as u128),
+                                            add(add(ONE, hi_bnd[tp]), from_u128(((l_hi >> tp) & 1) as u128)),
                                         );
                                     }
                                     let d = route_dot(kind, m, src_words[j], eqo);
@@ -646,18 +646,18 @@ pub fn shift_stage_prove(
                             }
                             let (lane_lo, lane_hi) = lanes_of(kj, mj);
                             let qlo_s = eq4(rho_lo, lane_lo);
-                            let mut qpre: K = 1;
+                            let mut qpre: K = ONE;
                             for tp in 0..tv {
                                 qpre = mul(
                                     qpre,
-                                    add(add(1, hi_bnd[tp]), ((lane_hi >> tp) & 1) as u128),
+                                    add(add(ONE, hi_bnd[tp]), from_u128(((lane_hi >> tp) & 1) as u128)),
                                 );
                             }
                             for (pi, &x) in pts3.iter().enumerate() {
-                                let qhi_x = add(add(1, x), ((lane_hi >> tv) & 1) as u128);
-                                let mut sum: K = 0;
+                                let qhi_x = add(add(ONE, x), from_u128(((lane_hi >> tv) & 1) as u128));
+                                let mut sum: K = ZERO;
                                 for &(w, lb, d) in &cands {
-                                    let r_t = add(add(1, x), lb as u128);
+                                    let r_t = add(add(ONE, x), from_u128(lb as u128));
                                     sum = add(sum, mul(mul(w, r_t), d));
                                 }
                                 ch[pi] = add(
@@ -673,7 +673,7 @@ pub fn shift_stage_prove(
                 }
             });
         }
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for c in 0..nthreads {
             for t in 0..3 {
                 ys[t] = add(ys[t], partials[c * 3 + t]);
@@ -695,13 +695,13 @@ pub fn shift_stage_prove(
     let qlo_s: Vec<K> = (0..nc)
         .map(|j| match routes[j] {
             Some((k, m)) => eq4(&rho_lo, lanes_of(k, m).0),
-            None => 0,
+            None => ZERO,
         })
         .collect();
     let qhi_s: Vec<K> = (0..nc)
         .map(|j| match routes[j] {
             Some((k, m)) => eq4(&rho_hi, lanes_of(k, m).1),
-            None => 0,
+            None => ZERO,
         })
         .collect();
     let base: Vec<K> = (0..nc)
@@ -725,16 +725,16 @@ pub fn shift_stage_prove(
         // fold weights of the already-bound low u-bits.
         let eqw: Vec<K> = (0..(1usize << tv))
             .map(|low| {
-                let mut w: K = 1;
+                let mut w: K = ONE;
                 for tp in 0..tv {
-                    w = mul(w, add(add(1, u_bnd[tp]), ((low >> tp) & 1) as u128));
+                    w = mul(w, add(add(ONE, u_bnd[tp]), from_u128(((low >> tp) & 1) as u128)));
                 }
                 w
             })
             .collect();
         let mut rsums: Vec<Vec<K>> = Vec::with_capacity(3);
         for &x in pts3.iter() {
-            let mut rsum = vec![0u128; nclass];
+            let mut rsum = vec![ZERO; nclass];
             for kind in 1..=4usize {
                 for m in 0..64usize {
                     let (l_lo, l_hi) = lanes_of(kind, m);
@@ -745,11 +745,11 @@ pub fn shift_stage_prove(
                             continue;
                         }
                         let c = u >> (tv + 1);
-                        let mut pu: K = 1;
+                        let mut pu: K = ONE;
                         for tp in 0..tv {
-                            pu = mul(pu, add(add(1, u_bnd[tp]), ((u >> tp) & 1) as u128));
+                            pu = mul(pu, add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)));
                         }
-                        let r_t = add(add(1, x), ((u >> tv) & 1) as u128);
+                        let r_t = add(add(ONE, x), from_u128(((u >> tv) & 1) as u128));
                         rsum[c] = add(rsum[c], mul(mul(mul(w, eqo[o]), pu), r_t));
                     }
                 }
@@ -760,21 +760,21 @@ pub fn shift_stage_prove(
         // i < 2^(7-tv) as defined above (only the (2e, 2e+1) pairs are
         // consumed, e < nclass).
         let val = |j: usize, i: usize| -> K {
-            let mut v: K = 0;
+            let mut v: K = ZERO;
             let ubase = i << tv;
             for (low, &w) in eqw.iter().enumerate() {
                 let u = ubase | low;
                 // u >= 64 is the ZERO extension of the 64-bit source word
                 // (the old table stored explicit zeros there)
                 if u < 64 {
-                    v = add(v, mul(w, ((src_words[j] >> u) & 1) as u128));
+                    v = add(v, mul(w, from_u128(((src_words[j] >> u) & 1) as u128)));
                 }
             }
             v
         };
         let nthreads = crate::fill_threads().min(nc.max(1));
         let clen = nc.div_ceil(nthreads).max(1);
-        let mut partials = vec![0u128; 3 * nthreads];
+        let mut partials = vec![ZERO; 3 * nthreads];
         {
             let blocks: Vec<&mut [K]> = partials.chunks_mut(3).collect();
             let base = &base;
@@ -789,7 +789,7 @@ pub fn shift_stage_prove(
                     hs.push(s.spawn(move || {
                         for j in start..end {
                             for (pi, &x) in pts3.iter().enumerate() {
-                                let mut s_acc: K = 0;
+                                let mut s_acc: K = ZERO;
                                 for e in 0..nclass {
                                     let lo = eqw_val(j, 2 * e);
                                     let hi = eqw_val(j, 2 * e + 1);
@@ -806,7 +806,7 @@ pub fn shift_stage_prove(
                 }
             });
         }
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for c in 0..nthreads {
             for t in 0..3 {
                 ys[t] = add(ys[t], partials[c * 3 + t]);
@@ -827,34 +827,34 @@ pub fn shift_stage_prove(
     let _sh_t2 = std::time::Instant::now();
     // X scalar per cycle: X̂(ρ_u, j) = (1+ρ_u6)·mle6_word.
     let xs: Vec<K> = (0..nc)
-        .map(|j| mul(add(1, rho_u[6]), mle6_word(&rho_u[0..6], src_words[j])))
+        .map(|j| mul(add(ONE, rho_u[6]), mle6_word(&rho_u[0..6], src_words[j])))
         .collect();
     // ---- o rounds: eq_o mixed; everything else scalar (factorized) ----
     let sj: K = (0..nc)
         .map(|j| mul(mul(eqj[j], xs[j]), mul(qlo_s[j], qhi_s[j])))
-        .fold(0, add);
+        .fold(ZERO, add);
     let mut o_bnd: Vec<K> = Vec::new();
     for tv in 0..6 {
         let nidx = 1usize << (5 - tv);
-        let mut eopre: K = 1;
+        let mut eopre: K = ONE;
         for tp in 0..tv {
-            eopre = mul(eopre, add(add(1, r_o[tp]), o_bnd[tp]));
+            eopre = mul(eopre, add(add(ONE, r_o[tp]), o_bnd[tp]));
         }
         let sfx: Vec<K> = (0..nidx)
             .map(|idx| {
-                let mut s: K = 1;
+                let mut s: K = ONE;
                 for tp in (tv + 1)..6 {
                     s = mul(
                         s,
-                        add(add(1, r_o[tp]), ((idx >> (tp - tv - 1)) & 1) as u128),
+                        add(add(ONE, r_o[tp]), from_u128(((idx >> (tp - tv - 1)) & 1) as u128)),
                     );
                 }
                 s
             })
             .collect();
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for (pi, &x) in pts3.iter().enumerate() {
-            let mut so: K = 0;
+            let mut so: K = ZERO;
             for kind in 1..=4usize {
                 for m in 0..64usize {
                     let (l_lo, l_hi) = lanes_of(kind, m);
@@ -864,21 +864,21 @@ pub fn shift_stage_prove(
                         if u == 64 {
                             continue;
                         }
-                        let mut wu: K = 1;
+                        let mut wu: K = ONE;
                         for tp in 0..7 {
-                            wu = mul(wu, add(add(1, rho_u[tp]), ((u >> tp) & 1) as u128));
+                            wu = mul(wu, add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)));
                         }
                         let idx = o >> (tv + 1);
-                        let mut po: K = 1;
+                        let mut po: K = ONE;
                         for tp in 0..tv {
-                            po = mul(po, add(add(1, o_bnd[tp]), ((o >> tp) & 1) as u128));
+                            po = mul(po, add(add(ONE, o_bnd[tp]), from_u128(((o >> tp) & 1) as u128)));
                         }
-                        let r_t = add(add(1, x), ((o >> tv) & 1) as u128);
+                        let r_t = add(add(ONE, x), from_u128(((o >> tv) & 1) as u128));
                         so = add(so, mul(mul(mul(w, wu), mul(po, r_t)), sfx[idx]));
                     }
                 }
             }
-            let ox = add(add(1, r_o[tv]), x);
+            let ox = add(add(ONE, r_o[tv]), x);
             ys[pi] = mul(mul(sj, eopre), mul(ox, so));
         }
         let (msg, r) = add_round(tr, dom::ROUTER, &ys);
@@ -894,7 +894,7 @@ pub fn shift_stage_prove(
     }
     let _sh_t3 = std::time::Instant::now();
     let r_hat = wired_rsh_mle(&rho[..21]);
-    let eo_hat: K = (0..6).fold(1u128, |a, t| mul(a, add(add(1, r_o[t]), rho[t + 15])));
+    let eo_hat: K = (0..6).fold(ONE, |a, t| mul(a, add(add(ONE, r_o[t]), rho[t + 15])));
     // ---- j rounds ----
     let mut arrays = vec![xs, qlo_s, qhi_s, eqj];
     for _ in 0..n {
@@ -938,11 +938,11 @@ pub fn shift_stage_prove(
     let eqrj = eq_table(&rho_final[21..]);
     let rs1v_claim: K = (0..nc)
         .map(|j| mul(eqrj[j], mle6_word(&rho_u[0..6], src_words[j])))
-        .fold(0, add);
+        .fold(ZERO, add);
     absorb_fld(tr, dom::ROUTER, rs1v_claim);
     assert_eq!(
         claims[0].value,
-        mul(add(1, rho_u[6]), rs1v_claim),
+        mul(add(ONE, rho_u[6]), rs1v_claim),
         "shift X claim vs Rs1v"
     );
     let hlo_bits: Vec<Vec<u8>> = (0..16)
@@ -961,12 +961,12 @@ pub fn shift_stage_prove(
         .collect();
     absorb_flds(tr, dom::ROUTER, &hlo);
     absorb_flds(tr, dom::ROUTER, &hhi);
-    let mut cl: K = 0;
+    let mut cl: K = ZERO;
     for l in 0..16 {
         cl = add(cl, mul(eq4(&rho_final[0..4], l), hlo[l]));
     }
     assert_eq!(cl, claims[1].value, "Qlo claim vs hlo lanes");
-    let mut ch: K = 0;
+    let mut ch: K = ZERO;
     for l in 0..16 {
         ch = add(ch, mul(eq4(&rho_final[4..8], l), hhi[l]));
     }
@@ -1041,7 +1041,7 @@ pub fn shift_stage_verify(
         return Err("shift R claim != public Rsh".into());
     }
     absorb_fld(tr, dom::ROUTER, proof.rs1v_claim);
-    if x_claim != mul(add(1, rho[14]), proof.rs1v_claim) {
+    if x_claim != mul(add(ONE, rho[14]), proof.rs1v_claim) {
         return Err("shift X claim does not match Rs1v".into());
     }
     absorb_flds(tr, dom::ROUTER, &proof.hlo_lanes);
@@ -1049,14 +1049,14 @@ pub fn shift_stage_verify(
     if proof.hlo_lanes.len() != 16 || proof.hhi_lanes.len() != 16 {
         return Err("shift lane claim count".into());
     }
-    let mut cl: K = 0;
+    let mut cl: K = ZERO;
     for l in 0..16 {
         cl = add(cl, mul(eq4(&rho[0..4], l), proof.hlo_lanes[l]));
     }
     if cl != qlo_claim {
         return Err("Qlo claim vs hlo lanes".into());
     }
-    let mut ch: K = 0;
+    let mut ch: K = ZERO;
     for l in 0..16 {
         ch = add(ch, mul(eq4(&rho[4..8], l), proof.hhi_lanes[l]));
     }
@@ -1091,34 +1091,34 @@ impl ShiftStageProof {
             false
         };
         if one(&mut i) {
-            self.y_claim = add(self.y_claim, 1);
+            self.y_claim = add(self.y_claim, ONE);
             return true;
         }
         for r in self.sc.sc.rounds.iter_mut() {
             if i < r.0.len() {
-                r.0[i] = add(r.0[i], 1);
+                r.0[i] = add(r.0[i], ONE);
                 return true;
             }
             i -= r.0.len();
         }
         if i < self.sc.sc.claims.len() {
-            self.sc.sc.claims[i].value = add(self.sc.sc.claims[i].value, 1);
+            self.sc.sc.claims[i].value = add(self.sc.sc.claims[i].value, ONE);
             return true;
         }
         i -= self.sc.sc.claims.len();
         if one(&mut i) {
-            self.rs1v_claim = add(self.rs1v_claim, 1);
+            self.rs1v_claim = add(self.rs1v_claim, ONE);
             return true;
         }
         for v in self.hlo_lanes.iter_mut() {
             if one(&mut i) {
-                *v = add(*v, 1);
+                *v = add(*v, ONE);
                 return true;
             }
         }
         for v in self.hhi_lanes.iter_mut() {
             if one(&mut i) {
-                *v = add(*v, 1);
+                *v = add(*v, ONE);
                 return true;
             }
         }
@@ -1142,7 +1142,7 @@ pub fn shift_stage_from_bytes(bytes: &[u8]) -> Result<ShiftStageProof, String> {
         let fs = sr.fields256(n).map_err(|e| e.to_string())?;
         let mut out = Vec::with_capacity(n);
         for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+            out.push(*x);
         }
         Ok(out)
     };
@@ -1205,13 +1205,13 @@ fn rc_val(w: &[K], h: usize, u: usize, a: usize) -> K {
     if u < 64 {
         let byte = u >> 3;
         if byte < a || byte >= a + WIDTH_BYTES[h] {
-            return 0;
+            return ZERO;
         }
         w[u]
     } else {
         let sb = (u - 64) >> 3;
         if sb >= WIDTH_BYTES[h] || a + sb >= 8 {
-            return 0;
+            return ZERO;
         }
         w[(u - 64) + 8 * a]
     }
@@ -1221,7 +1221,7 @@ fn rc_val(w: &[K], h: usize, u: usize, a: usize) -> K {
 /// fq — verifier-evaluated.
 pub fn rc_mle(fq: &[K], pt: &[K]) -> K {
     let w: Vec<K> = (0..64).map(|o| eqv(fq, o)).collect();
-    let mut acc: K = 0;
+    let mut acc: K = ZERO;
     for h in 0..4usize {
         for a in 0..8usize {
             for o in (8 * a)..(8 * a + 8 * WIDTH_BYTES[h]).min(64) {
@@ -1264,8 +1264,8 @@ pub fn store_stage_prove(
     let nc = 1usize << n;
     let wts: Vec<K> = (0..64).map(|o| eqv(fq, o)).collect();
     let eqj = eq_table(fj);
-    let wbit = |j: usize, b: usize| -> u128 { ((w.width[j] >> b) & 1) as u128 };
-    let lb = |j: usize, t: usize| -> u128 { w.low3[j][t] as u128 };
+    let wbit = |j: usize, b: usize| -> K { from_u128(((w.width[j] >> b) & 1) as u128) };
+    let lb = |j: usize, t: usize| -> K { from_u128(w.low3[j][t] as u128) };
     let off = |j: usize| -> usize {
         (w.low3[j][0] as usize) | ((w.low3[j][1] as usize) << 1) | ((w.low3[j][2] as usize) << 2)
     };
@@ -1278,16 +1278,16 @@ pub fn store_stage_prove(
     // product forces a = off(j); G and eq_j are per-cycle scalars ----
     let mut h_bnd: Vec<K> = Vec::new();
     for tv in 0..2 {
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for j in 0..nc {
             // base: eq_j · G · bound Wb scalars
-            let mut base = mul(eqj[j], w.store[j] as u128);
+            let mut base = mul(eqj[j], from_u128(w.store[j] as u128));
             for tp in 0..tv {
-                base = mul(base, add(add(1, h_bnd[tp]), wbit(j, tp)));
+                base = mul(base, add(add(ONE, h_bnd[tp]), wbit(j, tp)));
             }
-            let wx = |x: K| add(add(1, x), wbit(j, tv));
+            let wx = |x: K| add(add(ONE, x), wbit(j, tv));
             for (pi, &x) in pts3.iter().enumerate() {
-                let mut inner: K = 0;
+                let mut inner: K = ZERO;
                 for u in 0..128usize {
                     let bit = if u < 64 {
                         (w.old[j] >> u) & 1
@@ -1301,17 +1301,17 @@ pub fn store_stage_prove(
                         // R̂c MLE along h_tv at Boolean h_{1-tv} (prefix over
                         // bound h coords of the candidate h) × the unbound
                         // Wb_{1-tv} selector.
-                        let mut wgo: K = 1;
+                        let mut wgo: K = ONE;
                         for tp in 0..tv {
-                            wgo = mul(wgo, add(add(1, h_bnd[tp]), ((h >> tp) & 1) as u128));
+                            wgo = mul(wgo, add(add(ONE, h_bnd[tp]), from_u128(((h >> tp) & 1) as u128)));
                         }
                         if 1 - tv > tv {
                             // Wb_{1-tv} at Boolean h_{1-tv}
                             let ho = (h >> (1 - tv)) & 1;
-                            wgo = mul(wgo, add(add(1, ho as u128), wbit(j, 1 - tv)));
+                            wgo = mul(wgo, add(add(ONE, from_u128(ho as u128)), wbit(j, 1 - tv)));
                         }
                         let b = (h >> tv) & 1;
-                        let r_t = add(add(1, x), b as u128);
+                        let r_t = add(add(ONE, x), from_u128(b as u128));
                         inner = add(inner, mul(mul(wgo, r_t), rc_val(&wts, h, u, off(j))));
                     }
                 }
@@ -1324,8 +1324,8 @@ pub fn store_stage_prove(
         h_bnd.push(r);
     }
     let rho_h = h_bnd.clone();
-    let wb0_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[0]), wbit(j, 0))).collect();
-    let wb1_s: Vec<K> = (0..nc).map(|j| add(add(1, rho_h[1]), wbit(j, 1))).collect();
+    let wb0_s: Vec<K> = (0..nc).map(|j| add(add(ONE, rho_h[0]), wbit(j, 0))).collect();
+    let wb1_s: Vec<K> = (0..nc).map(|j| add(add(ONE, rho_h[1]), wbit(j, 1))).collect();
     // ---- u rounds: X mixed (per-j folded array); per-(a, class) R sums ----
     // [keccak-memory DIET#18] the 128-per-row xfold cache never
     // materializes: round 0 reads the (old,src) bits directly and the
@@ -1339,9 +1339,9 @@ pub fn store_stage_prove(
     crate::c3::rmark_lite("st:xfold-pre");
     let xb = |j: usize, u: usize| -> K {
         if u < 64 {
-            ((w.old[j] >> u) & 1) as u128
+            from_u128(((w.old[j] >> u) & 1) as u128)
         } else {
-            ((w.src[j] >> (u - 64)) & 1) as u128
+            from_u128(((w.src[j] >> (u - 64)) & 1) as u128)
         }
     };
     let mut xfold: Vec<Vec<K>> = Vec::new(); // populated by round 0's bind
@@ -1350,32 +1350,32 @@ pub fn store_stage_prove(
         let nclass = 1usize << (6 - tv);
         let mut rsums: Vec<Vec<Vec<K>>> = Vec::with_capacity(3); // [sample][a][class]
         for &x in pts3.iter() {
-            let mut rs = vec![vec![0u128; nclass]; 8];
+            let mut rs = vec![vec![ZERO; nclass]; 8];
             for h in 0..4usize {
                 let e2 = eqv(&rho_h, h);
                 for a in 0..8usize {
                     for u in 0..128usize {
                         let v = rc_val(&wts, h, u, a);
-                        if v == 0 {
+                        if v == ZERO {
                             continue;
                         }
                         let c = u >> (tv + 1);
-                        let mut pu: K = 1;
+                        let mut pu: K = ONE;
                         for tp in 0..tv {
-                            pu = mul(pu, add(add(1, u_bnd[tp]), ((u >> tp) & 1) as u128));
+                            pu = mul(pu, add(add(ONE, u_bnd[tp]), from_u128(((u >> tp) & 1) as u128)));
                         }
-                        let r_t = add(add(1, x), ((u >> tv) & 1) as u128);
+                        let r_t = add(add(ONE, x), from_u128(((u >> tv) & 1) as u128));
                         rs[a][c] = add(rs[a][c], mul(mul(e2, pu), mul(r_t, v)));
                     }
                 }
             }
             rsums.push(rs);
         }
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for j in 0..nc {
-            let base = mul(mul(mul(eqj[j], w.store[j] as u128), wb0_s[j]), wb1_s[j]);
+            let base = mul(mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]), wb1_s[j]);
             for (pi, &x) in pts3.iter().enumerate() {
-                let mut s: K = 0;
+                let mut s: K = ZERO;
                 for e in 0..nclass {
                     let (lo, hi) = if tv == 0 {
                         (xb(j, 2 * e), xb(j, 2 * e + 1))
@@ -1429,17 +1429,17 @@ pub fn store_stage_prove(
         let mut rcvs: Vec<Vec<K>> = Vec::with_capacity(3);
         for &x in pts3.iter() {
             let _ = x;
-            let mut rcv = vec![0u128; 8];
+            let mut rcv = vec![ZERO; 8];
             for h in 0..4usize {
                 let e2 = eqv(&rho_h, h);
                 for u in 0..128usize {
-                    let mut wu: K = 1;
+                    let mut wu: K = ONE;
                     for tp in 0..7 {
-                        wu = mul(wu, add(add(1, rho_u[tp]), ((u >> tp) & 1) as u128));
+                        wu = mul(wu, add(add(ONE, rho_u[tp]), from_u128(((u >> tp) & 1) as u128)));
                     }
                     for a in 0..8usize {
                         let v = rc_val(&wts, h, u, a);
-                        if v == 0 {
+                        if v == ZERO {
                             continue;
                         }
                         rcv[a] = add(rcv[a], mul(mul(e2, wu), v));
@@ -1448,38 +1448,38 @@ pub fn store_stage_prove(
             }
             rcvs.push(rcv);
         }
-        let mut ys = vec![0u128; 3];
+        let mut ys = vec![ZERO; 3];
         for j in 0..nc {
             let mut base = mul(
                 mul(
                     mul(
-                        mul(mul(eqj[j], w.store[j] as u128), mul(wb0_s[j], wb1_s[j])),
+                        mul(mul(eqj[j], from_u128(w.store[j] as u128)), mul(wb0_s[j], wb1_s[j])),
                         xs[j],
                     ),
-                    1u128,
+                    ONE,
                 ),
-                1u128,
+                ONE,
             );
             base = mul(
-                mul(mul(mul(eqj[j], w.store[j] as u128), wb0_s[j]), wb1_s[j]),
+                mul(mul(mul(eqj[j], from_u128(w.store[j] as u128)), wb0_s[j]), wb1_s[j]),
                 xs[j],
             );
             for tp in 0..tv {
-                base = mul(base, add(add(1, a_bnd[tp]), lb(j, tp)));
+                base = mul(base, add(add(ONE, a_bnd[tp]), lb(j, tp)));
             }
             let hi_mask = 7usize & !((1usize << (tv + 1)) - 1);
             for (pi, &x) in pts3.iter().enumerate() {
-                let ab_x = add(add(1, x), lb(j, tv));
-                let mut s: K = 0;
+                let ab_x = add(add(ONE, x), lb(j, tv));
+                let mut s: K = ZERO;
                 for a2 in 0..8usize {
                     if (a2 & hi_mask) != (off(j) & hi_mask) {
                         continue;
                     }
-                    let mut po: K = 1;
+                    let mut po: K = ONE;
                     for tp in 0..tv {
-                        po = mul(po, add(add(1, a_bnd[tp]), ((a2 >> tp) & 1) as u128));
+                        po = mul(po, add(add(ONE, a_bnd[tp]), from_u128(((a2 >> tp) & 1) as u128)));
                     }
-                    let r_t = add(add(1, x), ((a2 >> tv) & 1) as u128);
+                    let r_t = add(add(ONE, x), from_u128(((a2 >> tv) & 1) as u128));
                     s = add(s, mul(mul(po, r_t), rcvs[pi][a2]));
                 }
                 ys[pi] = add(ys[pi], mul(mul(base, ab_x), s));
@@ -1495,12 +1495,12 @@ pub fn store_stage_prove(
     // ---- j rounds: 8 arrays (X, G, Wb0, Wb1, Ab0, Ab1, Ab2, eq_j) ----
     let mut arrays: Vec<Vec<K>> = vec![
         xs,
-        (0..nc).map(|j| w.store[j] as u128).collect(),
+        (0..nc).map(|j| w.store[j] as u128).map(from_u128).collect(),
         wb0_s,
         wb1_s,
-        (0..nc).map(|j| add(add(1, rho_a[0]), lb(j, 0))).collect(),
-        (0..nc).map(|j| add(add(1, rho_a[1]), lb(j, 1))).collect(),
-        (0..nc).map(|j| add(add(1, rho_a[2]), lb(j, 2))).collect(),
+        (0..nc).map(|j| add(add(ONE, rho_a[0]), lb(j, 0))).collect(),
+        (0..nc).map(|j| add(add(ONE, rho_a[1]), lb(j, 1))).collect(),
+        (0..nc).map(|j| add(add(ONE, rho_a[2]), lb(j, 2))).collect(),
         eqj,
     ];
     for _ in 0..n {
@@ -1567,27 +1567,27 @@ pub fn store_stage_prove(
     absorb_flds(tr, dom::ROUTER, &lbvals);
     assert_eq!(
         claims[2].value,
-        add(add(1, rho_h[0]), lbvals[3]),
+        add(add(ONE, rho_h[0]), lbvals[3]),
         "Wb0 vs lowbits"
     );
     assert_eq!(
         claims[3].value,
-        add(add(1, rho_h[1]), lbvals[4]),
+        add(add(ONE, rho_h[1]), lbvals[4]),
         "Wb1 vs lowbits"
     );
     assert_eq!(
         claims[4].value,
-        add(add(1, rho_a[0]), lbvals[0]),
+        add(add(ONE, rho_a[0]), lbvals[0]),
         "Ab0 vs lowbits"
     );
     assert_eq!(
         claims[5].value,
-        add(add(1, rho_a[1]), lbvals[1]),
+        add(add(ONE, rho_a[1]), lbvals[1]),
         "Ab1 vs lowbits"
     );
     assert_eq!(
         claims[6].value,
-        add(add(1, rho_a[2]), lbvals[2]),
+        add(add(ONE, rho_a[2]), lbvals[2]),
         "Ab2 vs lowbits"
     );
     assert_eq!(
@@ -1676,19 +1676,19 @@ pub fn store_stage_verify(
         return Err("store Rc claim != public".into());
     }
     absorb_flds(tr, dom::ROUTER, &proof.lb);
-    if proof.sc.claim(2)? != add(add(1, rho[0]), proof.lb[3]) {
+    if proof.sc.claim(2)? != add(add(ONE, rho[0]), proof.lb[3]) {
         return Err("Wb0 vs lowbits".into());
     }
-    if proof.sc.claim(3)? != add(add(1, rho[1]), proof.lb[4]) {
+    if proof.sc.claim(3)? != add(add(ONE, rho[1]), proof.lb[4]) {
         return Err("Wb1 vs lowbits".into());
     }
-    if proof.sc.claim(4)? != add(add(1, rho[9]), proof.lb[0]) {
+    if proof.sc.claim(4)? != add(add(ONE, rho[9]), proof.lb[0]) {
         return Err("Ab0 vs lowbits".into());
     }
-    if proof.sc.claim(5)? != add(add(1, rho[10]), proof.lb[1]) {
+    if proof.sc.claim(5)? != add(add(ONE, rho[10]), proof.lb[1]) {
         return Err("Ab1 vs lowbits".into());
     }
-    if proof.sc.claim(6)? != add(add(1, rho[11]), proof.lb[2]) {
+    if proof.sc.claim(6)? != add(add(ONE, rho[11]), proof.lb[2]) {
         return Err("Ab2 vs lowbits".into());
     }
     Ok(StoreChecks {
@@ -1710,19 +1710,19 @@ impl StoreStageProof {
         let mut i = i;
         for r in self.sc.sc.rounds.iter_mut() {
             if i < r.0.len() {
-                r.0[i] = add(r.0[i], 1);
+                r.0[i] = add(r.0[i], ONE);
                 return true;
             }
             i -= r.0.len();
         }
         if i < self.sc.sc.claims.len() {
-            self.sc.sc.claims[i].value = add(self.sc.sc.claims[i].value, 1);
+            self.sc.sc.claims[i].value = add(self.sc.sc.claims[i].value, ONE);
             return true;
         }
         i -= self.sc.sc.claims.len();
         for v in self.lb.iter_mut() {
             if i == 0 {
-                *v = add(*v, 1);
+                *v = add(*v, ONE);
                 return true;
             }
             i -= 1;
@@ -1745,7 +1745,7 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
         let fs = sr.fields256(n).map_err(|e| e.to_string())?;
         let mut out = Vec::with_capacity(n);
         for x in fs.iter() {
-            out.push(x.to_k().map(|v| v.0).ok_or("non-canonical field element")?);
+            out.push(*x);
         }
         Ok(out)
     };

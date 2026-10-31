@@ -1,0 +1,26 @@
+    Checking typenum v1.20.1
+    Checking mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+   Compiling crossbeam-utils v0.8.23
+    Checking cfg-if v1.0.5
+   Compiling crossbeam-epoch v0.9.21
+    Checking cpufeatures v0.3.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling libc v0.2.191
+    Checking either v1.19.0
+    Checking mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+    Checking mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
+    Checking mmem v0.1.0 (/home/agent/workspace/repo/crates/mmem)
+    Checking marith v0.1.0 (/home/agent/workspace/repo/crates/marith)
+    Checking hybrid-array v0.4.15
+    Checking rayon v1.12.0
+    Checking block-buffer v0.12.0
+    Checking crypto-common v0.2.1
+    Checking digest v0.11.3
+    Checking sha2 v0.11.1
+    Checking mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
+    Checking msumcheck v0.1.0 (/home/agent/workspace/repo/crates/msumcheck)
+    Checking mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
+    Checking mspartan v0.1.0 (/home/agent/workspace/repo/crates/mspartan)
+    Checking mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
+error: could not compile `mprove` (lib) due to 925 previous errors; 46 warnings emitted

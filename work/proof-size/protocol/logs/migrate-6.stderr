@@ -1,0 +1,2 @@
+    Checking mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
+error: could not compile `mprove` (lib) due to 25 previous errors; 56 warnings emitted
