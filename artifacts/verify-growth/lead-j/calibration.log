@@ -1,0 +1,159 @@
+{
+  "scope": "synthetic assessor calibration only",
+  "cases": [
+    {
+      "case": "known-good-exact-eight",
+      "exit": 0,
+      "output": {
+        "scope": "native receipt arithmetic; full soundness remains separately gated",
+        "verifier_wall_median_ms": [
+          10,
+          80
+        ],
+        "verifier_growth": 8.0,
+        "dimension_ratios": {
+          "requested_cycles": 256.0,
+          "retired_instructions": 256.0,
+          "virtual_rows": 256.0,
+          "padded_rows": 256.0
+        },
+        "growth_at_most_8": true,
+        "exact_retired_256x": true,
+        "commission_budget_pair": true,
+        "exact_retirement_diagnostic": "exactly 256x",
+        "acceptance": "UNKNOWN: operator check and protocol premises remain separate",
+        "receipt_sha256": [
+          "372d2cde7709fd8034a2fe87fe4f4f0ef3f07b675213530c5d7546f12a07460c",
+          "0909ec9d58cdabf76b871cfea013cbd202128d443d007f66a8b5f0efcc1a4ecf"
+        ]
+      }
+    },
+    {
+      "case": "missing-samples",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "missing samples"
+      }
+    },
+    {
+      "case": "nan-timing",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "wall_ms: must be finite and positive"
+      }
+    },
+    {
+      "case": "blank-timing",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "wall_ms: missing numeric value"
+      }
+    },
+    {
+      "case": "zero-timing",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "wall_ms: must be finite and positive"
+      }
+    },
+    {
+      "case": "honest-rejects",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "honest native verifier did not exit zero"
+      }
+    },
+    {
+      "case": "modified-accepts",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "modified_proof: native rejection not established"
+      }
+    },
+    {
+      "case": "changed-binary",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "unpaired binary_sha256"
+      }
+    },
+    {
+      "case": "changed-host",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "unpaired host_configuration"
+      }
+    },
+    {
+      "case": "overrun",
+      "exit": 2,
+      "output": {
+        "status": "UNKNOWN",
+        "reason": "execution exceeded requested budget"
+      }
+    },
+    {
+      "case": "padding-is-separate",
+      "exit": 0,
+      "output": {
+        "scope": "native receipt arithmetic; full soundness remains separately gated",
+        "verifier_wall_median_ms": [
+          10,
+          80
+        ],
+        "verifier_growth": 8.0,
+        "dimension_ratios": {
+          "requested_cycles": 256.0,
+          "retired_instructions": 1.0,
+          "virtual_rows": 1.0,
+          "padded_rows": 256.0
+        },
+        "growth_at_most_8": true,
+        "exact_retired_256x": false,
+        "commission_budget_pair": true,
+        "exact_retirement_diagnostic": "see measured dimension ratio",
+        "acceptance": "UNKNOWN: operator check and protocol premises remain separate",
+        "receipt_sha256": [
+          "372d2cde7709fd8034a2fe87fe4f4f0ef3f07b675213530c5d7546f12a07460c",
+          "f4c2d22e945220fa7e53cb3b742ecc0245cd50fe22cb21d88667231fe93369a4"
+        ]
+      }
+    },
+    {
+      "case": "sixteenfold-exceeds-bar",
+      "exit": 0,
+      "output": {
+        "scope": "native receipt arithmetic; full soundness remains separately gated",
+        "verifier_wall_median_ms": [
+          10,
+          160
+        ],
+        "verifier_growth": 16.0,
+        "dimension_ratios": {
+          "requested_cycles": 256.0,
+          "retired_instructions": 256.0,
+          "virtual_rows": 256.0,
+          "padded_rows": 256.0
+        },
+        "growth_at_most_8": false,
+        "exact_retired_256x": true,
+        "commission_budget_pair": true,
+        "exact_retirement_diagnostic": "exactly 256x",
+        "acceptance": "UNKNOWN: operator check and protocol premises remain separate",
+        "receipt_sha256": [
+          "372d2cde7709fd8034a2fe87fe4f4f0ef3f07b675213530c5d7546f12a07460c",
+          "5081627c26b6705540a15b93ccfb97976d29f8f2e34ee1e87f62c2655d2d63a0"
+        ]
+      }
+    }
+  ]
+}
+VERIFIER_RECEIPT_CALIBRATION_PASS 12/12

@@ -1,0 +1,26 @@
+{
+  "utc": "2026-10-31T22:51:55.535561+00:00",
+  "hostname": "978fdd791b60",
+  "machine": "x86_64",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "logical_cpu_count": 8,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "source_dirty": "?? artifacts/verify-growth/\n?? scripts/verify-growth-report.py",
+  "/sys/fs/cgroup/cpu.max": "800000 100000",
+  "/sys/fs/cgroup/memory.max": "17179869184",
+  "/sys/fs/cgroup/cpuset.cpus.effective": "0-11"
+}
