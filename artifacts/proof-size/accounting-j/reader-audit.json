@@ -1,0 +1,11 @@
+{
+  "status": "UNKNOWN",
+  "render_defects": "UNKNOWN",
+  "reason": "audit.mjs exits2: no Chromium found. No browser installed solely for this technical Markdown audit.",
+  "command": [
+    "node",
+    "/home/agent/skills/reader-quality/audit.mjs",
+    "artifacts/proof-size/accounting-j/.publish/accounting-j.md",
+    "--json"
+  ]
+}

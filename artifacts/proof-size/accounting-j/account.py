@@ -304,6 +304,25 @@ def account(receipt_path, output=None):
                    "public_input_raw_bytes": len(bytes.fromhex(receipt["input_hex"])),
                    "security_bits": receipt["security_bits"], "classification": receipt["classification"],
                    "native_decoder_sha256": digest(BASE/"decode")["sha256"]})
+    result["field_slots"] = {"16_bytes": result["categories"].get("field128", 0)//16,
+                             "32_bytes": result["categories"].get("field256", 0)//32}
+    result["sumcheck_rounds"] = sum(s["rounds"] for s in result["sections"])
+    result["round_message_field_slots_32_bytes"] = sum(
+        x["bytes"]//32 for x in result["leaves"] if x["kind"] == "field256" and
+        (".round[" in x["label"] or x["label"].endswith((".rounds", "/rounds"))))
+    public = json.loads((folder/"public.json").read_text())
+    result["public_raw_bytes"] = {k: len(bytes.fromhex(public[k])) for k in ("program", "input", "output")}
+    result["external_file_total_bytes"] = result["proof_bytes"]+result["vk_bytes"]+result["public_json_file_bytes"]
+    # Vk::to_bytes is fixed-size, independently partitioned in wire order.
+    vk_parts = [("magic", 4), ("version", 4), ("security_bits_wire_field", 2), ("flags", 1),
+                ("program_sha256", 32), ("cm_ROM", 32), ("log_rows_ROM", 4), ("cols_ROM", 4),
+                ("cm_RAM0", 32), ("log_words_RAM", 4), ("entry_micro_pc", 4), ("machine_config_hash", 32)]
+    pos = 0
+    result["vk_partition"] = []
+    for key, n in vk_parts:
+        result["vk_partition"].append({"name": key, "start": pos, "end": pos+n, "bytes": n})
+        pos += n
+    need(pos == result["vk_bytes"], "VK sum-to-length")
     if output:
         Path(output).write_text(json.dumps(result, indent=2)+"\n")
     print(f"ACCOUNTED {result['proof_bytes']} bytes; sum-to-length PASS; T={result['T']} retired={result['retired']}")

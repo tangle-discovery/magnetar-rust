@@ -1,0 +1,4 @@
+1. Use the 914,808-byte proof as the baseline for security repairs; claim no measured gain over bind25b.
+2. Byte counts have high confidence; the complete security theorem remains open.
+3. New proofs from repaired source, or the older proof with a complete receipt, could change the comparison.
+Stuck on: "bind25b", "Mosaic", "security theorem", "manifest security_bits=0", "padded trace rows", "retired instructions", "ELF", "provenance receipt", "opening", "G", "ROM", "Ligerito argument", "batch and ring-switch data", "accounting degradations", "native controls", "offline locked build", "half-open offsets", "ten-section decoder", "VS", "TwistRegs", "TwistRAM", "TapeScan", "RouterShift", "RouterStore", "Shout", "sum-check rounds", "field slots", "Digest roots and authentication paths", "The16-byte slots include20,608 Ligerito row".

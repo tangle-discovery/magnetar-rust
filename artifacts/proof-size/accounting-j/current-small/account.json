@@ -18846,5 +18846,91 @@
   "public_input_raw_bytes": 32,
   "security_bits": 0,
   "classification": "unsafe-baseline diagnosis; full 120-bit soundness unestablished",
-  "native_decoder_sha256": "699ef5af0a81fc780a2f912d02867afa11c9aa491756147624427d0c9f4c15c5"
+  "native_decoder_sha256": "699ef5af0a81fc780a2f912d02867afa11c9aa491756147624427d0c9f4c15c5",
+  "field_slots": {
+    "16_bytes": 11073,
+    "32_bytes": 7171
+  },
+  "sumcheck_rounds": 1059,
+  "round_message_field_slots_32_bytes": 4039,
+  "public_raw_bytes": {
+    "program": 32,
+    "input": 32,
+    "output": 8
+  },
+  "external_file_total_bytes": 463154,
+  "vk_partition": [
+    {
+      "name": "magic",
+      "start": 0,
+      "end": 4,
+      "bytes": 4
+    },
+    {
+      "name": "version",
+      "start": 4,
+      "end": 8,
+      "bytes": 4
+    },
+    {
+      "name": "security_bits_wire_field",
+      "start": 8,
+      "end": 10,
+      "bytes": 2
+    },
+    {
+      "name": "flags",
+      "start": 10,
+      "end": 11,
+      "bytes": 1
+    },
+    {
+      "name": "program_sha256",
+      "start": 11,
+      "end": 43,
+      "bytes": 32
+    },
+    {
+      "name": "cm_ROM",
+      "start": 43,
+      "end": 75,
+      "bytes": 32
+    },
+    {
+      "name": "log_rows_ROM",
+      "start": 75,
+      "end": 79,
+      "bytes": 4
+    },
+    {
+      "name": "cols_ROM",
+      "start": 79,
+      "end": 83,
+      "bytes": 4
+    },
+    {
+      "name": "cm_RAM0",
+      "start": 83,
+      "end": 115,
+      "bytes": 32
+    },
+    {
+      "name": "log_words_RAM",
+      "start": 115,
+      "end": 119,
+      "bytes": 4
+    },
+    {
+      "name": "entry_micro_pc",
+      "start": 119,
+      "end": 123,
+      "bytes": 4
+    },
+    {
+      "name": "machine_config_hash",
+      "start": 123,
+      "end": 155,
+      "bytes": 32
+    }
+  ]
 }

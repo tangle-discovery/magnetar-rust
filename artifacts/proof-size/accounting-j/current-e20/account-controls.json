@@ -1,0 +1,246 @@
+{
+  "honest_bound": "PASS",
+  "controls": [
+    {
+      "control": "missing commit",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing source_tree",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing source_files",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing binaries",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing files",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing commands",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing complete",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing member source_files",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing member binaries",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing member files",
+      "result": "REJECT"
+    },
+    {
+      "control": "unbound digest",
+      "result": "REJECT"
+    },
+    {
+      "control": "unbound input",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 0",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 1",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 15",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 16",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 19",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 11807",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 11808",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 11811",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 108371",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 108372",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 108375",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 226579",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 226580",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 226583",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 266883",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 266884",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 266887",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 310707",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 310708",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 310711",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 315051",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 315052",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 315055",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 322991",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 322992",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 322995",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 331519",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 331520",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 331523",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 348651",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 348652",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 348655",
+      "result": "REJECT"
+    },
+    {
+      "control": "truncated at 914807",
+      "result": "REJECT"
+    },
+    {
+      "control": "extra trailing byte",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized VS",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized TwistRegs",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized TwistRAM",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized Tape",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized TapeScan",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized State",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized RouterShift",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized RouterStore",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized Shout",
+      "result": "REJECT"
+    },
+    {
+      "control": "oversized Mosaic",
+      "result": "REJECT"
+    },
+    {
+      "control": "native missing-last-section",
+      "result": "REJECT",
+      "exit": 1
+    },
+    {
+      "control": "native truncated",
+      "result": "REJECT",
+      "exit": 1
+    },
+    {
+      "control": "native extended",
+      "result": "REJECT",
+      "exit": 1
+    }
+  ],
+  "count": 59,
+  "verdict": "ACCOUNTING_CONTROLS_PASS"
+}

@@ -1,0 +1,4 @@
+1. Use the retained proof as the size baseline when security repairs are ready.
+2. High confidence in byte counts; the complete security theorem remains open.
+3. New proofs from repaired source, or recovery of the older proof with a complete receipt.
+Stuck on: "Mosaic", "bind25b", "security theorem", "120 bits", "manifest security_bits=0", "padded trace rows", "retired instructions", "ELF", "G", "ROM", "VK", "Ligerito argument", "batch and ring-switch data", "accounting degradations", "native controls", "offline locked build", "half-open offsets", "VS", "TwistRegs", "TwistRAM", "TapeScan", "RouterShift", "RouterStore", "Shout", "sum-check rounds", "field slots", "Digest roots and authentication paths", "The16-byte slots include20,608 Ligerito row"
