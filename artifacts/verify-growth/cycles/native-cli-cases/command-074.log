@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 0.33 ms REJECT
+magnetar-verify: REJECT — proof requested 4095 native cycles, flag says 4094

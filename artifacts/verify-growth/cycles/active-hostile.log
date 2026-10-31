@@ -1,0 +1,5 @@
+ACTIVE_PREFIX_XOR_SPLICE_REJECTED state continuity: state continuity witness fails the sampled relation
+
+thread 'main' (237162) panicked at scripts/check-cycles-malicious.rs:41:5:
+fixture needs a multi-row instruction
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

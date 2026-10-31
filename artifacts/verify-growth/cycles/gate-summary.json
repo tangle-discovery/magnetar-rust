@@ -1,0 +1,44 @@
+{
+  "honest-battery": {
+    "sha256": "a515def9eb48f5902ae38a74b4b1e9f2cc055df64003e7bd2695f7f22e7be68d",
+    "native_log_bytes": 22143023,
+    "test_results": [
+      "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 177.02s"
+    ]
+  },
+  "tiny-battery": {
+    "sha256": "e5621e6554c3fc767496df7230cb67cd201dcb612746483700fe1c02f30fa4b7",
+    "native_log_bytes": 508450,
+    "test_results": [
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 66 filtered out; finished in 6.28s"
+    ]
+  },
+  "entry-controls": {
+    "sha256": "2b4f63b8b1ce7f02a9eddaffb221a1b78c06485828f87a2d7c74fd94a7f52d2d",
+    "native_log_bytes": 78446,
+    "test_results": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 17.17s"
+    ]
+  },
+  "continuity-tests-fixed": {
+    "sha256": "e340e3f87d41b5e4e4e987894a38b6e809776f91ec04b229257bb4de30513a05",
+    "native_log_bytes": 98686,
+    "test_results": [
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 11.11s"
+    ]
+  },
+  "audit-budget-tests": {
+    "sha256": "caa436535794393ca00d6d22f5da3a8472b128667248327811c29234e17834a1",
+    "native_log_bytes": 37545,
+    "test_results": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.02s"
+    ]
+  },
+  "prefix-tests": {
+    "sha256": "9572f9553ef6d4a22849aeedbe6e20f3ee79cfd40ee31166c763a1f4adf27d24",
+    "native_log_bytes": 37420,
+    "test_results": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 4.67s"
+    ]
+  }
+}
