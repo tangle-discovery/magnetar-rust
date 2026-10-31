@@ -36,6 +36,11 @@ impl TsXor {
 }
 
 impl ChallengeSource for TsXor {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+        let _ = (dom, bytes);
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);

@@ -242,8 +242,16 @@ impl SimdR1cs {
         ]);
         let mut outer = Vec::with_capacity(n);
         let mut rx = Vec::with_capacity(n);
-        for _ in 0..n {
+        for round in 0..n {
             outer.push(eng.round_polynomial());
+            msumcheck::absorb_round(
+                &mut ScBridge { inner: ts },
+                dom::SIMD_OUTER,
+                n,
+                round,
+                3,
+                outer.last().unwrap(),
+            );
             let r = ts.challenge_field256(dom::SIMD_OUTER);
             eng.bind(r);
             rx.push(r);
@@ -260,6 +268,14 @@ impl SimdR1cs {
         }
         let (rinst, rrow) = rx.split_at(self.log_q);
         // Step 4 of Construction 1 with the SIMD terminal values.
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SIMD_R,
+            b"spartan-outer-terminal-v1",
+            &[n as u64, self.base.log_m as u64],
+            n as u64,
+            &v,
+        );
         let r = ts.challenge_field256(dom::SIMD_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
         // eq(rinst,u) folding of the q instances: the inner sum-check runs over
@@ -270,8 +286,16 @@ impl SimdR1cs {
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(self.base.log_m);
         let mut ry = Vec::with_capacity(self.base.log_m);
-        for _ in 0..self.base.log_m {
+        for round in 0..self.base.log_m {
             inner.push(eng2.round_polynomial());
+            msumcheck::absorb_round(
+                &mut ScBridge { inner: ts },
+                dom::SIMD_INNER,
+                self.base.log_m,
+                round,
+                2,
+                inner.last().unwrap(),
+            );
             let rc = ts.challenge_field256(dom::SIMD_INNER);
             eng2.bind(rc);
             ry.push(rc);
@@ -279,6 +303,14 @@ impl SimdR1cs {
         // vW = W_MLE(rinst, rcol), rcol = ry[1..].
         let w_fold = fold_instances_bits(w_rows, rinst);
         let v_w = fold_table256(&w_fold, &ry[1..]);
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SIMD_INNER,
+            b"spartan-inner-terminal-v1",
+            &[n as u64, self.base.log_m as u64],
+            self.base.log_m as u64,
+            &[v_w],
+        );
         Ok(SimdProof {
             outer,
             v,
@@ -315,6 +347,14 @@ impl SimdR1cs {
             return Err(SpartanError::OuterTerminalMismatch);
         }
         let (rinst, rrow) = rx.split_at(self.log_q);
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SIMD_R,
+            b"spartan-outer-terminal-v1",
+            &[n as u64, self.base.log_m as u64],
+            n as u64,
+            &proof.v,
+        );
         let r = ts.challenge_field256(dom::SIMD_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
         let mut sv2 = SumcheckVerifier::new(c, self.base.log_m);
@@ -337,6 +377,14 @@ impl SimdR1cs {
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SIMD_INNER,
+            b"spartan-inner-terminal-v1",
+            &[n as u64, self.base.log_m as u64],
+            self.base.log_m as u64,
+            &[proof.v_w],
+        );
         Ok(SimdClaim {
             rinst: rinst.to_vec(),
             rcol: ry[1..].to_vec(),
@@ -358,6 +406,10 @@ mod tests {
         log: Vec<F256>,
     }
     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+            self.inner.absorb_bytes(dom, bytes)
+        }
+
         fn challenge_field(&mut self, dom: u32) -> F {
             self.inner.challenge_field(dom)
         }

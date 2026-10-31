@@ -189,8 +189,16 @@ impl R1cs {
         ]);
         let mut outer = Vec::with_capacity(log_m);
         let mut rx = Vec::with_capacity(log_m);
-        for _ in 0..log_m {
+        for round in 0..log_m {
             outer.push(eng.round_polynomial());
+            msumcheck::absorb_round(
+                &mut ScBridge { inner: ts },
+                dom::SPARTAN_OUTER,
+                log_m,
+                round,
+                3,
+                outer.last().unwrap(),
+            );
             let r = ts.challenge_field256(dom::SPARTAN_OUTER);
             eng.bind(r);
             rx.push(r);
@@ -210,6 +218,14 @@ impl R1cs {
             debug_assert_eq!(v[2], mle_eval256(&cz2, &rx));
         }
         // Step 4: r; c = vA + r*vB + r^2*vC.
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SPARTAN_R,
+            b"spartan-outer-terminal-v1",
+            &[log_m as u64, log_m as u64],
+            log_m as u64,
+            &v,
+        );
         let r = ts.challenge_field256(dom::SPARTAN_R);
         let c = v[0] + r * v[1] + r.square() * v[2];
         // Step 5: inner sum-check h(y) = (A + r*B + r^2*C)(rx,y) * z(y) = c,
@@ -219,14 +235,30 @@ impl R1cs {
         debug_assert_eq!(eng2.total(), c);
         let mut inner = Vec::with_capacity(log_m);
         let mut ry = Vec::with_capacity(log_m);
-        for _ in 0..log_m {
+        for round in 0..log_m {
             inner.push(eng2.round_polynomial());
+            msumcheck::absorb_round(
+                &mut ScBridge { inner: ts },
+                dom::SPARTAN_INNER,
+                log_m,
+                round,
+                2,
+                inner.last().unwrap(),
+            );
             let rc = ts.challenge_field256(dom::SPARTAN_INNER);
             eng2.bind(rc);
             ry.push(rc);
         }
         // Step 6: vw = w_MLE(ry[1..]).
         let v_w = mle_eval256(w, &ry[1..]);
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SPARTAN_INNER,
+            b"spartan-inner-terminal-v1",
+            &[log_m as u64, log_m as u64],
+            log_m as u64,
+            &[v_w],
+        );
         Ok(SpartanProof {
             outer,
             v,
@@ -263,6 +295,14 @@ impl R1cs {
         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
             return Err(SpartanError::OuterTerminalMismatch);
         }
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SPARTAN_R,
+            b"spartan-outer-terminal-v1",
+            &[log_m as u64, log_m as u64],
+            log_m as u64,
+            &proof.v,
+        );
         let r = ts.challenge_field256(dom::SPARTAN_R);
         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
         let mut sv2 = SumcheckVerifier::new(c, log_m);
@@ -281,6 +321,14 @@ impl R1cs {
         if e2 != matf * vz {
             return Err(SpartanError::InnerTerminalMismatch);
         }
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom::SPARTAN_INNER,
+            b"spartan-inner-terminal-v1",
+            &[log_m as u64, log_m as u64],
+            log_m as u64,
+            &[proof.v_w],
+        );
         Ok(SpartanClaim {
             point: ry[1..].to_vec(),
             value: proof.v_w,
@@ -301,6 +349,10 @@ mod tests {
         log: Vec<F256>,
     }
     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+            self.inner.absorb_bytes(dom, bytes)
+        }
+
         fn challenge_field(&mut self, dom: u32) -> F {
             self.inner.challenge_field(dom)
         }
