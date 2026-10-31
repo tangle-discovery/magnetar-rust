@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "log2T": 20,
+  "retired": 732652,
+  "proof_bytes": 912812,
+  "expected_output": "7f511615282440b6",
+  "iterations": 146525,
+  "assertions": "PASS"
+}
