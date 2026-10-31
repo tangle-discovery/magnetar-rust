@@ -29,9 +29,10 @@
   ],
   "scope": "Assessment of executed unsafe-baseline diagnostics; full-system soundness and strict cycle-budget claims remain open.",
   "wall_growth": 0.8592423335094945,
-  "compute_growth": null,
+  "compute_growth": 1.1507177033492824,
   "paired_controls": [
-    12
+    12,
+    20
   ],
   "status": "PASS",
   "validity": "MEASURED_PAIR",
@@ -47,5 +48,10 @@
       "peak_rss_bytes": 31461376
     }
   },
-  "wall_growth_le_8": true
+  "wall_growth_le_8": true,
+  "median_compute_ms": {
+    "12": 12.54,
+    "20": 14.43
+  },
+  "compute_growth_le_8": true
 }
