@@ -173,6 +173,47 @@ def analyze(b):
             'gain_claim': 'NONE: modeled lossless representation only; not integrated or authenticated'}
 
 
+def full_reveal_reference(b, vk, result):
+    """Independent hashlib reference for complete codewords; partial paths stay unknown."""
+    if len(vk) != 155 or vk[:8] != b'MAGV\x01\x00\x00\x00':
+        raise ValueError('invalid key framing')
+    mos = result['sections'][-1]['start']
+    g = result['openings']['G']
+    rom_base = g['end']+4
+    rom_len = u32(b, mos+g['end'])
+    bases = {'G': 0, 'ROM': rom_base, 'RAM0': rom_base+rom_len}
+    roots = {'G': b[mos:mos+32], 'ROM': vk[43:75], 'RAM0': vk[83:115]}
+    observations = []
+    for name, opening in result['openings'].items():
+        rowpos = mos+bases[name]+opening['start']+opening['root_bytes']
+        pathpos = rowpos+opening['row_bytes']
+        for i, level in enumerate(opening['levels']):
+            s, cols, depth = level['queries'], level['cols'], level['depth']
+            if s == 1 << depth:
+                rows = [b[rowpos+q*cols*16:rowpos+(q+1)*cols*16] for q in range(s)]
+                nodes = [hashlib.sha256(b'\x00'+q.to_bytes(8,'big')+row).digest()
+                         for q, row in enumerate(rows)]
+                levels = [nodes]
+                while len(nodes)>1:
+                    nodes = [hashlib.sha256(b'\x01'+nodes[j]+nodes[j+1]).digest()
+                             for j in range(0, len(nodes), 2)]
+                    levels.append(nodes)
+                expected_root = roots[name] if i == 0 else b[mos+bases[name]+opening['start']+(i-1)*32:mos+bases[name]+opening['start']+i*32]
+                if nodes[0] != expected_root:
+                    raise ValueError('complete codeword does not bind to commitment')
+                rebuilt = b''.join(levels[d][(q >> d)^1] for q in range(s) for d in range(depth))
+                actual = b[pathpos:pathpos+s*depth*32]
+                if rebuilt != actual:
+                    raise ValueError('complete-codeword sibling reconstruction mismatch')
+                observations.append({'opening': name, 'level': i, 'queries': s,
+                                     'path_bytes_reconstructed': len(rebuilt),
+                                     'commitment_root': nodes[0].hex(),
+                                     'reference': 'Python hashlib SHA-256; indexed leaves and prefix-1 nodes'})
+            rowpos += s*cols*16
+            pathpos += s*depth*32
+    return observations
+
+
 def calibrate_proof(b):
     analyze(b)
     badlen = bytearray(b)
@@ -219,6 +260,9 @@ if __name__ == '__main__':
                 # JSON arrays versus Python tuples are compared structurally.
                 assert [list(d) for d in dims(int(n))] == reference
         result = analyze(b)
+        vk = bytes.fromhex(packet['vk_hex'])
+        assert hashlib.sha256(vk).hexdigest() == packet['binding']['selected_case']['vk_sha256']
+        result['full_reveal_merkle_reference'] = full_reveal_reference(b, vk, result)
         result['malformed_framing_calibration_rejections'] = calibrate_proof(b)
         result['binding'] = packet['binding']
         print(json.dumps(result, indent=2, sort_keys=True))
