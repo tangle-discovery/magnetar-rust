@@ -1,0 +1,43 @@
+{
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "date_utc": "2026-10-31T17:33:05.944674+00:00",
+  "root_sandbox": "sandbox-534c37f340e4",
+  "hardware": "Intel i9-9900K @3.60GHz",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "release_profile": {
+    "opt-level": 3,
+    "lto": "thin",
+    "codegen-units": 4,
+    "panic": "abort"
+  },
+  "build_cwd": "/home/agent/workspace/repo",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "environment_adjustment": "PATH=/opt/cache/cargo/bin:$PATH; RUSTC_WRAPPER unset; run in repo to consume repo/.cargo/config.toml",
+  "selfcheck": {
+    "pass": 14,
+    "fail": 0,
+    "skip": 0,
+    "scope": "short halted fibonacci; growth not true-trace evidence"
+  },
+  "native_binding": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "hashes": {
+    "target/release/magnetar-preprocess": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+    "target/release/magnetar-prove": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+    "target/release/magnetar-verify": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+    "target/release/rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "scripts/check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "scripts/check-current-binding.rs": "177d1979b863a4b115c83dde92e7120458a1c648f52767ee7179ffd01eadb80c"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "query_bits": 123.68117478509544,
+  "ten_level_bits": 120.35924669020807,
+  "claims": [
+    {
+      "id": "security-bits",
+      "section": "\u00a76.1",
+      "claim": "Magnetar is configured for 120 bits of provable security: every round of its protocol has soundness error at most 2^-120.",
+      "regime": "unique-decoding radius, proven proximity gaps for Reed-Solomon codes only (ePrint 2026/2423 ref [5]); no conjectured bound",
+      "kind": "computed",
+      "required": true,
+      "stage": "claims",
+      "formula": "unique_decoding_query_bits",
+      "params": {
+        "queries": "parameters.queries",
+        "rate": "parameters.rate"
+      },
+      "atLeast": 120,
+      "declared": "security_bits"
+    },
+    {
+      "id": "rv64i-harvard",
+      "section": "\u00a72.1",
+      "claim": "Magnetar proves the fetch-decode-execute loop of an RV64I machine under a Harvard architecture: public read-only instruction memory, separate mutable data memory.",
+      "regime": "every RV64I base instruction the check's generated programs use, one cycle per retired instruction",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "virtual-instructions",
+      "section": "\u00a72.1",
+      "claim": "Preprocessing deterministically expands each RV64I instruction into virtual instructions, forming a public bytecode table indexed by micro-PC that depends only on the program and machine configuration.",
+      "regime": "the expansion is fixed by the program alone; the prover cannot choose it",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "simd-r1cs",
+      "section": "\u00a75.1",
+      "claim": "Each cycle's transition is expressed as R1CS over F2 and over F2^128, proved for all cycles at once as two SIMD R1CS relations sharing one witness.",
+      "regime": "both relations over the same trace, no per-cycle commitment",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "binary-spartan",
+      "section": "\u00a74.3",
+      "claim": "BinarySpartan proves the SIMD R1CS relations: Spartan instantiated over binary fields.",
+      "regime": "sum-check soundness over the stated binary field, counted in the security derivation",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "virtual-spartan",
+      "section": "\u00a75.3",
+      "claim": "Virtual Spartan reduces both relations against their shared witness to one evaluation claim per witness segment, committed or virtual, without committing to virtual segments.",
+      "regime": "virtual segments checked by the arguments that prove them, never by a commitment",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "twist-registers",
+      "section": "\u00a74.4",
+      "claim": "BinaryTwist for registers proves register access consistency, with the one-hotness refinement.",
+      "regime": "one-hot address components pinned by constraint, not assumed",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "twist-ram",
+      "section": "\u00a74.4",
+      "claim": "BinaryTwist for RAM proves data-memory access consistency, with the one-hotness refinement and RAM increments.",
+      "regime": "one-hot address components pinned by constraint, not assumed",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "shout-bytecode",
+      "section": "\u00a74.4",
+      "claim": "BinaryShout for bytecode authenticates every fetched row of the public bytecode table and the metadata linked to it.",
+      "regime": "lookups into the preprocessed table only",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "router-shifts",
+      "section": "\u00a75.4",
+      "claim": "A BinaryRouter instance proves shift outputs as bit routings with sum-check arguments.",
+      "regime": "every RV64I shift, including the word variants",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "router-subword-stores",
+      "section": "\u00a75.4",
+      "claim": "A BinaryRouter instance proves sub-word stores (byte, halfword, word) into selected lanes of a 64-bit RAM word.",
+      "regime": "every RV64I store width, naturally aligned",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "mosaic-pcs",
+      "section": "\u00a75.2",
+      "claim": "MosaicPCS places every committed polynomial on disjoint subcubes of one polynomial, so a proof has one commitment, sent before any verifier challenge.",
+      "regime": "one commitment per proof",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "ring-switching",
+      "section": "\u00a72.1, \u00a75.2",
+      "claim": "MosaicPCS lifts and batches every remaining evaluation claim, and ring switching reduces them to one claim on the packed polynomial.",
+      "regime": "batching and ring-switching errors counted in the security derivation",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "ligerito-evaluation",
+      "section": "\u00a75.2; ePrint 2025/1187",
+      "claim": "The packed polynomial's one evaluation claim is proved with a single Ligerito PCS evaluation argument.",
+      "regime": "Reed-Solomon proximity within the unique-decoding radius, as security-bits states",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "fiat-shamir-standard-hash",
+      "section": "\u00a72.1",
+      "claim": "Fiat-Shamir uses a standard hash (SHA-256 or SHA-3) across the whole protocol, with no algebraic hash, elliptic curve, lattice or trusted setup.",
+      "regime": "every challenge derived from a transcript of every prover message",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "verifying-key",
+      "section": "\u00a73.3",
+      "claim": "Preprocessing turns a program into a succinct verifying key that commits to it, without the input.",
+      "regime": "the check's 4096-byte cap; key made with no input",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden",
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "succinct-verifier",
+      "section": "\u00a72.1, \u00a73.3",
+      "claim": "The verifier, holding only the key, evaluates a standard hash and binary-field arithmetic, rejects dishonest proofs, and runs in time far below the trace length.",
+      "regime": "program absent from the verifier; byte-flip, wrong-output and cross-program probes; 2^12 to 2^20 cycles",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden",
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "correctness-fibonacci",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the fibonacci workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-hot-cell-increment",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the hot-cell-increment workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-stream-copy",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the stream-copy workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-pointer-chase",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the pointer-chase workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-binary-search",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the binary-search workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-radix-sort-u64",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the radix-sort-u64 workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-lz4-decode",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the lz4-decode workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-varint-decode",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the varint-decode workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-sha256",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the sha256 workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-keccak-f1600",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the keccak-f1600 workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-sha256-merkle-path",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the sha256-merkle-path workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-erc20-transfer",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the erc20-transfer workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-erc20-transfer-from",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the erc20-transfer-from workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-erc20-mixed-block",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the erc20-mixed-block workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "correctness-evm-erc20-transfer",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Magnetar proves the evm-erc20-transfer workload's execution and its public output.",
+      "regime": "the play's seed expansion and output bytes, compared on fresh hidden inputs with the check's own Python reference (hashlib for SHA-256); agreement with an independent reference is settled by the reference-* rows",
+      "kind": "measured",
+      "required": true,
+      "stage": "hidden"
+    },
+    {
+      "id": "reference-fips-hashes",
+      "section": "\u00a76.1, Table 1",
+      "claim": "The sha256, sha256-merkle-path and keccak-f1600 workloads' outputs equal the FIPS 180-4 SHA-256 and FIPS 202 Keccak-f[1600] results: NIST test vectors hold for the guests' implementations.",
+      "regime": "NIST SHA-256 and FIPS 202 Keccak/SHA-3 test vectors, run on the delivered guests and compared byte for byte; the check's own Python is not the reference",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-evm",
+      "section": "\u00a76.1, Table 1",
+      "claim": "The erc20-transfer, erc20-transfer-from, erc20-mixed-block and evm-erc20-transfer workloads' outputs equal a real EVM's on the same inputs.",
+      "regime": "revm or geth's evm tool on the same calldata and storage, outputs compared byte for byte; the check's own Python EVM is not the reference",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-rv64i",
+      "section": "\u00a72.1",
+      "claim": "Each guest's execution follows the RISC-V RV64I specification: the official Spike simulator (or rv64 QEMU) reaches the same output as the check's Python interpreter.",
+      "regime": "every delivered guest ELF on the check's inputs, run through Spike or rv64 QEMU beside the check's interpreter",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "reference-second-zkvm",
+      "section": "\u00a76.1, Table 1",
+      "claim": "Another zkVM proving the same guests reaches the same public outputs.",
+      "regime": "SP1 or Jolt on RV64IM over the same guests and inputs, comparing outputs only",
+      "kind": "reviewed",
+      "required": true,
+      "reviewer": "claims-auditor"
+    },
+    {
+      "id": "rate-table3",
+      "section": "Table 3",
+      "claim": "Magnetar proves 7.2-8.7 million cycles per second per workload at 2^22 cycles.",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "kind": "measured",
+      "required": false,
+      "reviewer": "claims-auditor",
+      "anchor": "proposed"
+    },
+    {
+      "id": "proof-verify-table2",
+      "section": "Table 2",
+      "claim": "Proofs are at most 599 KiB and verify in at most 13 ms, with peak prover RSS about 6 GiB.",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "kind": "measured",
+      "required": false,
+      "reviewer": "claims-auditor",
+      "anchor": "proposed"
+    },
+    {
+      "id": "rate-opt-table8",
+      "section": "Table 8, \u00a76.6",
+      "claim": "Magnetar (opt) proves 9.5-12.8 million cycles per second at 2^22 cycles, verifies in 10.7 ms and peaks at 4.0 GiB RSS.",
+      "regime": "the paper's 12 performance cores of an M4 Max MacBook Pro, 128 GiB; a release measures on the reference machine (proposed: GTR on 12 cpuset-reserved cores), median of three runs after a warm-up, 120-bit configuration, and reports raw numbers and the ratio to the paper, labelled with its own hardware",
+      "kind": "measured",
+      "required": false,
+      "reviewer": "claims-auditor",
+      "anchor": "proposed"
+    },
+    {
+      "id": "outside-soundness-review",
+      "section": "\u00a76.1",
+      "claim": "Magnetar's soundness derivation gives 120 bits of provable security and its benchmark reproduces, as a zkVM cryptographer outside Tangle confirms after reading handoff.md's derivation and rerunning the benchmark; their name and verdict go on the report.",
+      "regime": "an outside expert not yet named; the model-family claims auditor is not this reviewer",
+      "kind": "reviewed",
+      "required": false,
+      "anchor": "proposed",
+      "reviewer": "outside-expert"
+    }
+  ]
+}

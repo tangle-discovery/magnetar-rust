@@ -1,0 +1,20 @@
+---
+kind: process
+---
+# Root integration log
+
+2026-10-31: Read canonical research-director/profile-authoring/be-ambitious, commission, previous and inherited sources. First orientation found source mounts under /home/agent; preserved repo copies match director skills. Plan recorded in Knowledge before any staff admission. All40 claims/36 required inventoried with regimes and kill criteria. Known required gaps fire the soundness gate, so gap teams start on repairs and source-bound diagnostics, not optimization.
+
+Root branch runs/magnetar-rust-sandbox-20261031g/main from948144a2. No code/protocol change yet. S149/rho1/8 gives123.681174785bits/level and120.359246690bits at a ten-level proximity union; full-system bound remains unestablished and manifest0 is retained.
+
+Admission: initial absolute resources refused before start; corrected to manager-relative canonical skill/input paths and workspace/review/plan.md. Transient native-capture backend/timeouts recovered by report_blocked replay under root identity. Actual admitted lead IDs s0 prover-rate, s1 proof-size, s2 verify-growth; each has its own sandbox/profile/skill hashes. Their workers are being admitted sequentially and execute concurrently. Additional independent s3 noninteractive-security owns the exact theorem loss/finite-security bound, not a fourth gap team. Actual target14 boxes is not reported as achieved.
+
+Root toolchain was absent. Official rustup minimal Rust1.90.0 installed to environment CARGO_HOME=/opt/cache/cargo and /home/agent/.rustup. First build from parent with --manifest-path missed repo .cargo config and hit the ambient kellnr replacement; correct build runs from repo cwd. This is an invocation error, not an offline vendor failure. Current build running. No benchmark result yet.
+
+Added coverage: noninteractive loss primary-theorem audit, exact adversary regime/hash-width accounting and required realEVM/secondzkVM external-reference evidence are treated as dependencies, because unchanged unit tests do not settle them. Added only to settle existing commission claims.
+
+Next: reproduce current native honest/rejection/continuity checks, bind2^20 measurement, integrate independently checked repairs, recompute full ledger; do not lower fixed check or paper bar. Historical dispute c309bb08b9af remains open.
+
+Baseline reproduction complete on948144a. Offline release build green; selfcheck14/14 with0 skips; native current-prefix/current-message65-byte modification and impossible0*0=1 reject. FIPS guest outputs34/34; actual XOR-preserving record-counter splice test1/1 rejects. No full-system security claim or true-trace growth follows. Native proof/key/public/seed and commands retained under artifacts/root-g/current-binding. Build wall1m09s is compiler work, not prover throughput.
+
+Runtime tree reports13 running descendants plus root at2026-10-31T17:36Z: three gap leads each3 workers and one separate noninteractive engineer. Physical sandbox IDs beyond root/leads await child receipts; no inferred identities. Root alone observed tree; all three teams concurrently active, no idle team moved to a serial queue. First pilot is a checked continuation/orientation checkpoint, not a speed/size record or SOLVED submission.
