@@ -263,15 +263,103 @@ def validate_scaling(info):
         assert row["T"] == 1 << row["log2_t"] == row["requested_cycles"]
         assert 0 < row["retired"] <= row["T"]
         assert row["host"] == info["host"]["hostname"]
-        assert row["input_sha256"] == info["input_sha256"] and row["elf_sha256"] == info["elf_sha256"]
+        assert row["input_sha256"] == info["input_sha256"]
+        if info.get("workload_family"):
+            assert row["elf_sha256"] == info["programs"][row["label"]]["sha256"]
+        else:
+            assert row["elf_sha256"] == info["elf_sha256"]
         assert row["public"]["input"] == info["seed_hex"]
         assert all(math.isfinite(row["prove"][key]) and row["prove"][key] >= 0
                    for key in ("wall_s", "user_s", "system_s", "maxrss_kib"))
         assert row["prove"]["wall_s"] > 0
         assert math.isclose(row["padded_cycles_per_s"], row["T"] / row["prove"]["wall_s"])
         assert math.isclose(row["retired_cycles_per_s"], row["retired"] / row["prove"]["wall_s"])
-    assert len({r["retired"] for r in info["rows"]}) == 1, "fixed input changed retired work"
-    assert len({r["public_sha256"] for r in info["rows"]}) == 1
+    if not info.get("workload_family"):
+        assert len({r["retired"] for r in info["rows"]}) == 1, "fixed input changed retired work"
+        assert len({r["public_sha256"] for r in info["rows"]}) == 1
+
+
+def family(prepared, out, input_path, cargo, rustc, threads):
+    """Same workload source/seed/host; iteration count is an explicit scale axis.
+
+    The unmodified VM truncates padding to actual halting T. Consequently a fixed
+    exact ELF and input cannot yield three different actual T values. Compile
+    the existing scale workload with calibrated iteration constants instead.
+    """
+    old = json.loads((prepared / "scaling.json").read_text())
+    assert old["source_commit"] == INHERITED and old["build"]["exit"] == 0
+    source = prepared / "source"
+    out.mkdir(parents=True, exist_ok=False)
+    env = os.environ.copy()
+    for key in list(env):
+        if key.startswith(("MAGNETAR_", "RUST", "CARGO_PROFILE_", "RAYON_")):
+            env.pop(key)
+    env.update({"PATH": str(cargo.parent) + os.pathsep + env["PATH"],
+                "RUSTC_WRAPPER": "", "RUSTC": str(rustc),
+                "CARGO_TARGET_DIR": str(prepared / "target"), "CARGO_BUILD_JOBS": "8"})
+    binaries = {n: prepared / "target" / "release" / n for n in old["binaries"]}
+    assert all(sha(p.read_bytes()) == old["binaries"][n] for n, p in binaries.items())
+    seed = input_path.read_bytes()
+    assert len(seed) == 32
+    env["SCALE_SEED_HEX"] = seed.hex()
+    info = {k: old[k] for k in ("source_commit", "source_tree", "source_archive_sha256",
+                               "cargo", "rustc", "release_profile", "binaries", "build", "scope")}
+    info.update({"schema": "prover-cost-scaling-v1", "workload_family": "fibonacci-scale",
+                 "scale_axis": "compile-time calibrated SCALE_ITERS; exact ELF changes with T",
+                 "host": host(), "seed_hex": seed.hex(), "input_sha256": sha(seed),
+                 "environment": {"MAGNETAR_THREADS": str(threads), "RAYON_NUM_THREADS": str(threads),
+                                 "MAGNETAR_TIMING": "1", "RUSTC_WRAPPER": ""},
+                 "workload_source_sha256": sha((source / "guests/scale/src/fibonacci-scale/main.rs").read_bytes()),
+                 "generator_sha256": sha((source / "guests/scale/build.sh").read_bytes()),
+                 "warmup": "one run at 2^14", "repetitions": 1,
+                 "limitation": "single-run pilot; no paper or cross-host speedup comparison",
+                 "programs": {}, "rows": []})
+    (out / "seed.bin").write_bytes(seed)
+    info["guest_build"] = run_timed(["bash", "guests/scale/build.sh", "--points", "14 15 16",
+                                    "--shapes", "fibonacci-scale"], env, source, out / "guest-build.log")
+    write_json(out / "scaling.json", info)
+    assert info["guest_build"]["exit"] == 0, "guest build failed; receipt retained"
+    shutil.copyfile(source / "guests/scale/calib.csv", out / "calib.csv")
+    env.update({"MAGNETAR_THREADS": str(threads), "RAYON_NUM_THREADS": str(threads), "MAGNETAR_TIMING": "1"})
+    for label, k in (("warmup", 14), ("e14", 14), ("e15", 15), ("e16", 16)):
+        point = out / label
+        point.mkdir()
+        elf = source / f"guests/scale/bin/fibonacci-scale.e{k}.elf"
+        info["programs"][label] = {"path": str(elf), "sha256": sha(elf.read_bytes())}
+        shutil.copyfile(elf, point / "guest.elf")
+        pp = run_timed([str(binaries["magnetar-preprocess"]), "--program", str(elf), "--vk", str(point / "vk.bin")],
+                       env, source, point / "preprocess.log")
+        assert pp["exit"] == 0
+        row = {"label": label, "requested_cycles": 1 << k, "host": info["host"]["hostname"],
+               "input_sha256": info["input_sha256"], "elf_sha256": sha(elf.read_bytes()), "preprocess": pp}
+        row["prove"] = run_timed([str(binaries["magnetar-prove"]), "--program", str(elf), "--input", str(out / "seed.bin"),
+            "--cycles", str(1 << k), "--proof", str(point / "proof.bin"), "--public", str(point / "public.json")],
+            env, source, point / "prove.log")
+        info["rows"].append(row)
+        write_json(out / "scaling.json", info)
+        assert row["prove"]["exit"] == 0, "prove failed; receipt retained"
+        proof = (point / "proof.bin").read_bytes()
+        row.update(header(proof))
+        row.update({"proof_sha256": sha(proof), "header_hex": proof[:16].hex(),
+                    "public_sha256": sha((point / "public.json").read_bytes()),
+                    "public": json.loads((point / "public.json").read_text()),
+                    "marks": parse_marks((point / "prove.log").read_text())})
+        row["padded_cycles_per_s"] = row["T"] / row["prove"]["wall_s"]
+        row["retired_cycles_per_s"] = row["retired"] / row["prove"]["wall_s"]
+        row["verify"] = run_timed([str(binaries["magnetar-verify"]), "--vk", str(point / "vk.bin"),
+            "--cycles", str(1 << k), "--proof", str(point / "proof.bin"), "--public", str(point / "public.json")],
+            env, source, point / "verify.log")
+        write_json(out / "scaling.json", info)
+        assert row["verify"]["exit"] == 0 and row["T"] == 1 << k, "verify/actual-work check failed"
+        print(f"VERIFIED {label} T={row['T']} retired={row['retired']} wall_s={row['prove']['wall_s']:.6f}", flush=True)
+    validate_scaling(info)
+    measured = info["rows"][1:]
+    info["growth"] = [{"from": a["label"], "to": b["label"],
+        "whole_cli": ratio(a["prove"]["wall_s"], b["prove"]["wall_s"], a["T"], b["T"]),
+        "outer": ratio(a["marks"]["outer_s"], b["marks"]["outer_s"], a["T"], b["T"])}
+        for a, b in zip(measured, measured[1:])]
+    write_json(out / "scaling.json", info)
+    print("SCALING_CHECKS_OK calibrated family; fixed seed/source/host; actual T and retired")
 
 
 def main():
@@ -289,13 +377,24 @@ def main():
     b.add_argument("--cargo", type=Path, required=True)
     b.add_argument("--rustc", type=Path, required=True)
     b.add_argument("--threads", type=int, default=12)
+    f = sub.add_parser("family")
+    f.add_argument("--prepared", type=Path, required=True)
+    f.add_argument("--out", type=Path, required=True)
+    f.add_argument("--input", type=Path, required=True)
+    f.add_argument("--cargo", type=Path, required=True)
+    f.add_argument("--rustc", type=Path, required=True)
+    f.add_argument("--threads", type=int, default=12)
     args = parser.parse_args()
     if args.mode == "source":
         source_audit(args.repo.resolve(), args.out.resolve())
-    else:
+    elif args.mode == "scale":
         assert 1 <= args.threads <= 128
         scale(args.repo.resolve(), args.out.resolve(), args.rev, args.program,
               args.input.resolve(), args.cargo.absolute(), args.rustc.absolute(), args.threads)
+    else:
+        assert 1 <= args.threads <= 128
+        family(args.prepared.resolve(), args.out.resolve(), args.input.resolve(),
+               args.cargo.absolute(), args.rustc.absolute(), args.threads)
 
 
 if __name__ == "__main__":
