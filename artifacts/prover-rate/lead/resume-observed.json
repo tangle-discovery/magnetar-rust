@@ -1,0 +1,251 @@
+{
+  "captured_utc": "2026-10-31",
+  "algebra_resume": {
+    "workerId": "magnetar-rust-sandbox-20261031f:s0:s3",
+    "ofWorker": "magnetar-rust-sandbox-20261031f:s0:s1",
+    "continuity": "resume",
+    "sequence": 2
+  },
+  "pcs_resume": {
+    "workerId": "magnetar-rust-sandbox-20261031f:s0:s4",
+    "ofWorker": "magnetar-rust-sandbox-20261031f:s0:s2",
+    "continuity": "resume",
+    "sequence": 2
+  },
+  "profiler_failed_receipt": "spawn_worker#18",
+  "profiler_error": "invalid-profile: resources.files[4].resource: environment sandbox-f4e0a59e635d: Request timed out after 30000ms",
+  "coordinator_retry": {
+    "blocked": false,
+    "probe": {
+      "tool": "spawn_worker",
+      "ok": true,
+      "result": {
+        "running": true,
+        "receipt": "spawn_worker#19",
+        "tool": "spawn_worker",
+        "elapsedMs": 45922,
+        "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#19 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    },
+    "guidance": "The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective."
+  },
+  "algebra_observation": {
+    "id": "magnetar-rust-sandbox-20261031f:s0:s3",
+    "status": "running",
+    "assignmentId": "ordinal:0",
+    "identity": {
+      "profileDigest": "sha256:b443a598e3fe01f4023c0510d775572c5615346a873fb2fffaa368603faae073",
+      "taskDigest": "sha256:219c487f49ef9e2f8ad42086854ce0f9eb39507b83abd1a7c8d4c163a9e7495c"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261031f:s0:s3",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793461137962,
+      "lastActivityAt": 1793461824703,
+      "idleMs": 33470,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793461716043,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461716043,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_search"
+        },
+        {
+          "at": 1793461760832,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_search",
+          "status": "ok"
+        },
+        {
+          "at": 1793461761332,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461761332,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461765835,
+          "kind": "turn",
+          "label": "model output"
+        },
+        {
+          "at": 1793461822995,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461822997,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461822997,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461824702,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461824702,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461824703,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "pcs_observation": {
+    "id": "magnetar-rust-sandbox-20261031f:s0:s4",
+    "status": "running",
+    "assignmentId": "ordinal:1",
+    "identity": {
+      "profileDigest": "sha256:b9362c64c0ced9ae475452a8223e4fddc76da6e3745f1c74eb917edf144ec54a",
+      "taskDigest": "sha256:8f2fdadb2fbf66587fa4424c7b43985efeb2fb234932bada432afac019a53ac6"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261031f:s0:s4",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793461206723,
+      "lastActivityAt": 1793461858169,
+      "idleMs": 270,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793461737280,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461737787,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461741570,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461746065,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461754078,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793461755079,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read"
+        },
+        {
+          "at": 1793461757566,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793461800628,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read",
+          "status": "ok"
+        },
+        {
+          "at": 1793461811139,
+          "kind": "turn",
+          "label": "model output"
+        },
+        {
+          "at": 1793461822779,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read"
+        },
+        {
+          "at": 1793461858168,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read",
+          "status": "ok"
+        },
+        {
+          "at": 1793461858169,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read"
+        }
+      ]
+    }
+  }
+}
