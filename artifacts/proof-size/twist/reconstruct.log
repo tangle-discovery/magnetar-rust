@@ -1,0 +1,4 @@
+Preparing worktree (detached HEAD fedca90)
+Updating files:  91% (3746/4105)Updating files:  92% (3777/4105)Updating files:  93% (3818/4105)Updating files:  94% (3859/4105)Updating files:  95% (3900/4105)Updating files:  96% (3941/4105)Updating files:  97% (3982/4105)Updating files:  98% (4023/4105)Updating files:  99% (4064/4105)Updating files: 100% (4105/4105)Updating files: 100% (4105/4105), done.
+HEAD is now at fedca90 Add native F256 sparse Twist reductions and full-limb codecs
+TWIST_VALIDATION_SOURCE_MATCH 152f875e419637806a9c42016d8ccf8266185dbf6a1da731b2a2960f9d919136
