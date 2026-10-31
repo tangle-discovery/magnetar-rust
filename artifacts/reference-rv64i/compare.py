@@ -48,7 +48,15 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', default='run')
     p.add_argument('--only')
+    p.add_argument('--incumbent', action='store_true', help='reproduce baseline referee defects')
     args = p.parse_args()
+    vm_class = VM
+    if args.incumbent:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('incumbent_rvref', HERE/'frozen/rvref.py')
+        incumbent = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(incumbent)
+        vm_class = incumbent.VM
     outdir = HERE / args.out
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / 'logs').mkdir(exist_ok=True)
@@ -71,10 +79,14 @@ def main():
             row = dict(guest=name, elf_sha256=sha(image), seed_hex=sh, reference_engine=version,
                        expected_hex=None, observed_hex=None, pass_=False)
             try:
-                vm = VM(segs, entry, max_cycles=1 << 22)
-                expected = vm.run(seed)
-                row['python_cycles'] = vm.cycles
-                row['expected_hex'] = expected.hex()
+                expected = None
+                try:
+                    vm = vm_class(segs, entry, max_cycles=1 << 22)
+                    expected = vm.run(seed)
+                    row['python_cycles'] = vm.cycles
+                    row['expected_hex'] = expected.hex()
+                except Exception:
+                    row['python_error'] = traceback.format_exc()
                 if name in MODELS:
                     model = MODELS[name](seed)
                 else:
