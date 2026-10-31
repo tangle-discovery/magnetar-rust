@@ -1,0 +1,25 @@
+fs-binding-tests.log
+    Finished `release` profile [optimized] target(s) in 27.03s
+running 3 tests
+test base_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test simd_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+running 3 tests
+test canonical_frame_exact_bytes_and_separation ... ok
+test compact_variable_degree_schedule_transcript_roundtrip ... ok
+test generic_compact_fresh_transcript_and_adaptive_cubic_edit ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+continuity-tests.log
+    Finished `release` profile [optimized] target(s) in 35.18s
+running 4 tests
+test state_continuity::tests::successor_kernel_matches_independent_cube_sum ... ok
+test state_continuity::tests::honest_chains_bind_both_components_and_full_field_codec ... ok
+test c3::tests::continuity_claims_match_committed_g_and_reject_broken_edges ... ok
+test c3::tests::records_counter_splice_preserving_xor_is_rejected_by_continuity ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 3.58s
+prefix-tests.log
+    Finished `release` profile [optimized] target(s) in 0.08s
+running 1 test
+test c3::tests::early_prefix_binds_key_header_input_output_and_commitment ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.36s

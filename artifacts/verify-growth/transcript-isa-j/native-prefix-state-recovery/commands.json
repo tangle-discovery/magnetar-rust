@@ -1,0 +1,480 @@
+[
+  {
+    "name": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 0.06735855400074797,
+    "cpu_s": 0.017655999999999998,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 2.5514367430005223,
+    "cpu_s": 1.376968,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "honest",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/honest/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 0.07020760699924722,
+    "cpu_s": 0.03739700000000007,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "coordinated-key-public-identity-rebound",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/coordinated-key-public-identity-rebound/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.017082303000279353,
+    "cpu_s": 0.008334000000000119,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "vk-rom-root",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-rom-root/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.015483668999877409,
+    "cpu_s": 0.008889999999999898,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "vk-ram0-root",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-ram0-root/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.01818584899956477,
+    "cpu_s": 0.011443999999999899,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "vk-entry",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-entry/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.021710212000471074,
+    "cpu_s": 0.010925999999999936,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "vk-config",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/vk-config/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.011795255999459187,
+    "cpu_s": 0.0045239999999999725,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "input-byte-0",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-0/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.021928973001195118,
+    "cpu_s": 0.009081999999999979,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "input-byte-31",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/input-byte-31/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.016046407999965595,
+    "cpu_s": 0.008428000000000047,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "output-byte-0",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-0/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.03888313300012669,
+    "cpu_s": 0.009160000000000168,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "output-byte-7",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-byte-7/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.02493956200123648,
+    "cpu_s": 0.008632000000000084,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "output-append",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-append/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.018522948999816435,
+    "cpu_s": 0.008657999999999944,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "output-empty",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/output-empty/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.020027160999234184,
+    "cpu_s": 0.008661999999999948,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "header-version",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-version/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.009435381000002963,
+    "cpu_s": 0.0018209999999999615,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "header-logT",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-logT/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.029783277999740676,
+    "cpu_s": 0.008875999999999773,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "header-retired",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/header-retired/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.011017662000085693,
+    "cpu_s": 0.008632000000000306,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "cmG-byte-0",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-0/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.02804407100120443,
+    "cpu_s": 0.008232999999999824,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "cmG-byte-31",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/cmG-byte-31/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.02142528299918922,
+    "cpu_s": 0.008764999999999912,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "state-continuity-input-low",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-low/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.017926537999301217,
+    "cpu_s": 0.013314000000000159,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "state-continuity-input-high",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-input-high/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.06588658100008615,
+    "cpu_s": 0.01385499999999995,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "state-continuity-output-high",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/state-continuity-output-high/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.04355233499882161,
+    "cpu_s": 0.012275999999999954,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "combined-state-version",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/combined-state-version/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.02207631700002821,
+    "cpu_s": 0.012378,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "VS-round-message",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery/VS-round-message/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state-recovery",
+    "exit": 1,
+    "expected_exit": 1,
+    "wall_s": 0.017048670999429305,
+    "cpu_s": 0.008614000000000122,
+    "peak_rss_kib": null
+  }
+]

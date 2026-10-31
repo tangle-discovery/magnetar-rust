@@ -1,0 +1,7 @@
+keccak-f1600 zero 7038 QEMU_STEP_MATCH
+keccak-f1600 seq 7038 QEMU_STEP_MATCH
+keccak-f1600 fresh 7038 QEMU_STEP_MATCH
+sha256-merkle-path zero 32651 QEMU_STEP_MATCH
+sha256-merkle-path seq 32651 QEMU_STEP_MATCH
+sha256-merkle-path fresh 32653 QEMU_STEP_MATCH
+INDEPENDENT_GUEST_COST_PASS cases=6; commission impossibility UNKNOWN

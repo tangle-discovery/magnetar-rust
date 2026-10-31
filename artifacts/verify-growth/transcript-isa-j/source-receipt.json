@@ -1,0 +1,54 @@
+{
+  "commit": "fed616697ef7f84bb77778ae62d8578e85637162",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-08ba641fa154",
+  "worker": "magnetar-rust-sandbox-20261031j:s2:s2",
+  "sandbox": "sandbox-08ba641fa154",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.42",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "source_hashes": {
+    "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/wire.rs": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/mspartan/tests/fs_binding.rs": "a192741e13d6dac9135eba11916385d4af82e7281b0572f85fdb7c8cbe991a26",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/msumcheck/tests/fs_binding.rs": "19d3187dcbb99b5799b861c6e790f721258225f26899fd8ab60d5c5dcfe0de4e",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "guests/src/keccak-f1600/main.rs": "852d4e357efe48e3e2483d93ec22ba33cff4c2d09b32976d5250aecc3bb9dae0",
+    "guests/src/sha256-merkle-path/main.rs": "04e3c2c39de1c15c4284a5d0cde817a4ed63780f1b4992fd1aee49744054e182",
+    "guests/keccak-f1600.elf": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+    "guests/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "guests/tools/normalize/src/bin/rvrun.rs": "e323f703afcbee35caf9fe88c2b3268d8c4d79fb4b75f33de7db81bb38273f1e",
+    "scripts/audit-guest-costs.py": "358a6180898cad10b469d6349b65dfe37b8afaeb8fa675c53600f753b5e2689b",
+    "scripts/check-guest-costs.py": "e12312e400d62466d91c4c259a77c7a1b0ed37d2231c951cbc330b8c0d18ce34",
+    "artifacts/prover-rate/algebra/repair_probe.py": "8777d2473b76ca4fe646400f340de6e52cdf991234f6ee06660cabc38dba9d6e",
+    "scripts/check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "scripts/check-current-binding.rs": "177d1979b863a4b115c83dde92e7120458a1c648f52767ee7179ffd01eadb80c",
+    "artifacts/reference-rv64i/qemu_abi.py": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "artifacts/reference-rv64i/corrected/rvref.py": "2706eb4799a082b75ae023908ef3c8a444d7d8901ef82fc6fc7d2a4daf899a18"
+  },
+  "native_binary_hashes": {
+    "magnetar-preprocess": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+    "magnetar-prove": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+    "magnetar-verify": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+    "rvrun": "abdbbe46480b5677b19efc13fe688544a3eec18ceed105bd45e54d7c64b2a176"
+  },
+  "input_hashes": {
+    "commission.md": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+    "previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "repository.md": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4",
+    "director-plan.md": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+    "sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+  },
+  "skill_hashes": {
+    "research-director": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  }
+}

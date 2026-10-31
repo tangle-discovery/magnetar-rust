@@ -1,0 +1,185 @@
+{
+  "runner_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "seed": "zero",
+      "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "zero",
+      "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+      "stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "seq",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "seq",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+      "stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "fresh",
+      "input_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "fresh",
+      "input_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "028b405b132d50fcd94adaae61b46d05a3c709fd57dee7925620751ca865b668916645b3db0949a588a436e886c7b4c41fb411500865812ffe1aefc165a71a7a6da26cb12a18f8220b73428e504bbc1017c7bf5e64a8c176f83616956f12ce1fe131515393d42594cbc6fe3ca767c89d2f232f625a9f820b5d383c94e102f2e18f5450c3b1aefb7dfbc3f4bc52c168e6419c867dc9c375373d111c9cda679e9a305247da5de4bb505fe99201f265b44774608d29cdaa79d17192e4b15efbb0d735e40eb8438e484f\n",
+      "stderr": "cycles: 7038\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "zero",
+      "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "zero",
+      "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "seq",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "seq",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "stderr": "cycles: 32651\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "fresh",
+      "input_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 4096\n"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "fresh",
+      "input_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+        "--cycles",
+        "1048576"
+      ],
+      "exit": 0,
+      "stdout": "9d6012779f1e8721037a539c83c49e83aca0d3d8e59c1c481b12e6eb01c04653\n",
+      "stderr": "cycles: 32653\n"
+    }
+  ]
+}

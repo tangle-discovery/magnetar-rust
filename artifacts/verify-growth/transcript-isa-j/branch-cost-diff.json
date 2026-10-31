@@ -1,0 +1,19 @@
+{
+  "zero_cycles": 32651,
+  "fresh_cycles": 32653,
+  "net_difference": 2,
+  "pcs": [
+    {
+      "pc": 66368,
+      "instruction_hex": "06810513",
+      "zero": 0,
+      "fresh": 1
+    },
+    {
+      "pc": 66372,
+      "instruction_hex": "02010593",
+      "zero": 0,
+      "fresh": 1
+    }
+  ]
+}

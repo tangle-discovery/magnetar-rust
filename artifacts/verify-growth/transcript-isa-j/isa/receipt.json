@@ -1,0 +1,1364 @@
+{
+  "source_commit": "a72a28c8a05ca5b2c5dfd7dc07c204d81592d558",
+  "argv": [
+    "scripts/audit-guest-costs.py",
+    "--out",
+    "artifacts/verify-growth/transcript-isa-j/isa",
+    "--fresh-seed",
+    "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507"
+  ],
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "hashes": {
+    "scripts/audit-guest-costs.py": "358a6180898cad10b469d6349b65dfe37b8afaeb8fa675c53600f753b5e2689b",
+    "artifacts/reference-rv64i/qemu_abi.py": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "artifacts/reference-rv64i/corrected/rvref.py": "2706eb4799a082b75ae023908ef3c8a444d7d8901ef82fc6fc7d2a4daf899a18",
+    "artifacts/reference-rv64i/frozen/models.py": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+    "artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f"
+  },
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "cycles": 7038,
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-fcefb73c56464e6a8e86e9de91c20bb2,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 2336,
+        "store": 746,
+        "ecall": 30,
+        "jal": 2,
+        "branch": 169,
+        "op": 3118,
+        "jalr": 2,
+        "load": 630,
+        "lui": 4,
+        "op-imm-32": 1
+      },
+      "ecall_events": [
+        {
+          "cycle": 10,
+          "pc": 65572,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 15,
+          "pc": 65592,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 20,
+          "pc": 65612,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 25,
+          "pc": 65632,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 6938,
+          "pc": 65700,
+          "a7": 3,
+          "a0": 17376452488221285863,
+          "a1": 8,
+          "append_hex": "e7dde140798f25f1"
+        },
+        {
+          "cycle": 6942,
+          "pc": 65716,
+          "a7": 3,
+          "a0": 9571781953733019530,
+          "a1": 8,
+          "append_hex": "8a47c033f9ccd584"
+        },
+        {
+          "cycle": 6946,
+          "pc": 65732,
+          "a7": 3,
+          "a0": 15391093639620504046,
+          "a1": 8,
+          "append_hex": "eea95aa61e2698d5"
+        },
+        {
+          "cycle": 6950,
+          "pc": 65748,
+          "a7": 3,
+          "a0": 13624874521033984333,
+          "a1": 8,
+          "append_hex": "4d49806f304715bd"
+        },
+        {
+          "cycle": 6954,
+          "pc": 65764,
+          "a7": 3,
+          "a0": 10027350355371872343,
+          "a1": 8,
+          "append_hex": "57d05362054e288b"
+        },
+        {
+          "cycle": 6958,
+          "pc": 65780,
+          "a7": 3,
+          "a0": 18417369716475457492,
+          "a1": 8,
+          "append_hex": "d46f8e7f2da497ff"
+        },
+        {
+          "cycle": 6962,
+          "pc": 65796,
+          "a7": 3,
+          "a0": 10448040663659726788,
+          "a1": 8,
+          "append_hex": "c44746a4a0e5fe90"
+        },
+        {
+          "cycle": 6966,
+          "pc": 65812,
+          "a7": 3,
+          "a0": 10113917136857017974,
+          "a1": 8,
+          "append_hex": "762e19d60cda5b8c"
+        },
+        {
+          "cycle": 6970,
+          "pc": 65828,
+          "a7": 3,
+          "a0": 12479658147685402012,
+          "a1": 8,
+          "append_hex": "9c05191bf7a630ad"
+        },
+        {
+          "cycle": 6974,
+          "pc": 65844,
+          "a7": 3,
+          "a0": 3500241080921619556,
+          "a1": 8,
+          "append_hex": "64fc8fd0b75a9330"
+        },
+        {
+          "cycle": 6978,
+          "pc": 65860,
+          "a7": 3,
+          "a0": 16959053435453822517,
+          "a1": 8,
+          "append_hex": "35d617233fa95aeb"
+        },
+        {
+          "cycle": 6982,
+          "pc": 65876,
+          "a7": 3,
+          "a0": 12224711289652453635,
+          "a1": 8,
+          "append_hex": "0321710d26e6a6a9"
+        },
+        {
+          "cycle": 6986,
+          "pc": 65892,
+          "a7": 3,
+          "a0": 9342009439668884831,
+          "a1": 8,
+          "append_hex": "5f55cfdb167ca581"
+        },
+        {
+          "cycle": 6990,
+          "pc": 65908,
+          "a7": 3,
+          "a0": 4879704952849025062,
+          "a1": 8,
+          "append_hex": "26c84703cd31b843"
+        },
+        {
+          "cycle": 6994,
+          "pc": 65924,
+          "a7": 3,
+          "a0": 140226327413610143,
+          "a1": 8,
+          "append_hex": "9f56a5111a2ff201"
+        },
+        {
+          "cycle": 6998,
+          "pc": 65940,
+          "a7": 3,
+          "a0": 424854978622500449,
+          "a1": 8,
+          "append_hex": "61aed9215a63e505"
+        },
+        {
+          "cycle": 7002,
+          "pc": 65956,
+          "a7": 3,
+          "a0": 7259519967065370866,
+          "a1": 8,
+          "append_hex": "f270c98cf2febe64"
+        },
+        {
+          "cycle": 7006,
+          "pc": 65972,
+          "a7": 3,
+          "a0": 7004910057750291985,
+          "a1": 8,
+          "append_hex": "1166c47b95703661"
+        },
+        {
+          "cycle": 7010,
+          "pc": 65988,
+          "a7": 3,
+          "a0": 13293599522548616907,
+          "a1": 8,
+          "append_hex": "cb0ed04f555a7cb8"
+        },
+        {
+          "cycle": 7014,
+          "pc": 66004,
+          "a7": 3,
+          "a0": 10105770293752443592,
+          "a1": 8,
+          "append_hex": "c832cf1c8ae83e8c"
+        },
+        {
+          "cycle": 7018,
+          "pc": 66020,
+          "a7": 3,
+          "a0": 10668034807192757780,
+          "a1": 8,
+          "append_hex": "14263aae22790c94"
+        },
+        {
+          "cycle": 7022,
+          "pc": 66036,
+          "a7": 3,
+          "a0": 1747952066141424100,
+          "a1": 8,
+          "append_hex": "e409c5a224f94118"
+        },
+        {
+          "cycle": 7026,
+          "pc": 66052,
+          "a7": 3,
+          "a0": 1654286879329379778,
+          "a1": 8,
+          "append_hex": "c26504e72635f516"
+        },
+        {
+          "cycle": 7030,
+          "pc": 66068,
+          "a7": 3,
+          "a0": 8500057116360352059,
+          "a1": 8,
+          "append_hex": "3ba1307fe944f675"
+        },
+        {
+          "cycle": 7034,
+          "pc": 66084,
+          "a7": 3,
+          "a0": 16929593379567477321,
+          "a1": 8,
+          "append_hex": "49a2ec5c7bfff1ea"
+        },
+        {
+          "cycle": 7038,
+          "pc": 66100,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 80312,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "2f03a2f34b1f8535070c28fe055cfe4b76d033505534336c8072e01efe46cb05"
+        },
+        {
+          "cycles": 7038,
+          "pc": 66100,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "84df36ebdeb95b80f6787833b82edba7dcb1aab43fcc4e683bcb94ccbb8757ab"
+        }
+      ],
+      "ordered_pc_word_sha256": "a543a134a048dab8c395cd2958741a37882454f70f7777cf432ea2316ab7244b",
+      "rsp_records": 14135,
+      "rsp_sha256": "963305f4d41b387b698b337501b3bc77267bd8a0a3522b0e24fd3bb07e113862",
+      "pc_cost_trace": "keccak-f1600.zero.pc-counts.json",
+      "pc_cost_trace_sha256": "e7ebc077f9af413a71baf3c447f2f9554dee27c3a454582f032dffce8020fb7a",
+      "python_qemu_register_comparisons": 7039,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "cycles": 7038,
+      "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-c35614c585a841fc93451d459f72b7a6,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 2336,
+        "store": 746,
+        "ecall": 30,
+        "jal": 2,
+        "branch": 169,
+        "op": 3118,
+        "jalr": 2,
+        "load": 630,
+        "lui": 4,
+        "op-imm-32": 1
+      },
+      "ecall_events": [
+        {
+          "cycle": 10,
+          "pc": 65572,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 15,
+          "pc": 65592,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 20,
+          "pc": 65612,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 25,
+          "pc": 65632,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 6938,
+          "pc": 65700,
+          "a7": 3,
+          "a0": 3498817739936343012,
+          "a1": 8,
+          "append_hex": "e4a3bd6a324c8e30"
+        },
+        {
+          "cycle": 6942,
+          "pc": 65716,
+          "a7": 3,
+          "a0": 502163265098831127,
+          "a1": 8,
+          "append_hex": "1755773bd40af806"
+        },
+        {
+          "cycle": 6946,
+          "pc": 65732,
+          "a7": 3,
+          "a0": 12746571445751027950,
+          "a1": 8,
+          "append_hex": "ee98201832ebe4b0"
+        },
+        {
+          "cycle": 6950,
+          "pc": 65748,
+          "a7": 3,
+          "a0": 12226660981011372220,
+          "a1": 8,
+          "append_hex": "bcd84ff261d3ada9"
+        },
+        {
+          "cycle": 6954,
+          "pc": 65764,
+          "a7": 3,
+          "a0": 7178637759627959295,
+          "a1": 8,
+          "append_hex": "ff9bd42102a59f63"
+        },
+        {
+          "cycle": 6958,
+          "pc": 65780,
+          "a7": 3,
+          "a0": 14805368405496681723,
+          "a1": 8,
+          "append_hex": "fbd46b621f3c77cd"
+        },
+        {
+          "cycle": 6962,
+          "pc": 65796,
+          "a7": 3,
+          "a0": 14686267379256003433,
+          "a1": 8,
+          "append_hex": "690bf6c85e1ad0cb"
+        },
+        {
+          "cycle": 6966,
+          "pc": 65812,
+          "a7": 3,
+          "a0": 12788958994657503213,
+          "a1": 8,
+          "append_hex": "ede7986372827bb1"
+        },
+        {
+          "cycle": 6970,
+          "pc": 65828,
+          "a7": 3,
+          "a0": 16868437271404382433,
+          "a1": 8,
+          "append_hex": "e188045653ba18ea"
+        },
+        {
+          "cycle": 6974,
+          "pc": 65844,
+          "a7": 3,
+          "a0": 9134932421551741320,
+          "a1": 8,
+          "append_hex": "8859ca71a3ccc57e"
+        },
+        {
+          "cycle": 6978,
+          "pc": 65860,
+          "a7": 3,
+          "a0": 13063782721473458441,
+          "a1": 8,
+          "append_hex": "09b14f982be14bb5"
+        },
+        {
+          "cycle": 6982,
+          "pc": 65876,
+          "a7": 3,
+          "a0": 5924797166636370628,
+          "a1": 8,
+          "append_hex": "c40a9ad3a11b3952"
+        },
+        {
+          "cycle": 6986,
+          "pc": 65892,
+          "a7": 3,
+          "a0": 11341366595176346945,
+          "a1": 8,
+          "append_hex": "41b5f744d4a0649d"
+        },
+        {
+          "cycle": 6990,
+          "pc": 65908,
+          "a7": 3,
+          "a0": 10787719683897960808,
+          "a1": 8,
+          "append_hex": "68293a8fe5adb595"
+        },
+        {
+          "cycle": 6994,
+          "pc": 65924,
+          "a7": 3,
+          "a0": 12909906033142215597,
+          "a1": 8,
+          "append_hex": "ad331d35233329b3"
+        },
+        {
+          "cycle": 6998,
+          "pc": 65940,
+          "a7": 3,
+          "a0": 3348989829212773937,
+          "a1": 8,
+          "append_hex": "319e9f8681007a2e"
+        },
+        {
+          "cycle": 7002,
+          "pc": 65956,
+          "a7": 3,
+          "a0": 1901253890284581037,
+          "a1": 8,
+          "append_hex": "adf03d06579c621a"
+        },
+        {
+          "cycle": 7006,
+          "pc": 65972,
+          "a7": 3,
+          "a0": 3578884152288928524,
+          "a1": 8,
+          "append_hex": "0ce374bd2cc0aa31"
+        },
+        {
+          "cycle": 7010,
+          "pc": 65988,
+          "a7": 3,
+          "a0": 2226815361465986482,
+          "a1": 8,
+          "append_hex": "b22d90e8c53ce71e"
+        },
+        {
+          "cycle": 7014,
+          "pc": 66004,
+          "a7": 3,
+          "a0": 11634121691255860394,
+          "a1": 8,
+          "append_hex": "aaecf8b809b474a1"
+        },
+        {
+          "cycle": 7018,
+          "pc": 66020,
+          "a7": 3,
+          "a0": 9207978983991056546,
+          "a1": 8,
+          "append_hex": "a2980c981950c97f"
+        },
+        {
+          "cycle": 7022,
+          "pc": 66036,
+          "a7": 3,
+          "a0": 458654611272579297,
+          "a1": 8,
+          "append_hex": "e1387f5bf0775d06"
+        },
+        {
+          "cycle": 7026,
+          "pc": 66052,
+          "a7": 3,
+          "a0": 11335691151858778781,
+          "a1": 8,
+          "append_hex": "9dc214260b77509d"
+        },
+        {
+          "cycle": 7030,
+          "pc": 66068,
+          "a7": 3,
+          "a0": 8425642961802438948,
+          "a1": 8,
+          "append_hex": "242981fea1e5ed74"
+        },
+        {
+          "cycle": 7034,
+          "pc": 66084,
+          "a7": 3,
+          "a0": 11612747838895196075,
+          "a1": 8,
+          "append_hex": "ab8788eba1c428a1"
+        },
+        {
+          "cycle": 7038,
+          "pc": 66100,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 80312,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "30d6afa7b0651c6226fc43b98cd71dfc9ad5f0061aadfe24f6de7f3df1fd6f3f"
+        },
+        {
+          "cycles": 7038,
+          "pc": 66100,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "7060a8ee79621c004d7c94f35ac1778496364ebab842631f2072d6856f904cd3"
+        }
+      ],
+      "ordered_pc_word_sha256": "a543a134a048dab8c395cd2958741a37882454f70f7777cf432ea2316ab7244b",
+      "rsp_records": 14135,
+      "rsp_sha256": "3a307dd342adcd2d6acd922faa687c0475505348fe007f0dd12eaa3402caa4e3",
+      "pc_cost_trace": "keccak-f1600.seq.pc-counts.json",
+      "pc_cost_trace_sha256": "e7ebc077f9af413a71baf3c447f2f9554dee27c3a454582f032dffce8020fb7a",
+      "python_qemu_register_comparisons": 7039,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "seed_sha256": "07c952b99b307bcc04f70ef8c679920c6de0faf36e8f99c427dbe366c1c8859a",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "cycles": 7038,
+      "output_hex": "028b405b132d50fcd94adaae61b46d05a3c709fd57dee7925620751ca865b668916645b3db0949a588a436e886c7b4c41fb411500865812ffe1aefc165a71a7a6da26cb12a18f8220b73428e504bbc1017c7bf5e64a8c176f83616956f12ce1fe131515393d42594cbc6fe3ca767c89d2f232f625a9f820b5d383c94e102f2e18f5450c3b1aefb7dfbc3f4bc52c168e6419c867dc9c375373d111c9cda679e9a305247da5de4bb505fe99201f265b44774608d29cdaa79d17192e4b15efbb0d735e40eb8438e484f",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-cb4aeb13245541c78798fe6d33911b9f,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 2336,
+        "store": 746,
+        "ecall": 30,
+        "jal": 2,
+        "branch": 169,
+        "op": 3118,
+        "jalr": 2,
+        "load": 630,
+        "lui": 4,
+        "op-imm-32": 1
+      },
+      "ecall_events": [
+        {
+          "cycle": 10,
+          "pc": 65572,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 15,
+          "pc": 65592,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 20,
+          "pc": 65612,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 25,
+          "pc": 65632,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 6938,
+          "pc": 65700,
+          "a7": 3,
+          "a0": 18181081256853277442,
+          "a1": 8,
+          "append_hex": "028b405b132d50fc"
+        },
+        {
+          "cycle": 6942,
+          "pc": 65716,
+          "a7": 3,
+          "a0": 391167074289470169,
+          "a1": 8,
+          "append_hex": "d94adaae61b46d05"
+        },
+        {
+          "cycle": 6946,
+          "pc": 65732,
+          "a7": 3,
+          "a0": 10585673918646437795,
+          "a1": 8,
+          "append_hex": "a3c709fd57dee792"
+        },
+        {
+          "cycle": 6950,
+          "pc": 65748,
+          "a7": 3,
+          "a0": 7545329998412193878,
+          "a1": 8,
+          "append_hex": "5620751ca865b668"
+        },
+        {
+          "cycle": 6954,
+          "pc": 65764,
+          "a7": 3,
+          "a0": 11910061528768145041,
+          "a1": 8,
+          "append_hex": "916645b3db0949a5"
+        },
+        {
+          "cycle": 6958,
+          "pc": 65780,
+          "a7": 3,
+          "a0": 14174173309477233800,
+          "a1": 8,
+          "append_hex": "88a436e886c7b4c4"
+        },
+        {
+          "cycle": 6962,
+          "pc": 65796,
+          "a7": 3,
+          "a0": 3423128278155768863,
+          "a1": 8,
+          "append_hex": "1fb411500865812f"
+        },
+        {
+          "cycle": 6966,
+          "pc": 65812,
+          "a7": 3,
+          "a0": 8798528877508893438,
+          "a1": 8,
+          "append_hex": "fe1aefc165a71a7a"
+        },
+        {
+          "cycle": 6970,
+          "pc": 65828,
+          "a7": 3,
+          "a0": 2519790563158172269,
+          "a1": 8,
+          "append_hex": "6da26cb12a18f822"
+        },
+        {
+          "cycle": 6974,
+          "pc": 65844,
+          "a7": 3,
+          "a0": 1205921609584636683,
+          "a1": 8,
+          "append_hex": "0b73428e504bbc10"
+        },
+        {
+          "cycle": 6978,
+          "pc": 65860,
+          "a7": 3,
+          "a0": 8557305916020475671,
+          "a1": 8,
+          "append_hex": "17c7bf5e64a8c176"
+        },
+        {
+          "cycle": 6982,
+          "pc": 65876,
+          "a7": 3,
+          "a0": 2291789530830092024,
+          "a1": 8,
+          "append_hex": "f83616956f12ce1f"
+        },
+        {
+          "cycle": 6986,
+          "pc": 65892,
+          "a7": 3,
+          "a0": 10675172220974739937,
+          "a1": 8,
+          "append_hex": "e131515393d42594"
+        },
+        {
+          "cycle": 6990,
+          "pc": 65908,
+          "a7": 3,
+          "a0": 11369451227277346507,
+          "a1": 8,
+          "append_hex": "cbc6fe3ca767c89d"
+        },
+        {
+          "cycle": 6994,
+          "pc": 65924,
+          "a7": 3,
+          "a0": 829400491932721967,
+          "a1": 8,
+          "append_hex": "2f232f625a9f820b"
+        },
+        {
+          "cycle": 6998,
+          "pc": 65940,
+          "a7": 3,
+          "a0": 16281078770775636061,
+          "a1": 8,
+          "append_hex": "5d383c94e102f2e1"
+        },
+        {
+          "cycle": 7002,
+          "pc": 65956,
+          "a7": 3,
+          "a0": 9078041552404632719,
+          "a1": 8,
+          "append_hex": "8f5450c3b1aefb7d"
+        },
+        {
+          "cycle": 7006,
+          "pc": 65972,
+          "a7": 3,
+          "a0": 16602732587402970107,
+          "a1": 8,
+          "append_hex": "fbc3f4bc52c168e6"
+        },
+        {
+          "cycle": 7010,
+          "pc": 65988,
+          "a7": 3,
+          "a0": 3996315514522999873,
+          "a1": 8,
+          "append_hex": "419c867dc9c37537"
+        },
+        {
+          "cycle": 7014,
+          "pc": 66004,
+          "a7": 3,
+          "a0": 11141456716780802365,
+          "a1": 8,
+          "append_hex": "3d111c9cda679e9a"
+        },
+        {
+          "cycle": 7018,
+          "pc": 66020,
+          "a7": 3,
+          "a0": 5817494435424326192,
+          "a1": 8,
+          "append_hex": "305247da5de4bb50"
+        },
+        {
+          "cycle": 7022,
+          "pc": 66036,
+          "a7": 3,
+          "a0": 5166866762583697759,
+          "a1": 8,
+          "append_hex": "5fe99201f265b447"
+        },
+        {
+          "cycle": 7026,
+          "pc": 66052,
+          "a7": 3,
+          "a0": 15094283424251076724,
+          "a1": 8,
+          "append_hex": "74608d29cdaa79d1"
+        },
+        {
+          "cycle": 7030,
+          "pc": 66068,
+          "a7": 3,
+          "a0": 15542198698185626225,
+          "a1": 8,
+          "append_hex": "7192e4b15efbb0d7"
+        },
+        {
+          "cycle": 7034,
+          "pc": 66084,
+          "a7": 3,
+          "a0": 5712972548821410869,
+          "a1": 8,
+          "append_hex": "35e40eb8438e484f"
+        },
+        {
+          "cycle": 7038,
+          "pc": 66100,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 80312,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "1c1351f554448454b6cfdbd01f89bcd00e663db5a20bb97d4c100e2f6f94ae10"
+        },
+        {
+          "cycles": 7038,
+          "pc": 66100,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "909721f76bfe17bf939a9719143cf8142bbf38850e047012b4459c35794b765b"
+        }
+      ],
+      "ordered_pc_word_sha256": "a543a134a048dab8c395cd2958741a37882454f70f7777cf432ea2316ab7244b",
+      "rsp_records": 14135,
+      "rsp_sha256": "3f94f5826cabe6230385f73e101d20ca36bc43e76ca5e2a2282d418e2c4a09b9",
+      "pc_cost_trace": "keccak-f1600.fresh.pc-counts.json",
+      "pc_cost_trace_sha256": "e7ebc077f9af413a71baf3c447f2f9554dee27c3a454582f032dffce8020fb7a",
+      "python_qemu_register_comparisons": 7039,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "cycles": 32651,
+      "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-3ad0c06700664d17b77a9f0854e5acfb,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/sha256-merkle-path.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 6489,
+        "store": 2418,
+        "ecall": 9,
+        "jal": 21,
+        "op": 14984,
+        "branch": 730,
+        "jalr": 17,
+        "load": 2919,
+        "lui": 360,
+        "op-imm-32": 4704
+      },
+      "ecall_events": [
+        {
+          "cycle": 16,
+          "pc": 65596,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 28,
+          "pc": 65644,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 40,
+          "pc": 65692,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 46,
+          "pc": 65716,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 32635,
+          "pc": 67636,
+          "a7": 3,
+          "a0": 17352337905812039798,
+          "a1": 8,
+          "append_hex": "76e8788263e3cff0"
+        },
+        {
+          "cycle": 32639,
+          "pc": 67652,
+          "a7": 3,
+          "a0": 10222400908081977414,
+          "a1": 8,
+          "append_hex": "4658db1d7743dd8d"
+        },
+        {
+          "cycle": 32643,
+          "pc": 67668,
+          "a7": 3,
+          "a0": 11126719196865665883,
+          "a1": 8,
+          "append_hex": "5b9bb25c280c6a9a"
+        },
+        {
+          "cycle": 32647,
+          "pc": 67684,
+          "a7": 3,
+          "a0": 4063357058906371187,
+          "a1": 8,
+          "append_hex": "73b4b06bb7f16338"
+        },
+        {
+          "cycle": 32651,
+          "pc": 67700,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 81876,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "9f0c4263b17b71ec19969dc98baabf2c140cf0400ca6f458c66521f150714c75"
+        },
+        {
+          "cycles": 32651,
+          "pc": 67700,
+          "halted": true,
+          "output_bytes": 32,
+          "registers_sha256": "5c06a3dca31e9c4cd1d95ecf1b573b4bef86ba27a178366fe124185e8f378b6d"
+        }
+      ],
+      "ordered_pc_word_sha256": "ca16e3f3a30223e672c6c8409617b76537021870b4a0f2210adcc3c4768f0122",
+      "rsp_records": 65347,
+      "rsp_sha256": "3e33ba09cc7bfd88a04435ddebd5613113fb6d9797215d741d17ebb60f3a2573",
+      "pc_cost_trace": "sha256-merkle-path.zero.pc-counts.json",
+      "pc_cost_trace_sha256": "279ab64a8a866463bd07eab59f32fa077938ff3891742d2756b20ddd74db5fc3",
+      "python_qemu_register_comparisons": 32652,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "cycles": 32651,
+      "output_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-6160bb254f09426fbb8b698aa5961b07,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/sha256-merkle-path.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 6489,
+        "store": 2418,
+        "ecall": 9,
+        "jal": 21,
+        "op": 14984,
+        "branch": 730,
+        "jalr": 17,
+        "load": 2919,
+        "lui": 360,
+        "op-imm-32": 4704
+      },
+      "ecall_events": [
+        {
+          "cycle": 16,
+          "pc": 65596,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 28,
+          "pc": 65644,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 40,
+          "pc": 65692,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 46,
+          "pc": 65716,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 32635,
+          "pc": 67636,
+          "a7": 3,
+          "a0": 15581190779687921651,
+          "a1": 8,
+          "append_hex": "f3e7e32076823bd8"
+        },
+        {
+          "cycle": 32639,
+          "pc": 67652,
+          "a7": 3,
+          "a0": 5354119655832425670,
+          "a1": 8,
+          "append_hex": "c614d4aa75a74d4a"
+        },
+        {
+          "cycle": 32643,
+          "pc": 67668,
+          "a7": 3,
+          "a0": 579293650170756501,
+          "a1": 8,
+          "append_hex": "953d116f81100a08"
+        },
+        {
+          "cycle": 32647,
+          "pc": 67684,
+          "a7": 3,
+          "a0": 12062301895626808192,
+          "a1": 8,
+          "append_hex": "805b5b4eaae765a7"
+        },
+        {
+          "cycle": 32651,
+          "pc": 67700,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 81876,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "9fd89a156e1dac2cb2b25874bf6c189731f23c25c2721c41900c6ba610220d48"
+        },
+        {
+          "cycles": 32651,
+          "pc": 67700,
+          "halted": true,
+          "output_bytes": 32,
+          "registers_sha256": "15001f25b9c8d835ec765f04183d4aed469b94b4f05c2399e9975ef9f19d63fa"
+        }
+      ],
+      "ordered_pc_word_sha256": "ca16e3f3a30223e672c6c8409617b76537021870b4a0f2210adcc3c4768f0122",
+      "rsp_records": 65347,
+      "rsp_sha256": "fd79f7f3629358e9ae5ef42a238a8b9e63c5253e35d9057a83e816ff81ff6205",
+      "pc_cost_trace": "sha256-merkle-path.seq.pc-counts.json",
+      "pc_cost_trace_sha256": "279ab64a8a866463bd07eab59f32fa077938ff3891742d2756b20ddd74db5fc3",
+      "python_qemu_register_comparisons": 32652,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "d9fe6b44c72a971be0f1a7c3de21ec41616d336a866de88b70246f0da13a9507",
+      "seed_sha256": "07c952b99b307bcc04f70ef8c679920c6de0faf36e8f99c427dbe366c1c8859a",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "cycles": 32653,
+      "output_hex": "9d6012779f1e8721037a539c83c49e83aca0d3d8e59c1c481b12e6eb01c04653",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-ab43ffcb63e5443dbf84e8f0bc25299e,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/guests/sha256-merkle-path.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 6491,
+        "store": 2418,
+        "ecall": 9,
+        "jal": 21,
+        "op": 14984,
+        "branch": 730,
+        "jalr": 17,
+        "load": 2919,
+        "lui": 360,
+        "op-imm-32": 4704
+      },
+      "ecall_events": [
+        {
+          "cycle": 16,
+          "pc": 65596,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 28,
+          "pc": 65644,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 40,
+          "pc": 65692,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 46,
+          "pc": 65716,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 32637,
+          "pc": 67636,
+          "a7": 3,
+          "a0": 2415933395353886877,
+          "a1": 8,
+          "append_hex": "9d6012779f1e8721"
+        },
+        {
+          "cycle": 32641,
+          "pc": 67652,
+          "a7": 3,
+          "a0": 9484233934831319555,
+          "a1": 8,
+          "append_hex": "037a539c83c49e83"
+        },
+        {
+          "cycle": 32645,
+          "pc": 67668,
+          "a7": 3,
+          "a0": 5196200581077901484,
+          "a1": 8,
+          "append_hex": "aca0d3d8e59c1c48"
+        },
+        {
+          "cycle": 32649,
+          "pc": 67684,
+          "a7": 3,
+          "a0": 6000694668002988571,
+          "a1": 8,
+          "append_hex": "1b12e6eb01c04653"
+        },
+        {
+          "cycle": 32653,
+          "pc": 67700,
+          "a7": 93,
+          "a0": 0,
+          "a1": 0,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 81876,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "f492d9ab27b42fcd065c8725b1cc95f7cbbf604bf888b519a7fda635d477f0a2"
+        },
+        {
+          "cycles": 32653,
+          "pc": 67700,
+          "halted": true,
+          "output_bytes": 32,
+          "registers_sha256": "5767cd8ab5242c4de2f71eed7af2a67130e8f678878d68fe1500c656b1490d25"
+        }
+      ],
+      "ordered_pc_word_sha256": "3a40781cb86ecadd5571177df084c71c211a4905f86a7f1fadcb691279216935",
+      "rsp_records": 65351,
+      "rsp_sha256": "7e19bcda44a00807a5fe8a344d3da6a4dffbadf798a3a6b2060fcf9520c157ad",
+      "pc_cost_trace": "sha256-merkle-path.fresh.pc-counts.json",
+      "pc_cost_trace_sha256": "ae0b1c1d30c0741a1af2858cd501a883f729dbc7a2f7638ed0cf06a645723afa",
+      "python_qemu_register_comparisons": 32654,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    }
+  ]
+}

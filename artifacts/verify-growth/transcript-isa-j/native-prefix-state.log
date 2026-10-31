@@ -1,0 +1,13 @@
+preprocess exit 0 expected 0
+prove exit 0 expected 0
+honest exit 1 expected 0
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_probe.py", line 189, in <module>
+    main()
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_probe.py", line 102, in main
+    verify("honest", expected=0)
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_probe.py", line 99, in verify
+    run(name, [bins["verify"], "--vk", case / "vk.bin", "--cycles", args.cycles,
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_probe.py", line 72, in run
+    raise AssertionError(f"{name}: exit {p.returncode} != {expected}; see {out / (name + '.stderr')}")
+AssertionError: honest: exit 1 != 0; see /home/agent/workspace/repo/artifacts/verify-growth/transcript-isa-j/native-prefix-state/honest.stderr
