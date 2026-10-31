@@ -22,9 +22,8 @@ use mfield::K;
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
 ///
-/// `--cycles` floor semantics (binding, magnetar-prove.rs docstring): if the
-/// guest has not halted by `budget`, the budget is doubled (up to 2^24) and
-/// the run restarted; the proof is for the halting power of two.
+/// `budget` is the exact RV64I retired-instruction ceiling. Virtual rows
+/// and halted padding are accounted separately; execution never extends it.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -36,8 +35,7 @@ pub fn run_guest(
 }
 
 /// `run_guest` plus the guest's public output (the halting ECALL payload).
-/// Shared by `run_guest` and the C3 prover so both use identical floor
-/// semantics.
+/// Shared by `run_guest` and the C3 prover with the same strict ceiling.
 pub fn run_guest_with_end(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -48,8 +46,8 @@ pub fn run_guest_with_end(
 }
 
 /// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
-/// regression test's engine hook (see `run_micro_trace_from`). Same floor /
-/// padding semantics; the records are a LEGAL execution of the committed
+/// regression test's engine hook (see `run_micro_trace_from`). Same strict
+/// instruction ceiling and padding semantics; the records are a LEGAL execution of the committed
 /// ROM starting at `start_micro_pc` (registers at the M0 image).
 pub fn run_guest_from_pc(
     prog: &mvm::elf::Program,
@@ -68,59 +66,31 @@ fn run_guest_inner(
     budget: u64,
     start_micro_pc: u32,
 ) -> Result<(Vec<mvm::micro::StepRecord>, Vec<u8>), String> {
+    let budget = crate::budget::CycleBudget::new(budget)?;
     let cap: u64 = 1 << 24;
-    let mut budget = budget.max(1);
-    loop {
-        let mut records = Vec::new();
-        let end =
-            mvm::micro::run_micro_with_from(prog, exp, input, budget, start_micro_pc, &mut |r| {
-                records.push(r.clone())
-            })
-            .map_err(|f| format!("guest fault: {f:?}"))?;
-        match end {
-            mvm::micro::MicroEnd::Halted { output, .. } => {
-                // Fresh-ELF battery edge: a guest whose halting ECALL
-                // consumes the FINAL budget cycle returns Halted without
-                // ever emitting a padded halted record (and a trace whose
-                // halted record lands at index == budget needs a larger
-                // pow2 tail, e.g. retiring exactly 4096 at --cycles 4096).
-                // Both re-run at a doubled budget instead of erroring.
-                let first_halt = match records.iter().position(|r| r.halted) {
-                    Some(p) => p,
-                    None => {
-                        if budget >= cap {
-                            return Err("halted end without a halted record".into());
-                        }
-                        budget = (budget * 2).min(cap);
-                        continue;
-                    }
-                };
-                let v_real = first_halt as u64 + 1;
-                // Tiny-program floor: pad T to at least 8 cycles. Degenerate
-                // traces (T=1/2/4) trip minimum-size assumptions downstream
-                // (tape cells, sumcheck cubes); 8 is the smallest uniform
-                // shape the whole pipeline accepts, and padding rows repeat
-                // the halted state, so semantics are unchanged.
-                let t = v_real.next_power_of_two().max(8);
-                if (records.len() as u64) < t {
-                    if budget >= cap {
-                        return Err(format!(
-                            "cycle budget {budget} below the padded trace length {t}"
-                        ));
-                    }
-                    budget = t.max(budget * 2).min(cap);
-                    continue;
-                }
-                records.truncate(t as usize);
-                return Ok((records, output));
+    let mut records = Vec::new();
+    let end = mvm::micro::run_micro_with_retired_budget_from(
+        prog, exp, input, cap, budget.requested(), start_micro_pc,
+        &mut |r| records.push(r.clone()),
+    ).map_err(|f| format!("guest fault: {f:?}"))?;
+    match end {
+        mvm::micro::MicroEnd::Halted { retired, output, .. } => {
+            budget.check_retired(retired)?;
+            if !records.last().is_some_and(|r| r.halted) {
+                records.push(mvm::micro::halted_record(exp.halt_micro_pc(), retired));
             }
-            mvm::micro::MicroEnd::NotHalted { .. } => {
-                if budget >= cap {
-                    return Err("guest did not halt within the cycle budget".into());
-                }
-                budget = (budget * 2).min(cap);
+            let t = records.len().next_power_of_two().max(8);
+            if t as u64 > cap {
+                return Err("virtual trace exceeds the supported 2^24-row envelope".into());
             }
+            let halted = records.last().unwrap().clone();
+            records.resize(t, halted);
+            Ok((records, output))
         }
+        mvm::micro::MicroEnd::NotHalted { retired, .. } => Err(format!(
+            "guest did not halt within requested --cycles {} (retired {retired}; virtual cap {cap})",
+            budget.requested()
+        )),
     }
 }
 

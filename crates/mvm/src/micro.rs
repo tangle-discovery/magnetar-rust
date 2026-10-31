@@ -651,6 +651,34 @@ pub fn run_micro_trace_from(
     start_micro_pc: u32,
     on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
 ) -> Result<MicroEnd, Fault> {
+    run_micro_trace_inner(prog, exp, input, max_virtual_cycles, start_micro_pc, None, on_step)
+}
+
+/// Stop at the exact retired-instruction ceiling, or immediately after
+/// emitting the first halted row. Virtual expansion and later padding do
+/// not consume the caller's RV64I instruction budget.
+pub fn run_micro_with_retired_budget_from(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    max_retired: u32,
+    start_micro_pc: u32,
+    on_step: &mut dyn FnMut(&StepRecord),
+) -> Result<MicroEnd, Fault> {
+    run_micro_trace_inner(prog, exp, input, max_virtual_cycles, start_micro_pc,
+        Some(max_retired), &mut |r, _| on_step(r))
+}
+
+fn run_micro_trace_inner(
+    prog: &Program,
+    exp: &Expansion,
+    input: [u8; 32],
+    max_virtual_cycles: u64,
+    start_micro_pc: u32,
+    max_retired: Option<u32>,
+    on_step: &mut dyn FnMut(&StepRecord, MicroState<'_>),
+) -> Result<MicroEnd, Fault> {
     let halt = exp.halt_micro_pc();
     let mut cpu = Cpu {
         prog,
@@ -694,7 +722,7 @@ pub fn run_micro_trace_from(
                 },
             );
             cycles += 1;
-            if cycles == max_virtual_cycles {
+            if cycles == max_virtual_cycles || max_retired.is_some() {
                 return Ok(MicroEnd::Halted {
                     cycles,
                     retired: cpu.retired,
@@ -702,6 +730,13 @@ pub fn run_micro_trace_from(
                 });
             }
             continue;
+        }
+        if max_retired.is_some_and(|n| cpu.retired >= n) {
+            return Ok(MicroEnd::NotHalted {
+                cycles,
+                retired: cpu.retired,
+                output: cpu.output,
+            });
         }
         let (rec, next) = cpu.step()?;
         cpu.micro_pc = next;
