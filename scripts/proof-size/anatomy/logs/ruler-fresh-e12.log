@@ -1,0 +1,2 @@
+{"CLI_failures_without_stdout": 23, "binary_canaries_rejected": 117, "exact_total": 543724, "good_proof_sha256": "48b6810f72f512f787ea69d0d693297b40ffe1eecddad3915cf207fdf7d8d6fe", "report_canaries_rejected": 19, "verdict": "PASS"}
+ACCOUNTANT CALIBRATION PASS

@@ -33,6 +33,11 @@ def main():
     cases['missing-last-section'] = data[:next(s['offset'] for s in expected['spans']
                                             if s['component'] == 'framing.Mosaic.length')]
     cases['self-asserted-verdict'] = b'CAPTURE PASS total=0'
+    high = next(s['offset'] + 16 for s in expected['spans']
+                if s['component'] == 'TwistRegs/q')
+    changed = bytearray(data)
+    changed[high] = 1
+    cases['noncanonical-embedded-field'] = bytes(changed)
     for label in ['framing.VS.length', 'framing.Mosaic.length']:
         off = next(s['offset'] for s in expected['spans'] if s['component'] == label)
         for val in (0, 0xffffffff):

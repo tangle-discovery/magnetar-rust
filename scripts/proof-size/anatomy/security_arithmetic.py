@@ -11,6 +11,7 @@ from fractions import Fraction
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import struct
 
@@ -48,15 +49,32 @@ def evaluate(report, vk):
     require(corner <= Fraction(1, 2**120), 'ten-level arithmetic fails')
     def frac(f):
         return dict(numerator=str(f.numerator), denominator=str(f.denominator))
-    return dict(verdict='CONDITIONAL ARITHMETIC PASS', memory_upper_units=memory_units,
+    actual_twist = {}
+    for stage in ['TwistRegs', 'TwistRam', 'TapeScan']:
+        actual_twist[stage] = sum(s['bytes'] // 32 - 1 for s in report['spans']
+            if s['kind'] == 'field256' and s['component'].startswith(stage + '/')
+            and re.search(r'\.round\[\d+\]\.values$', s['component']))
+    # This prices only serialized Twist round polynomials at the ACTUAL
+    # challenge field. It is not a complete repaired ledger. A sum above
+    # the target does not prove an attack; it exposes failed certification.
+    live_twist_union = Fraction(sum(actual_twist.values()), 2**128)
+    partial_live_sum = live_twist_union + proximity + merkle
+    return dict(verdict='NOMINAL LEDGER ARITHMETIC PASS; LIVE SECURITY NOT ESTABLISHED',
+                memory_upper_units=memory_units,
                 vs_upper_units=vs_units, pcs_upper_units=pcs_units,
                 fs_field_multiplier_upper=fs_multiplier, digest_equations_upper=digests,
-                partial_levels=report['partial_levels'], full_error=frac(full),
-                full_bits_approx=-math.log2(full), full_error_le_2_neg_120=True,
+                partial_levels=report['partial_levels'], nominal_ledger_sum=frac(full),
+                nominal_ledger_bits_approx=-math.log2(full), nominal_sum_le_2_neg_120=True,
                 envelope_ten_level_bits_approx=-math.log2(corner),
                 field_term=frac(field), merkle_ROM_term=frac(merkle),
                 proximity_term=frac(proximity),
-                assumption_coverage_verdict='UNKNOWN: separate independent cryptographic review',
+                assumption_coverage_verdict='FAIL: live memwire Twist challenges are GF(2^128), '
+                    'not the GF(2^256) field priced by inherited ledger',
+                live_twist_round_degree_units=actual_twist,
+                live_twist_round_union=frac(live_twist_union),
+                live_partial_sum_bits_approx=-math.log2(partial_live_sum),
+                live_partial_sum_le_2_neg_120=partial_live_sum <= Fraction(1, 2**120),
+                live_full_security_verdict='NOT ESTABLISHED: mixed-field and transcript gates open',
                 security_effect='none; no protocol or parameter change')
 
 

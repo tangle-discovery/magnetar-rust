@@ -15,6 +15,7 @@ import sys
 
 STAGES = ('VS', 'TwistRegs', 'TwistRam', 'TwistTape', 'TapeScan',
           'TwistState', 'RouterShift', 'RouterStore', 'Shout', 'Mosaic')
+EMBEDDED_K = {'TwistRegs', 'TwistRam', 'TapeScan', 'TwistState', 'RouterShift', 'RouterStore'}
 
 
 class Invalid(ValueError):
@@ -48,7 +49,11 @@ class Reader:
         return value
 
     def fields(self, n, label, width=32):
-        return self.take(n * width, label, 'field256' if width == 32 else 'field128')
+        data = self.take(n * width, label, 'field256' if width == 32 else 'field128')
+        if width == 32 and self.name.split('/')[0] in EMBEDDED_K:
+            require(all(data[i+16:i+32] == bytes(16) for i in range(0, len(data), 32)),
+                    self.name + ': nonzero high half in embedded GF(2^128) field')
+        return data
 
     def vector(self, label):
         n = self.u32(label + '.count')
@@ -296,10 +301,12 @@ def parse(data, vk, mosaic_log_bits=None):
         require(span['offset'] == offset, 'overlap or unaccounted span')
         offset += span['bytes']
     require(offset == len(data), 'partition does not cover file')
-    stages, codecs = Counter(), Counter()
+    stages, codecs, embedded = Counter(), Counter(), Counter()
     for span in r.spans:
         stages[span['component'].split('/')[0].split('.')[0]] += span['bytes']
         codecs[span['kind']] += span['bytes']
+        if span['component'].split('/')[0] in EMBEDDED_K and span['kind'] == 'field256':
+            embedded[span['component'].split('/')[0]] += span['bytes'] // 2
     partial = sum(149 < 1 << (mu + 3) for ds in dims.values() for mu, _ in ds)
     # Exact arithmetic for the proximity term; remaining ledger coverage is
     # explicitly NOT certified by a structural byte parser.
@@ -311,6 +318,7 @@ def parse(data, vk, mosaic_log_bits=None):
                 partial_levels=partial, proximity_bound_le_2_neg_120=proximity_pass,
                 full_security_verdict='UNKNOWN: ledger and ROM/QROM assumptions require separate audit',
                 stages=dict(stages), codecs=dict(codecs), spans=r.spans,
+                embedded_K_zero_high_half_bytes=dict(embedded),
                 consumed=offset, total=len(data))
 
 
