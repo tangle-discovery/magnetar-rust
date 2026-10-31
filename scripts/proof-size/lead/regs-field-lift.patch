@@ -1,0 +1,71 @@
+diff --git a/crates/mprove/src/regs.rs b/crates/mprove/src/regs.rs
+index 389fdbbd..785bf4fa 100644
+--- a/crates/mprove/src/regs.rs
++++ b/crates/mprove/src/regs.rs
+@@ -24,10 +24,10 @@
+ 
+ use crate::wire::{put_u32, SectionReader};
+ use mfield::tower256::F256;
+-use mfield::K;
++use mmem::dep::field::{from_u128 as kf, K};
+ use mhash::dom;
+ use mhash::transcript::Transcript;
+-use mpoly::{eq_table, mle_eval};
++use mpoly::eq_table256 as eq_table;
+ 
+ use crate::memstages::{
+     as_k, expand_to, fac, fresh_point, ones, pow2_u_i, pref, rep_u, sc_prove, sc_verify, FacKind,
+@@ -146,7 +146,7 @@ fn init_val_table(cube: usize, lt: usize) -> Vec<K> {
+         let j = (idx >> lt) & 63;
+         let b = idx >> (lt + 6);
+         let bit = if j == 2 && b < 16 { 1u128 } else { 0 };
+-        v.push(K(bit));
++        v.push(kf(bit));
+     }
+     v
+ }
+@@ -188,7 +188,7 @@ pub fn prove_regs(
+     let wb = |u: usize, c: usize| -> u8 { (w_bits[u].get(c).copied().unwrap_or(0) & 1) as u8 };
+     // gamma over the 64 value bits
+     let gam: Vec<K> = (0..64usize)
+-        .map(|_| ts.challenge_field(dom::TWIST))
++        .map(|_| ts.challenge_field256(dom::TWIST))
+         .collect();
+     // derived tables
+     let val = |base: usize| -> Vec<K> {
+@@ -196,7 +196,7 @@ pub fn prove_regs(
+             .map(|u| {
+                 let mut v = K::ZERO;
+                 for b in 0..64usize {
+-                    v = v + gam[b] * K(wb(u, base + b) as u128);
++                    v = v + gam[b] * kf(wb(u, base + b) as u128);
+                 }
+                 v
+             })
+@@ -211,7 +211,7 @@ pub fn prove_regs(
+                 let u = idx & (t - 1);
+                 let j = (idx >> lt) & 63;
+                 let b = idx >> (lt + 6);
+-                gam[b.min(63)] * K(bits[idx] as u128)
++                gam[b.min(63)] * kf(bits[idx] as u128)
+             })
+             .fold(Vec::with_capacity(1 << cube_uj), |_acc, _x| Vec::new())
+     };
+@@ -223,7 +223,7 @@ pub fn prove_regs(
+             let u = idx & (t - 1);
+             let j = (idx >> lt) & 63;
+             let b = idx >> (lt + 6);
+-            out[u + (j << lt)] = out[u + (j << lt)] + gam[b] * K(bits[idx] as u128);
++            out[u + (j << lt)] = out[u + (j << lt)] + gam[b] * kf(bits[idx] as u128);
+         }
+         out
+     };
+@@ -251,7 +251,7 @@ pub fn prove_regs(
+                 } else {
+                     rdv_base
+                 };
+-                K(wb(u, base + b) as u128)
++                kf(wb(u, base + b) as u128)
+             })
+             .collect();
+         let rep = rep_u(tab, lt, cube);
