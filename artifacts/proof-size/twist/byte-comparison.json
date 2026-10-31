@@ -63,7 +63,8 @@
     "live_selfcheck": "PASS=14 FAIL=0 SKIP=0",
     "targeted_protocol_pcs_tests": 4,
     "native_modified_proofs": 27,
-    "current_binding": "NATIVE_CURRENT_BINDING_PASS"
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "live_inherited_c3_regressions": 25
   },
-  "scope": "Detached validation only; root integration/release and whole-system bound remain open. security_bits0 unchanged."
+  "scope": "Detached validation only; actual128 rows/108 retired on4096 requested cycles. Root integration/release and whole-system bound remain open; security_bits0 unchanged."
 }

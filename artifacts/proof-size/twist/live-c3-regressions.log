@@ -1,0 +1,30 @@
+
+running 25 tests
+test c3::tests::c3_battery_binary_search ... ok
+test c3::tests::c3_battery_binary_search_seed_sweep ... ok
+test c3::tests::c3_battery_erc20_transfer ... ok
+test c3::tests::c3_battery_fibonacci ... ok
+test c3::tests::c3_battery_hot_cell_increment ... ok
+test c3::tests::c3_battery_lz4_decode ... ok
+test c3::tests::c3_battery_pointer_chase ... ok
+test c3::tests::c3_battery_radix_sort_u64 ... ok
+test c3::tests::c3_battery_stream_copy ... ok
+test c3::tests::c3_battery_varint_decode ... ok
+test c3::tests::c3_roundtrip_wire_and_tamper ... ok
+test c3::tests::c3_second_guest_roundtrip ... ok
+test c3::tests::c3_small_arom_ar3 ... ok
+test c3::tests::c3_small_arom_ar4 ... ok
+test c3::tests::c3_small_arom_ar5 ... ok
+test c3::tests::c3_small_arom_ar6 ... ok
+test c3::tests::c3_small_arom_tiny3_exit ... ok
+test c3::tests::c3_small_arom_tiny4_shift ... ok
+test c3::tests::c3_small_arom_tiny5_seedcmp ... ok
+test c3::tests::continuity_claims_match_committed_g_and_reject_broken_edges ... ok
+test c3::tests::deterministic_twist_aux_matches_boolean_trace_tables ... ok
+test c3::tests::early_prefix_binds_key_header_input_output_and_commitment ... ok
+test c3::tests::forged_entry_rejected ... ok
+test c3::tests::records_counter_splice_preserving_xor_is_rejected_by_continuity ... ok
+test c3::tests::vk_mutations_never_panic_and_reject ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 141.03s
+
