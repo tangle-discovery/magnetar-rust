@@ -1,3 +1,27 @@
 [c3-timing]       guest_exec     start 
 [c3-timing]         build_vs    27.560 s
 [c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer  1246.298 s
+[c3-timing]   vs:minner_prep     0.008 s
+[c3-timing]            vs:vw     0.016 s
+[c3-timing]          vs:segs     1.544 s
+[c3-timing]         prove_vs  1247.873 s
+[c3-timing]      ram:presims     0.119 s
+[c3-timing]       ram:priors     0.659 s
+[c3-timing]       ram:i1i2i3     8.328 s
+[c3-timing]         ram:incw     3.081 s
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-timing]    seq:onehot[0]     3.487 s
+[c3-timing]  seq:nonempty[0]     0.862 s
+[c3-timing]   seq:bitbind[0]     0.851 s
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-timing]    seq:onehot[1]     3.407 s
+[c3-timing]  seq:nonempty[1]     0.861 s
+[c3-timing]   seq:bitbind[1]     0.723 s
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-timing]    seq:onehot[2]     3.366 s
+[c3-timing]  seq:nonempty[2]     0.855 s
+[c3-timing]   seq:bitbind[2]     0.852 s
+[c3-timing]       twist_regs     0.138 s
+[c3-timing]      ram:presims     0.008 s
+[c3-timing]       ram:priors     0.223 s
