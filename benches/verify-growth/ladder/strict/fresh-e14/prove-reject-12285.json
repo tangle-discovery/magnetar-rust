@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/input.bin",
+    "--cycles",
+    "12285",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/over-12285.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/over-12285.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "started_unix": 1793464260.546322,
+  "cold_ms": 4.395788,
+  "user_ms": 0.0,
+  "system_ms": 2.1969999999999996,
+  "cpu_ms": 2.1969999999999996,
+  "maxrss_kib": 25892,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/program.elf": {
+      "sha256": "92b60ca7241f22c8e9f0de2a6b1cbda78252f82c71314725447a7ba1426cb458",
+      "bytes": 204
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e14/input.bin": {
+      "sha256": "6e5dc6b9e0f7bb4158713b84a348d837028ce3bab532cfd07cd38f2a06e660fd",
+      "bytes": 32
+    }
+  },
+  "executable_sha256": "7e08aad0e78c17860105372c28eb13dba131d7587a1cc0b7ea01dd0d5f950510",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "a2c6882a41f3f00de75194b183317ab0747bc576ab5d2c328730bb54adc68bf7",
+  "source_commit": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

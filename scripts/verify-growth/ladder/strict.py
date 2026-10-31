@@ -13,7 +13,7 @@ O.mkdir(parents=True,exist_ok=True)
 def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def save(p,v): pathlib.Path(p).write_text(json.dumps(v,indent=2)+'\n')
 def capture(argv): return subprocess.check_output(argv,cwd=R,env=ENV,text=True,stderr=subprocess.STDOUT).strip()
-def run(label,argv,expected=None,jailed=False,env=None):
+def run(label,argv,expected=None,jailed=False,env=None,forbidden=None):
     argv=list(map(str,argv)); dest=O/label; dest.parent.mkdir(parents=True,exist_ok=True)
     artifacts={}
     for i,a in enumerate(argv[:-1]):
@@ -24,7 +24,7 @@ def run(label,argv,expected=None,jailed=False,env=None):
     preexec=None; isolation=None
     if jailed:
         allowed=[argv[i+1] for i,a in enumerate(argv[:-1]) if a in ['--vk','--proof','--public']]
-        forbidden=[R/'guests/fibonacci.elf',R/'crates/mprove/src/bin/magnetar-verify.rs']
+        forbidden=forbidden or [R/'guests/fibonacci.elf',R/'crates/mprove/src/bin/magnetar-verify.rs']
         isolation={'allowed':allowed,'forbidden':list(map(str,forbidden)),'method':'Landlock read/execute allowlist; assert EACCES'}
         preexec=lambda:jail.restrict(argv[0],allowed,forbidden,True)
     started=time.time(); t=time.perf_counter_ns()
@@ -72,7 +72,7 @@ def verify(label,d,n,proof=None,public=None,vk=None,binary=None,warm=None,expect
     argv=[binary or B/'magnetar-verify','--vk',vk or d/'vk.bin','--cycles',n,'--proof',proof or d/'proof.bin','--public',public or d/'public.json']
     env=dict(ENV)
     if warm:env['MAGNETAR_VERIFY_REPEAT']=str(warm)
-    return run(label,argv,expected,jailed=True,env=env)
+    return run(label,argv,expected,jailed=True,env=env,forbidden=[d/'program.elf',R/'crates/mprove/src/bin/magnetar-verify.rs'])
 def prove(label,d,n,proof=None,public=None,binary=None,expected=0):
     return run(label,[binary or B/'magnetar-prove','--program',d/'program.elf','--input',d/'input.bin','--cycles',n,'--proof',proof or d/'proof.bin','--public',public or d/'public.json'],expected)
 def pp(label,d):return run(label,[B/'magnetar-preprocess','--program',d/'program.elf','--vk',d/'vk.bin'],0)
@@ -129,6 +129,21 @@ def ladder():
     save(O/'ladder-summary.json',rows)
     print('STRICT LADDER PASS',flush=True)
 
+
+def isolation_recheck():
+    # Replay verifier controls only; retain already completed fresh proofs.
+    records=sorted([p for pat in ['fresh-e12/*.json','fresh-e14/*.json','retained-e20/*.json'] for p in O.glob(pat)])
+    count=0
+    for p in records:
+        rec=json.loads(p.read_text())
+        if not isinstance(rec,dict) or not rec.get('isolation'):continue
+        argv=rec['argv']; d=O.parent/'e20' if p.parent.name=='retained-e20' else p.parent
+        run('isolation-fixed/'+str(p.relative_to(O).with_suffix('')),argv,rec['exit'],True,
+            dict(ENV,**({'MAGNETAR_VERIFY_REPEAT':'4'} if p.stem=='warm' else {})),
+            [d/'program.elf',R/'crates/mprove/src/bin/magnetar-verify.rs'])
+        count+=1
+    print('EXACT PROGRAM EACCES RECHECK',count,flush=True)
+
 def matrix():
     guests=json.loads((R/'magnetar.json').read_text())['guests'];assert len(guests)==15
     rows=[]
@@ -164,4 +179,4 @@ def gates():
     print('SELFCHECK EXIT',rec['exit'],flush=True)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['snapshot','controls','ladder','matrix','gates']);a=ap.parse_args();globals()[a.stage]()
+    ap=argparse.ArgumentParser();ap.add_argument('stage',choices=['snapshot','controls','ladder','isolation_recheck','matrix','gates']);a=ap.parse_args();globals()[a.stage]()

@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/opt/cache/cargo/bin/cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464106.32598,
+  "cold_ms": 28033.46998,
+  "user_ms": 83647.241,
+  "system_ms": 1902.042,
+  "cpu_ms": 85549.28299999998,
+  "maxrss_kib": 411652,
+  "input_artifacts": {},
+  "executable_sha256": "5be191e8c70a5007074254cb74d78dbfdd25cd5a61c27de7b8e5410122ec24f4",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "8a7b39c9e5406fb842b8ed381b6f948bf75184a9ef370db3b37bb1ba77c5ec3e",
+  "source_commit": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+  "snapshot_sha256": "ee329aad7d2a9d1f3503766196cb57b3cc170de84f820ccd62a0186fb9dfc9ec",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

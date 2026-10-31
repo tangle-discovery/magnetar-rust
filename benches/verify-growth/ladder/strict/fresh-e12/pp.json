@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/program.elf",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/vk.bin"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464206.3370266,
+  "cold_ms": 21.640594,
+  "user_ms": 7.460999999999999,
+  "system_ms": 8.392999999999999,
+  "cpu_ms": 15.854,
+  "maxrss_kib": 22784,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/program.elf": {
+      "sha256": "e668866bffe9da99b914093190a82f1fb5560a88ab2b9a2f716d17e23c272561",
+      "bytes": 204
+    }
+  },
+  "executable_sha256": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

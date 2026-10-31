@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/bin/bash",
+    "scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464134.375102,
+  "cold_ms": 5561.997821,
+  "user_ms": 2952.723,
+  "system_ms": 1374.455,
+  "cpu_ms": 4327.178,
+  "maxrss_kib": 89840,
+  "input_artifacts": {},
+  "executable_sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f",
+  "stdout_sha256": "f23b9cd52be5d5c106641d2763ab3ef857a191e5b7fdebc3240b7bca68d736da",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+  "snapshot_sha256": "ee329aad7d2a9d1f3503766196cb57b3cc170de84f820ccd62a0186fb9dfc9ec",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}
