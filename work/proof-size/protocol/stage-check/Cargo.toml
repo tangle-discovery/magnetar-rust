@@ -35,3 +35,7 @@ panic="abort"
 [[test]]
 name="memstages_props"
 path="../../../../crates/mprove/tests/memstages_props.rs"
+
+[[test]]
+name="memwire_props"
+path="../../../../crates/mprove/tests/memwire_props.rs"

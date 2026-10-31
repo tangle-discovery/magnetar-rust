@@ -9,13 +9,25 @@
 //! 4. the fibonacci witness round-trips through both stages end-to-end.
 //! 5. RAM0 opening: Î claims verify against the preprocess bit table.
 
+use mfield::tower256::F256;
 use mfield::K as FK;
 use mhash::Transcript;
 use mmem::dep::field::add;
+use mmem::dep::field::{from_u128, ONE, ZERO};
 use mmem::twist::TwistTrace;
 use mprove::memwire::*;
 
 const TS: &str = "memwire-props";
+
+fn workspace_root() -> std::path::PathBuf {
+    let mut dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    loop {
+        if dir.join("crates/mprove/Cargo.toml").is_file() && dir.join("guests").is_dir() {
+            return dir;
+        }
+        assert!(dir.pop(), "workspace root for guest fixture");
+    }
+}
 
 fn synth_twist(a: usize, n: usize, p: usize, seed: u64, m0: Vec<u64>) -> TwistTrace {
     let mut s = seed;
@@ -166,11 +178,8 @@ fn ram_roundtrip_and_full_tamper() {
 
 #[test]
 fn fibonacci_witness_roundtrip() {
-    let bytes = std::fs::read(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../guests/committed/fibonacci.elf"),
-    )
-    .expect("elf");
+    let bytes =
+        std::fs::read(workspace_root().join("guests/committed/fibonacci.elf")).expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
     let exp = mvm::virt::expand(&prog).expect("expand");
     let input = [7u8; 32];
@@ -247,10 +256,10 @@ fn fibonacci_witness_roundtrip() {
         let trace = marith::trace::build_trace(&records, &input, layout.clone());
         let wts = col_weights(&sp.proof.q);
         let r_j = &sp.proof.r_j;
-        let check = |base: usize, claim: u128| {
-            let vals: Vec<u128> = (0..(1usize << log_t))
+        let check = |base: usize, claim: F256| {
+            let vals: Vec<F256> = (0..(1usize << log_t))
                 .map(|j| {
-                    let mut w = 0u128;
+                    let mut w = ZERO;
                     for c in 0..64 {
                         if trace.w_bits.bit(j, base + c) == 1 {
                             w = mmem::dep::field::add(w, wts[c]);
@@ -280,10 +289,10 @@ fn fibonacci_witness_roundtrip() {
         // RAM priors against RamR / RamWv (q/r_j from the RAM stage proof).
         let wts2 = col_weights(&sp2.proof.q);
         let rj2 = &sp2.proof.r_j;
-        let check2 = |base: usize, claim: u128| {
-            let vals: Vec<u128> = (0..(1usize << log_t))
+        let check2 = |base: usize, claim: F256| {
+            let vals: Vec<F256> = (0..(1usize << log_t))
                 .map(|j| {
-                    let mut w = 0u128;
+                    let mut w = ZERO;
                     for c in 0..64 {
                         if trace.w_bits.bit(j, base + c) == 1 {
                             w = mmem::dep::field::add(w, wts2[c]);
@@ -307,17 +316,14 @@ fn fibonacci_witness_roundtrip() {
             sp2.proof.prior[1],
         );
     }
-    let _ = add(0u128, 0u128);
+    let _ = add(ZERO, ZERO);
     let _ = FK::ZERO;
 }
 
 #[test]
 fn ram0_opening_binds_iota_claims() {
-    let bytes = std::fs::read(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../guests/committed/fibonacci.elf"),
-    )
-    .expect("elf");
+    let bytes =
+        std::fs::read(workspace_root().join("guests/committed/fibonacci.elf")).expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
     let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
     let log_words = words.len().trailing_zeros() as usize;
@@ -331,19 +337,32 @@ fn ram0_opening_binds_iota_claims() {
         s ^= s << 17;
         s
     };
-    let q: Vec<u128> = (0..6).map(|_| nx() as u128).collect();
-    let rl: Vec<u128> = (0..log_words).map(|_| nx() as u128).collect();
+    let q: Vec<F256> = (0..6)
+        .map(|_| F256 {
+            lo: FK(nx() as u128),
+            hi: FK(nx() as u128),
+        })
+        .collect();
+    let rl: Vec<F256> = (0..log_words)
+        .map(|_| F256 {
+            lo: FK(nx() as u128),
+            hi: FK(nx() as u128),
+        })
+        .collect();
     let wts = col_weights(&q);
-    let mut iota: u128 = 0;
+    let mut iota: F256 = ZERO;
     for (k, &word) in words.iter().enumerate() {
-        let mut e: u128 = 1;
+        let mut e: F256 = ONE;
         for (t, &mt) in rl.iter().enumerate() {
             e = mmem::dep::field::mul(
                 e,
-                mmem::dep::field::add(mmem::dep::field::add(1, mt), ((k >> t) & 1) as u128),
+                mmem::dep::field::add(
+                    mmem::dep::field::add(ONE, mt),
+                    from_u128(((k >> t) & 1) as u128),
+                ),
             );
         }
-        let mut cw: u128 = 0;
+        let mut cw: F256 = ZERO;
         for c in 0..64 {
             if (word >> c) & 1 == 1 {
                 cw = mmem::dep::field::add(cw, wts[c]);
@@ -352,12 +371,8 @@ fn ram0_opening_binds_iota_claims() {
         iota = mmem::dep::field::add(iota, mmem::dep::field::mul(e, cw));
     }
     use mfield::tower256::F256;
-    let pt: Vec<F256> = q
-        .iter()
-        .chain(rl.iter())
-        .map(|&x| F256::from_k(FK(x)))
-        .collect();
-    let claims = vec![(pt, F256::from_k(FK(iota)))];
+    let pt: Vec<F256> = q.iter().chain(rl.iter()).map(|&x| x).collect();
+    let claims = vec![(pt, iota)];
     let mut ts = Transcript::new("ram0-open");
     let (op, cm) =
         mprove::pcs::open_bit_table_claims(&bits, &claims, log_len - 7, &mut ts).unwrap();
@@ -365,7 +380,7 @@ fn ram0_opening_binds_iota_claims() {
     mprove::pcs::verify_bit_table_claims(&claims, &cm, &op, log_len - 7, &mut tv)
         .expect("ram0 opening verifies");
     // tampered Î rejected
-    let bad = vec![(claims[0].0.clone(), F256::from_k(FK(iota ^ 1)))];
+    let bad = vec![(claims[0].0.clone(), (iota + ONE))];
     let mut tv2 = Transcript::new("ram0-open");
     assert!(mprove::pcs::verify_bit_table_claims(&bad, &cm, &op, log_len - 7, &mut tv2).is_err());
 }
@@ -376,11 +391,11 @@ use mmem::dep::ChallengeSource;
 use mprove::memwire_stages::*;
 
 struct FixedChallenges {
-    cs: Vec<u128>,
+    cs: Vec<F256>,
     i: usize,
 }
 impl ChallengeSource for FixedChallenges {
-    fn challenge_field(&mut self) -> u128 {
+    fn challenge_field(&mut self) -> F256 {
         let v = self.cs[self.i];
         self.i += 1;
         v
@@ -438,25 +453,28 @@ fn shift_sparse_matches_dense() {
     let nc = 1usize << n;
     let jj = 21;
     let num_vars = jj + n;
-    let xv: Vec<u128> = (0..nc)
+    let xv: Vec<F256> = (0..nc)
         .flat_map(|j| {
             let sj = src[j];
             (0..128).map(move |u| if u < 64 { ((sj >> u) & 1) as u128 } else { 0 })
         })
+        .map(from_u128)
         .collect();
-    let qlo: Vec<u128> = (0..nc)
+    let qlo: Vec<F256> = (0..nc)
         .flat_map(|j| {
             let l = lanes[j].0.trailing_zeros() as usize;
             (0..16).map(move |i| (i == l) as u128)
         })
+        .map(from_u128)
         .collect();
-    let qhi: Vec<u128> = (0..nc)
+    let qhi: Vec<F256> = (0..nc)
         .flat_map(|j| {
             let l = lanes[j].1.trailing_zeros() as usize;
             (0..16).map(move |i| (i == l) as u128)
         })
+        .map(from_u128)
         .collect();
-    let mut rtab = vec![0u128; 1 << 21];
+    let mut rtab = vec![ZERO; 1 << 21];
     for kind in 1..=4usize {
         for m in 0..64usize {
             let (l_lo, l_hi) = mprove::memwire_stages::lanes_pub(kind, m);
@@ -465,7 +483,7 @@ fn shift_sparse_matches_dense() {
                 if u == 64 {
                     continue;
                 }
-                rtab[l_lo | (l_hi << 4) | (u << 8) | (o << 15)] = 1;
+                rtab[l_lo | (l_hi << 4) | (u << 8) | (o << 15)] = ONE;
             }
         }
     }
@@ -552,16 +570,16 @@ fn store_sparse_matches_dense() {
         store: &store,
     };
     let mut ts = Transcript::new(TS);
-    let fq: Vec<u128> = (0..6)
-        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+    let fq: Vec<F256> = (0..6)
+        .map(|_| ts.challenge_field256(mhash::dom::ROUTER))
         .collect();
-    let fj: Vec<u128> = (0..n)
-        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+    let fj: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(mhash::dom::ROUTER))
         .collect();
     // honest claim: the compressed increment at (fq, fj)
     let wts = col_weights(&fq);
     let eqf = mmem::dep::mle::eq_table(&fj);
-    let claim: u128 = (0..nc)
+    let claim: F256 = (0..nc)
         .map(|j| {
             let bytes = WIDTH_BYTES[width[j]];
             let off =
@@ -579,7 +597,7 @@ fn store_sparse_matches_dense() {
                 }
             }
             let inc = old[j] ^ new;
-            let mut cw: u128 = 0;
+            let mut cw: F256 = ZERO;
             for c in 0..64 {
                 if (inc >> c) & 1 == 1 {
                     cw = mmem::dep::field::add(cw, wts[c]);
@@ -587,13 +605,13 @@ fn store_sparse_matches_dense() {
             }
             mmem::dep::field::mul(eqf[j], cw)
         })
-        .fold(0, mmem::dep::field::add);
+        .fold(ZERO, mmem::dep::field::add);
     let mut tr = Transcript::new(TS);
     let out = store_stage_prove(&mut tr, &w, &fq, &fj, claim, n);
     // dense reference
     let jj = 12;
     let num_vars = jj + n;
-    let xv: Vec<u128> = (0..nc)
+    let xv: Vec<F256> = (0..nc)
         .flat_map(|j| {
             let (oj, sj) = (old[j], src[j]);
             (0..128).map(move |u| {
@@ -604,40 +622,41 @@ fn store_sparse_matches_dense() {
                 }
             })
         })
+        .map(from_u128)
         .collect();
-    let gv: Vec<u128> = (0..nc).map(|j| store[j] as u128).collect();
-    let wb = |j: usize, b: usize| -> u128 { ((width[j] >> b) & 1) as u128 };
-    let ab = |j: usize, t: usize| -> u128 { low3[j][t] as u128 };
+    let gv: Vec<F256> = (0..nc).map(|j| store[j] as u128).map(from_u128).collect();
+    let wb = |j: usize, b: usize| -> u8 { ((width[j] >> b) & 1) as u8 };
+    let ab = |j: usize, t: usize| -> u8 { low3[j][t] };
     // Wb/Ab tables: vals[(j<<1)|h] = (1 + h + bit) mod 2
-    let mut wb0v = vec![0u128; nc << 1];
-    let mut wb1v = vec![0u128; nc << 1];
-    let mut ab0v = vec![0u128; nc << 1];
-    let mut ab1v = vec![0u128; nc << 1];
-    let mut ab2v = vec![0u128; nc << 1];
+    let mut wb0v = vec![ZERO; nc << 1];
+    let mut wb1v = vec![ZERO; nc << 1];
+    let mut ab0v = vec![ZERO; nc << 1];
+    let mut ab1v = vec![ZERO; nc << 1];
+    let mut ab2v = vec![ZERO; nc << 1];
     for j in 0..nc {
         for h in 0..2usize {
-            wb0v[(j << 1) | h] = ((1 + h + wb(j, 0) as usize) & 1) as u128;
-            wb1v[(j << 1) | h] = ((1 + h + wb(j, 1) as usize) & 1) as u128;
-            ab0v[(j << 1) | h] = ((1 + h + ab(j, 0) as usize) & 1) as u128;
-            ab1v[(j << 1) | h] = ((1 + h + ab(j, 1) as usize) & 1) as u128;
-            ab2v[(j << 1) | h] = ((1 + h + ab(j, 2) as usize) & 1) as u128;
+            wb0v[(j << 1) | h] = from_u128(((1 + h + wb(j, 0) as usize) & 1) as u128);
+            wb1v[(j << 1) | h] = from_u128(((1 + h + wb(j, 1) as usize) & 1) as u128);
+            ab0v[(j << 1) | h] = from_u128(((1 + h + ab(j, 0) as usize) & 1) as u128);
+            ab1v[(j << 1) | h] = from_u128(((1 + h + ab(j, 1) as usize) & 1) as u128);
+            ab2v[(j << 1) | h] = from_u128(((1 + h + ab(j, 2) as usize) & 1) as u128);
         }
     }
-    let mut rcv = vec![0u128; 1 << 12];
+    let mut rcv = vec![ZERO; 1 << 12];
     for h in 0..4usize {
         for u in 0..128usize {
             for a in 0..8usize {
                 let v = if u < 64 {
                     let byte = u >> 3;
                     if byte < a || byte >= a + WIDTH_BYTES[h] {
-                        0u128
+                        ZERO
                     } else {
                         wts[u]
                     }
                 } else {
                     let sb = (u - 64) >> 3;
                     if sb >= WIDTH_BYTES[h] || a + sb >= 8 {
-                        0u128
+                        ZERO
                     } else {
                         wts[(u - 64) + 8 * a]
                     }
@@ -837,15 +856,15 @@ fn store_roundtrip_and_full_tamper() {
         store: &store,
     };
     let mut ts = Transcript::new(TS);
-    let fq: Vec<u128> = (0..6)
-        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+    let fq: Vec<F256> = (0..6)
+        .map(|_| ts.challenge_field256(mhash::dom::ROUTER))
         .collect();
-    let fj: Vec<u128> = (0..n)
-        .map(|_| ts.challenge_field(mhash::dom::ROUTER).0)
+    let fj: Vec<F256> = (0..n)
+        .map(|_| ts.challenge_field256(mhash::dom::ROUTER))
         .collect();
     let wts = col_weights(&fq);
     let eqf = mmem::dep::mle::eq_table(&fj);
-    let claim: u128 = (0..nc)
+    let claim: F256 = (0..nc)
         .map(|j| {
             let bytes = WIDTH_BYTES[width[j]];
             let off =
@@ -863,7 +882,7 @@ fn store_roundtrip_and_full_tamper() {
                 }
             }
             let inc = old[j] ^ new;
-            let mut cw: u128 = 0;
+            let mut cw: F256 = ZERO;
             for c in 0..64 {
                 if (inc >> c) & 1 == 1 {
                     cw = mmem::dep::field::add(cw, wts[c]);
@@ -871,7 +890,7 @@ fn store_roundtrip_and_full_tamper() {
             }
             mmem::dep::field::mul(eqf[j], cw)
         })
-        .fold(0, mmem::dep::field::add);
+        .fold(ZERO, mmem::dep::field::add);
     let mut tr = Transcript::new(TS);
     let out = store_stage_prove(&mut tr, &w, &fq, &fj, claim, n);
     let mut tv = Transcript::new(TS);
@@ -934,8 +953,8 @@ fn g_table_closed_form_equivalence() {
         ((seed >> 11) as u128) | (((seed >> 25) as u128) << 64)
     };
     for n in [2usize, 3, 5, 7] {
-        let r_j: Vec<u128> = (0..n).map(|_| next() & 1).collect();
-        let pt: Vec<u128> = (0..n).map(|_| next() & 1).collect();
+        let r_j: Vec<F256> = (0..n).map(|_| next() & 1).map(from_u128).collect();
+        let pt: Vec<F256> = (0..n).map(|_| next() & 1).map(from_u128).collect();
         // challenge-like (non-Boolean) points too: lt_mle and eval_mle are
         // both multilinear extensions, so identity at Boolean points pins it
         // everywhere; use Boolean draws plus a random char-2 combination.
@@ -973,9 +992,9 @@ fn onehot_nonempty_sparse_matches_materialized() {
         let a = w * 2; // chunk i=1 of a=2w-bit addresses
         let addrs: Vec<usize> = (0..t).map(|_| (nx() as usize) % (1usize << a)).collect();
         // materialized component for chunk 1 (TwistTrace::components shape)
-        let mut comp: Vec<u128> = vec![0; 1 << (w + n)];
+        let mut comp: Vec<F256> = vec![ZERO; 1 << (w + n)];
         for (j, &ad) in addrs.iter().enumerate() {
-            comp[(j << w) | ((ad >> w) & ((1 << w) - 1))] = 1;
+            comp[(j << w) | ((ad >> w) & ((1 << w) - 1))] = ONE;
         }
         // ∆⋆: aligned fresh transcripts
         let mut t1 = Transcript::new(TS);

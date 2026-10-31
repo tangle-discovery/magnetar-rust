@@ -1,0 +1,2 @@
+   Compiling protocol-stage-check v0.1.0 (/home/agent/workspace/repo/work/proof-size/protocol/stage-check)
+error: could not compile `protocol-stage-check` (test "memwire_props") due to 36 previous errors; 2 warnings emitted

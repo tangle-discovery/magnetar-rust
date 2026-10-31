@@ -45,3 +45,11 @@ pub(crate) fn rayon_pool_init() {
 
 pub use ledger::Stage;
 pub use protocol::STAGE_ORDER;
+
+#[path = "../../../../crates/mprove/src/pcs.rs"]
+pub mod pcs;
+#[path = "../../../../crates/mprove/src/preprocess.rs"]
+pub mod preprocess;
+pub mod memstages {
+    include!(concat!(env!("OUT_DIR"), "/rom_bit_table.rs"));
+}

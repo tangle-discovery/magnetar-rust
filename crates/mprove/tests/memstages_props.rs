@@ -739,9 +739,25 @@ fn mosaic_standalone_roundtrip_and_tamper() {
 
     let mut tr = Transcript::new(TS);
     let (proof, cm_g) = mosaic_stage_prove(&mut tr, &mut ctx, &public, &tables);
+    let pending = ctx.fork();
     let mut tv = Transcript::new(TS);
     mosaic_stage_verify(&mut tv, &proof, cm_g, &public, &mut ctx).expect("mosaic round-trip");
     assert!(ctx.ledger.replay_check().is_empty());
+    let g_params = toy_commit_params(64); // this fixture's minimum 2^13-bit mosaic
+    let wire = mosaic_to_bytes(&proof, &g_params, &rom_params, &ram0_params);
+    let decoded = mosaic_from_bytes(&wire, &g_params, &rom_params, &ram0_params).unwrap();
+    assert_eq!(
+        mosaic_to_bytes(&decoded, &g_params, &rom_params, &ram0_params),
+        wire
+    );
+    mosaic_stage_verify(
+        &mut Transcript::new(TS),
+        &decoded,
+        cm_g,
+        &public,
+        &mut pending.fork(),
+    )
+    .expect("RAM0 ring-switch wire roundtrip");
 
     // FULL tamper sweep over field messages.
     for i in 0..proof.n_messages() {
@@ -749,7 +765,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         assert!(bad.flip_message(i), "flip {i}");
         let mut tv = Transcript::new(TS);
         assert!(
-            mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut ctx.fork()).is_err(),
+            mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut pending.fork()).is_err(),
             "mosaic tamper {i} accepted"
         );
     }
@@ -759,14 +775,16 @@ fn mosaic_standalone_roundtrip_and_tamper() {
             let mut bad = proof.clone();
             bad.eval_g.roots[0][byte_idx] ^= 0x40;
             let mut tv = Transcript::new(TS);
-            assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut ctx.fork()).is_err());
+            assert!(
+                mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut pending.fork()).is_err()
+            );
         }
     }
     {
         let mut bad = proof.clone();
         bad.eval_g.rows[0][0][3] = FK(bad.eval_g.rows[0][0][3].0 ^ (1 << 100));
         let mut tv = Transcript::new(TS);
-        assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut ctx.fork()).is_err());
+        assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut pending.fork()).is_err());
     }
     {
         let mut bad = proof.clone();
@@ -776,13 +794,13 @@ fn mosaic_standalone_roundtrip_and_tamper() {
             }
         }
         let mut tv = Transcript::new(TS);
-        assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut ctx.fork()).is_err());
+        assert!(mosaic_stage_verify(&mut tv, &bad, cm_g, &public, &mut pending.fork()).is_err());
     }
     // wrong cm_G rejects
     let mut cm2 = cm_g;
     cm2[0] ^= 1;
     let mut tv = Transcript::new(TS);
-    assert!(mosaic_stage_verify(&mut tv, &proof, cm2, &public, &mut ctx.fork()).is_err());
+    assert!(mosaic_stage_verify(&mut tv, &proof, cm2, &public, &mut pending.fork()).is_err());
 }
 
 fn mpoly_aux() -> mpoly::PolyId {
