@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 0.01 ms REJECT
+magnetar-verify: REJECT — vk entry_micro_pc 0xffffffff does not fit the 6-bit micro-pc space

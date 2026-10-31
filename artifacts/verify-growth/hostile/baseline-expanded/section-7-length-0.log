@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 15.71 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section

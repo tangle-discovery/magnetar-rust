@@ -1,0 +1,399 @@
+===== VS-coefficient-count-max.log SHA256=c4c4c399845737c9ca750e3ec18d0899b737b8de6a2fd0b98e68f50038a311b4 =====
+[verify-warm] run 1/1 17.91 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== VS-round-count-max.log SHA256=00b95d47928bf32aca797cc80b3ba30a217896d80eca70f9dc7f2c3c937fc05b =====
+memory allocation of 103079215080 bytes failed
+
+===== extension-00.log SHA256=b769bb70ecaf14876244a40b6755c004311d982345cc66b32c00ec15cd648f31 =====
+[verify-warm] run 1/1 36.70 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== extension-00000000.log SHA256=57f0963f309c7967f1a770d931d85e29aee4dcc9fbb5203b4f018bd84d2fca25 =====
+[verify-warm] run 1/1 8.92 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== extension-0100000000.log SHA256=92db911a2da1a9c824abece7e5e78c3651bd088f62c12b82f5b501333cc5899e =====
+[verify-warm] run 1/1 16.23 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== extension-ffffffff.log SHA256=6e99726f6c2778389c64d9badee75c4998e95a91cbd9acc8ccb12330cc008392 =====
+[verify-warm] run 1/1 7.02 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== field-high-bits-28.log SHA256=2ccb5e899d359cb8d99b4d14eb21562168e02e331aad999aa61dfb044445cc0c =====
+[verify-warm] run 1/1 99.09 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== field-high-bits-44.log SHA256=43733a5f14739c280b58175df792b47828f8df56c4cadad69994fd9d1893f994 =====
+[verify-warm] run 1/1 97.17 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== header-logT-0.log SHA256=d521828456c82b61a229b532bb2b49b2894b1cf771682d8b172fec85916ebbc5 =====
+[verify-warm] run 1/1 6.94 ms REJECT
+magnetar-verify: REJECT — retired out of range
+
+===== header-logT-25.log SHA256=edf430a51cc912f786cbb0c3fb87445311033b10bf8129a1f93bac6a6d34ab02 =====
+[verify-warm] run 1/1 23.29 ms REJECT
+magnetar-verify: REJECT — trace length out of supported range
+
+===== header-logT-32.log SHA256=9121d150ed6a077729c47218f049c5f79c5f24741f5ad13409931efdea6a5799 =====
+[verify-warm] run 1/1 51.52 ms REJECT
+magnetar-verify: REJECT — retired out of range
+
+===== header-logT-4294967295.log SHA256=de03521cec1013949be0d88c9fc6cc98ab3873c0094cc537629b0704db87ffd8 =====
+[verify-warm] run 1/1 49.93 ms REJECT
+magnetar-verify: REJECT — retired out of range
+
+===== header-retired-0.log SHA256=aedd2aec8eb9fd6afcb0ed7004b21b8d02eab2066d735d38c17db58599e99efb =====
+[verify-warm] run 1/1 75.38 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== header-retired-25.log SHA256=67a9b9cf6b7512df187ce4afe9743f5533c5f819bdc3e6472806d6888269eb6c =====
+[verify-warm] run 1/1 57.31 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== header-retired-32.log SHA256=134bc104c465996629f685aa02658bee5bbc66cc113e7666eb928ec54155b711 =====
+[verify-warm] run 1/1 35.19 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== header-retired-4294967295.log SHA256=c7534a6c45e2842702e1e30ec9455c939f60f6142a56a59b035d693379604716 =====
+[verify-warm] run 1/1 48.74 ms REJECT
+magnetar-verify: REJECT — retired out of range
+
+===== header-version-0.log SHA256=be7b82db2f0d0ff1d19c24e863311d5a1d18dc485abbb6274fa28f0d00243220 =====
+magnetar-verify: REJECT — bad version 0
+
+===== header-version-25.log SHA256=c0eca2ad2aeef245f001c1a5cd17a2ad33ff66755043520d4d210395e276663e =====
+magnetar-verify: REJECT — bad version 25
+
+===== header-version-32.log SHA256=c4bac439d0c6a050d371f8d73608a31cf655a2cf06e1d9ef6567180267317411 =====
+magnetar-verify: REJECT — bad version 32
+
+===== header-version-4294967295.log SHA256=d152b400e3a31d76d07ee2ef8c3e977bfddff3955e0bc5d7ef543ddca962d409 =====
+magnetar-verify: REJECT — bad version 4294967295
+
+===== honest-control.log SHA256=eddc0fd7866c62254b67d7de5489e9729ecddbf268aeadd813c083176cc864d9 =====
+[verify-warm] run 1/1 564.88 ms ACCEPT
+
+===== honest-preprocess.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== honest-prove.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== json-duplicate-output.log SHA256=58df4879641a7e50fdbf8c51ca4dc010b8469c6b5ebc54404ae09d61c810c395 =====
+[verify-warm] run 1/1 138.99 ms ACCEPT
+
+===== json-leading-garbage.log SHA256=b3be3c99ce61a1b266ff7ce1b06b693dca7b06da2537d4178fe1e0df5a399346 =====
+[verify-warm] run 1/1 262.00 ms ACCEPT
+
+===== json-missing-brace.log SHA256=76f09fa7ff0c18c72bc90c5c0ec8777a8e242d84876e40e0440189b9abe913ca =====
+[verify-warm] run 1/1 175.57 ms ACCEPT
+
+===== json-no-space-valid.log SHA256=8fc59b39624b325dc98180225ba80c1210e32bc079a62f580b0cb2072116f24c =====
+magnetar-verify: REJECT — invalid json
+
+===== json-output-oversize.log SHA256=5fb1cf006ce46d4188c07e6cd954392cbbda941d90a1cef8e55b337189c7961d =====
+[verify-warm] run 1/1 29.08 ms REJECT
+magnetar-verify: REJECT — output exceeds the execution ABI limit
+
+===== json-trailing-garbage.log SHA256=bfcb29a2f45c925987ef65aac46dcee71d7c871c722d2d33f6b982dde29f915e =====
+[verify-warm] run 1/1 70.55 ms ACCEPT
+
+===== json-uppercase-input.log SHA256=4f28a9836b2955817aa240ef7348dd0fe7c86fd2946f6eb91a7589a3ca9604c6 =====
+magnetar-verify: REJECT — public input must be exactly 64 lowercase hex chars
+
+===== json-wrapped-string.log SHA256=8fc59b39624b325dc98180225ba80c1210e32bc079a62f580b0cb2072116f24c =====
+magnetar-verify: REJECT — invalid json
+
+===== section-0-length-0.log SHA256=0c9a6cc7959f77d2f7ba4723598f483e25ccf1301a4ce2889814c30c2edb6cff =====
+[verify-warm] run 1/1 11.93 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-0-length-4294967295.log SHA256=3ed4f183c36ab7a93158528de5b165415119ba5ae18da26041a37e308be37f3b =====
+[verify-warm] run 1/1 49.97 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-0-length-8357.log SHA256=b9d322d6cf0053b858a3111376b813d3060a8d6ae48da4f2bc74e9f07294cb0a =====
+[verify-warm] run 1/1 69.73 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-1-length-0.log SHA256=d7aad500e85f48d35d442b83ebcc6e3b6e63f99e94a9d2482032e5b67b6d51d3 =====
+[verify-warm] run 1/1 14.47 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-1-length-4294967295.log SHA256=e55a6ef41ef64a3e1d34c3f3aa5bc452c8eead60c0522110855eaaaecdda476f =====
+[verify-warm] run 1/1 8.82 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-1-length-48877.log SHA256=bae2739eadad0f8f0d2f97b31940d44787a8c656857a382c3e672cb85aea61d4 =====
+[verify-warm] run 1/1 32.97 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-2-length-0.log SHA256=47920a65b42841632fcdb80a5bdc4683f5edfdd3c4dd6d46ef2cf7eb46de0c96 =====
+[verify-warm] run 1/1 23.75 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-2-length-4294967295.log SHA256=43346edd0b4d1e352e428c7e6443c8953a9df7b5688e5bffae4a919b49f7086d =====
+[verify-warm] run 1/1 27.24 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-2-length-74837.log SHA256=0fb197ff41f9316b07310e4a78a31576cf368ee83b02e80312122966f24b0119 =====
+[verify-warm] run 1/1 19.65 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-3-length-0.log SHA256=effd57381aee2e27291ab87e829e2e92cab158504766c55e59302fc934b78881 =====
+[verify-warm] run 1/1 18.20 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-3-length-24857.log SHA256=7bcb8ab2fd74d656f6deeff1e9f767e49b79c3716f9aef772d6baf4c1addd34c =====
+[verify-warm] run 1/1 24.25 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-3-length-4294967295.log SHA256=2309c5f66df90a8c199b2ea7afe4cde2abaded478e0f5121acfeacda089941c8 =====
+[verify-warm] run 1/1 6.74 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-4-length-0.log SHA256=93ea6aaa9352b74cb6c576be88018dfdbfc5e674daec7740d34d1e46eea61beb =====
+[verify-warm] run 1/1 5.57 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-4-length-22501.log SHA256=f5d82324a57714f60b02cb5f6bed464c2a2e0dffe27a441fa13f2a3861ea6a23 =====
+[verify-warm] run 1/1 10.43 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-4-length-4294967295.log SHA256=cfafe1ffc48ce879ce19c9a10209a9099867d9d85cce67079814f4d5330084f9 =====
+[verify-warm] run 1/1 6.38 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-5-length-0.log SHA256=60a81d09cb60d7756a4c5c2810f773b0b4b4c47bfb4638d3648a97a4d0f627f0 =====
+[verify-warm] run 1/1 21.56 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-5-length-2261.log SHA256=3418ab11d38d905cf1c729a81d7222de308c8ef0d5f9e8ad97fa7c929b5dcb8b =====
+[verify-warm] run 1/1 42.69 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-5-length-4294967295.log SHA256=49bd2f4b02b4afeae44867602f1cb160975310cdf5ea687405dfcc8faabe5ff7 =====
+[verify-warm] run 1/1 51.52 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-6-length-0.log SHA256=f706328d928c61991045e416b8a23ce91535d18eb5f400f8d735f5bbd7f73135 =====
+[verify-warm] run 1/1 29.35 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== section-6-length-4294967295.log SHA256=45b0cdb4a6d3be912afa0caa8396310609cf86c3378a224fbe183d541de3ba5a =====
+[verify-warm] run 1/1 8.23 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-6-length-5389.log SHA256=d6b6851c2c6e01f9097363946eb1abb58e2234d2bb0c1898d176e3a04d4f0c05 =====
+[verify-warm] run 1/1 6.97 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-7-length-0.log SHA256=f79bdd666d59bac392fe149b2400f92efea9bd8735e571d82c79d687c5013e18 =====
+[verify-warm] run 1/1 33.83 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== section-7-length-4294967295.log SHA256=0c10170091dcf99c6eae428b6c2897fba0fa0aa8bf116c78b832e8646b705f44 =====
+[verify-warm] run 1/1 20.34 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-7-length-4313.log SHA256=bb14dce966ecba102ceef252987aced46c9f8b9fc88367c738c68f7bb27fff5e =====
+[verify-warm] run 1/1 6.07 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-8-length-0.log SHA256=0dc5a8d801bb4a0e2af73137d32cf5cac0240a2770fce27601a28420f642a7d5 =====
+[verify-warm] run 1/1 12.20 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== section-8-length-4294967295.log SHA256=3d79bf012a98a0b36b79498e3222cf6a29c4edd73361eaf6b20dd51583cc3225 =====
+[verify-warm] run 1/1 11.95 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-8-length-9797.log SHA256=d2ccbe25a04885d18ead7629935df8cacf38fa4f4e0fc333d8f89af6d17ee96b =====
+[verify-warm] run 1/1 13.42 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-9-length-0.log SHA256=22077686f45db20211b97e8e35e81f128ecbbaea0efde592b03dd9e16aa684d9 =====
+[verify-warm] run 1/1 30.26 ms REJECT
+magnetar-verify: REJECT — unexpected trailing section
+
+===== section-9-length-261577.log SHA256=6231d089bc0de52dab992bd3db462745f9a711fd451f2d7c60af3d8077ce318a =====
+[verify-warm] run 1/1 44.17 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== section-9-length-4294967295.log SHA256=3163add19a05fe2b492c829a7d29a5981092f00140ea09bbe543561d4d88028e =====
+[verify-warm] run 1/1 12.06 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-0.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-1.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-12.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-132095.log SHA256=65e1ffb1195fbb6c86084aa654eeeeca27f68bec977c8e0f9385cb8a78e67af4 =====
+[verify-warm] run 1/1 49.05 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-132096.log SHA256=6a1bd3c29f7e7d22ac237a3e14b7db4ab47587b8a98df8342a1d452dbbbba9a0 =====
+[verify-warm] run 1/1 6.02 ms REJECT
+magnetar-verify: REJECT — missing TwistTape section
+
+===== truncate-132100.log SHA256=462c1db589473a198d1a1e5b003634f84a7d44f3788535bdd021c9b05b4ec651 =====
+[verify-warm] run 1/1 11.53 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-15.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-156955.log SHA256=4d553695ffb7bfe9251620554fc47eb5b82301a7e1fc9b7dc846f276c64af248 =====
+[verify-warm] run 1/1 13.64 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-156956.log SHA256=17a9cf90cc9319d22c2d9d364652890d26c4751aaf904e068c36a55e8c0eaf25 =====
+[verify-warm] run 1/1 12.80 ms REJECT
+magnetar-verify: REJECT — missing tape-scan section
+
+===== truncate-156960.log SHA256=3275cac18cd2421bb8baceadbec4446b11e869d458fbe03f6063fa67a4f5d950 =====
+[verify-warm] run 1/1 14.18 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-16.log SHA256=d241307d6a173cbf7a566825c9926907fcb50a45bd8f241e325c10faf5731336 =====
+[verify-warm] run 1/1 17.48 ms REJECT
+magnetar-verify: REJECT — missing VS section
+
+===== truncate-179459.log SHA256=8dd1ccfcaf1f60a87f5806cb1c9c8597ee3cf5307e0eb1533cc13aec4ad43387 =====
+[verify-warm] run 1/1 51.91 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-179460.log SHA256=ca65e4ed4ac62ee36d6efbd7159491907f40b2717036c1ab6ac532b9366c0e33 =====
+[verify-warm] run 1/1 18.15 ms REJECT
+magnetar-verify: REJECT — missing TwistState section
+
+===== truncate-179464.log SHA256=1cea4035f1bd4a58db478f3e2cce7900df9d31fa88641899895f7eac5db11e5a =====
+[verify-warm] run 1/1 21.16 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-181723.log SHA256=56d619d6f27e6d53d2ed1b66d1a8fef310d2f68556485859575cbf674b567c99 =====
+[verify-warm] run 1/1 42.08 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-181724.log SHA256=0ccd04735998cd2086961a66b878a9d31667909a86f9a37bff922b37725181a0 =====
+[verify-warm] run 1/1 28.75 ms REJECT
+magnetar-verify: REJECT — missing RouterShift section
+
+===== truncate-181728.log SHA256=f17f636409a45ccb5902bc620c3976ed6d39d6fae47291f42f7241255bedadeb =====
+[verify-warm] run 1/1 21.48 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-187115.log SHA256=6280941cc9355e168827224cfa33cde6fa8919640177bcd73697a653e5c17658 =====
+[verify-warm] run 1/1 68.48 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-187116.log SHA256=18dfdf6fa29e4ee0f437c63cd1320ca037741a0d6d7378a74a1c524fc622ecf8 =====
+[verify-warm] run 1/1 55.37 ms REJECT
+magnetar-verify: REJECT — missing RouterStore section
+
+===== truncate-187120.log SHA256=e5dbec4803036d626ff2d33991cc3f5a21975777b335fbc77c7d39ac5cd4e4b2 =====
+[verify-warm] run 1/1 20.04 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-191431.log SHA256=c70e538504396fac057c47f6da9a213818bf23090847674a0a6d6a7c205977b0 =====
+[verify-warm] run 1/1 37.46 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-191432.log SHA256=edbacdf4dd299ecf4c13ab076995c066f61cb3dd318c98e68507042e2129022d =====
+[verify-warm] run 1/1 31.50 ms REJECT
+magnetar-verify: REJECT — missing Shout section
+
+===== truncate-191436.log SHA256=d776000e42248a9ef9606d58356368b084283c412b6ba2c908d345b368870183 =====
+[verify-warm] run 1/1 33.63 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-20.log SHA256=37a3313cf67f3150c96a9726398664772a7fdb0653f3907e1b5cb52017392aa7 =====
+[verify-warm] run 1/1 25.11 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-201231.log SHA256=061fcf6aa31a72ffbb2b700162a47e6a4f2f4755a05c86f7701b06f05e7c81f0 =====
+[verify-warm] run 1/1 14.57 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-201232.log SHA256=e50859fffcf725a0749f7107d595d97745e9aebe17f6791be71a6212c523f5e1 =====
+[verify-warm] run 1/1 45.77 ms REJECT
+magnetar-verify: REJECT — missing Mosaic section
+
+===== truncate-201236.log SHA256=145c8fa19cdfe65c9e22f58a0fd4486147f2ad718162f32a47c2ec92c5d9ded6 =====
+[verify-warm] run 1/1 70.41 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-4.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-462811.log SHA256=8ef863eb8622059c6843b05c347bcf545c317233e62e78a43ef59ec71a650bb3 =====
+[verify-warm] run 1/1 46.38 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-57255.log SHA256=5dab64da0765c0de2aa50e3fa1eb1fb2c1773c472b6999c1a9e74065ed241e9a =====
+[verify-warm] run 1/1 45.28 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-57256.log SHA256=67d8047ff46c2a4e5e492b3e78520f9da3d7a71af200139e8c3b9b8324d274b6 =====
+[verify-warm] run 1/1 65.45 ms REJECT
+magnetar-verify: REJECT — missing TwistRam section
+
+===== truncate-57260.log SHA256=8e4e29757e8722cfcfb0fc15a522ee56f6eb69e7d2ba5f9b2f5a2002ba0b1e11 =====
+[verify-warm] run 1/1 13.50 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-8.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== truncate-8375.log SHA256=05c1872770455620e334e8db212d9d203ece94b71afd62d5899ed8350bf04730 =====
+[verify-warm] run 1/1 7.16 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== truncate-8376.log SHA256=7339c09da4cd058f6bdcb9b4bb4234860a4667fda07ee9f38290dd13ff38ba88 =====
+[verify-warm] run 1/1 18.17 ms REJECT
+magnetar-verify: REJECT — missing TwistRegs section
+
+===== truncate-8380.log SHA256=e5c24d737a5e5eccbe082a57e7358fe20ca98fcf66610a5bb8994529df75c2ba =====
+[verify-warm] run 1/1 49.52 ms REJECT
+magnetar-verify: REJECT — truncated input
+
+===== vk-entry-max.log SHA256=df683e8e0acf336bb0889382a9cc79d4730e5b29bccf4379e3c22bbfc56489c1 =====
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk entry_micro_pc 0xffffffff does not fit the 6-bit micro-pc space
+
+===== vk-extended.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== vk-flags-max.log SHA256=5759addceb2d8e5770c74b7a575d34a607f12335098015c0a9ce643de79aa680 =====
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk flags 0xff has unknown bits
+
+===== vk-ram-log-max.log SHA256=056ae0fee58316ccb8e216f5fb9186f059a1b4e309581e46dde0c052c159020c =====
+[verify-warm] run 1/1 0.01 ms REJECT
+magnetar-verify: REJECT — vk log_words_ram 4294967295 outside the RAM0 envelope 7..=34
+
+===== vk-rom-cols-max.log SHA256=31acfe6dde035c5125f390a2f8afa80ab641d5619c3b716bb07b9ebba9827015 =====
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk cols_rom 4294967295 != ROM row width 226 for log_rows_rom 6
+
+===== vk-rom-log-max.log SHA256=f2d2ed373d028d2f98c81221e9ecd52ce0dc90e8a0dd0cc7fa27c8e12662ee8c =====
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk log_rows_rom 4294967295 outside the micro-pc width sanity range 1..=30
+
+===== vk-security-max.log SHA256=0f4a3dc5a56889194fc10a9277851ba19d3b8a49d59a1c1d82b1065ae65ed8bc =====
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk security_bits 65535 != 120 (the achieved ledger level)
+
+===== vk-short.log SHA256=5645a642ebc2106c1c8970028a845a605bf81117a8f64438b1498e55cfb7635e =====
+magnetar-verify: REJECT — truncated input
+
+===== wrong-output-control.log SHA256=3843953692b29337187e0295ece08151df73ce08c71d978bf29079af19d46417 =====
+[verify-warm] run 1/1 38.49 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+

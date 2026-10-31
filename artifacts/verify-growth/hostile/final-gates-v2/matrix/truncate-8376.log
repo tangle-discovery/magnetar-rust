@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 26.74 ms REJECT
+magnetar-verify: REJECT — missing TwistRegs section

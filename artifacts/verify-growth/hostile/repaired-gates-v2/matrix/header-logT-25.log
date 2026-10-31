@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 32.54 ms REJECT
+magnetar-verify: REJECT — trace length out of supported range

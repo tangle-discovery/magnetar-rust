@@ -1,0 +1,13 @@
+===== allowed-artifact-read.log SHA256=ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78 =====
+{"program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219", "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "output": "c04d91d4175b9ee1"}
+
+===== denied-program-read.log SHA256=e7475d2c9da5d29f11f167785a51f71f5ba6ca51ad3da9412510d293bee11e04 =====
+cat: /home/agent/workspace/repo/guests/fibonacci.elf: Permission denied
+
+===== jailed-current-message65B.log SHA256=ed72bf3ae4d0fc5e4fb92c7e554fef0d41bf66480a915f2edf9b7b08582ddc2f =====
+[verify-warm] run 1/1 71.46 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+
+===== jailed-honest.log SHA256=50445c95c421ae3b22c1ad1b3b158ead96de25e5d3696dcff25dbc20b9989e8b =====
+[verify-warm] run 1/1 187.89 ms ACCEPT
+

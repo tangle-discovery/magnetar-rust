@@ -1,0 +1,3 @@
+usage: hostile-verifier.py [-h] --out OUT [--bins BINS] [--command ...]
+                           {matrix,growth,command}
+hostile-verifier.py: error: unrecognized arguments: -- /home/agent/workspace/repo

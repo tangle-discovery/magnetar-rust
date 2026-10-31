@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 28.48 ms REJECT
+magnetar-verify: REJECT — missing VS section

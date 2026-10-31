@@ -1,0 +1,210 @@
+{
+  "scope": "Executed decoder and native proof controls only; whole soundness and immutable check remain open; timing UNSAFE DIAGNOSTIC BASELINE",
+  "matrices": {
+    "baseline-expanded": {
+      "process_cases": 113,
+      "failed_controls": [
+        "VS-round-count-max",
+        "json-no-space-valid",
+        "json-leading-garbage",
+        "json-trailing-garbage",
+        "json-missing-brace",
+        "json-duplicate-output",
+        "json-duplicate-escaped-output",
+        "json-escaped-key-valid",
+        "json-extra-invalid-number",
+        "json-extra-invalid-surrogate",
+        "json-extra-deep"
+      ],
+      "proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "honest": {
+        "guest": "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+        "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "requested": 4096,
+        "log_t": 7,
+        "retired": 108,
+        "proof_bytes": 462812,
+        "hashes": {
+          "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+          "proof.bin": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+          "public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+          "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        }
+      },
+      "binaries": {
+        "preprocess": {
+          "path": "/home/agent/workspace/repo/target/source948-native/magnetar-preprocess",
+          "sha256": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670"
+        },
+        "prove": {
+          "path": "/home/agent/workspace/repo/target/source948-native/magnetar-prove",
+          "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e"
+        },
+        "verify": {
+          "path": "/home/agent/workspace/repo/target/source948-native/magnetar-verify",
+          "sha256": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b"
+        }
+      }
+    },
+    "nested-negative": {
+      "process_cases": 186,
+      "failed_controls": [
+        "regs-sc-rho-max",
+        "regs-sc-claims-max",
+        "regs-sc-rounds-max",
+        "regs-bitbind-max",
+        "regs-nonempty-max",
+        "regs-nonempty-vectors-max",
+        "regs-onehots-max",
+        "regs-onehot-vectors-max",
+        "regs-inc-vectors-max",
+        "regs-i1-max",
+        "regs-i2-max",
+        "regs-noncanonical-fresh-flag",
+        "ram-sc-rho-max",
+        "ram-sc-claims-max",
+        "ram-sc-rounds-max",
+        "ram-bitbind-max",
+        "ram-nonempty-max",
+        "ram-nonempty-vectors-max",
+        "ram-onehots-max",
+        "ram-onehot-vectors-max",
+        "ram-inc-vectors-max",
+        "ram-i1-max",
+        "ram-i2-max",
+        "scan-sc-rho-max",
+        "scan-sc-claims-max",
+        "scan-sc-rounds-max",
+        "scan-bitbind-max",
+        "scan-nonempty-max",
+        "scan-nonempty-vectors-max",
+        "scan-onehots-max",
+        "scan-onehot-vectors-max",
+        "scan-inc-vectors-max",
+        "scan-i1-max",
+        "scan-i2-max",
+        "state-rounds-max",
+        "shift-rounds-max",
+        "store-rounds-max",
+        "tape-arguments-max",
+        "tape-rounds-max",
+        "shout-arguments-max",
+        "shout-rounds-max"
+      ],
+      "proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "honest": {
+        "guest": "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+        "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "requested": 4096,
+        "log_t": 7,
+        "retired": 108,
+        "proof_bytes": 462812,
+        "hashes": {
+          "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+          "proof.bin": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+          "public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+          "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        }
+      },
+      "binaries": {
+        "preprocess": {
+          "path": "/home/agent/workspace/repo/target/pre-nested-native/magnetar-preprocess",
+          "sha256": "bc63bc1d89da9df8ff9fe6556032b80e7f674967e38f0dcb9dbd0e8fd1dc4fa3"
+        },
+        "prove": {
+          "path": "/home/agent/workspace/repo/target/pre-nested-native/magnetar-prove",
+          "sha256": "5eb47e3e3dd318884e2e4a0f9457405c863e2ee69d78fa6782fc9384915a6cbe"
+        },
+        "verify": {
+          "path": "/home/agent/workspace/repo/target/pre-nested-native/magnetar-verify",
+          "sha256": "8e73a891fe11b0483638d083623971e50950f4209e6061c084f784ba975bb436"
+        }
+      }
+    },
+    "final-gates-v2/matrix": {
+      "process_cases": 186,
+      "failed_controls": [],
+      "proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "honest": {
+        "guest": "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+        "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "requested": 4096,
+        "log_t": 7,
+        "retired": 108,
+        "proof_bytes": 462812,
+        "hashes": {
+          "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+          "proof.bin": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+          "public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+          "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        }
+      },
+      "binaries": {
+        "preprocess": {
+          "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+          "sha256": "d7947c31bbc1891bb0ad3bbc52ba15cc9da5b0d2fb1610daa3e19045e445c15a"
+        },
+        "prove": {
+          "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "sha256": "93e9425666d1cd0ec060b7b5f866f9679eb32a32c9fb236085465653335a968b"
+        },
+        "verify": {
+          "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "sha256": "42c5e0ecb0db652af800081dfc8750b45a6f4ffb741e4d4885effb31de5dff26"
+        }
+      }
+    }
+  },
+  "gates": {
+    "build": {
+      "exit": 0,
+      "wall_s": 158.46862208098173,
+      "user_s": 145.362719,
+      "system_s": 3.714867,
+      "peak_rss_kib": 583524
+    },
+    "selfcheck": {
+      "exit": 0,
+      "wall_s": 14.415501285344362,
+      "user_s": 3.725785,
+      "system_s": 1.487312,
+      "peak_rss_kib": 165432
+    },
+    "current-binding": {
+      "exit": 0,
+      "wall_s": 20.202326137572527,
+      "user_s": 15.099139,
+      "system_s": 0.639269,
+      "peak_rss_kib": 233196
+    },
+    "continuity": {
+      "exit": 0,
+      "wall_s": 62.973926693201065,
+      "user_s": 95.20035,
+      "system_s": 2.207664,
+      "peak_rss_kib": 656796
+    },
+    "json-tests": {
+      "exit": 0,
+      "wall_s": 0.1328924559056759,
+      "user_s": 0.02513,
+      "system_s": 0.037493,
+      "peak_rss_kib": 25988
+    },
+    "wire-tests": {
+      "exit": 0,
+      "wall_s": 0.23195204883813858,
+      "user_s": 0.03705,
+      "system_s": 0.026293,
+      "peak_rss_kib": 25936
+    }
+  },
+  "byte_identity": true,
+  "growth_status": "source948 true2^20 proving; UNKNOWN until native acceptance and paired timings finish"
+}

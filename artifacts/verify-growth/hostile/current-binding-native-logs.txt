@@ -1,0 +1,18 @@
+===== command-0.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== command-1.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== command-2.log SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 =====
+
+===== command-3.log SHA256=fbdfd9fa70ecf7579e81e272f712917c3a11625afdc53bd7b5216074d635870c =====
+[verify-warm] run 1/1 108.33 ms ACCEPT
+
+===== command-4.log SHA256=67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a =====
+CURRENT_UNSAT_RELATION_REJECTED=true
+CURRENT_PREFIX_ADAPTIVE_POLYNOMIAL edits=65 challenge_changed=true accepted=false
+CURRENT_BINDING_REGRESSION_PASS
+
+===== command-5.log SHA256=6cf95e94a72ce156a8167a5d5b125c0d98100ac599643673b967257f326f6fc7 =====
+[verify-warm] run 1/1 89.25 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+

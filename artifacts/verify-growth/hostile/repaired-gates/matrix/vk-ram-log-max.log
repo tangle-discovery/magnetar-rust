@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk log_words_ram 4294967295 outside the RAM0 envelope 7..=34

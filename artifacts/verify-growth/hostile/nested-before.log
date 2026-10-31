@@ -1,0 +1,23 @@
+{"name": "honest-preprocess", "argv": ["/home/agent/workspace/repo/target/release/magnetar-preprocess", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/vk.bin"], "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before", "exit": 0, "timeout": false, "timeout_s": 180, "rlimit_as_mib": null, "wall_s": 0.2006252519786358, "user_s": 0.010761, "system_s": 0.014348, "peak_rss_kib": 14016, "expected_exit": 0, "cpu_pressure_before": "some avg10=87.28 avg60=85.93 avg300=86.36 total=322398708020\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "cpu_pressure_after": "some avg10=87.28 avg60=85.93 avg300=86.36 total=322398826162\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"name": "honest-prove", "argv": ["/home/agent/workspace/repo/target/release/magnetar-prove", "--program", "/home/agent/workspace/repo/guests/fibonacci.elf", "--input", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/input.bin", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/proof.bin", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/public.json"], "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before", "exit": 0, "timeout": false, "timeout_s": 2100, "rlimit_as_mib": null, "wall_s": 13.070507645606995, "user_s": 0.916535, "system_s": 0.38289799999999996, "peak_rss_kib": 56608, "expected_exit": 0, "cpu_pressure_before": "some avg10=87.28 avg60=85.93 avg300=86.36 total=322398859534\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "cpu_pressure_after": "some avg10=88.96 avg60=86.49 avg300=86.46 total=322410664799\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"name": "honest-control", "argv": ["/home/agent/workspace/repo/target/release/magnetar-verify", "--vk", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/vk.bin", "--cycles", "4096", "--proof", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/proof.bin", "--public", "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before/honest/public.json"], "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/hostile/nested-before", "exit": 0, "timeout": false, "timeout_s": 180, "rlimit_as_mib": 2048, "wall_s": 0.8087133392691612, "user_s": 0.051559, "system_s": 0.013124, "peak_rss_kib": 14548, "expected_exit": 0, "cpu_pressure_before": "some avg10=88.96 avg60=86.49 avg300=86.46 total=322410701652\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "cpu_pressure_after": "some avg10=89.51 avg60=86.67 avg300=86.50 total=322411461944\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n", "log_sha256": "697a1828f7c4bd2a4b33bd7ac81bb1c904dfea317b2e359ce6694c933d3defae"}
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 346, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 342, in main
+    {"matrix": matrix, "growth": growth}[args.mode](p)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 224, in matrix
+    counts, fresh_at, fresh = twist_offsets(proof, section[index][1], section[index][2])
+                              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 64, in twist_offsets
+    for _ in range(count("i2")): sc()
+                                 ~~^^
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 59, in sc
+    fields(count("sc-coefficients"))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/scripts/hostile-verifier.py", line 55, in fields
+    assert pos <= end
+           ^^^^^^^^^^
+AssertionError

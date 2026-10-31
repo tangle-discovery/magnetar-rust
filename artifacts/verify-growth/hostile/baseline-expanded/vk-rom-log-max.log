@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 0.01 ms REJECT
+magnetar-verify: REJECT — vk log_rows_rom 4294967295 outside the micro-pc width sanity range 1..=30

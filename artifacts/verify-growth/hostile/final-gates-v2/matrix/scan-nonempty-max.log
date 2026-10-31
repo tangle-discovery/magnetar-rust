@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 85.76 ms REJECT
+magnetar-verify: REJECT — bad length field

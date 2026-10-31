@@ -1,0 +1,12 @@
+===== budget-honest.log SHA256=046941294a18287f559bc777623551cf7b75d1bf5c12e38306e814576292acf7 =====
+[verify-warm] run 1/1 279.05 ms ACCEPT
+
+===== oversize-proof.log SHA256=c17e757440ebb8c6125730b23db1f2167e8ec0493654fed1a061f76d31594943 =====
+magnetar-verify: REJECT — read /home/agent/workspace/repo/artifacts/verify-growth/hostile/file-budget/sparse-zero-file: out of memory
+
+===== oversize-public.log SHA256=c17e757440ebb8c6125730b23db1f2167e8ec0493654fed1a061f76d31594943 =====
+magnetar-verify: REJECT — read /home/agent/workspace/repo/artifacts/verify-growth/hostile/file-budget/sparse-zero-file: out of memory
+
+===== oversize-vk.log SHA256=c17e757440ebb8c6125730b23db1f2167e8ec0493654fed1a061f76d31594943 =====
+magnetar-verify: REJECT — read /home/agent/workspace/repo/artifacts/verify-growth/hostile/file-budget/sparse-zero-file: out of memory
+

@@ -1,0 +1,43 @@
+{
+  "scope": "Source/binary identities; all timing remains UNSAFE DIAGNOSTIC BASELINE",
+  "sets": {
+    "source948": {
+      "native_source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+      "native_source_tree_listing_sha256": "9af1c2c956f8b1fe46eb8f8c4f3d2ed7f5fd7924df4156383f5f3b0a0b94bb71",
+      "binaries": {
+        "magnetar-preprocess": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+        "magnetar-prove": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+        "magnetar-verify": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+        "rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b"
+      }
+    },
+    "pre-nested": {
+      "native_source_commit": "d1902fff8565c13fc0ca116ceec4bf6d7c33efd6",
+      "native_source_tree_listing_sha256": "bda0193fce16bab50ccc504dfe0bf25ab12a9c445d625586d46a1eddd44182ad",
+      "binaries": {
+        "magnetar-preprocess": "bc63bc1d89da9df8ff9fe6556032b80e7f674967e38f0dcb9dbd0e8fd1dc4fa3",
+        "magnetar-prove": "5eb47e3e3dd318884e2e4a0f9457405c863e2ee69d78fa6782fc9384915a6cbe",
+        "magnetar-verify": "8e73a891fe11b0483638d083623971e50950f4209e6061c084f784ba975bb436",
+        "rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b"
+      }
+    },
+    "candidate": {
+      "native_source_commit": "f2f78567c834b7e1bdfef266ea157a3fcf5e4e7a",
+      "native_source_tree_listing_sha256": "285c018ceea15fb8682bb60384d02cce9a5be994b8f4f7e20fc952d391737870",
+      "binaries": {
+        "magnetar-preprocess": "d7947c31bbc1891bb0ad3bbc52ba15cc9da5b0d2fb1610daa3e19045e445c15a",
+        "magnetar-prove": "93e9425666d1cd0ec060b7b5f866f9679eb32a32c9fb236085465653335a968b",
+        "magnetar-verify": "42c5e0ecb0db652af800081dfc8750b45a6f4ffb741e4d4885effb31de5dff26",
+        "rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b"
+      }
+    }
+  },
+  "environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": "sccache",
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "build_override": "RUSTC_WRAPPER unset; PATH contains /opt/cache/cargo/bin; Rust1.90.0; cargo build --release --offline --locked"
+}

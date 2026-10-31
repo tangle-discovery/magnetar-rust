@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 0.00 ms REJECT
+magnetar-verify: REJECT — vk cols_rom 4294967295 != ROM row width 226 for log_rows_rom 6

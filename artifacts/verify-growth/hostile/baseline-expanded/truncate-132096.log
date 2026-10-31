@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 34.08 ms REJECT
+magnetar-verify: REJECT — missing TwistTape section
