@@ -1,0 +1,19 @@
+{
+  "source_commit": "1333707c60f2945f98d866f9796f44e921814423",
+  "queries": 149,
+  "rate": 0.125,
+  "max_partial_levels": 10,
+  "per_level_bits": 123.68117478509544,
+  "union_bits": 120.35924669020807,
+  "exact_per_level_ge120": true,
+  "exact_union_ge120": true,
+  "declared_full_system_bits": 0,
+  "target_bits": 120,
+  "conditional_f128_4866_charge_bits": 115.75147939506157,
+  "scope": "Only PCS unique-decoding parameter arithmetic and a conditional inherited field charge; binding/virtual/Shout/noninteractive premises remain OPEN. No full-system certificate.",
+  "hashes": {
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "artifacts/root-h/check-parameters.py": "d99f0e272bf172aede0b41dccd44c1e15cd379b7f6c12f799046c5be9c10e266"
+  }
+}

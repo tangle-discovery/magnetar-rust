@@ -1,0 +1,5 @@
+{"argv": ["cargo", "build", "--release", "--offline", "--locked"], "exit": 0, "wall_s": 0.15744882600120036, "cpu_s": 0.15944, "lifetime_children_peak_kib": 50288, "log": "artifacts/root-h/gate-0.log"}
+{"argv": ["bash", "scripts/selfcheck.sh"], "exit": 0, "wall_s": 4.427086323999902, "cpu_s": 6.13468, "lifetime_children_peak_kib": 165428, "log": "artifacts/root-h/gate-1.log"}
+{"argv": ["python3", "scripts/check-current-binding.py", "--out", "artifacts/root-h/current-binding", "--seed", "0b0746ef2d8f4ec170dab83f29239154118d2a8c76291025ae7c7ef8f10a6071"], "exit": 0, "wall_s": 3.6805297060000157, "cpu_s": 9.599051, "lifetime_children_peak_kib": 262144, "log": "artifacts/root-h/gate-2.log"}
+{"argv": ["python3", "scripts/reference-fips.py", "--out", "artifacts/root-h/fips.json"], "exit": 0, "wall_s": 0.12391607800054771, "cpu_s": 0.12423300000000026, "lifetime_children_peak_kib": 262144, "log": "artifacts/root-h/gate-3.log"}
+ROOT_H_GATES_PASS

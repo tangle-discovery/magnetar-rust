@@ -1,0 +1,80 @@
+{
+  "kind": "evidence",
+  "source_commit": "1333707c60f2945f98d866f9796f44e921814423",
+  "hostname": "c94bac75729e",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "quota": "800000 100000",
+  "memory_max": "17179869184",
+  "scope": "Existing short halted-guest gates. Not true-trace scaling, OS read-denial jail, or full-system security certification.",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "wall_s": 0.15744882600120036,
+      "cpu_s": 0.15944,
+      "lifetime_children_peak_kib": 50288,
+      "log": "artifacts/root-h/gate-0.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "wall_s": 4.427086323999902,
+      "cpu_s": 6.13468,
+      "lifetime_children_peak_kib": 165428,
+      "log": "artifacts/root-h/gate-1.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "artifacts/root-h/current-binding",
+        "--seed",
+        "0b0746ef2d8f4ec170dab83f29239154118d2a8c76291025ae7c7ef8f10a6071"
+      ],
+      "exit": 0,
+      "wall_s": 3.6805297060000157,
+      "cpu_s": 9.599051,
+      "lifetime_children_peak_kib": 262144,
+      "log": "artifacts/root-h/gate-2.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/reference-fips.py",
+        "--out",
+        "artifacts/root-h/fips.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.12391607800054771,
+      "cpu_s": 0.12423300000000026,
+      "lifetime_children_peak_kib": 262144,
+      "log": "artifacts/root-h/gate-3.log"
+    }
+  ],
+  "sha256": {
+    "target/release/magnetar-preprocess": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+    "target/release/magnetar-prove": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+    "target/release/magnetar-verify": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+    "target/release/rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "scripts/selfcheck.sh": "54873bec6628a604cd411b4370a846ac7d7f9a78a8d4bec1ec833ae004b7b5a9",
+    "scripts/check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "scripts/check-current-binding.rs": "177d1979b863a4b115c83dde92e7120458a1c648f52767ee7179ffd01eadb80c",
+    "artifacts/root-h/run-gates.py": "90855f324d1030d6b03c814600a0d65127044ec96a5e059cd020c7a479f9782c"
+  },
+  "verdict": "Existing gates PASS; full commission remains OPEN"
+}
