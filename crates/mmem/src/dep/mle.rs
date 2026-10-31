@@ -23,7 +23,7 @@ pub fn eq(x: &[K], y: &[K]) -> K {
     acc
 }
 
-/// eq(r, b) for all Boolean b ∈ {0,1}^m, as a table in MSB-first index order.
+/// eq(r, b) for all Boolean b ∈ {0,1}^m, as a table in LSB-first index order.
 pub fn eq_table(r: &[K]) -> Vec<K> {
     let m = r.len();
     let mut t = vec![K::ONE; 1 << m];
@@ -38,7 +38,7 @@ pub fn eq_table(r: &[K]) -> Vec<K> {
     t
 }
 
-/// Evaluate the multilinear extension of `table` at `point` (MSB-first convention).
+/// Evaluate the multilinear extension of `table` at `point` (LSB-first convention).
 pub fn eval_mle(table: &[K], point: &[K]) -> K {
     let m = point.len();
     assert_eq!(table.len(), 1 << m, "table/point width mismatch");
@@ -57,7 +57,7 @@ pub fn eval_mle(table: &[K], point: &[K]) -> K {
     cur[0]
 }
 
-/// Fold a table in place, binding the leading variable to r. MSB-first.
+/// Fold a table in place, binding the leading variable to r. LSB-first.
 pub fn bind_leading(table: &mut Vec<K>, r: K) {
     let half = table.len() / 2;
     for j in 0..half {
@@ -94,8 +94,8 @@ mod tests {
     use super::*;
 
     fn k_of(u: u64) -> K {
-        // pseudo-random field elements from small integers via a fixed pattern
-        crate::dep::field::from_u128(((u as u128) * 0x9E37_79B9_7F4A_7C15) ^ ((u as u128) << 64))
+        use crate::dep::transcript::{ChallengeSource, RngSource};
+        RngSource::new(u ^ 0x9E37_79B9_7F4A_7C15).challenge_field()
     }
 
     #[test]

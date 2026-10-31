@@ -1,9 +1,8 @@
-// Claim types (STUB mirror of mpoly's contract; swap at sync).
+// Per-reduction polynomial names mapped onto the shared mpoly F256 claim contract.
 //
 // ARCHITECTURE.md §"Shared claim types (mpoly)": every evaluation claim that flows
 // between reductions carries a PolyId, a point, and a value; mprove's ledger wires
-// producer → consumer. This local mirror keeps mmem self-contained until mpoly
-// lands; the shape must stay compatible.
+// producer → consumer. Both point coordinates and values use shared F256.
 
 use crate::dep::field::K;
 
@@ -77,9 +76,9 @@ mod integration_tests {
     use crate::dep::transcript::RngSource;
     use crate::dep::ChallengeSource;
 
-    /// The stub MLE utils agree with mpoly's (LSB-first convention matches).
+    /// Memory MLE helpers agree with mpoly over full F256 points and tables.
     #[test]
-    fn stub_mle_matches_mpoly() {
+    fn f256_mle_matches_mpoly() {
         let mut ch = RngSource::new(0xBEEF);
         for m in [1usize, 4, 7] {
             let pt: Vec<K> = (0..m).map(|_| ch.challenge_field()).collect();
@@ -105,7 +104,10 @@ mod integration_tests {
         let vc = to_virtual_claim(PolyIdShape::OhComponent { aux: 7 }, &point, value);
         assert_eq!(vc.poly, mpoly::PolyId::Aux(7));
         assert_eq!(vc.value, value);
-        assert_eq!(vc.point.len(), 6);
+        assert_eq!(vc.point, point);
+        assert!(point.iter().all(|x| x.hi != mfield::K::ZERO));
+        assert_ne!(value.hi, mfield::K::ZERO);
+        assert_eq!(wrap(value), value);
         let vc2 = to_virtual_claim(PolyIdShape::IncPacked { packed: 2 }, &point, value);
         assert_eq!(vc2.poly, mpoly::PolyId::Packed(2));
         let vc3 = to_virtual_claim(PolyIdShape::Ram0, &point, value);

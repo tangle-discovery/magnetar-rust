@@ -472,6 +472,12 @@ mod tests {
         let mut ch2 = RngSource::new(0x1234);
         let rho = verify(&inst, &proof, &mut ch2).expect("honest proof verifies");
         assert_eq!(rho.len(), m);
+        assert!(rho.iter().all(|x| x.hi != mfield::K::ZERO));
+        assert!(proof
+            .rounds
+            .iter()
+            .flat_map(|r| &r.0)
+            .any(|x| x.hi != mfield::K::ZERO));
         let c0 = proof.claims.iter().find(|c| c.id == 0).unwrap();
         assert_eq!(c0.value, eval_mle(&a, &rho));
 
@@ -492,6 +498,35 @@ mod tests {
         tc.claims[0].value = add(tc.claims[0].value, K::ONE);
         let mut ch4 = RngSource::new(0x1234);
         assert!(verify(&inst, &tc, &mut ch4).is_err());
+
+        // A high-half-only change must affect the carried equation just as a
+        // low-half change does. There is no final F128 embedding in this path.
+        let high = K {
+            lo: mfield::K::ZERO,
+            hi: mfield::K::ONE,
+        };
+        for round in 0..m {
+            for coeff in 0..proof.rounds[round].0.len() {
+                let mut bad = proof.clone();
+                bad.rounds[round].0[coeff] = add(bad.rounds[round].0[coeff], high);
+                assert!(verify(&inst, &bad, &mut RngSource::new(0x1234)).is_err());
+            }
+        }
+        for claim in 0..proof.claims.len() {
+            let mut bad = proof.clone();
+            bad.claims[claim].value = add(bad.claims[claim].value, high);
+            assert!(verify(&inst, &bad, &mut RngSource::new(0x1234)).is_err());
+        }
+
+        // Match every low limb but erase each high limb: the obsolete challenge
+        // behavior cannot replay an honest F256 proof.
+        struct LowOnly(RngSource);
+        impl ChallengeSource for LowOnly {
+            fn challenge_field(&mut self) -> K {
+                K::from_k(self.0.challenge_field().lo)
+            }
+        }
+        assert!(verify(&inst, &proof, &mut LowOnly(RngSource::new(0x1234))).is_err());
     }
 
     #[test]

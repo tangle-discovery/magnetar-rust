@@ -428,6 +428,8 @@ mod tests {
         let mut ch = RngSource::new(0xF00D);
         for w in [1usize, 2, 4] {
             let params = sample_delta_star_params(w, &mut ch);
+            assert!(params.r.iter().all(|x| x.hi != mfield::K::ZERO));
+            assert!(params.r_prime.iter().any(|x| x.hi != mfield::K::ZERO));
             let eqr = eq_table(&params.r);
             let eqrp = eq_table(&params.r_prime);
             for u in 0..(1usize << w) {
