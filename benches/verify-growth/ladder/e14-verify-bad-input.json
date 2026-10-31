@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/vk.bin",
+    "--cycles",
+    "16384",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/bad-input.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "cold_ms": 15.300481,
+  "user_ms": 8.565,
+  "system_ms": 5.353,
+  "cpu_ms": 13.918,
+  "maxrss_kib": 19712,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "target/release/magnetar-preprocess": "95fd8559f5c4664fa472d0cac4cd1fa7a19d6ae0c9abd961852dba38a6874161",
+  "target/release/magnetar-prove": "83ae6b7887d8f63cfcc11f1229254f4bcd08f1218c81d68956be4c4142084fef",
+  "target/release/magnetar-verify": "9044ebb81534943d744ea0dd3bf40fff93d6dc3198bf2d4e602b95e4b90a0e37",
+  "target/release/rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b"
+}

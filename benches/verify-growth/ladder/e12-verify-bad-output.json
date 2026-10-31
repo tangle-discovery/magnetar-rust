@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-output.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "cold_ms": 29.394359,
+  "user_ms": 12.633000000000001,
+  "system_ms": 6.802,
+  "cpu_ms": 19.435000000000002,
+  "maxrss_kib": 13888,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  },
+  "effective_settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "kind": "Landlock ABI4 read/execute allowlist",
+    "allowed_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/bad-output.json"
+    ],
+    "forbidden_files": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/e12/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ]
+  }
+}

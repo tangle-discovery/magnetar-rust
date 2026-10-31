@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "ldd",
+    "/home/agent/workspace/repo/target/release/magnetar-verify"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 6.807858,
+  "user_ms": 4.906,
+  "system_ms": 1.55,
+  "cpu_ms": 6.4559999999999995,
+  "maxrss_kib": 25012,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "iterations": 2454,
+  "retired": 12286,
+  "output": "21276acccfdf369d",
+  "input_sha256": "dfd6725b52b1e16694c300ce0ab0ab4b53481006a69b7f6871dad0836b580a8a",
+  "program_sha256": "92b60ca7241f22c8e9f0de2a6b1cbda78252f82c71314725447a7ba1426cb458",
+  "k": 14
+}

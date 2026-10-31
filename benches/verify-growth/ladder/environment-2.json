@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "rustc",
+    "-Vv"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 13.604226,
+  "user_ms": 5.938,
+  "system_ms": 7.917999999999999,
+  "cpu_ms": 13.856,
+  "maxrss_kib": 59368,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

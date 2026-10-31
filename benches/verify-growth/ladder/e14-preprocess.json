@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/program.elf",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/e14/vk.bin"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 16.967982,
+  "user_ms": 7.124999999999999,
+  "system_ms": 4.75,
+  "cpu_ms": 11.875,
+  "maxrss_kib": 19840,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "cargo",
+    "-V"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 11.291227,
+  "user_ms": 4.13,
+  "system_ms": 7.227,
+  "cpu_ms": 11.357,
+  "maxrss_kib": 25012,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "lscpu"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "cold_ms": 8.000196,
+  "user_ms": 2.12,
+  "system_ms": 5.301,
+  "cpu_ms": 7.421,
+  "maxrss_kib": 25012,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "RUSTC_WRAPPER": ""
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cgroups": {
+    "memory.max": "17179869184\n",
+    "memory.current": "1114398720\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "cpu.max": "800000 100000\n",
+    "cpu.stat": "usage_usec 325514682\nuser_usec 295675281\nsystem_usec 29839400\ncore_sched.force_idle_usec 0\nnr_periods 3149\nnr_throttled 1\nthrottled_usec 8118\nnr_bursts 0\nburst_usec 0\n",
+    "cpuset.cpus.effective": "0-11\n"
+  },
+  "profile": "[workspace]\nresolver = \"2\"\nmembers = [\"crates/mfield\", \"crates/mhash\", \"crates/mpoly\", \"crates/msumcheck\", \"crates/mpcs\", \"crates/mspartan\", \"crates/mmem\", \"crates/mvm\", \"crates/marith\", \"crates/mprove\", \"guests/tools/normalize\"]\n\n[workspace.dependencies]\n# vendored (vendor/rayon 1.12.0 + rayon-core 1.13.0 + crossbeam-deque/-epoch/-utils,\n# either, libc); adopted rc103 for the proving-rate program: work-stealing\n# row-block parallelism inside the (previously serial) sparse sum-check\n# provers \u2014 see docs/library-choices.md. MIT OR Apache-2.0.\nrayon = \"1.12.0\"\n\n[workspace.package]\nversion = \"0.1.0\"\nedition = \"2021\"\nlicense = \"MIT OR Apache-2.0\"\n\n[profile.release]\nopt-level = 3\nlto = \"thin\"\ncodegen-units = 4\npanic = \"abort\"\n",
+  "input_packet": {
+    "/home/agent/inputs/repository.md": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6",
+    "/home/agent/inputs/commission.md": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/mount-manifest.json": "f578fa165f93a8e3922a68bd649b01a65e11dbb8deefbffe9360b93229dd8fea",
+    "/home/agent/inputs/root-plan.md": "3991aaaa4d4995935c3731f82be180be059aa5ace6113511e60f07bfd150f0a2",
+    "/home/agent/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "/home/agent/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "/home/agent/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "/home/agent/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "/home/agent/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+  }
+}
