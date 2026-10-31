@@ -1,0 +1,37 @@
+[
+  {
+    "control": "missing-count",
+    "exit": 1,
+    "last_error": "KeyError: 'bytes'"
+  },
+  {
+    "control": "blank-count",
+    "exit": 1,
+    "last_error": "AssertionError: missing/noninteger byte count"
+  },
+  {
+    "control": "nan-count",
+    "exit": 1,
+    "last_error": "AssertionError: missing/noninteger byte count"
+  },
+  {
+    "control": "omitted-case",
+    "exit": 1,
+    "last_error": "AssertionError: missing/reordered section"
+  },
+  {
+    "control": "wrong-offset",
+    "exit": 1,
+    "last_error": "AssertionError: wrong offset"
+  },
+  {
+    "control": "wrong-total",
+    "exit": 1,
+    "last_error": "AssertionError"
+  },
+  {
+    "control": "unbound-proof",
+    "exit": 1,
+    "last_error": "AssertionError: unbound proof"
+  }
+]

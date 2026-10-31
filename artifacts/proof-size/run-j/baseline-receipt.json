@@ -1,0 +1,70 @@
+{
+  "kind": "evidence",
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-b233675c7f2c",
+  "sandbox": "sandbox-b233675c7f2c",
+  "hardware": "AMD EPYC-Genoa Processor, x86_64 KVM",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rustc": "1.90.0 (1159e78c4 2025-09-14)",
+  "build": "offline locked release, opt-level=3, thin LTO, 4 codegen units",
+  "environment_recovery": "PATH /opt/cache/cargo/bin; unset RUSTC_WRAPPER and RUSTC_WORKSPACE_WRAPPER (stale sccache)",
+  "commands": [
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "artifacts/proof-size/run-j/current-binding",
+      "--seed",
+      "0b0746ef2d8f4ec170dab83f29239154118d2a8c76291025ae7c7ef8f10a6071"
+    ]
+  ],
+  "scope": "short halted guest diagnostic, not true2^20 or whole-system theorem",
+  "selfcheck": "PASS=14 FAIL=0 SKIP=0",
+  "native": "honest accepts, current-message modified proof rejects; invalid relation rejects",
+  "files": {
+    "build-recovered.log": {
+      "bytes": 36418,
+      "sha256": "cd5f977a7e593370f8abb07fe02f2b5e129c5f387154e60b63caf18ca4cc4a5b"
+    },
+    "selfcheck.log": {
+      "bytes": 794,
+      "sha256": "0514d5d7b91ad4f69db596e1c5bfd74590808d571abd7e6ba4f12c50c304ef16"
+    },
+    "current-binding.log": {
+      "bytes": 179,
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    "table-check.log": {
+      "bytes": 259,
+      "sha256": "6864973d2535ddce3286b5fe71a843f5a8311dbdde59edbb2305b61df4972839"
+    },
+    "table-canaries.json": {
+      "bytes": 751,
+      "sha256": "0a3841d73a186653b6312a8ff2012e1516bd6c2809c5f344828a3ec4601a1e61"
+    },
+    "current-small-table.json": {
+      "bytes": 1411,
+      "sha256": "96d1f2730a16cdf312f0948f30fee0a9e7ec0c74e6e8062ce397131faf315706"
+    },
+    "inherited-small-table.json": {
+      "bytes": 1391,
+      "sha256": "91a654e74f2dfffe6b25e189d9d6bfb1e54be83e891cd756f82bb2a2e6ab5a5f"
+    },
+    "check-byte-table.py": {
+      "bytes": 3313,
+      "sha256": "9f5818ab3d49c0491988f7c4024962d5a3cbfec091a09434ab590baf0b73e1c9"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "diagnostic-byte-table",
+  "proof_path": "artifacts/proof-size/run-j/current-binding/proof.bin",
+  "receipt_path": "artifacts/proof-size/run-j/current-binding/receipt.json",
+  "proof_sha256": "3b479c69b802fcee5a239b5a82dded1beb854d0fb8ff12ee46a24ec435965f78",
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "guest_path": "guests/fibonacci.elf",
+  "input_hex": "0b0746ef2d8f4ec170dab83f29239154118d2a8c76291025ae7c7ef8f10a6071",
+  "log2_t": 8,
+  "retired": 163,
+  "total_bytes": 479240,
+  "framing_bytes": 56,
+  "mosaic_scope": "outer section, includes more than opening",
+  "sections": [
+    {
+      "name": "VS",
+      "start": 20,
+      "bytes": 8620
+    },
+    {
+      "name": "registers",
+      "start": 8644,
+      "bytes": 52544
+    },
+    {
+      "name": "RAM",
+      "start": 61192,
+      "bytes": 78172
+    },
+    {
+      "name": "tape",
+      "start": 139368,
+      "bytes": 26044
+    },
+    {
+      "name": "scan",
+      "start": 165416,
+      "bytes": 24140
+    },
+    {
+      "name": "state",
+      "start": 189560,
+      "bytes": 2420
+    },
+    {
+      "name": "shift",
+      "start": 191984,
+      "bytes": 5584
+    },
+    {
+      "name": "store",
+      "start": 197572,
+      "bytes": 4636
+    },
+    {
+      "name": "Shout",
+      "start": 202212,
+      "bytes": 10360
+    },
+    {
+      "name": "Mosaic",
+      "start": 212576,
+      "bytes": 266664
+    }
+  ]
+}
