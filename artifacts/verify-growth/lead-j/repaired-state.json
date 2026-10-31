@@ -1,0 +1,53 @@
+{
+  "utc": "2026-10-31T23:36:57.398649+00:00",
+  "baseline_parent": "464ca04",
+  "source_commit": "1b6aa662cfeebc2069cef0f0dc11d9ee4cb434c7",
+  "worker": "magnetar-rust-sandbox-20261031j:s2",
+  "sandbox": "sandbox-affb2d3602b8",
+  "phase": "RUNNING",
+  "rungs": [
+    {
+      "k": 12,
+      "magic_hex": "4d414750",
+      "version": 1,
+      "log2_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544960,
+      "proof_sha256": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+      "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    }
+  ],
+  "last_commands": [
+    {
+      "label": "e12-prove",
+      "status": "FINISHED",
+      "exit": 0,
+      "pid": 27352,
+      "wall_s": 5.106412967999859,
+      "cpu_s": 11.505851999999999,
+      "peak_rss_bytes": 315478016
+    },
+    {
+      "label": "e20-preprocess",
+      "status": "FINISHED",
+      "exit": 0,
+      "pid": 31466,
+      "wall_s": 0.020734020999952918,
+      "cpu_s": 0.025459,
+      "peak_rss_bytes": 29761536
+    },
+    {
+      "label": "e20-prove",
+      "status": "RUNNING",
+      "exit": null,
+      "pid": null,
+      "wall_s": null,
+      "cpu_s": null,
+      "peak_rss_bytes": null
+    }
+  ],
+  "native_source_matches_root464ca04": true,
+  "publication": "variant code remains under artifacts/verify-growth/lead-j; canonical source pages owned by root",
+  "knowledge_delivery": "compact run-j recovery #8 pending; no duplicate write"
+}
