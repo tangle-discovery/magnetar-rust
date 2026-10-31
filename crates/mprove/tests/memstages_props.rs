@@ -5,7 +5,7 @@
 
 use mfield::K as FK;
 use mhash::{dom, Transcript};
-use mmem::dep::field::{add, mul};
+use mmem::dep::field::{add, from_u128, mul, ONE, ZERO};
 use mmem::dep::mle::eval_mle;
 use mmem::dep::sumcheck::{prove as mmem_prove, Factor, Product, SumcheckInstance, TableFactor};
 use mmem::dep::ChallengeSource;
@@ -17,7 +17,7 @@ use mmem::twist::TwistTrace;
 use mprove::memstages_stages::*;
 use mprove::{Stage, STAGE_ORDER};
 
-type K = u128;
+type K = mfield::tower256::F256;
 
 const TS: &str = "mprove-memstages";
 
@@ -35,7 +35,10 @@ impl Rng {
         self.0 >> 33
     }
     fn ek(&mut self) -> K {
-        ((self.next() as u128) << 64) | (self.next() as u128)
+        K {
+            lo: FK(((self.next() as u128) << 64) | self.next() as u128),
+            hi: FK(((self.next() as u128) << 64) | self.next() as u128),
+        }
     }
 }
 
@@ -204,14 +207,18 @@ fn ram_trace_with_store(
 fn synth_rom(a: usize, c: usize, seed: u64) -> Vec<Vec<K>> {
     let mut r = Rng::new(seed);
     (0..c)
-        .map(|_| (0..(1usize << a)).map(|_| r.ek()).collect())
+        .map(|_| {
+            (0..(1usize << a))
+                .map(|_| from_u128(((r.next() as u128) << 64) | r.next() as u128))
+                .collect()
+        })
         .collect()
 }
 
 fn pc_components(addrs: &[usize], a: usize, n: usize) -> Vec<Component> {
-    let mut comp = vec![0u128; 1 << (a + n)];
+    let mut comp = vec![ZERO; 1 << (a + n)];
     for (j, &u) in addrs.iter().enumerate() {
-        comp[(j << a) | u] = 1;
+        comp[(j << a) | u] = ONE;
     }
     vec![comp]
 }
@@ -223,7 +230,7 @@ struct Replay {
 }
 
 impl ChallengeSource for Replay {
-    fn challenge_field(&mut self) -> u128 {
+    fn challenge_field(&mut self) -> K {
         let x = self.chals[self.i];
         self.i += 1;
         x
@@ -233,7 +240,7 @@ impl ChallengeSource for Replay {
 fn sha_msgs(msgs: &[K]) -> [u8; 32] {
     let mut b = Vec::with_capacity(msgs.len() * 16);
     for &m in msgs {
-        b.extend_from_slice(&FK(m).canonical_bytes());
+        b.extend_from_slice(&m.canonical_bytes());
     }
     mhash::sha256(&b)
 }
@@ -249,7 +256,7 @@ fn driver_equivalence_with_mmem_engine() {
     let a: Vec<K> = (0..(1 << m)).map(|_| r.ek()).collect();
     let b: Vec<K> = (0..(1 << m)).map(|_| r.ek()).collect();
     let c: Vec<K> = (0..(1 << m)).map(|_| r.ek()).collect();
-    let mut want: K = 0;
+    let mut want: K = ZERO;
     let eqt = mmem::dep::mle::eq_table(&tau);
     for idx in 0..(1usize << m) {
         let prod = mul(mul(a[idx], b[idx]), eqt[idx]);
@@ -309,13 +316,13 @@ fn driver_equivalence_with_mmem_engine() {
     for rr in 0..theirs.rounds.len() {
         for cc in 0..theirs.rounds[rr].0.len() {
             let mut bad = theirs.clone();
-            bad.rounds[rr].0[cc] = add(bad.rounds[rr].0[cc], 1);
+            bad.rounds[rr].0[cc] = add(bad.rounds[rr].0[cc], ONE);
             let mut tv = Transcript::new(TS);
             assert!(sc_verify_bound(&mut tv, dom::TWIST, &inst, &bad).is_err());
         }
     }
     let mut bad = theirs.clone();
-    bad.claims[0].value = add(bad.claims[0].value, 1);
+    bad.claims[0].value = add(bad.claims[0].value, ONE);
     let mut tv = Transcript::new(TS);
     assert!(sc_verify_bound(&mut tv, dom::TWIST, &inst, &bad).is_err());
 }
@@ -431,7 +438,7 @@ fn router_store_consumes_fresh_claim_and_tamper() {
     // store stage: claim derived from the RAM fresh bits (verifier-side).
     let wts = mmem::twist::word_weights(&fr_o);
     let (_, bits) = ram.fresh.as_ref().unwrap();
-    let fresh_claim: K = (0..64).fold(0, |acc, o| add(acc, mul(wts[o], bits[o])));
+    let fresh_claim: K = (0..64).fold(ZERO, |acc, o| add(acc, mul(wts[o], bits[o])));
     // two lockstep transcripts: prove chain and verify chain.
     let mut tr2 = Transcript::new(TS);
     let mut ctx2 = StageCtx::new();
@@ -476,7 +483,7 @@ fn router_store_consumes_fresh_claim_and_tamper() {
         &fr_o3,
         &fr_j3,
         n,
-        add(fresh_claim, 1),
+        add(fresh_claim, ONE),
         &proof2,
         &mut c2
     )
@@ -628,7 +635,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
     // aux bit tables (2^5) with claims at random points
     for _ in 0..3 {
         let bits: Vec<u8> = (0..(1usize << 5)).map(|_| (r.next() & 1) as u8).collect();
-        let tab: Vec<K> = bits.iter().map(|&b| b as u128).collect();
+        let tab: Vec<K> = bits.iter().map(|&b| from_u128(b as u128)).collect();
         let pt: Vec<K> = (0..5).map(|_| r.ek()).collect();
         let val = eval_mle(&tab, &pt);
         ctx.push_g(mpoly_aux(), bits, &pt, val);
@@ -639,7 +646,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
     let pt3: Vec<K> = (0..3).map(|_| r.ek()).collect();
     for o in 0..64usize {
         let col: Vec<u8> = incs.iter().map(|&v| ((v >> o) & 1) as u8).collect();
-        let tab: Vec<K> = col.iter().map(|&b| b as u128).collect();
+        let tab: Vec<K> = col.iter().map(|&b| from_u128(b as u128)).collect();
         let val = eval_mle(&tab, &pt3);
         let poly = mpoly::PolyId::Packed(o as u32);
         ctx.push_g(poly, col, &pt3, val);
@@ -649,7 +656,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
     let pt4: Vec<K> = (0..4).map(|_| r.ek()).collect();
     for _ in 0..2 {
         let bits: Vec<u8> = (0..(1usize << 4)).map(|_| (r.next() & 1) as u8).collect();
-        let tab: Vec<K> = bits.iter().map(|&b| b as u128).collect();
+        let tab: Vec<K> = bits.iter().map(|&b| from_u128(b as u128)).collect();
         let val = eval_mle(&tab, &pt4);
         let poly = mpoly::PolyId::Segment(SEG_TAPE);
         ctx.push_g(poly, bits, &pt4, val);
@@ -662,7 +669,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         let mut t = vec![FK::ZERO; 128];
         for (h, col) in rom.iter().enumerate() {
             for k in 0..(1usize << a5) {
-                t[h * (1usize << a5) + k] = FK(col[k]);
+                t[h * (1usize << a5) + k] = col[k].to_k().expect("packed ROM fixture");
             }
         }
         t
@@ -672,7 +679,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         let val = eval_mle(&rom[h], &rom_pt);
         let mut pt = rom_pt.clone();
         for b in 0..2 {
-            pt.push(((h >> b) & 1) as u128);
+            pt.push(from_u128(((h >> b) & 1) as u128));
         }
         ctx.record(
             mpoly::PolyId::Rom(h as u32),
@@ -688,13 +695,22 @@ fn mosaic_standalone_roundtrip_and_tamper() {
         .collect();
 
     let r_low: Vec<K> = (0..4).map(|_| r.ek()).collect();
+    let r_bit: Vec<K> = (0..6).map(|_| r.ek()).collect();
+    let mut ram_bits: Vec<u8> = words
+        .iter()
+        .flat_map(|&w| (0..64).map(move |o| ((w >> o) & 1) as u8))
+        .collect();
     let iota = eval_mle(
-        &words.iter().map(|&v| v as u128).collect::<Vec<_>>(),
-        &r_low,
+        &ram_bits
+            .iter()
+            .map(|&b| from_u128(b as u128))
+            .collect::<Vec<_>>(),
+        &[r_bit.clone(), r_low.clone()].concat(),
     );
+    ram_bits.resize(8192, 0);
     ctx.record(
         mpoly::PolyId::Ram0,
-        &r_low,
+        &[r_bit, r_low].concat(),
         iota,
         Stage::TwistRam,
         Stage::Mosaic,
@@ -705,13 +721,7 @@ fn mosaic_standalone_roundtrip_and_tamper() {
     let (cm_rom, _) = mpcs::commit::commit(&rom_concat, &rom_params);
     // RAM0 commitment comes from the twist-ram stage in the pipeline; here a
     // plain packed-words table stands in (self-consistent with its claim).
-    let ram0_tab: Vec<FK> = {
-        let mut t = vec![FK::ZERO; 64];
-        for (i, &w) in words.iter().enumerate() {
-            t[i] = FK::from_u64(w);
-        }
-        t
-    };
+    let ram0_tab: Vec<FK> = mpcs::ringswitch::pack_bits(&ram_bits);
     let ram0_params = toy_commit_params(ram0_tab.len());
     let (cm_ram0, _) = mpcs::commit::commit(&ram0_tab, &ram0_params);
     let public = MosaicPublic {
@@ -781,7 +791,7 @@ fn mpoly_aux() -> mpoly::PolyId {
 
 // ─── full pipeline in STAGE_ORDER ────────────────────────────────────────────
 
-fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
+fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, K) {
     let (ar, d, n) = (6usize, 2usize, 3usize);
     let mut regs_m0 = vec![0u64; 1usize << ar];
     regs_m0[mmem::twist::REG_SP_INDEX] = mmem::twist::REG_SP_WORD;
@@ -819,7 +829,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         let mut t = vec![FK::ZERO; 128];
         for (h, col) in rom.iter().enumerate() {
             for k in 0..(1usize << sa) {
-                t[h * (1usize << sa) + k] = FK(col[k]);
+                t[h * (1usize << sa) + k] = col[k].to_k().expect("packed ROM fixture");
             }
         }
         t
@@ -857,7 +867,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         &mut ctx,
         Stage::TwistRam,
     );
-    // RAM0 commitment = the r_o-compressed table committed inside the stage
+    // RAM0 commitment = the raw packed bit table committed inside the stage
     let ram0_tab: Vec<FK> = ram_p.ram0_table.clone().expect("ram0 table");
     assert_eq!(ram_p.ram0_cm.is_some(), true);
     let ram0_params = toy_commit_params(ram0_tab.len());
@@ -943,7 +953,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
     router_shift_verify(&mut tv, 1, &shift_p, &mut ctx).expect("v-shift");
     let wts = mmem::twist::word_weights(&fr_o2);
     let bits = ram_p.fresh.as_ref().unwrap().1.clone();
-    let fresh_claim: K = (0..64).fold(0, |acc, o| add(acc, mul(wts[o], bits[o])));
+    let fresh_claim: K = (0..64).fold(ZERO, |acc, o| add(acc, mul(wts[o], bits[o])));
     router_store_verify(&mut tv, &fr_o2, &fr_j2, n, fresh_claim, &store_p, &mut ctx)
         .expect("v-store");
     shout_stage_verify(&mut tv, sc, sa, 1, sn, &shout_p, &mut ctx).expect("v-shout");
@@ -952,7 +962,7 @@ fn run_pipeline(seed: u64) -> (Vec<[u8; 32]>, Vec<usize>, mfield::K) {
         ctx.ledger.replay_check().is_empty(),
         "ledger fully discharged"
     );
-    let final_chal = tv.challenge_field(dom::MOSAIC);
+    let final_chal = tv.challenge_field256(dom::MOSAIC);
     (digests, counts, final_chal)
 }
 

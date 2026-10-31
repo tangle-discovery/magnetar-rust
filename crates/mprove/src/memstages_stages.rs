@@ -1233,7 +1233,7 @@ fn fresh_pts_ref(pts: &Option<(Vec<K>, Vec<K>)>) -> &(Vec<K>, Vec<K>) {
 }
 
 fn compressed_iota_at(words: &[u64], r_o: &[K], r_low: &[K]) -> K {
-    let wts = twist::word_weights(r_o);
+    let wts = eq_table(&r_o[..6]);
     let tab: Vec<K> = words
         .iter()
         .map(|&v| {
@@ -1247,6 +1247,13 @@ fn compressed_iota_at(words: &[u64], r_o: &[K], r_low: &[K]) -> K {
         })
         .collect();
     eval_mle(&tab, r_low)
+}
+
+// mmem's compression point has 64 coordinates while word bits occupy only
+// the first 64 entries of that cube. Separate its known zero-extension tail
+// from the six-coordinate bit claim carried to the packed RAM0 opening.
+fn word_compression_tail(r_o: &[K]) -> K {
+    r_o[6..].iter().fold(ONE, |v, &r| mul(v, add(ONE, r)))
 }
 
 /// Tail product of the zero-tail identity: Π_{i≥w}(1 + r_i).
@@ -1398,7 +1405,10 @@ pub fn twist_mem_prove(
                 let iota = compressed_iota_at(ram_words, &r_o, &r_k[..*log_words]);
                 absorb_fld(tr, dom::TWIST, iota);
                 ram0_iota.push(iota);
-                mul(ram0_tail(&r_k, *log_words), iota)
+                mul(
+                    ram0_tail(&r_k, *log_words),
+                    mul(word_compression_tail(&r_o), iota),
+                )
             }
         };
         let inst = i1_instance(
@@ -1571,7 +1581,7 @@ pub fn twist_mem_prove(
         for (i, iota) in ram0_iota.iter().enumerate() {
             ctx.record(
                 PolyId::Ram0,
-                &[r_o.clone(), src_points[i][..log_words].to_vec()].concat(),
+                &[r_o[..6].to_vec(), src_points[i][..log_words].to_vec()].concat(),
                 *iota,
                 stage,
                 Stage::Mosaic,
@@ -1691,7 +1701,10 @@ pub fn twist_mem_verify(
                 let iota = proof.ram0_iota[iota_seen];
                 iota_seen += 1;
                 absorb_fld(tr, dom::TWIST, iota);
-                mul(ram0_tail(r_k, *log_words), iota)
+                mul(
+                    ram0_tail(r_k, *log_words),
+                    mul(word_compression_tail(&r_o), iota),
+                )
             }
         };
         let inst = crate::memwire::i1_inst_v(a, d, n, r_k, add(vsv, m0_eval));
@@ -2859,7 +2872,31 @@ pub struct MosaicStageProof {
     /// ROM openings: (statement point, value, eval-arg) per ROM column claim.
     pub eval_rom: Vec<(Vec<K>, K, LigeritoProof)>,
     /// RAM0 openings: (statement point, value, eval-arg) per Î claim.
-    pub eval_ram0: Vec<(Vec<K>, K, LigeritoProof)>,
+    pub eval_ram0: Vec<(Vec<K>, K, Ram0Opening)>,
+}
+
+/// A raw RAM0 bit claim reduced through the one shared ring-switch argument.
+#[derive(Clone)]
+pub struct Ram0Opening {
+    pub rs: RingSwitchProof,
+    pub eval: LigeritoProof,
+}
+impl Ram0Opening {
+    fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {
+        let rs = self.rs.to_bytes();
+        let mut out = Vec::new();
+        crate::wire::put_u32(&mut out, rs.len() as u32);
+        out.extend_from_slice(&rs);
+        out.extend_from_slice(&self.eval.to_bytes(params));
+        out
+    }
+    fn from_bytes(bytes: &[u8], params: &LigeritoParams) -> Option<Self> {
+        let mut r = crate::wire::SectionReader::new(bytes);
+        let len = r.u32().ok()? as usize;
+        let rs = RingSwitchProof::from_bytes(r.take(len).ok()?)?;
+        let eval = LigeritoProof::from_bytes(&r.buf[r.pos..], params)?;
+        Some(Self { rs, eval })
+    }
 }
 
 /// Verifier-side public inputs: preprocess commitments + params.
@@ -2972,13 +3009,14 @@ pub fn mosaic_stage_prove(
         .collect::<Vec<_>>();
     let mut eval_ram0 = Vec::new();
     for (_, point, value) in &ram0_claims {
-        let pt = pad_point(point, public.ram0_log_len);
+        let pt = pad_point(point, public.ram0_log_len + 7);
         absorb_flds(tr, dom::RAM0, &pt);
         absorb_fld(tr, dom::RAM0, *value);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
+        let bits = mpcs::ringswitch::unpack_bits(&tables.ram0);
+        let (rs, eval_point, eval_value) = prove_ringswitch_with_eval(tr, &bits, &pt, *value);
         let mut p = LigeritoProver::new(public.ram0_params.clone(), tables.ram0.clone());
-        let pf = p.open(tr, &pt_k, *value);
-        eval_ram0.push((pt, *value, pf));
+        let eval = p.open(tr, &eval_point, eval_value);
+        eval_ram0.push((pt, *value, Ram0Opening { rs, eval }));
     }
 
     let comp_points: Vec<Vec<K>> = components.iter().map(|c| c.point.clone()).collect();
@@ -3078,14 +3116,22 @@ pub fn mosaic_stage_verify(
         return Err("RAM0 opening count".into());
     }
     for ((_, point, value), (pt, v, pf)) in ram0_claims.iter().zip(proof.eval_ram0.iter()) {
-        let want_pt = pad_point(point, public.ram0_log_len);
+        let want_pt = pad_point(point, public.ram0_log_len + 7);
         if *pt != want_pt || *v != *value {
             return Err("RAM0 statement mismatch".into());
         }
         absorb_flds(tr, dom::RAM0, pt);
         absorb_fld(tr, dom::RAM0, *v);
-        let pt_k: Vec<F256> = pt.iter().map(|&x| x).collect();
-        if !eval_verify(&public.ram0_params, &public.cm_ram0, &pt_k, *v, pf, tr) {
+        let (eval_point, eval_value) =
+            check_ringswitch(tr, pt, *v, &pf.rs).map_err(|e| format!("RAM0 ring switch: {e}"))?;
+        if !eval_verify(
+            &public.ram0_params,
+            &public.cm_ram0,
+            &eval_point,
+            eval_value,
+            &pf.eval,
+            tr,
+        ) {
             return Err("RAM0 opening rejected".into());
         }
     }
@@ -3360,149 +3406,63 @@ fn flip_f256_limb(x: &mut F256, limb: usize) {
     }
 }
 
+fn rs_fields_mut<'a>(p: &'a mut RingSwitchProof, out: &mut Vec<&'a mut F256>) {
+    out.extend(p.s.iter_mut());
+    for round in &mut p.rounds {
+        out.extend(round.iter_mut());
+    }
+    out.push(&mut p.final_value);
+}
+fn lig_fields_mut<'a>(p: &'a mut LigeritoProof, out: &mut Vec<&'a mut F256>) {
+    for round in &mut p.rounds {
+        out.extend(round.iter_mut());
+    }
+    out.push(&mut p.w);
+}
 impl MosaicStageProof {
+    fn fields_mut(&mut self) -> Vec<&mut F256> {
+        let mut out = Vec::new();
+        for point in &mut self.comp_points {
+            out.extend(point.iter_mut());
+        }
+        out.extend(self.comp_values.iter_mut());
+        for round in &mut self.batch.round_msgs {
+            out.extend(round.iter_mut());
+        }
+        out.extend(self.batch.r_G.iter_mut());
+        out.push(&mut self.batch.v_G);
+        rs_fields_mut(&mut self.rs, &mut out);
+        lig_fields_mut(&mut self.eval_g, &mut out);
+        for (point, value, opening) in &mut self.eval_rom {
+            out.extend(point.iter_mut());
+            out.push(value);
+            lig_fields_mut(opening, &mut out);
+        }
+        for (point, value, opening) in &mut self.eval_ram0 {
+            out.extend(point.iter_mut());
+            out.push(value);
+            rs_fields_mut(&mut opening.rs, &mut out);
+            lig_fields_mut(&mut opening.eval, &mut out);
+        }
+        out
+    }
     pub fn messages(&self) -> Vec<K> {
-        let mut v = Vec::new();
-        for p in &self.comp_points {
-            v.extend(p.clone());
-        }
-        v.extend(self.comp_values.clone());
-        for m in &self.batch.round_msgs {
-            v.extend(m.iter().flat_map(|&x| f256_words(x)));
-        }
-        v.extend(f256_words(self.batch.v_G));
-        v.extend(self.rs.s.iter().flat_map(|&x| f256_words(x)));
-        for r in &self.rs.rounds {
-            v.extend(r.iter().flat_map(|&x| f256_words(x)));
-        }
-        v.extend(f256_words(self.rs.final_value));
-        v.extend(
-            self.eval_g
-                .rounds
-                .iter()
-                .flat_map(|r| r.iter().flat_map(|&x| f256_words(x))),
-        );
-        v.extend(f256_words(self.eval_g.w));
-        for (pt, val, _) in &self.eval_rom {
-            v.extend(pt.clone());
-            v.push(*val);
-        }
-        for (pt, val, _) in &self.eval_ram0 {
-            v.extend(pt.clone());
-            v.push(*val);
-        }
-        v
+        let mut copy = self.clone();
+        copy.fields_mut()
+            .into_iter()
+            .flat_map(|v| f256_words(*v))
+            .collect()
     }
     pub fn n_messages(&self) -> usize {
         self.messages().len()
     }
     pub fn flip_message(&mut self, i: usize) -> bool {
-        // Segment layout: header fields, then per-opening (point..., value).
-        let mut segs: Vec<(usize, usize)> = Vec::new(); // (pt len, 1 value) pairs
-        for p in &self.comp_points {
-            segs.push((p.len(), 0));
-        }
-        segs.push((0, 1)); // comp_values block start marker
-        let mut count = 0usize;
-        // comp_points then comp_values
-        for p in &self.comp_points {
-            count += p.len();
-        }
-        count += self.comp_values.len();
-        count += (self.batch.round_msgs.len() * 3 + 1) * 2;
-        count += (self.rs.s.len() + self.rs.rounds.len() * 3 + 1) * 2;
-        count += (self.eval_g.rounds.len() * 3 + 1) * 2;
-        let mut open_offs: Vec<usize> = Vec::new();
-        for (pt, _, _) in self.eval_rom.iter().chain(self.eval_ram0.iter()) {
-            open_offs.push(count);
-            count += pt.len() + 1;
-        }
-        if i >= count {
+        let mut fields = self.fields_mut();
+        if i / 2 >= fields.len() {
             return false;
         }
-        let mut idx = i;
-        for (p_i, p) in self.comp_points.iter_mut().enumerate() {
-            let _ = p_i;
-            if idx < p.len() {
-                p[idx] = add(p[idx], ONE);
-                return true;
-            }
-            idx -= p.len();
-        }
-        if idx < self.comp_values.len() {
-            let c = &mut self.comp_values[idx];
-            *c = add(*c, ONE);
-            return true;
-        }
-        idx -= self.comp_values.len();
-        {
-            let n = (self.batch.round_msgs.len() * 3 + 1) * 2;
-            if idx < n {
-                if idx / 2 == self.batch.round_msgs.len() * 3 {
-                    flip_f256_limb(&mut self.batch.v_G, idx);
-                } else {
-                    let flat = idx / 2;
-                    flip_f256_limb(&mut self.batch.round_msgs[flat / 3][flat % 3], idx);
-                }
-                return true;
-            }
-            idx -= n;
-        }
-        {
-            let base = self.rs.s.len() * 2;
-            let nrs = base + (self.rs.rounds.len() * 3 + 1) * 2;
-            if idx < nrs {
-                if idx < base {
-                    flip_f256_limb(&mut self.rs.s[idx / 2], idx);
-                } else {
-                    let j = idx - base;
-                    if j / 2 == self.rs.rounds.len() * 3 {
-                        flip_f256_limb(&mut self.rs.final_value, idx);
-                    } else {
-                        let flat = j / 2;
-                        flip_f256_limb(&mut self.rs.rounds[flat / 3][flat % 3], idx);
-                    }
-                }
-                return true;
-            }
-            idx -= nrs;
-        }
-        {
-            let neg = (self.eval_g.rounds.len() * 3 + 1) * 2;
-            if idx < neg {
-                if idx / 2 == self.eval_g.rounds.len() * 3 {
-                    flip_f256_limb(&mut self.eval_g.w, idx);
-                } else {
-                    let flat = idx / 2;
-                    flip_f256_limb(&mut self.eval_g.rounds[flat / 3][flat % 3], idx);
-                }
-                return true;
-            }
-            idx -= neg;
-        }
-        for (k, off) in open_offs.iter().enumerate() {
-            let _ = off;
-            let total_open = self.eval_rom.len() + self.eval_ram0.len();
-            let _ = total_open;
-            let rom_len = self.eval_rom.len();
-            let (pt, val) = if k < rom_len {
-                let (pt, val, _) = &mut self.eval_rom[k];
-                (pt, val)
-            } else {
-                let (pt, val, _) = &mut self.eval_ram0[k - rom_len];
-                (pt, val)
-            };
-            if idx < pt.len() {
-                pt[idx] = add(pt[idx], ONE);
-                return true;
-            }
-            if idx == pt.len() {
-                *val = add(*val, ONE);
-                return true;
-            }
-            idx -= pt.len() + 1;
-        }
-        false
+        flip_f256_limb(fields[i / 2], i % 2);
+        true
     }
 }
 
@@ -4057,7 +4017,7 @@ pub fn mosaic_from_bytes(
         let v = r.field256()?;
         let pl = r.u32()? as usize;
         let pb = r.take(pl)?;
-        let pf = LigeritoProof::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;
+        let pf = Ram0Opening::from_bytes(pb, ram0_params).ok_or(WireError::BadLength)?;
         eval_ram0.push((pt, v, pf));
     }
     if !r.done() {
