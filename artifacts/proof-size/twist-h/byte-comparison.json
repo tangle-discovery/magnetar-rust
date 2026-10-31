@@ -1,0 +1,894 @@
+{
+  "before": {
+    "proof_bytes": 462812,
+    "sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223",
+    "version": 1,
+    "log_t": 7,
+    "retired": 108,
+    "outer_framing_bytes": 56,
+    "sections": {
+      "virtual-spartan": {
+        "payload_bytes": 8356,
+        "sha256": "3e4c023e6c274c0cf4d045fdd458c2b219b090ed26ddd95fd3b9dda64b0f8e43"
+      },
+      "twist-registers": {
+        "payload_bytes": 48876,
+        "sha256": "4c1f49662f481f1e30574adc25ed916302e16638c2f69d72836b0ff8a190aed0",
+        "codec": {
+          "payload_bytes": 48876,
+          "field_elements": 1482,
+          "field_codec_bytes": 47424,
+          "framing_bytes": 1452,
+          "nonzero_high_limbs": 0,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 0
+            },
+            "prior": {
+              "fields": 3,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rounds": {
+              "fields": 118,
+              "nonzero_high_limbs": 0
+            },
+            "i2/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rho": {
+              "fields": 26,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rounds": {
+              "fields": 59,
+              "nonzero_high_limbs": 0
+            },
+            "i3/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rho": {
+              "fields": 13,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 0
+            },
+            "i1/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rho": {
+              "fields": 39,
+              "nonzero_high_limbs": 0
+            },
+            "ram0_iota": {
+              "fields": 0,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 256,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r": {
+              "fields": 18,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r_prime": {
+              "fields": 18,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/big_c": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rounds": {
+              "fields": 210,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rho": {
+              "fields": 42,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rounds": {
+              "fields": 162,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rho": {
+              "fields": 60,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/gamma": {
+              "fields": 18,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/bits": {
+              "fields": 18,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rounds": {
+              "fields": 138,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/claims": {
+              "fields": 9,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rho": {
+              "fields": 39,
+              "nonzero_high_limbs": 0
+            }
+          }
+        }
+      },
+      "twist-ram": {
+        "payload_bytes": 74836,
+        "sha256": "ae1f9322d020cf094ec26b3e1989d82b9e7a6641b3afc998b871feb3697b6a4f",
+        "codec": {
+          "payload_bytes": 74836,
+          "field_elements": 2280,
+          "field_codec_bytes": 72960,
+          "framing_bytes": 1876,
+          "nonzero_high_limbs": 0,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 0
+            },
+            "prior": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 0
+            },
+            "i2/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rho": {
+              "fields": 34,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 0
+            },
+            "i3/claims": {
+              "fields": 5,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rho": {
+              "fields": 34,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rounds": {
+              "fields": 354,
+              "nonzero_high_limbs": 0
+            },
+            "i1/claims": {
+              "fields": 10,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rho": {
+              "fields": 68,
+              "nonzero_high_limbs": 0
+            },
+            "ram0_iota": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 192,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/q": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/value": {
+              "fields": 1,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/bits": {
+              "fields": 64,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r": {
+              "fields": 54,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r_prime": {
+              "fields": 54,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/big_c": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rounds": {
+              "fields": 210,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rho": {
+              "fields": 42,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rounds": {
+              "fields": 234,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rho": {
+              "fields": 96,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/gamma": {
+              "fields": 54,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/bits": {
+              "fields": 54,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rounds": {
+              "fields": 232,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/claims": {
+              "fields": 8,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rho": {
+              "fields": 68,
+              "nonzero_high_limbs": 0
+            }
+          }
+        }
+      },
+      "tape": {
+        "payload_bytes": 24856,
+        "sha256": "4434e0ceee7928240f4768dada416b5532a21a6266cc3d798c6186d54004a404"
+      },
+      "scan": {
+        "payload_bytes": 22500,
+        "sha256": "8b5fa9115a43ed088caf622f821f6aecefd228ac8e2e619be586a8f662e8e6ea",
+        "codec": {
+          "payload_bytes": 22500,
+          "field_elements": 684,
+          "field_codec_bytes": 21888,
+          "framing_bytes": 612,
+          "nonzero_high_limbs": 0,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 0
+            },
+            "prior": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rounds": {
+              "fields": 31,
+              "nonzero_high_limbs": 0
+            },
+            "i2/claims": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rho": {
+              "fields": 8,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rounds": {
+              "fields": 31,
+              "nonzero_high_limbs": 0
+            },
+            "i3/claims": {
+              "fields": 3,
+              "nonzero_high_limbs": 0
+            },
+            "i3/rho": {
+              "fields": 8,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rounds": {
+              "fields": 62,
+              "nonzero_high_limbs": 0
+            },
+            "i1/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "i1/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 0
+            },
+            "ram0_iota": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 192,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/q": {
+              "fields": 6,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/value": {
+              "fields": 1,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/bits": {
+              "fields": 64,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r_prime": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/big_c": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rounds": {
+              "fields": 70,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/rho": {
+              "fields": 14,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rounds": {
+              "fields": 46,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/claims": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "nonempty/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/gamma": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/bits": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rounds": {
+              "fields": 48,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 0
+            }
+          }
+        }
+      },
+      "state": {
+        "payload_bytes": 2260,
+        "sha256": "a706464be50546adfb3dd7dffee5a3892fb9f75a9bb9fba5dfbb501d4c93de9d"
+      },
+      "router-shift": {
+        "payload_bytes": 5388,
+        "sha256": "f8d3d5c4ec391d0820046d1251aaef9daa81f0552282c846130e8d5677479b44"
+      },
+      "router-store": {
+        "payload_bytes": 4312,
+        "sha256": "6f775113c1b14ff99e797de0b073407c2136f10869011a53da9d59477dfbb000"
+      },
+      "shout": {
+        "payload_bytes": 9796,
+        "sha256": "667dc891e93976f0e8a322da4ddf1dd3bc1fa309f75148c2a21583826c69c981"
+      },
+      "mosaic-rom-ram0": {
+        "payload_bytes": 261576,
+        "sha256": "f3b51641a3901025cbc37a22de7dce6b80f3bf68fa0b307d4b46ab839b6c1f7c"
+      }
+    }
+  },
+  "after": {
+    "proof_bytes": 462812,
+    "sha256": "457f2826ceb21686e4e710a82d543a51eff08ca872d3e879ffe559c9ad29bfa0",
+    "version": 1,
+    "log_t": 7,
+    "retired": 108,
+    "outer_framing_bytes": 56,
+    "sections": {
+      "virtual-spartan": {
+        "payload_bytes": 8356,
+        "sha256": "3e4c023e6c274c0cf4d045fdd458c2b219b090ed26ddd95fd3b9dda64b0f8e43"
+      },
+      "twist-registers": {
+        "payload_bytes": 48876,
+        "sha256": "f41ce8f3b2b6bd7f33196926d5d3327760f0b8d2be64cc74847174d527b8f667",
+        "codec": {
+          "payload_bytes": 48876,
+          "field_elements": 1482,
+          "field_codec_bytes": 47424,
+          "framing_bytes": 1452,
+          "nonzero_high_limbs": 1192,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 7
+            },
+            "prior": {
+              "fields": 3,
+              "nonzero_high_limbs": 3
+            },
+            "i2/rounds": {
+              "fields": 118,
+              "nonzero_high_limbs": 102
+            },
+            "i2/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "i2/rho": {
+              "fields": 26,
+              "nonzero_high_limbs": 26
+            },
+            "i3/rounds": {
+              "fields": 59,
+              "nonzero_high_limbs": 53
+            },
+            "i3/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 4
+            },
+            "i3/rho": {
+              "fields": 13,
+              "nonzero_high_limbs": 13
+            },
+            "i1/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 159
+            },
+            "i1/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 12
+            },
+            "i1/rho": {
+              "fields": 39,
+              "nonzero_high_limbs": 39
+            },
+            "ram0_iota": {
+              "fields": 0,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 256,
+              "nonzero_high_limbs": 24
+            },
+            "onehot/r": {
+              "fields": 18,
+              "nonzero_high_limbs": 18
+            },
+            "onehot/r_prime": {
+              "fields": 18,
+              "nonzero_high_limbs": 18
+            },
+            "onehot/big_c": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "onehot/rounds": {
+              "fields": 210,
+              "nonzero_high_limbs": 204
+            },
+            "onehot/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 12
+            },
+            "onehot/rho": {
+              "fields": 42,
+              "nonzero_high_limbs": 42
+            },
+            "nonempty/rounds": {
+              "fields": 162,
+              "nonzero_high_limbs": 155
+            },
+            "nonempty/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "nonempty/rho": {
+              "fields": 60,
+              "nonzero_high_limbs": 60
+            },
+            "bitbind/gamma": {
+              "fields": 18,
+              "nonzero_high_limbs": 18
+            },
+            "bitbind/bits": {
+              "fields": 18,
+              "nonzero_high_limbs": 13
+            },
+            "bitbind/rounds": {
+              "fields": 138,
+              "nonzero_high_limbs": 138
+            },
+            "bitbind/claims": {
+              "fields": 9,
+              "nonzero_high_limbs": 9
+            },
+            "bitbind/rho": {
+              "fields": 39,
+              "nonzero_high_limbs": 39
+            }
+          }
+        }
+      },
+      "twist-ram": {
+        "payload_bytes": 74836,
+        "sha256": "38c669e15583b674f5a9fdc21f949307731e6e4bdd879b97daba66385d2abace",
+        "codec": {
+          "payload_bytes": 74836,
+          "field_elements": 2280,
+          "field_codec_bytes": 72960,
+          "framing_bytes": 1876,
+          "nonzero_high_limbs": 944,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 7
+            },
+            "prior": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "i2/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 0
+            },
+            "i2/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 3
+            },
+            "i2/rho": {
+              "fields": 34,
+              "nonzero_high_limbs": 34
+            },
+            "i3/rounds": {
+              "fields": 177,
+              "nonzero_high_limbs": 0
+            },
+            "i3/claims": {
+              "fields": 5,
+              "nonzero_high_limbs": 3
+            },
+            "i3/rho": {
+              "fields": 34,
+              "nonzero_high_limbs": 34
+            },
+            "i1/rounds": {
+              "fields": 354,
+              "nonzero_high_limbs": 0
+            },
+            "i1/claims": {
+              "fields": 10,
+              "nonzero_high_limbs": 8
+            },
+            "i1/rho": {
+              "fields": 68,
+              "nonzero_high_limbs": 68
+            },
+            "ram0_iota": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 192,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/q": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "fresh/r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 7
+            },
+            "fresh/value": {
+              "fields": 1,
+              "nonzero_high_limbs": 0
+            },
+            "fresh/bits": {
+              "fields": 64,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/r": {
+              "fields": 54,
+              "nonzero_high_limbs": 54
+            },
+            "onehot/r_prime": {
+              "fields": 54,
+              "nonzero_high_limbs": 54
+            },
+            "onehot/big_c": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "onehot/rounds": {
+              "fields": 210,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/claims": {
+              "fields": 12,
+              "nonzero_high_limbs": 12
+            },
+            "onehot/rho": {
+              "fields": 42,
+              "nonzero_high_limbs": 42
+            },
+            "nonempty/rounds": {
+              "fields": 234,
+              "nonzero_high_limbs": 180
+            },
+            "nonempty/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "nonempty/rho": {
+              "fields": 96,
+              "nonzero_high_limbs": 96
+            },
+            "bitbind/gamma": {
+              "fields": 54,
+              "nonzero_high_limbs": 54
+            },
+            "bitbind/bits": {
+              "fields": 54,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rounds": {
+              "fields": 232,
+              "nonzero_high_limbs": 188
+            },
+            "bitbind/claims": {
+              "fields": 8,
+              "nonzero_high_limbs": 8
+            },
+            "bitbind/rho": {
+              "fields": 68,
+              "nonzero_high_limbs": 68
+            }
+          }
+        }
+      },
+      "tape": {
+        "payload_bytes": 24856,
+        "sha256": "406356bd3168371d0e15ba94589e111a16eeb5743c28332830485abc96e3ff88"
+      },
+      "scan": {
+        "payload_bytes": 22500,
+        "sha256": "0fb53489c280845ebf52cec4339dce718c0be3e578f6702b71c7ef1e61114e7b",
+        "codec": {
+          "payload_bytes": 22500,
+          "field_elements": 684,
+          "field_codec_bytes": 21888,
+          "framing_bytes": 612,
+          "nonzero_high_limbs": 278,
+          "groups": {
+            "q": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 7
+            },
+            "prior": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "i2/rounds": {
+              "fields": 31,
+              "nonzero_high_limbs": 18
+            },
+            "i2/claims": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "i2/rho": {
+              "fields": 8,
+              "nonzero_high_limbs": 8
+            },
+            "i3/rounds": {
+              "fields": 31,
+              "nonzero_high_limbs": 22
+            },
+            "i3/claims": {
+              "fields": 3,
+              "nonzero_high_limbs": 3
+            },
+            "i3/rho": {
+              "fields": 8,
+              "nonzero_high_limbs": 8
+            },
+            "i1/rounds": {
+              "fields": 62,
+              "nonzero_high_limbs": 38
+            },
+            "i1/claims": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "i1/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 16
+            },
+            "ram0_iota": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "incw_bits": {
+              "fields": 192,
+              "nonzero_high_limbs": 3
+            },
+            "fresh/q": {
+              "fields": 6,
+              "nonzero_high_limbs": 6
+            },
+            "fresh/r_j": {
+              "fields": 7,
+              "nonzero_high_limbs": 7
+            },
+            "fresh/value": {
+              "fields": 1,
+              "nonzero_high_limbs": 1
+            },
+            "fresh/bits": {
+              "fields": 64,
+              "nonzero_high_limbs": 1
+            },
+            "onehot/r": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "onehot/r_prime": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "onehot/big_c": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "onehot/rounds": {
+              "fields": 70,
+              "nonzero_high_limbs": 0
+            },
+            "onehot/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 4
+            },
+            "onehot/rho": {
+              "fields": 14,
+              "nonzero_high_limbs": 14
+            },
+            "nonempty/rounds": {
+              "fields": 46,
+              "nonzero_high_limbs": 28
+            },
+            "nonempty/claims": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "nonempty/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 16
+            },
+            "bitbind/gamma": {
+              "fields": 2,
+              "nonzero_high_limbs": 2
+            },
+            "bitbind/bits": {
+              "fields": 2,
+              "nonzero_high_limbs": 0
+            },
+            "bitbind/rounds": {
+              "fields": 48,
+              "nonzero_high_limbs": 32
+            },
+            "bitbind/claims": {
+              "fields": 4,
+              "nonzero_high_limbs": 4
+            },
+            "bitbind/rho": {
+              "fields": 16,
+              "nonzero_high_limbs": 16
+            }
+          }
+        }
+      },
+      "state": {
+        "payload_bytes": 2260,
+        "sha256": "58b472087da1b643fec77fb911756a0beb4634dce5b699003899ae653e718957"
+      },
+      "router-shift": {
+        "payload_bytes": 5388,
+        "sha256": "b53022ebae74c2a97b65582daa13075edc0d2b5333b38ea4ea269578c4350b07"
+      },
+      "router-store": {
+        "payload_bytes": 4312,
+        "sha256": "249b3313fa141c5a083f5ffb70cdcafa5d47a2711daf1c62ac2ffd66dd11dd44"
+      },
+      "shout": {
+        "payload_bytes": 9796,
+        "sha256": "35c5bb6de607605385ef402be9e6d08dc28217e1b902d33506f0fc7b7a9ab888"
+      },
+      "mosaic-rom-ram0": {
+        "payload_bytes": 261576,
+        "sha256": "7232e327098b5c4c1afbcce250185c3e18d5d3a1de7fdcce8eb4980d3351cfa7"
+      }
+    }
+  },
+  "whole_proof_delta_bytes": 0,
+  "scope": "native serialization accounting; security and size eligibility remain open"
+}

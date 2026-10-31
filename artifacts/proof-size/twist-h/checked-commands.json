@@ -1,0 +1,109 @@
+{
+  "commands": [
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "bash",
+      "-c",
+      "GUEST_ELF=$PWD/guests/fibonacci.elf bash scripts/selfcheck.sh"
+    ],
+    [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "twist256::tests"
+    ],
+    [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "c3::tests"
+    ],
+    [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "pcs::tests::prepared_pcs_"
+    ],
+    [
+      "python3",
+      "artifacts/proof-size/twist-h/reconstruct_validation.py",
+      "--repo",
+      ".",
+      "--out",
+      "../twist-validation-replay"
+    ],
+    [
+      "python3",
+      "artifacts/proof-size/twist-h/native_receipt.py",
+      "--repo",
+      "../twist-validation",
+      "--out",
+      "artifacts/proof-size/twist-h/after/native"
+    ],
+    [
+      "python3",
+      "artifacts/proof-size/twist-h/native_controls.py",
+      "--repo",
+      "../twist-validation",
+      "--native-dir",
+      "artifacts/proof-size/twist-h/after/native",
+      "--out",
+      "artifacts/proof-size/twist-h/after/controls"
+    ],
+    [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--seed",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--out",
+      "../repo/artifacts/proof-size/twist-h/current-binding"
+    ],
+    [
+      "python3",
+      "artifacts/proof-size/twist-h/proof_anatomy.py",
+      "--before",
+      "artifacts/proof-size/twist-h/before/native/proof.bin",
+      "--after",
+      "artifacts/proof-size/twist-h/after/native/proof.bin",
+      "--out",
+      "artifacts/proof-size/twist-h/byte-comparison.json"
+    ]
+  ],
+  "source_base": "1333707c60f2945f98d866f9796f44e921814423",
+  "recovery_commit": "5e66012d2619c9645631655598a7379e708ffcdb",
+  "validation_manifest": "validation-source.json",
+  "environment": "PATH=/nix/profile/bin:$PATH; RUSTC_WRAPPER unset; run build/test commands in the applicable repo cwd to consume .cargo/config.toml",
+  "target_note": "Validation uses a target symlink to ../repo/target. Rebuild from the reconstructed source view before native gates; worker branch C3 remains unchanged.",
+  "results": {
+    "base_selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "validation_selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "twist_tests": 4,
+    "c3_tests": 25,
+    "packedG_tests": 3,
+    "native_twist_rejected": 27,
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "reconstructed_source": "TWIST_H_VALIDATION_SOURCE_MATCH"
+  },
+  "scope": "Correctness checks, no complete soundness certification or eligible size win"
+}
