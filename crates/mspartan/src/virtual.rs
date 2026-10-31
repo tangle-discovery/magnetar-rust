@@ -119,6 +119,83 @@ impl<'a> Eng<'a> {
     }
 }
 
+// Distinct existing BIN/FLD domains label the two messages even in instance
+// rounds where there is only one VS_RINST draw. Both frames precede that draw.
+fn absorb_outer_pair<S: ChallengeSource>(
+    ts: &mut S,
+    s: usize,
+    log_m: usize,
+    round: usize,
+    bin: &[F256],
+    fld: &[F256],
+) {
+    for (dom, coeffs) in [(dom::VS_RROW_BIN, bin), (dom::VS_RROW_FLD, fld)] {
+        msumcheck::absorb_frame(
+            &mut ScBridge { inner: ts },
+            dom,
+            b"virtual-spartan-outer-round-v1",
+            &[s as u64, log_m as u64, 3],
+            round as u64,
+            coeffs,
+        );
+    }
+}
+
+fn absorb_outer_terminal<S: ChallengeSource>(
+    ts: &mut S,
+    s: usize,
+    log_m: usize,
+    v: &[[F256; 3]; 2],
+) {
+    let values: Vec<F256> = v.iter().flatten().copied().collect();
+    msumcheck::absorb_frame(
+        &mut ScBridge { inner: ts },
+        dom::VS_ALPHA,
+        b"virtual-spartan-outer-terminal-v1",
+        &[s as u64, log_m as u64],
+        (s + log_m) as u64,
+        &values,
+    );
+}
+
+fn absorb_inner_terminal<S: ChallengeSource>(
+    ts: &mut S,
+    s: usize,
+    log_m: usize,
+    layout: &SegmentLayout,
+    v_w: F256,
+    v_seg: &[F256],
+) {
+    let mut shape = vec![s as u64, log_m as u64, layout.segments.len() as u64];
+    for seg in &layout.segments {
+        let (tag, index) = match seg.id {
+            crate::PolyId::Segment(i) => (0, i),
+            crate::PolyId::Aux(i) => (1, i),
+            crate::PolyId::MosaicG(i) => (2, i),
+            crate::PolyId::Rom(i) => (3, i),
+            crate::PolyId::Ram0 => (4, 0),
+            crate::PolyId::Packed(i) => (5, i),
+        };
+        shape.extend_from_slice(&[
+            tag,
+            index as u64,
+            seg.log_len as u64,
+            seg.suffix,
+            seg.padding as u64,
+        ]);
+    }
+    let mut values = vec![v_w];
+    values.extend_from_slice(v_seg);
+    msumcheck::absorb_frame(
+        &mut ScBridge { inner: ts },
+        dom::VS_INNER,
+        b"virtual-spartan-inner-terminal-v1",
+        &shape,
+        log_m as u64,
+        &values,
+    );
+}
+
 pub fn virtual_spartan_prove<S: ChallengeSource>(
     dual: &DualRelations,
     layout: &SegmentLayout,
@@ -211,6 +288,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         };
         outer[0].push(p0.clone());
         outer[1].push(p1.clone());
+        // Bind BOTH relations before ANY shared or separate round draw.
+        absorb_outer_pair(ts, s, log_m, i, &p0, &p1);
         if i < s {
             // Instance-coordinate rounds share ONE challenge.
             let r = ts.challenge_field256(dom::VS_RINST);
@@ -232,6 +311,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let f0 = engines[0].finish();
     let f1 = engines[1].finish();
     let v = [[f0[0], f0[1], f0[2]], [f1[0], f1[1], f1[2]]];
+    absorb_outer_terminal(ts, s, log_m, &v);
     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
     let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
@@ -323,8 +403,16 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     debug_assert_eq!(eng.total(), vstar);
     let mut inner = Vec::with_capacity(log_m);
     let mut ry: Vec<F256> = Vec::with_capacity(log_m);
-    for _ in 0..log_m {
+    for round in 0..log_m {
         inner.push(eng.round_polynomial());
+        msumcheck::absorb_round(
+            &mut ScBridge { inner: ts },
+            dom::VS_INNER,
+            log_m,
+            round,
+            2,
+            inner.last().unwrap(),
+        );
         let r = ts.challenge_field256(dom::VS_INNER);
         eng.bind(r);
         ry.push(r);
@@ -372,6 +460,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
         });
     }
     crate::vs_tmark("vs:segs");
+    absorb_inner_terminal(ts, s, log_m, layout, v_w, &v_seg);
     Ok(VirtualProof {
         outer,
         v,
@@ -426,6 +515,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     for i in 0..n {
         sv[0].verify_sum(&proof.outer[0][i], 3)?;
         sv[1].verify_sum(&proof.outer[1][i], 3)?;
+        absorb_outer_pair(ts, s, log_m, i, &proof.outer[0][i], &proof.outer[1][i]);
         if i < s {
             let r = ts.challenge_field256(dom::VS_RINST);
             sv[0].fold(&proof.outer[0][i], r);
@@ -450,6 +540,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             return Err(SpartanError::OuterTerminalMismatch);
         }
     }
+    absorb_outer_terminal(ts, s, log_m, &proof.v);
     // Step 3: alpha coefficients and v*.
     let mut alpha = [[F256::ZERO; 3]; 2];
     for t in 0..2 {
@@ -524,6 +615,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             value: proof.v_seg[i],
         });
     }
+    absorb_inner_terminal(ts, s, log_m, layout, proof.v_w, &proof.v_seg);
     Ok(claims)
 }
 
@@ -688,6 +780,10 @@ mod tests {
             log: Vec<F256>,
         }
         impl<S: ChallengeSource> ChallengeSource for Rec<S> {
+            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+                self.inner.absorb_bytes(dom, bytes)
+            }
+
             fn challenge_field(&mut self, dom: u32) -> F {
                 self.inner.challenge_field(dom)
             }

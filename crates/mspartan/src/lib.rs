@@ -49,12 +49,18 @@ pub use msumcheck::engine_threads;
 /// used by all reductions here; `challenge_field` is the legacy K view (for
 /// transcript-backed sources: the low half of the SAME digest).
 pub trait ChallengeSource {
+    /// Required message absorption; production adapters must forward to Transcript.
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]);
     fn challenge_field(&mut self, dom: u32) -> K;
     fn challenge_field256(&mut self, dom: u32) -> F256;
 }
 
 /// mhash transcripts are challenge sources.
 impl ChallengeSource for mhash::Transcript {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        mhash::Transcript::absorb_bytes(self, dom, bytes)
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
     }
@@ -187,6 +193,10 @@ pub(crate) struct ScBridge<'a, S: ?Sized> {
 }
 
 impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        self.inner.absorb_bytes(dom, bytes)
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.inner.challenge_field(dom)
     }
@@ -243,6 +253,11 @@ impl XorShift {
 
 #[cfg(test)]
 impl ChallengeSource for XorShift {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+        let _ = (dom, bytes);
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         self.ctr = self.ctr.wrapping_add(1);
         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);

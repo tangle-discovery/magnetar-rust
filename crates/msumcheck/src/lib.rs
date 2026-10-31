@@ -29,6 +29,8 @@ use parallel::{par_bind_chunks, par_fill};
 /// K view kept for old callers (for transcript-backed sources it is the low
 /// half of the SAME digest).
 pub trait ChallengeSource {
+    /// Required message absorption; production adapters must forward to Transcript.
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]);
     fn challenge_field(&mut self, dom: u32) -> K;
     fn challenge_field256(&mut self, dom: u32) -> F256;
 }
@@ -37,6 +39,10 @@ pub trait ChallengeSource {
 /// MAGNETAR-CHAL digest (lo = legacy K), so `challenge_field256(dom).lo ==
 /// challenge_field(dom)` per draw.
 impl ChallengeSource for mhash::Transcript {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        mhash::Transcript::absorb_bytes(self, dom, bytes)
+    }
+
     fn challenge_field(&mut self, dom: u32) -> K {
         mhash::Transcript::challenge_field(self, dom)
     }
@@ -44,6 +50,55 @@ impl ChallengeSource for mhash::Transcript {
     fn challenge_field256(&mut self, dom: u32) -> F256 {
         mhash::Transcript::challenge_field256(self, dom)
     }
+}
+
+/// Canonical message framing shared by sumcheck and Spartan. The existing
+/// mhash Transcript remains the only cryptographic state machine. Every length
+/// and shape word is u64 LE; domains are u32 LE inside this frame (the outer
+/// Transcript framing is unchanged). F256 bytes are canonical lo||hi, 32 bytes.
+pub fn absorb_frame<S: ChallengeSource + ?Sized>(
+    ts: &mut S,
+    dom: u32,
+    context: &[u8],
+    shape: &[u64],
+    round: u64,
+    values: &[F256],
+) {
+    let mut frame = Vec::new();
+    frame.extend_from_slice(b"MAGNETAR-FS-FRAME-V1");
+    frame.extend_from_slice(&dom.to_le_bytes());
+    frame.extend_from_slice(&(context.len() as u64).to_le_bytes());
+    frame.extend_from_slice(context);
+    frame.extend_from_slice(&(shape.len() as u64).to_le_bytes());
+    for &word in shape {
+        frame.extend_from_slice(&word.to_le_bytes());
+    }
+    frame.extend_from_slice(&round.to_le_bytes());
+    frame.extend_from_slice(&(values.len() as u64).to_le_bytes());
+    for &value in values {
+        frame.extend_from_slice(&value.canonical_bytes());
+    }
+    ts.absorb_bytes(dom, &frame);
+}
+
+/// Bind the complete polynomial before drawing its round challenge. A compact
+/// scheduled round uses its actual degree, exactly as verify_sched does.
+pub fn absorb_round<S: ChallengeSource + ?Sized>(
+    ts: &mut S,
+    dom: u32,
+    num_rounds: usize,
+    round: usize,
+    max_deg: usize,
+    coeffs: &[F256],
+) {
+    absorb_frame(
+        ts,
+        dom,
+        b"sumcheck-round-v1",
+        &[num_rounds as u64, max_deg as u64],
+        round as u64,
+        coeffs,
+    );
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -432,6 +487,14 @@ impl SumcheckVerifier {
         max_deg: usize,
     ) -> Result<F256, SumcheckError> {
         self.verify_sum(round_poly, max_deg)?;
+        absorb_round(
+            ts,
+            dom,
+            self.rounds_left + self.challenges.len(),
+            self.challenges.len(),
+            max_deg,
+            round_poly,
+        );
         let r = ts.challenge_field256(dom);
         self.fold(round_poly, r);
         Ok(r)
@@ -514,8 +577,9 @@ pub fn prove(
     let mut b = SumcheckBuilder::try_new(products)?.with_threads(engine_threads());
     let rounds = b.num_rounds();
     let mut rps = Vec::with_capacity(rounds);
-    for _ in 0..rounds {
+    for round in 0..rounds {
         let rp = b.round_polynomial();
+        absorb_round(ts, dom, rounds, round, rp.len() - 1, &rp);
         rps.push(rp);
         let r = ts.challenge_field256(dom);
         b.bind(r);
@@ -944,6 +1008,11 @@ mod tests {
     /// stream steps (lo then hi); the legacy K draw is one step.
     struct XorShift(u128);
     impl ChallengeSource for XorShift {
+        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+            let _ = (dom, bytes);
+        }
+
         fn challenge_field(&mut self, _dom: u32) -> K {
             self.0 ^= self.0 << 13;
             self.0 ^= self.0 >> 7;
