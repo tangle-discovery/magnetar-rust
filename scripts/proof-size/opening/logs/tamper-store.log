@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 12.24 ms REJECT
+magnetar-verify: REJECT — RouterStore: round 15 does not telescope

@@ -1,0 +1,200 @@
+{
+  "columns": [
+    "component",
+    "bytes_before",
+    "bytes_after",
+    "source",
+    "security_effect"
+  ],
+  "rows": [
+    [
+      "framing",
+      56,
+      56,
+      "C3 header and ten u32 lengths",
+      "unchanged"
+    ],
+    [
+      "vs",
+      8356,
+      8356,
+      "C3 vs section",
+      "unchanged"
+    ],
+    [
+      "regs",
+      48876,
+      48876,
+      "C3 regs section",
+      "unchanged"
+    ],
+    [
+      "ram",
+      74836,
+      74836,
+      "C3 ram section",
+      "unchanged"
+    ],
+    [
+      "tape",
+      24856,
+      24856,
+      "C3 tape section",
+      "unchanged"
+    ],
+    [
+      "scan",
+      22500,
+      22500,
+      "C3 scan section",
+      "unchanged"
+    ],
+    [
+      "state",
+      1512,
+      1512,
+      "C3 state section",
+      "unchanged"
+    ],
+    [
+      "shift",
+      5388,
+      5388,
+      "C3 shift section",
+      "unchanged"
+    ],
+    [
+      "store",
+      4312,
+      4312,
+      "C3 store section",
+      "unchanged"
+    ],
+    [
+      "shout",
+      9796,
+      9796,
+      "C3 shout section",
+      "unchanged"
+    ],
+    [
+      "G roots",
+      0,
+      0,
+      "LigeritoProof G n=13",
+      "unchanged"
+    ],
+    [
+      "G query rows",
+      152576,
+      152576,
+      "LigeritoProof G n=13",
+      "unchanged"
+    ],
+    [
+      "G Merkle paths",
+      47680,
+      23308,
+      "LigeritoProof G n=13",
+      "exact path reconstruction"
+    ],
+    [
+      "G sumcheck rounds",
+      672,
+      672,
+      "LigeritoProof G n=13",
+      "unchanged"
+    ],
+    [
+      "G terminal",
+      32,
+      32,
+      "LigeritoProof G n=13",
+      "unchanged"
+    ],
+    [
+      "ROM roots",
+      0,
+      0,
+      "LigeritoProof ROM n=7",
+      "unchanged"
+    ],
+    [
+      "ROM query rows",
+      16384,
+      16384,
+      "LigeritoProof ROM n=7",
+      "unchanged"
+    ],
+    [
+      "ROM Merkle paths",
+      2048,
+      1096,
+      "LigeritoProof ROM n=7",
+      "exact path reconstruction"
+    ],
+    [
+      "ROM sumcheck rounds",
+      96,
+      96,
+      "LigeritoProof ROM n=7",
+      "unchanged"
+    ],
+    [
+      "ROM terminal",
+      32,
+      32,
+      "LigeritoProof ROM n=7",
+      "unchanged"
+    ],
+    [
+      "RAM0 roots",
+      0,
+      0,
+      "LigeritoProof RAM0 n=6",
+      "unchanged"
+    ],
+    [
+      "RAM0 query rows",
+      8192,
+      8192,
+      "LigeritoProof RAM0 n=6",
+      "unchanged"
+    ],
+    [
+      "RAM0 Merkle paths",
+      768,
+      504,
+      "LigeritoProof RAM0 n=6",
+      "exact path reconstruction"
+    ],
+    [
+      "RAM0 sumcheck rounds",
+      0,
+      0,
+      "LigeritoProof RAM0 n=6",
+      "unchanged"
+    ],
+    [
+      "RAM0 terminal",
+      32,
+      32,
+      "LigeritoProof RAM0 n=6",
+      "unchanged"
+    ],
+    [
+      "Mosaic batching/ring/wrappers",
+      33064,
+      33064,
+      "Mosaic section minus three Ligerito encodings",
+      "unchanged"
+    ],
+    [
+      "total",
+      462064,
+      436476,
+      "measured fixture; prototype arithmetic only",
+      "no cryptographic change; NOT PROMOTED"
+    ]
+  ]
+}

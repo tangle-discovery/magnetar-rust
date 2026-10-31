@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 24.90 ms REJECT
+magnetar-verify: REJECT — tape sc4 (20 vars): sumcheck: RoundSumMismatch

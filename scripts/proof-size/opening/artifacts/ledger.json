@@ -1,0 +1,677 @@
+{
+  "method": "exact Fraction arithmetic; conditional on theorem applicability and hash/FS assumptions; UNKNOWN is never numeric zero",
+  "S": 149,
+  "rate": "1/8",
+  "unique_decoding_radius": "d/(2m) = (m-k+1)/(2m), strict; conservatively >=7/16",
+  "known_sampler_limit": "n=35 and 36 abort; cannot certify shipped MAX_LOG_LEN=36 envelope",
+  "actual_inventory": {
+    "n": [
+      13,
+      7,
+      6
+    ],
+    "dims": [
+      [
+        [
+          7,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          6
+        ]
+      ]
+    ],
+    "partial_levels": 1,
+    "opened_rows_including_full": 173,
+    "all_base_and_recursive_commitments": 3,
+    "path_equations": 1578,
+    "leaf_equations": 173,
+    "all_authentication_equations": 1751,
+    "batch_units_F256": 97,
+    "ringswitch_units_F256": 52,
+    "evalarg_units_F256_as_ledger": 469,
+    "paper_matrix_proximity_field_units_F256": 6288
+  },
+  "corner_inventory": {
+    "n": [
+      36,
+      31,
+      33
+    ],
+    "dims": [
+      [
+        [
+          30,
+          6
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      [
+        [
+          25,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      [
+        [
+          25,
+          8
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ]
+    ],
+    "partial_levels": 10,
+    "opened_rows_including_full": 1490,
+    "all_base_and_recursive_commitments": 10,
+    "path_equations": 35760,
+    "leaf_equations": 1490,
+    "all_authentication_equations": 37250,
+    "batch_units_F256": 245,
+    "ringswitch_units_F256": 200,
+    "evalarg_units_F256_as_ledger": 1663,
+    "paper_matrix_proximity_field_units_F256": 57064030208
+  },
+  "actual_named_terms_only": {
+    "proximity": {
+      "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+      "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336",
+      "bits": 123.68117478509544,
+      "le_2^-120": true
+    },
+    "field256": {
+      "numerator": "3453",
+      "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "bits": 243.2463653811466,
+      "le_2^-120": true
+    },
+    "field128_known_rounds": {
+      "numerator": "1027",
+      "denominator": "170141183460469231731687303715884105728",
+      "bits": 116.9957795336818,
+      "le_2^-120": false
+    },
+    "hash_under_fixed_digest_equation_assumption": {
+      "numerator": "1751",
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "bits": 245.22603663156644,
+      "le_2^-120": true
+    },
+    "sum_of_named_terms": {
+      "numerator": "1580657313350841210323911615617228354790093153028878488533693955291295230456118558574122651215833374559446829458489059294955860695383257989659945",
+      "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336",
+      "bits": 116.98182971103944,
+      "le_2^-120": false
+    }
+  },
+  "corner_hypothetical_all_fields_repaired_to_F256": {
+    "proximity": {
+      "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+      "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+      "bits": 120.35924669020807,
+      "le_2^-120": true
+    },
+    "field256": {
+      "numerator": "1783251227",
+      "denominator": "3618502788666131106986593281521497120414687020801267626233049500247285301248",
+      "bits": 220.26813717977825,
+      "le_2^-120": true
+    },
+    "field128_known_rounds": null,
+    "hash_under_fixed_digest_equation_assumption": {
+      "numerator": "18625",
+      "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "bits": 240.81504719487575,
+      "le_2^-120": true
+    },
+    "sum_of_named_terms": {
+      "numerator": "76050821699215764439625570767890746686260673725308234221712020445610893524926377804791423832191438272046122657054132285637318383633469690556877",
+      "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+      "bits": 120.35924669020807,
+      "le_2^-120": true
+    }
+  },
+  "rejected_changes": {
+    "S148_rate1/8_ten_levels": {
+      "numerator": "8450091299912862715513952307536315800398993557119594843918530251751172665277720777395074454054872925200647187691234200173673625479363936701605",
+      "denominator": "8104522595470689372094546608771799123071184047348509570304018222052056272290836223436927829974812098219136497287696853871865529444163623648216552410378835326291370709768573288448",
+      "bits": 119.52917169165039,
+      "le_2^-120": false
+    },
+    "S149_rate1/4_ten_levels": {
+      "numerator": "700649232162408535461864791644958065640130970938257885878534141944895541342930300743319094181060791015625",
+      "denominator": "181709681073901722637330951972001133588410340171829515070372549795159822028349480831547762678440891390190630401566544483383650407153664",
+      "bits": 97.71078576689564,
+      "le_2^-120": false
+    }
+  },
+  "full_end_to_end_bound": "UNKNOWN / NOT ESTABLISHED",
+  "missing_terms_or_hypotheses": [
+    "cm_G absorbed before first VS/memory challenge (currently false)",
+    "actual GF(2^128) Twist/State/Router failure terms beyond measured sumcheck degrees",
+    "source-to-theorem proof of component split, batch/glue, proximity-field loss",
+    "Fiat-Shamir/QROM theorem and adversary oracle-query/attempt budget",
+    "Merkle binding for adversarial roots in ROM/QROM; fixed digest equation 2^-256 is not a collision theorem"
+  ],
+  "calibration": "149/8/10 passes exact proximity; 148/8/10 and 149/4/10 fail; 182/4/10 and 136/16/10 pass proximity only",
+  "all_schedules": [
+    {
+      "n": 6,
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "model_bytes": 166912,
+      "rows": 8,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 7,
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "model_bytes": 171776,
+      "rows": 16,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 8,
+      "dims": [
+        [
+          2,
+          6
+        ]
+      ],
+      "model_bytes": 176640,
+      "rows": 32,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 9,
+      "dims": [
+        [
+          3,
+          6
+        ]
+      ],
+      "model_bytes": 181504,
+      "rows": 64,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 10,
+      "dims": [
+        [
+          4,
+          6
+        ]
+      ],
+      "model_bytes": 186368,
+      "rows": 128,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 11,
+      "dims": [
+        [
+          5,
+          6
+        ]
+      ],
+      "model_bytes": 191232,
+      "rows": 256,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 12,
+      "dims": [
+        [
+          6,
+          6
+        ]
+      ],
+      "model_bytes": 196096,
+      "rows": 512,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 13,
+      "dims": [
+        [
+          7,
+          6
+        ]
+      ],
+      "model_bytes": 200960,
+      "rows": 1024,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 14,
+      "dims": [
+        [
+          8,
+          6
+        ]
+      ],
+      "model_bytes": 205824,
+      "rows": 2048,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 15,
+      "dims": [
+        [
+          9,
+          6
+        ]
+      ],
+      "model_bytes": 210688,
+      "rows": 4096,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 16,
+      "dims": [
+        [
+          10,
+          6
+        ]
+      ],
+      "model_bytes": 215552,
+      "rows": 8192,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 17,
+      "dims": [
+        [
+          11,
+          6
+        ]
+      ],
+      "model_bytes": 220416,
+      "rows": 16384,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 18,
+      "dims": [
+        [
+          12,
+          6
+        ]
+      ],
+      "model_bytes": 225280,
+      "rows": 32768,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 19,
+      "dims": [
+        [
+          13,
+          6
+        ]
+      ],
+      "model_bytes": 230144,
+      "rows": 65536,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 20,
+      "dims": [
+        [
+          14,
+          6
+        ]
+      ],
+      "model_bytes": 235008,
+      "rows": 131072,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 21,
+      "dims": [
+        [
+          15,
+          6
+        ]
+      ],
+      "model_bytes": 239872,
+      "rows": 262144,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 22,
+      "dims": [
+        [
+          16,
+          6
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "model_bytes": 359200,
+      "rows": 524288,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 23,
+      "dims": [
+        [
+          17,
+          6
+        ],
+        [
+          14,
+          3
+        ]
+      ],
+      "model_bytes": 368832,
+      "rows": 1048576,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 24,
+      "dims": [
+        [
+          18,
+          6
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "model_bytes": 378464,
+      "rows": 2097152,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 25,
+      "dims": [
+        [
+          19,
+          6
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "model_bytes": 421472,
+      "rows": 4194304,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 26,
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "model_bytes": 502624,
+      "rows": 8388608,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 27,
+      "dims": [
+        [
+          21,
+          6
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "model_bytes": 531360,
+      "rows": 16777216,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 28,
+      "dims": [
+        [
+          22,
+          6
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "model_bytes": 574368,
+      "rows": 33554432,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 29,
+      "dims": [
+        [
+          23,
+          6
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "model_bytes": 622144,
+      "rows": 67108864,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 30,
+      "dims": [
+        [
+          24,
+          6
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "model_bytes": 703296,
+      "rows": 134217728,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 31,
+      "dims": [
+        [
+          25,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "model_bytes": 789216,
+      "rows": 268435456,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 32,
+      "dims": [
+        [
+          25,
+          7
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "model_bytes": 941792,
+      "rows": 268435456,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 33,
+      "dims": [
+        [
+          25,
+          8
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "model_bytes": 1246944,
+      "rows": 268435456,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 34,
+      "dims": [
+        [
+          28,
+          6
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "model_bytes": 923040,
+      "rows": 2147483648,
+      "u32_sampler_ok": true
+    },
+    {
+      "n": 35,
+      "dims": [
+        [
+          29,
+          6
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "model_bytes": 1008960,
+      "rows": 4294967296,
+      "u32_sampler_ok": false
+    },
+    {
+      "n": 36,
+      "dims": [
+        [
+          30,
+          6
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "model_bytes": 1099648,
+      "rows": 8589934592,
+      "u32_sampler_ok": false
+    }
+  ]
+}
