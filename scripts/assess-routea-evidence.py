@@ -85,10 +85,40 @@ def assess(root):
         assert pair_rows[f'e{k}-prove']['exit'] == 0
         assert load(d / 'public.json')['input'] == pair['input_hex']
         rungs[k] = rung
+    trace_path = root / 'trace/trace.json'
+    if trace_path.exists():
+        trace = load(trace_path)
+        trace_rows = commands(root / 'trace', trace)
+        for obs in trace['observations']:
+            k = obs['log2_t']
+            assert trace_rows[f'e{k}-rvrun']['exit'] == 0
+            assert obs['observed_output'] == obs['expected_output']
+            if k in rungs:
+                assert obs['retired'] == rungs[k]['retired']
+                assert load(root / 'pair' / f'e{k}' / 'public.json')['output'] == obs['expected_output']
+    paired_controls = []
+    for k in rungs:
+        controls_path = root / f'e{k}-controls/controls.json'
+        if not controls_path.exists():
+            continue
+        controls = load(controls_path)
+        controls_root = controls_path.parent
+        assert controls['status'] == 'FINISHED'
+        control_rows = commands(controls_root, controls)
+        for label in ['honest', 'modified-proof', 'wrong-output', 'cross-program']:
+            row = control_rows[f'e{k}-{label}']
+            assert row['exit'] == (0 if label == 'honest' else 1)
+            assert ('ACCEPT' if label == 'honest' else 'REJECT') in (controls_root / row['log']).read_text()
+            assert row['argv'][row['argv'].index('--cycles') + 1] == str(1 << k)
+        expected = {name + ('.json' if name == 'public' else '.bin'): rungs[k][name + '_sha256'] for name in ['vk', 'public', 'proof']}
+        for name, digest in controls['inputs'].items():
+            if Path(name).parent.name == f'e{k}':
+                assert digest == expected[Path(name).name]
+        paired_controls.append(k)
     result = {'kind': 'evidence', 'native_controls': 'PASS', 'source_commit': pair['source_commit'],
               'source_tree': pair['source_tree'], 'rungs': list(rungs.values()),
               'scope': 'Assessment of executed unsafe-baseline diagnostics; full-system soundness and strict cycle-budget claims remain open.',
-              'wall_growth': None, 'compute_growth': None}
+              'wall_growth': None, 'compute_growth': None, 'paired_controls': paired_controls}
     if 20 not in rungs or pair['status'] != 'FINISHED':
         assert 'wall_growth' not in pair and 'wall_growth_le_8' not in pair
         result.update(status='PARTIAL', validity='LARGER_PROOF_OR_COMPARISON_PENDING',

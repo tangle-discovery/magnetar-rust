@@ -14,12 +14,38 @@
       "proof_sha256": "84a9f734015dacb5ca65c039265430796b7306dc48a9dee9cccb7c1678c969af",
       "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
       "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    },
+    {
+      "k": 20,
+      "magic_hex": "4d414750",
+      "version": 1,
+      "log2_t": 20,
+      "retired": 732652,
+      "proof_bytes": 914808,
+      "proof_sha256": "caec3668fa877642372ae799f9ee8e6fef133b1457d8a9a6f51eb0d2db934ad5",
+      "public_sha256": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+      "vk_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b"
     }
   ],
   "scope": "Assessment of executed unsafe-baseline diagnostics; full-system soundness and strict cycle-budget claims remain open.",
-  "wall_growth": null,
+  "wall_growth": 0.8592423335094945,
   "compute_growth": null,
-  "status": "PARTIAL",
-  "validity": "LARGER_PROOF_OR_COMPARISON_PENDING",
-  "literal": "True-trace 256x growth: UNKNOWN pending honest larger proof."
+  "paired_controls": [
+    12
+  ],
+  "status": "PASS",
+  "validity": "MEASURED_PAIR",
+  "medians": {
+    "12": {
+      "wall_s": 0.04511948199979088,
+      "cpu_s": 0.044181,
+      "peak_rss_bytes": 31461376
+    },
+    "20": {
+      "wall_s": 0.03876856900023995,
+      "cpu_s": 0.038285,
+      "peak_rss_bytes": 31461376
+    }
+  },
+  "wall_growth_le_8": true
 }
