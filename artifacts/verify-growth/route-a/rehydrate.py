@@ -7,8 +7,8 @@ PREFIX=pathlib.Path('pages/magnetar-rust-sandbox/artifacts/verify-growth/route-a
 def body(name):
     s=(PREFIX/(name+'.md')).read_text();fence=chr(96)*3
     return s.split(fence,2)[1].split('\n',1)[1].rsplit('\n',1)[0]
-blob=base64.b64decode(body('proof-fixtures.tar.gz.b64'))
 manifest=json.loads(body('fixture-manifest.json'))
+blob=base64.b64decode(''.join(body(n) for n in manifest.get('base64_parts',['proof-fixtures.tar.gz.b64'])))
 assert hashlib.sha256(blob).hexdigest()==manifest['sha256']
 with tarfile.open(fileobj=io.BytesIO(blob)) as tf:
     for label in ('main','rc3','rc4'):
