@@ -44,7 +44,7 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-early-v1";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-virtual-v1";
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.
@@ -350,8 +350,8 @@ fn assemble_claims(
     }
 }
 
-/// State continuity produces cycle-first points; build_g_direct commits each
-/// state segment with column bits first. Rotate only these two new claims.
+/// State continuity produces cycle-first points; the consumer of each
+/// virtual state segment uses column bits first. Rotate only these two claims.
 fn continuity_claims_to_pcs(
     claims: Vec<crate::state_continuity::ComponentClaim>,
     log_t: u32,
@@ -364,7 +364,7 @@ fn continuity_claims_to_pcs(
         marith::layout::SegId::StateOut.code(),
     ];
     if claims.len() != expected.len() {
-        return Err("state continuity must bind both committed segments".into());
+        return Err("state continuity must bind both virtual segments".into());
     }
     claims
         .into_iter()
@@ -1041,7 +1041,7 @@ pub fn prove_c3_with_records(
     tmark("store");
     rmark("store");
     // ---- STAGE 8: Shout ----
-    let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
+    let (shout_proof, shout_claims, mut rom_claims) = crate::memstages::prove_shout(
         &shout_st,
         &fetch_bits,
         &pc_bits,
@@ -1111,12 +1111,28 @@ pub fn prove_c3_with_records(
             crate::ledger::Stage::Mosaic,
         );
     }
+    // Discharge the ACTUAL virtual requests, including the inherited stages'
+    // fresh requests, to direct/auxiliary components. Rebuilding this small
+    // deterministic address witness adds no commitment or challenge-dependent G.
+    let consumer_mem = memwire::build_mem_witness(&records, sys.log_t);
+    let consumer_witness = crate::virtual_consumers::Witness {
+        bits: &sys.w_rows, regs: &consumer_mem.regs, ram: &consumer_mem.ram,
+        rom: &rom_bits, ram0: &words, fetch_addresses: &ohf_sup,
+    };
+    let (consumer_proof, discharged) = crate::virtual_consumers::prove(
+        &mut ts, &vk, sys.log_t, &consumer_witness, &vs_claims, &stage_claims)?;
+    stage_claims = discharged.direct;
+    rom_claims.extend(discharged.rom);
+    let consumer_ram0 = discharged.ram0;
+    let direct_vs = crate::virtual_consumers::direct_vs(&vs_claims);
+    drop(consumer_mem);
+    tmark("virtual_consumers");
     // ---- STAGE 9: PCS + openings ----
     // G and its commitment matrix were built once before VS. Release the
     // execution witness now; opening consumes that retained preparation.
     drop(records);
     drop(std::mem::take(&mut sys.w_rows));
-    let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;
+    let pcs = open_prepared_pcs(prepared, &direct_vs, &stage_claims, &mut ts)?;
     tmark("pcs");
     rmark("pcs");
     let rom_log = rom_bits.len().trailing_zeros() as u32;
@@ -1125,7 +1141,7 @@ pub fn prove_c3_with_records(
     tmark("rom_open");
     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+    let mut iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
         .map(|(p, v)| {
@@ -1135,6 +1151,7 @@ pub fn prove_c3_with_records(
             )
         })
         .collect();
+    iota_f.extend(consumer_ram0);
     let (ram0_open, _cm0) =
         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
     tmark("ram0_open");
@@ -1161,10 +1178,25 @@ pub fn prove_c3_with_records(
         state_section: state_section_to_bytes(&state.proof, &continuity),
         shift_section: shift_stage_to_bytes(&shift.proof),
         store_section: store_stage_to_bytes(&store.proof),
-        shout_section: shout_stage_to_bytes(&shout_proof),
+        shout_section: shout_consumer_to_bytes(&shout_proof, &consumer_proof),
         mosaic_section: mosaic,
         output: out,
     })
+}
+
+fn shout_consumer_to_bytes(shout: &crate::memstages::ShoutStageProof,
+    consumer: &crate::virtual_consumers::ConsumerProof) -> Vec<u8> {
+    let mut b=Vec::new(); put_u32(&mut b,1);
+    let old=shout_stage_to_bytes(shout);put_u32(&mut b,old.len() as u32);b.extend_from_slice(&old);
+    let new=consumer.to_bytes();put_u32(&mut b,new.len() as u32);b.extend_from_slice(&new);b
+}
+fn shout_consumer_from_bytes(bytes: &[u8]) -> Result<(crate::memstages::ShoutStageProof,
+    crate::virtual_consumers::ConsumerProof),String> {
+    let mut r=SectionReader::new(bytes);
+    if r.u32().map_err(|e|e.to_string())? != 1 {return Err("Shout/consumer section version".into());}
+    let shout=shout_stage_from_bytes(r.byte_blob().map_err(|e|e.to_string())?)?;
+    let consumer=crate::virtual_consumers::ConsumerProof::from_bytes(r.byte_blob().map_err(|e|e.to_string())?)?;
+    if !r.done() {return Err("trailing Shout/consumer bytes".into());}Ok((shout,consumer))
 }
 
 /// The mosaic aux extras (code, log_len) for the wired stages — shared by P
@@ -1447,8 +1479,8 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .unwrap();
     let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
     let shout_st = ShoutStage::new(log_t, a_rom, width);
-    let shout_proof = shout_stage_from_bytes(&p.shout_section)?;
-    let (shout_claims, rom_claims) = crate::memstages::verify_shout(
+    let (shout_proof, consumer_proof) = shout_consumer_from_bytes(&p.shout_section)?;
+    let (shout_claims, mut rom_claims) = crate::memstages::verify_shout(
         &shout_st,
         pc_spec.alloc.trailing_zeros() as usize,
         fetch_spec.alloc.trailing_zeros() as usize,
@@ -1513,6 +1545,13 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
             );
         }
     }
+    let discharged = crate::virtual_consumers::verify(
+        &mut ts, vk, log_t, consumer_proof, &claims, &stage_claims)?;
+    stage_claims = discharged.direct;
+    rom_claims.extend(discharged.rom);
+    let consumer_ram0 = discharged.ram0;
+    let direct_vs = crate::virtual_consumers::direct_vs(&claims);
+    tmark("v_virtual_consumers");
     // PCS over segments + aux.
     tmark("v_assemble");
     let extra = stage_extra_lens(log_t, log_l2, a_rom);
@@ -1541,7 +1580,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
         .map_err(|e| format!("pcs split: {e}"))?;
     let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
     tmark("v_pcs_decode");
-    verify_pcs_after_commit(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+    verify_pcs_after_commit(a_rom, log_t, &extra, &direct_vs, &stage_claims, &pcs, &mut ts)?;
     tmark("v_pcs");
     // ROM opening against vk.cm_rom.
     let rom_len = {
@@ -1562,7 +1601,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     // RAM0 opening against vk.cm_ram0 (the Î claims).
     let ram0_bits_log = (log_words as u32) + 6;
     let ram0_params_log = ram0_bits_log - 7;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+    let mut iota_f: Vec<(Vec<F256>, F256)> = asm
         .iota
         .iter()
         .map(|(pt, v)| {
@@ -1572,6 +1611,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
             )
         })
         .collect();
+    iota_f.extend(consumer_ram0);
     let ram0_open =
         bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
     crate::pcs::verify_bit_table_claims(
@@ -1605,215 +1645,81 @@ mod tests {
 
     #[test]
     fn continuity_claims_match_committed_g_and_reject_broken_edges() {
-        let a_rom = 6;
-        let log_t = 3;
-        let width = a_rom + 33;
-        let initial = 17u128;
-        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
-        let output_words: Vec<u128> = (0..8)
-            .map(|i| ((i * 7 + 3) as u128) | ((i as u128) << 20) | (1u128 << 38))
-            .collect();
-        let mut input_words = vec![initial];
-        input_words.extend_from_slice(&output_words[..7]);
-        let witness_of = |ins: &[u128], outs: &[u128]| {
-            let mut rows = vec![vec![0u8; layout.total_cols() as usize]; 8];
-            for (segment, words) in [
-                (marith::layout::SegId::StateIn, ins),
-                (marith::layout::SegId::StateOut, outs),
-            ] {
-                let base = layout.col_base(segment) as usize;
-                for (row, &word) in words.iter().enumerate() {
-                    for bit in 0..width as usize {
-                        rows[row][base + bit] = ((word >> bit) & 1) as u8;
-                    }
-                }
-            }
-            mspartan::WitnessBits::from_bits(&rows, layout.total_cols() as usize)
+        // State is now uncommitted. Preserve the inherited point-order,
+        // high-limb, framing and XOR-splice controls through its real consumer.
+        let (a_rom, log_t, width, initial) = (6,3,39,17u128);
+        let layout=marith::layout::Layout::new(a_rom,30,log_t);
+        let outputs:Vec<u128>=(0..8).map(|i|((i*7+3) as u128)|((i as u128)<<20)|(1u128<<38)).collect();
+        let mut inputs=vec![initial];inputs.extend_from_slice(&outputs[..7]);
+        let witness_of=|ins:&[u128],outs:&[u128]| {
+            let mut rows=vec![vec![0u8;layout.total_cols() as usize];8];
+            for j in 0..8 {for (seg,value) in [(marith::layout::SegId::StateIn,ins[j]),
+                (marith::layout::SegId::StateOut,outs[j]),(marith::layout::SegId::IncState,ins[j]^outs[j])] {
+                let base=layout.col_base(seg) as usize;
+                for b in 0..width {rows[j][base+b as usize]=((value>>b)&1) as u8;}
+            }}mspartan::WitnessBits::from_bits(&rows,layout.total_cols() as usize)
         };
-        let witness = witness_of(&input_words, &output_words);
-        assert_eq!(
-            committed_state_words(&witness, &layout, marith::layout::SegId::StateIn, width)
-                .unwrap(),
-            input_words
-        );
-        assert_eq!(
-            committed_state_words(&witness, &layout, marith::layout::SegId::StateOut, width)
-                .unwrap(),
-            output_words
-        );
-        let (ml, codes, _) = crate::pcs::mosaic_layout_for(a_rom, log_t, &[]).unwrap();
-        let (g, _) = crate::pcs::build_g_direct(&witness, a_rom, log_t, vec![], &ml).unwrap();
-        // Independent Boolean-cube MLE over the actual packed G bitmap.
-        // This uses neither the module's cycle-first authenticator nor a
-        // standalone state table that might accidentally share its ordering.
-        let evaluate_g_component = |code: u32, point: &[F256]| {
-            let ci = codes.iter().position(|&c| c == code).unwrap();
-            assert_eq!(ml.log_len(ci), point.len());
-            let base = ml.block_start(ci);
-            let mut sum = F256::ZERO;
-            for i in 0..1usize << point.len() {
-                if ((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1) != 0 {
-                    let eq = point.iter().enumerate().fold(F256::ONE, |acc, (bit, &r)| {
-                        acc.mul(if (i >> bit) & 1 == 1 {
-                            r
-                        } else {
-                            F256::ONE.add(r)
-                        })
-                    });
-                    sum = sum.add(eq);
-                }
-            }
-            sum
+        let witness=witness_of(&inputs,&outputs);
+        assert_eq!(committed_state_words(&witness,&layout,marith::layout::SegId::StateIn,width).unwrap(),inputs);
+        assert_eq!(committed_state_words(&witness,&layout,marith::layout::SegId::StateOut,width).unwrap(),outputs);
+        let (ml,codes,_)=crate::pcs::mosaic_layout_for(a_rom,log_t,&[]).unwrap();
+        assert!(codes.iter().all(|&c|!crate::virtual_consumers::is_virtual(c)));
+        let (g,_)=crate::pcs::build_g_direct(&witness,a_rom,log_t,vec![],&ml).unwrap();
+        let oracle_index=|ci:usize,point:&[F256]| {
+            assert_eq!(ml.log_len(ci),point.len());
+            let base=ml.block_start(ci);
+            (0..1usize<<point.len()).filter(|&i|(g[(base+i)>>7].0>>((base+i)&127))&1!=0)
+                .fold(F256::ZERO,|sum,i|sum+mpoly::eq_eval256(point,i as u64))
         };
-        let prepared = prepare_pcs(&witness, a_rom, log_t, vec![]).unwrap();
-        let cm = prepared.cm_g;
-        let start = || {
-            let mut ts = Transcript::new("C3-state-PCS-seam-test");
-            ts.absorb_bytes(dom::PCS, &cm);
-            ts
+        let prepared=prepare_pcs(&witness,a_rom,log_t,vec![]).unwrap();let cm=prepared.cm_g;
+        let start=||{let mut t=Transcript::new("C3-state-PCS-seam-test");t.absorb_bytes(dom::PCS,&cm);t};
+        let mut vk=vk_of(&load_fib());vk.log_rows_rom=a_rom;vk.entry_micro_pc=initial as u32;
+        let dummy=mmem::twist::TwistTrace {n:3,a:1,read_addrs:vec![vec![0;8]],write_addrs:vec![0;8],incs:vec![0;8],m0:vec![0;2]};
+        let wit=crate::virtual_consumers::Witness {bits:&witness,regs:&dummy,ram:&dummy,rom:&[],ram0:&[],fetch_addresses:&[]};
+        let mut tp=start();
+        let (proof,raw)=crate::state_continuity::prove(&mut tp,width,initial,&inputs,&outputs).unwrap();
+        let mapped=continuity_claims_to_pcs(raw.clone(),log_t,width).unwrap();
+        assert!(mapped.iter().any(|(_,p,v)|v.hi!=mfield::K::ZERO||p.iter().any(|r|r.hi!=mfield::K::ZERO)));
+        let state_oracle=|code:u32,point:&[F256]| {
+            let base=layout.col_base(marith::layout::SegId::from_code(code).unwrap()) as usize;
+            let bits_ref=&witness;
+            let bits=(0..8).flat_map(|j|(0..64).map(move|c|mfield::K(bits_ref.bit_padded(j,base+c) as u128))).collect::<Vec<_>>();
+            mpoly::mle_eval256(&bits,point)
         };
-        let mut tp = start();
-        let (proof, raw) =
-            crate::state_continuity::prove(&mut tp, width, initial, &input_words, &output_words)
-                .unwrap();
-        let mapped = continuity_claims_to_pcs(raw.clone(), log_t, width).unwrap();
-        assert!(mapped
-            .iter()
-            .any(|(_, p, v)| v.hi != mfield::K::ZERO || p.iter().any(|r| r.hi != mfield::K::ZERO)));
-        for (code, point, value) in &mapped {
-            assert_eq!(evaluate_g_component(*code, point), *value);
+        for (code,p,v) in &mapped {assert_eq!(state_oracle(*code,p),*v);}
+        assert!(raw.iter().any(|(code,p,v)|state_oracle(*code,p)!=*v),"unrotated points must fail the independent state oracle");
+        let (consumer,opened)=crate::virtual_consumers::prove(&mut tp,&vk,log_t,&wit,&[],&mapped).unwrap();
+        for (code,p,v) in &opened.direct {let ci=codes.iter().position(|&id|id==*code).unwrap();assert_eq!(oracle_index(ci,p),*v);}
+        let coverage:Vec<mpoly::VirtualClaim>=codes.iter().enumerate().map(|(ci,&code)| {
+            let len=ml.log_len(ci);let cols=len-log_t as usize;
+            let native=(0..len).map(|b|F256 {lo:mfield::K((3+ci*19+b*7) as u128),hi:mfield::K((5+ci*11+b*13) as u128)}).collect::<Vec<_>>();
+            mpoly::VirtualClaim {poly:mpoly::PolyId::Segment(code),point:[native[cols..].to_vec(),native[..cols].to_vec()].concat(),value:oracle_index(ci,&native)}
+        }).collect();
+        let opening=open_prepared_pcs(prepared,&coverage,&opened.direct,&mut tp).unwrap();
+        let replay=||{let mut t=start();let cs=crate::state_continuity::verify(&mut t,log_t,width,initial,&proof).unwrap();(t,cs)};
+        let (mut tv,cs)=replay();let cs=continuity_claims_to_pcs(cs,log_t,width).unwrap();
+        let checked=crate::virtual_consumers::verify(&mut tv,&vk,log_t,consumer.clone(),&[],&cs).unwrap();
+        verify_pcs_after_commit(a_rom,log_t,&[],&coverage,&checked.direct,&opening,&mut tv).unwrap();
+        assert_eq!(tp.challenge_field256(dom::PCS),tv.challenge_field256(dom::PCS));
+        let (mut tv,cs)=replay();
+        assert!(crate::virtual_consumers::verify(&mut tv,&vk,log_t,consumer.clone(),&[],&cs).is_err());
+        for index in 0..2 {
+            let (mut tv,cs)=replay();let mut cs=continuity_claims_to_pcs(cs,log_t,width).unwrap();cs[index]=raw[index].clone();
+            assert!(crate::virtual_consumers::verify(&mut tv,&vk,log_t,consumer.clone(),&[],&cs).is_err());
+            let (mut tv,cs)=replay();let mut cs=continuity_claims_to_pcs(cs,log_t,width).unwrap();
+            cs[index].2=cs[index].2+F256 {lo:mfield::K::ZERO,hi:mfield::K::ONE};
+            assert!(crate::virtual_consumers::verify(&mut tv,&vk,log_t,consumer.clone(),&[],&cs).is_err());
         }
-        assert!(
-            raw.iter()
-                .any(|(code, point, value)| evaluate_g_component(*code, point) != *value),
-            "unrotated cycle-first points must fail the G oracle control"
-        );
-        // The production PCS requires a valid VS coverage claim for every
-        // witness component, including decomposed segments with repeated codes.
-        // These oracle evaluations assert only this fixture's committed bits,
-        // not that the synthetic rows satisfy the CPU relation.
-        let coverage: Vec<mpoly::VirtualClaim> = codes
-            .iter()
-            .enumerate()
-            .map(|(ci, &code)| {
-                let len = ml.log_len(ci);
-                let column_vars = len - log_t as usize;
-                let native: Vec<F256> = (0..len)
-                    .map(|bit| F256 {
-                        lo: mfield::K((3 + ci * 19 + bit * 7) as u128),
-                        hi: mfield::K((5 + ci * 11 + bit * 13) as u128),
-                    })
-                    .collect();
-                let base = ml.block_start(ci);
-                let table: Vec<mfield::K> = (0..1usize << len)
-                    .map(|i| mfield::K((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1))
-                    .collect();
-                let value = mpoly::mle_eval256(&table, &native);
-                let point = native[column_vars..]
-                    .iter()
-                    .chain(&native[..column_vars])
-                    .copied()
-                    .collect();
-                mpoly::VirtualClaim {
-                    poly: mpoly::PolyId::Segment(code),
-                    point,
-                    value,
-                }
-            })
-            .collect();
-        let opening = open_prepared_pcs(prepared, &coverage, &mapped, &mut tp).unwrap();
-        let mut tv = start();
-        let vc = crate::state_continuity::verify(&mut tv, log_t, width, initial, &proof).unwrap();
-        let vc = continuity_claims_to_pcs(vc, log_t, width).unwrap();
-        verify_pcs_after_commit(a_rom, log_t, &[], &coverage, &vc, &opening, &mut tv).unwrap();
-        assert_eq!(
-            tp.challenge_field256(dom::PCS),
-            tv.challenge_field256(dom::PCS)
-        );
-        let mut wrong_order = start();
-        let unrotated =
-            crate::state_continuity::verify(&mut wrong_order, log_t, width, initial, &proof)
-                .unwrap();
-        assert!(verify_pcs_after_commit(
-            a_rom,
-            log_t,
-            &[],
-            &coverage,
-            &unrotated,
-            &opening,
-            &mut wrong_order
-        )
-        .is_err());
-        for claim in 0..2 {
-            let mut tr = start();
-            let replay =
-                crate::state_continuity::verify(&mut tr, log_t, width, initial, &proof).unwrap();
-            let mut degraded = continuity_claims_to_pcs(replay, log_t, width).unwrap();
-            degraded[claim] = raw[claim].clone();
-            assert!(verify_pcs_after_commit(
-                a_rom,
-                log_t,
-                &[],
-                &coverage,
-                &degraded,
-                &opening,
-                &mut tr
-            )
-            .is_err());
-            let mut tr = start();
-            let replay =
-                crate::state_continuity::verify(&mut tr, log_t, width, initial, &proof).unwrap();
-            let mut degraded = continuity_claims_to_pcs(replay, log_t, width).unwrap();
-            degraded[claim].2 = degraded[claim].2.add(F256 {
-                lo: mfield::K::ZERO,
-                hi: mfield::K::ONE,
-            });
-            assert!(verify_pcs_after_commit(
-                a_rom,
-                log_t,
-                &[],
-                &coverage,
-                &degraded,
-                &opening,
-                &mut tr
-            )
-            .is_err());
-        }
-        // Flip the same internal input/output bit, preserving every row's
-        // XOR increment and the final XOR telescope. Both adjacent edges
-        // break; the new argument must refuse this committed witness.
-        let mut broken_in = input_words.clone();
-        let mut broken_out = output_words.clone();
-        broken_in[4] ^= 1;
-        broken_out[4] ^= 1;
-        for row in 0..8 {
-            assert_eq!(
-                input_words[row] ^ output_words[row],
-                broken_in[row] ^ broken_out[row]
-            );
-        }
-        let broken = witness_of(&broken_in, &broken_out);
-        let bad_prepared = prepare_pcs(&broken, a_rom, log_t, vec![]).unwrap();
-        let mut bad_ts = Transcript::new("C3-state-PCS-seam-test");
-        bad_ts.absorb_bytes(dom::PCS, &bad_prepared.cm_g);
-        assert!(crate::state_continuity::prove(
-            &mut bad_ts,
-            width,
-            initial,
-            &broken_in,
-            &broken_out
-        )
-        .is_err());
-        // Combined state framing is exact and rejects trailing/length data.
-        let mut old_bits = vec![vec![0u8; 33]; 8];
-        old_bits[0][0] = 1;
-        let old = state_stage_prove(&mut Transcript::new("state-codec-test"), &old_bits, 0);
-        let encoded = state_section_to_bytes(&old.proof, &proof);
-        state_section_from_bytes(&encoded, log_t).unwrap();
-        let mut trailing = encoded.clone();
-        trailing.push(0);
-        assert!(state_section_from_bytes(&trailing, log_t).is_err());
-        assert!(state_section_from_bytes(&encoded[..encoded.len() - 1], log_t).is_err());
+        let mut broken_in=inputs.clone();let mut broken_out=outputs.clone();broken_in[4]^=1;broken_out[4]^=1;
+        for j in 0..8 {assert_eq!(inputs[j]^outputs[j],broken_in[j]^broken_out[j]);}
+        let broken=witness_of(&broken_in,&broken_out);let bad=prepare_pcs(&broken,a_rom,log_t,vec![]).unwrap();
+        assert_eq!(bad.cm_g,cm,"state splice changes no committed increment bit");
+        assert!(crate::state_continuity::prove(&mut start(),width,initial,&broken_in,&broken_out).is_err());
+        let mut old_bits=vec![vec![0u8;33];8];old_bits[0][0]=1;
+        let old=state_stage_prove(&mut Transcript::new("state-codec-test"),&old_bits,0);
+        let encoded=state_section_to_bytes(&old.proof,&proof);state_section_from_bytes(&encoded,log_t).unwrap();
+        let mut trailing=encoded.clone();trailing.push(0);assert!(state_section_from_bytes(&trailing,log_t).is_err());
+        assert!(state_section_from_bytes(&encoded[..encoded.len()-1],log_t).is_err());
     }
 
     #[test]

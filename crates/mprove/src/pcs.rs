@@ -1,5 +1,6 @@
 //! STEP D: the MosaicPCS argument binding the Virtual-Spartan segment
-//! claims to ONE commitment cm_G of the packed witness.
+//! direct claims to ONE commitment cm_G of the direct witness and auxiliaries.
+//! Virtual segments are absent; virtual_consumers discharges their claims.
 //!
 //! Geometry: the committed G is the mosaic of the witness segments over the
 //! full (instances x columns) bit cube. Component i = marith segment i's
@@ -48,7 +49,7 @@ pub fn mosaic_layout_for(
 ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let base_l = log_t as usize + layout.log_total_cols() as usize;
-    let scs = layout.seg_subcubes();
+    let scs: Vec<_> = layout.seg_subcubes().into_iter().filter(|sc| !crate::virtual_consumers::is_virtual(sc.id.unwrap().code())).collect();
     let mut comp_lens: Vec<usize> = scs
         .iter()
         .map(|sc| log_t as usize + sc.log_len as usize)
@@ -87,7 +88,8 @@ fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     layout
         .seg_subcubes()
-        .iter()
+        .into_iter()
+        .filter(|sc| !crate::virtual_consumers::is_virtual(sc.id.unwrap().code()))
         .map(|sc| log_t as usize + sc.log_len as usize)
         .collect()
 }
@@ -151,7 +153,7 @@ pub fn build_g_direct(
     }
     let l = ml.l();
     assert!(l >= 7, "packed G needs at least one K word");
-    let scs = layout.seg_subcubes();
+    let scs: Vec<_> = layout.seg_subcubes().into_iter().filter(|sc| !crate::virtual_consumers::is_virtual(sc.id.unwrap().code())).collect();
     if ml.n_components() != scs.len() + extra.len() {
         return Err(format!(
             "mosaic has {} components for {} subcubes + {} extras",
@@ -241,7 +243,7 @@ pub fn g_components(
             w_bits.len()
         ));
     }
-    let scs = layout.seg_subcubes();
+    let scs: Vec<_> = layout.seg_subcubes().into_iter().filter(|sc| !crate::virtual_consumers::is_virtual(sc.id.unwrap().code())).collect();
     let mut comps = Vec::with_capacity(scs.len() + extra.len());
     for sc in &scs {
         let log_len = sc.log_len as usize;
@@ -354,6 +356,9 @@ pub fn vs_claims_to_components(
             PolyId::Segment(c) => c,
             other => return Err(format!("not a segment claim: {other:?}")),
         };
+        if crate::virtual_consumers::is_virtual(code) {
+            return Err("virtual segment must be discharged by its consumer, never PCS".into());
+        }
         let k = c.point.len().checked_sub(s).ok_or_else(|| {
             format!(
                 "VS point has {} coordinates, needs at least {s}",
@@ -987,7 +992,7 @@ mod tests {
         let (proof, _) = prove_vs(&sys, &input, &mut ts).expect("prove_vs");
         let claims = {
             let mut ts_v = Transcript::new("magnetar-m3");
-            verify_vs(sys.a_rom, sys.log_t, &input, &proof, &mut ts_v).expect("verify_vs")
+            crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &proof, &mut ts_v).expect("verify_vs"))
         };
         let (comps, codes) =
             g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, Vec::new()).unwrap();
@@ -1088,7 +1093,7 @@ mod tests {
         assert_ne!(first_challenge.hi, K::ZERO, "exercise full F256 challenge");
         let (vs, _) = prove_vs(&sys, &input, &mut ts_p).expect("VS after commitment");
         let mut ts_v = early_prefix(&cm_g);
-        let claims = verify_vs(sys.a_rom, sys.log_t, &input, &vs, &mut ts_v).expect("VS replay");
+        let claims = crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &vs, &mut ts_v).expect("VS replay"));
         // These auxiliary evaluations are obtained only after the early root
         // and VS transcript, and use the same committed component tables.
         let mut stage_claims = Vec::new();
@@ -1198,7 +1203,7 @@ mod tests {
         assert_eq!(again.cm_g, cm);
         drop(again);
         let mut changed_rows = rows.clone();
-        changed_rows[0][0] ^= 1;
+        changed_rows[0][marith::layout::Layout::new(a_rom,30,log_t).col_base(marith::layout::SegId::Alu) as usize] ^= 1;
         let changed = prepare_pcs(
             &mspartan::WitnessBits::from_bits(&changed_rows, cols),
             a_rom,
@@ -1287,7 +1292,7 @@ mod tests {
         let (vs_proof, _claims) = prove_vs(&sys, &input, &mut ts_p).expect("prove_vs");
         let claims = {
             let mut ts_v = Transcript::new("magnetar-m3");
-            verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs")
+            crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("verify_vs"))
         };
         let t0 = std::time::Instant::now();
         let pcs = prove_pcs(
@@ -1307,7 +1312,7 @@ mod tests {
         let t1 = std::time::Instant::now();
         // Verifier: full replay — VS first, then PCS on the same transcript.
         let mut ts_v = Transcript::new("magnetar-m3");
-        let claims2 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("vs");
+        let claims2 = crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v).expect("vs"));
         verify_pcs(sys.a_rom, sys.log_t, &[], &claims2, &[], &pcs2, &mut ts_v).expect("pcs verify");
         let t_verify = t1.elapsed();
         eprintln!(
@@ -1324,7 +1329,7 @@ mod tests {
         let mut bad = pcs2.clone_cm(&params);
         bad.cm_g[0] ^= 1;
         let mut ts_v2 = Transcript::new("magnetar-m3");
-        let claims3 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v2).unwrap();
+        let claims3 = crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v2).unwrap());
         assert!(verify_pcs(sys.a_rom, sys.log_t, &[], &claims3, &[], &bad, &mut ts_v2).is_err());
         // Tamper: one mosaic round message flipped.
         let mut bad2 = pcs2.clone_cm(&params);
@@ -1332,7 +1337,7 @@ mod tests {
             m[0] = m[0].add(F256::ONE);
         }
         let mut ts_v3 = Transcript::new("magnetar-m3");
-        let claims4 = verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v3).unwrap();
+        let claims4 = crate::virtual_consumers::direct_vs(&verify_vs(sys.a_rom, sys.log_t, &input, &vs_proof, &mut ts_v3).unwrap());
         assert!(verify_pcs(sys.a_rom, sys.log_t, &[], &claims4, &[], &bad2, &mut ts_v3).is_err());
     }
 

@@ -20,6 +20,7 @@ pub mod protocol3;
 pub mod regs;
 pub mod state_continuity;
 pub mod wire;
+pub mod virtual_consumers;
 
 pub use ledger::{ClaimLedger, LedgerEntry, Stage};
 pub use protocol::STAGE_ORDER;
