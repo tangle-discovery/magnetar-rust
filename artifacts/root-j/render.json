@@ -1,0 +1,6 @@
+{
+  "status": "UNKNOWN",
+  "exit": 2,
+  "reason": "audit.mjs: no Chromium found; no render metrics measured",
+  "scope": "handoff.md Markdown reader page"
+}

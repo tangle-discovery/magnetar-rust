@@ -1,19 +1,18 @@
 # Magnetar Rust
 
-The inherited binding repairs reproduce on the current source. **Adoption remains blocked by required soundness and execution-budget gaps.** The target is 120 bits. The current full-system declaration stays at [0 established bits](magnetar.json), pending a valid derivation. The [gap ledger](gaps.json) and [security gate](docs/SOUNDNESS-CURRENT.md) name the unresolved obligations. The withheld check has yet to accept this run.
+**Keep Magnetar as research code while we finish proof-security and execution-limit repairs.** Honest executions verify and the checked modifications reject, but these tests do not establish the required 120-bit security. Adoption remains blocked. The current declaration stays at [0 established bits](magnetar.json), pending a complete derivation.
+
+The next decision is whether the repaired proof system is ready for performance redesign. That requires a valid security derivation, enforcement of the requested instruction budget, independent execution references, and acceptance by the withheld check. The [gap ledger](gaps.json) records those obligations. Three engineering teams are working concurrently on proving speed, proof bytes and verifier growth; their baseline measurements remain diagnostics until the security gate clears.
 
 ## Reproduced baseline
 
-The offline locked release build passed on source `1333707`. The existing native selfcheck passed [14 checks with no skips](artifacts/root-h/gate-1.log). Honest verification succeeds; changed output, wrong key and sampled byte flips reject. The stronger native control rejects an impossible algebraic relation and a coordinated polynomial mutation built from the current prefix and honest message challenge. FIPS guest-output checks passed [34 cases](artifacts/root-h/fips.json). The [receipt](artifacts/root-h/gates-receipt.json) records commands, source, executable digests and hardware.
+The offline locked release build passed on source `a72a28c`, retaining the protocol code from `9d14b0f`. The native selfcheck passed [14 checks with no skips](artifacts/root-j/gate-1.log). Honest verification succeeds; changed output, wrong key and sampled byte flips reject. The stronger native control rejects an impossible algebraic relation and a coordinated polynomial mutation built from the current prefix and honest message challenge. FIPS guest-output checks passed [34 cases](artifacts/root-j/fips.json). The [receipt](artifacts/root-j/gates-receipt.json) records commands, source, executable digests and hardware.
 
-This host is an AMD EPYC-Genoa sandbox with an [8-CPU quota and 16 GiB memory limit](artifacts/root-h/gates-receipt.json), using Rust 1.90.0. Release settings remain opt-level 3, thin LTO and four codegen units. A missing compiler and stale `sccache` environment setting were corrected locally. Vendored dependencies support the network-free build.
+This host is an AMD EPYC-Genoa sandbox with an [8-CPU quota and 16 GiB memory limit](artifacts/root-j/gates-receipt.json), using Rust 1.90.0. Release settings remain opt-level 3, thin LTO and four codegen units. A missing compiler and stale `sccache` environment setting were corrected locally. Vendored dependencies support the network-free build.
 
 ```sh
 cargo build --release --offline --locked
-GUEST_ELF="$PWD/guests/fibonacci.elf" bash scripts/selfcheck.sh
-python3 scripts/check-current-binding.py --out artifacts/recheck-binding
-python3 scripts/reference-fips.py --out artifacts/recheck-fips.json
-python3 artifacts/root-h/check-parameters.py
+python3 scripts/check-release-baseline.py --out artifacts/recheck-baseline
 ```
 
 The selfcheck uses a short halted guest. Its flat proof size and verification timings settle only those executions. True-trace growth remains a separate measurement. Running verification from a directory without programs also leaves OS-enforced file-read denial to the external jail.
@@ -42,4 +41,4 @@ The prover-rate team owns the first exact-release, true-trace stage profile at 2
 
 Current 2^20 and 2^22 release measurements are **UNKNOWN pending those runs**. The paper bar remains [7.2–8.7 million cycles/s, about 599 KiB, and 11–13 ms](https://eprint.iacr.org/2026/2423) at its stated workload, scale and hardware. No cross-machine normalization or new speedup is claimed. The historical 1.92x-per-doubling calculation and roughly 1000x diagnosis retain their attribution caveats; referee dispute `c309bb08b9af` stays open.
 
-All three gap leads started together in this run, each assigned three independent sandbox workers using Codex gpt-6.1-sol/xhigh subscriptions and canonical skills. A separate engineer owns the noninteractive theorem. Actual admitted nodes and sandbox receipts accompany each candidate. Soundness and correctness gate dominant-stage redesign; micro-kernels follow the resulting measured bottlenecks. The [dependency plan](review/plan.md), [registration](review/registration-20261031h.md) and [previous account](docs/handoff-before-20261031h.md) preserve the open work.
+All three gap leads started together in run j, each assigned three independent sandbox workers using Codex gpt-6.1-sol/xhigh subscriptions and canonical skills. A separate engineer owns the noninteractive theorem. Actual admitted nodes and sandbox receipts accompany each candidate; requested capacity is kept separate from observed execution. Soundness and correctness gate dominant-stage redesign; micro-kernels follow the resulting measured bottlenecks. The [dependency plan](review/plan.md), [current registration](review/registration-20261031j.md) and [previous account](docs/handoff-before-20261031h.md) preserve the open work.

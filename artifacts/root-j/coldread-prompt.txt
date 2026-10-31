@@ -1,0 +1,33 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Magnetar Rust
+
+**Keep Magnetar as research code while we finish proof-security and execution-limit repairs.** Honest executions verify and the checked modifications reject, but these tests do not establish the required 120-bit security. Adoption remains blocked. The current declaration stays at [0 established bits](magnetar.json), pending a complete derivation.
+
+The next decision is whether the repaired proof system is ready for performance redesign. That requires a valid security derivation, enforcement of the requested instruction budget, independent execution references, and acceptance by the withheld check. The [gap ledger](gaps.json) records those obligations. Three engineering teams are working concurrently on proving speed, proof bytes and verifier growth; their baseline measurements remain diagnostics until the security gate clears.
+
+## Reproduced baseline
+
+The offline locked release build passed on source `a72a28c`, retaining the protocol code from `9d14b0f`. The native selfcheck passed [14 checks with no skips](artifacts/root-j/gate-1.log). Honest verification succeeds; changed output, wrong key and sampled byte flips reject. The stronger native control rejects an impossible algebraic relation and a coordinated polynomial mutation built from the current prefix and honest message challenge. FIPS guest-output checks passed [34 cases](artifacts/root-j/fips.json). The [receipt](artifacts/root-j/gates-receipt.json) records commands, source, executable digests and hardware.
+
+This host is an AMD EPYC-Genoa sandbox with an [8-CPU quota and 16 GiB memory limit](artifacts/root-j/gates-receipt.json), using Rust 1.90.0. Release settings remain opt-level 3, thin LTO and four codegen units. A missing compiler and stale `sccache` environment setting were corrected locally. Vendored dependencies support the network-free build.
+
+```sh
+cargo build --release --offline --locked
+python3 scripts/check-release-baseline.py --out artifacts/recheck-baseline
+```
+
+The selfcheck uses a short halted guest. Its flat proof size and verification timings settle only those executions. True-trace growth remains a separate measurement. Running verification from a directory without programs also leaves OS-enforced file-read denial to the external jail.
+
+## Machine and proof construction
+
+The intended RV64I machine follows the commission's Harvard architecture: immutable public instructions and separate mutable byte-addressed data memory. Deterministic preprocessing expands the program into virtual instructions. BinaryRouter covers immediate and register shifts, their word variants, and byte, halfword and word stores. Guest sources and the exact seed/output ABI are preserved in the [previous full account](docs/handoff-before-20261031h.md) and [guest sources](guests/).
+
+The active construction joins the dual SIMD R1CS and Virtual Spartan, BinaryTwist for registers/RAM/tape/state, BinaryRouter, BinaryShout, and MosaicPCS over Ligerito with ring switching. One early common witness commitment precedes reduction challenges and binds the key, geometry, public input/output and header. Spartan messages bind before dependent challenges. A shared-field adjacent-state argument authenticates neighboring states; its malicious splice regression is retained.
+
+The verifier receives only
