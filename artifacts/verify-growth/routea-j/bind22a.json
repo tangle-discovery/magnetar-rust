@@ -1,0 +1,267 @@
+{
+  "kind": "evidence",
+  "sources": {
+    "rc3": {
+      "commit": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+      "files": {
+        "Cargo.toml": {
+          "present": true,
+          "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+        },
+        "Cargo.lock": {
+          "present": true,
+          "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+        },
+        "crates/mpcs/src/rs.rs": {
+          "present": true,
+          "sha256": "b857bfeeb4211ada680168495274ded548c953893ac92997aa77922d3338f069"
+        },
+        "crates/mpcs/src/evalarg.rs": {
+          "present": true,
+          "sha256": "deb9d865f1567783c52c3aebd514eeeb2e3cf0b7051233857f59f3242d50024e"
+        },
+        "crates/mpcs/src/commit.rs": {
+          "present": true,
+          "sha256": "3f0e4e4b8bed7cc3190375d6938964ed736f501f032ff393f407916f79b336d5"
+        },
+        "crates/mpcs/src/params.rs": {
+          "present": true,
+          "sha256": "e02a360662c59371375e67a60b60efe461ce338ce9af72b7bca598bbc926583b"
+        },
+        "crates/mprove/src/pcs.rs": {
+          "present": true,
+          "sha256": "96d510d4b3935833cab45e9aed9557857dd20a48d476060218ea420762b4afd6"
+        },
+        "crates/mprove/src/c3.rs": {
+          "present": true,
+          "sha256": "a94efbb335a7f03826baa99f1e639f6f8c64bfb8a6d9c74e2ff88ad8b018c41a"
+        },
+        "crates/mprove/src/bin/magnetar-verify.rs": {
+          "present": true,
+          "sha256": "5365f14cd01d1a46775e521f764a33232fb79265956f893f7eae216814c97ea5"
+        },
+        "guests/scale/src/fibonacci-scale/main.rs": {
+          "present": true,
+          "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1"
+        },
+        "guests/scale/bin/fibonacci-scale.e12.elf": {
+          "present": true,
+          "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+        },
+        "guests/scale/bin/fibonacci-scale.e20.elf": {
+          "present": true,
+          "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+        }
+      },
+      "tensor_terminal_function_sha256": null
+    },
+    "rc4": {
+      "commit": "2adaf6dbf3970e26cab0708dea9020fa56364544",
+      "files": {
+        "Cargo.toml": {
+          "present": true,
+          "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+        },
+        "Cargo.lock": {
+          "present": true,
+          "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+        },
+        "crates/mpcs/src/rs.rs": {
+          "present": true,
+          "sha256": "960c5dc51d9dc44fb43d333b5c430715b6245432c9cf5a2f680e39162a5bc566"
+        },
+        "crates/mpcs/src/evalarg.rs": {
+          "present": true,
+          "sha256": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec"
+        },
+        "crates/mpcs/src/commit.rs": {
+          "present": true,
+          "sha256": "e1017e1c7f6355ec17c6d0af2c7bc73f154556a0e7aba19112ba654d687e75e9"
+        },
+        "crates/mpcs/src/params.rs": {
+          "present": true,
+          "sha256": "bc1007e5ae471b430fe8dd45adf0dc9fe49655f35daf39d57d606dd66e5fabea"
+        },
+        "crates/mprove/src/pcs.rs": {
+          "present": true,
+          "sha256": "eb1591418d0f7c8841276cb5d8e7864ad62a4df995bbf14a74436766e82339c5"
+        },
+        "crates/mprove/src/c3.rs": {
+          "present": true,
+          "sha256": "a94efbb335a7f03826baa99f1e639f6f8c64bfb8a6d9c74e2ff88ad8b018c41a"
+        },
+        "crates/mprove/src/bin/magnetar-verify.rs": {
+          "present": true,
+          "sha256": "5365f14cd01d1a46775e521f764a33232fb79265956f893f7eae216814c97ea5"
+        },
+        "guests/scale/src/fibonacci-scale/main.rs": {
+          "present": true,
+          "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1"
+        },
+        "guests/scale/bin/fibonacci-scale.e12.elf": {
+          "present": true,
+          "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+        },
+        "guests/scale/bin/fibonacci-scale.e20.elf": {
+          "present": true,
+          "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+        }
+      },
+      "tensor_terminal_function_sha256": "6aaf15857415990e2c37a8e5f0fa4a7f4b407b86469b506a6d0ff06056ebf8e4"
+    },
+    "current": {
+      "commit": "837d34acf061ba8557e2b74d2219f6f4760fd012",
+      "files": {
+        "Cargo.toml": {
+          "present": true,
+          "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+        },
+        "Cargo.lock": {
+          "present": true,
+          "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+        },
+        "crates/mpcs/src/rs.rs": {
+          "present": true,
+          "sha256": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920"
+        },
+        "crates/mpcs/src/evalarg.rs": {
+          "present": true,
+          "sha256": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d"
+        },
+        "crates/mpcs/src/commit.rs": {
+          "present": true,
+          "sha256": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9"
+        },
+        "crates/mpcs/src/params.rs": {
+          "present": true,
+          "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f"
+        },
+        "crates/mprove/src/pcs.rs": {
+          "present": true,
+          "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969"
+        },
+        "crates/mprove/src/c3.rs": {
+          "present": true,
+          "sha256": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0"
+        },
+        "crates/mprove/src/bin/magnetar-verify.rs": {
+          "present": true,
+          "sha256": "ec32d3ae50075645fdbc35ca2956998fd03f6fc8afdfa2bb7a2ccd4ee5ef9965"
+        },
+        "guests/scale/src/fibonacci-scale/main.rs": {
+          "present": true,
+          "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1"
+        },
+        "guests/scale/bin/fibonacci-scale.e12.elf": {
+          "present": true,
+          "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+        },
+        "guests/scale/bin/fibonacci-scale.e20.elf": {
+          "present": true,
+          "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+        }
+      },
+      "tensor_terminal_function_sha256": "6aaf15857415990e2c37a8e5f0fa4a7f4b407b86469b506a6d0ff06056ebf8e4"
+    }
+  },
+  "historical_artifacts": [
+    {
+      "k": 12,
+      "files": {
+        "proof.bin": {
+          "sha256": "f416e2b40cbe618c5524002dc0ae6cbee9b1be5246f3034863376f2a69e6f7a2",
+          "bytes": 661912,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        },
+        "vk.bin": {
+          "sha256": "01905d4f305a18ad96148d3cd22d1159a59a984843b4e253348b940685b3bd19",
+          "bytes": 155,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        },
+        "seed.bin": {
+          "sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+          "bytes": 32,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        },
+        "public.json": {
+          "sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+          "bytes": 187,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        },
+        "prove.log": {
+          "sha256": "41d20d0decb0ba39feae4af4cce011d35677e9b6bfd09253534a1543c29e9908",
+          "bytes": 6600,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        },
+        "verify-timing.log": {
+          "sha256": "824a9c51e644c658ea837b069305501f4a095676f436e6dcc56d9e8ba935727c",
+          "bytes": 2887,
+          "last_commit": "3e4626a3cb5241a86fff4c77e4567d65149868a4",
+          "present_at_rc4": false
+        }
+      },
+      "magic": "MAGP",
+      "version": 1,
+      "log2_t": 12,
+      "retired": 3141,
+      "seed_hex": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
+    },
+    {
+      "k": 20,
+      "files": {
+        "proof.bin": {
+          "sha256": "4f0cb8d2d65eaed884111645f0e58e14c60f7c0f87da90f6bf805cb35a697a44",
+          "bytes": 958808,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        },
+        "vk.bin": {
+          "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+          "bytes": 155,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        },
+        "seed.bin": {
+          "sha256": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+          "bytes": 32,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        },
+        "public.json": {
+          "sha256": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+          "bytes": 187,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        },
+        "prove.log": {
+          "sha256": "4d8212f2b2d1436eb6de084ab150b16abcf7216a1a794daefd7d615a507dd7a0",
+          "bytes": 7009,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        },
+        "verify-timing.log": {
+          "sha256": "7bf955fc2a4e5960fdd08421107d84284fce57c8c0f945675f18903927969174",
+          "bytes": 3088,
+          "last_commit": "3b4c7841f9e90ec9a74e677ee8cf565629f8676e",
+          "present_at_rc4": false
+        }
+      },
+      "magic": "MAGP",
+      "version": 1,
+      "log2_t": 20,
+      "retired": 732652,
+      "seed_hex": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
+    }
+  ],
+  "assessment": "Historical rc4 and current contain the byte-identical tensor terminal function; rc3 lacks it. Full source differs, so this is a mechanism lineage check, not binary identity or a measured speedup.",
+  "historical_binary_sha256": null,
+  "historical_precise_hardware_identity": null,
+  "historical_build_argv_and_environment": "NOT present in the surviving warm-ladder report; rung driver gives cargo release offline locked and MAGNETAR_THREADS=6, but exact artifact build receipt is absent.",
+  "historical_binding_limit": "Surviving e12/e20 proof artifacts were committed after rc4; they cannot be called exact-rc4 measurements. Historical report seed c8b59506... matches surviving artifacts. Current pair must use fresh proofs.",
+  "regime_gate": "Unsafe baseline only: actual field points, virtual-segment discharge, exact-one Shout, cycle-budget binding, and the full noninteractive theorem remain required gaps. No tuning or security certification here."
+}
