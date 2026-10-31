@@ -171,12 +171,16 @@
     "bytes": 2455,
     "sha256": "53563cbb90994c1f090d5e31265d1328c54a40bb3095261fd0be1f480fa4a541"
   },
+  "result.md": {
+    "bytes": 4323,
+    "sha256": "362f7ed1c8c773a30ae099cd4c3149512fb9f89c44ecf831c919e7ab54099160"
+  },
   "selfcheck.log": {
     "bytes": 794,
     "sha256": "6939ccff17ae71166381b382b1ac97c2f8f1c6bc12a50463b9591b3b16f0075d"
   },
   "theorem.md": {
-    "bytes": 9401,
-    "sha256": "8c908bd47294f62d6dc29ce9bc7e70862e686b1be9769b24abe52bc9c12cedb9"
+    "bytes": 11977,
+    "sha256": "3abf6730cd845195298538a66561ab167b0aa05835d95e57d904f18217f2b498"
   }
 }
