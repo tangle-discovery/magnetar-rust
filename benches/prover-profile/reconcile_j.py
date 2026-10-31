@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Independent accounting of native-j receipts, never a soundness verdict.
+
+Use arrival times, not sums of printed deltas: C3 and Spartan have distinct
+clocks. Stage CPU is sampled; RSS maxima are observed lower bounds. Only
+wait4 supplies lifetime CPU and peak RSS. Incomplete receipts exit 2.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+SOURCE = "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed"
+STAGES = ("guest_exec build_vs prepare_pcs prove_vs twist_regs twist_ram tape "
+          "scan state shift store shout assemble pcs rom_open ram0_open serialize").split()
+MARK = re.compile(r"^\[c3-timing\]\s+(\S+)\s+")
+
+
+def number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("missing numeric observation")
+    if not math.isfinite(value) or value < 0:
+        raise ValueError("nonfinite or negative observation")
+    return value
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def reconcile(meta, final, events, samples, trace, expected_source=SOURCE):
+    if meta["source"] != expected_source:
+        raise ValueError("source differs from requested baseline")
+    for item in [meta["binary"], meta["runner"], *meta["inputs"]]:
+        if not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]):
+            raise ValueError("missing artifact identity")
+    if len(meta["inputs"]) < 2:
+        raise ValueError("program/input identities missing")
+    if final.get("complete") is not True or final["exit_code"] != 0:
+        raise ValueError("native child did not complete successfully")
+    elapsed, cpu = number(final["elapsed_s"]), number(final["cpu_s"])
+    lifetime_peak = number(final["rss_kib_lifetime_peak"])
+    if elapsed == 0 or cpu == 0 or lifetime_peak == 0:
+        raise ValueError("empty lifetime receipt")
+    rows, active = number(trace["records"]), number(trace["active_micro_rows"])
+    if rows != 1 << 20 or trace["log_t"] != 20 or active <= rows / 2:
+        raise ValueError("not an active trace in the target 2^20 bucket")
+    if active + number(trace["halted_rows"]) != rows:
+        raise ValueError("trace occupancy does not reconcile")
+    if number(trace["retired_rv64i"]) == 0:
+        raise ValueError("retired instruction receipt missing")
+    boundaries = []
+    previous = 0
+    for event in events:
+        wall = number(event["wall_s"])
+        if wall < previous or wall > elapsed:
+            raise ValueError("event clock outside lifetime or out of order")
+        previous = wall
+        match = MARK.match(event["line"])
+        if match and match[1] in STAGES:
+            snapshot = event["snapshot"]
+            boundaries.append((match[1], wall, number(snapshot["cpu_s"])))
+    if [x[0] for x in boundaries] != STAGES:
+        raise ValueError("missing, repeated, or out-of-order top-level stage")
+    all_samples = samples + [x["snapshot"] for x in events if x.get("snapshot")]
+    for sample in all_samples:
+        for key in ("wall_s", "cpu_s", "rss_kib", "threads"):
+            number(sample[key])
+        if sample["wall_s"] > elapsed or sample["rss_kib"] > lifetime_peak:
+            raise ValueError("sample exceeds wait4 lifetime")
+    output = []
+    previous_wall, previous_cpu = 0, 0
+    for label, wall, current_cpu in boundaries + [("cli_tail_selfverify_io", elapsed, cpu)]:
+        if current_cpu < previous_cpu:
+            raise ValueError("sampled CPU decreases")
+        window = [s for s in all_samples if previous_wall <= s["wall_s"] <= wall]
+        if not window:
+            raise ValueError("stage has no observations")
+        delta_wall, delta_cpu = wall - previous_wall, current_cpu - previous_cpu
+        output.append({"stage": label, "wall_s_arrival": delta_wall,
+                       "cpu_s_sampled": delta_cpu,
+                       "observed_cpu_parallelism": delta_cpu / delta_wall if delta_wall else None,
+                       "rss_kib_sampled_peak_lower_bound": max(s["rss_kib"] for s in window),
+                       "threads_max_observed": max(s["threads"] for s in window)})
+        previous_wall, previous_cpu = wall, current_cpu
+    return {"status": "ACCOUNTING_COMPLETE", "scope": "unsafe-baseline diagnostics only",
+            "full_system_security": "UNESTABLISHED", "source": meta["source"],
+            "binary_sha256": meta["binary"]["sha256"], "trace": trace,
+            "wall_s_lifetime": elapsed, "cpu_s_wait4": cpu,
+            "rss_kib_lifetime_peak_wait4": lifetime_peak,
+            "observed_cpu_parallelism_lifetime": cpu / elapsed,
+            "stage_peak_rss_exact": "UNKNOWN; sampled lower bounds only",
+            "work_unit_counts": "trace geometry only; operation counts require source/probe evidence",
+            "arrival_boundary_uncertainty": "pipe/scheduler delay; see raw events and samples",
+            "stages": output}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipt", type=Path)
+    parser.add_argument("--trace", required=True, type=Path)
+    parser.add_argument("--source", default=SOURCE)
+    args = parser.parse_args()
+    try:
+        result = reconcile(read_json(args.receipt / "meta.json"),
+                           read_json(args.receipt / "final.json"),
+                           [json.loads(x) for x in (args.receipt / "events.jsonl").read_text().splitlines()],
+                           [json.loads(x) for x in (args.receipt / "samples.jsonl").read_text().splitlines()],
+                           read_json(args.trace), args.source)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(json.dumps({"status": "UNKNOWN", "reason": str(error)}))
+        return 2
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

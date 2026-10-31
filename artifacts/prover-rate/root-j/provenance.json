@@ -1,0 +1,69 @@
+{
+  "kind": "evidence",
+  "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-4459e7c60f22",
+  "utc": "2026-10-31T22:51:40.110877+00:00",
+  "hostname": "a461db04007b",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "release_profile": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 4,
+    "panic": "abort"
+  },
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_log_sha256": "a7a2ba0b3369c10d14bd99db1861344dd629f3ece76649071bccff9d30fbc0bd",
+  "rust_toolchain": "1.90.0",
+  "environment_preparation": [
+    "source /opt/cache/cargo/env",
+    "unset RUSTC_WRAPPER",
+    "export RUSTUP_TOOLCHAIN=1.90.0"
+  ],
+  "binaries": {
+    "target/release/magnetar-preprocess": {
+      "sha256": "e36b9423bf718598283c23cdc48b4a2a60f5adde57a0ce59d915410b7c7e8670",
+      "bytes": 1363776
+    },
+    "target/release/magnetar-prove": {
+      "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e",
+      "bytes": 3625272
+    },
+    "target/release/magnetar-verify": {
+      "sha256": "ff755d3b496540822b11e4d7f63e8086568599bf2b39993489b6ed8d8466fe9b",
+      "bytes": 1888888
+    }
+  },
+  "selfcheck": {
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "exit_code": 0,
+    "observed": "PASS=14 FAIL=0 SKIP=0",
+    "scope": "short halted guest controls; not true-trace growth or security"
+  },
+  "profile": "2^20 profile: UNKNOWN until native receipt completes",
+  "full_system_security": "unestablished; diagnostics only"
+}
