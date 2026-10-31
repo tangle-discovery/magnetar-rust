@@ -1,3 +1,5 @@
 *.bin
 *.download
 scratch/
+continuity-native/probe
+continuity-native/core*

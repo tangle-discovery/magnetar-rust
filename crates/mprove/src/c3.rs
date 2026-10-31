@@ -1616,7 +1616,7 @@ mod tests {
         let mut input_words = vec![initial];
         input_words.extend_from_slice(&output_words[..7]);
         let witness_of = |ins: &[u128], outs: &[u128]| {
-            let mut rows = vec![vec![0u8; layout.total_cols as usize]; 8];
+            let mut rows = vec![vec![0u8; layout.total_cols() as usize]; 8];
             for (segment, words) in [
                 (marith::layout::SegId::StateIn, ins),
                 (marith::layout::SegId::StateOut, outs),
@@ -1628,7 +1628,7 @@ mod tests {
                     }
                 }
             }
-            mspartan::WitnessBits::from_bits(&rows, layout.total_cols as usize)
+            mspartan::WitnessBits::from_bits(&rows, layout.total_cols() as usize)
         };
         let witness = witness_of(&input_words, &output_words);
         assert_eq!(
