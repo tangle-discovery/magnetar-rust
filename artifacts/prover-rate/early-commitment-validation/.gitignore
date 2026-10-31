@@ -37,3 +37,4 @@ __pycache__/
 !fresh-baseline/proof.bin
 !fresh-baseline/vk.bin
 !fresh-baseline/public.json
+publication/
