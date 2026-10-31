@@ -1,0 +1,54 @@
+REGISTER_SLL_STATIC_EXPANSION pc=65544 start=2 rows=7
+ARCHITECTURAL requested=8 NotHalted { cycles: 8, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+MICRO requested=8 records=14 SLL_rows=7 SLL_retire_rows=1 end=NotHalted { cycles: 14, retired: 8, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+ROW requested=8 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false
+ROW requested=8 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false
+ROW requested=8 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false
+ROW requested=8 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false
+ROW requested=8 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false
+ROW requested=8 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false
+ROW requested=8 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false
+ROW requested=8 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false
+ROW requested=8 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false
+ROW requested=8 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false
+ROW requested=8 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false
+ROW requested=8 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false
+ROW requested=8 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false
+ROW requested=8 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false
+ARCHITECTURAL requested=9 Halted { cycles: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+MICRO requested=9 records=16 SLL_rows=7 SLL_retire_rows=1 end=Halted { cycles: 16, retired: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+ROW requested=9 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false
+ROW requested=9 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false
+ROW requested=9 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false
+ROW requested=9 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false
+ROW requested=9 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false
+ROW requested=9 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false
+ROW requested=9 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false
+ROW requested=9 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false
+ROW requested=9 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false
+ROW requested=9 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false
+ROW requested=9 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false
+ROW requested=9 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false
+ROW requested=9 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false
+ROW requested=9 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false
+ROW requested=9 row=14 pc=65568 micro_pc=14 retires=true retired=9 halted=false
+ROW requested=9 row=15 pc=0 micro_pc=15 retires=false retired=9 halted=true
+ARCHITECTURAL requested=10 Halted { cycles: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+MICRO requested=10 records=16 SLL_rows=7 SLL_retire_rows=1 end=Halted { cycles: 16, retired: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }
+ROW requested=10 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false
+ROW requested=10 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false
+ROW requested=10 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false
+ROW requested=10 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false
+ROW requested=10 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false
+ROW requested=10 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false
+ROW requested=10 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false
+ROW requested=10 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false
+ROW requested=10 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false
+ROW requested=10 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false
+ROW requested=10 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false
+ROW requested=10 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false
+ROW requested=10 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false
+ROW requested=10 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false
+ROW requested=10 row=14 pc=65568 micro_pc=14 retires=true retired=9 halted=false
+ROW requested=10 row=15 pc=0 micro_pc=15 retires=false retired=9 halted=true
+INDEPENDENT_MULTIROW_BOUNDARY_PASS
