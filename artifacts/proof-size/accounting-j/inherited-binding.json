@@ -1,0 +1,31 @@
+{
+  "status": "UNKNOWN",
+  "claim": "Inherited bind25b ~934 KiB proof and ~595 KB Mosaic opening",
+  "exact_proof_bytes": "UNKNOWN",
+  "mosaic_opening_bytes": "UNKNOWN",
+  "source_commit_for_measurement": "UNKNOWN",
+  "native_binary_sha256": "UNKNOWN",
+  "workload": "UNKNOWN",
+  "seed_hex": "UNKNOWN",
+  "requested_cycles": "UNKNOWN",
+  "retired": "UNKNOWN",
+  "format": "UNKNOWN",
+  "hardware": "UNKNOWN",
+  "refs_observed": [
+    "refs/remotes/origin/runs/magnetar-rust-20261025b/supervised-manager-04530cf6d46d 15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "refs/remotes/origin/runs/magnetar-rust-20261025b/supervised-manager-346c59102ff6 15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "refs/remotes/origin/runs/magnetar-rust-20261025b/supervised-manager-3b522740b507 15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "refs/remotes/origin/runs/magnetar-rust-20261025b/supervised-manager-e6b3ecac83b1 15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "refs/remotes/origin/runs/magnetar-rust-20261025b/supervised-manager-efde5f6e96fc 15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+    "refs/tags/magnetar-rust-20261025b/rc1 15903c122ea2470887e2bf9f04aaa49e5b93c0f7"
+  ],
+  "ref_observation_only": "All observed 25b refs point to 15903c122ea2470887e2bf9f04aaa49e5b93c0f7. A ref is not a measurement receipt and does not bind the claimed anatomy.",
+  "searches": [
+    "Visible Knowledge search: bind25b; Mosaic opening anatomy; proof-size work",
+    "Explicit inherited:magnetar-rust-20261025b resolution of magnetar-rust-work-proof-size-state/anatomy/bind25b: missing",
+    "git ls-tree -r --name-only HEAD: no bind25b/anatomy path",
+    "git ls-tree -r --name-only 15903c1: no bind25b/anatomy path",
+    "Local commissioned work/state paths absent; current root work is in Knowledge"
+  ],
+  "decision": "Do not reuse an unbound proof. Generate and retain source-bound current small and true T=2^20 artifacts. Keep baselines separate."
+}

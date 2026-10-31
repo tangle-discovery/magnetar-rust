@@ -1,0 +1,4 @@
+ACCEPT_ROUNDTRIP log_t=20 retired=732652 g_log=33 rom_log=14 ram_log=13
+G {"dims":[[20,6],[15,5]],"queries":149,"log_inv_rate":3,"native_roots":1,"native_row_fields":19072,"native_path_nodes":6109,"native_rounds":20}
+ROM {"dims":[[1,6]],"queries":149,"log_inv_rate":3,"native_roots":0,"native_row_fields":1024,"native_path_nodes":64,"native_rounds":1}
+RAM0 {"dims":[[0,6]],"queries":149,"log_inv_rate":3,"native_roots":0,"native_row_fields":512,"native_path_nodes":24,"native_rounds":0}

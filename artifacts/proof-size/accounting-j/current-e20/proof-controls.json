@@ -1,0 +1,273 @@
+{
+  "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+  "source_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "records": [
+    {
+      "control": "honest/program-absent-working-directory",
+      "exit": 0,
+      "expected_accept": true,
+      "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+      "stderr": "[verify-warm] run 1/1 65.26 ms ACCEPT\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 0",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e18cf03d695e885df30ebe117b49ed50522b93dcbd38b235d2502761aa787e37",
+      "stderr": "magnetar-verify: REJECT \u2014 bad magic\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 20",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "52d37f4fff01a662e882cbffb5392291a7580261b27a6535821e7ef092198b1b",
+      "stderr": "[verify-warm] run 1/1 7.13 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 11812",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "d66ce99056b6ab384127bdb72cf1dd83632003eb6d827abc6eea76404363d8f5",
+      "stderr": "[verify-warm] run 1/1 10.35 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 57175",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "f303853b7965f067a2942d4f7d4bb749f9348b62cdab39a1fc835b4806429803",
+      "stderr": "[verify-warm] run 1/1 19.06 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 108376",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "5fca931190bd04722e536c6f23414438c59d0cb117adb8d9fc9cfc6a0ba61e8d",
+      "stderr": "[verify-warm] run 1/1 17.78 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: twist stage: echoed q \u2260 redrawn challenge\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 114350",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "24d4b669f1a533fd59223ab056bc26d9534bf7b7e3dea14694905546d75daf86",
+      "stderr": "[verify-warm] run 1/1 11.53 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: I2[0]: round 30 does not telescope\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 171525",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "808cfe39c310f921fcf19ccb7bec485b49106f3fdd9b43c9e74d813d91545c7d",
+      "stderr": "[verify-warm] run 1/1 12.61 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: round 18 does not telescope\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 226584",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "6326facc4a9ce0956b514cfef3885eb2261e28ecc0120d4b42f887ca6f042e9b",
+      "stderr": "[verify-warm] run 1/1 17.30 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 228700",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e4e48d452119e12b4c92e0ba71fef5beeb967375c28887524cb8407019e56212",
+      "stderr": "[verify-warm] run 1/1 9.13 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc0 (25 vars): sumcheck: RoundSumMismatch\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 266888",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "4177dc94f77a15249deacd643b9cb3f158b6938799efd4877870b1a8888ef20c",
+      "stderr": "[verify-warm] run 1/1 10.44 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: twist stage: echoed q \u2260 redrawn challenge\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 285875",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "deb25987832f82dc1dfc13ccb02a57dbe1ad7d808acd76785cfe798b46389c78",
+      "stderr": "[verify-warm] run 1/1 10.24 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 310712",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e0f6366d450f3d3d0f771c35454d086d040e6c595c0d701479ba348783b3f441",
+      "stderr": "[verify-warm] run 1/1 28.52 ms REJECT\nmagnetar-verify: REJECT \u2014 unsupported combined state section version\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 315056",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e6d0aa6d2ab5fb4fbdbba4f654b4b96956a22e15ee0b31f4ec00c585fe8be41d",
+      "stderr": "[verify-warm] run 1/1 20.52 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 0 does not telescope\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 322996",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "ccc9b3549301c0a1533293d89efed8fa0f055e938f7f8d60eeb17bac39752805",
+      "stderr": "[verify-warm] run 1/1 17.03 ms REJECT\nmagnetar-verify: REJECT \u2014 non-canonical field element\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 331524",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "818b6bf72f06ba4df88cae78c223834f7c171a5a850b24cd4d8f1b509ee3adc5",
+      "stderr": "[verify-warm] run 1/1 13.46 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 343050",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "535a98067922c6d6affef039b19131431235eb3acdbeabe44213dc90da790ec8",
+      "stderr": "[verify-warm] run 1/1 22.66 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: shout sc3: sumcheck: RoundSumMismatch\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 348656",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e5ad1d3b14bdb921695fbd3fd2e2e803d59a0f3e75edb4556ca39eebb1205a1c",
+      "stderr": "[verify-warm] run 1/1 6.66 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 400225",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "2ce477d661e72e80cf6c35e0451f67b0ca632f06af1adfc34031ff408a5ced20",
+      "stderr": "[verify-warm] run 1/1 27.46 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 457400",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "f601a8527b673290080534d28d1a89b1b4d37594b8c389d3dbfa5ed05fa148c1",
+      "stderr": "[verify-warm] run 1/1 22.97 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 514575",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "0196eb45025607c6025383233d1649cfa5b7c39b2e351e553336cceec0acbc01",
+      "stderr": "[verify-warm] run 1/1 29.83 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 571750",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "23bb710ab2210160d5360ac0d9caf43c3b18633e4ebfd07df38b5f768de23eb7",
+      "stderr": "[verify-warm] run 1/1 29.66 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 628925",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "d6939b424a866c613057becf88314d57fd754f57d2d586b81b6e8cae3fdaeefa",
+      "stderr": "[verify-warm] run 1/1 30.86 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 686100",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "dbf9c3eb4ff68eaf2348119e1f4a63a8fd3bb9d6819706f7f9c0131a3f77bca5",
+      "stderr": "[verify-warm] run 1/1 29.24 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 743275",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "b48edeb44704880f5ed1ecb126239bfe073adae4ebf40b1e76b43fee1e2ce5fa",
+      "stderr": "[verify-warm] run 1/1 29.17 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 800450",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "5b3ec3dfbebcd7f5fa06381e69068f07dd1500124a3e17020e4825ca1e5dd000",
+      "stderr": "[verify-warm] run 1/1 36.64 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 857625",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "c49550b64fd7f6ec753d89e49100a698dd88768edb383950584fcc0679147043",
+      "stderr": "[verify-warm] run 1/1 28.43 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 914800",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "6b18171613710c626b165df9333458187c736be1f30d79b7400468e284439131",
+      "stderr": "[verify-warm] run 1/1 59.91 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "byte-flip at 914807",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "3275a3205e9ebeabb85b4b6bf879c9e346aa510689f2ea9165a1a9dcd2df59b3",
+      "stderr": "[verify-warm] run 1/1 44.22 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "truncated",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "e4547b84cbcd225909a3c6b529f37dfbfd5763cebad3f8f7582eee863a7bcf96",
+      "stderr": "[verify-warm] run 1/1 5.11 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "changed-public-output",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+      "stderr": "[verify-warm] run 1/1 6.15 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "changed-public-input",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+      "stderr": "[verify-warm] run 1/1 7.23 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    },
+    {
+      "control": "wrong-program-key",
+      "exit": 1,
+      "expected_accept": false,
+      "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "verifier_sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+    }
+  ],
+  "count": 33,
+  "verdict": "BOUND_NATIVE_CONTROLS_PASS",
+  "limitation": "Program-free working directory is not an OS file-access jail; controls do not establish 120-bit soundness."
+}

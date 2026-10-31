@@ -1,0 +1,62 @@
+{
+  "status": "measurements complete; Knowledge archive confirmation pending",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-8d150267ebb5",
+  "commits_newest_first": [
+    "96b2e6aa8151c0e796be5609cb3a9d083a4889fc",
+    "2636c7f83b7632607184c1eeac12adf172c99774",
+    "fc68a4932c5fc824695541ee8fa83f8f6ba341df"
+  ],
+  "protocol_source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "scale": {
+    "T": 1048576,
+    "retired": 732652,
+    "proof_bytes": 914808,
+    "KiB": "893.3671875",
+    "KB": "914.808",
+    "mosaic_section_bytes": 566152,
+    "g_opening_bytes": 517548,
+    "rom_opening_bytes": 29196,
+    "ram0_opening_bytes": 19404,
+    "proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+  },
+  "small": {
+    "T": 128,
+    "retired": 108,
+    "proof_bytes": 462812
+  },
+  "checks": {
+    "offline_locked_build": "PASS",
+    "selfcheck": "14/0/0",
+    "accounting_degradations_rejected_per_proof": 59,
+    "native_controls_per_proof": 33,
+    "Knowledge_local_replay": "PASS both proofs"
+  },
+  "security": {
+    "target": 120,
+    "declared_achieved": 0,
+    "classification": "unsafe-baseline diagnosis; no whole-system acceptance"
+  },
+  "inherited_bind25b": "UNKNOWN: source/workload/input/binary/proof receipt unavailable; no comparison gain claimed",
+  "sandbox": "sandbox-8d150267ebb5",
+  "actor": "magnetar-rust-sandbox-20261031j:s1:s0",
+  "container": "ef81c8620c49",
+  "hardware": "AMD EPYC-Genoa virtual CPU, 8 affinity/quota CPUs, memory cap17179869184B",
+  "pending": {
+    "phase1": "24 individual Knowledge writes submitted, not yet all confirmed",
+    "phase2": "28-page 2183237-character batch got HTTP502; single report_blocked recovery in flight",
+    "state_read": "knowledge_read#18; do not repeat, wait for completion receipt",
+    "gitignore_read": "knowledge_read#23; do not repeat, wait for completion receipt"
+  },
+  "next": [
+    "Collect deferred Knowledge completion receipts.",
+    "Update assigned accounting-j.md using returned pageDigest and .publish/accounting-j.md.",
+    "Update .gitignore code page using returned digest.",
+    "Verify all code/evidence pages, then call submit_result for the concrete measurement outcome."
+  ],
+  "prepared_files": [
+    "artifacts/proof-size/accounting-j/.publish/accounting-j.md",
+    "artifacts/proof-size/accounting-j/.publish/anatomy.md",
+    "artifacts/proof-size/accounting-j/.publish/phase2.txt",
+    "artifacts/proof-size/accounting-j/.publish/phase2-manifest.json"
+  ]
+}

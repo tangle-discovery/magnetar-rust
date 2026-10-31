@@ -1,0 +1,35 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Exact proof bytes — current baseline
+
+Retain the current proof as the size baseline for the security repairs. Every byte is accounted for. Confidence is high in the byte counts; the whole-system security argument remains open. Keep the target at 120 bits and the declared achieved level at 0.
+
+The older bind25b measurement has no available receipt matching its source, program, input and proof. Its reported size remains UNKNOWN. A recovered older proof with that receipt, or a proof from repaired source on the same workload, would change the comparison. No before/after gain is claimed.
+
+Mosaic is the combined proof section for committed data. It contains an execution-data proof part (G), a fixed-program proof part (ROM), an initial-memory proof part and a 4-byte length. These parts are called openings. The verification key (VK) and public JSON are separate files.
+
+| Scale artifact | Exact bytes | KiB, divisor 1024 | KB, divisor 1000 |
+|---|---:|---:|---:|
+| Proof file | 914808 | 893.3671875 | 914.808 |
+| Complete Mosaic section | 566152 | 552.8828125 | 566.152 |
+| Execution-data opening (G), with commitment | 517548 | 505.41796875 | 517.548 |
+| Program-data opening (ROM) | 29196 | 28.51171875 | 29.196 |
+| Initial-memory opening | 19404 | 18.94921875 | 19.404 |
+| Verification key (VK), separate file | 155 | 0.1513671875 | 0.155 |
+| Public JSON, separate file | 187 | 0.1826171875 | 0.187 |
+
+
+Source: 9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed. Program: guests/scale/bin/fibonacci-scale.e20.elf. Padded trace: 1, 048, 576 rows; executed instructions: 732, 652; requested budget: 1, 048, 576. Input seed and native binary digests are in provenance. The separately retained small proof is 462, 812 bytes; it validates the decoder and accounting controls.
+
+The whole proof partitions into 56 bytes of outer framing, 9072 bytes of internal framing, 377568 bytes of 32-byte field slots, 329744 bytes of 16-byte field slots and 198368 bytes of digest roots/paths: 914808 bytes exactly. Every offset, round and field count; technical anatomy and scope.
+
+Checks pass on both retained proofs: 59 accounting degradations reject;33 native checks give one honest acceptance and 32 rejections of altered proofs, public input/output or program key. The offline locked build passes; selfcheck reports 14 passed, 0 failed, 0 skipped. Program-free working-directory checks leave OS-enforced file-access isolation unmeasured. Controls and exact commands, selfcheck.
+
+Hardware: AMD EPYC-Genoa virtual CPU;8 CPUs in affinity and quota; memory cap 17, 179, 869, 184 bytes; RAYON_NUM_THREADS=8. Sandbox sandbox-8d150267ebb5, container ef81c8620c49, actor magnetar-rust-sandbox-20261031j:s1:s0. Rust 1.99.1 is preinstalled at /nix/profile/bin; add it to PATH. Native resource receipt.
+
+Run

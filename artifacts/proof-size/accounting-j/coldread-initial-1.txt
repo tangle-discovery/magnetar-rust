@@ -1,0 +1,4 @@
+1. Use the current proof as the size baseline; wait for security repairs before claiming improvement.
+2. The byte counts look well checked; security remains unproven.
+3. New proofs after repairs, or the older proof with complete provenance, would change the comparison.
+Stuck on: "bind25b", "manifest security_bits=0", "padded trace rows", "ELF", "retired108", "Ligerito argument", "batch and ring-switch data", "accounting degradations", "sum-check rounds", "VS", "TwistRegs", "TwistRAM", "TapeScan", "RouterShift", "RouterStore", "Shout", "field slots", "authentication paths", "Ligerito row"
