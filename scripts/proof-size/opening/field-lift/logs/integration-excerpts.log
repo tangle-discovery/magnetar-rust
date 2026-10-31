@@ -1,0 +1,299 @@
+error[E0053]: method `challenge_field` has an incompatible type for trait
+  --> crates/mprove/src/memstages_stages.rs:81:38
+   |
+81 |     fn challenge_field(&mut self) -> u128 {
+   |                                      ^^^^ expected `F256`, found `u128`
+   |
+   = note: expected signature `fn(&mut FsChallenges<'_>) -> F256`
+              found signature `fn(&mut FsChallenges<'_>) -> u128`
+help: change the output type to match the trait
+   |
+81 -     fn challenge_field(&mut self) -> u128 {
+81 +     fn challenge_field(&mut self) -> F256 {
+   |
+
+error[E0308]: arguments to this function are incorrect
+   --> crates/mprove/src/c3.rs:736:53
+    |
+736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^ ------  -------- expected `F256`, found `u128`
+    |                                                                           |
+    |                                                                           expected `F256`, found `u128`
+    |
+
+error[E0308]: arguments to this function are incorrect
+   --> crates/mprove/src/c3.rs:736:53
+    |
+736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^ ------  -------- expected `F256`, found `u128`
+    |                                                                           |
+    |                                                                           expected `F256`, found `u128`
+    |
+note: function defined here
+   --> crates/mmem/src/dep/field.rs:27:8
+    |
+ 27 | pub fn mul(a: K, b: K) -> K {
+    |        ^^^
+
+error[E0308]: mismatched types
+   --> crates/mprove/src/c3.rs:736:35
+    |
+736 |             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+    |             --------------------- ^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+    |             |
+    |             arguments to this function are incorrect
+    |
+
+error[E0308]: mismatched types
+   --> crates/mprove/src/memstages_stages.rs:103:9
+    |
+102 |       pub fn claim(&self, id: usize) -> Result<K, String> {
+    |                                         ----------------- expected `Result<u128, String>` because of return type
+103 | /         self.sc
+104 | |             .claims
+105 | |             .iter()
+106 | |             .find(|c| c.id == id)
+107 | |             .map(|c| c.value)
+108 | |             .ok_or_else(|| format!("claim id {id} missing"))
+    | |____________________________________________________________^ expected `Result<u128, String>`, found `Result<F256, String>`
+    |
+    = note: expected enum `Result<u128, _>`
+               found enum `Result<F256, _>`
+
+error[E0308]: mismatched types
+   --> crates/mprove/src/memstages_stages.rs:114:51
+    |
+114 |         Factor::Table(t) => Some((t.vars.clone(), t.vals.clone(), Some(t.id))),
+    |                                                   ^^^^^^^^^^^^^^ expected `Vec<u128>`, found `Vec<F256>`
+    |
+
+error[E0277]: a value of type `Vec<u128>` cannot be built from an iterator over elements of type `F256`
+   --> crates/mprove/src/memstages_stages.rs:331:18
+    |
+331 |                 .collect()
+    |                  ^^^^^^^ value of type `Vec<u128>` cannot be built from `std::iter::Iterator<Item=F256>`
+    |
+help: the trait `FromIterator<F256>` is not implemented for `Vec<u128>`
+      but trait `FromIterator<u128>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `u128`, found `F256`
+note: the method call chain might not have had the expected associated types
+   --> crates/mprove/src/memstages_stages.rs:327:18
+    |
+325 |               p.factors
+    |               --------- this expression has type `Vec<Factor>`
+326 |                   .iter()
+    |                    ------ `Iterator::Item` is `&Factor` here
+327 |                   .filter_map(|f| match f {
+    |  __________________^
+328 | |                     Factor::Const(c) => Some(*c),
+329 | |                     _ => None,
+330 | |                 })
+
+error[E0369]: no implementation for `F256 & {integer}`
+    --> crates/mprove/src/memstages_stages.rs:1247:33
+     |
+1247 |         comp.iter().map(|&x| (x & 1) as u8).collect(),
+     |                               - ^ - {integer}
+     |                               |
+     |                               F256
+     |
+note: `F256` does not implement `BitAnd<{integer}>`
+    --> crates/mfield/src/tower256.rs:22:1
+     |
+  22 | pub struct F256 {
+     | ^^^^^^^^^^^^^^^ `F256` is defined in another crate
+
+error[E0308]: mismatched types
+    --> crates/mprove/src/memstages_stages.rs:1296:35
+     |
+1296 |     let wts = twist::word_weights(&r_o);
+     |               ------------------- ^^^^ expected `&[F256]`, found `&Vec<u128>`
+     |               |
+     |               arguments to this function are incorrect
+     |
+
+error[E0271]: type mismatch resolving `<IterMut<'_, F256> as IntoIterator>::Item == &mut u128`
+    --> crates/mprove/src/memstages_stages.rs:3101:20
+     |
+3101 |         out.extend(r.0.iter_mut());
+     |             ------ ^^^^^^^^^^^^^^ expected `&mut u128`, found `&mut F256`
+     |             |
+     |             required by a bound introduced by this call
+     |
+     = note: expected mutable reference `&'a mut u128`
+                found mutable reference `&mut F256`
+note: the method call chain might not have had the expected associated types
+    --> crates/mprove/src/memstages_stages.rs:3101:24
+     |
+3101 |         out.extend(r.0.iter_mut());
+     |                    --- ^^^^^^^^^^ `IntoIterator::Item` is `&mut F256` here
+     |                    |
+     |                    this expression has type `Vec<F256>`
+note: required by a bound in `extend`
+    --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/collect.rs:416:4
+
+error[E0308]: mismatched types
+    --> crates/mprove/src/memstages_stages.rs:3104:18
+
+error[E0308]: mismatched types
+   --> crates/mprove/src/memwire.rs:148:27
+    |
+148 |         absorb_fld(tr, d, c.value);
+    |         ----------        ^^^^^^^ expected `u128`, found `F256`
+    |         |
+    |         arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates/mprove/src/memwire.rs:126:15
+    |
+126 | pub(crate) fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {
+    |               ^^^^^^^^^^                              ----
+
+error[E0308]: arguments to this function are incorrect
+   --> crates/mprove/src/memwire.rs:371:36
+    |
+371 |                     e = mul(e, add(add(1, mt), ((twist::REG_SP_INDEX >> t) & 1) as u128));
+    |                                    ^^^ -  -- expected `F256`, found `u128`
+    |                                        |
+    |                                        expected `F256`, found integer
+    |
+
+error[E0271]: expected `{closure@memwire.rs:745:49}` to return `(F256, F256)`, but it returns `(u128, u128)`
+   --> crates/mprove/src/memwire.rs:745:53
+    |
+745 |                         .chain(compf.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+    |                          -----                  --- ^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `(F256, F256)`, found `(u128, u128)`
+    |                          |                      |
+    |                          |                      this closure
+    |                          required by a bound introduced by this call
+    |
+    = note: expected tuple `(F256, F256)`
+               found tuple `(u128, u128)`
+    = note: required for `Map<Iter<'_, Vec<u128>>, {closure@memwire.rs:745:49}>` to implement `Iterator`
+note: required by a bound in `std::iter::Iterator::chain`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:510:4
+    = note: the full name for the type has been written to '/home/agent/workspace/repo/target/release/deps/mprove-4f48d90d7759d0b7.long-type-12513127830251092509.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0599]: the method `chain` exists for struct `Chain<Once<(F256, F256)>, Map<Iter<'_, Vec<u128>>, {closure@...}>>`, but its trait bounds were not satisfied
+   --> crates/mprove/src/memwire.rs:746:26
+    |
+744 |                       let pairs1: Vec<(K, K)> = std::iter::once((eqf[2 * e2], eqf[2 * e2 + 1]))
+    |  _______________________________________________-
+
+error[E0599]: the method `chain` exists for struct `Chain<Once<(F256, F256)>, Map<Iter<'_, Vec<u128>>, {closure@...}>>`, but its trait bounds were not satisfied
+   --> crates/mprove/src/memwire.rs:746:26
+    |
+744 |                       let pairs1: Vec<(K, K)> = std::iter::once((eqf[2 * e2], eqf[2 * e2 + 1]))
+    |  _______________________________________________-
+745 | |                         .chain(compf.iter().map(|c| (c[2 * e2], c[2 * e2 + 1])))
+746 | |                         .chain(std::iter::once((vsf[2 * e2], vsf[2 * e2 + 1])))
+    | |                         -^^^^^ method cannot be called due to unsatisfied trait bounds
+    | |_________________________|
+    |
+    |
+    = note: the following trait bounds were not satisfied:
+            `<std::iter::Map<std::slice::Iter<'_, Vec<u128>>, {closure@crates/mprove/src/memwire.rs:745:49: 745:52}> as Iterator>::Item = (F256, F256)`
+            which is required by `std::iter::Chain<std::iter::Once<(F256, F256)>, std::iter::Map<std::slice::Iter<'_, Vec<u128>>, {closure@crates/mprove/src/memwire.rs:745:49: 745:52}>>: Iterator`
+            `std::iter::Chain<std::iter::Once<(F256, F256)>, std::iter::Map<std::slice::Iter<'_, Vec<u128>>, {closure@crates/mprove/src/memwire.rs:745:49: 745:52}>>: Iterator`
+            which is required by `&mut std::iter::Chain<std::iter::Once<(F256, F256)>, std::iter::Map<std::slice::Iter<'_, Vec<u128>>, {closure@crates/mprove/src/memwire.rs:745:49: 745:52}>>: Iterator`
+    = note: the full name for the type has been written to '/home/agent/workspace/repo/target/release/deps/mprove-4f48d90d7759d0b7.long-type-6208324519738916543.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0271]: expected `{closure@memwire.rs:750:53}` to return `(F256, F256)`, but it returns `(u128, u128)`
+   --> crates/mprove/src/memwire.rs:750:57
+    |
+
+error[E0277]: a value of type `Vec<u128>` cannot be built from an iterator over elements of type `F256`
+   --> crates/mprove/src/memwire.rs:897:57
+    |
+897 |     let mut gf: Vec<K> = g.iter().map(|&x| mul(x, ceq)).collect();
+    |                                                         ^^^^^^^ value of type `Vec<u128>` cannot be built from `std::iter::Iterator<Item=F256>`
+    |
+help: the trait `FromIterator<F256>` is not implemented for `Vec<u128>`
+      but trait `FromIterator<u128>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `u128`, found `F256`
+note: the method call chain might not have had the expected associated types
+   --> crates/mprove/src/memwire.rs:897:35
+    |
+897 |     let mut gf: Vec<K> = g.iter().map(|&x| mul(x, ceq)).collect();
+    |                          - ------ ^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` changed to `F256` here
+    |                          | |
+    |                          | `Iterator::Item` is `&u128` here
+    |                          this expression has type `&[u128]`
+note: required by a bound in `std::iter::Iterator::collect`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0308]: arguments to this function are incorrect
+
+error[E0308]: arguments to this function are incorrect
+  --> crates/mprove/src/memwire_stages.rs:54:32
+   |
+54 |                 e = mul(e, add(add(1, pt[t]), ((u >> t) & 1) as u128));
+   |                                ^^^ -  ----- expected `F256`, found `u128`
+   |                                    |
+   |                                    expected `F256`, found integer
+   |
+note: function defined here
+  --> crates/mmem/src/dep/field.rs:19:8
+   |
+19 | pub fn add(a: K, b: K) -> K {
+   |        ^^^
+
+error[E0308]: mismatched types
+  --> crates/mprove/src/memwire_stages.rs:54:47
+   |
+54 |                 e = mul(e, add(add(1, pt[t]), ((u >> t) & 1) as u128));
+   |                            ---                ^^^^^^^^^^^^^^^^^^^^^^ expected `F256`, found `u128`
+   |                            |
+   |                            arguments to this function are incorrect
+   |
+
+error[E0631]: type mismatch in function arguments
+   --> crates/mprove/src/memwire_stages.rs:514:18
+    |
+514 |         .fold(0, add);
+    |          ----    ^^^
+    |          |       |
+    |          |       expected due to this
+    |          |       found signature defined here
+    |          required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(u128, F256) -> _`
+               found function signature `fn(F256, F256) -> _`
+note: required by a bound in `std::iter::Iterator::fold`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2660:4
+help: consider wrapping the function in a closure
+    |
+514 |         .fold(0, |arg0: u128, arg1: F256| add(/* F256 */, arg1));
+    |                  ++++++++++++++++++++++++    ++++++++++++++++++
+
+error[E0308]: arguments to this function are incorrect
+   --> crates/mprove/src/memwire_stages.rs:561:49
+    |
+
+error[E0277]: a value of type `Vec<u128>` cannot be built from an iterator over elements of type `F256`
+   --> crates/mprove/src/memwire_stages.rs:709:10
+    |
+709 |         .collect();
+    |          ^^^^^^^ value of type `Vec<u128>` cannot be built from `std::iter::Iterator<Item=F256>`
+    |
+help: the trait `FromIterator<F256>` is not implemented for `Vec<u128>`
+      but trait `FromIterator<u128>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/alloc/src/vec/mod.rs:3993:0
+    = help: for that trait implementation, expected `u128`, found `F256`
+note: the method call chain might not have had the expected associated types
+   --> crates/mprove/src/memwire_stages.rs:708:10
+    |
+707 |     let base: Vec<K> = (0..nc)
+    |                        ------- this expression has type `Range<usize>`
+708 |         .map(|j| mul(mul(eqj[j], qlo_s[j]), qhi_s[j]))
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `F256` here
+note: required by a bound in `std::iter::Iterator::collect`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/iter/traits/iterator.rs:2073:4
+
+error[E0308]: arguments to this function are incorrect
+   --> crates/mprove/src/memwire_stages.rs:730:36
+
