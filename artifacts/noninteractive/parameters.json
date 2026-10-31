@@ -21,6 +21,7 @@
     "complete_active_reduction_relations_sound": false,
     "strong_round_by_round_doomed_sets_all_partial_transcripts": false,
     "polynomial_time_round_by_round_extractor": false,
+    "adaptive_instance_extraction_theorem_instantiated": false,
     "component_split_ligerito_proximity_theorem_instantiated": false,
     "initial_fold_sampling_premise_for_external_r": false,
     "actual_chain_mapped_to_CMS19_or_changed_to_CMS19_chain": false,

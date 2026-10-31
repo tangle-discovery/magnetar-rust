@@ -40,7 +40,7 @@ def main():
         item = {'n': int(row['log_len']), 'frozen_dims': dims,
                 'active_codec_bytes': actual, 'scenarios': []}
         for ss, e, h, f in [(149,3,48,32), (300,3,48,32), (303,3,48,32),
-                             (300,3,48,64), (445,3,64,64),
+                             (300,3,48,64), (306,3,48,64), (445,3,64,64),
                              (368,2,48,64), (273,4,48,64)]:
             cost = ligerito_size(dims, ss, e, h, f)
             item['scenarios'].append({'queries':ss, 'log_inverse_rate':e,

@@ -1,5 +1,5 @@
 {
-  "scope": "conditional BCS arithmetic and source gap witness; not full proof",
+  "scope": "conditional fixed-statement CMS19 arithmetic; not adaptive or full proof",
   "active_proximity_bits_per_level": 123.681174785,
   "active_proximity_bits_ten_level_union": 120.35924669,
   "oracle_budget": {
@@ -220,11 +220,20 @@
       "digest_bits": 488
     }
   ],
+  "adaptive_successor_stage_only": {
+    "source": "CDHZ26 / ePrint2025/2166, Theorems6.9/6.10 and11.3",
+    "RBR_to_PQSR_factor": 80,
+    "compiler_PQSR_factor": 4,
+    "proximity_queries_at_rate1over8_for_320T2_term_at_most_quarter": 306,
+    "other_terms": "verifier-randomness entropy, multi-extraction, offline/online and commutativity obligations uninstantiated",
+    "status": "not a complete adaptive loss certificate"
+  },
   "full_system_security_bits": 0,
   "unestablished_premises": [
     "complete_active_reduction_relations_sound",
     "strong_round_by_round_doomed_sets_all_partial_transcripts",
     "polynomial_time_round_by_round_extractor",
+    "adaptive_instance_extraction_theorem_instantiated",
     "component_split_ligerito_proximity_theorem_instantiated",
     "initial_fold_sampling_premise_for_external_r",
     "actual_chain_mapped_to_CMS19_or_changed_to_CMS19_chain",

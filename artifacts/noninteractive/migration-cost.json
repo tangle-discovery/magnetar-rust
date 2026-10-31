@@ -69,6 +69,20 @@
           "status": "hypothetical size only, no soundness certification"
         },
         {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 9408,
+          "rows_bytes": 8192,
+          "paths_bytes": 1152,
+          "roots_bytes": 0,
+          "rounds_bytes": 64,
+          "tree_digest_storage_bytes": 720,
+          "delta_from_active": 416,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
           "queries": 445,
           "log_inverse_rate": 3,
           "digest_bytes": 64,
@@ -179,6 +193,20 @@
           "status": "hypothetical size only, no soundness certification"
         },
         {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 446752,
+          "rows_bytes": 313344,
+          "paths_bytes": 132192,
+          "roots_bytes": 0,
+          "rounds_bytes": 1216,
+          "tree_digest_storage_bytes": 49104,
+          "delta_from_active": 250656,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
           "queries": 445,
           "log_inverse_rate": 3,
           "digest_bytes": 64,
@@ -286,6 +314,20 @@
           "rounds_bytes": 2176,
           "tree_digest_storage_bytes": 1572816,
           "delta_from_active": 290560,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 521152,
+          "rows_bytes": 313344,
+          "paths_bytes": 205632,
+          "roots_bytes": 0,
+          "rounds_bytes": 2176,
+          "tree_digest_storage_bytes": 1572816,
+          "delta_from_active": 300736,
           "status": "hypothetical size only, no soundness certification"
         },
         {
@@ -407,6 +449,20 @@
           "status": "hypothetical size only, no soundness certification"
         },
         {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 1556224,
+          "rows_bytes": 626688,
+          "paths_bytes": 925344,
+          "roots_bytes": 96,
+          "rounds_bytes": 4096,
+          "tree_digest_storage_bytes": 1837105008,
+          "delta_from_active": 1024864,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
           "queries": 445,
           "log_inverse_rate": 3,
           "digest_bytes": 64,
@@ -525,6 +581,20 @@
           "status": "hypothetical size only, no soundness certification"
         },
         {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 2585152,
+          "rows_bytes": 1566720,
+          "paths_bytes": 1013472,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 1795936,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
           "queries": 445,
           "log_inverse_rate": 3,
           "digest_bytes": 64,
@@ -640,6 +710,20 @@
           "rounds_bytes": 4864,
           "tree_digest_storage_bytes": 26600275824,
           "delta_from_active": 2209216,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3525184,
+          "rows_bytes": 2506752,
+          "paths_bytes": 1013472,
+          "roots_bytes": 96,
+          "rounds_bytes": 4864,
+          "tree_digest_storage_bytes": 26600275824,
+          "delta_from_active": 2278240,
           "status": "hypothetical size only, no soundness certification"
         },
         {
@@ -762,6 +846,20 @@
           "rounds_bytes": 5824,
           "tree_digest_storage_bytes": 851233996608,
           "delta_from_active": 2525520,
+          "status": "hypothetical size only, no soundness certification"
+        },
+        {
+          "queries": 306,
+          "log_inverse_rate": 3,
+          "digest_bytes": 48,
+          "field_bytes": 64,
+          "bytes": 3697552,
+          "rows_bytes": 2193408,
+          "paths_bytes": 1498176,
+          "roots_bytes": 144,
+          "rounds_bytes": 5824,
+          "tree_digest_storage_bytes": 851233996608,
+          "delta_from_active": 2597904,
           "status": "hypothetical size only, no soundness certification"
         },
         {

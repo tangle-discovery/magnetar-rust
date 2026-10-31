@@ -64,7 +64,7 @@ def main():
     block_length = 2**33
     tensor_coefficient = 6 * block_length
     out = {
-        'scope': 'conditional BCS arithmetic and source gap witness; not full proof',
+        'scope': 'conditional fixed-statement CMS19 arithmetic; not adaptive or full proof',
         'active_proximity_bits_per_level': bits(e_active/levels),
         'active_proximity_bits_ten_level_union': bits(e_active),
         'oracle_budget': {'adversary': str(q), 'verifier_cap_scenario': a,
@@ -92,6 +92,18 @@ def main():
             'quantum_Q2pow120_total_error2powminus120_proximity_quarter':
                 min_queries(levels, log_rate, F(1, 48*t*t*2**120))
         })
+    # CDHZ26 Theorems6.9/6.10 give factor80 in the RBR->PQSR stage;
+    # the compiler charges 4*PQSR. This is ONLY that contribution,
+    # not the full adaptive compiler bound or its Merkle terms.
+    out['adaptive_successor_stage_only'] = {
+        'source':'CDHZ26 / ePrint2025/2166, Theorems6.9/6.10 and11.3',
+        'RBR_to_PQSR_factor':80,
+        'compiler_PQSR_factor':4,
+        'proximity_queries_at_rate1over8_for_320T2_term_at_most_quarter':
+            min_queries(levels,3,F(1,1280*t*t)),
+        'other_terms':'verifier-randomness entropy, multi-extraction, offline/online and commutativity obligations uninstantiated',
+        'status':'not a complete adaptive loss certificate'
+    }
     for s in [149, 298, 300, 303, 306]:
         for k in [256, 384, 512]:
             e = proximity(levels, s, 3) + F(1024, 2**256)
