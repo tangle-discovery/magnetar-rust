@@ -1,0 +1,41 @@
+{
+  "source_commit": "4c00c72104b0d4005ad3d202a27d2cc3b43e2b1f",
+  "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "binary_sha256": {
+    "magnetar-preprocess": "bbd8589baeaf0c5856b513284424d2826bd602200da160713bf27beabebfba97",
+    "magnetar-prove": "db215bd95336b4371e8b2d09aebb53d2c9fde3fe467f0006d20b68d62066216d",
+    "magnetar-verify": "73ec8941f0ec52fa7ec1844fc2ca68f7010dceff8eba4499ff115427bde0cf5c",
+    "rvrun": "943099671aded8b5e196c061321e984b912ff97be9bf8e7872e1aaeb71900c6a"
+  },
+  "elf_sha256": {
+    "fibonacci": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "keccak-f1600": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+    "sha256-merkle-path": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+  },
+  "baseline_source": "948144a2d4f84455742c330318a9c770932569dc",
+  "baseline_binary_sha256": {
+    "magnetar-preprocess": "ba4759a7d3a2c173b4dc3e7de6f06e2ac4508b04b35124c331fa0cfcd8f615d3",
+    "magnetar-prove": "1bcf8b09e5a97961fd02fa11f20a7bd2300423b656e5dd1f7e42216fa4195b8d",
+    "magnetar-verify": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+  },
+  "proof_headers": {
+    "baseline/proof.bin": {
+      "log2_t": 7,
+      "retired": 108,
+      "bytes": 462812,
+      "sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223"
+    },
+    "current-binding-native/proof.bin": {
+      "log2_t": 7,
+      "retired": 108,
+      "bytes": 462832,
+      "sha256": "d98b2a929ad3350c59090310cd91abf5b50295a03c4df4014a15072538b5844e"
+    },
+    "current-binding-native/modified.bin": {
+      "log2_t": 7,
+      "retired": 108,
+      "bytes": 462832,
+      "sha256": "cc96c7dd75e4d48afc504de0c294a917808f95b148b8697a8f78c96f34075d10"
+    }
+  }
+}

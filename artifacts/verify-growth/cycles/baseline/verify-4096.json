@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "target/release/magnetar-verify",
+    "--vk",
+    "artifacts/verify-growth/cycles/baseline/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "artifacts/verify-growth/cycles/baseline/proof.bin",
+    "--public",
+    "artifacts/verify-growth/cycles/baseline/public.json"
+  ],
+  "exit": 0,
+  "wall_seconds": 0.08061520382761955,
+  "user_seconds": 0.059593999999999994,
+  "system_seconds": 0.006163999999999999,
+  "max_rss_kib": 14672,
+  "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
+  "source_diff_sha256": "125262b5662ad5e71e4bd38787a95d0d32ed7531376630250b1a5fa4e704dfbb",
+  "host": {
+    "system": "Linux",
+    "node": "eb1a9de75872",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu.max": "800000 100000",
+  "cpuset.cpus.effective": "0-11",
+  "memory.max": "17179869184"
+}
