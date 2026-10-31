@@ -48,14 +48,18 @@ assert F(10)*F(9,16)**148>F(1,2**120)
 assert F(10)*F(5,8)**149>F(1,2**120)
 assert F(10)*F(5,8)**182<=F(1,2**120)
 assert F(10)*F(17,32)**136<=F(1,2**120)
-actual=inventory([13,7,6]);corner=inventory([36,31,33])
+measured=json.loads((BASE/'artifacts/report.json').read_text())
+actual_ns=[int(x) for x in re.findall(r'^OPEN \w+ n=(\d+)',measured['harness_output'],re.M)]
+actual_degrees=int(re.search(r'FIELD128_SC_DEGREES .*subtotal=(\d+)',measured['harness_output']).group(1))
+assert actual_ns==[13,7,6] and actual_degrees==2054, 'Bound workload changed: re-audit the measured fixture.'
+actual=inventory(actual_ns);corner=inventory([36,31,33])
 assert corner['partial_levels']==10
 assert corner['all_authentication_equations']==37250
 report={'method':'exact Fraction arithmetic; conditional on theorem applicability and hash/FS assumptions; UNKNOWN is never numeric zero',
         'S':149,'rate':'1/8','unique_decoding_radius':'d/(2m) = (m-k+1)/(2m), strict; conservatively >=7/16',
         'known_sampler_limit':'n=35 and 36 abort; cannot certify shipped MAX_LOG_LEN=36 envelope',
         'actual_inventory':actual,'corner_inventory':corner,
-        'actual_named_terms_only':nominal(actual,2054),
+        'actual_named_terms_only':nominal(actual,actual_degrees),
         'corner_hypothetical_all_fields_repaired_to_F256':nominal(corner,0,6948),
         'rejected_changes':{'S148_rate1/8_ten_levels':record(F(10)*F(9,16)**148),
                             'S149_rate1/4_ten_levels':record(F(10)*F(5,8)**149)},
@@ -68,7 +72,7 @@ report={'method':'exact Fraction arithmetic; conditional on theorem applicabilit
         'calibration':'149/8/10 passes exact proximity; 148/8/10 and 149/4/10 fail; 182/4/10 and 136/16/10 pass proximity only',
         'all_schedules':[{'n':n,'dims':params(n),'model_bytes':model(params(n)),'rows':2**(params(n)[0][0]+3),'u32_sampler_ok':params(n)[0][0]+3<32} for n in range(6,37)]}
 (BASE/'artifacts/ledger.json').write_text(json.dumps(report,indent=2)+'\n')
-print('actual known SC units /2^128:',2054,'named sum bits',report['actual_named_terms_only']['sum_of_named_terms']['bits'])
+print('actual known SC units /2^128:',actual_degrees,'named sum bits',report['actual_named_terms_only']['sum_of_named_terms']['bits'])
 print('corner conditional proximity bits:',report['corner_hypothetical_all_fields_repaired_to_F256']['proximity']['bits'])
 print('all-auth equations incl leaves:',corner['all_authentication_equations'])
 print('FULL_BOUND UNKNOWN; UNSAFE_PARAMETER_CHANGES REJECTED; LEDGER_REPRODUCED')

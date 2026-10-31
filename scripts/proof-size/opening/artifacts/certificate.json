@@ -1,0 +1,71 @@
+{
+  "baseline_source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "audit_commit": "251b84bb26cd4260f93ef26efa25b29c8f46f3ac",
+  "paper_sources": [
+    {
+      "url": "https://angeris.github.io/papers/ligerito.pdf",
+      "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
+      "pages": [
+        4,
+        5,
+        14,
+        17,
+        18
+      ]
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf",
+      "sha256": "5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b",
+      "pages": [
+        13,
+        27,
+        33,
+        34,
+        35
+      ]
+    }
+  ],
+  "results": "audit gaps reproduced; no security or tuning promotion",
+  "artifacts": {
+    ".gitignore": "b3f8a6a8ab7553f863683b2b741f10140640865613fc8e23240cbf6d3f5f5a84",
+    "artifacts/bytes.json": "45c255ecfee7ae576472f0c638596f62b0e875904be97fd46eaf43e5a28cba5e",
+    "artifacts/ledger.json": "5aa52f2feda6bcd3503f6b48dfa73f3db0cfe37bdc014944017e37068fec4c94",
+    "artifacts/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "artifacts/report.json": "9a4c8f2eb28495a09a42a1742c6b5eafefa67406a369b9cae6e58059a5ac7f6d",
+    "artifacts/wrong-public.json": "efc5cb36c2591dd413f2ddbaeda8e414120502321dbe44d8554590e565922f7a",
+    "audit.rs": "ccebe9198dcad1654aeeb4063792ea0a37aaa35d9b7fb72779f6532a9082d4d1",
+    "ledger.py": "1e2f1d05f77e6b0831053a107b150badf04bdc61490a3a795f220c14f64283c5",
+    "logs/build.log": "621e611ede70af30c22e680e83cbe51a9659084b62d06636aef86de5d03d5cba",
+    "logs/corner-34.log": "9cd464648fc1bd32d49ef08481ae225164664033753444c658cd1038c7903bfe",
+    "logs/corner-35.log": "cf62376b908b09a4e89eebcc275bbd4c1d7fe9c51561b874c667c9f6c6e45277",
+    "logs/corner-36.log": "6de7b81b1781a08d6c31ad2adbf395c03e182eed60580c6ad39d260413048e8c",
+    "logs/cross-program.log": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "logs/hardware.log": "3d42a4a98d0ccf7bef48a57ac9c0c2ede0ca0cb291fdcca74c264042a83d20bd",
+    "logs/harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/harness.log": "e6fa1359865a37cd89f23b702dc17a65aa157a4846991323fc64c3fd73907fe1",
+    "logs/honest-prove.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/honest-verify.log": "5ef778e990711abc72d78f45c1dd48902baac99e151c255e990f6df984b47f0f",
+    "logs/ledger.log": "3804a9655f0a5db29dffd236ebe7883551b3ac9a30b0065b201b9aa077417a82",
+    "logs/noncanonical-tag.log": "1972a3da631280f1a9db63df30df53db03765b54951d5ef8d671148d0b4cecd8",
+    "logs/other-preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/pdf-tool.log": "c88721f9931bf5bf8d034d7afe798ca60321d7175c044ac60b127c1c80b6234f",
+    "logs/preprocess.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/run.log": "f45d89ff5fc1e04ada9cc053b7b5e995efa789b5331a3b64cbfd84021556023a",
+    "logs/selfcheck.log": "a9e8ed235cc7ddeb9f1e7da890d46d8042457de6c1cb62781b01c10d971ba8de",
+    "logs/tamper-mosaic.log": "625c056869fe746d52e3ae63f91c0a5d216e83b6ec4a32c91e4755d0b94f77c8",
+    "logs/tamper-ram.log": "787b630c8ea167f4f699ce15d2c6d57571f851f08df24e991669fadf0d20a3aa",
+    "logs/tamper-regs.log": "29f3e6b35bd976481deae1c1be45c070b5a744101babbe20c8b8cdab5b27269a",
+    "logs/tamper-scan.log": "d51867c9d6eef7d162b9c301f1c35916b6a61c53da0ff975573526f8c559dc98",
+    "logs/tamper-shift.log": "0114fee47e260bffb9b6dff92a5bfa10938cf5b81220fe922b31cde72cd5f5aa",
+    "logs/tamper-shout.log": "6b682d02638f37401ec0a9bb9d5f5ed8f161d7102cde245977351c999e85b43a",
+    "logs/tamper-state.log": "373e4b97fbfde17bd47997de9a1090c810a845261876bc101ca5c328a6da1e52",
+    "logs/tamper-store.log": "d0164436123ab240b2f6330ca3a143282529c7460590e7b711d1919c2e93e39b",
+    "logs/tamper-tape.log": "75c5be71868193f11dbf0b7e89385f64597baf62088367f136524a448fd70e71",
+    "logs/tamper-vs.log": "1cf72f80cc888c6d3c43314599da49cf4ac97afb2f56ff82145cdb4cdd4d7907",
+    "logs/toolchain.log": "59b41258676b7100fb6d0adf8b4534ac68e49eaa78ea83577036f9e44a3d64f4",
+    "logs/trailing.log": "e5319b67045928887363c7d789a7ecd31557981a7d7de985e52f11e6c08df81e",
+    "logs/truncated.log": "fd1cc39f8b9d45c47c0173cb694384228240ed92b737bcd00fbef011014d2125",
+    "logs/wrong-output.log": "93a39f98fb82019d3aa85625c3e684f40bc5da43827fbb85ffbf3504762de77e",
+    "run.py": "b9435178e749c7f74249646bf637b91c082f41598c40dec8fe081b20bfd5fd08"
+  }
+}

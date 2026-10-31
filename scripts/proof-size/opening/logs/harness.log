@@ -1,0 +1,9 @@
+PCS n=12 honest+malformed+row/path/order/value/root PASS
+PCS n=19 honest+malformed+row/path/order/value/root PASS
+OPEN G n=13 dims=[(7, 6)] partial=1 roots=0 rows=152576 paths_before=47680 paths_after=23308 rounds=672 terminal=32 total_before=200960 total_after=176588
+OPEN ROM n=7 dims=[(1, 6)] partial=0 roots=0 rows=16384 paths_before=2048 paths_after=1096 rounds=96 terminal=32 total_before=18560 total_after=17608
+OPEN RAM0 n=6 dims=[(0, 6)] partial=0 roots=0 rows=8192 paths_before=768 paths_after=504 rounds=0 terminal=32 total_before=8992 total_after=8728
+FIELD128_SC_DEGREES regs=645 ram=1042 scan=210 state=7 shift=70 store=80 subtotal=2054
+TWIST noncanonical_fresh_tag=2 accepted=true offset=23744 original_tag=0
+PROOF T=128 retired=108 bytes_before=462064 prototype_bytes_after=436476 saved=25588
+AUDIT_HARNESS PASS (security derivation remains GAP)

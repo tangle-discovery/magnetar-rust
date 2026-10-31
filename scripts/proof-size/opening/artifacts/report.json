@@ -1,0 +1,93 @@
+{
+  "source_commit": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "source_tree": "c643731484cfd562d1985c8df2eeef7fa142bb39",
+  "audit_commit": "251b84bb26cd4260f93ef26efa25b29c8f46f3ac",
+  "T": 128,
+  "retired": 108,
+  "proof_bytes": 462064,
+  "sections": [
+    [
+      "vs",
+      20,
+      8356
+    ],
+    [
+      "regs",
+      8380,
+      48876
+    ],
+    [
+      "ram",
+      57260,
+      74836
+    ],
+    [
+      "tape",
+      132100,
+      24856
+    ],
+    [
+      "scan",
+      156960,
+      22500
+    ],
+    [
+      "state",
+      179464,
+      1512
+    ],
+    [
+      "shift",
+      180980,
+      5388
+    ],
+    [
+      "store",
+      186372,
+      4312
+    ],
+    [
+      "shout",
+      190688,
+      9796
+    ],
+    [
+      "mosaic",
+      200488,
+      261576
+    ]
+  ],
+  "hashes": {
+    "scripts/proof-size/opening/audit.rs": "ccebe9198dcad1654aeeb4063792ea0a37aaa35d9b7fb72779f6532a9082d4d1",
+    "scripts/proof-size/opening/run.py": "b9435178e749c7f74249646bf637b91c082f41598c40dec8fe081b20bfd5fd08",
+    "scripts/proof-size/opening/artifacts/audit": "52bb3620cba389e549cad82226c478b2e73fc10ae11195f9da6205d34e8ec44e",
+    "scripts/proof-size/opening/artifacts/seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "scripts/proof-size/opening/artifacts/proof.bin": "ff6b3f73610e93cbc6c9962f51d71804216f2d913e9c80a58ba0a95031d8ac26",
+    "scripts/proof-size/opening/artifacts/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "scripts/proof-size/opening/artifacts/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "guests/hot-cell-increment.elf": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+    "target/release/magnetar-prove": "8669b20198913d45fea22d169d0791e2d80e91d9801985eb8a65cbd829295e2b",
+    "target/release/magnetar-preprocess": "be669f79a07c6079b1d2f1f569ae3a8297cf5bb9c4a8d539c1975c8458ef2927",
+    "target/release/magnetar-verify": "4c5b362637988c8e3d21f28e7c0eccdf7916e63751d9774dac1ce3e2176dfd01",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/evalarg.rs": "b0d05ab42b0b6968397f0f96eb10faf0845ad6141246107af8e500f3f5335dec",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mhash/src/transcript.rs": "4d79924bd2a5fa2af3d4a49fa2825bcf1fc9b69a315528c76f65ed3cb9325ec2",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "crates/mprove/src/pcs.rs": "17fe988579634e35072ecec5d5a3e509f7edd554b8d4bc1659e278d7952617b3",
+    "crates/mprove/src/memwire.rs": "c9ed79c4f68164c6e587f9a5d709a07c30ea6fcc32d33fb035668515d1ac64ff",
+    "crates/mmem/src/dep/field.rs": "9c4c289f3d8db180379975c3368b608dfab49e9bb958722c930332db2ed4444a",
+    "docs/SOUNDNESS.md": "be3ce7d8ff2eac2be392a842263951812f2380e7be4713a811c2a038d87ea8ea"
+  },
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                13\nCPU(s) scaling MHz:                      72%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7200.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "cpu_max": "800000 100000\n",
+  "memory_max": "17179869184\n",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "harness_output": "PCS n=12 honest+malformed+row/path/order/value/root PASS\nPCS n=19 honest+malformed+row/path/order/value/root PASS\nOPEN G n=13 dims=[(7, 6)] partial=1 roots=0 rows=152576 paths_before=47680 paths_after=23308 rounds=672 terminal=32 total_before=200960 total_after=176588\nOPEN ROM n=7 dims=[(1, 6)] partial=0 roots=0 rows=16384 paths_before=2048 paths_after=1096 rounds=96 terminal=32 total_before=18560 total_after=17608\nOPEN RAM0 n=6 dims=[(0, 6)] partial=0 roots=0 rows=8192 paths_before=768 paths_after=504 rounds=0 terminal=32 total_before=8992 total_after=8728\nFIELD128_SC_DEGREES regs=645 ram=1042 scan=210 state=7 shift=70 store=80 subtotal=2054\nTWIST noncanonical_fresh_tag=2 accepted=true offset=23744 original_tag=0\nPROOF T=128 retired=108 bytes_before=462064 prototype_bytes_after=436476 saved=25588\nAUDIT_HARNESS PASS (security derivation remains GAP)\n",
+  "noncanonical_tag_accepted": true,
+  "checks": "honest; wrong-output; cross-program; ten section byte tampers; truncated; trailing; targeted PCS codec; prototype dictionary malformed cases",
+  "full_security_bits": "UNKNOWN: late commitment, mixed-field ledger and ROM/QROM conversion gaps"
+}

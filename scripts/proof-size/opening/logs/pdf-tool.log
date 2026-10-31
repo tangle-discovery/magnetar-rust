@@ -1,0 +1,44 @@
+Collecting pymupdf
+  Downloading pymupdf-2.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting networkx (from pymupdf)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting numpy (from pymupdf)
+  Downloading numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting onnxruntime (from pymupdf)
+  Downloading onnxruntime-1.31.1-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting pyyaml (from pymupdf)
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting pymupdf-layout==2.0 (from pymupdf)
+  Downloading pymupdf_layout-2.0-py3-none-any.whl.metadata (368 bytes)
+Collecting psutil (from pymupdf)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting tabulate (from pymupdf)
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting pymupdf4llm==2.0 (from pymupdf)
+  Downloading pymupdf4llm-2.0-py3-none-any.whl.metadata (360 bytes)
+Collecting flatbuffers (from onnxruntime->pymupdf)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting packaging (from onnxruntime->pymupdf)
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting protobuf>=4.25.8 (from onnxruntime->pymupdf)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Downloading pymupdf-2.0-cp311-abi3-manylinux_2_28_x86_64.whl (68.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.9/68.9 MB 53.3 MB/s eta 0:00:00
+Downloading pymupdf_layout-2.0-py3-none-any.whl (927 bytes)
+Downloading pymupdf4llm-2.0-py3-none-any.whl (904 bytes)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 29.7 MB/s eta 0:00:00
+Downloading numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 47.9 MB/s eta 0:00:00
+Downloading onnxruntime-1.31.1-cp313-cp313-manylinux_2_28_x86_64.whl (23.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.8/23.8 MB 37.2 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 14.3 MB/s eta 0:00:00
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Installing collected packages: pymupdf4llm, pymupdf-layout, flatbuffers, tabulate, pyyaml, psutil, protobuf, packaging, numpy, networkx, onnxruntime, pymupdf
+
+Successfully installed flatbuffers-25.12.19 networkx-3.7 numpy-2.5.4 onnxruntime-1.31.1 packaging-26.3 protobuf-7.36.2 psutil-7.2.2 pymupdf-2.0 pymupdf-layout-2.0 pymupdf4llm-2.0 pyyaml-6.0.3 tabulate-0.10.0

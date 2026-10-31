@@ -63,8 +63,11 @@ assert accepted, 'The source canonicality finding changed: re-audit it.'
 hashes={str(x.relative_to(ROOT)):digest(x) for x in [BASE/'audit.rs',BASE/'run.py',ART/'audit',ART/'seed.bin',ART/'proof.bin',ART/'vk.bin',ART/'public.json',ROOT/'guests/fibonacci.elf',ROOT/'guests/hot-cell-increment.elf']+[bins/n for n in ['magnetar-prove','magnetar-preprocess','magnetar-verify']]}
 source_files=['crates/mpcs/src/params.rs','crates/mpcs/src/evalarg.rs','crates/mpcs/src/commit.rs','crates/mpcs/src/rs.rs','crates/mhash/src/transcript.rs','crates/mhash/src/merkle.rs','crates/mprove/src/c3.rs','crates/mprove/src/pcs.rs','crates/mprove/src/memwire.rs','crates/mmem/src/dep/field.rs','docs/SOUNDNESS.md']
 hashes.update({p:digest(ROOT/p) for p in source_files})
-report={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-        'source_tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),
+engine_base='9a945f651e3b2f2e1b1e78901c497ea10b9872e5'
+assert not subprocess.check_output(['git','diff',engine_base,'--','crates','Cargo.toml','Cargo.lock','.cargo','docs/SOUNDNESS.md'])
+report={'source_commit':engine_base,
+        'source_tree':subprocess.check_output(['git','rev-parse',engine_base+'^{tree}'],text=True).strip(),
+        'audit_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         'T':1<<int.from_bytes(proof[8:12],'little'),'retired':int.from_bytes(proof[12:16],'little'),
         'proof_bytes':len(proof),'sections':sections,'hashes':hashes,
         'hardware':run(['lscpu'],'hardware').stdout,'cpu_max':pathlib.Path('/sys/fs/cgroup/cpu.max').read_text(),
