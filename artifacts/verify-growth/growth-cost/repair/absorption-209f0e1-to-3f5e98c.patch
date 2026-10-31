@@ -1,0 +1,1041 @@
+diff --git a/crates/mspartan/src/lib.rs b/crates/mspartan/src/lib.rs
+index 82de904afe9db040b07d5300c39dd3194beae310..021a83f4fdb796b0b094d05df766280c21f5ae48 100644
+--- a/crates/mspartan/src/lib.rs
++++ b/crates/mspartan/src/lib.rs
+@@ -49,12 +49,18 @@ pub use msumcheck::engine_threads;
+ /// used by all reductions here; `challenge_field` is the legacy K view (for
+ /// transcript-backed sources: the low half of the SAME digest).
+ pub trait ChallengeSource {
++    /// Required message absorption; production adapters must forward to Transcript.
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]);
+     fn challenge_field(&mut self, dom: u32) -> K;
+     fn challenge_field256(&mut self, dom: u32) -> F256;
+ }
+ 
+ /// mhash transcripts are challenge sources.
+ impl ChallengeSource for mhash::Transcript {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        mhash::Transcript::absorb_bytes(self, dom, bytes)
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         mhash::Transcript::challenge_field(self, dom)
+     }
+@@ -187,6 +193,10 @@ pub(crate) struct ScBridge<'a, S: ?Sized> {
+ }
+ 
+ impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge<'_, S> {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        self.inner.absorb_bytes(dom, bytes)
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         self.inner.challenge_field(dom)
+     }
+@@ -243,6 +253,11 @@ impl XorShift {
+ 
+ #[cfg(test)]
+ impl ChallengeSource for XorShift {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++        let _ = (dom, bytes);
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         self.ctr = self.ctr.wrapping_add(1);
+         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
+diff --git a/crates/mspartan/src/r1cs.rs b/crates/mspartan/src/r1cs.rs
+index f6778086586823130b54b5b0518d35d840f14b0c..36e01bffb004e663dc9ddba1205a48217c08b51b 100644
+--- a/crates/mspartan/src/r1cs.rs
++++ b/crates/mspartan/src/r1cs.rs
+@@ -189,8 +189,16 @@ impl R1cs {
+         ]);
+         let mut outer = Vec::with_capacity(log_m);
+         let mut rx = Vec::with_capacity(log_m);
+-        for _ in 0..log_m {
++        for round in 0..log_m {
+             outer.push(eng.round_polynomial());
++            msumcheck::absorb_round(
++                &mut ScBridge { inner: ts },
++                dom::SPARTAN_OUTER,
++                log_m,
++                round,
++                3,
++                outer.last().unwrap(),
++            );
+             let r = ts.challenge_field256(dom::SPARTAN_OUTER);
+             eng.bind(r);
+             rx.push(r);
+@@ -210,6 +218,14 @@ impl R1cs {
+             debug_assert_eq!(v[2], mle_eval256(&cz2, &rx));
+         }
+         // Step 4: r; c = vA + r*vB + r^2*vC.
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SPARTAN_R,
++            b"spartan-outer-terminal-v1",
++            &[log_m as u64, log_m as u64],
++            log_m as u64,
++            &v,
++        );
+         let r = ts.challenge_field256(dom::SPARTAN_R);
+         let c = v[0] + r * v[1] + r.square() * v[2];
+         // Step 5: inner sum-check h(y) = (A + r*B + r^2*C)(rx,y) * z(y) = c,
+@@ -219,14 +235,30 @@ impl R1cs {
+         debug_assert_eq!(eng2.total(), c);
+         let mut inner = Vec::with_capacity(log_m);
+         let mut ry = Vec::with_capacity(log_m);
+-        for _ in 0..log_m {
++        for round in 0..log_m {
+             inner.push(eng2.round_polynomial());
++            msumcheck::absorb_round(
++                &mut ScBridge { inner: ts },
++                dom::SPARTAN_INNER,
++                log_m,
++                round,
++                2,
++                inner.last().unwrap(),
++            );
+             let rc = ts.challenge_field256(dom::SPARTAN_INNER);
+             eng2.bind(rc);
+             ry.push(rc);
+         }
+         // Step 6: vw = w_MLE(ry[1..]).
+         let v_w = mle_eval256(w, &ry[1..]);
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SPARTAN_INNER,
++            b"spartan-inner-terminal-v1",
++            &[log_m as u64, log_m as u64],
++            log_m as u64,
++            &[v_w],
++        );
+         Ok(SpartanProof {
+             outer,
+             v,
+@@ -263,6 +295,14 @@ impl R1cs {
+         if e != eq_tr * (proof.v[0] * proof.v[1] - proof.v[2]) {
+             return Err(SpartanError::OuterTerminalMismatch);
+         }
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SPARTAN_R,
++            b"spartan-outer-terminal-v1",
++            &[log_m as u64, log_m as u64],
++            log_m as u64,
++            &proof.v,
++        );
+         let r = ts.challenge_field256(dom::SPARTAN_R);
+         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
+         let mut sv2 = SumcheckVerifier::new(c, log_m);
+@@ -281,6 +321,14 @@ impl R1cs {
+         if e2 != matf * vz {
+             return Err(SpartanError::InnerTerminalMismatch);
+         }
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SPARTAN_INNER,
++            b"spartan-inner-terminal-v1",
++            &[log_m as u64, log_m as u64],
++            log_m as u64,
++            &[proof.v_w],
++        );
+         Ok(SpartanClaim {
+             point: ry[1..].to_vec(),
+             value: proof.v_w,
+@@ -301,6 +349,10 @@ mod tests {
+         log: Vec<F256>,
+     }
+     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
++        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++            self.inner.absorb_bytes(dom, bytes)
++        }
++
+         fn challenge_field(&mut self, dom: u32) -> F {
+             self.inner.challenge_field(dom)
+         }
+diff --git a/crates/mspartan/src/simd.rs b/crates/mspartan/src/simd.rs
+index 11e930bef1af6ba42d32b92ee32720cf676b5377..52bb7b84ed43add24a343ee5034cee63f69e56db 100644
+--- a/crates/mspartan/src/simd.rs
++++ b/crates/mspartan/src/simd.rs
+@@ -242,8 +242,16 @@ impl SimdR1cs {
+         ]);
+         let mut outer = Vec::with_capacity(n);
+         let mut rx = Vec::with_capacity(n);
+-        for _ in 0..n {
++        for round in 0..n {
+             outer.push(eng.round_polynomial());
++            msumcheck::absorb_round(
++                &mut ScBridge { inner: ts },
++                dom::SIMD_OUTER,
++                n,
++                round,
++                3,
++                outer.last().unwrap(),
++            );
+             let r = ts.challenge_field256(dom::SIMD_OUTER);
+             eng.bind(r);
+             rx.push(r);
+@@ -260,6 +268,14 @@ impl SimdR1cs {
+         }
+         let (rinst, rrow) = rx.split_at(self.log_q);
+         // Step 4 of Construction 1 with the SIMD terminal values.
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SIMD_R,
++            b"spartan-outer-terminal-v1",
++            &[n as u64, self.base.log_m as u64],
++            n as u64,
++            &v,
++        );
+         let r = ts.challenge_field256(dom::SIMD_R);
+         let c = v[0] + r * v[1] + r.square() * v[2];
+         // eq(rinst,u) folding of the q instances: the inner sum-check runs over
+@@ -270,8 +286,16 @@ impl SimdR1cs {
+         debug_assert_eq!(eng2.total(), c);
+         let mut inner = Vec::with_capacity(self.base.log_m);
+         let mut ry = Vec::with_capacity(self.base.log_m);
+-        for _ in 0..self.base.log_m {
++        for round in 0..self.base.log_m {
+             inner.push(eng2.round_polynomial());
++            msumcheck::absorb_round(
++                &mut ScBridge { inner: ts },
++                dom::SIMD_INNER,
++                self.base.log_m,
++                round,
++                2,
++                inner.last().unwrap(),
++            );
+             let rc = ts.challenge_field256(dom::SIMD_INNER);
+             eng2.bind(rc);
+             ry.push(rc);
+@@ -279,6 +303,14 @@ impl SimdR1cs {
+         // vW = W_MLE(rinst, rcol), rcol = ry[1..].
+         let w_fold = fold_instances_bits(w_rows, rinst);
+         let v_w = fold_table256(&w_fold, &ry[1..]);
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SIMD_INNER,
++            b"spartan-inner-terminal-v1",
++            &[n as u64, self.base.log_m as u64],
++            self.base.log_m as u64,
++            &[v_w],
++        );
+         Ok(SimdProof {
+             outer,
+             v,
+@@ -315,6 +347,14 @@ impl SimdR1cs {
+             return Err(SpartanError::OuterTerminalMismatch);
+         }
+         let (rinst, rrow) = rx.split_at(self.log_q);
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SIMD_R,
++            b"spartan-outer-terminal-v1",
++            &[n as u64, self.base.log_m as u64],
++            n as u64,
++            &proof.v,
++        );
+         let r = ts.challenge_field256(dom::SIMD_R);
+         let c = proof.v[0] + r * proof.v[1] + r.square() * proof.v[2];
+         let mut sv2 = SumcheckVerifier::new(c, self.base.log_m);
+@@ -337,6 +377,14 @@ impl SimdR1cs {
+         if e2 != matf * vz {
+             return Err(SpartanError::InnerTerminalMismatch);
+         }
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom::SIMD_INNER,
++            b"spartan-inner-terminal-v1",
++            &[n as u64, self.base.log_m as u64],
++            self.base.log_m as u64,
++            &[proof.v_w],
++        );
+         Ok(SimdClaim {
+             rinst: rinst.to_vec(),
+             rcol: ry[1..].to_vec(),
+@@ -358,6 +406,10 @@ mod tests {
+         log: Vec<F256>,
+     }
+     impl<S: ChallengeSource> ChallengeSource for Rec<S> {
++        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++            self.inner.absorb_bytes(dom, bytes)
++        }
++
+         fn challenge_field(&mut self, dom: u32) -> F {
+             self.inner.challenge_field(dom)
+         }
+diff --git a/crates/mspartan/src/virtual.rs b/crates/mspartan/src/virtual.rs
+index 6512ce89751c26ccdecac9931460e24d44031adc..2366287a501c89f7970786bc0a28f5c4a1704d69 100644
+--- a/crates/mspartan/src/virtual.rs
++++ b/crates/mspartan/src/virtual.rs
+@@ -119,6 +119,83 @@ impl<'a> Eng<'a> {
+     }
+ }
+ 
++// Distinct existing BIN/FLD domains label the two messages even in instance
++// rounds where there is only one VS_RINST draw. Both frames precede that draw.
++fn absorb_outer_pair<S: ChallengeSource>(
++    ts: &mut S,
++    s: usize,
++    log_m: usize,
++    round: usize,
++    bin: &[F256],
++    fld: &[F256],
++) {
++    for (dom, coeffs) in [(dom::VS_RROW_BIN, bin), (dom::VS_RROW_FLD, fld)] {
++        msumcheck::absorb_frame(
++            &mut ScBridge { inner: ts },
++            dom,
++            b"virtual-spartan-outer-round-v1",
++            &[s as u64, log_m as u64, 3],
++            round as u64,
++            coeffs,
++        );
++    }
++}
++
++fn absorb_outer_terminal<S: ChallengeSource>(
++    ts: &mut S,
++    s: usize,
++    log_m: usize,
++    v: &[[F256; 3]; 2],
++) {
++    let values: Vec<F256> = v.iter().flatten().copied().collect();
++    msumcheck::absorb_frame(
++        &mut ScBridge { inner: ts },
++        dom::VS_ALPHA,
++        b"virtual-spartan-outer-terminal-v1",
++        &[s as u64, log_m as u64],
++        (s + log_m) as u64,
++        &values,
++    );
++}
++
++fn absorb_inner_terminal<S: ChallengeSource>(
++    ts: &mut S,
++    s: usize,
++    log_m: usize,
++    layout: &SegmentLayout,
++    v_w: F256,
++    v_seg: &[F256],
++) {
++    let mut shape = vec![s as u64, log_m as u64, layout.segments.len() as u64];
++    for seg in &layout.segments {
++        let (tag, index) = match seg.id {
++            crate::PolyId::Segment(i) => (0, i),
++            crate::PolyId::Aux(i) => (1, i),
++            crate::PolyId::MosaicG(i) => (2, i),
++            crate::PolyId::Rom(i) => (3, i),
++            crate::PolyId::Ram0 => (4, 0),
++            crate::PolyId::Packed(i) => (5, i),
++        };
++        shape.extend_from_slice(&[
++            tag,
++            index as u64,
++            seg.log_len as u64,
++            seg.suffix,
++            seg.padding as u64,
++        ]);
++    }
++    let mut values = vec![v_w];
++    values.extend_from_slice(v_seg);
++    msumcheck::absorb_frame(
++        &mut ScBridge { inner: ts },
++        dom::VS_INNER,
++        b"virtual-spartan-inner-terminal-v1",
++        &shape,
++        log_m as u64,
++        &values,
++    );
++}
++
+ pub fn virtual_spartan_prove<S: ChallengeSource>(
+     dual: &DualRelations,
+     layout: &SegmentLayout,
+@@ -211,6 +288,8 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
+         };
+         outer[0].push(p0.clone());
+         outer[1].push(p1.clone());
++        // Bind BOTH relations before ANY shared or separate round draw.
++        absorb_outer_pair(ts, s, log_m, i, &p0, &p1);
+         if i < s {
+             // Instance-coordinate rounds share ONE challenge.
+             let r = ts.challenge_field256(dom::VS_RINST);
+@@ -232,6 +311,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
+     let f0 = engines[0].finish();
+     let f1 = engines[1].finish();
+     let v = [[f0[0], f0[1], f0[2]], [f1[0], f1[1], f1[2]]];
++    absorb_outer_terminal(ts, s, log_m, &v);
+     // Step 3: verifier-sampled alpha coefficients; v* = sum alpha * v.
+     let mut alpha = [[F256::ZERO; 3]; 2];
+     for t in 0..2 {
+@@ -323,8 +403,16 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
+     debug_assert_eq!(eng.total(), vstar);
+     let mut inner = Vec::with_capacity(log_m);
+     let mut ry: Vec<F256> = Vec::with_capacity(log_m);
+-    for _ in 0..log_m {
++    for round in 0..log_m {
+         inner.push(eng.round_polynomial());
++        msumcheck::absorb_round(
++            &mut ScBridge { inner: ts },
++            dom::VS_INNER,
++            log_m,
++            round,
++            2,
++            inner.last().unwrap(),
++        );
+         let r = ts.challenge_field256(dom::VS_INNER);
+         eng.bind(r);
+         ry.push(r);
+@@ -372,6 +460,7 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
+         });
+     }
+     crate::vs_tmark("vs:segs");
++    absorb_inner_terminal(ts, s, log_m, layout, v_w, &v_seg);
+     Ok(VirtualProof {
+         outer,
+         v,
+@@ -426,6 +515,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
+     for i in 0..n {
+         sv[0].verify_sum(&proof.outer[0][i], 3)?;
+         sv[1].verify_sum(&proof.outer[1][i], 3)?;
++        absorb_outer_pair(ts, s, log_m, i, &proof.outer[0][i], &proof.outer[1][i]);
+         if i < s {
+             let r = ts.challenge_field256(dom::VS_RINST);
+             sv[0].fold(&proof.outer[0][i], r);
+@@ -450,6 +540,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
+             return Err(SpartanError::OuterTerminalMismatch);
+         }
+     }
++    absorb_outer_terminal(ts, s, log_m, &proof.v);
+     // Step 3: alpha coefficients and v*.
+     let mut alpha = [[F256::ZERO; 3]; 2];
+     for t in 0..2 {
+@@ -524,6 +615,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
+             value: proof.v_seg[i],
+         });
+     }
++    absorb_inner_terminal(ts, s, log_m, layout, proof.v_w, &proof.v_seg);
+     Ok(claims)
+ }
+ 
+@@ -688,6 +780,10 @@ mod tests {
+             log: Vec<F256>,
+         }
+         impl<S: ChallengeSource> ChallengeSource for Rec<S> {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                self.inner.absorb_bytes(dom, bytes)
++            }
++
+             fn challenge_field(&mut self, dom: u32) -> F {
+                 self.inner.challenge_field(dom)
+             }
+diff --git a/crates/mspartan/tests/commit_stub.rs b/crates/mspartan/tests/commit_stub.rs
+index 22d7ccddbe5322c7cf73619fc9c3b9ed50918777..cef7253a55846e90c4f6c061191566e2b9afe8b3 100644
+--- a/crates/mspartan/tests/commit_stub.rs
++++ b/crates/mspartan/tests/commit_stub.rs
+@@ -36,6 +36,11 @@ impl TsXor {
+ }
+ 
+ impl ChallengeSource for TsXor {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++        let _ = (dom, bytes);
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         self.ctr = self.ctr.wrapping_add(1);
+         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
+diff --git a/crates/mspartan/tests/fs_binding.rs b/crates/mspartan/tests/fs_binding.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6bbd9f4812c030fcb2eba3cb200b12c6d881c9d
+--- /dev/null
++++ b/crates/mspartan/tests/fs_binding.rs
+@@ -0,0 +1,156 @@
++use mfield::{tower256::F256, K};
++use mhash::{dom, Transcript};
++use mspartan::virtual_spartan::{virtual_spartan_prove, virtual_spartan_verify, DualRelations};
++use mspartan::{ChallengeSource, PolyId, R1cs, Segment, SegmentLayout, SimdR1cs, SparseMat};
++
++#[derive(Debug, PartialEq)]
++enum Event {
++    Absorb(u32, Vec<u8>),
++    Draw(u32, F256),
++}
++struct Record {
++    ts: Transcript,
++    events: Vec<Event>,
++}
++impl Record {
++    fn new() -> Self {
++        Self {
++            ts: Transcript::new("Spartan-FS-repair"),
++            events: vec![],
++        }
++    }
++}
++impl ChallengeSource for Record {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        self.events.push(Event::Absorb(dom, bytes.to_vec()));
++        self.ts.absorb_bytes(dom, bytes);
++    }
++    fn challenge_field(&mut self, _: u32) -> K {
++        panic!("all active draws must be F256")
++    }
++    fn challenge_field256(&mut self, dom: u32) -> F256 {
++        let r = self.ts.challenge_field256(dom);
++        self.events.push(Event::Draw(dom, r));
++        r
++    }
++}
++fn toy() -> R1cs {
++    let a = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 0, K::ONE), (1, 2, K::ONE)]);
++    let b = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 1, K::ONE)]);
++    let c = SparseMat::from_entries(4, 4, vec![(0, 0, K::ONE), (1, 3, K::ONE)]);
++    R1cs::new(a, b, c, 2, 1).unwrap()
++}
++fn challenge(events: &[Event], dom: u32) -> F256 {
++    events
++        .iter()
++        .find_map(|e| {
++            if let Event::Draw(d, r) = e {
++                (*d == dom).then_some(*r)
++            } else {
++                None
++            }
++        })
++        .unwrap()
++}
++fn edit(coeffs: &mut [F256], r: F256) {
++    for (c, d) in coeffs
++        .iter_mut()
++        .zip([F256::ZERO, r, r + F256::ONE, F256::ONE])
++    {
++        *c = *c + d;
++    }
++}
++fn terminal_order(events: &[Event], dom: u32, context: &[u8], values: usize) {
++    let draw = events
++        .iter()
++        .position(|e| matches!(e,Event::Draw(d,_) if *d==dom))
++        .unwrap();
++    let Event::Absorb(d, bytes) = &events[draw - 1] else {
++        panic!("terminal values must immediately precede draw")
++    };
++    assert_eq!(*d, dom);
++    assert!(bytes.windows(context.len()).any(|w| w == context));
++    let tail = &bytes[bytes.len() - values * 32 - 8..];
++    assert_eq!(&tail[..8], &(values as u64).to_le_bytes());
++}
++#[test]
++fn base_fresh_honest_adaptive_edit_and_terminal_binding() {
++    let r = toy();
++    let w = [K::ONE, K::ZERO];
++    let x = [K::ONE];
++    let mut p = Record::new();
++    let proof = r.prove(&mut p, &w, &x).unwrap();
++    let mut v = Record::new();
++    r.verify(&mut v, &x, &proof).unwrap();
++    assert_eq!(p.events, v.events);
++    terminal_order(&p.events, dom::SPARTAN_R, b"spartan-outer-terminal-v1", 3);
++    assert!(matches!(p.events.last(),Some(Event::Absorb(d,_)) if *d==dom::SPARTAN_INNER));
++    let mut bad = proof.clone();
++    edit(&mut bad.outer[0], challenge(&p.events, dom::SPARTAN_OUTER));
++    assert!(r.verify(&mut Record::new(), &x, &bad).is_err());
++    let mut bad = proof;
++    bad.v_w = bad.v_w + F256::ONE;
++    assert!(r.verify(&mut Record::new(), &x, &bad).is_err());
++}
++#[test]
++fn simd_fresh_honest_adaptive_edit_and_terminal_binding() {
++    let r = SimdR1cs::new(toy(), 1).unwrap();
++    let w = vec![vec![K::ONE, K::ZERO]; 2];
++    let x = vec![vec![K::ONE]; 2];
++    let mut p = Record::new();
++    let proof = r.prove(&mut p, &w, &x).unwrap();
++    let mut v = Record::new();
++    r.verify(&mut v, &x, &proof).unwrap();
++    assert_eq!(p.events, v.events);
++    terminal_order(&p.events, dom::SIMD_R, b"spartan-outer-terminal-v1", 3);
++    assert!(matches!(p.events.last(),Some(Event::Absorb(d,_)) if *d==dom::SIMD_INNER));
++    let mut bad = proof;
++    edit(&mut bad.outer[0], challenge(&p.events, dom::SIMD_OUTER));
++    assert!(r.verify(&mut Record::new(), &x, &bad).is_err());
++}
++#[test]
++fn virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding() {
++    for log_q in [0, 1] {
++        let dual = DualRelations::new(
++            SimdR1cs::new(toy(), log_q).unwrap(),
++            SimdR1cs::new(toy(), log_q).unwrap(),
++        )
++        .unwrap();
++        let layout = SegmentLayout::new(vec![Segment {
++            id: PolyId::Segment(0),
++            log_len: 1,
++            suffix: 0,
++            padding: false,
++        }])
++        .unwrap();
++        let w = mspartan::WitnessBits::from_k_rows(&vec![vec![K::ONE, K::ZERO]; 1 << log_q], 2);
++        let x = [K::ONE];
++        let mut p = Record::new();
++        let proof = virtual_spartan_prove(&dual, &layout, &mut p, &w, &x).unwrap();
++        let mut v = Record::new();
++        virtual_spartan_verify(&dual, &layout, &mut v, &x, &proof).unwrap();
++        assert_eq!(p.events, v.events);
++        terminal_order(
++            &p.events,
++            dom::VS_ALPHA,
++            b"virtual-spartan-outer-terminal-v1",
++            6,
++        );
++        assert!(matches!(p.events.last(),Some(Event::Absorb(d,_)) if *d==dom::VS_INNER));
++        let first_dom = if log_q == 0 {
++            dom::VS_RROW_BIN
++        } else {
++            dom::VS_RINST
++        };
++        let draw = p
++            .events
++            .iter()
++            .position(|e| matches!(e,Event::Draw(d,_) if *d==first_dom))
++            .unwrap();
++        assert!(matches!(p.events[draw-2],Event::Absorb(d,_) if d==dom::VS_RROW_BIN));
++        assert!(matches!(p.events[draw-1],Event::Absorb(d,_) if d==dom::VS_RROW_FLD));
++        let mut bad = proof;
++        edit(&mut bad.outer[0][0], challenge(&p.events, first_dom));
++        assert!(virtual_spartan_verify(&dual, &layout, &mut Record::new(), &x, &bad).is_err());
++    }
++}
+diff --git a/crates/mspartan/tests/integration.rs b/crates/mspartan/tests/integration.rs
+index c8e3ea0a1df6c534bd9708f08859f227588b3b21..5bead0a97a6166e008e0abc245de31fefa5e1e17 100644
+--- a/crates/mspartan/tests/integration.rs
++++ b/crates/mspartan/tests/integration.rs
+@@ -41,6 +41,11 @@ fn rand_k(rng: &mut TsXor) -> K {
+ }
+ 
+ impl ChallengeSource for TsXor {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++        let _ = (dom, bytes);
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         self.ctr = self.ctr.wrapping_add(1);
+         let a = self.next_u64() ^ (dom as u64).rotate_left(32) ^ ((self.ctr as u64) << 1);
+diff --git a/crates/msumcheck/examples/bench.rs b/crates/msumcheck/examples/bench.rs
+index 5d2d519dc65fcff162a44cedf192180fbc82d124..ab6765fc838af42cf821410bc356bb70b4762966 100644
+--- a/crates/msumcheck/examples/bench.rs
++++ b/crates/msumcheck/examples/bench.rs
+@@ -22,6 +22,11 @@ const DOM: u32 = 0x100;
+ /// two stream steps (lo then hi).
+ struct Ts(u128);
+ impl ChallengeSource for Ts {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++        let _ = (dom, bytes);
++    }
++
+     fn challenge_field(&mut self, _dom: u32) -> K {
+         self.0 ^= self.0 << 13;
+         self.0 ^= self.0 >> 7;
+@@ -62,8 +67,16 @@ fn prove_once(
+     let mut ts = Ts(seed);
+     let mut rps = Vec::with_capacity(rounds);
+     let t0 = Instant::now();
+-    for _ in 0..rounds {
++    for round in 0..rounds {
+         rps.push(b.round_polynomial());
++        msumcheck::absorb_round(
++            &mut ts,
++            DOM,
++            rounds,
++            round,
++            DEG as usize,
++            rps.last().unwrap(),
++        );
+         let r = ts.challenge_field256(DOM);
+         b.bind(r);
+     }
+diff --git a/crates/msumcheck/src/compact.rs b/crates/msumcheck/src/compact.rs
+index 235d463160a75a6957685b594cb86504306e7772..f45c8d61e3cfa5a67c9167d8a2984374abc03a67 100644
+--- a/crates/msumcheck/src/compact.rs
++++ b/crates/msumcheck/src/compact.rs
+@@ -1657,6 +1657,7 @@ pub fn prove_compact_hinted(
+                 dense_idx.len()
+             );
+         }
++        crate::absorb_round(ts, dom, num_vars, r, dr, &rp);
+         let c = ts.challenge_field256(dom);
+         for f in pool.iter_mut() {
+             f.bind(c, r);
+@@ -1802,6 +1803,11 @@ mod tests {
+ 
+     struct Ts;
+     impl ChallengeSource for Ts {
++        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++            let _ = (dom, bytes);
++        }
++
+         fn challenge_field(&mut self, _d: u32) -> K {
+             K(0x9E3779B97F4A7C15)
+         }
+@@ -1838,6 +1844,11 @@ mod tests {
+     fn lazy_byte_h3_shape() {
+         struct TsSeq(u64);
+         impl ChallengeSource for TsSeq {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                 K(self.0 as u128)
+@@ -1958,6 +1969,11 @@ mod tests {
+     fn lazy_byte_binds_match_eager() {
+         struct TsSeq(u64);
+         impl ChallengeSource for TsSeq {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+                 K(self.0 as u128)
+@@ -2856,6 +2872,11 @@ mod shape_tests {
+ 
+     struct TsC;
+     impl ChallengeSource for TsC {
++        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++            let _ = (dom, bytes);
++        }
++
+         fn challenge_field(&mut self, _d: u32) -> K {
+             K(0x9E3779B97F4A7C15)
+         }
+@@ -2985,6 +3006,11 @@ mod shape_tests {
+             .collect();
+         struct Ts5;
+         impl ChallengeSource for Ts5 {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 K(0x9E3779B97F4A7C15)
+             }
+@@ -3122,6 +3148,11 @@ mod shape_tests {
+         ]];
+         struct Ts4;
+         impl ChallengeSource for Ts4 {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 K(1)
+             }
+@@ -3131,6 +3162,11 @@ mod shape_tests {
+         }
+         struct Ts4b;
+         impl ChallengeSource for Ts4b {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 K(1)
+             }
+@@ -3248,6 +3284,11 @@ mod shape_tests {
+             .collect();
+         struct Ts3;
+         impl ChallengeSource for Ts3 {
++            fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++                // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++                let _ = (dom, bytes);
++            }
++
+             fn challenge_field(&mut self, _d: u32) -> K {
+                 K(1)
+             }
+diff --git a/crates/msumcheck/src/lib.rs b/crates/msumcheck/src/lib.rs
+index abec4d64d9d2b6c20f8670357f50e9c92789d582..7fe36646db2669484be29ad2002f403a554870e6 100644
+--- a/crates/msumcheck/src/lib.rs
++++ b/crates/msumcheck/src/lib.rs
+@@ -29,6 +29,8 @@ use parallel::{par_bind_chunks, par_fill};
+ /// K view kept for old callers (for transcript-backed sources it is the low
+ /// half of the SAME digest).
+ pub trait ChallengeSource {
++    /// Required message absorption; production adapters must forward to Transcript.
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]);
+     fn challenge_field(&mut self, dom: u32) -> K;
+     fn challenge_field256(&mut self, dom: u32) -> F256;
+ }
+@@ -37,6 +39,10 @@ pub trait ChallengeSource {
+ /// MAGNETAR-CHAL digest (lo = legacy K), so `challenge_field256(dom).lo ==
+ /// challenge_field(dom)` per draw.
+ impl ChallengeSource for mhash::Transcript {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        mhash::Transcript::absorb_bytes(self, dom, bytes)
++    }
++
+     fn challenge_field(&mut self, dom: u32) -> K {
+         mhash::Transcript::challenge_field(self, dom)
+     }
+@@ -46,6 +52,55 @@ impl ChallengeSource for mhash::Transcript {
+     }
+ }
+ 
++/// Canonical message framing shared by sumcheck and Spartan. The existing
++/// mhash Transcript remains the only cryptographic state machine. Every length
++/// and shape word is u64 LE; domains are u32 LE inside this frame (the outer
++/// Transcript framing is unchanged). F256 bytes are canonical lo||hi, 32 bytes.
++pub fn absorb_frame<S: ChallengeSource + ?Sized>(
++    ts: &mut S,
++    dom: u32,
++    context: &[u8],
++    shape: &[u64],
++    round: u64,
++    values: &[F256],
++) {
++    let mut frame = Vec::new();
++    frame.extend_from_slice(b"MAGNETAR-FS-FRAME-V1");
++    frame.extend_from_slice(&dom.to_le_bytes());
++    frame.extend_from_slice(&(context.len() as u64).to_le_bytes());
++    frame.extend_from_slice(context);
++    frame.extend_from_slice(&(shape.len() as u64).to_le_bytes());
++    for &word in shape {
++        frame.extend_from_slice(&word.to_le_bytes());
++    }
++    frame.extend_from_slice(&round.to_le_bytes());
++    frame.extend_from_slice(&(values.len() as u64).to_le_bytes());
++    for &value in values {
++        frame.extend_from_slice(&value.canonical_bytes());
++    }
++    ts.absorb_bytes(dom, &frame);
++}
++
++/// Bind the complete polynomial before drawing its round challenge. A compact
++/// scheduled round uses its actual degree, exactly as verify_sched does.
++pub fn absorb_round<S: ChallengeSource + ?Sized>(
++    ts: &mut S,
++    dom: u32,
++    num_rounds: usize,
++    round: usize,
++    max_deg: usize,
++    coeffs: &[F256],
++) {
++    absorb_frame(
++        ts,
++        dom,
++        b"sumcheck-round-v1",
++        &[num_rounds as u64, max_deg as u64],
++        round as u64,
++        coeffs,
++    );
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum SumcheckError {
+     DegreeTooHigh,
+@@ -432,6 +487,14 @@ impl SumcheckVerifier {
+         max_deg: usize,
+     ) -> Result<F256, SumcheckError> {
+         self.verify_sum(round_poly, max_deg)?;
++        absorb_round(
++            ts,
++            dom,
++            self.rounds_left + self.challenges.len(),
++            self.challenges.len(),
++            max_deg,
++            round_poly,
++        );
+         let r = ts.challenge_field256(dom);
+         self.fold(round_poly, r);
+         Ok(r)
+@@ -514,8 +577,9 @@ pub fn prove(
+     let mut b = SumcheckBuilder::try_new(products)?.with_threads(engine_threads());
+     let rounds = b.num_rounds();
+     let mut rps = Vec::with_capacity(rounds);
+-    for _ in 0..rounds {
++    for round in 0..rounds {
+         let rp = b.round_polynomial();
++        absorb_round(ts, dom, rounds, round, rp.len() - 1, &rp);
+         rps.push(rp);
+         let r = ts.challenge_field256(dom);
+         b.bind(r);
+@@ -944,6 +1008,11 @@ mod tests {
+     /// stream steps (lo then hi); the legacy K draw is one step.
+     struct XorShift(u128);
+     impl ChallengeSource for XorShift {
++        fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++            // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
++            let _ = (dom, bytes);
++        }
++
+         fn challenge_field(&mut self, _dom: u32) -> K {
+             self.0 ^= self.0 << 13;
+             self.0 ^= self.0 >> 7;
+diff --git a/crates/msumcheck/tests/fs_binding.rs b/crates/msumcheck/tests/fs_binding.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..45befdf251ccf3e035f81f7cb17b84326b43a18b
+--- /dev/null
++++ b/crates/msumcheck/tests/fs_binding.rs
+@@ -0,0 +1,148 @@
++use mfield::{tower256::F256, K};
++use mhash::Transcript;
++use msumcheck::{absorb_frame, absorb_round, ChallengeSource, SumcheckBuilder, SumcheckVerifier};
++
++struct Capture(Vec<(u32, Vec<u8>)>);
++impl ChallengeSource for Capture {
++    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
++        self.0.push((dom, bytes.to_vec()));
++    }
++    fn challenge_field(&mut self, _: u32) -> K {
++        panic!("capture does not draw")
++    }
++    fn challenge_field256(&mut self, _: u32) -> F256 {
++        panic!("capture does not draw")
++    }
++}
++#[test]
++fn canonical_frame_exact_bytes_and_separation() {
++    let value = F256 {
++        lo: K(7),
++        hi: K(11),
++    };
++    let mut capture = Capture(vec![]);
++    absorb_frame(&mut capture, 0x01020304, b"test", &[2, 3], 1, &[value]);
++    let mut expected = b"MAGNETAR-FS-FRAME-V1".to_vec();
++    expected.extend_from_slice(&[4, 3, 2, 1]);
++    expected.extend_from_slice(&4u64.to_le_bytes());
++    expected.extend_from_slice(b"test");
++    for n in [2u64, 2, 3, 1, 1] {
++        expected.extend_from_slice(&n.to_le_bytes());
++    }
++    expected.extend_from_slice(&7u128.to_le_bytes());
++    expected.extend_from_slice(&11u128.to_le_bytes());
++    assert_eq!(capture.0, vec![(0x01020304, expected)]);
++    let draw = |dom, context: &[u8], shape: &[u64], round, values: &[F256]| {
++        let mut ts = Transcript::new("frame-check");
++        absorb_frame(&mut ts, dom, context, shape, round, values);
++        ts.challenge_field256(99)
++    };
++    let a = draw(9, b"test", &[2, 3], 1, &[value]);
++    assert_ne!(a, draw(10, b"test", &[2, 3], 1, &[value]));
++    assert_ne!(a, draw(9, b"tes", &[2, 3], 1, &[value]));
++    assert_ne!(a, draw(9, b"test", &[2, 3, 0], 1, &[value]));
++    assert_ne!(a, draw(9, b"test", &[2, 3], 2, &[value]));
++    assert_ne!(a, draw(9, b"test", &[2, 3], 1, &[value, F256::ZERO]));
++    assert_ne!(a, draw(9, b"test", &[2, 3], 1, &[F256::from_k(K(7))]));
++}
++
++#[test]
++fn generic_compact_fresh_transcript_and_adaptive_cubic_edit() {
++    let products = vec![vec![
++        vec![K(3), K(8), K(4), K(6)],
++        vec![K(7), K(2), K(9), K(1)],
++        vec![K(1), K(5), K(8), K(2)],
++    ]];
++    let total = SumcheckBuilder::new(products.clone()).total();
++    let (rounds, finals) =
++        msumcheck::prove(products.clone(), &mut Transcript::new("SC-repair"), 42).unwrap();
++    let terminal = finals[0].iter().fold(F256::ONE, |a, &v| a * v);
++    msumcheck::verify(
++        total,
++        &rounds,
++        3,
++        terminal,
++        &mut Transcript::new("SC-repair"),
++        42,
++    )
++    .unwrap();
++    let compact = products[0]
++        .iter()
++        .map(|v| msumcheck::CFactor::Tab {
++            pos: vec![0, 1],
++            src: std::sync::Arc::new(v.iter().copied().map(F256::from_k).collect()),
++        })
++        .collect();
++    let (cr, cf) =
++        msumcheck::prove_compact(vec![compact], 2, &mut Transcript::new("SC-repair"), 42, 2)
++            .unwrap();
++    assert_eq!(rounds, cr);
++    assert_eq!(finals, cf);
++    msumcheck::verify_sched(
++        total,
++        &cr,
++        &[3, 3],
++        terminal,
++        &mut Transcript::new("SC-repair"),
++        42,
++    )
++    .unwrap();
++    // The attacker knows the honest round challenge; changing the message must
++    // change the challenge even though D vanishes at 0, 1 and that old r.
++    let mut ts = Transcript::new("SC-repair");
++    let mut verifier = SumcheckVerifier::new(total, 2);
++    let r = verifier.round(&mut ts, 42, &rounds[0], 3).unwrap();
++    let mut mutant = rounds.clone();
++    for (c, d) in mutant[0]
++        .iter_mut()
++        .zip([F256::ZERO, r, r + F256::ONE, F256::ONE])
++    {
++        *c = *c + d;
++    }
++    let mut ts = Transcript::new("SC-repair");
++    absorb_round(&mut ts, 42, 2, 0, 3, &mutant[0]);
++    assert_ne!(r, ts.challenge_field256(42));
++    assert!(msumcheck::verify(
++        total,
++        &mutant,
++        3,
++        terminal,
++        &mut Transcript::new("SC-repair"),
++        42
++    )
++    .is_err());
++}
++
++#[test]
++fn compact_variable_degree_schedule_transcript_roundtrip() {
++    use msumcheck::CFactor;
++    use std::sync::Arc;
++    let products = vec![vec![
++        CFactor::Tab {
++            pos: vec![0],
++            src: Arc::new(vec![F256::from_k(K(2)), F256::from_k(K(3))]),
++        },
++        CFactor::Tab {
++            pos: vec![1],
++            src: Arc::new(vec![F256::from_k(K(7)), F256::from_k(K(9))]),
++        },
++        CFactor::Tab {
++            pos: vec![1],
++            src: Arc::new(vec![F256::from_k(K(4)), F256::from_k(K(6))]),
++        },
++    ]];
++    let total = (K(2) + K(3)) * (K(7) * K(4) + K(9) * K(6));
++    let (rounds, finals) =
++        msumcheck::prove_compact(products, 2, &mut Transcript::new("SC-scheduled"), 43, 2).unwrap();
++    assert_eq!(rounds.iter().map(Vec::len).collect::<Vec<_>>(), vec![2, 3]);
++    let terminal = finals[0].iter().fold(F256::ONE, |a, &v| a * v);
++    msumcheck::verify_sched(
++        F256::from_k(total),
++        &rounds,
++        &[1, 2],
++        terminal,
++        &mut Transcript::new("SC-scheduled"),
++        43,
++    )
++    .unwrap();
++}

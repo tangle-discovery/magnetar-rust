@@ -1,0 +1,30 @@
+{
+  "base": "209f0e12127fe8fb94a492599e4ec5e05e4b1281",
+  "repair": "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d",
+  "patch_sha256": "94e4735132f00422d7ebcbcb5ead35d83f3ddcd96919675c100af0a0860a469a",
+  "changed_paths": [
+    "crates/mspartan/src/lib.rs",
+    "crates/mspartan/src/r1cs.rs",
+    "crates/mspartan/src/simd.rs",
+    "crates/mspartan/src/virtual.rs",
+    "crates/mspartan/tests/commit_stub.rs",
+    "crates/mspartan/tests/fs_binding.rs",
+    "crates/mspartan/tests/integration.rs",
+    "crates/msumcheck/examples/bench.rs",
+    "crates/msumcheck/src/compact.rs",
+    "crates/msumcheck/src/lib.rs",
+    "crates/msumcheck/tests/fs_binding.rs"
+  ],
+  "argv": [
+    "git",
+    "apply",
+    "--check",
+    "/home/agent/workspace/repo/artifacts/verify-growth/growth-cost/repair/absorption-209f0e1-to-3f5e98c.patch"
+  ],
+  "cwd": "/home/agent/workspace/repo/target/repair-patch-check",
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "instrumentation_included": false,
+  "package_suite_log_sha256": "2db45c5c46cdb7f8472b71def478ae2a97e9d5d492eb2229dd32daa3ef234a01"
+}
