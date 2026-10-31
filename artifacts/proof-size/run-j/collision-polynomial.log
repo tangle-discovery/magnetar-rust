@@ -1,0 +1,2 @@
+{"formal_coefficient_field": "GF(2)", "widths": [{"address_bits": 0, "rows": 2, "nonzero_collision_polynomials": 0}, {"address_bits": 1, "rows": 4, "nonzero_collision_polynomials": 1}, {"address_bits": 2, "rows": 16, "nonzero_collision_polynomials": 11}, {"address_bits": 3, "rows": 256, "nonzero_collision_polynomials": 247}], "cases": 278, "odd_multihot_rows_parity_alone_accepts": 124, "scope": "finite symbolic source-identity check, not production soundness"}
+COLLISION_POLYNOMIAL_FINITE_CHECK_PASS
