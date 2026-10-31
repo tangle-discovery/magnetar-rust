@@ -1,0 +1,39 @@
+{
+  "kind": "evidence",
+  "source_commit": "ce8faeb28403ae4014868698a2310ef9fddf721c",
+  "source_scope": "PCS prepare/open only; C3 caller unchanged from main9a945f6",
+  "build_exit": 0,
+  "cargo_build_reported_s": 38.87,
+  "focused_pcs_tests": {
+    "passed": 5,
+    "failed": 0,
+    "test_runner_reported_s": 0.89
+  },
+  "selfcheck": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_guard": {
+    "passed": true,
+    "degraded_rejected": 5
+  },
+  "native_frozen_e20_honest_compatibility": true,
+  "native_early_binding_deficiency_reproduced": true,
+  "hashes": {
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/c3.rs": "5db99ebd34ee1b74d6086040ad6896ae290a8c2a28294a89e28bbdad16e210a6",
+    "target/release/magnetar-prove": "2376f348b3a9bc0d92b62d172e552ed89b5a5d63797c0e6f8eeb91be0459c201",
+    "target/release/magnetar-verify": "36eae2989c9c28db993e2539b36bd73a2bc836c8fc753977f0fada5e7f6275b0",
+    "target/release/magnetar-preprocess": "168118f3e3601c611b25f795200f8f97e9465618decacbddf45ae5d16fd5785b"
+  },
+  "prefix_report": "prefix-pcs-only/report.json",
+  "freeze": "pcs-integrated-freeze.json",
+  "new_rate_measurement": null,
+  "unknowns": [
+    "C3 helper and integrated honest/rejection checks",
+    "Full hidden acceptance",
+    "Exact theorem/security closure",
+    "Operational sampler envelope repair"
+  ]
+}

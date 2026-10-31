@@ -1,0 +1,147 @@
+{
+  "kind": "evidence",
+  "version": 1,
+  "log_t": 20,
+  "retired": 732652,
+  "hashes": {
+    "/home/agent/workspace/repo/target/release/magnetar-verify": "36eae2989c9c28db993e2539b36bd73a2bc836c8fc753977f0fada5e7f6275b0",
+    "/home/agent/workspace/repo/artifacts/prover-rate/stage-profile/proof.bin": "3e210f21003750893bc6bb5df9352d72c0f76e4ac03544d1bfa8129f3576c138",
+    "/home/agent/workspace/repo/artifacts/prover-rate/stage-profile/vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+    "/home/agent/workspace/repo/artifacts/prover-rate/stage-profile/public.json": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+  },
+  "receipts": [
+    {
+      "case": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/honest.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/honest.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/honest.json"
+      ],
+      "exit": 0,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": true,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.014 s\n[c3-timing]     v_twist_regs     0.005 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.003 s\n[c3-timing]           v_scan     0.002 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.000 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.001 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.004 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.008 s\n[mpcs-timing]        vpcs:mosaic_batch     0.001 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.004 s\n[mpcs-timing]     lig0:enforced+eqfold     0.004 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.004 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.005 s\n[mpcs-timing]         lig:lag_sum k=15     0.003 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.048 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.010 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.002 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.014 s\n[mpcs-timing]          rs:setup+alphas     0.000 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.001 s\n[verify-warm] run 1/1 104.56 ms ACCEPT\n"
+    },
+    {
+      "case": "mosaic-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/mosaic-root.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/mosaic-root.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/mosaic-root.json"
+      ],
+      "exit": 1,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": false,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.013 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.001 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.008 s\n[verify-warm] run 1/1 39.35 ms REJECT\nmagnetar-verify: REJECT \u2014 mosaic batch: mosaic batch: round 0 sum check failed\n"
+    },
+    {
+      "case": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/header-retired.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/header-retired.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/header-retired.json"
+      ],
+      "exit": 1,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": false,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[verify-warm] run 1/1 21.11 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 0 does not telescope\n"
+    },
+    {
+      "case": "public-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-output.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-output.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-output.json"
+      ],
+      "exit": 1,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": false,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.009 s\n[verify-warm] run 1/1 21.87 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: twist stage: echoed q \u2260 redrawn challenge\n"
+    },
+    {
+      "case": "public-input",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-input.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-input.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/public-input.json"
+      ],
+      "exit": 1,
+      "observed_completed_vs_marker": false,
+      "matches_early_phase_requirement": true,
+      "stderr": "[c3-timing]          v_parse     start \n[verify-warm] run 1/1 10.26 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "case": "coordinated-key-identity",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/coordinated-key-identity.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/coordinated-key-identity.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/coordinated-key-identity.json"
+      ],
+      "exit": 0,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": false,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.008 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.002 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.002 s\n[c3-timing]       v_assemble     0.000 s\n[c3-timing]     v_pcs_decode     0.000 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.000 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.007 s\n[mpcs-timing]        vpcs:mosaic_batch     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.007 s\n[mpcs-timing]       lig0:queries s=149     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.005 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.005 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.006 s\n[mpcs-timing]         lig:lag_sum k=15     0.000 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.037 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]        lig0:queries s=16     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.007 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]          lag1:polys s=14     0.000 s\n[mpcs-timing]        lag1:ffts clen=16     0.000 s\n[mpcs-timing]          lag1:invert+psi     0.000 s\n[mpcs-timing]                lag1:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=1     0.000 s\n[c3-timing]       v_rom_open     0.010 s\n[mpcs-timing]          rs:setup+alphas     0.001 s\n[mpcs-timing]                rs:rounds     0.000 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]         lig0:queries s=8     0.000 s\n[mpcs-timing]       lig0:absorb+merkle     0.000 s\n[mpcs-timing]     lig0:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]           lag0:polys s=7     0.000 s\n[mpcs-timing]         lag0:ffts clen=8     0.000 s\n[mpcs-timing]          lag0:invert+psi     0.000 s\n[mpcs-timing]                lag0:fold     0.000 s\n[mpcs-timing]          lig:lag_sum k=0     0.000 s\n[c3-timing]      v_ram0_open     0.002 s\n[verify-warm] run 1/1 80.16 ms ACCEPT\n"
+    },
+    {
+      "case": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/vk-rom-root.vk",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/vk-rom-root.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/lead/prefix-pcs-only/vk-rom-root.json"
+      ],
+      "exit": 1,
+      "observed_completed_vs_marker": true,
+      "matches_early_phase_requirement": false,
+      "stderr": "[c3-timing]          v_parse     start \n[c3-timing]      v_verify_vs     0.012 s\n[c3-timing]     v_twist_regs     0.002 s\n[c3-timing]      v_twist_ram     0.006 s\n[c3-timing]           v_tape     0.002 s\n[c3-timing]           v_scan     0.001 s\n[c3-timing]          v_state     0.000 s\n[c3-timing]          v_shift     0.002 s\n[c3-timing]          v_store     0.001 s\n[c3-timing]          v_shout     0.001 s\n[c3-timing]       v_assemble     0.001 s\n[c3-timing]     v_pcs_decode     0.004 s\n[mpcs-timing]              vpcs:layout     start\n[mpcs-timing]         vpcs:claims_prep     0.001 s\n[mpcs-timing]              vpcs:params     0.000 s\n[mpcs-timing]       vpcs:claim_absorbs     0.012 s\n[mpcs-timing]        vpcs:mosaic_batch     0.002 s\n[mpcs-timing]          rs:setup+alphas     0.004 s\n[mpcs-timing]                rs:rounds     0.001 s\n[mpcs-timing]             rs:transpose     0.000 s\n[mpcs-timing]          vpcs:ringswitch     0.010 s\n[mpcs-timing]       lig0:queries s=149     0.001 s\n[mpcs-timing]       lig0:absorb+merkle     0.011 s\n[mpcs-timing]     lig0:enforced+eqfold     0.001 s\n[mpcs-timing] lig1:rounds+queries s=149     0.000 s\n[mpcs-timing]       lig1:absorb+merkle     0.010 s\n[mpcs-timing]     lig1:enforced+eqfold     0.000 s\n[mpcs-timing]          lig:finalrounds     0.000 s\n[mpcs-timing]         lig:lag_sum k=20     0.009 s\n[mpcs-timing]         lig:lag_sum k=15     0.004 s\n[mpcs-timing]            vpcs:ligerito     0.000 s\n[c3-timing]            v_pcs     0.067 s\n[verify-warm] run 1/1 108.43 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table batch: mosaic batch: round 0 sum check failed\n"
+    }
+  ],
+  "marker_check_passed": false,
+  "limits": [
+    "Finite native probes, not a soundness theorem",
+    "Marker placement must be independently checked in exact source",
+    "Coordinated key mutation is not honest KeyGen for a new program",
+    "No OS program-absence jail or timing comparison is claimed"
+  ]
+}

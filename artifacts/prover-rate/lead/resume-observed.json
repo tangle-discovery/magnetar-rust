@@ -247,5 +247,20 @@
         }
       ]
     }
+  },
+  "profiler_resume": {
+    "workerId": "magnetar-rust-sandbox-20261031f:s0:s5",
+    "ofWorker": "magnetar-rust-sandbox-20261031f:s0:s0",
+    "continuity": "resume",
+    "sequence": 2,
+    "receipt": "spawn_worker#19",
+    "profileDigest": "sha256:4d7b0b4e33aa168e47ac878c54ceca1b20494df8a71820a2b88fdf4aaca69ded",
+    "taskDigest": "sha256:ec62bba1cb4dc06d73568c2cdda1b435e43f7192f2662110a38f01a2ae39cb4e",
+    "native_environment": "not yet verified"
+  },
+  "native_continuation_bindings_from_worker_pages": {
+    "algebra": "sandbox-5fd2e91eeaea",
+    "pcs": "sandbox-eac4f591968b",
+    "note": "Runtime role resumed but native boxes differ from originals"
   }
 }

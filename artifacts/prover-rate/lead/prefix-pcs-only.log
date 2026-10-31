@@ -1,0 +1,8 @@
+honest: exit=0 completed_vs_marker=True early_phase=True
+mosaic-root: exit=1 completed_vs_marker=True early_phase=False
+header-retired: exit=1 completed_vs_marker=True early_phase=False
+public-output: exit=1 completed_vs_marker=True early_phase=False
+public-input: exit=1 completed_vs_marker=False early_phase=True
+coordinated-key-identity: exit=0 completed_vs_marker=True early_phase=False
+vk-rom-root: exit=1 completed_vs_marker=True early_phase=False
+EARLY_BINDING_GAP_OBSERVED
