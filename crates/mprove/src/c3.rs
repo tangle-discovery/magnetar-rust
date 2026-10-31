@@ -21,9 +21,9 @@ use crate::memstages::{
     shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
     verify_tape, ShoutStage, TapeStageProof,
 };
-use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
-use crate::memwire_stages::{
-    self, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
+use crate::memwire256::{self as memwire, col_weights, StageClaim, TwistStageParams, TwistStageProof};
+use crate::memwire_stages256::{
+    self as memwire_stages, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
     state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,
     store_stage_from_bytes, store_stage_prove, store_stage_to_bytes, store_stage_verify,
     ShiftStageProof, StateStageProof, StoreStageProof,
@@ -42,7 +42,9 @@ use crate::wire::{
 use mfield::tower256::F256;
 use mhash::dom;
 use mhash::transcript::Transcript;
-use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
+type MemField = F256;
+const MEM_ZERO: F256 = F256::ZERO;
+fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
 
 pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-v2";
 
@@ -1043,7 +1045,7 @@ pub fn prove_c3_with_records(
     let mut fresh_compressed = MEM_ZERO;
     for c in 0..64 {
         fresh_compressed =
-            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+            fresh_compressed.add(wts[c].mul(fbits[c]));
     }
     let store_wit = memwire_stages::StoreWit {
         old: &old,
@@ -1488,7 +1490,7 @@ fn verify_c3_inner(
     let mut fresh_compressed = MEM_ZERO;
     for c in 0..64 {
         fresh_compressed =
-            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
+            fresh_compressed.add(wts[c].mul(fbits[c]));
     }
     let store_proof = store_stage_from_bytes(&p.store_section)?;
     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
