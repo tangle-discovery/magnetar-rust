@@ -444,6 +444,28 @@ fn state_section_from_bytes(
 /// per-stage wall time of prove_c3 to stderr. Zero cost when unset
 /// (one env read per mark; marks are few).
 pub(crate) fn tmark(label: &str) {
+    // Opt-in diagnostic counters. CPU is process-wide (all threads); the
+    // rusage RSS value is a lifetime high-water mark, never a stage peak.
+    // The external native-j sampler supplies per-interval sampled RSS peaks.
+    if std::env::var_os("MAGNETAR_PROFILE_J").is_some() {
+        use std::sync::OnceLock;
+        static START: OnceLock<std::time::Instant> = OnceLock::new();
+        let start = START.get_or_init(std::time::Instant::now);
+        let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
+        let rc = unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
+        if rc == 0 {
+            let cpu = usage.ru_utime.tv_sec as f64
+                + usage.ru_utime.tv_usec as f64 * 1e-6
+                + usage.ru_stime.tv_sec as f64
+                + usage.ru_stime.tv_usec as f64 * 1e-6;
+            eprintln!(
+                "[c3-resource-j] {label} wall_total_s={:.9} cpu_total_s={:.6} lifetime_peak_rss_kib={}",
+                start.elapsed().as_secs_f64(), cpu, usage.ru_maxrss
+            );
+        } else {
+            eprintln!("[c3-resource-j-error] {label} getrusage failed");
+        }
+    }
     use std::sync::Mutex;
     use std::time::Instant;
     static LAST: Mutex<Option<Instant>> = Mutex::new(None);
@@ -588,11 +610,24 @@ pub fn prove_c3(
     input: &[u8; 32],
     budget: u64,
 ) -> Result<C3Proof, String> {
+    if std::env::var_os("MAGNETAR_PROFILE_J").is_some() {
+        tmark("prove_start");
+    }
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
     // Floor semantics shared with protocol3::run_guest: double the budget
     // (up to 2^24) until the guest halts; prove at the halting power of two.
     let (records, out) = crate::protocol3::run_guest_with_end(prog, &exp, *input, budget)
         .map_err(|e| format!("guest run: {e}"))?;
+    if std::env::var_os("MAGNETAR_PROFILE_J").is_some() {
+        let first_halt = records.iter().position(|r| r.halted);
+        eprintln!(
+            "[c3-work-j] trace rows={} first_halt_index={:?} active_rows={} halted_rows={} retired_rv64i={} a_rom={} step_record_bytes={}",
+            records.len(), first_halt, records.iter().filter(|r| !r.halted).count(),
+            records.iter().filter(|r| r.halted).count(),
+            first_halt.map(|i| records[i].retired).unwrap_or(0), exp.a_rom,
+            std::mem::size_of::<mvm::micro::StepRecord>()
+        );
+    }
     tmark("guest_exec");
     rmark("guest_exec");
     prove_c3_with_records(prog, &exp, records, out, input, exp.entry_micro_pc)
@@ -689,6 +724,13 @@ pub fn prove_c3_with_records(
         }
     }
     let mut sys = build_vs_with_records(prog, &records, input)?;
+    if std::env::var_os("MAGNETAR_PROFILE_J").is_some() {
+        eprintln!(
+            "[c3-work-j] witness rows={} columns={} bits={} a_rom={}",
+            1usize << sys.log_t, sys.w_rows.w_vars(),
+            (1u128 << sys.log_t) * sys.w_rows.w_vars() as u128, sys.a_rom
+        );
+    }
     tmark("build_vs");
     rmark("build_vs");
     let retired = records
