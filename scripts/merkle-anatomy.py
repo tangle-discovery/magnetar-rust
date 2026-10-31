@@ -164,10 +164,16 @@ def analyze(b):
     subtotal = sum(o['opening_bytes']+o['wrapper_bytes'] for o in opens.values())+4
     assert subtotal == len(mos)
     delta = sum(o['counterfactual_dictionary_delta'] for o in opens.values())
+    all_digests = []
+    for o, base in [(g, 0), (rom, romstart), (ram, romend)]:
+        start = base+o['start']+o['root_bytes']+o['row_bytes']
+        all_digests.extend(mos[j:j+32] for j in range(start, start+o['path_bytes'], 32))
+    cross_duplicates = sum(o['unique_path_digests'] for o in opens.values())-len(set(all_digests))
     return {'proof_sha256': hashlib.sha256(b).hexdigest(), 'whole_proof_bytes': len(b),
             'log2_padded_trace': u32(b, 8), 'retired': u32(b, 12),
             'sections': sections, 'outer_framing_bytes': 56, 'openings': opens,
-            'mosaic_section_bytes': len(mos), 'mosaic_accounting_exact': subtotal == len(mos),
+            'mosaic_section_bytes': len(mos),
+            'cross_opening_duplicate_digest_bytes': cross_duplicates*32, 'mosaic_accounting_exact': subtotal == len(mos),
             'counterfactual_whole_proof_dictionary_delta': delta,
             'counterfactual_whole_proof_dictionary_bytes': len(b)-delta,
             'gain_claim': 'NONE: modeled lossless representation only; not integrated or authenticated'}
