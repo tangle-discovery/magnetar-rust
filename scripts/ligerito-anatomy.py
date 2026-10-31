@@ -64,18 +64,18 @@ def analyze(proof,vk):
             mr=Reader(mosaic);g=opening(mr,l,True)
             rom_len=mr.u32();rr=Reader(mr.take(rom_len))
             rom=opening(rr,max(13,a+(cols-1).bit_length()),False);rr.done()
-            ram_len=mr.u32();rr=Reader(mr.take(ram_len))
+            rr=Reader(mr.take(len(mosaic)-mr.p))
             ram=opening(rr,lw+6,False);rr.done();mr.done()
             candidates.append((g,rom,ram))
         except (ValueError,IndexError):pass
     if len(candidates)!=1:raise ValueError('Mosaic geometry ambiguous/missing')
     g,rom,ram=candidates[0]
     assert sum(x['bytes'] for x in sections)+16+4*len(sections)==len(proof)
-    assert g['total_bytes']+rom['total_bytes']+ram['total_bytes']+8==len(mosaic)
+    assert g['total_bytes']+rom['total_bytes']+ram['total_bytes']+4==len(mosaic)
     return dict(proof_bytes=len(proof),proof_sha256=sha(proof),vk_bytes=len(vk),vk_sha256=sha(vk),
                 version=version,log_trace=logt,padded_trace=1<<logt,retired_header=retired,
                 section_prefix_bytes=4*len(sections),header_bytes=16,sections=sections,
-                mosaic_bytes=len(mosaic),mosaic_nested_length_bytes=8,G=g,ROM=rom,RAM0=ram,
+                mosaic_bytes=len(mosaic),mosaic_nested_length_bytes=4,G=g,ROM=rom,RAM0=ram,
                 accounting_exact=True)
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--proof',type=pathlib.Path,required=True);ap.add_argument('--vk',type=pathlib.Path,required=True);ap.add_argument('--output',type=pathlib.Path,required=True)
