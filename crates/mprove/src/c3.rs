@@ -44,9 +44,9 @@ use mhash::dom;
 use mhash::transcript::Transcript;
 use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-bytecode-v3";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-virtual-shift-v4";
 const COMMIT_POLICY: crate::pcs::WitnessCommitments =
-    crate::pcs::WitnessCommitments::VirtualBytecode;
+    crate::pcs::WitnessCommitments::VirtualBytecodeAndShift;
 
 /// Keep each VS input point/value: only rotate [cycle,column] into the
 /// component's native [column,cycle] order. No new point is sampled.
@@ -95,6 +95,94 @@ fn split_stage_bytecode(
         }
     }
     *claims = direct;
+}
+
+fn split_vs_shift(
+    claims: Vec<mpoly::VirtualClaim>,
+    log_t: u32,
+) -> Result<
+    (
+        Vec<mpoly::VirtualClaim>,
+        Vec<crate::virtual_bytecode::Claim>,
+    ),
+    String,
+> {
+    let mut direct = Vec::new();
+    let mut pending = Vec::new();
+    for c in claims {
+        let code = match c.poly {
+            mpoly::PolyId::Segment(c) => c,
+            _ => return Err("non-segment VS claim".into()),
+        };
+        if crate::virtual_shift::owns(code) {
+            let n = log_t as usize;
+            if c.point.len() != n + 6 {
+                return Err("bad VS ShiftOut point".into());
+            }
+            let mut p = c.point[n..].to_vec();
+            p.extend_from_slice(&c.point[..n]);
+            pending.push((code, p, c.value));
+        } else {
+            direct.push(c);
+        }
+    }
+    Ok((direct, pending))
+}
+
+fn split_stage_shift(
+    claims: &mut Vec<crate::virtual_bytecode::Claim>,
+    pending: &mut Vec<crate::virtual_bytecode::Claim>,
+) {
+    let mut direct = Vec::new();
+    for c in std::mem::take(claims) {
+        if crate::virtual_shift::owns(c.0) {
+            pending.push(c);
+        } else {
+            direct.push(c);
+        }
+    }
+    *claims = direct;
+}
+
+fn shift_geometry(
+    layout: &marith::layout::Layout,
+    log_t: u32,
+) -> Result<crate::virtual_shift::Geometry, String> {
+    let subcubes = layout.seg_subcubes();
+    let source = subcubes
+        .iter()
+        .find(|s| s.id == Some(marith::layout::SegId::Alu))
+        .ok_or("missing Alu source")?;
+    if source.start != layout.col_base(marith::layout::SegId::Alu) || source.log_len < 6 {
+        return Err("Alu.A is not the first direct Alu subcube slice".into());
+    }
+    let fetch = layout
+        .segs
+        .iter()
+        .find(|s| s.id == marith::layout::SegId::Fetch)
+        .unwrap();
+    Ok(crate::virtual_shift::Geometry {
+        log_t: log_t as usize,
+        a_rom: layout.a_rom as usize,
+        source_column_vars: source.log_len as usize,
+        fetch_column_vars: fetch.alloc.trailing_zeros() as usize,
+    })
+}
+
+fn shift_section(legacy: &ShiftStageProof, consumer: &crate::virtual_shift::Proof) -> Vec<u8> {
+    let old = shift_stage_to_bytes(legacy);
+    let mut b = Vec::new();
+    put_u32(&mut b, old.len() as u32);
+    b.extend_from_slice(&old);
+    b.extend_from_slice(&crate::virtual_shift::to_bytes(consumer));
+    b
+}
+
+fn split_shift_section(bytes: &[u8]) -> Result<(ShiftStageProof, &[u8]), String> {
+    let mut r = SectionReader::new(bytes);
+    let n = r.u32().map_err(|e| e.to_string())? as usize;
+    let old = shift_stage_from_bytes(r.take(n).map_err(|e| e.to_string())?)?;
+    Ok((old, bytes.get(4 + n..).ok_or("shift section length")?))
 }
 
 fn bytecode_geometry(
@@ -1013,6 +1101,7 @@ pub fn prove_c3_with_records(
         }
     }
     let (vs_claims, mut bytecode_inputs) = split_vs_bytecode(vs_claims, sys.log_t)?;
+    let (vs_claims, mut shift_inputs) = split_vs_shift(vs_claims, sys.log_t)?;
     // ---- STAGE 2: TwistRegs ----
     let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     regs.aux.clear();
@@ -1097,6 +1186,13 @@ pub fn prove_c3_with_records(
         })
         .collect();
     let shift = shift_stage_prove(&mut ts, &src_words, &shift_outs, &lanes, log_t);
+    // Existing direct A slice; s2 amux0 ties it to the register source on
+    // all routed rows. No extra source copy is added to the commitment.
+    let alu_a =
+        layout.col_base(marith::layout::SegId::Alu) as usize + marith::visa::alu_bits::A as usize;
+    let direct_shift_sources: Vec<u64> = (0..t)
+        .map(|j| (0..64).fold(0, |word, b| word | ((wb(j, alu_a + b) as u64) << b)))
+        .collect();
     tmark("shift");
     rmark("shift");
     // ---- STAGE 7: RouterStore ----
@@ -1205,6 +1301,15 @@ pub fn prove_c3_with_records(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims.clone());
+    split_stage_shift(&mut stage_claims, &mut shift_inputs);
+    let (virtual_shift_proof, virtual_shift_claims) = crate::virtual_shift::prove(
+        shift_geometry(&layout, sys.log_t)?,
+        &shift_inputs,
+        &direct_shift_sources,
+        &lanes,
+        &mut ts,
+    )?;
+    stage_claims.extend(virtual_shift_claims);
     split_stage_bytecode(&mut stage_claims, &mut bytecode_inputs);
     let rom_log = rom_bits.len().trailing_zeros();
     let (bytecode_proof, bytecode_claims, bytecode_rom_claims) = crate::virtual_bytecode::prove(
@@ -1286,7 +1391,7 @@ pub fn prove_c3_with_records(
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
         state_section: state_section_to_bytes(&state.proof, &continuity),
-        shift_section: shift_stage_to_bytes(&shift.proof),
+        shift_section: shift_section(&shift.proof, &virtual_shift_proof),
         store_section: store_stage_to_bytes(&store.proof),
         shout_section: bytecode_section(&shout_proof, &bytecode_proof),
         mosaic_section: mosaic,
@@ -1482,6 +1587,7 @@ fn verify_c3_inner(
         }
     }
     let (claims, mut bytecode_inputs) = split_vs_bytecode(claims, log_t)?;
+    let (claims, mut shift_inputs) = split_vs_shift(claims, log_t)?;
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
@@ -1582,7 +1688,7 @@ fn verify_c3_inner(
     let continuity_claims = continuity_claims_to_pcs(continuity_claims, log_t, state_width)?;
     tmark("v_state");
     // RouterShift.
-    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
+    let (shift_proof, virtual_shift_bytes) = split_shift_section(&p.shift_section)?;
     let sh =
         shift_stage_verify(&mut ts, lt, &shift_proof).map_err(|e| format!("RouterShift: {e}"))?;
     tmark("v_shift");
@@ -1674,6 +1780,13 @@ fn verify_c3_inner(
             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
     );
     stage_claims.extend(shout_claims);
+    split_stage_shift(&mut stage_claims, &mut shift_inputs);
+    let shift_g = shift_geometry(&layout, log_t)?;
+    let virtual_shift_proof =
+        crate::virtual_shift::from_bytes(virtual_shift_bytes, shift_g, &shift_inputs)?;
+    let virtual_shift_claims =
+        crate::virtual_shift::verify(shift_g, &shift_inputs, &virtual_shift_proof, &mut ts)?;
+    stage_claims.extend(virtual_shift_claims);
     split_stage_bytecode(&mut stage_claims, &mut bytecode_inputs);
     let rom_log = (a_rom + (width as usize).next_power_of_two().trailing_zeros()).max(13);
     let geometry = bytecode_geometry(&layout, log_t, rom_log);
@@ -2392,6 +2505,47 @@ mod tests {
                 dual.log_q(), dual.log_m());
         }
         println!("VIRTUAL_BYTECODE native honest proof accepted with Pc/Fetch absent from G; modified consumer proofs rejected");
+    }
+
+    #[test]
+    fn virtual_shift_native_proof_and_modified_proof_rejection() {
+        let bytes = std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../guests/fresh/fresh-tiny4-shift.elf"),
+        )
+        .unwrap();
+        let prog = mvm::elf::load(&bytes).unwrap();
+        let input = [9u8; 32];
+        let p = prove_c3(&prog, &input, 4096).unwrap();
+        let vk = vk_of(&prog);
+        let good = c3_to_bytes(&p);
+        verify_c3(&vk, &input, &p.output, &good).unwrap();
+        assert_eq!(crate::audit::hex(&p.output), "1b1b1b1b1b1b1b09");
+        let extra = stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
+        let (_, codes, _) =
+            crate::pcs::mosaic_layout_for_policy(vk.log_rows_rom, p.log2_t, &extra, COMMIT_POLICY)
+                .unwrap();
+        assert!(codes
+            .iter()
+            .all(|&c| !crate::virtual_shift::owns(c) && !crate::virtual_bytecode::owns(c)));
+        let old = u32::from_le_bytes(p.shift_section[..4].try_into().unwrap()) as usize;
+        let start = 4 + old;
+        let source = start + 4 + (14 * 3 + p.log2_t as usize * 5) * 32;
+        for (name, offset) in [
+            ("round high limb", start + 4 + 16),
+            ("source high limb", source + 16),
+            ("low selector high limb", source + 32 + 16),
+            ("high selector high limb", source + 32 + 16 * 32 + 16),
+        ] {
+            let mut bad = c3_from_bytes(&good).unwrap();
+            bad.shift_section[offset] ^= 1;
+            let error = verify_c3(&vk, &input, &p.output, &c3_to_bytes(&bad)).unwrap_err();
+            println!("VIRTUAL_SHIFT native rejected {name}: {error}");
+        }
+        let mut missing = c3_from_bytes(&good).unwrap();
+        missing.shift_section.truncate(start);
+        assert!(verify_c3(&vk, &input, &p.output, &c3_to_bytes(&missing)).is_err());
+        println!("VIRTUAL_SHIFT native shift proof accepted with ShiftOut/Pc/Fetch absent from G; modified consumer proofs rejected");
     }
 
     #[test]
