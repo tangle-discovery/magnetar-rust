@@ -13,7 +13,6 @@ warning: function `addmul_slice_vpcl` is never used
     |                      ^^^^^^^^^^^^^^^^^
 
 warning: `mfield` (lib) generated 2 warnings
-   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -38,5 +37,6 @@ warning: unnecessary `unsafe` block
     = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 warning: `mhash` (lib) generated 2 warnings
-    Finished `release` profile [optimized] target(s) in 5.17s
+   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
+    Finished `release` profile [optimized] target(s) in 4.54s
      Running `target/release/examples/security_hash_cost`

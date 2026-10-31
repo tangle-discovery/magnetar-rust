@@ -173,6 +173,30 @@
       "premise_status": "UNPROVED small coefficient; not certificate"
     }
   ],
+  "wider_field_scenarios": [
+    {
+      "queries": 300,
+      "PCS_arithmetic_bits": 512,
+      "PCS_challenge_entropy_bits": 384,
+      "other_reductions_entropy_bits": 256,
+      "digest_bits": 384,
+      "uncapped_bound": 0.4182510177299803,
+      "bound_at_most_half": true,
+      "bound_at_most_2powminus120": false,
+      "status": "conditional; field/sampling/compiler/RBR migration not implemented"
+    },
+    {
+      "queries": 445,
+      "PCS_arithmetic_bits": 512,
+      "PCS_challenge_entropy_bits": 512,
+      "other_reductions_entropy_bits": 512,
+      "digest_bits": 512,
+      "uncapped_bound": 1.3517757494359479e-37,
+      "bound_at_most_half": true,
+      "bound_at_most_2powminus120": true,
+      "status": "conditional; field/sampling/compiler/RBR migration not implemented"
+    }
+  ],
   "quarter_budget_minimums": [
     {
       "adversary_log2_queries": 60,

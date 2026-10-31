@@ -813,145 +813,145 @@
     {
       "hash": "sha256",
       "input_bytes": 53,
-      "ns": 476.346,
+      "ns": 588.997,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 53,
-      "ns": 970.321,
+      "ns": 1040.747,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 53,
-      "ns": 914.17,
+      "ns": 1042.26,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 65,
-      "ns": 941.213,
+      "ns": 986.025,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 65,
-      "ns": 874.256,
+      "ns": 903.15,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 65,
-      "ns": 906.369,
+      "ns": 935.318,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 69,
-      "ns": 961.757,
+      "ns": 1011.267,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 69,
-      "ns": 877.149,
+      "ns": 921.093,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 69,
-      "ns": 882.412,
+      "ns": 942.205,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 85,
-      "ns": 923.493,
+      "ns": 1023.996,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 85,
-      "ns": 864.604,
+      "ns": 926.812,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 85,
-      "ns": 1581.567,
+      "ns": 1788.899,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 97,
-      "ns": 907.596,
+      "ns": 956.452,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 97,
-      "ns": 780.491,
+      "ns": 882.487,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 97,
-      "ns": 1798.792,
+      "ns": 1797.136,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 129,
-      "ns": 1526.397,
+      "ns": 1464.885,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 129,
-      "ns": 1799.041,
+      "ns": 1817.557,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 129,
-      "ns": 1810.267,
+      "ns": 1883.071,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 1033,
-      "ns": 7672.717,
+      "ns": 7795.804,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 1033,
-      "ns": 8546.918,
+      "ns": 8911.852,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 1033,
-      "ns": 12992.528,
+      "ns": 13388.006,
       "replicates": 3
     },
     {
       "hash": "sha256",
       "input_bytes": 4105,
-      "ns": 29703.092,
+      "ns": 32339.392,
       "replicates": 3
     },
     {
       "hash": "sha3_384",
       "input_bytes": 4105,
-      "ns": 31864.542,
+      "ns": 36094.742,
       "replicates": 3
     },
     {
       "hash": "sha3_512",
       "input_bytes": 4105,
-      "ns": 44646.867,
+      "ns": 51901.166,
       "replicates": 3
     }
   ],
