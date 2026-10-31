@@ -1,0 +1,79 @@
+{
+  "scope": "synthetic accounting calibration; NOT native prover evidence",
+  "rows": [
+    {
+      "case": "correct_arrival_accounting_with_separate_nested_clock",
+      "outcome": "accepted; wall18 CPU36; printed deltas ignored"
+    },
+    {
+      "case": "stale_source",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_identity",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_input",
+      "outcome": "rejected"
+    },
+    {
+      "case": "incomplete_native",
+      "outcome": "rejected"
+    },
+    {
+      "case": "failed_native",
+      "outcome": "rejected"
+    },
+    {
+      "case": "NaN_lifetime",
+      "outcome": "rejected"
+    },
+    {
+      "case": "zero_wall",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_stage",
+      "outcome": "rejected"
+    },
+    {
+      "case": "NaN_event",
+      "outcome": "rejected"
+    },
+    {
+      "case": "event_after_exit",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_cpu",
+      "outcome": "rejected"
+    },
+    {
+      "case": "negative_sample_RSS",
+      "outcome": "rejected"
+    },
+    {
+      "case": "tiny_padded_trace",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong_trace_size",
+      "outcome": "rejected"
+    },
+    {
+      "case": "unreconciled_occupancy",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_retirements",
+      "outcome": "rejected"
+    },
+    {
+      "case": "asynchronous_RSS_exceeds_kernel_peak",
+      "outcome": "accepted with explicit metric discrepancy"
+    }
+  ],
+  "pass": 18,
+  "fail": 0
+}

@@ -1,0 +1,33 @@
+{
+  "native-j.py": {
+    "sha256": "fbf5135f330397e1ee402d19c10b94f125efe3a5ebf46815b11974ed334fcf34",
+    "bytes": 6123
+  },
+  "reconcile_j.py": {
+    "sha256": "b332db6549ebf9f89906ac1a4dddbb258cbddd5a86c7cc3358754ab57f1801e6",
+    "bytes": 6257
+  },
+  "calibrate_reconcile_j.py": {
+    "sha256": "0e883a5ba3bbcb7e51190e55ddfac85fb0042ff89e2ebed415f312579c1c2019",
+    "bytes": 3192
+  },
+  "compiler.txt": {
+    "sha256": "49e18b59b2011cac4236f0e084e29e5d3ccf1fb80382b116f8635a74071199fd",
+    "bytes": 232
+  },
+  "initial-identity.json": {
+    "sha256": "0f55ecfd55e540d5972ff92ffff3e6dfde41934220de0d74b017f793561191f1",
+    "bytes": 6207
+  },
+  "meta.json.gz.b64": {
+    "sha256": "abc522c802fc8c45272f1f81f95be678fb88b6afb961ebeed3d52461fefcb8c2",
+    "bytes": 2925
+  },
+  "meta.json.original": {
+    "sha256": "2894e813df7edd4a9d4cd07f301e32e91a6925bc46c321a06fdc680007725d81",
+    "bytes": 19227,
+    "archive": "meta.json.gz.b64",
+    "roundtrip_json_loads": true,
+    "lossless_gzip_base64": true
+  }
+}

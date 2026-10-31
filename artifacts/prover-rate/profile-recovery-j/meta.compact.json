@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "target/release/magnetar-prove",
+    "--program",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "../profile-recovery-j/seed.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "../profile-recovery-j/proof.bin",
+    "--public",
+    "../profile-recovery-j/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "start_utc": "2026-10-31T23:39:17Z",
+  "hostname": "4399d4338739",
+  "uname": [
+    "Linux",
+    "4399d4338739",
+    "6.8.0-147-generic",
+    "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "git_status": "",
+  "binary": {
+    "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "bytes": 3625272,
+    "sha256": "278fe09798da6bf238727403e30a900ed5fd03529ed8d14b095b492f5e060a0e"
+  },
+  "runner": {
+    "path": "/home/agent/workspace/profile-recovery-j/native-j.py",
+    "bytes": 6123,
+    "sha256": "fbf5135f330397e1ee402d19c10b94f125efe3a5ebf46815b11974ed334fcf34"
+  },
+  "inputs": [
+    {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "bytes": 4228,
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+    },
+    {
+      "path": "/home/agent/workspace/profile-recovery-j/seed.bin",
+      "bytes": 32,
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+    }
+  ],
+  "tick_hz": 100,
+  "sample_period_s": 0.02,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "env": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1",
+    "MAGNETAR_RSS": "1",
+    "MAGNETAR_MMAP_KIB": null,
+    "RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null
+  },
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "cpu.stat": "usage_usec 200113433\nuser_usec 171394198\nsystem_usec 28719235\ncore_sched.force_idle_usec 0\nnr_periods 2306\nnr_throttled 114\nthrottled_usec 5914408\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "17179869184",
+    "memory.current": "2156978176",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "scope": "unsafe-baseline diagnostics; no full-system soundness conclusion",
+  "pid": 2137,
+  "proc_exe": "/home/agent/workspace/repo/target/release/magnetar-prove",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "original_metadata_sha256": "2894e813df7edd4a9d4cd07f301e32e91a6925bc46c321a06fdc680007725d81",
+  "original_metadata_bytes": 19227,
+  "original_metadata_archive": "meta.json.gz.b64"
+}
