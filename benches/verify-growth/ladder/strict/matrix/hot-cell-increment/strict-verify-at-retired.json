@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/vk.bin",
+    "--cycles",
+    "27",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464354.188718,
+  "cold_ms": 70.399958,
+  "user_ms": 45.148999999999994,
+  "system_ms": 14.722,
+  "cpu_ms": 59.870999999999995,
+  "maxrss_kib": 18444,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/vk.bin": {
+      "sha256": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/proof.bin": {
+      "sha256": "dd803dda96b1291d66c0fa33de113dc48c37efe6e91fb536c183d31d0c2a720c",
+      "bytes": 419176
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/public.json": {
+      "sha256": "14a0769a3d35b8d944066936051ce7f86ae4f3d314e454cece90956170cf5359",
+      "bytes": 187
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "7344fa0ff269cf3e9a1a5f59bf34fbc19453ed6cf358321e37e234bc5e023a07",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

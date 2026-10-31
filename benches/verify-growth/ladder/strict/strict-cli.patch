@@ -1,0 +1,136 @@
+diff --git a/crates/mprove/src/bin/magnetar-prove.rs b/crates/mprove/src/bin/magnetar-prove.rs
+index d989036f..842f1bf7 100644
+--- a/crates/mprove/src/bin/magnetar-prove.rs
++++ b/crates/mprove/src/bin/magnetar-prove.rs
+@@ -1,9 +1,8 @@
+ //! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
+ //! Flag surface is binding (ARCHITECTURE.md §1):
+ //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
+-//! `--cycles N` is a FLOOR: if the guest has not halted by N cycles the
+-//! prover doubles the budget (up to 2^24) and proves at the halting power
+-//! of two; the proof header carries the actual length.
++//! `--cycles N` is an upper bound on retired ISA instructions, including
++//! the halting ECALL. Virtual execution and halted padding may exceed N.
+ 
+ use std::process::ExitCode;
+ 
+@@ -88,21 +87,53 @@ fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Re
+         return Err("--cycles must be a positive integer".into());
+     }
+     let seed = mprove::audit::pad_input(&inp);
++    let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
++    // Use the shared architectural VM, not a second CLI interpreter. This
++    // bounded preflight refuses a nonhalting/oversized execution before
++    // preprocessing or proof construction, without allocating a trace.
++    let (retired, expected_output) = match mvm::interp::run(&elf, seed, cycles as u64)
++        .map_err(|e| format!("guest fault: {e}"))?
++    {
++        mvm::interp::RunEnd::Halted { cycles, output } => (cycles as u32, output),
++        mvm::interp::RunEnd::NotHalted { .. } => {
++            return Err(format!(
++                "guest did not halt within --cycles {cycles} retired instructions"
++            ));
++        }
++    };
+     match mprove::engine::Scheme::active() {
+         mprove::engine::Scheme::Audit => {
+-            let out = mprove::audit::prove(&prog, &seed, cycles)?;
++            // The legacy library takes a power-of-two trace floor. Keep
++            // that internal shape separate from the public ISA ceiling.
++            let trace_budget = retired
++                .checked_next_power_of_two()
++                .ok_or("retired count exceeds the supported trace length")?;
++            let out = mprove::audit::prove(&prog, &seed, trace_budget)?;
+             // The prover re-verifies its own proof before emitting it: never ship an
+             // artifact the jailed verifier would reject.
+-            mprove::audit::verify(&out.vk.to_bytes(), cycles, &out.proof, &out.public)
++            mprove::audit::verify(&out.vk.to_bytes(), trace_budget, &out.proof, &out.public)
+                 .map_err(|e| format!("internal: self-check failed: {e}"))?;
++            let (_, _, proved_retired) = mprove::wire::ProofReader::new(&out.proof)
++                .map_err(|e| format!("internal: proof header: {e}"))?;
++            if proved_retired > cycles
++                || proved_retired != retired
++                || out.public.output_hex != mprove::audit::hex(&expected_output)
++            {
++                return Err("internal: proof disagrees with bounded ISA preflight".into());
++            }
+             std::fs::write(proof, &out.proof).map_err(|e| format!("write {proof}: {e}"))?;
+             std::fs::write(public, out.public.to_json() + "\n")
+                 .map_err(|e| format!("write {public}: {e}"))
+         }
+         mprove::engine::Scheme::Construction3 => {
+-            let elf = mvm::elf::load(&prog).map_err(|e| format!("load {program}: {e}"))?;
+             let vk = mprove::preprocess::preprocess(&elf)?.vk;
+-            let p = mprove::c3::prove_c3(&elf, &seed, cycles as u64)?;
++            // The core adapts its virtual/padded trace independently of N.
++            // Starting at the actual retired count also avoids allocating
++            // a large padding budget when the caller supplies a loose N.
++            let p = mprove::c3::prove_c3(&elf, &seed, retired as u64)?;
++            if p.retired > cycles || p.retired != retired || p.output != expected_output {
++                return Err("internal: proof disagrees with bounded ISA preflight".into());
++            }
+             let bytes = mprove::c3::c3_to_bytes(&p);
+             // Same rule as the audit path: never ship an artifact the jailed
+             // verifier would reject.
+diff --git a/crates/mprove/src/bin/magnetar-verify.rs b/crates/mprove/src/bin/magnetar-verify.rs
+index 6ee95e34..f369222e 100644
+--- a/crates/mprove/src/bin/magnetar-verify.rs
++++ b/crates/mprove/src/bin/magnetar-verify.rs
+@@ -61,27 +61,34 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
+     let public_str =
+         std::fs::read_to_string(public_path).map_err(|e| format!("read {public_path}: {e}"))?;
+     let public = mprove::wire::PublicJson::from_json(&public_str).map_err(|e| e.to_string())?;
+-    let (_reader, log2_t, _retired) =
++    let (_reader, log2_t, retired) =
+         mprove::wire::ProofReader::new(&proof_bytes).map_err(|e| e.to_string())?;
+-    if cycles == 0 {
+-        return Err("cycles must be a positive integer".into());
+-    }
++    // Invoke only after cryptographic verification authenticates the header.
++    // N bounds retired ISA instructions, not virtual cycles or padding T.
++    let check_bound = || {
++        if retired > cycles {
++            Err(format!(
++                "authenticated retired count {retired} exceeds --cycles {cycles}"
++            ))
++        } else {
++            Ok(())
++        }
++    };
+     match mprove::engine::Scheme::for_vk(&vk) {
+         mprove::engine::Scheme::Audit => {
+-            // `--cycles` is a FLOOR for audit proofs (the trace is padded to
+-            // exactly the budget; ARCHITECTURE.md §1).
+-            if log2_t > 31 || (1u64 << log2_t) < cycles as u64 {
++            // The legacy library's floor parameter is internal. Verify at
++            // the proof's own shape, then apply the authenticated ISA bound.
++            if log2_t > 31 {
+                 return Err(format!(
+-                    "proof is for 2^{log2_t} cycles, flag (floor) says {cycles}"
++                    "proof trace length 2^{log2_t} out of supported range"
+                 ));
+             }
+-            mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)
++            mprove::audit::verify(&vk.to_bytes(), 1u32 << log2_t, &proof_bytes, &public)?;
++            check_bound()
+         }
+         mprove::engine::Scheme::Construction3 => {
+-            // C3: the proof's T is TRACE-driven (next_pow2(retired), stated
+-            // in the header and bound by the argument itself; retired is
+-            // bound exactly by TwistState) — the flag was the prover's run
+-            // budget and imposes no verifier-side floor.
++            // C3 authenticates retired through its state argument. A valid
++            // proof establishes every upper bound N >= retired, even N > T.
+             if public.program_hex != mprove::audit::hex(&vk.program_sha256) {
+                 return Err("public program identity does not match the verifying key".into());
+             }
+@@ -103,7 +110,8 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
+             let mut last_err = None;
+             for i in 1..=reps {
+                 let t0 = std::time::Instant::now();
+-                let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes);
++                let res = mprove::c3::verify_c3(&vk, &input, &output, &proof_bytes)
++                    .and_then(|()| check_bound());
+                 let ms = t0.elapsed().as_secs_f64() * 1e3;
+                 match res {
+                     Ok(()) => eprintln!("[verify-warm] run {i}/{reps} {ms:.2} ms ACCEPT"),

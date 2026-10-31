@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/vk.bin",
+    "--cycles",
+    "69",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464651.55216,
+  "cold_ms": 72.499514,
+  "user_ms": 47.33,
+  "system_ms": 13.521999999999998,
+  "cpu_ms": 60.852,
+  "maxrss_kib": 18584,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/vk.bin": {
+      "sha256": "a27ad21e5bda042c52e3bd8b528ffa677776c94632ffcbf83c0843d885e6307a",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/proof.bin": {
+      "sha256": "2c690942a7da4f16cd5f1b984f23ffdd0735c5e0975db09cc357c6245ec0bb4e",
+      "bytes": 487296
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/public.json": {
+      "sha256": "ef6a1d3b0834aef2edf3c9b994e796d25298d2bd82a2da94fd592d539e6ead3e",
+      "bytes": 315
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "dafb8defb2d8a4a10196a231e35aa564adc9ecc98de10f54a60de131fd334220",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-transfer/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

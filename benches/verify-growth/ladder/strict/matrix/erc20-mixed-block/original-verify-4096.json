@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/control/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464661.6768806,
+  "cold_ms": 71.091648,
+  "user_ms": 52.693,
+  "system_ms": 9.757,
+  "cpu_ms": 62.449999999999996,
+  "maxrss_kib": 18592,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/vk.bin": {
+      "sha256": "5faf187532a564a64f075b81f80f5105bddc77a5760723d4e293879870c7dd65",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-proof.bin": {
+      "sha256": "0a4a10442d0bff9d6967963c86c2871748f0fb30b020e7837ce7b43f3e023db7",
+      "bytes": 579196
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-public.json": {
+      "sha256": "90208c25e81103bf1df81de93d87d6a5706825d66b78fa15a38d599f77b77f25",
+      "bytes": 443
+    }
+  },
+  "executable_sha256": "eea992478f442d90dd7b11999fff197c1cd21fa206e0a75a2317f1753ffe6a2c",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "32794e23ee9d545e6a92089cd4c54635ea2cda2df7b8dcfa60f9065913064c8d",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/original-public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/erc20-mixed-block/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

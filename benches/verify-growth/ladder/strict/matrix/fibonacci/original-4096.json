@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/control/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/original-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/original-public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464347.8076959,
+  "cold_ms": 1773.209045,
+  "user_ms": 888.226,
+  "system_ms": 363.365,
+  "cpu_ms": 1251.591,
+  "maxrss_kib": 57124,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/program.elf": {
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "bytes": 4232
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/input.bin": {
+      "sha256": "924603171acb62524d7ca7246be16860233755dd715e29a4cf4bbe65fcd265f3",
+      "bytes": 32
+    }
+  },
+  "executable_sha256": "a00b7ce20f6b77b022f750d7235a8849420859335fe8edb2f4a77e03151e2bda",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

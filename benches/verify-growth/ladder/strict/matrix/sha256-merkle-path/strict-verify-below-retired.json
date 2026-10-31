@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/vk.bin",
+    "--cycles",
+    "32652",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "started_unix": 1793464647.753109,
+  "cold_ms": 75.909989,
+  "user_ms": 58.907,
+  "system_ms": 13.745,
+  "cpu_ms": 72.652,
+  "maxrss_kib": 18572,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/vk.bin": {
+      "sha256": "b3509f27f1fc0f4de314934e8b0c3f20da30a722dafd8867b2b905f98c081d86",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/proof.bin": {
+      "sha256": "373ba2ff3b2408bebcc1aa6106822cf4d55acfcddb3a22c0bdba354cacb97c4f",
+      "bytes": 907732
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/public.json": {
+      "sha256": "8b47e5f892d610854e58101149bae6883f2ab4c984d63d557941e048bd178505",
+      "bytes": 235
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "afa516506abda5866fb930723764f4ba9972b1784d34da2c0981ae1a30aff1c2",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/sha256-merkle-path/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

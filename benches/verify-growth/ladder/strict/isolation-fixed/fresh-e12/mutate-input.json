@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/vk.bin",
+    "--cycles",
+    "3071",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/bad-input.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "started_unix": 1793464334.453749,
+  "cold_ms": 20.104016,
+  "user_ms": 10.225999999999999,
+  "system_ms": 6.507,
+  "cpu_ms": 16.732999999999997,
+  "maxrss_kib": 15096,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/vk.bin": {
+      "sha256": "3b0804db29349f872ed752711f55ee38968c429ccff96157ad6eebd4615a3662",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/proof.bin": {
+      "sha256": "15ad8eb849a94a8ccf7df97d8874c3fdc576993758d2114f711fd29c914c14c1",
+      "bytes": 533500
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/bad-input.json": {
+      "sha256": "b04bc80a26d4af381c4632331332c610c865dd23ad164872563628ee343dcc68",
+      "bytes": 195
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "10b75d35e8348630cd55034fa1e28117c81c8e66557f4103d14464540c73e1df",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/bad-input.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/fresh-e12/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

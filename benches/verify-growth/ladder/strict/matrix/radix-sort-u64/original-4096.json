@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/control/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/original-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/original-public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464366.5851586,
+  "cold_ms": 1853.568188,
+  "user_ms": 994.717,
+  "system_ms": 376.49499999999995,
+  "cpu_ms": 1371.212,
+  "maxrss_kib": 54176,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/program.elf": {
+      "sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "bytes": 4368
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/radix-sort-u64/input.bin": {
+      "sha256": "73839d5ac43d01f507053895c621bb552d1cbaebfc4927d9cba9bd545e3b6d9d",
+      "bytes": 32
+    }
+  },
+  "executable_sha256": "a00b7ce20f6b77b022f750d7235a8849420859335fe8edb2f4a77e03151e2bda",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

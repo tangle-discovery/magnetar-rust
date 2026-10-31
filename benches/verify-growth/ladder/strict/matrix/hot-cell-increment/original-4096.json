@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/control/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/original-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/original-public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464351.8076084,
+  "cold_ms": 1181.341058,
+  "user_ms": 454.67199999999997,
+  "system_ms": 256.988,
+  "cpu_ms": 711.66,
+  "maxrss_kib": 32984,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/program.elf": {
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "bytes": 4208
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/input.bin": {
+      "sha256": "41aa463e1d3f70ce39de3fd7f74b729fde7827c70d0568b629d200cae20f069a",
+      "bytes": 32
+    }
+  },
+  "executable_sha256": "a00b7ce20f6b77b022f750d7235a8849420859335fe8edb2f4a77e03151e2bda",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

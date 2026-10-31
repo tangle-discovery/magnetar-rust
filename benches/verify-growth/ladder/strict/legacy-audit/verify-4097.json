@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/vk.bin",
+    "--cycles",
+    "4097",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464702.9940128,
+  "cold_ms": 22.621412,
+  "user_ms": 3.022,
+  "system_ms": 1.511,
+  "cpu_ms": 4.5329999999999995,
+  "maxrss_kib": 14584,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/vk.bin": {
+      "sha256": "a998ee4adc9195197ee927bfafef3f9b8fafb0e22af2992d80a30f0d25c44dba",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/proof.bin": {
+      "sha256": "646f84b00f5c4d069bb7b556ec3664b32859d81ca641dcdb876650c53a928cc4",
+      "bytes": 12634
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/public.json": {
+      "sha256": "76b2c4b19f4fadfaa9054bc5db103bc89d895f887940b993d696797cdb8932a4",
+      "bytes": 186
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ac2c39f46987f2aadcc956936f5d81d00cbfcaed71dee4b963eac824a01d7571",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

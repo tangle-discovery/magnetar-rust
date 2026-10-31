@@ -1,0 +1,34 @@
+{
+  "table": [
+    {
+      "source": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+      "input_sha256": "44a19d0a1276b2621cc141fb291352dbf8202df86e0a90a797ca002518b788d4",
+      "T": 4096,
+      "retired": 3071,
+      "proof_bytes": 533500,
+      "cold_ms": 71.817486,
+      "cpu_ms": 64.51799999999999,
+      "warm_ms": 35.99,
+      "rejects": 42
+    },
+    {
+      "source": "d33162a37dcb86c1cfa2d6a06b70d528d257a10f",
+      "input_sha256": "6e5dc6b9e0f7bb4158713b84a348d837028ce3bab532cfd07cd38f2a06e660fd",
+      "T": 16384,
+      "retired": 12286,
+      "proof_bytes": 671092,
+      "cold_ms": 76.559531,
+      "cpu_ms": 66.408,
+      "warm_ms": 43.67,
+      "rejects": 42
+    }
+  ],
+  "focused_fresh_rejections": 84,
+  "public_guests": 15,
+  "public4096_strict_incompatible": [
+    "keccak-f1600",
+    "sha256-merkle-path"
+  ],
+  "same_physical_host_as_baseline": "UNKNOWN",
+  "hidden_verdict": "UNKNOWN"
+}

@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/vk.bin",
+    "--cycles",
+    "222",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 1,
+  "started_unix": 1793464362.8250308,
+  "cold_ms": 102.615558,
+  "user_ms": 49.831999999999994,
+  "system_ms": 12.203000000000001,
+  "cpu_ms": 62.03499999999999,
+  "maxrss_kib": 18480,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/vk.bin": {
+      "sha256": "67e4fee11d23b96ba794a292ea58042aed203d71139727e057e6ec9078c9431f",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/proof.bin": {
+      "sha256": "c1400568471c82cc5f7d854f19fcc3423c967a81c749f3d38301e868daa19b62",
+      "bytes": 478396
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/public.json": {
+      "sha256": "f8d538d0448d1cad190dc61b9b2036a49523f6167ade3fb3e8def717bee8477b",
+      "bytes": 187
+    }
+  },
+  "executable_sha256": "7444d633cb2de91ac279ce70dd23c44ae45391f2bf213a2a01703cfceda40e14",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "9c29d1a201ab47dcb06c26174c8a1135c2aa17c749d5bd780c2c21ad857e7b3d",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": {
+    "allowed": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/vk.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/proof.bin",
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/public.json"
+    ],
+    "forbidden": [
+      "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/program.elf",
+      "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-verify.rs"
+    ],
+    "method": "Landlock read/execute allowlist; assert EACCES"
+  }
+}

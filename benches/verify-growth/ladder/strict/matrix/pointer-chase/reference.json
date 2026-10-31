@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/pointer-chase/program.elf",
+    "ea0290e7642ea913eb97a2bf38bb5a31a8f2a6625b3c6b2be34a9395546124bd",
+    "--cycles",
+    "20000000"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464357.635565,
+  "cold_ms": 2.080322,
+  "user_ms": 1.4009999999999998,
+  "system_ms": 0.0,
+  "cpu_ms": 1.4009999999999998,
+  "maxrss_kib": 24800,
+  "input_artifacts": {},
+  "executable_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "stdout_sha256": "b1e74676141c99cb63d241a9217e64329de2f73a09e02875f00c97069f0ac916",
+  "stderr_sha256": "945417bea9f2683baa5e5391e49cae7de80657e9fe49b920b700776ef84ee925",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/program.elf",
+    "--input",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464684.9492726,
+  "cold_ms": 18955.340609,
+  "user_ms": 16809.042999999998,
+  "system_ms": 1772.254,
+  "cpu_ms": 18581.297,
+  "maxrss_kib": 414428,
+  "input_artifacts": {
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/program.elf": {
+      "sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "bytes": 12712
+    },
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/evm-erc20-transfer/input.bin": {
+      "sha256": "18bf686f4187898110364d4e25ea7a9d61819a9b1e2a250074a5ce8cdd8bd75d",
+      "bytes": 32
+    }
+  },
+  "executable_sha256": "7e08aad0e78c17860105372c28eb13dba131d7587a1cc0b7ea01dd0d5f950510",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

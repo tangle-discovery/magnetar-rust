@@ -1,0 +1,53 @@
+{
+  "argv": [
+    "/opt/cache/cargo/bin/rustc",
+    "--edition=2021",
+    "--crate-name",
+    "legacy_audit",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit.rs",
+    "--extern",
+    "mprove=/home/agent/workspace/repo/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+    "-L",
+    "dependency=/home/agent/workspace/repo/target/release/deps",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "lto=thin",
+    "-C",
+    "codegen-units=4",
+    "-C",
+    "panic=abort",
+    "-o",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/legacy-audit-helper"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464693.7954788,
+  "cold_ms": 8821.086262,
+  "user_ms": 9380.628,
+  "system_ms": 473.26099999999997,
+  "cpu_ms": 9853.889000000001,
+  "maxrss_kib": 362932,
+  "input_artifacts": {},
+  "executable_sha256": "5be191e8c70a5007074254cb74d78dbfdd25cd5a61c27de7b8e5410122ec24f4",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

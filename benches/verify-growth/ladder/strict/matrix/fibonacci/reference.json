@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/fibonacci/program.elf",
+    "e3e6fcb7ebb864a334113b2d36b3cf39e3913ef171dfce75cf05f79ae8a0b54e",
+    "--cycles",
+    "20000000"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464347.700445,
+  "cold_ms": 3.305692,
+  "user_ms": 0.0,
+  "system_ms": 1.511,
+  "cpu_ms": 1.511,
+  "maxrss_kib": 19584,
+  "input_artifacts": {},
+  "executable_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "stdout_sha256": "e074702158db991179b6eb4687136f186b71975ede31a6f723ded34ab87c4d65",
+  "stderr_sha256": "24ff0085c6229c4a9617cc4852b4a70fd7b0f1d210f4e856fed27db2933a6ec4",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}

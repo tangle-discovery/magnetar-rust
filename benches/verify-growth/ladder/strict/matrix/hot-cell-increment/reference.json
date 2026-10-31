@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/benches/verify-growth/ladder/strict/matrix/hot-cell-increment/program.elf",
+    "038d8555f4402cfe4aa731940da19a5ad466d07edeacbcd56df58a8e7acc4aa4",
+    "--cycles",
+    "20000000"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "started_unix": 1793464351.7162595,
+  "cold_ms": 1.967118,
+  "user_ms": 1.3449999999999998,
+  "system_ms": 0.0,
+  "cpu_ms": 1.3449999999999998,
+  "maxrss_kib": 24800,
+  "input_artifacts": {},
+  "executable_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "stdout_sha256": "79886c25221081097902d19be4ace714cb0345df1c93c444500c2989901d2794",
+  "stderr_sha256": "aabf0ac797d143f91e13ad58f057c4f9d105bd3ae4615ccd79a58bd1f879dd41",
+  "source_commit": "867c376616d6a8e3726065543b3367b157e2266c",
+  "snapshot_sha256": "a58079c2c180c2942f15b7b6bd9199b4646d4e09c12a17fb9cd3e0827b4f0453",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "settings": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8"
+  },
+  "isolation": null
+}
