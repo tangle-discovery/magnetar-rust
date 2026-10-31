@@ -1,0 +1,15 @@
+{
+  "scope": "exact source-extracted continuity/mapper/G-builder native seam, not a full mprove/C3 build",
+  "good_exit": 0,
+  "degraded_exit": -6,
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "product_code_matches_commit": true,
+  "commit": "387d666ed7b5ebdccf395112590f94d382228dad",
+  "sources": {
+    "crates/mprove/src/c3.rs": "1f0c397d5a5bc5728de0b24cb178191d24eb96bdb45fb7fdf74603c1deafc635",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1"
+  },
+  "generated_source_sha256": "615217c8c3b74f04bfd4203afb56106538665d19f85c63c124f296bf7cbd99e9",
+  "binary_sha256": "13c688c341c40739ff27390a704bbec78afdd590a52262b31b86af8d90f8ee91"
+}

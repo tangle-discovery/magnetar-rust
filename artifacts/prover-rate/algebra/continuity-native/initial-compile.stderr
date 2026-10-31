@@ -1,0 +1,35 @@
+error[E0599]: no method named `log_len` found for enum `ExtraTab` in the current scope
+   --> /home/agent/workspace/repo/artifacts/prover-rate/algebra/continuity-native/probe.rs:111:56
+    |
+ 45 | pub enum ExtraTab {
+    | ----------------- method `log_len` not found for this enum
+...
+111 |         debug_assert_eq!(ml.log_len(scs.len() + ci), b.log_len());
+    |                                                        ^^^^^^^ method not found in `ExtraTab`
+
+error[E0615]: attempted to take value of method `total_cols` on type `marith::layout::Layout`
+   --> /home/agent/workspace/repo/artifacts/prover-rate/algebra/continuity-native/probe.rs:207:43
+    |
+207 |         let mut rows=vec![vec![0u8;layout.total_cols as usize];8];
+    |                                           ^^^^^^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+207 |         let mut rows=vec![vec![0u8;layout.total_cols() as usize];8];
+    |                                                     ++
+
+error[E0615]: attempted to take value of method `total_cols` on type `marith::layout::Layout`
+   --> /home/agent/workspace/repo/artifacts/prover-rate/algebra/continuity-native/probe.rs:212:55
+    |
+212 |         mspartan::WitnessBits::from_bits(&rows,layout.total_cols as usize)
+    |                                                       ^^^^^^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+212 |         mspartan::WitnessBits::from_bits(&rows,layout.total_cols() as usize)
+    |                                                                 ++
+
+error: aborting due to 3 previous errors
+
+Some errors have detailed explanations: E0599, E0615.
+For more information about an error, try `rustc --explain E0599`.

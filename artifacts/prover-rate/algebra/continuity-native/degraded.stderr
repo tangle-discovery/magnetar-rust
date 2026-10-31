@@ -1,0 +1,6 @@
+
+thread 'main' panicked at /home/agent/workspace/repo/artifacts/prover-rate/algebra/continuity-native/probe.rs:250:41:
+assertion `left == right` failed: actual packed-G MLE
+  left: F256(0x9a79fcaa34884bb2ba3b8cfc76ee1f0f, 0x5d7cd61aa9a30868dd4f41ea8631c6ee)
+ right: F256(0x4a2ee1b542a9fa47d44e54666248e58a, 0x16d66525bcbe1a914595d7c99e2d37f2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

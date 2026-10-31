@@ -1,0 +1,12 @@
+warning: variable does not need to be mutable
+  --> /home/agent/workspace/repo/artifacts/prover-rate/algebra/continuity-native/probe.rs:99:9
+   |
+99 |     let mut set = |g: &mut [K], i: usize| {
+   |         ----^^^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: 1 warning emitted
+
