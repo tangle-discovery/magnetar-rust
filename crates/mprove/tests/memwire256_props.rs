@@ -1,13 +1,5 @@
-//! Property tests for the memory-stage wiring (memwire).
-//!
-//! 1. sparse/dense driver equivalence: the sparse twist stage provers emit the
-//!    same round messages as `memstages_stages::twist_mem_prove`'s dense
-//!    FS-bound driver at equal challenge sequences (a=6/d=2/n=3).
-//! 2. honest round-trip + FULL tamper sweep on a synthetic regs instance.
-//! 3. honest round-trip + tamper sweep on a synthetic RAM instance (a=27 —
-//!    the sparse sizes; the dense driver cannot run there).
-//! 4. the fibonacci witness round-trips through both stages end-to-end.
-//! 5. RAM0 opening: Î claims verify against the preprocess bit table.
+//! Native F256 Twist contracts: honest verification, claimed auxiliary
+//! evaluations, high-limb support, codecs, and per-message rejection controls.
 
 use mfield::K as FK;
 use mhash::Transcript;
@@ -55,7 +47,7 @@ fn synth_ram_words(log_words: usize, seed: u64) -> Vec<u64> {
 }
 
 #[test]
-fn sparse_matches_dense_driver() {
+fn sparse_stage_claims_match_verifier() {
     // regs-shaped synthetic instance, dense-compatible size: run the dense
     // twist_mem_prove and the sparse stage on aligned transcripts and compare
     // every I2/I3/I1 round message and claim value.
@@ -268,6 +260,25 @@ fn all_twist_geometries_use_high_limbs_and_bind_auxiliary_claims() {
         let mut count = bytes.clone();
         count[4 + 6 * 32..8 + 6 * 32].copy_from_slice(&u32::MAX.to_le_bytes());
         assert!(twist_stage_from_bytes(&count).is_err());
+        let mut short = decoded.clone();
+        short.i1[0].rho.clear();
+        assert!(twist_stage_verify(
+            &mut Transcript::new("twist-high-support"),
+            &params,
+            &codes,
+            &short
+        )
+        .is_err());
+        assert!(twist_stage_from_bytes(&twist_stage_to_bytes(&short)).is_err());
+        let mut missing = decoded.clone();
+        missing.prior.clear();
+        assert!(twist_stage_verify(
+            &mut Transcript::new("twist-high-support"),
+            &params,
+            &codes,
+            &missing
+        )
+        .is_err());
         let mut dup = decoded.clone();
         dup.i3.sc.claims.insert(0, dup.i3.sc.claims[0].clone());
         assert!(twist_stage_from_bytes(&twist_stage_to_bytes(&dup)).is_err());

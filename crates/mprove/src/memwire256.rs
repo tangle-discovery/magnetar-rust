@@ -1906,6 +1906,10 @@ pub fn twist_stage_verify(
 ) -> Result<Vec<StageClaim>, String> {
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
+    if d == 0 || a == 0 || a % d != 0 || a > 27 || n > 24 || p > 2 {
+        return Err("unsupported Twist geometry".into());
+    }
+    validate_shape(proof, a, d, n, p)?;
     let w = a / d;
     if proof.prior.len() != p + 1 || proof.i2.len() != p || proof.i1.len() != p + 1 {
         return Err("identity proof count".into());
@@ -2225,9 +2229,15 @@ fn flds256(b: &mut Vec<u8>, vs: &[K]) {
 pub(crate) fn get_sc(mut sr: &mut SectionReader) -> Result<BoundSc, String> {
     let rd_k = |f: &F256| -> Result<K, String> { Ok(*f) };
     let nr = read_count(&mut sr)?;
+    if nr > 64 {
+        return Err("sumcheck round limit".into());
+    }
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = read_count(&mut sr)?;
+        if m == 0 || m > 8 {
+            return Err("sumcheck coefficient count".into());
+        }
         let fs = sr.fields256(m).map_err(|e| e.to_string())?;
         let mut msg = Vec::with_capacity(m);
         for x in &fs {
@@ -2246,6 +2256,9 @@ pub(crate) fn get_sc(mut sr: &mut SectionReader) -> Result<BoundSc, String> {
         claims.push(TableClaim { id, value: v });
     }
     let nrho = read_count(&mut sr)?;
+    if nrho != nr {
+        return Err("sumcheck point/round dimensions".into());
+    }
     let mut rho = Vec::with_capacity(nrho);
     for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
         rho.push(rd_k(x)?);
@@ -2350,7 +2363,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     if !sr.done() {
         return Err("trailing bytes in twist stage section".into());
     }
-    Ok(TwistStageProof {
+    let proof = TwistStageProof {
         prior,
         i2,
         i3,
@@ -2364,7 +2377,24 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         bitbind,
         q,
         r_j,
-    })
+    };
+    let p = proof
+        .prior
+        .len()
+        .checked_sub(1)
+        .ok_or("empty prior inventory")?;
+    let a = proof
+        .bitbind
+        .first()
+        .ok_or("missing bit binding")?
+        .gamma
+        .len();
+    let d = proof.onehot.first().ok_or("missing one-hot proof")?.len();
+    if d == 0 || a == 0 || a % d != 0 || a > 27 || proof.r_j.len() > 24 || p > 2 {
+        return Err("unsupported Twist geometry".into());
+    }
+    validate_shape(&proof, a, d, proof.r_j.len(), p)?;
+    Ok(proof)
 }
 
 pub fn twist_stage_to_bytes(p: &TwistStageProof) -> Vec<u8> {
@@ -2452,4 +2482,49 @@ fn read_count(sr: &mut SectionReader) -> Result<usize, String> {
         return Err("count exceeds section bytes".into());
     }
     Ok(n)
+}
+
+fn validate_shape(
+    pf: &TwistStageProof,
+    a: usize,
+    d: usize,
+    n: usize,
+    p: usize,
+) -> Result<(), String> {
+    let bound = |b: &BoundSc, nr: usize| b.rho.len() == nr && b.sc.rounds.len() == nr;
+    if pf.q.len() != 6
+        || pf.r_j.len() != n
+        || pf.prior.len() != p + 1
+        || pf.i2.len() != p
+        || pf.i1.len() != p + 1
+        || !bound(&pf.i3, a + n)
+        || pf.i2.iter().chain(&pf.i1).any(|b| !bound(b, a + n))
+        || pf.onehot.len() != p + 1
+        || pf.nonempty.len() != p + 1
+        || pf.bitbind.len() != p + 1
+        || pf.incw_bits.len() != p + 2
+        || pf.incw_bits.iter().any(|b| b.len() != 64)
+    {
+        return Err("Twist proof dimensions".into());
+    }
+    for s in 0..=p {
+        if pf.onehot[s].len() != d
+            || pf.nonempty[s].len() != d
+            || pf.onehot[s]
+                .iter()
+                .any(|b| b.r.len() != a / d || b.r_prime.len() != a / d || !bound(&b.sc, n))
+            || pf.nonempty[s].iter().any(|b| !bound(b, a / d + n))
+            || pf.bitbind[s].bits.len() != a
+            || pf.bitbind[s].gamma.len() != a
+            || !bound(&pf.bitbind[s].sc, a + n)
+        {
+            return Err("Twist component dimensions".into());
+        }
+    }
+    match (&pf.fresh, &pf.fresh_pts) {
+        (None, None) => {}
+        (Some((_, b)), Some((q, j))) if b.len() == 64 && q.len() == 6 && j.len() == n => {}
+        _ => return Err("Twist fresh dimensions".into()),
+    }
+    Ok(())
 }
