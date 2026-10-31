@@ -8,6 +8,10 @@ from rvasm import asm, write_elf
 
 M64 = (1 << 64) - 1
 
+def sext32(v):
+    v &= 0xFFFFFFFF
+    return (v | 0xFFFFFFFF00000000) if v & 0x80000000 else v
+
 class Fault(Exception): pass
 
 class VM:
@@ -123,18 +127,29 @@ class VM:
             else: raise Fault(f"bad R op {f7:#x}/{f3}")
         elif op == 0x1B:  # OP-IMM-32
             if f3 == 0: self.x[rd] = (self.x[rs1] + imm_i) & 0xFFFFFFFF
-            elif f3 == 1: self.x[rd] = (self.x[rs1] << ((w >> 20) & 31)) & 0xFFFFFFFF
-            elif f3 == 5 and (w >> 26) == 0: self.x[rd] = (self.x[rs1] & 0xFFFFFFFF) >> ((w >> 20) & 31)
+            elif f3 == 1 and (w >> 25) == 0: self.x[rd] = (self.x[rs1] << ((w >> 20) & 31)) & 0xFFFFFFFF
+            elif f3 == 5 and (w >> 25) == 0: self.x[rd] = (self.x[rs1] & 0xFFFFFFFF) >> ((w >> 20) & 31)
+            elif f3 == 5 and (w >> 25) == 0x20:
+                a = self.x[rs1] & 0xFFFFFFFF
+                if a & 0x80000000: a -= 1 << 32
+                self.x[rd] = a >> ((w >> 20) & 31)
             else: raise Fault("bad op-imm-32")
+            self.x[rd] = sext32(self.x[rd])
         elif op == 0x3B:  # OP-32
             a, b = self.x[rs1], self.x[rs2]
             if (f7, f3) == (0, 0): self.x[rd] = (a + b) & 0xFFFFFFFF
+            elif (f7, f3) == (0x20, 0): self.x[rd] = (a - b) & 0xFFFFFFFF
             elif (f7, f3) == (0, 1): self.x[rd] = (a << (b & 31)) & 0xFFFFFFFF
             elif (f7, f3) == (0, 5): self.x[rd] = (a & 0xFFFFFFFF) >> (b & 31)
+            elif (f7, f3) == (0x20, 5):
+                a &= 0xFFFFFFFF
+                if a & 0x80000000: a -= 1 << 32
+                self.x[rd] = a >> (b & 31)
             else: raise Fault("bad op-32")
+            self.x[rd] = sext32(self.x[rd])
         elif op == 0x03:  # LOADS
             n = {0: 1, 1: 2, 2: 4, 3: 8}[f3 & 3]
-            v = self.load(self.x[rs1] + imm_i, n)
+            v = self.load((self.x[rs1] + imm_i) & M64, n)
             if f3 >= 4:  # unsigned
                 pass
             elif n == 1 and (v & 0x80): v |= 0xFFFFFFFFFFFFFF00
@@ -146,8 +161,8 @@ class VM:
             if imm & 0x800: imm -= 1 << 12
             n = {0: 1, 1: 2, 2: 4, 3: 8}[f3]
             self.store((self.x[rs1] + imm) & M64, n, self.x[rs2])
-        elif op == 0x37: self.x[rd] = (w >> 12) << 12
-        elif op == 0x17: self.x[rd] = (self.pc + ((w >> 12) << 12)) & M64
+        elif op == 0x37: self.x[rd] = sext32(w & 0xFFFFF000)
+        elif op == 0x17: self.x[rd] = (self.pc + sext32(w & 0xFFFFF000)) & M64
         elif op == 0x6F:
             imm = ((w >> 31) << 20) | (((w >> 12) & 0xFF) << 12) | (((w >> 20) & 1) << 11) | (((w >> 21) & 0x3FF) << 1)
             if imm & 0x100000: imm -= 1 << 21
@@ -170,6 +185,7 @@ class VM:
         else:
             raise Fault(f"undecodable word {w:#x} @{self.pc:#x}")
         if rd: self.x[rd] &= M64
+        self.x[0] = 0
         self.pc = nxt
 
     def run(self, inp):

@@ -1,0 +1,1 @@
+{"guest": "keccak-f1600", "step": 1265, "pc": "0x10d78", "word": "0xffff0537", "differences": [{"reg": 10, "python": "0xffff0000", "qemu": "0xffffffffffff0000"}]}
