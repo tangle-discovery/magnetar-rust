@@ -152,6 +152,38 @@ impl Transcript {
             }
         }
     }
+
+    /// Uniform integer in [0, n), extending the legacy query stream.
+    /// For n <= u32::MAX this delegates to challenge_u32, including its
+    /// rejection rule and counter consumption, so existing proofs are stable.
+    /// Wider bounds use the first 8 BE bytes of
+    /// SHA-256(b"MAGNETAR-U64" || dom_4be || state || u32_be(counter)).
+    /// Each attempt burns one counter tick. As with all transcript draws,
+    /// uniformity assumes fresh random-oracle inputs (no counter wrap).
+    pub fn challenge_u64(&mut self, dom: u32, n: u64) -> u64 {
+        assert!(n >= 1, "challenge_u64 needs n >= 1");
+        if let Ok(n32) = u32::try_from(n) {
+            return u64::from(self.challenge_u32(dom, n32));
+        }
+        sample_u64(n, || {
+            let h = self.challenge_hash(b"MAGNETAR-U64", dom);
+            u64::from_be_bytes(h[..8].try_into().unwrap())
+        })
+    }
+}
+
+/// The accepted prefix contains floor(2^64/n) complete copies of [0,n).
+/// Compute in u128 so the endpoint 2^64 is representable, including when
+/// n divides 2^64. Every residue has exactly the same number of preimages.
+fn sample_u64(n: u64, mut draw: impl FnMut() -> u64) -> u64 {
+    assert!(n >= 1, "sample_u64 needs n >= 1");
+    let limit = ((1u128 << 64) / u128::from(n)) * u128::from(n);
+    loop {
+        let val = draw();
+        if u128::from(val) < limit {
+            return val % n;
+        }
+    }
 }
 
 #[cfg(test)]
@@ -159,6 +191,84 @@ mod tests {
     use super::*;
     use crate::dom;
     use crate::sha2::tests::Rng;
+
+    #[test]
+    fn u64_sampler_legacy_values_and_counter_match() {
+        for n in [1, 2, 7, 149, 1 << 31, (1 << 31) + 1, u32::MAX] {
+            let mut old = Transcript::new("u64-legacy");
+            let mut extended = Transcript::new("u64-legacy");
+            for i in 0..200 {
+                old.absorb_u32(dom::PCS, i);
+                extended.absorb_u32(dom::PCS, i);
+                assert_eq!(u64::from(old.challenge_u32(dom::PCS, n)),
+                           extended.challenge_u64(dom::PCS, u64::from(n)));
+                assert_eq!(old.counter, extended.counter);
+            }
+            assert_eq!(old.challenge_field256(dom::PCS),
+                       extended.challenge_field256(dom::PCS));
+        }
+    }
+
+    #[test]
+    fn u64_sampler_forced_rejection_boundaries() {
+        for n in [(1u64 << 32) + 1, (1u64 << 63) + 1, u64::MAX] {
+            let limit = (((1u128 << 64) / u128::from(n)) * u128::from(n)) as u64;
+            let mut draws = [u64::MAX, limit, limit - 1].into_iter();
+            assert_eq!(sample_u64(n, || draws.next().expect("too many draws")), n - 1);
+            assert_eq!(draws.next(), None, "both rejected draws must be consumed");
+            assert_eq!(sample_u64(n, || 0), 0);
+        }
+        assert_eq!(sample_u64((1u64 << 32) + 1, || (1u64 << 32) + 1), 0);
+        // At power-of-two bounds 2^64 is the exclusive acceptance limit:
+        // even u64::MAX must be accepted, without endpoint overflow.
+        for n in [1u64 << 32, 1u64 << 33, 1u64 << 63] {
+            let mut calls = 0;
+            assert_eq!(sample_u64(n, || { calls += 1; u64::MAX }), n - 1);
+            assert_eq!(calls, 1);
+        }
+    }
+
+    #[test]
+    fn u64_sampler_wide_framing_and_counter() {
+        let mut tr = Transcript::new("u64-golden");
+        tr.absorb_u32(dom::PCS, 0x1234_5678);
+        let state = tr.state;
+        let mut counter = 0u32;
+        for n in [1u64 << 32, 1u64 << 33, (1u64 << 63) + 1, u64::MAX] {
+            let limit = ((1u128 << 64) / u128::from(n)) * u128::from(n);
+            let expected = loop {
+                let mut input = b"MAGNETAR-U64".to_vec();
+                input.extend_from_slice(&dom::PCS.to_be_bytes());
+                input.extend_from_slice(&state);
+                input.extend_from_slice(&counter.to_be_bytes());
+                counter += 1;
+                let h = sha256(&input);
+                let val = u64::from_be_bytes(h[..8].try_into().unwrap());
+                if u128::from(val) < limit { break val % n; }
+            };
+            assert_eq!(tr.challenge_u64(dom::PCS, n), expected);
+            assert_eq!(tr.counter, counter);
+            assert_eq!(tr.state, state);
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "challenge_u64 needs n >= 1")]
+    fn u64_sampler_rejects_empty_domain() {
+        Transcript::new("u64-empty").challenge_u64(dom::PCS, 0);
+    }
+
+    #[test]
+    fn u64_sampler_wide_domain_separation() {
+        let mut a = Transcript::new("u64-domains");
+        let mut b = Transcript::new("u64-domains");
+        let mut c = Transcript::new("u64-other");
+        assert_ne!(a.challenge_u64(dom::PCS, 1u64 << 33),
+                   b.challenge_u64(dom::TWIST, 1u64 << 33));
+        let mut a = Transcript::new("u64-domains");
+        assert_ne!(a.challenge_u64(dom::PCS, 1u64 << 33),
+                   c.challenge_u64(dom::PCS, 1u64 << 33));
+    }
 
     fn rng_k(rng: &mut Rng) -> K {
         let mut b = [0u8; 16];

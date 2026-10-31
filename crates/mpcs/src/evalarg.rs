@@ -54,7 +54,7 @@ fn matrix_cols(params: &LigeritoParams, level: usize) -> usize {
     }
 }
 
-/// Queries drawn for level i: `queries` distinct indices in [0, 4*2^{mu_i}),
+/// Queries drawn for level i: `queries` distinct indices in [0, 2^{mu_i+e}),
 /// clamped to the row count when it is smaller.
 fn query_count(params: &LigeritoParams, level: usize) -> usize {
     let mu = params.dims[level].0 as usize;
@@ -69,9 +69,12 @@ fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {
 
 fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
     assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
+    let bound = u64::try_from(n).expect("query domain exceeds u64");
     let mut set = std::collections::BTreeSet::new();
     while set.len() < s {
-        set.insert(tr.challenge_u32(dom::PCS, n as u32) as usize);
+        let q = tr.challenge_u64(dom::PCS, bound);
+        // q < n, hence it fits the caller's usize without narrowing.
+        set.insert(usize::try_from(q).expect("query index exceeds usize"));
     }
     set.into_iter().collect()
 }
@@ -1441,6 +1444,71 @@ impl LigeritoProof {
 mod tests {
     use super::*;
     use crate::commit::{commit, set_encode_threads};
+
+    /// Exercise the actual sampler, without allocating a codeword matrix.
+    #[test]
+    #[cfg(target_pointer_width = "64")]
+    fn query_sampler_required_top_domains() {
+        for log_n in [35, 36] {
+            let p = crate::params::params_for_log_len(log_n);
+            let n = codeword_rows(&p, 0);
+            assert_eq!(n, 1usize << (log_n - 3));
+            let mut tr = Transcript::new("query-domain-boundary");
+            let queries = sample_queries(&mut tr, n, crate::params::QUERIES);
+            assert_eq!(queries.len(), 149);
+            assert!(queries.windows(2).all(|w| w[0] < w[1]));
+            assert!(queries.iter().all(|&q| q < n));
+            assert!(queries.iter().any(|&q| q >= n / 2));
+        }
+    }
+
+    #[test]
+    #[cfg(target_pointer_width = "64")]
+    fn query_sampler_entire_mandatory_envelope() {
+        for log_n in 6..=crate::params::MAX_LOG_LEN {
+            let p = crate::params::params_for_log_len(log_n);
+            assert_eq!(p.queries, 149);
+            assert_eq!(p.log_inv_rate, 3);
+            for level in 0..p.dims.len() {
+                let n = codeword_rows(&p, level);
+                let s = query_count(&p, level);
+                let mut prover = Transcript::new("query-envelope");
+                prover.absorb_u32(dom::PCS, log_n);
+                prover.absorb_u32(dom::PCS, level as u32);
+                let mut verifier = Transcript::new("query-envelope");
+                verifier.absorb_u32(dom::PCS, log_n);
+                verifier.absorb_u32(dom::PCS, level as u32);
+                let got = sample_queries(&mut prover, n, s);
+                assert_eq!(Some(got.clone()), sample_queries_capped(&mut verifier, n, s));
+                assert_eq!(got.len(), s);
+                assert!(got.windows(2).all(|w| w[0] < w[1]));
+                assert!(got.iter().all(|&q| q < n));
+                if n <= u32::MAX as usize {
+                    let mut legacy = Transcript::new("query-envelope");
+                    legacy.absorb_u32(dom::PCS, log_n);
+                    legacy.absorb_u32(dom::PCS, level as u32);
+                    let mut set = std::collections::BTreeSet::new();
+                    while set.len() < s {
+                        set.insert(legacy.challenge_u32(dom::PCS, n as u32) as usize);
+                    }
+                    assert_eq!(got, set.into_iter().collect::<Vec<_>>());
+                    assert_eq!(prover.challenge_field256(dom::PCS),
+                               legacy.challenge_field256(dom::PCS));
+                }
+                if s == n { assert_eq!(got, (0..n).collect::<Vec<_>>()); }
+            }
+        }
+    }
+
+    #[test]
+    fn query_sampler_invalid_count_rejected_without_drawing() {
+        let mut tr = Transcript::new("query-invalid");
+        let mut control = Transcript::new("query-invalid");
+        assert_eq!(sample_queries_capped(&mut tr, 7, 8), None);
+        assert_eq!(sample_queries_capped(&mut tr, 0, 1), None);
+        assert_eq!(sample_queries_capped(&mut tr, 0, 0), Some(vec![]));
+        assert_eq!(tr.challenge_field256(dom::PCS), control.challenge_field256(dom::PCS));
+    }
 
     /// The chunk-parallel Montgomery inversion must produce exact inverses
     /// on both code paths: a small table (sequential branch) and a 2^15+
