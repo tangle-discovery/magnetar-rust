@@ -13,6 +13,8 @@ pub mod ledger;
 pub mod memstages;
 pub mod memstages_stages;
 pub mod memwire;
+pub mod memshape256;
+pub mod memwire256;
 pub mod memwire_stages;
 pub mod pcs;
 pub mod preprocess;
