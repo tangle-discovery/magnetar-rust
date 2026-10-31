@@ -22,8 +22,9 @@ use crate::memstages::{
     verify_tape, ShoutStage, TapeStageProof,
 };
 use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
-use crate::memwire_stages::{
-    self, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
+use crate::memwire_stages256::{
+    self as memwire_stages, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes,
+    shift_stage_verify,
     state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,
     store_stage_from_bytes, store_stage_prove, store_stage_to_bytes, store_stage_verify,
     ShiftStageProof, StateStageProof, StoreStageProof,
@@ -42,7 +43,7 @@ use crate::wire::{
 use mfield::tower256::F256;
 use mhash::dom;
 use mhash::transcript::Transcript;
-use mmem::dep::field::{from_bool as mem_bool, K as MemField, ZERO as MEM_ZERO};
+use mmem::dep::field::{K as MemField, ZERO as MEM_ZERO};
 
 pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-early-v1";
 
@@ -167,20 +168,20 @@ fn col_claim(
     layout: &marith::layout::Layout,
     seg: marith::layout::SegId,
     col: u64,
-    rho_j: &[MemField],
-    value: MemField,
+    rho_j: &[F256],
+    value: F256,
 ) -> (u32, Vec<F256>, F256) {
     for sc in layout.seg_subcubes() {
         if sc.id == Some(seg) && col >= sc.start && col < sc.start + (1u64 << sc.log_len) {
             let off = (col - sc.start) as usize;
-            let mut pt: Vec<MemField> = (0..sc.log_len as usize)
-                .map(|t| mem_bool(((off >> t) & 1) != 0))
+            let mut pt: Vec<F256> = (0..sc.log_len as usize)
+                .map(|t| F256::from_k(mfield::K(((off >> t) & 1) as u128)))
                 .collect();
             pt.extend(rho_j.iter().copied());
             return (
                 seg.code(),
-                pt.iter().map(|&x| memwire::fk256(x)).collect(),
-                memwire::fk256(value),
+                pt,
+                value,
             );
         }
     }
@@ -206,19 +207,19 @@ fn assemble_claims(
     ram_proof: &TwistStageProof,
     log_words: usize,
     tape_claims: &[(u32, Vec<F256>, F256)],
-    state_rho: &[MemField],
-    state_cols: &[(u32, MemField)],
-    shift_r_o: &[MemField],
-    shift_r_j: &[MemField],
-    shift_rho: &[MemField],
-    shift_y: MemField,
-    shift_rs1v: MemField,
-    shift_hlo: &[MemField],
-    shift_hhi: &[MemField],
-    store_rho: &[MemField],
-    store_g: MemField,
-    store_x: MemField,
-    store_lb: &[MemField],
+    state_rho: &[F256],
+    state_cols: &[(u32, F256)],
+    shift_r_o: &[F256],
+    shift_r_j: &[F256],
+    shift_rho: &[F256],
+    shift_y: F256,
+    shift_rs1v: F256,
+    shift_hlo: &[F256],
+    shift_hhi: &[F256],
+    store_rho: &[F256],
+    store_g: F256,
+    store_x: F256,
+    store_lb: &[F256],
 ) -> Assembled {
     let t = 1usize << log_t;
     let a_rom = a_rom as usize;
@@ -250,12 +251,12 @@ fn assemble_claims(
     // starts elsewhere (skip-to-halt, wrong/mid entry, computation-skipping
     // re-entry) fails the batch's round-0 sum check.
     let si_base = layout.col_base(marith::layout::SegId::StateIn);
-    let zero_pt = vec![MEM_ZERO; log_t as usize];
+    let zero_pt = vec![F256::ZERO; log_t as usize];
     for i in 0..(a_rom + 33) {
         let v = if i < a_rom {
-            mem_bool(((entry_micro_pc as u64 >> i) & 1) != 0)
+            F256::from_k(mfield::K((entry_micro_pc as u64 >> i & 1) as u128))
         } else {
-            MEM_ZERO // halted = 0, retired = 0 at row 0
+            F256::ZERO // halted = 0, retired = 0 at row 0
         };
         claims.push(col_claim(
             layout,
@@ -266,19 +267,19 @@ fn assemble_claims(
         ));
     }
     // shift: Y on ShiftOut; Rs1v direct (zero-source factor); 32 lanes.
-    let mut ypt: Vec<MemField> = shift_r_o.to_vec();
+    let mut ypt: Vec<F256> = shift_r_o.to_vec();
     ypt.extend(shift_r_j.iter().copied());
     claims.push((
         marith::layout::SegId::ShiftOut.code(),
-        ypt.iter().map(|&x| memwire::fk256(x)).collect(),
-        memwire::fk256(shift_y),
+        ypt,
+        shift_y,
     ));
-    let mut xpt: Vec<MemField> = shift_rho[8..14].to_vec();
+    let mut xpt: Vec<F256> = shift_rho[8..14].to_vec();
     xpt.extend(shift_rho[21..].iter().copied());
     claims.push((
         marith::layout::SegId::Rs1v.code(),
-        xpt.iter().map(|&x| memwire::fk256(x)).collect(),
-        memwire::fk256(shift_rs1v),
+        xpt,
+        shift_rs1v,
     ));
     let fetch_base = layout.col_base(marith::layout::SegId::Fetch);
     let hlo_base = fetch_base + 98 + 2 * a_rom as u64;
@@ -302,12 +303,12 @@ fn assemble_claims(
         ));
     }
     // store: X on StoreCopy; G on flags.store_en; 5 lowbits.
-    let mut spt: Vec<MemField> = store_rho[2..9].to_vec();
+    let mut spt: Vec<F256> = store_rho[2..9].to_vec();
     spt.extend(store_rho[12..].iter().copied());
     claims.push((
         marith::layout::SegId::StoreCopy.code(),
-        spt.iter().map(|&x| memwire::fk256(x)).collect(),
-        memwire::fk256(store_x),
+        spt,
+        store_x,
     ));
     let flags_base = layout.col_base(marith::layout::SegId::Flags);
     claims.push(col_claim(
@@ -1037,7 +1038,11 @@ pub fn prove_c3_with_records(
         low3: &low3,
         store: &storen,
     };
-    let store = store_stage_prove(&mut ts, &store_wit, &fq, &fj, fresh_compressed, log_t);
+    let fq256: Vec<F256> = fq.iter().copied().map(memwire::fk256).collect();
+    let fj256: Vec<F256> = fj.iter().copied().map(memwire::fk256).collect();
+    let store = store_stage_prove(
+        &mut ts, &store_wit, &fq256, &fj256, memwire::fk256(fresh_compressed), log_t,
+    );
     tmark("store");
     rmark("store");
     // ---- STAGE 8: Shout ----
@@ -1429,7 +1434,11 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
             mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
     }
     let store_proof = store_stage_from_bytes(&p.store_section)?;
-    let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
+    let fq256: Vec<F256> = fq.iter().copied().map(memwire::fk256).collect();
+    let fj256: Vec<F256> = fj.iter().copied().map(memwire::fk256).collect();
+    let st = store_stage_verify(
+        &mut ts, &fq256, &fj256, memwire::fk256(fresh_compressed), lt, &store_proof,
+    )
         .map_err(|e| format!("RouterStore: {e}"))?;
     tmark("v_store");
     // Shout.
@@ -2713,5 +2722,252 @@ mod lz4_rowdiff {
         }
         eprintln!("ROWDIFF total mismatching rows: {bad}/{t}");
         assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
+    }
+
+}
+
+#[cfg(test)]
+mod router_state_pcs {
+    use super::*;
+    #[test]
+    fn router_state_full_width_claims_reach_actual_pcs() {
+        use crate::memwire_stages256::*;
+        use marith::layout::SegId as S;
+        let (a_rom, log_t) = (6, 3);
+        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+        let mut rows = vec![vec![0u8; layout.total_cols() as usize]; 8];
+        let mut bits = vec![vec![0u8; 33]; 8];
+        bits[1][0] = 1;
+        bits[3][1] = 1;
+        let src: Vec<u64> = (0..8)
+            .map(|j| 0x8abc123480000001u64.rotate_left(j * 7))
+            .collect();
+        let lanes: Vec<_> = (0..8)
+            .map(|j| {
+                let (l, h) = lanes_pub(j % 4 + 1, j * 3);
+                (1u16 << l, 1u16 << h)
+            })
+            .collect();
+        let outs: Vec<_> = (0..8)
+            .map(|j| {
+                let (k, m) = decode_lanes(lanes[j]);
+                mmem::router::apply_shift(k, m, src[j])
+            })
+            .collect();
+        let old: Vec<_> = src.iter().map(|v| v.rotate_left(17)).collect();
+        let width: Vec<_> = (0..8).map(|j| j % 4).collect();
+        let low3 = vec![[0u8; 3]; 8];
+        let store = vec![true; 8];
+        for j in 0..8 {
+            for k in 0..33 {
+                rows[j][layout.col_base(S::IncState) as usize + a_rom as usize + k] = bits[j][k];
+            }
+            for k in 0..64 {
+                rows[j][layout.col_base(S::Rs1v) as usize + k] = ((src[j] >> k) & 1) as u8;
+                rows[j][layout.col_base(S::ShiftOut) as usize + k] = ((outs[j] >> k) & 1) as u8;
+                rows[j][layout.col_base(S::StoreCopy) as usize + k] = ((old[j] >> k) & 1) as u8;
+                rows[j][layout.col_base(S::StoreCopy) as usize + 64 + k] =
+                    ((src[j] >> k) & 1) as u8;
+            }
+            let fb = layout.col_base(S::Fetch) as usize + 98 + 2 * a_rom as usize;
+            for k in 0..16 {
+                rows[j][fb + k] = ((lanes[j].0 >> k) & 1) as u8;
+                rows[j][fb + 16 + k] = ((lanes[j].1 >> k) & 1) as u8;
+            }
+            rows[j][layout.col_base(S::Flags) as usize + memwire::FLAGS_STORE_EN as usize] = 1;
+            for k in 0..2 {
+                rows[j][layout.col_base(S::LowBits) as usize + 3 + k] = ((width[j] >> k) & 1) as u8;
+            }
+        }
+        let witness = mspartan::WitnessBits::from_bits(&rows, layout.total_cols() as usize);
+        let (ml, codes, _) = crate::pcs::mosaic_layout_for(a_rom, log_t, &[]).unwrap();
+        let (g, _) = crate::pcs::build_g_direct(&witness, a_rom, log_t, vec![], &ml).unwrap();
+        let evaluate = |code: u32, point: &[F256]| {
+            let ci = codes
+                .iter()
+                .enumerate()
+                .find(|&(i, &c)| c == code && ml.log_len(i) == point.len())
+                .unwrap()
+                .0;
+            let base = ml.block_start(ci);
+            let tab: Vec<_> = (0..1usize << point.len())
+                .map(|i| mfield::K((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1))
+                .collect();
+            mpoly::mle_eval256(&tab, point)
+        };
+        let prepared = prepare_pcs(&witness, a_rom, log_t, vec![]).unwrap();
+        let cm = prepared.cm_g;
+        let start = || {
+            let mut t = Transcript::new("router-state-pcs");
+            t.absorb_bytes(dom::PCS, &cm);
+            t
+        };
+        let mut ts = start();
+        let state = state_stage_prove(&mut ts, &bits, 1);
+        let shift = shift_stage_prove(&mut ts, &src, &outs, &lanes, log_t as usize);
+        let fq: Vec<_> = (0..6).map(|_| ts.challenge_field256(dom::ROUTER)).collect();
+        let fj: Vec<_> = (0..log_t)
+            .map(|_| ts.challenge_field256(dom::ROUTER))
+            .collect();
+        let mut inc = vec![mfield::K::ZERO; 512];
+        for j in 0..8 {
+            let mask = if width[j] == 3 {
+                u64::MAX
+            } else {
+                (1u64 << (8 * (1usize << width[j]))) - 1
+            };
+            let v = (old[j] ^ src[j]) & mask;
+            for k in 0..64 {
+                inc[j * 64 + k] = mfield::K(((v >> k) & 1) as u128);
+            }
+        }
+        let initial = mpoly::mle_eval256(&inc, &[fq.clone(), fj.clone()].concat());
+        let sw = StoreWit {
+            old: &old,
+            src: &src,
+            width: &width,
+            low3: &low3,
+            store: &store,
+        };
+        let st = store_stage_prove(&mut ts, &sw, &fq, &fj, initial, log_t as usize);
+        let mut claims = Vec::new();
+        for &(k, v) in &state.cols {
+            claims.push(col_claim(
+                &layout,
+                S::IncState,
+                layout.col_base(S::IncState) + a_rom as u64 + k as u64,
+                &state.rho,
+                v,
+            ));
+        }
+        claims.push((
+            S::ShiftOut.code(),
+            [shift.r_o.clone(), shift.r_j.clone()].concat(),
+            shift.proof.y_claim,
+        ));
+        let sr = &shift.proof.sc.rho;
+        claims.push((
+            S::Rs1v.code(),
+            [sr[8..14].to_vec(), sr[21..].to_vec()].concat(),
+            shift.proof.rs1v_claim,
+        ));
+        for (part, vals) in [(0, &shift.proof.hlo_lanes), (16, &shift.proof.hhi_lanes)] {
+            for (k, &v) in vals.iter().enumerate() {
+                claims.push(col_claim(
+                    &layout,
+                    S::Fetch,
+                    layout.col_base(S::Fetch) + 98 + 2 * a_rom as u64 + part + k as u64,
+                    &sr[21..],
+                    v,
+                ));
+            }
+        }
+        claims.push((
+            S::StoreCopy.code(),
+            [st.rho[2..9].to_vec(), st.rho[12..].to_vec()].concat(),
+            st.x_claim,
+        ));
+        claims.push(col_claim(
+            &layout,
+            S::Flags,
+            layout.col_base(S::Flags) + memwire::FLAGS_STORE_EN as u64,
+            &st.rho[12..],
+            st.g_claim,
+        ));
+        for (k, &v) in st.proof.lb.iter().enumerate() {
+            claims.push(col_claim(
+                &layout,
+                S::LowBits,
+                layout.col_base(S::LowBits) + k as u64,
+                &st.rho[12..],
+                v,
+            ));
+        }
+        for (c, p, v) in &claims {
+            assert_eq!(evaluate(*c, p), *v, "component {c}");
+        }
+        assert!(claims.iter().any(|(_, _, v)| v.hi != mfield::K::ZERO));
+        let coverage: Vec<_> = codes
+            .iter()
+            .enumerate()
+            .map(|(ci, &code)| {
+                let len = ml.log_len(ci);
+                let cv = len - log_t as usize;
+                let point: Vec<_> = (0..len)
+                    .map(|i| F256 {
+                        lo: mfield::K((ci * 17 + i * 3 + 1) as u128),
+                        hi: mfield::K((ci * 7 + i * 11 + 5) as u128),
+                    })
+                    .collect();
+                let base = ml.block_start(ci);
+                let tab: Vec<_> = (0..1usize << len)
+                    .map(|i| mfield::K((g[(base + i) >> 7].0 >> ((base + i) & 127)) & 1))
+                    .collect();
+                let value = mpoly::mle_eval256(&tab, &point);
+                mpoly::VirtualClaim {
+                    poly: mpoly::PolyId::Segment(code),
+                    point: [point[cv..].to_vec(), point[..cv].to_vec()].concat(),
+                    value,
+                }
+            })
+            .collect();
+        // All returned claims go through the production common G opening.
+        let opening = open_prepared_pcs(prepared, &coverage, &claims, &mut ts).unwrap();
+        // Replay protocol transcript exactly before the PCS phase.
+        let replay = || {
+            let mut t = start();
+            state_stage_verify(&mut t, 1, 33, log_t as usize, &state.proof).unwrap();
+            shift_stage_verify(&mut t, log_t as usize, &shift.proof).unwrap();
+            let q: Vec<_> = (0..6).map(|_| t.challenge_field256(dom::ROUTER)).collect();
+            let j: Vec<_> = (0..log_t)
+                .map(|_| t.challenge_field256(dom::ROUTER))
+                .collect();
+            assert_eq!(q, fq);
+            assert_eq!(j, fj);
+            store_stage_verify(&mut t, &fq, &fj, initial, log_t as usize, &st.proof).unwrap();
+            t
+        };
+        verify_pcs_after_commit(
+            a_rom,
+            log_t,
+            &[],
+            &coverage,
+            &claims,
+            &opening,
+            &mut replay(),
+        )
+        .unwrap();
+        let high = F256 {
+            lo: mfield::K::ZERO,
+            hi: mfield::K::ONE,
+        };
+        let mut coordinated = claims.clone();
+        coordinated[0].2 = coordinated[0].2.add(high.mul(F256::from_k(mfield::K(2))));
+        coordinated[1].2 = coordinated[1].2.add(high);
+        assert!(verify_pcs_after_commit(
+            a_rom,
+            log_t,
+            &[],
+            &coverage,
+            &coordinated,
+            &opening,
+            &mut replay()
+        )
+        .is_err());
+        // Preserve every local equation, but project actual PCS points to F128.
+        let projected: Vec<_> = claims
+            .iter()
+            .map(|(c, p, v)| (*c, p.iter().map(|r| F256::from_k(r.lo)).collect(), *v))
+            .collect();
+        assert!(verify_pcs_after_commit(
+            a_rom,
+            log_t,
+            &[],
+            &coverage,
+            &projected,
+            &opening,
+            &mut replay()
+        )
+        .is_err());
     }
 }

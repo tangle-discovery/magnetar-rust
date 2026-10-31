@@ -1,0 +1,11 @@
+Source protocol:c46288739eba31e773658f59a60c7f69105aa921 and8ed51f6
+Command:RUSTC_WRAPPER= cargo test --release --offline --locked -p mprove --lib router_state_full_width_claims_reach_actual_pcs
+
+test c3::lz4_rowdiff::router_state_full_width_claims_reach_actual_pcs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 0.81s
+
+
+Offline release gate passed before this commit. Final source-bound rerun follows adapter commit.
+PCS coverage: nonzero state increment/shift/source/storecopy/fetch/flags/lowbits witness bits; production common G prepare/open/verify; independent packedG evaluation; coordinated high-limb column mutation and low-limb projection rejected.
+Twist fresh fq/fj/claim remain F128 on this base, embedded explicitly at input only. Full-width Twist adapter must delete embeddings; this remains a dependency, never a priced F256 starting point on this source.
