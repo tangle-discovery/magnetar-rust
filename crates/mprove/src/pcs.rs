@@ -10,9 +10,11 @@
 //! (a_rom, log_t): component log-len = log_q + segment alloc, l via
 //! [`mosaic_layout_for`]; both sides derive it identically.
 //!
-//! Transcript order (statement absorbed before any challenge, both sides):
-//!   dom::PCS <- cm_G; dom::MOSAIC <- (i, r_i, v_i) per claim;
-//!   then mosaic::prove_batch -> ringswitch -> ONE evalarg open.
+//! Early-commitment entry points: prepare_pcs commits deterministic G;
+//! the caller absorbs dom::PCS <- cm_G before its first challenge, derives
+//! VS/stage claims, then open_prepared_pcs absorbs dom::MOSAIC <- claims and
+//! runs mosaic batching -> ring switch -> ONE evalarg open. The standalone
+//! prove_pcs/verify_pcs wrappers absorb cm_G immediately before this opening.
 
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
@@ -410,7 +412,6 @@ pub struct PreparedPcs {
     comp_lens: Vec<usize>,
     params: LigeritoParams,
     log_t: u32,
-    l: usize,
 }
 
 /// Build and commit the deterministic witness mosaic before any verifier
@@ -473,7 +474,6 @@ pub fn prepare_pcs(
         comp_lens,
         params,
         log_t,
-        l,
     })
 }
 
@@ -512,7 +512,6 @@ pub fn open_prepared_pcs(
         comp_lens,
         params,
         log_t,
-        l,
     } = prepared;
     // [attack-sumcheck] heavy diagnostics (unpack G + MLE-eval whole
     // component tables for DUP-DIAG/STAGECLAIMVAL — minutes at scale, they
@@ -1019,6 +1018,263 @@ mod tests {
             .iter()
             .map(|r| r.iter().map(|k| (k.0 & 1) as u8).collect())
             .collect()
+    }
+
+    fn prepared_extras() -> Vec<(u32, ExtraTab)> {
+        vec![
+            (
+                1001,
+                ExtraTab::Bytes((0..64).map(|i| ((i * 7 + i / 3) & 1) as u8).collect()),
+            ),
+            (
+                1002,
+                ExtraTab::Packed(msumcheck::BitTab::from_bytes(
+                    &(0..128)
+                        .map(|i| ((i + i / 5) & 1) as u8)
+                        .collect::<Vec<_>>(),
+                )),
+            ),
+            (
+                1003,
+                ExtraTab::Ohf {
+                    sup: vec![0, 3, 7, 31, 63],
+                    log_len: 6,
+                },
+            ),
+        ]
+    }
+
+    fn early_prefix(cm_g: &[u8; 32]) -> Transcript {
+        let mut ts = Transcript::new("pcs-early-relation-test");
+        ts.absorb_bytes(dom::PROOF_INIT, b"fixed test statement");
+        ts.absorb_bytes(dom::PCS, cm_g);
+        ts
+    }
+
+    #[test]
+    fn prepared_pcs_early_vs_roundtrip_and_rejections() {
+        let prog = load_fib();
+        let input = [0u8; 32];
+        let sys = build_vs(&prog, &input, 1 << 12).expect("build_vs");
+        // Preparation takes place before there is any transcript or VS claim.
+        let prepared =
+            prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, prepared_extras()).expect("prepare");
+        let cm_g = prepared.cm_g;
+        let lens = vec![(1001, 6), (1002, 7), (1003, 6)];
+        let (comps, codes) =
+            g_components(&sys_w_bits(&sys), sys.a_rom, sys.log_t, prepared_extras())
+                .expect("independent component tables");
+        let oracle = pack_bits(&build_g(
+            &prepared.ml,
+            &comps.iter().map(Vec::as_slice).collect::<Vec<_>>(),
+        ));
+        assert_eq!(
+            prepared.g, oracle,
+            "prepared G matches independent byte-table oracle"
+        );
+        assert_eq!(
+            prepared.matrix.root(),
+            cm_g,
+            "matrix belongs to public commitment"
+        );
+        assert_eq!(prepared.codes, codes);
+        assert_eq!(
+            prepared.params.dims[0].0 + prepared.params.dims[0].1,
+            (prepared.ml.l() - PACK_VARS) as u32
+        );
+
+        let mut ts_p = early_prefix(&cm_g);
+        let first_challenge = early_prefix(&cm_g).challenge_field256(dom::PROOF_INIT);
+        assert_ne!(first_challenge.hi, K::ZERO, "exercise full F256 challenge");
+        let (vs, _) = prove_vs(&sys, &input, &mut ts_p).expect("VS after commitment");
+        let mut ts_v = early_prefix(&cm_g);
+        let claims = verify_vs(sys.a_rom, sys.log_t, &input, &vs, &mut ts_v).expect("VS replay");
+        // These auxiliary evaluations are obtained only after the early root
+        // and VS transcript, and use the same committed component tables.
+        let mut stage_claims = Vec::new();
+        for (code, len) in &lens {
+            let pt: Vec<F256> = (0..*len)
+                .map(|_| ts_p.challenge_field256(dom::MOSAIC))
+                .collect();
+            let pt_v: Vec<F256> = (0..*len)
+                .map(|_| ts_v.challenge_field256(dom::MOSAIC))
+                .collect();
+            assert_eq!(pt, pt_v);
+            let i = codes.iter().position(|c| c == code).unwrap();
+            let table: Vec<K> = comps[i].iter().map(|b| K(*b as u128)).collect();
+            stage_claims.push((*code, pt.clone(), mpoly::mle_eval256(&table, &pt)));
+        }
+        let proof = open_prepared_pcs(prepared, &claims, &stage_claims, &mut ts_p).expect("open");
+        assert_eq!(proof.cm_g, cm_g, "opening keeps the prepared root");
+        verify_pcs_after_commit(
+            sys.a_rom,
+            sys.log_t,
+            &lens,
+            &claims,
+            &stage_claims,
+            &proof,
+            &mut ts_v,
+        )
+        .expect("early-commit opening verifies");
+        assert_eq!(
+            ts_p.challenge_field256(dom::PCS),
+            ts_v.challenge_field256(dom::PCS),
+            "same terminal transcript, no duplicated root absorption"
+        );
+
+        let replay = |cm: &[u8; 32]| {
+            let mut ts = early_prefix(cm);
+            let cs = verify_vs(sys.a_rom, sys.log_t, &input, &vs, &mut ts);
+            for (_, len) in &lens {
+                for _ in 0..*len {
+                    ts.challenge_field256(dom::MOSAIC);
+                }
+            }
+            (ts, cs)
+        };
+        let mut changed_cm = cm_g;
+        changed_cm[0] ^= 1;
+        assert_ne!(
+            first_challenge,
+            early_prefix(&changed_cm).challenge_field256(dom::PROOF_INIT)
+        );
+        assert!(
+            replay(&changed_cm).1.is_err(),
+            "early root changes VS challenges"
+        );
+
+        let (mut ts, _) = replay(&cm_g);
+        let mut bad_claims = stage_claims.clone();
+        bad_claims[0].2 = bad_claims[0].2 + F256::ONE;
+        assert!(verify_pcs_after_commit(
+            sys.a_rom,
+            sys.log_t,
+            &lens,
+            &claims,
+            &bad_claims,
+            &proof,
+            &mut ts
+        )
+        .is_err());
+        let (mut ts, _) = replay(&cm_g);
+        ts.absorb_bytes(dom::PCS, &cm_g);
+        assert!(
+            verify_pcs_after_commit(
+                sys.a_rom,
+                sys.log_t,
+                &lens,
+                &claims,
+                &stage_claims,
+                &proof,
+                &mut ts
+            )
+            .is_err(),
+            "a second commitment absorption changes the opening transcript"
+        );
+        let mut ts = Transcript::new("pcs-early-relation-test");
+        ts.absorb_bytes(dom::PROOF_INIT, b"fixed test statement");
+        assert!(
+            verify_vs(sys.a_rom, sys.log_t, &input, &vs, &mut ts).is_err(),
+            "omitting early root cannot replay VS"
+        );
+    }
+
+    #[test]
+    fn prepared_pcs_wrapper_bytes_and_determinism() {
+        let a_rom = 3;
+        let log_t = 2;
+        let cols = marith::layout::Layout::new(a_rom, 30, log_t).total_cols() as usize;
+        let rows: Vec<Vec<u8>> = (0..1 << log_t)
+            .map(|u| {
+                (0..cols)
+                    .map(|j| ((u + j * 3 + j / 11) & 1) as u8)
+                    .collect()
+            })
+            .collect();
+        let w = mspartan::WitnessBits::from_bits(&rows, cols);
+        let prepared = prepare_pcs(&w, a_rom, log_t, prepared_extras()).unwrap();
+        let cm = prepared.cm_g;
+        let again = prepare_pcs(&w, a_rom, log_t, prepared_extras()).unwrap();
+        assert_eq!(again.cm_g, cm);
+        drop(again);
+        let mut changed_rows = rows.clone();
+        changed_rows[0][0] ^= 1;
+        let changed = prepare_pcs(
+            &mspartan::WitnessBits::from_bits(&changed_rows, cols),
+            a_rom,
+            log_t,
+            prepared_extras(),
+        )
+        .unwrap();
+        assert_ne!(changed.cm_g, cm, "a witness bit changes the root");
+        drop(changed);
+        let (comps, codes) = g_components(&rows, a_rom, log_t, prepared_extras()).unwrap();
+        let all_claims: Vec<_> = codes
+            .iter()
+            .zip(comps.iter())
+            .map(|(code, bits)| {
+                let pt = vec![F256::ONE; bits.len().trailing_zeros() as usize];
+                (*code, pt, F256::from_k(K(*bits.last().unwrap() as u128)))
+            })
+            .collect();
+        let num_segments = codes.len() - 3;
+        let vs_claims: Vec<_> = all_claims[..num_segments]
+            .iter()
+            .map(|(code, pt, value)| mpoly::VirtualClaim {
+                poly: PolyId::Segment(*code),
+                point: pt.clone(),
+                value: *value,
+            })
+            .collect();
+        let stage_claims = &all_claims[num_segments..];
+        let lens = vec![(1001, 6), (1002, 7), (1003, 6)];
+        let mut explicit_ts = early_prefix(&cm);
+        let explicit =
+            open_prepared_pcs(prepared, &vs_claims, stage_claims, &mut explicit_ts).unwrap();
+        let mut wrapped_ts = Transcript::new("pcs-early-relation-test");
+        wrapped_ts.absorb_bytes(dom::PROOF_INIT, b"fixed test statement");
+        let wrapped = prove_pcs(
+            w,
+            a_rom,
+            log_t,
+            prepared_extras(),
+            &vs_claims,
+            stage_claims,
+            &mut wrapped_ts,
+        )
+        .unwrap();
+        assert_eq!(
+            pcs_proof_to_bytes(&explicit, log_t, a_rom, &lens),
+            pcs_proof_to_bytes(&wrapped, log_t, a_rom, &lens)
+        );
+        assert_eq!(
+            explicit_ts.challenge_field256(dom::PCS),
+            wrapped_ts.challenge_field256(dom::PCS)
+        );
+        let mut verify_ts = Transcript::new("pcs-early-relation-test");
+        verify_ts.absorb_bytes(dom::PROOF_INIT, b"fixed test statement");
+        verify_pcs(
+            a_rom,
+            log_t,
+            &lens,
+            &vs_claims,
+            stage_claims,
+            &wrapped,
+            &mut verify_ts,
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn prepared_pcs_reports_bad_shape_and_short_vs_point() {
+        let w = mspartan::WitnessBits::new(1, 1);
+        assert!(prepare_pcs(&w, 3, 2, Vec::new()).is_err());
+        let c = mpoly::VirtualClaim {
+            poly: PolyId::Segment(1),
+            point: vec![],
+            value: F256::ZERO,
+        };
+        assert!(vs_claims_to_components(&[1], &[4], 2, &[c]).is_err());
     }
 
     #[test]
