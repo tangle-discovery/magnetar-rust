@@ -39,6 +39,56 @@ def spans(proof):
     return result
 
 
+def twist_offsets(proof, start, end):
+    """Decode the current Twist container independently to locate count/flag bytes."""
+    pos, counts = start + 6 * 32, []
+    def count(label):
+        nonlocal pos
+        off = pos
+        n = struct.unpack_from("<I", proof, pos)[0]
+        pos += 4
+        counts.append((label, off))
+        return n
+    def fields(n):
+        nonlocal pos
+        pos += 32 * n
+        assert pos <= end
+    def sc():
+        nonlocal pos
+        for _ in range(count("sc-rounds")):
+            fields(count("sc-coefficients"))
+        nclaims = count("sc-claims")
+        pos += 36 * nclaims
+        fields(count("sc-rho"))
+    fields(count("rj"))
+    fields(count("prior"))
+    for _ in range(count("i2")): sc()
+    sc()
+    for _ in range(count("i1")): sc()
+    fields(count("iota"))
+    for _ in range(count("inc-vectors")): fields(count("inc-bits"))
+    fresh_at = pos
+    fresh = count("fresh-flag")
+    if fresh:
+        assert fresh == 1
+        fields(6)
+        fields(count("fresh-rj"))
+        fields(65)
+    for _ in range(count("onehot-vectors")):
+        for _ in range(count("onehots")):
+            n = count("onehot-point")
+            fields(2*n+1)
+            sc()
+    for _ in range(count("nonempty-vectors")):
+        for _ in range(count("nonempty")): sc()
+    for _ in range(count("bitbind")):
+        fields(count("bitbind-gamma"))
+        fields(count("bitbind-bits"))
+        sc()
+    assert pos == end, (pos, end)
+    return counts, fresh_at, fresh
+
+
 def hardware():
     paths = ["/proc/cpuinfo", "/proc/self/status", "/sys/fs/cgroup/cpu.max",
              "/sys/fs/cgroup/cpuset.cpus.effective", "/sys/fs/cgroup/memory.max",
@@ -171,6 +221,33 @@ def matrix(p):
         changed = bytearray(proof)
         struct.pack_into("<I", changed, off, 0xffffffff)
         add(label + "-max", changed)
+    for index, label in [(1,"regs"),(2,"ram")]:
+        counts, fresh_at, fresh = twist_offsets(proof, section[index][1], section[index][2])
+        first = dict(reversed(counts))
+        for kind, off in first.items():
+            if kind == "fresh-flag": continue
+            changed = bytearray(proof)
+            struct.pack_into("<I", changed, off, 0xffffffff)
+            add(f"{label}-{kind}-max", changed)
+        if not fresh:
+            changed = bytearray(proof)
+            struct.pack_into("<I", changed, fresh_at, 2)
+            add(f"{label}-noncanonical-fresh-flag", changed)
+        changed = bytearray(proof)
+        changed[section[index][1]+16] = 1
+        add(f"{label}-noncanonical-F128-high-limb", changed)
+    # The old state codec precedes the fixed-length F256 continuity codec.
+    state = section[5][1]
+    changed = bytearray(proof)
+    struct.pack_into("<I", changed, state+8, 0xffffffff)
+    add("state-rounds-max", changed)
+    changed = bytearray(proof)
+    changed[state+8+4+16] = 1
+    add("state-noncanonical-F128-high-limb", changed)
+    for index, offset, label in [(6,32,"shift"),(7,0,"store")]:
+        changed = bytearray(proof)
+        struct.pack_into("<I", changed, section[index][1]+offset, 0xffffffff)
+        add(label+"-rounds-max", changed)
     for off,label in [(8,"security"),(10,"flags"),(75,"rom-log"),
                       (79,"rom-cols"),(115,"ram-log"),(119,"entry")]:
         changed = bytearray(vk)
