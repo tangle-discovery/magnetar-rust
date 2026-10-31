@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "target/release/magnetar-prove",
+    "--program",
+    "guests/scale/bin/fibonacci-scale.e14.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/pcs-j/reproduction/seed.bin",
+    "--cycles",
+    "16384",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/pcs-j/reproduction/proof-e14.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/pcs-j/reproduction/public-e14.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "start_utc": "2026-10-31T23:03:57Z",
+  "pid": 62945,
+  "tick_hz": 100,
+  "sample_period_s": 0.02,
+  "env": {
+    "CARGO_HTTP_CHECK_REVOKE": "false",
+    "CARGO_HOME": "/opt/cache/cargo",
+    "RUSTC_WRAPPER": "",
+    "CARGO_REGISTRIES_CRATES_IO_PROTOCOL": "sparse",
+    "CARGO_REGISTRIES_CRATES_IO_INDEX": "sparse+http://kellnr:8000/api/v1/cratesio/",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1",
+    "MAGNETAR_RSS": "1",
+    "MAGNETAR_MOSAIC_DEBUG": "1"
+  },
+  "sampler": "external /proc process CPU ticks/current RSS/thread count; wait4 lifetime rusage"
+}

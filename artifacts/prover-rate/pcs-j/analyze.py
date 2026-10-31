@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Recompute the diagnostic receipt from native logs; asserts no security theorem."""
-import hashlib, json, re
+import hashlib, json, re, os
 from pathlib import Path
 
-P = Path(__file__).resolve().parent
+P = Path(os.environ.get('PCS_J_OUT', Path(__file__).resolve().parent)).resolve()
 LABELS = {'guest_exec','build_vs','pcs:build_g','pcs:pack','pcs:commit','prepare_pcs','prove_vs','twist_regs','twist_ram','tape','scan','state','shift','store','shout','assemble','pcs:batch','pcs:ringswitch','pcs','rom_open','ram0_open','serialize'}
 def stages(directory):
     prev=None; rows=[]

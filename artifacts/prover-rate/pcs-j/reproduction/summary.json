@@ -1,0 +1,498 @@
+{
+  "status": "unsafe-baseline diagnostics; PCS redesign gains UNKNOWN",
+  "baseline": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "native_runs": {
+    "true-e14": {
+      "final": {
+        "exit_code": 0,
+        "elapsed_s": 13.242214276000595,
+        "cpu_user_s": 33.470783,
+        "cpu_system_s": 4.515733,
+        "cpu_s": 37.986515999999995,
+        "rss_kib_lifetime_peak": 1101152,
+        "minor_faults": 910105,
+        "major_faults": 0,
+        "voluntary_switches": 21947,
+        "involuntary_switches": 7909,
+        "sampler_cpu_s": 0.658710714
+      },
+      "stages": [
+        {
+          "stage": "build_vs",
+          "wall_s": 0.12704635900081485,
+          "cpu_s": 0.13,
+          "cpu_per_wall": 1.023248529296036,
+          "rss_kib_end": 20028,
+          "hwm_kib_cumulative": 22232
+        },
+        {
+          "stage": "pcs:build_g",
+          "wall_s": 0.21416572699854441,
+          "cpu_s": 0.22,
+          "cpu_per_wall": 1.0272418611662137,
+          "rss_kib_end": 45772,
+          "hwm_kib_cumulative": 53552
+        },
+        {
+          "stage": "pcs:pack",
+          "wall_s": 0.002807099999699858,
+          "cpu_s": 0.010000000000000009,
+          "cpu_per_wall": 3.562395355017361,
+          "rss_kib_end": 45824,
+          "hwm_kib_cumulative": 53552
+        },
+        {
+          "stage": "pcs:commit",
+          "wall_s": 0.2379520060003415,
+          "cpu_s": 0.9500000000000001,
+          "cpu_per_wall": 3.992401728265475,
+          "rss_kib_end": 185580,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "prepare_pcs",
+          "wall_s": 0.004162547000305494,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 185580,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "prove_vs",
+          "wall_s": 1.475804376999804,
+          "cpu_s": 9.71,
+          "cpu_per_wall": 6.579462800984287,
+          "rss_kib_end": 187052,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "twist_regs",
+          "wall_s": 0.5651791489999596,
+          "cpu_s": 1.3499999999999996,
+          "cpu_per_wall": 2.388623151417952,
+          "rss_kib_end": 187268,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "twist_ram",
+          "wall_s": 0.6035098650008877,
+          "cpu_s": 1.9100000000000001,
+          "cpu_per_wall": 3.1648198492947435,
+          "rss_kib_end": 187348,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "tape",
+          "wall_s": 1.176382001998718,
+          "cpu_s": 4.229999999999999,
+          "cpu_per_wall": 3.595770755428991,
+          "rss_kib_end": 186588,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "scan",
+          "wall_s": 0.23059819800073456,
+          "cpu_s": 0.5800000000000018,
+          "cpu_per_wall": 2.515197451795154,
+          "rss_kib_end": 186572,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "state",
+          "wall_s": 0.05545282000093721,
+          "cpu_s": 0.05000000000000071,
+          "cpu_per_wall": 0.9016673994064803,
+          "rss_kib_end": 187760,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "shift",
+          "wall_s": 0.20165633199940203,
+          "cpu_s": 0.6899999999999977,
+          "cpu_per_wall": 3.4216629508169563,
+          "rss_kib_end": 188108,
+          "hwm_kib_cumulative": 205312
+        },
+        {
+          "stage": "store",
+          "wall_s": 0.3901688629994169,
+          "cpu_s": 0.39000000000000057,
+          "cpu_per_wall": 0.9995672053425325,
+          "rss_kib_end": 188576,
+          "hwm_kib_cumulative": 254052
+        },
+        {
+          "stage": "shout",
+          "wall_s": 1.0256261829999858,
+          "cpu_s": 4.219999999999999,
+          "cpu_per_wall": 4.114559544157092,
+          "rss_kib_end": 188860,
+          "hwm_kib_cumulative": 274296
+        },
+        {
+          "stage": "assemble",
+          "wall_s": 0.010134887999811326,
+          "cpu_s": 0.010000000000001563,
+          "cpu_per_wall": 0.9866907261518555,
+          "rss_kib_end": 189048,
+          "hwm_kib_cumulative": 274296
+        },
+        {
+          "stage": "pcs:batch",
+          "wall_s": 6.397416813000746,
+          "cpu_s": 12.279999999999998,
+          "cpu_per_wall": 1.9195247642837254,
+          "rss_kib_end": 179416,
+          "hwm_kib_cumulative": 1101152
+        },
+        {
+          "stage": "pcs:ringswitch",
+          "wall_s": 0.16126756700032274,
+          "cpu_s": 0.8400000000000034,
+          "cpu_per_wall": 5.208734872265558,
+          "rss_kib_end": 179592,
+          "hwm_kib_cumulative": 1101152
+        },
+        {
+          "stage": "pcs",
+          "wall_s": 0.14217923599971982,
+          "cpu_s": 0.25,
+          "cpu_per_wall": 1.7583439539687262,
+          "rss_kib_end": 24320,
+          "hwm_kib_cumulative": 1101152
+        },
+        {
+          "stage": "rom_open",
+          "wall_s": 0.03730863300006604,
+          "cpu_s": 0.04999999999999716,
+          "cpu_per_wall": 1.3401723938775418,
+          "rss_kib_end": 41696,
+          "hwm_kib_cumulative": 1101152
+        },
+        {
+          "stage": "ram0_open",
+          "wall_s": 0.01550070299890649,
+          "cpu_s": 0.020000000000003126,
+          "cpu_per_wall": 1.2902640610180094,
+          "rss_kib_end": 41936,
+          "hwm_kib_cumulative": 1101152
+        },
+        {
+          "stage": "serialize",
+          "wall_s": 0.0018179360013164114,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 41900,
+          "hwm_kib_cumulative": 1101152
+        }
+      ]
+    },
+    "repeat-e14": {
+      "final": {
+        "exit_code": 0,
+        "elapsed_s": 13.811249231999682,
+        "cpu_user_s": 31.330623,
+        "cpu_system_s": 4.480342,
+        "cpu_s": 35.810964999999996,
+        "rss_kib_lifetime_peak": 1101272,
+        "minor_faults": 907222,
+        "major_faults": 0,
+        "voluntary_switches": 19462,
+        "involuntary_switches": 24438,
+        "sampler_cpu_s": 0.623336816
+      },
+      "stages": [
+        {
+          "stage": "build_vs",
+          "wall_s": 0.13514729499911482,
+          "cpu_s": 0.13,
+          "cpu_per_wall": 0.961913444148856,
+          "rss_kib_end": 19996,
+          "hwm_kib_cumulative": 22220
+        },
+        {
+          "stage": "pcs:build_g",
+          "wall_s": 0.22138258700033475,
+          "cpu_s": 0.24000000000000002,
+          "cpu_per_wall": 1.0840961037266996,
+          "rss_kib_end": 45748,
+          "hwm_kib_cumulative": 53436
+        },
+        {
+          "stage": "pcs:pack",
+          "wall_s": 0.001907312000184902,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 45788,
+          "hwm_kib_cumulative": 53436
+        },
+        {
+          "stage": "pcs:commit",
+          "wall_s": 0.1999583580000035,
+          "cpu_s": 0.82,
+          "cpu_per_wall": 4.1008538387777,
+          "rss_kib_end": 185472,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "prepare_pcs",
+          "wall_s": 0.004624053999577882,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 185476,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "prove_vs",
+          "wall_s": 1.653813381000873,
+          "cpu_s": 9.98,
+          "cpu_per_wall": 6.034538185898698,
+          "rss_kib_end": 187148,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "twist_regs",
+          "wall_s": 0.652930562999245,
+          "cpu_s": 1.4000000000000004,
+          "cpu_per_wall": 2.144178997486474,
+          "rss_kib_end": 187420,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "twist_ram",
+          "wall_s": 0.6760348190000514,
+          "cpu_s": 2.33,
+          "cpu_per_wall": 3.446568038383572,
+          "rss_kib_end": 187476,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "tape",
+          "wall_s": 1.4078443670005072,
+          "cpu_s": 4.450000000000001,
+          "cpu_per_wall": 3.1608607487495086,
+          "rss_kib_end": 186700,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "scan",
+          "wall_s": 0.21673566000026767,
+          "cpu_s": 0.36999999999999744,
+          "cpu_per_wall": 1.7071486990167677,
+          "rss_kib_end": 187252,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "state",
+          "wall_s": 0.03634939299990947,
+          "cpu_s": 0.05000000000000071,
+          "cpu_per_wall": 1.375538788230253,
+          "rss_kib_end": 187848,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "shift",
+          "wall_s": 0.15088322299925494,
+          "cpu_s": 0.41000000000000014,
+          "cpu_per_wall": 2.7173332584632335,
+          "rss_kib_end": 188160,
+          "hwm_kib_cumulative": 205332
+        },
+        {
+          "stage": "store",
+          "wall_s": 0.444835033000345,
+          "cpu_s": 0.4400000000000013,
+          "cpu_per_wall": 0.9891307279291108,
+          "rss_kib_end": 188644,
+          "hwm_kib_cumulative": 254636
+        },
+        {
+          "stage": "shout",
+          "wall_s": 0.887192744999993,
+          "cpu_s": 3.099999999999998,
+          "cpu_per_wall": 3.4941674370883433,
+          "rss_kib_end": 188924,
+          "hwm_kib_cumulative": 274348
+        },
+        {
+          "stage": "assemble",
+          "wall_s": 0.005463041999973939,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 189100,
+          "hwm_kib_cumulative": 274348
+        },
+        {
+          "stage": "pcs:batch",
+          "wall_s": 6.662453024999195,
+          "cpu_s": 10.930000000000003,
+          "cpu_per_wall": 1.6405368951927919,
+          "rss_kib_end": 179456,
+          "hwm_kib_cumulative": 1101272
+        },
+        {
+          "stage": "pcs:ringswitch",
+          "wall_s": 0.1345943989999796,
+          "cpu_s": 0.769999999999996,
+          "cpu_per_wall": 5.720891847810939,
+          "rss_kib_end": 179644,
+          "hwm_kib_cumulative": 1101272
+        },
+        {
+          "stage": "pcs",
+          "wall_s": 0.1460047240016138,
+          "cpu_s": 0.25,
+          "cpu_per_wall": 1.7122733645059096,
+          "rss_kib_end": 24340,
+          "hwm_kib_cumulative": 1101272
+        },
+        {
+          "stage": "rom_open",
+          "wall_s": 0.04208759099856252,
+          "cpu_s": 0.060000000000002274,
+          "cpu_per_wall": 1.425598343275374,
+          "rss_kib_end": 41712,
+          "hwm_kib_cumulative": 1101272
+        },
+        {
+          "stage": "ram0_open",
+          "wall_s": 0.013464988000123412,
+          "cpu_s": 0.020000000000003126,
+          "cpu_per_wall": 1.485333666826871,
+          "rss_kib_end": 41704,
+          "hwm_kib_cumulative": 1101272
+        },
+        {
+          "stage": "serialize",
+          "wall_s": 0.0005335460009519011,
+          "cpu_s": 0.0,
+          "cpu_per_wall": 0.0,
+          "rss_kib_end": 41748,
+          "hwm_kib_cumulative": 1101272
+        }
+      ]
+    }
+  },
+  "matrix_n20": {
+    "material": {
+      "oracle_mle": {
+        "wall_s": 0.080143,
+        "cpu_s": 0.080164,
+        "cpu_per_wall": 1.0,
+        "rss_kib": 19112.0,
+        "hwm_kib": 84544.0
+      },
+      "commit": {
+        "wall_s": 0.237322,
+        "cpu_s": 0.892293,
+        "cpu_per_wall": 3.76,
+        "rss_kib": 159992.0,
+        "hwm_kib": 179944.0
+      },
+      "rows_extract": {
+        "wall_s": 0.000853,
+        "cpu_s": 0.000858,
+        "cpu_per_wall": 1.005,
+        "rss_kib": 160240.0,
+        "hwm_kib": 179944.0
+      },
+      "evaluation_open": {
+        "wall_s": 0.157597,
+        "cpu_s": 0.296912,
+        "cpu_per_wall": 1.884,
+        "rss_kib": 70772.0,
+        "hwm_kib": 179944.0
+      },
+      "evaluation_verify": {
+        "wall_s": 0.001381,
+        "cpu_s": 0.001383,
+        "cpu_per_wall": 1.001,
+        "rss_kib": 70772.0,
+        "hwm_kib": 179944.0
+      }
+    },
+    "stream": {
+      "oracle_mle": {
+        "wall_s": 0.070469,
+        "cpu_s": 0.070487,
+        "cpu_per_wall": 1.0,
+        "rss_kib": 19044.0,
+        "hwm_kib": 84380.0
+      },
+      "commit": {
+        "wall_s": 0.212848,
+        "cpu_s": 1.127347,
+        "cpu_per_wall": 5.296,
+        "rss_kib": 29128.0,
+        "hwm_kib": 158036.0
+      },
+      "rows_extract": {
+        "wall_s": 0.035978,
+        "cpu_s": 0.214422,
+        "cpu_per_wall": 5.96,
+        "rss_kib": 33908.0,
+        "hwm_kib": 158036.0
+      },
+      "evaluation_open": {
+        "wall_s": 0.150776,
+        "cpu_s": 0.441322,
+        "cpu_per_wall": 2.927,
+        "rss_kib": 76084.0,
+        "hwm_kib": 158036.0
+      },
+      "evaluation_verify": {
+        "wall_s": 0.001357,
+        "cpu_s": 0.001359,
+        "cpu_per_wall": 1.002,
+        "rss_kib": 76084.0,
+        "hwm_kib": 158036.0
+      }
+    }
+  },
+  "geometry_e20_group_bytes": {
+    "virtual_segments": 105906176,
+    "direct_segments": 277348352,
+    "tape_aux": 83886088,
+    "fetch_onehot": 8388608,
+    "register_twist_aux": 14680064,
+    "ram_twist_aux": 411041792,
+    "scan_aux": 8912896
+  },
+  "geometry_e20_active_bytes": 910163976,
+  "geometry_e20_packed_g_bytes": 1073741824,
+  "geometry_e20_encoded_bytes": 8589934592,
+  "sha256": {
+    "proof_e14": "4cd7e180473c78696490911d3b340c234cdbce1fc7e565b7849276d8ede6e8c4",
+    "public_e14": "f02f1cbf3c65edfda23ad8e60464613dc9565044e975a65bf5f2d8400e39c8c6"
+  },
+  "tape_copy": {
+    "build_vs": {
+      "wall_s": 0.126154,
+      "cpu_s": 0.126107,
+      "cpu_per_wall": 1.0,
+      "rss_kib": 13760.0,
+      "hwm_kib": 15112.0
+    },
+    "build_tape_tables": {
+      "wall_s": 0.027167,
+      "cpu_s": 0.027169,
+      "cpu_per_wall": 1.0,
+      "rss_kib": 16676.0,
+      "hwm_kib": 16676.0
+    },
+    "clone_tape_for_early_commit": {
+      "wall_s": 0.000668,
+      "cpu_s": 0.000671,
+      "cpu_per_wall": 1.005,
+      "rss_kib": 17444.0,
+      "hwm_kib": 17444.0
+    }
+  },
+  "unknowns": [
+    "full2^20 timings on this worker",
+    "independent same-workload remeasurement",
+    "DRAM hardware traffic/perf counters",
+    "PCS extractability theorem under concrete transcript",
+    "whole-system soundness and noninteractive loss"
+  ]
+}

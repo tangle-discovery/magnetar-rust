@@ -1,0 +1,5 @@
+BATCH l=22 cap=25 packed_bytes=524288 logical_bits=4194304 active_bits=3145728 claim_weight=3145728 cap_f256_bytes=1073741824
+PHASE mosaic_batch wall_s=0.111093 cpu_s=0.200072 cpu_per_wall=1.801 rss_kib=14088 hwm_kib=36276
+PHASE ring_switch wall_s=0.028793 cpu_s=0.084008 cpu_per_wall=2.918 rss_kib=14924 hwm_kib=36276
+REJECT batch_round,ring_s=2/2 honest=2/2
+REJECT ring_round,ring_terminal=2/2 with_exact_honest_prefix
