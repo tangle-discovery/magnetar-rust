@@ -38,11 +38,17 @@ fn unsat_probe() {
 
 fn main() {
     unsat_probe();
-    let path=std::env::args().nth(1).unwrap_or("guests/scale-bin/fibonacci-scale-20.elf".into());
+    let path=std::env::args().nth(1).unwrap_or("guests/scale/bin/fibonacci-scale.e20.elf".into());
     let bytes=std::fs::read(&path).expect("supply existing workload ELF path");
     let prog=mvm::elf::load(&bytes).unwrap();
     let exp=mvm::virt::expand(&prog).unwrap();
     println!("workload={path} a_rom={} rom_rows={} config_threads={}",exp.a_rom,exp.rows.len(),mspartan::engine_threads());
+    let (records,output)=mprove::protocol3::run_guest_with_end(&prog,&exp,[0u8;32],1<<20).unwrap();
+    let halt=records.iter().position(|r|r.halted).unwrap();
+    let retired=records[halt].retired;
+    println!("execution input=zero32 padded_virtual_cycles={} real_virtual_rows={} retired={} virtual_per_retired={:.9} output_bytes={} static_blocks={} static_expanded_rows={}",records.len(),halt+1,retired,(halt+1) as f64/retired as f64,output.len(),exp.blocks.len(),exp.rows.len());
+    let log_l2=output.len().max(1).next_power_of_two().trailing_zeros();
+    drop(records);
     let log_t=20;
     let (dual,seg,wv)=mprove::protocol3::build_dual_relation(exp.a_rom,log_t).unwrap();
     let q=1u64<<dual.log_q(); let m=1u64<<dual.log_m();
@@ -63,5 +69,12 @@ fn main() {
     let s1=marith::s1::build_s1(&cols,&marith::visa::MachineConfig::FULL,&zc);
     let s2=marith::s2::build_s2(&cols,&marith::visa::MachineConfig::FULL,&zc);
     println!("constraints_bin={} constraints_fld={} next_rows_bin={} next_rows_fld={} step_record_bytes={}",s1.mats.rows.len(),s2.mats.rows.len(),s1.mats.next_rows.len(),s2.mats.next_rows.len(),std::mem::size_of::<mvm::micro::StepRecord>());
+    let extras=mprove::c3::stage_extra_lens(log_t,log_l2,exp.a_rom);
+    let (ml,codes,l)=mprove::pcs::mosaic_layout_for(exp.a_rom,log_t,&extras).unwrap();
+    let segbits:u64=layout.seg_subcubes().iter().map(|s|1u64<<s.log_len).sum();
+    let content:u64=(0..ml.n_components()).map(|i|1u64<<ml.log_len(i)).sum();
+    println!("mosaic l={l} components={} content_bits={content} allocated_bits={} allocated_bytes={} witness_component_bits={} extras={} output_lq={log_l2}",ml.n_components(),1u64<<l,1u64<<(l-3),segbits*q,extras.len());
+    for (i,code) in codes.iter().enumerate(){println!("component i={i} code={code} log_bits={} bytes={}",ml.log_len(i),1u64<<(ml.log_len(i)-3));}
+    for s in &layout.segs {println!("segment name={} width={} alloc={} base={}",s.id.name(),s.width,s.alloc,s.base);}
     for n in [17,24,25,26,33,34,35,36] {let p=mpcs::params::params_for_log_len(n); println!("PCS n={n} dims={:?}",p.dims);}
 }

@@ -1,0 +1,38 @@
+{
+  "security": {
+    "rs_bits_per_level": 123.68117478509545,
+    "rs_bits_ten_levels": 120.35924669020808,
+    "ten_level_error": 5.8648443510508014e-37,
+    "merkle_digest_equations": 35760,
+    "merkle_rom_bits": 240.87394088392932,
+    "field_units_128_documented_upper": 4866,
+    "field_bits_128_documented_upper": 115.75147939506157,
+    "warning": "Conditional algebraic union bound only; VS/compact Fiat-Shamir binding and state chaining fail/are unresolved, so not a security certificate."
+  },
+  "history_arithmetic": {
+    "scope": "Inherited evidence, not new timings. No cross-machine speedup.",
+    "old_vsouter_e14_s": 1.216,
+    "old_vsouter_e16_s": 4.482,
+    "old_true_doubling": 1.9198581362063956,
+    "old_quadrupling_ratio": 3.685855263157895,
+    "old_before_true_doubling": 2.208916101808212,
+    "inherited_e21_padded_cps": 895.8359675352414,
+    "inherited_e21_retired_cps": 625.8082016232379,
+    "rc3_22a": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+    "old_scaling_log_commit": "24dc2b507741ffa4ce235cae1e444731bf6ae9fe",
+    "unknowns": [
+      "Old scaling exact native binary hash and CPU receipt absent from the committed sweep directory",
+      "The 1.92x series is 2026-10-20, not an isolated measurement on 22a rc3",
+      "~1000x rc3 gap cannot be certified from an exact rc3 2^20 source/binary/input/host receipt in this packet"
+    ]
+  },
+  "logical_work": {
+    "witness_packed_bytes": 536870912,
+    "lazy_repeat_scan_bytes": 10200547328,
+    "lazy_repeat_clear_bytes": 137438691328,
+    "instance_matrix_entry_visits": 29882805138,
+    "union_row_pairs_all_instance_rounds": 4527746850,
+    "twist_max_distinct_kernel_bytes": 17592186044416,
+    "scope": "Logical source-derived counts; cache traffic and set-bit update traffic UNKNOWN"
+  }
+}

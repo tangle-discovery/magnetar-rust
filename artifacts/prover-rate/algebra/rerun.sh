@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/../../../.."
+cd "$(dirname "$0")/../../.."
 out=artifacts/prover-rate/algebra
 export PATH="/opt/cache/cargo/bin:$PATH"
 export RUSTC_WRAPPER=

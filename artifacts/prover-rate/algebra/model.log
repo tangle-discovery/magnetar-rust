@@ -1,0 +1,2 @@
+DERIVED_LOGICAL_WORK {"instance_matrix_entry_visits": 29882805138, "lazy_repeat_clear_bytes": 137438691328, "lazy_repeat_scan_bytes": 10200547328, "scope": "Logical source-derived counts; cache traffic and set-bit update traffic UNKNOWN", "twist_max_distinct_kernel_bytes": 17592186044416, "union_row_pairs_all_instance_rounds": 4527746850, "witness_packed_bytes": 536870912}
+DISPUTE_UNRESOLVED c309bb08b9af true_doubling=1.9198581362063956

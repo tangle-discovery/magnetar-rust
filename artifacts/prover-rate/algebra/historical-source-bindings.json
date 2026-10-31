@@ -1,0 +1,72 @@
+{
+  "112c26573e242ca91f60ab1f885e1ca956c6faac": {
+    "Cargo.toml": {
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+      "bytes": 733
+    },
+    "crates/mspartan/src/virtual.rs": {
+      "sha256": "f06668423a8fd6151954e1389d6c4c8a523cc4b7d395d57595f10813d8c49b33",
+      "bytes": 37478
+    },
+    "benches/after-vsouter/stages.csv": {
+      "sha256": "d3fa3ccffc1c5c0452798d1c67b697faa73f9aa0aac296e6024e5285095e491c",
+      "bytes": 7340
+    },
+    "benches/after-vsouter/summary.csv": {
+      "sha256": "90a484bd9b005b014b34cbbe5b7523c5477dc04b7a0b0126e7bef507896ad719",
+      "bytes": 607
+    },
+    "benches/after-vsouter/logs/verify-scale.16.log": {
+      "sha256": "b6d82a5439d81d8a221c03ca5c26e685bb48b29fd0a0bce3547da64ecc51a3e9",
+      "bytes": 13697
+    },
+    "benches/c3-scale-20261020/logs/verify-scale.16.log": {
+      "sha256": "b7c05b487b89605b8dee2c5f1f92506ed983211397cfa55b4f69c8fc05e45d96",
+      "bytes": 13698
+    },
+    "scripts/bench-scale.sh": {
+      "sha256": "31c7ef74c32c87809e03c315cefbc0c8e365691acb39789ddc28351f51a4f82d",
+      "bytes": 10403
+    },
+    "guests/bench-bin/verify-scale.elf": {
+      "sha256": "127df0f7fb8b68cdb0f642518044509229709da6d0340812773ed97eb2bc3820",
+      "bytes": 4236
+    },
+    "release_profile": "opt-level = 3\nlto = \"thin\"\ncodegen-units = 4\npanic = \"abort\""
+  },
+  "24dc2b507741ffa4ce235cae1e444731bf6ae9fe": {
+    "Cargo.toml": {
+      "sha256": "d61adac482ddc95a20cab54b087f3b3187486cf5dd86d4cf3c3cbee539f107a5",
+      "bytes": 396
+    },
+    "crates/mspartan/src/virtual.rs": {
+      "sha256": "451cba293cea0eb3f3d2db1c5d417203cd914d48bd7c9eef4033165b3b6fde18",
+      "bytes": 37387
+    },
+    "benches/after-vsouter/stages.csv": {
+      "sha256": "d3fa3ccffc1c5c0452798d1c67b697faa73f9aa0aac296e6024e5285095e491c",
+      "bytes": 7340
+    },
+    "benches/after-vsouter/summary.csv": {
+      "sha256": "90a484bd9b005b014b34cbbe5b7523c5477dc04b7a0b0126e7bef507896ad719",
+      "bytes": 607
+    },
+    "benches/after-vsouter/logs/verify-scale.16.log": {
+      "sha256": "b6d82a5439d81d8a221c03ca5c26e685bb48b29fd0a0bce3547da64ecc51a3e9",
+      "bytes": 13697
+    },
+    "benches/c3-scale-20261020/logs/verify-scale.16.log": {
+      "sha256": "b7c05b487b89605b8dee2c5f1f92506ed983211397cfa55b4f69c8fc05e45d96",
+      "bytes": 13698
+    },
+    "scripts/bench-scale.sh": {
+      "sha256": "31c7ef74c32c87809e03c315cefbc0c8e365691acb39789ddc28351f51a4f82d",
+      "bytes": 10403
+    },
+    "guests/bench-bin/verify-scale.elf": {
+      "sha256": "127df0f7fb8b68cdb0f642518044509229709da6d0340812773ed97eb2bc3820",
+      "bytes": 4236
+    },
+    "release_profile": "opt-level = 3\nlto = \"thin\"\ncodegen-units = 4\npanic = \"abort\""
+  }
+}

@@ -1,0 +1,749 @@
+stage,round,pairs,degree,logical_witness_read_bytes,logical_zero_write_bytes,matrix_entry_visits,union_row_pair_visits,scope
+vs_outer_instance_fused,0,524288,3,0,0,9960947712,2263875584,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,1,262144,3,536870912,68719476736,9960947712,1131937792,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,2,131072,3,536870912,34359738368,4980473856,565968896,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,3,65536,3,536870912,17179869184,2490236928,282984448,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,4,32768,3,536870912,8589934592,1245118464,141492224,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,5,16384,3,536870912,4294967296,622559232,70746112,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,6,8192,3,536870912,2147483648,311279616,35373056,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,7,4096,3,536870912,1073741824,155639808,17686528,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,8,2048,3,536870912,536870912,77819904,8843264,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,9,1024,3,536870912,268435456,38909952,4421632,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,10,512,3,536870912,134217728,19454976,2210816,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,11,256,3,536870912,67108864,9727488,1105408,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,12,128,3,536870912,33554432,4863744,552704,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,13,64,3,536870912,16777216,2431872,276352,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,14,32,3,536870912,8388608,1215936,138176,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,15,16,3,536870912,4194304,607968,69088,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,16,8,3,536870912,2097152,303984,34544,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,17,4,3,536870912,1048576,151992,17272,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,18,2,3,536870912,524288,75996,8636,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_instance_fused,19,1,3,536870912,262144,37998,4318,logical; read assumes nonzero eq weights; first round has indexed bit reads instead
+vs_outer_row_Bin,0,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,1,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,2,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,3,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,4,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,5,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,6,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,7,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,8,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,9,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,10,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,11,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Bin,12,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,0,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,1,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,2,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,3,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,4,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,5,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,6,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,7,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,8,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,9,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,10,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,11,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_outer_row_Fld,12,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,per engine; full three-table fold
+vs_inner,0,4096,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,1,2048,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,2,1024,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,3,512,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,4,256,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,5,128,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,6,64,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,7,32,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,8,16,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,9,8,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,10,4,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,11,2,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+vs_inner,12,1,2,UNKNOWN,UNKNOWN,0,0,two F256 factors
+twist_regs_I2I3_address,0,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,0,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_I2I3_address,1,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,1,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_I2I3_address,2,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,2,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_I2I3_address,3,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,3,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_I2I3_address,4,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,4,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_I2I3_address,5,T row visits,3,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_regs_I1_address,5,T row visits,3,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_regs_identity_cycle,0,524288,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,1,262144,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,2,131072,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,3,65536,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,4,32768,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,5,16384,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,6,8192,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,7,4096,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,8,2048,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,9,1024,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,10,512,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,11,256,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,12,128,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,13,64,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,14,32,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,15,16,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,16,8,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,17,4,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,18,2,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_regs_identity_cycle,19,1,4,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_I2I3_address,0,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,0,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,1,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,1,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,2,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,2,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,3,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,3,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,4,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,4,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,5,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,5,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,6,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,6,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,7,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,7,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,8,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,8,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,9,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,9,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,10,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,10,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,11,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,11,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,12,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,12,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,13,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,13,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,14,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,14,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,15,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,15,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,16,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,16,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,17,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,17,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,18,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,18,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,19,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,19,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,20,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,20,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,21,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,21,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,22,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,22,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,23,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,23,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,24,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,24,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,25,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,25,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_I2I3_address,26,T row visits,4,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_ram_I1_address,26,T row visits,4,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_ram_identity_cycle,0,524288,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,1,262144,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,2,131072,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,3,65536,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,4,32768,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,5,16384,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,6,8192,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,7,4096,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,8,2048,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,9,1024,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,10,512,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,11,256,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,12,128,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,13,64,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,14,32,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,15,16,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,16,8,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,17,4,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,18,2,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_ram_identity_cycle,19,1,5,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_I2I3_address,0,T row visits,2,UNKNOWN,UNKNOWN,R*W suffix table,UNKNOWN,p+1 identity checks; per-check R/W data dependent
+twist_scan_I1_address,0,T row visits,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"p+1 identity checks; source prefix scan, no R*W matrix"
+twist_scan_identity_cycle,0,524288,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,1,262144,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,2,131072,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,3,65536,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,4,32768,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,5,16384,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,6,8192,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,7,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,8,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,9,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,10,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,11,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,12,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,13,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,14,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,15,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,16,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,17,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,18,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+twist_scan_identity_cycle,19,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,each identity; factor count specific to I1/I2/I3
+tape_S1v,0,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,1,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,2,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,3,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,4,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,5,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,6,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,7,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,8,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,9,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,10,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,11,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,12,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,13,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,14,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,15,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,16,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,17,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,18,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,19,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,20,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,21,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,22,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,23,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1v,24,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,0,536870912,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,1,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,2,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,3,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,4,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,5,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,6,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,7,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,8,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,9,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,10,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,11,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,12,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,13,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,14,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,15,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,16,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,17,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,18,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,19,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,20,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,21,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,22,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,23,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,24,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,25,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,26,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,27,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,28,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1c,29,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,0,2147483648,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,1,1073741824,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,2,536870912,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,3,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,4,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,5,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,6,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,7,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,8,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,9,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,10,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,11,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,12,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,13,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,14,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,15,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,16,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,17,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,18,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,19,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,20,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,21,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,22,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,23,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,24,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,25,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,26,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,27,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,28,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,29,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,30,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S1t,31,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,0,536870912,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,1,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,2,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,3,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,4,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,5,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,6,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,7,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,8,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,9,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,10,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,11,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,12,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,13,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,14,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,15,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,16,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,17,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,18,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,19,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,20,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,21,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,22,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,23,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,24,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,25,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,26,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,27,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,28,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S2n,29,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,0,4294967296,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,1,2147483648,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,2,1073741824,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,3,536870912,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,4,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,5,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,6,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,7,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,8,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,9,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,10,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,11,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,12,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,13,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,14,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,15,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,16,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,17,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,18,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,19,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,20,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,21,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,22,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,23,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,24,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,25,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,26,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,27,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,28,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,29,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,30,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,31,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S3n,32,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,0,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,1,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,2,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,3,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,4,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,5,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,6,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,7,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,8,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,9,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,10,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,11,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,12,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,13,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,14,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,15,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,16,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,17,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,18,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,19,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,20,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,21,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,22,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,23,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,24,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,25,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,26,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,27,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4b,28,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,0,4294967296,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,1,2147483648,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,2,1073741824,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,3,536870912,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,4,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,5,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,6,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,7,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,8,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,9,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,10,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,11,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,12,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,13,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,14,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,15,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,16,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,17,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,18,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,19,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,20,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,21,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,22,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,23,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,24,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,25,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,26,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,27,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,28,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,29,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,30,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,31,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S4c,32,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,0,268435456,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,1,134217728,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,2,67108864,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,3,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,4,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,5,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,6,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,7,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,8,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,9,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,10,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,11,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,12,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,13,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,14,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,15,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,16,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,17,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,18,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,19,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,20,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,21,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,22,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,23,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,24,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,25,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,26,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,27,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S6,28,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,0,33554432,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,1,16777216,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,2,8388608,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,3,4194304,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,4,2097152,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,5,1048576,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,6,524288,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,7,262144,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,8,131072,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,9,65536,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,10,32768,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,11,16384,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,12,8192,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,13,4096,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,14,2048,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,15,1024,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,16,512,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,17,256,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,18,128,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,19,64,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,20,32,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,21,16,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,22,8,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,23,4,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,24,2,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+tape_S7,25,1,public-position schedule,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound only; sparse visits=projected_support*2^free_vars
+state,0,524288,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,1,262144,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,2,131072,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,3,65536,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,4,32768,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,5,16384,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,6,8192,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,7,4096,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,8,2048,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,9,1024,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,10,512,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,11,256,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,12,128,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,13,64,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,14,32,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,15,16,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,16,8,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,17,4,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,18,2,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+state,19,1,1,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,0,1099511627776,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,1,549755813888,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,2,274877906944,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,3,137438953472,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,4,68719476736,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,5,34359738368,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,6,17179869184,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,7,8589934592,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,8,4294967296,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,9,2147483648,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,10,1073741824,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,11,536870912,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,12,268435456,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,13,134217728,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,14,67108864,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,15,33554432,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,16,16777216,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,17,8388608,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,18,4194304,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,19,2097152,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,20,1048576,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,21,524288,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,22,262144,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,23,131072,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,24,65536,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,25,32768,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,26,16384,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,27,8192,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,28,4096,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,29,2048,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,30,1024,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,31,512,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,32,256,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,33,128,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,34,64,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,35,32,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,36,16,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,37,8,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,38,4,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,39,2,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shift,40,1,phase 2/4,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,0,2147483648,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,1,1073741824,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,2,536870912,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,3,268435456,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,4,134217728,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,5,67108864,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,6,33554432,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,7,16777216,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,8,8388608,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,9,4194304,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,10,2097152,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,11,1048576,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,12,524288,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,13,262144,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,14,131072,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,15,65536,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,16,32768,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,17,16384,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,18,8192,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,19,4096,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,20,2048,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,21,1024,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,22,512,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,23,256,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,24,128,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,25,64,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,26,32,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,27,16,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,28,8,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,29,4,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,30,2,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+store,31,1,phase 2/4/6,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound for router; actual sparse phase counts UNKNOWN
+shout_H1,0,33554432,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,1,16777216,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,2,8388608,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,3,4194304,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,4,2097152,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,5,1048576,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,6,524288,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,7,262144,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,8,131072,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,9,65536,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,10,32768,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,11,16384,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,12,8192,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,13,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,14,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,15,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,16,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,17,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,18,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,19,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,20,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,21,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,22,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,23,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,24,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H1,25,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,0,33554432,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,1,16777216,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,2,8388608,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,3,4194304,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,4,2097152,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,5,1048576,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,6,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,7,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,8,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,9,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,10,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,11,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,12,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,13,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,14,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,15,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,16,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,17,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,18,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,19,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,20,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,21,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,22,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,23,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,24,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H2,25,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,0,4194304,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,1,2097152,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,2,1048576,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,3,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,4,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,5,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,6,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,7,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,8,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,9,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,10,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,11,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,12,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,13,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,14,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,15,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,16,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,17,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,18,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,19,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,20,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,21,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H3,22,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,0,33554432,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,1,16777216,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,2,8388608,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,3,4194304,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,4,2097152,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,5,1048576,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,6,524288,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,7,262144,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,8,131072,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,9,65536,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,10,32768,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,11,16384,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,12,8192,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,13,4096,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,14,2048,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,15,1024,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,16,512,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,17,256,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,18,128,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,19,64,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,20,32,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,21,16,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,22,8,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,23,4,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,24,2,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H4,25,1,3,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,0,134217728,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,1,67108864,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,2,33554432,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,3,16777216,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,4,8388608,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,5,4194304,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,6,2097152,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,7,1048576,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,8,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,9,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,10,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,11,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,12,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,13,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,14,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,15,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,16,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,17,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,18,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,19,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,20,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,21,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,22,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,23,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,24,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,25,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,26,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H5,27,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,0,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,1,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,2,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,3,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,4,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,5,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,6,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,7,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,8,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,9,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,10,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,11,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,12,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+shout_H6,13,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,dense upper bound; H1/H2/H4 sparse support; exact projected support UNKNOWN
+mosaic_batch,0,4294967296,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,1,2147483648,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,2,1073741824,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,3,536870912,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,4,268435456,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,5,134217728,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,6,67108864,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,7,33554432,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,8,16777216,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,9,8388608,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,10,4194304,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,11,2097152,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,12,1048576,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,13,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,14,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,15,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,16,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,17,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,18,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,19,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,20,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,21,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,22,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,23,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,24,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,25,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,26,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,27,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,28,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,29,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,30,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,31,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+mosaic_batch,32,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,"global dense upper bound; actual per-claim support, not full G each round"
+ring_switch,0,16777216,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,1,8388608,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,2,4194304,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,3,2097152,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,4,1048576,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,5,524288,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,6,262144,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,7,131072,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,8,65536,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,9,32768,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,10,16384,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,11,8192,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,12,4096,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,13,2048,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,14,1024,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,15,512,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,16,256,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,17,128,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,18,64,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,19,32,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,20,16,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,21,8,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,22,4,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,23,2,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
+ring_switch,24,1,2,UNKNOWN,UNKNOWN,0,UNKNOWN,F256 pair packing: l-8 rounds
