@@ -1,0 +1,262 @@
+{
+  "captured_utc": "2026-10-31T16:09:23.653029+00:00",
+  "hostname": "90ab093f1391",
+  "cwd": "/home/agent/workspace",
+  "repo_cwd": "/home/agent/workspace/repo",
+  "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.41",
+  "profile_declarations_are_not_runtime_attestation": true,
+  "credential_source_observed": null,
+  "files": {
+    "inputs/claims.json": {
+      "bytes": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    "inputs/commission.md": {
+      "bytes": 35693,
+      "sha256": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92"
+    },
+    "inputs/previous.md": {
+      "bytes": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    "inputs/profile-examples/codex.json": {
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    "inputs/repository.md": {
+      "bytes": 1583,
+      "sha256": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6"
+    },
+    "inputs/sources/gaps.json.md": {
+      "bytes": 2955,
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+    },
+    "inputs/sources/handoff.md": {
+      "bytes": 17921,
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+    },
+    "inputs/sources/magnetar-2026-2423.txt": {
+      "bytes": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    },
+    "inputs/sources/open-blockers.md": {
+      "bytes": 1905,
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+    },
+    "inputs/sources/provenance.json": {
+      "bytes": 1007,
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+    },
+    "inputs/sources/v6-battery.md": {
+      "bytes": 5265,
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+    },
+    "skills/be-ambitious/SKILL.md": {
+      "bytes": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    "skills/profile-authoring/SKILL.md": {
+      "bytes": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    "skills/profile-authoring/references/acceptance-examples.md": {
+      "bytes": 5597,
+      "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a"
+    },
+    "skills/profile-authoring/references/execution-and-credentials.md": {
+      "bytes": 4853,
+      "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d"
+    },
+    "skills/profile-authoring/references/research-directors.md": {
+      "bytes": 10202,
+      "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681"
+    },
+    "skills/research-director/SKILL.md": {
+      "bytes": 17034,
+      "sha256": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d"
+    },
+    ".codex/skills/be-ambitious/SKILL.md": {
+      "bytes": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    ".codex/skills/profile-authoring/SKILL.md": {
+      "bytes": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    ".codex/skills/research-director/SKILL.md": {
+      "bytes": 17034,
+      "sha256": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d"
+    }
+  },
+  "actions": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/agent/workspace/repo",
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7f0fadf36b555311274506215b235fcfd1e27fc4c9422c8d7485f7088b9d2461",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/agent/workspace/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout_sha256": "514c5d90997753372a67ada419a32b478b12cf03240c3edb85847207cd31c645",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/tangle",
+        "sandbox",
+        "get",
+        "sandbox-eac4f591968b",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cb43c57fdc855ef64f6e19e420b3fba1be5483313b04b2b74cc7140767e6d7d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowlisted_fields": [
+        {
+          "field": "id",
+          "value": "sandbox-eac4f591968b"
+        },
+        {
+          "field": "name",
+          "value": "sandbox-eac4f591968b"
+        },
+        {
+          "field": "status",
+          "value": "running"
+        },
+        {
+          "field": "createdAt",
+          "value": "2026-10-31T15:40:25.839Z"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "/usr/local/bin/tangle",
+        "backend",
+        "status",
+        "sandbox-eac4f591968b",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fdd67e73bcfbc69c8d1e10947722b02bb1ef5e9e6b0ccd2f13b55fd7f6d709cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowlisted_fields": [
+        {
+          "field": "status",
+          "value": "unknown"
+        }
+      ]
+    }
+  ],
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-eac4f591968b",
+  "commit": "3852b446f046c4bfc94ebe28db1ebda27eb2cae1",
+  "observable_env_identity": {
+    "CODEX_THREAD_ID": "01a1929e-e749-75a0-a937-45f55b50ad9f",
+    "CODEX_SESSION_ID": "01a1929e-e749-75a0-a937-45f55b50ad9f"
+  },
+  "retained_session": {
+    "mount_path": ".codex/sessions/retained-session-70806b24a267a1008cea0ac7468d756be40e273d2494048f47c5cd79144a1e5b.json",
+    "id": "retained-session-70806b24a267a1008cea0ac7468d756be40e273d2494048f47c5cd79144a1e5b",
+    "providerSessionId": "01a1929e-e749-75a0-a937-45f55b50ad9f",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/1147fc08bb2db8c444536951bdcf319070c2a62ec3704f11af2eabbbb2cec944"
+  },
+  "runtime_codex_metadata": {
+    "log_path": "/home/agent/.sidecar/cli-runtime-homes/codex/1147fc08bb2db8c444536951bdcf319070c2a62ec3704f11af2eabbbb2cec944/.codex/sessions/2026/10/31/rollout-2026-10-31T15-40-50-01a1929e-e749-75a0-a937-45f55b50ad9f.jsonl",
+    "events": [
+      {
+        "event_type": "session_meta",
+        "event_timestamp": "2026-10-31T15:40:50.355Z",
+        "selected_metadata": {
+          "id": "01a1929e-e749-75a0-a937-45f55b50ad9f",
+          "timestamp": "2026-10-31T15:40:50.302Z",
+          "cwd": "/home/agent/workspace",
+          "originator": "codex_exec",
+          "cli_version": "0.164.0",
+          "model_provider": "openai"
+        }
+      },
+      {
+        "event_type": "turn_context",
+        "event_timestamp": "2026-10-31T15:40:52.371Z",
+        "selected_metadata": {
+          "cwd": "/home/agent/workspace",
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh"
+        }
+      },
+      {
+        "event_type": "turn_context",
+        "event_timestamp": "2026-10-31T16:06:00.894Z",
+        "selected_metadata": {
+          "cwd": "/home/agent/workspace",
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh"
+        }
+      }
+    ],
+    "scope": "Local Codex runtime metadata, not provider model-serving or credential-source attestation"
+  },
+  "sandbox_get": {
+    "argv": [
+      "/usr/local/bin/tangle",
+      "sandbox",
+      "get",
+      "sandbox-eac4f591968b",
+      "--json"
+    ],
+    "exit": 0,
+    "stdout_sha256": "cb43c57fdc855ef64f6e19e420b3fba1be5483313b04b2b74cc7140767e6d7d7",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allowlisted_fields": [
+      {
+        "field": "id",
+        "value": "sandbox-eac4f591968b"
+      },
+      {
+        "field": "name",
+        "value": "sandbox-eac4f591968b"
+      },
+      {
+        "field": "status",
+        "value": "running"
+      },
+      {
+        "field": "createdAt",
+        "value": "2026-10-31T15:40:25.839Z"
+      }
+    ]
+  },
+  "backend_status": {
+    "argv": [
+      "/usr/local/bin/tangle",
+      "backend",
+      "status",
+      "sandbox-eac4f591968b",
+      "--json"
+    ],
+    "exit": 0,
+    "stdout_sha256": "fdd67e73bcfbc69c8d1e10947722b02bb1ef5e9e6b0ccd2f13b55fd7f6d709cd",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allowlisted_fields": [
+      {
+        "field": "status",
+        "value": "unknown"
+      }
+    ]
+  },
+  "materialization_assessment": "Configured branch and observed hostname/Codex session are concrete. A driver placeholder alone is not counted as a live Tangle sandbox. Cloud responses are separate evidence; missing or unmatched identity stays unknown."
+}

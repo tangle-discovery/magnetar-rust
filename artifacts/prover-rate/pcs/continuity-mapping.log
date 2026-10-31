@@ -1,0 +1,1 @@
+STATE_CONTINUITY_PCS_MAPPING_PASS cases=30 component_claims=60 unadapted_mismatches=50 full_prepared_open=1 unadapted_verifier_rejected=1 width=a_rom+33 initial=trusted_entry_only

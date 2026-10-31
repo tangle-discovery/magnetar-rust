@@ -1,0 +1,99 @@
+{
+  "artifact": "artifacts/prover-rate/pcs/native-identity.json",
+  "sha256": "b692b3e43ab70d74bb4b34c34e70d7bfa3e44e9ff1e85275ca7cfe284b92cdaa",
+  "hostname": "90ab093f1391",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-eac4f591968b",
+  "session": {
+    "mount_path": ".codex/sessions/retained-session-70806b24a267a1008cea0ac7468d756be40e273d2494048f47c5cd79144a1e5b.json",
+    "id": "retained-session-70806b24a267a1008cea0ac7468d756be40e273d2494048f47c5cd79144a1e5b",
+    "providerSessionId": "01a1929e-e749-75a0-a937-45f55b50ad9f",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/1147fc08bb2db8c444536951bdcf319070c2a62ec3704f11af2eabbbb2cec944"
+  },
+  "runtime_codex_metadata": {
+    "log_path": "/home/agent/.sidecar/cli-runtime-homes/codex/1147fc08bb2db8c444536951bdcf319070c2a62ec3704f11af2eabbbb2cec944/.codex/sessions/2026/10/31/rollout-2026-10-31T15-40-50-01a1929e-e749-75a0-a937-45f55b50ad9f.jsonl",
+    "events": [
+      {
+        "event_type": "session_meta",
+        "event_timestamp": "2026-10-31T15:40:50.355Z",
+        "selected_metadata": {
+          "id": "01a1929e-e749-75a0-a937-45f55b50ad9f",
+          "timestamp": "2026-10-31T15:40:50.302Z",
+          "cwd": "/home/agent/workspace",
+          "originator": "codex_exec",
+          "cli_version": "0.164.0",
+          "model_provider": "openai"
+        }
+      },
+      {
+        "event_type": "turn_context",
+        "event_timestamp": "2026-10-31T15:40:52.371Z",
+        "selected_metadata": {
+          "cwd": "/home/agent/workspace",
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh"
+        }
+      },
+      {
+        "event_type": "turn_context",
+        "event_timestamp": "2026-10-31T16:06:00.894Z",
+        "selected_metadata": {
+          "cwd": "/home/agent/workspace",
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh"
+        }
+      }
+    ],
+    "scope": "Local Codex runtime metadata, not provider model-serving or credential-source attestation"
+  },
+  "cloud_actions": [
+    {
+      "argv": [
+        "/usr/local/bin/tangle",
+        "sandbox",
+        "get",
+        "sandbox-eac4f591968b",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cb43c57fdc855ef64f6e19e420b3fba1be5483313b04b2b74cc7140767e6d7d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowlisted_fields": [
+        {
+          "field": "id",
+          "value": "sandbox-eac4f591968b"
+        },
+        {
+          "field": "name",
+          "value": "sandbox-eac4f591968b"
+        },
+        {
+          "field": "status",
+          "value": "running"
+        },
+        {
+          "field": "createdAt",
+          "value": "2026-10-31T15:40:25.839Z"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "/usr/local/bin/tangle",
+        "backend",
+        "status",
+        "sandbox-eac4f591968b",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fdd67e73bcfbc69c8d1e10947722b02bb1ef5e9e6b0ccd2f13b55fd7f6d709cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowlisted_fields": [
+        {
+          "field": "status",
+          "value": "unknown"
+        }
+      ]
+    }
+  ],
+  "mount_file_count": 20
+}
