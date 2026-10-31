@@ -17,6 +17,9 @@ use std::collections::BTreeMap;
 #[derive(Clone, Debug)]
 pub struct StepRecord {
     pub micro_pc: u32,
+    /// Actual post-cycle control state, including a terminal active prefix.
+    pub next_micro_pc: u32,
+    pub next_halted: bool,
     /// The ROM row executed this cycle.
     pub row: RomRow,
     /// The 6-bit cell indices the row actually uses (0..63; D4: 0..31
@@ -60,6 +63,8 @@ impl StepRecord {
         let (rs1_idx, rs2_idx, rd_idx) = (row.rs1, row.rs2, row.rd);
         StepRecord {
             micro_pc,
+            next_micro_pc: micro_pc,
+            next_halted: false,
             row,
             rs1_idx,
             rs2_idx,
@@ -92,6 +97,7 @@ pub fn halted_record(micro_pc: u32, retired: u32) -> StepRecord {
     r.row.npc_nt = micro_pc;
     r.row.npc_t = micro_pc;
     r.halted = true;
+    r.next_halted = true;
     r.retired = retired;
     r
 }
@@ -562,6 +568,8 @@ impl<'a> Cpu<'a> {
             self.retired += 1;
         }
         rec.retired = self.retired;
+        rec.next_micro_pc = next;
+        rec.next_halted = self.halted;
         Ok((rec, next))
     }
 }
@@ -572,6 +580,39 @@ pub struct MicroState<'a> {
     pub output: &'a [u8],
     pub retired: u32,
     pub halted: bool,
+}
+
+/// Execute at most `budget` native instructions, never a partial expansion.
+/// No halted padding is executed here; callers may add commitment padding.
+/// The independent virtual-row cap is a resource limit, never an extension
+/// of the native budget. An active prefix is a valid outcome.
+pub fn run_native_budget_from(
+    prog: &Program, exp: &Expansion, input: [u8; 32], budget: u32,
+    start_micro_pc: u32,
+) -> Result<(Vec<StepRecord>, MicroEnd), String> {
+    if budget == 0 || budget > 1 << 24 {
+        return Err("native cycle budget must be in 1..=2^24".into());
+    }
+    let mut cpu = Cpu { prog, exp, input, cells: [0; 64],
+        micro_pc: start_micro_pc, retired: 0, halted: false,
+        output: Vec::new(), mem: Mem { prog, dirty: BTreeMap::new() } };
+    cpu.cells[2] = SP_INIT as u64;
+    let mut records = Vec::new();
+    while !cpu.halted && cpu.retired < budget {
+        if records.len() == 1 << 24 {
+            return Err("expanded trace exceeds 2^24 virtual rows".into());
+        }
+        let (record, next) = cpu.step().map_err(|f| format!("guest fault: {f:?}"))?;
+        cpu.micro_pc = next;
+        records.push(record);
+    }
+    let cycles = records.len() as u64;
+    let end = if cpu.halted {
+        MicroEnd::Halted { cycles, retired: cpu.retired, output: cpu.output }
+    } else {
+        MicroEnd::NotHalted { cycles, retired: cpu.retired, output: cpu.output }
+    };
+    Ok((records, end))
 }
 
 /// Run the micro-executor without recording.

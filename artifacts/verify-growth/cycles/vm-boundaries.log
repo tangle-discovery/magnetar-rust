@@ -1,0 +1,25 @@
+guest=fibonacci requested=1 retired=1 virtual_rows=1 halted=false output_bytes=0
+guest=fibonacci requested=3 retired=3 virtual_rows=3 halted=false output_bytes=0
+guest=fibonacci requested=7 retired=7 virtual_rows=7 halted=false output_bytes=0
+guest=fibonacci requested=107 retired=107 virtual_rows=107 halted=false output_bytes=8
+guest=fibonacci requested=108 retired=108 virtual_rows=108 halted=true output_bytes=8
+guest=fibonacci requested=109 retired=108 virtual_rows=108 halted=true output_bytes=8
+guest=fibonacci requested=4096 retired=108 virtual_rows=108 halted=true output_bytes=8
+guest=fibonacci requested=4097 retired=108 virtual_rows=108 halted=true output_bytes=8
+guest=keccak-f1600 requested=1 retired=1 virtual_rows=1 halted=false output_bytes=0
+guest=keccak-f1600 requested=3 retired=3 virtual_rows=3 halted=false output_bytes=0
+guest=keccak-f1600 requested=7 retired=7 virtual_rows=7 halted=false output_bytes=0
+guest=keccak-f1600 requested=7037 retired=7037 virtual_rows=7039 halted=false output_bytes=200
+guest=keccak-f1600 requested=7038 retired=7038 virtual_rows=7040 halted=true output_bytes=200
+guest=keccak-f1600 requested=7039 retired=7038 virtual_rows=7040 halted=true output_bytes=200
+guest=keccak-f1600 requested=4096 retired=4096 virtual_rows=4097 halted=false output_bytes=0
+guest=keccak-f1600 requested=4097 retired=4097 virtual_rows=4098 halted=false output_bytes=0
+guest=sha256-merkle-path requested=1 retired=1 virtual_rows=1 halted=false output_bytes=0
+guest=sha256-merkle-path requested=3 retired=3 virtual_rows=3 halted=false output_bytes=0
+guest=sha256-merkle-path requested=7 retired=7 virtual_rows=7 halted=false output_bytes=0
+guest=sha256-merkle-path requested=32650 retired=32650 virtual_rows=32667 halted=false output_bytes=32
+guest=sha256-merkle-path requested=32651 retired=32651 virtual_rows=32668 halted=true output_bytes=32
+guest=sha256-merkle-path requested=32652 retired=32651 virtual_rows=32668 halted=true output_bytes=32
+guest=sha256-merkle-path requested=4096 retired=4096 virtual_rows=4098 halted=false output_bytes=0
+guest=sha256-merkle-path requested=4097 retired=4097 virtual_rows=4099 halted=false output_bytes=0
+STRICT_NATIVE_BUDGET_PASS
