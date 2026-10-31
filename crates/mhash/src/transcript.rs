@@ -26,6 +26,8 @@
 //!       SHA-256(b"MAGNETAR-U32" || dom_4be || state || u32_be(chal_counter))
 //!     (counter++ per try) val = u32 BE of first 4 bytes; accept when
 //!     val < (u32::MAX / n) * n; return val % n.
+//! challenge_u64(dom, n) uses the separate b"MAGNETAR-U64" tag and the
+//!     first 8 digest bytes as a u64 BE, with the same rejection rule.
 //! Challenges never modify `state`; every challenge (and retry) burns one
 //! counter tick so challenge streams never collide.
 //! ```
@@ -152,6 +154,21 @@ impl Transcript {
             }
         }
     }
+
+    /// Uniform index in [0, n), including domains with >= 2^32 elements.
+    /// Rejection keeps an integer number of complete residue classes;
+    /// the distinct tag preserves every existing U32 challenge stream.
+    pub fn challenge_u64(&mut self, dom: u32, n: u64) -> u64 {
+        assert!(n >= 1, "challenge_u64 needs n >= 1");
+        let limit = (u64::MAX / n) * n;
+        loop {
+            let h = self.challenge_hash(b"MAGNETAR-U64", dom);
+            let val = u64::from_be_bytes(h[..8].try_into().unwrap());
+            if val < limit {
+                return val % n;
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -164,6 +181,36 @@ mod tests {
         let mut b = [0u8; 16];
         b.copy_from_slice(&rng.bytes(16));
         K::from_canonical_bytes(b)
+    }
+
+    #[test]
+    fn u64_query_rejection_matches_framed_sha256_and_counter() {
+        // This range rejects almost half the raw words, so the independent
+        // reference exercises retries and their shared counter consumption.
+        let n = (1u64 << 63) + 1;
+        let mut tr = Transcript::new("wide-index-contract");
+        let genesis = sha256(b"MAGNETAR-TSwide-index-contract");
+        let mut counter = 0u32;
+        let mut retries = 0;
+        for _ in 0..64 {
+            let expected = loop {
+                let mut frame = b"MAGNETAR-U64".to_vec();
+                frame.extend_from_slice(&dom::PCS.to_be_bytes());
+                frame.extend_from_slice(&genesis);
+                frame.extend_from_slice(&counter.to_be_bytes());
+                counter += 1;
+                let digest = sha256(&frame);
+                let word = u64::from_be_bytes(digest[..8].try_into().unwrap());
+                // With n > 2^63 the accepted interval is exactly [0,n).
+                if word < n { break word; }
+                retries += 1;
+            };
+            assert_eq!(tr.challenge_u64(dom::PCS, n), expected);
+        }
+        assert!(retries > 0);
+        assert_eq!(tr.counter, counter);
+        assert_eq!(tr.state, genesis);
+        assert_eq!(Transcript::new("one").challenge_u64(dom::PCS, 1), 0);
     }
 
     #[test]
