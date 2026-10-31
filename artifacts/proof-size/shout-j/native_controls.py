@@ -11,11 +11,13 @@ guest = root / 'guests/fibonacci.elf'
 seed = out / 'seed.bin'
 seed.write_bytes(bytes(range(32)))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+rows_log=[]
 def run(name, args, expect=0):
     start = time.monotonic()
     p = subprocess.run([str(bins/name), *map(str, args)], capture_output=True)
-    (out/(name+'.stdout')).write_bytes(p.stdout)
-    (out/(name+'.stderr')).write_bytes(p.stderr)
+    (out/(f'{len(rows_log):02d}-'+name+'.stdout')).write_bytes(p.stdout)
+    (out/(f'{len(rows_log):02d}-'+name+'.stderr')).write_bytes(p.stderr)
+    rows_log.append(name)
     assert (p.returncode == 0) == (expect == 0), (name, p.returncode, p.stderr[-1500:])
     return {'argv':[str(bins/name), *map(str,args)], 'exit':p.returncode, 'wall_s':time.monotonic()-start}
 vk, proof, public = (out/x for x in ['vk.bin','proof.bin','public.json'])
@@ -51,7 +53,7 @@ receipt={'label':label,'source':subprocess.check_output(['git','rev-parse','HEAD
          'hardware':{'machine':platform.machine(),'cpuinfo':next(x.split(':',1)[1].strip() for x in pathlib.Path('/proc/cpuinfo').read_text().splitlines() if x.startswith('model name')),
                      'cpu_max':pathlib.Path('/sys/fs/cgroup/cpu.max').read_text().strip(),'memory_max':pathlib.Path('/sys/fs/cgroup/memory.max').read_text().strip()},
          'sha256':{'guest':sha(guest),'seed':sha(seed),'proof':sha(proof),'vk':sha(vk),**{x:sha(bins/x) for x in ['magnetar-prove','magnetar-verify','magnetar-preprocess']}},
-         'proof_bytes':len(b),'vk_bytes':vk.stat().st_size,'sections':sections,'shout_scs':scs,
+         'header_log_t':struct.unpack_from('<I',b,8)[0], 'manifest_security_bits':json.loads((root/'magnetar.json').read_text())['security_bits'], 'proof_bytes':len(b),'vk_bytes':vk.stat().st_size,'sections':sections,'shout_scs':scs,
          'shout_formula':'4 + sum(4 + 8 + 4*rounds + 32*(sum(coeffs)+finals))', 'commands':rows}
 (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-print(json.dumps({'proof_bytes':len(b),'shout_bytes':len(s),'controls':'HONEST_ACCEPT_MODIFIED_REJECT','label':label}))
+print(json.dumps({'header_log_t':struct.unpack_from('<I',b,8)[0], 'manifest_security_bits':json.loads((root/'magnetar.json').read_text())['security_bits'], 'proof_bytes':len(b),'shout_bytes':len(s),'controls':'HONEST_ACCEPT_MODIFIED_REJECT','label':label}))
