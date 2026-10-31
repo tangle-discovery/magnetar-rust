@@ -79,7 +79,7 @@ def pack(root,archive,repo):
             continue
         if rel.parts[0]=='boundaries' and f.suffix=='.bin':
             continue
-        if f.name in ['rustup-init.sh'] or f.name.startswith('packet-'):
+        if f.name in ['rustup-init.sh','push.log'] or f.name.startswith('packet-'):
             continue
         inputs['evidence/'+str(rel)]=f
     summary=json.loads((root/'battery/summary.json').read_text())
