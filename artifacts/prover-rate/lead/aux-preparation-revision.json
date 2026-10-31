@@ -1,0 +1,17 @@
+{
+  "kind": "process",
+  "reason": "Owning memory source9c3e9a51 still lacks proposed extraction; direct private bit preparation in C3 avoids that cross-team source dependency while preserving scalar ownership and all committed values.",
+  "existing_primitive_APIs_unchanged": true,
+  "new_spawns": 0,
+  "owner": "existing C3 worker s0:s3",
+  "requested_private_API": "prepare_twist_aux(trace,params)->Result<Vec<(u32,BitTab)>,String>",
+  "inputs": "Only public trace address/increment words, dimensions, and existing auxiliary code constants. No transcript, challenges or claims.",
+  "required_validation": [
+    "Exact code order and bit-semantic parity including scan124/125/150 and increment bit63",
+    "Fresh offline build; no stale CLI credit",
+    "C3 tests/selfcheck/honest native ABI/prefix195case sweep/broken adjacent cycle checks"
+  ],
+  "native_handoff_script": "artifacts/prover-rate/lead/run-early-c3-native.sh",
+  "root_memory_source_untouched": true,
+  "implementation_status": "steer delivered; implementation not yet observed; fresh compile/pass pending"
+}

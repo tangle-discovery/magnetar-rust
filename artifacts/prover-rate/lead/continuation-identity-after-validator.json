@@ -1,0 +1,194 @@
+{
+  "kind": "evidence",
+  "parent_request": "b956ed8e-565e-459d-9255-7eb57feffcbc",
+  "runtime_observation": {
+    "s0:s3": {
+      "status": "running",
+      "runtime": "driver",
+      "events": "unavailable/not-captured"
+    },
+    "s0:s4": {
+      "status": "running",
+      "runtime": "driver",
+      "events": "unavailable/not-captured"
+    },
+    "s0:s5": {
+      "status": "running",
+      "runtime": "driver",
+      "events": "unavailable/not-captured"
+    }
+  },
+  "native_worker_self_reports": {
+    "s0:s3": {
+      "sandbox_branch_suffix": "sandbox-5fd2e91eeaea",
+      "hostname": "edbd93e946c7",
+      "knowledge_page": "work/prover-rate/algebra-repair.md"
+    },
+    "s0:s4": {
+      "sandbox_branch_suffix": "sandbox-eac4f591968b",
+      "knowledge_page": "work/prover-rate/pcs-repaircheckin.md"
+    },
+    "s0:s5": {
+      "sandbox_branch_suffix": "sandbox-34bbe5cbbc35",
+      "native_session": "retained-session-1b2ac2e4111deb8e3a7f412a45cf83a56ed41557367fd6035afc520801094533",
+      "provider_session": "01a192a9-9e8f-7a60-b04e-c55035ba78c2",
+      "knowledge_page": "work/prover-rate/early-commitment-validation.md"
+    }
+  },
+  "declared_profiles": {
+    "algebra": {
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "relative_skill_paths": [
+        "skills/research-director/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/be-ambitious/SKILL.md"
+      ],
+      "resource_file_paths": [
+        "inputs/claims.json",
+        "inputs/commission.md",
+        "inputs/previous.md",
+        "inputs/profile-examples/codex.json",
+        "inputs/repository.md",
+        "inputs/sources/gaps.json.md",
+        "inputs/sources/handoff.md",
+        "inputs/sources/magnetar-2026-2423.txt",
+        "inputs/sources/open-blockers.md",
+        "inputs/sources/provenance.json",
+        "inputs/sources/v6-battery.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/profile-authoring/references/acceptance-examples.md",
+        "skills/profile-authoring/references/execution-and-credentials.md",
+        "skills/profile-authoring/references/research-directors.md",
+        "skills/research-director/SKILL.md"
+      ]
+    },
+    "pcs": {
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "relative_skill_paths": [
+        "skills/research-director/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/be-ambitious/SKILL.md"
+      ],
+      "resource_file_paths": [
+        "inputs/claims.json",
+        "inputs/commission.md",
+        "inputs/previous.md",
+        "inputs/profile-examples/codex.json",
+        "inputs/repository.md",
+        "inputs/sources/gaps.json.md",
+        "inputs/sources/handoff.md",
+        "inputs/sources/magnetar-2026-2423.txt",
+        "inputs/sources/open-blockers.md",
+        "inputs/sources/provenance.json",
+        "inputs/sources/v6-battery.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/profile-authoring/references/acceptance-examples.md",
+        "skills/profile-authoring/references/execution-and-credentials.md",
+        "skills/profile-authoring/references/research-directors.md",
+        "skills/research-director/SKILL.md"
+      ]
+    },
+    "stage": {
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "relative_skill_paths": [
+        "skills/research-director/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/be-ambitious/SKILL.md"
+      ],
+      "resource_file_paths": [
+        "inputs/claims.json",
+        "inputs/commission.md",
+        "inputs/previous.md",
+        "inputs/profile-examples/codex.json",
+        "inputs/repository.md",
+        "inputs/sources/gaps.json.md",
+        "inputs/sources/handoff.md",
+        "inputs/sources/magnetar-2026-2423.txt",
+        "inputs/sources/open-blockers.md",
+        "inputs/sources/provenance.json",
+        "inputs/sources/v6-battery.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/profile-authoring/references/acceptance-examples.md",
+        "skills/profile-authoring/references/execution-and-credentials.md",
+        "skills/profile-authoring/references/research-directors.md",
+        "skills/research-director/SKILL.md"
+      ]
+    }
+  },
+  "materialization_receipt_environment_bindings": null,
+  "actual_model_credential_routing_independently_verified": false,
+  "confirmed_live_Tangle_box_count_for_resumed_roles": null,
+  "counting_rule": "Do not equate running-driver labels or native branch self-reports with authoritative live Tangle materializations. No replacement requested. All three live roles received the identity attestation request; later consumption/provider receipts pending.",
+  "updated_after_event66": {
+    "s0:s4": {
+      "status": "done",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": "gpt-6.1-sol",
+      "environment": "sandbox-eac4f591968b",
+      "authoredProfileDigest": "sha256:b9362c64c0ced9ae475452a8223e4fddc76da6e3745f1c74eb917edf144ec54a",
+      "effectiveProfileDigest": "sha256:ab3f369e7866960a55f57d780053020bd5d381b12ca45a487c387eedfd380f62",
+      "materializationReceiptDigest": "sha256:b5f3fa4b5d3b8faa8334ec0248dde03c6596f18d5bf81f15d908712a581845c6",
+      "live": false,
+      "output": null
+    },
+    "s0:s3": {
+      "status": "running per targeted observe",
+      "native_self_API_receipt": "artifacts/prover-rate/algebra/native-resume-identity.json",
+      "native_sandbox": "sandbox-5fd2e91eeaea",
+      "native_API_status_at_capture": "running",
+      "native_API_utc": "2026-10-31T16:09:08.402371+00:00",
+      "root_materialization_binding": "not yet available"
+    },
+    "s0:s5": {
+      "status": "running per latest Runtime wake",
+      "native_sandbox_self_report": "sandbox-34bbe5cbbc35",
+      "root_materialization_binding": "not yet available"
+    }
+  },
+  "active_roles_after_event66": 2,
+  "no_replacements_issued": true,
+  "updated_after_event72": {
+    "s0:s5": {
+      "status": "done",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "environment": "sandbox-34bbe5cbbc35",
+      "model": "gpt-6.1-sol",
+      "authoredProfileDigest": "sha256:4d7b0b4e33aa168e47ac878c54ceca1b20494df8a71820a2b88fdf4aaca69ded",
+      "effectiveProfileDigest": "sha256:b2db55faf4fff7ce5e11e07eda3e4f10fc4d8d15d01e8e9fa72a40ff179f524c",
+      "materializationReceiptDigest": "sha256:9f07d4be6b030625b7c3f7e0231119032be5a8ae61b201a4840102c880849fd2",
+      "live": false,
+      "output": null
+    }
+  },
+  "active_roles_after_event72": 1,
+  "remaining_active_role": "s0:s3"
+}
