@@ -1,0 +1,14 @@
+{
+  "worker": "c87d78e597ab94f0f55af14a34ef458a24205e2a",
+  "branch": "runs/magnetar-rust-sandbox-20261031f/sandbox-5fea80abe3ef",
+  "ancestry": {
+    "9a945f6": 0,
+    "b07ba242a873998b2c9e3c2599c28bcc703fa532": 0,
+    "29c53719b99cf22625d5af4fda90553597563531": 0
+  },
+  "crates_trees": {
+    "9a945f6": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003",
+    "52a6dcd": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003",
+    "HEAD": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003"
+  }
+}
