@@ -1,0 +1,1 @@
+{"exit_code": 0, "elapsed_s": 74.63372792799964, "cpu_user_s": 26.76125, "cpu_system_s": 2.861693, "cpu_s": 29.622943, "rss_kib_lifetime_peak": 1101320, "minor_faults": 908235, "major_faults": 0, "voluntary_switches": 4486, "involuntary_switches": 30949, "sampler_cpu_s": 1.299340501}

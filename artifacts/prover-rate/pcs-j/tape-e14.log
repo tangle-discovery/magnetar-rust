@@ -1,0 +1,4 @@
+PHASE build_vs wall_s=0.130392 cpu_s=0.113380 cpu_per_wall=0.870 rss_kib=13752 hwm_kib=15184
+PHASE build_tape_tables wall_s=0.022408 cpu_s=0.022209 cpu_per_wall=0.991 rss_kib=16668 hwm_kib=16668
+PHASE clone_tape_for_early_commit wall_s=0.000635 cpu_s=0.000636 cpu_per_wall=1.002 rss_kib=17436 hwm_kib=17436
+TAPE a_rom=6 log_t=14 log_l2=3 tables=13 copied_bytes=1310728 packed_live_plus_copy_bytes=2621456

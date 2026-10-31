@@ -1,0 +1,342 @@
+{
+  "crates/mpcs/src/mosaic.rs": [
+    {
+      "line": 1267,
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 1470,
+      "source": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1543,
+      "source": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1584,
+      "source": "let rho = transcript.challenge_field256(dom::MOSAIC);"
+    },
+    {
+      "line": 1724,
+      "source": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1818,
+      "source": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    }
+  ],
+  "crates/mpcs/src/ringswitch.rs": [
+    {
+      "line": 364,
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 463,
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 477,
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 894,
+      "source": "let ch = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 1242,
+      "source": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1335,
+      "source": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1370,
+      "source": "let ri = transcript.challenge_field256(dom::PCS);"
+    }
+  ],
+  "crates/mpcs/src/evalarg.rs": [
+    {
+      "line": 77,
+      "source": "tr.challenge_u32(dom::PCS, n32) as usize"
+    },
+    {
+      "line": 79,
+      "source": "tr.challenge_u64(dom::PCS, n as u64) as usize"
+    },
+    {
+      "line": 364,
+      "source": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 365,
+      "source": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 397,
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 436,
+      "source": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 437,
+      "source": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 470,
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 557,
+      "source": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 558,
+      "source": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 598,
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 632,
+      "source": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 633,
+      "source": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 663,
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1353,
+      "source": "assert_eq!(prover.challenge_field256(dom::PCS), verifier.challenge_field256(dom::PCS));"
+    },
+    {
+      "line": 1365,
+      "source": "while want.len() < s { want.insert(old.challenge_u32(dom::PCS, n as u32) as usize); }"
+    },
+    {
+      "line": 1367,
+      "source": "assert_eq!(old.challenge_field256(dom::PCS), current.challenge_field256(dom::PCS));"
+    }
+  ],
+  "crates/mhash/src/transcript.rs": [
+    {
+      "line": 16,
+      "source": "//! challenge_field(dom)"
+    },
+    {
+      "line": 19,
+      "source": "//! challenge_field256(dom)"
+    },
+    {
+      "line": 25,
+      "source": "//! challenge_u32(dom, n) try:"
+    },
+    {
+      "line": 29,
+      "source": "//! challenge_u64(dom, n) uses the separate b\"MAGNETAR-U64\" tag and the"
+    },
+    {
+      "line": 124,
+      "source": "pub fn challenge_field(&mut self, dom: u32) -> K {"
+    },
+    {
+      "line": 134,
+      "source": "/// (dom, state, counter), `challenge_field256(dom).lo` equals"
+    },
+    {
+      "line": 135,
+      "source": "/// `challenge_field(dom)` \u2014 one hash draw, two views; each call burns"
+    },
+    {
+      "line": 137,
+      "source": "pub fn challenge_field256(&mut self, dom: u32) -> F256 {"
+    },
+    {
+      "line": 146,
+      "source": "pub fn challenge_u32(&mut self, dom: u32, n: u32) -> u32 {"
+    },
+    {
+      "line": 161,
+      "source": "pub fn challenge_u64(&mut self, dom: u32, n: u64) -> u64 {"
+    },
+    {
+      "line": 208,
+      "source": "assert_eq!(tr.challenge_u64(dom::PCS, n), expected);"
+    },
+    {
+      "line": 213,
+      "source": "assert_eq!(Transcript::new(\"one\").challenge_u64(dom::PCS, 1), 0);"
+    },
+    {
+      "line": 224,
+      "source": "let c1 = Transcript::new(\"magnetar/test\").challenge_field(dom::PROOF_INIT);"
+    },
+    {
+      "line": 225,
+      "source": "let c2 = Transcript::new(\"magnetar/other\").challenge_field(dom::PROOF_INIT);"
+    },
+    {
+      "line": 265,
+      "source": "cf.push(t.challenge_field(dom::VSO));"
+    },
+    {
+      "line": 267,
+      "source": "cu.push(t.challenge_u32(dom::VSI, 7));"
+    },
+    {
+      "line": 281,
+      "source": "let a = t0.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 282,
+      "source": "let b = t1.challenge_field(dom::VSI);"
+    },
+    {
+      "line": 294,
+      "source": "assert_ne!(ta.challenge_field(dom::PCS), tb.challenge_field(dom::PCS));"
+    },
+    {
+      "line": 303,
+      "source": "t.challenge_field(dom::VSO)"
+    },
+    {
+      "line": 305,
+      "source": "let v = t.challenge_u32(dom::VSI, u32::MAX / 3 + 7);"
+    },
+    {
+      "line": 322,
+      "source": "let c0 = base.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 326,
+      "source": "assert_ne!(tu.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 330,
+      "source": "assert_ne!(tb.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 334,
+      "source": "assert_ne!(tf.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 338,
+      "source": "assert_ne!(ts.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 343,
+      "source": "assert_ne!(te.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 355,
+      "source": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 356,
+      "source": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 358,
+      "source": "let a = t1.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 361,
+      "source": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 364,
+      "source": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 365,
+      "source": "let b = t2.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 419,
+      "source": "assert_eq!(t.challenge_field(dom::PCS), want);"
+    },
+    {
+      "line": 438,
+      "source": "assert_eq!(t.challenge_u32(dom::PCS, n), expected);"
+    },
+    {
+      "line": 445,
+      "source": "let n = 1 + t.challenge_u32(dom::ROUTER, 1000); // 1..=1000"
+    },
+    {
+      "line": 446,
+      "source": "let v = t.challenge_u32(dom::ROUTER, n);"
+    },
+    {
+      "line": 449,
+      "source": "assert_eq!(t.challenge_u32(dom::ROUTER, 1), 0);"
+    },
+    {
+      "line": 470,
+      "source": "let c128 = t128.challenge_field(dom);"
+    },
+    {
+      "line": 471,
+      "source": "let c256 = t256.challenge_field256(dom);"
+    },
+    {
+      "line": 492,
+      "source": "let c128b = t128.challenge_field(dom);"
+    },
+    {
+      "line": 493,
+      "source": "let c256b = t256.challenge_field256(dom);"
+    },
+    {
+      "line": 513,
+      "source": "out.push(t.challenge_field256(dom::VSO));"
+    },
+    {
+      "line": 524,
+      "source": "t0.challenge_field256(dom::VSO),"
+    },
+    {
+      "line": 525,
+      "source": "t1.challenge_field256(dom::VSI)"
+    },
+    {
+      "line": 534,
+      "source": "let c = t.challenge_field256(dom::VSO);"
+    },
+    {
+      "line": 546,
+      "source": "let c0 = base.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 549,
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 552,
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 559,
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 583,
+      "source": "assert_eq!(t1.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "line": 584,
+      "source": "assert_eq!(t2.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "line": 592,
+      "source": "assert_ne!(t3.challenge_field256(dom::VSO), want_c);"
+    }
+  ]
+}

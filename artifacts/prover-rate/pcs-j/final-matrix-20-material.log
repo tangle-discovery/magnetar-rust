@@ -1,0 +1,8 @@
+PHASE oracle_mle wall_s=0.093692 cpu_s=0.071914 cpu_per_wall=0.768 rss_kib=19120 hwm_kib=84532
+PHASE commit wall_s=0.361989 cpu_s=0.638765 cpu_per_wall=1.765 rss_kib=160072 hwm_kib=180192
+MATRIX n=20 dims=[(14, 6), (11, 3)] streamed=false packed_bytes=16777216 encoded_values=8388608 encoded_bytes=134217728 row_bytes=1024 leaf_hashes=131072 node_hashes=131071 digest_tree_bytes=8388576 sha256_compression_blocks=2490366 queries=149 rate_log=3
+PHASE rows_extract wall_s=0.000379 cpu_s=0.000380 cpu_per_wall=1.004 rss_kib=160316 hwm_kib=180192
+PHASE evaluation_open wall_s=0.212659 cpu_s=0.190035 cpu_per_wall=0.894 rss_kib=70848 hwm_kib=180192
+PROOF bytes=339936 sha256=[72, fc, b6, f2, de, de, fc, d5, ad, 87, 9e, b1, 2b, 35, e1, 5d, 52, f0, 06, ff, bf, 02, 01, 6d, 3d, 76, 39, 41, 1d, 25, 9d, 51]
+PHASE evaluation_verify wall_s=0.004392 cpu_s=0.001395 cpu_per_wall=0.318 rss_kib=70848 hwm_kib=180192
+REJECT matrix commitment,value,point,row,path,round,terminal=7/7 honest=1/1 root=[9f, c9, f5, 2b, bd, 8b, 51, a9, f0, f2, b6, 63, bb, 2e, a3, 28, e2, b3, 69, 35, 59, d6, 96, 1d, 0f, c6, 6c, f8, 33, 44, 2b, fe]

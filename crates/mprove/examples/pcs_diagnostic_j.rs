@@ -80,13 +80,19 @@ fn batch(l: usize, cap: usize) {
     assert!(mosaic::verify_batch(&mut fresh(), &ml, &claims, &b.round_msgs, b.v_G).is_ok());
     let mut bad = b.round_msgs.clone(); bad[0][0] = bad[0][0] + F256::ONE;
     assert!(mosaic::verify_batch(&mut fresh(), &ml, &claims, &bad, b.v_G).is_err());
-    let mut trp=fresh(); let _=mosaic::verify_batch(&mut trp,&ml,&claims,&b.round_msgs,b.v_G).unwrap();
+    let prefix=|| { let mut tr=fresh(); mosaic::verify_batch(&mut tr,&ml,&claims,&b.round_msgs,b.v_G).unwrap(); tr };
+    let mut trp=prefix();
     let rs=phase("ring_switch", || ringswitch::prove_ringswitch_with_eval_packed(&mut trp,&g,&b.r_G,b.v_G));
-    let mut trv=fresh(); mosaic::verify_batch(&mut trv,&ml,&claims,&b.round_msgs,b.v_G).unwrap();
+    let mut trv=prefix();
     ringswitch::check_ringswitch(&mut trv,&b.r_G,b.v_G,&rs.0).unwrap();
     let mut badrs=rs.0.clone(); badrs.s[0]=badrs.s[0]+F256::ONE;
-    assert!(ringswitch::check_ringswitch(&mut fresh(),&b.r_G,b.v_G,&badrs).is_err());
+    assert!(ringswitch::check_ringswitch(&mut prefix(),&b.r_G,b.v_G,&badrs).is_err());
+    let mut badrs=rs.0.clone(); badrs.rounds[0][0]=badrs.rounds[0][0]+F256::ONE;
+    assert!(ringswitch::check_ringswitch(&mut prefix(),&b.r_G,b.v_G,&badrs).is_err());
+    let mut badrs=rs.0.clone(); badrs.final_value=badrs.final_value+F256::ONE;
+    assert!(ringswitch::check_ringswitch(&mut prefix(),&b.r_G,b.v_G,&badrs).is_err());
     println!("REJECT batch_round,ring_s=2/2 honest=2/2");
+    println!("REJECT ring_round,ring_terminal=2/2 with_exact_honest_prefix");
 }
 fn geometry(a: u32, lt: u32, ll: u32) {
     let lay=marith::layout::Layout::new(a,30,lt);

@@ -1,0 +1,33 @@
+{
+  "utc": "2026-10-31T22:52:16Z",
+  "hostname": "51ba186cb34b",
+  "boot_id": "29f27915-9573-4720-993f-3882ec4ef604",
+  "uname": [
+    "Linux",
+    "51ba186cb34b",
+    "6.8.0-147-generic",
+    "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "baseline": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "diff": "",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.398\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.79\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "files": {
+    "target/release/examples/pcs_diagnostic_j": "7678c6c50c1f3ac181f20a5197981146b1dcb0d9c21c2e10a8b7c77cf407299d",
+    "target/release/magnetar-prove": "834e0b150e1af2895989bcf11939445c8bb21b359c759c492bd0966cadb2bd24",
+    "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "crates/mprove/examples/pcs_diagnostic_j.rs": "d2014e4da3221bb912078d9270b3c9db575a3f175f1487ec8da2ae49fe387f26",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "unsafe_baseline": true,
+  "final_diagnostic_source": "49c21972adb7a3d799bc4fda361a39f91f042e16",
+  "final_diagnostic_binary_sha256": "9b65f62a1291037d448135d4c286076e770d9ba491271793544cf69f3918450b",
+  "final_diagnostic_example_sha256": "b4f5a21dd0f77d7462b0ae741a3443fc1e0148c7503f6da544a17ae49b7309ec",
+  "note": "First native matrix and pipeline observations preceded final tape/proposal-only additions to isolated example. Product source and product binary unchanged. Exact core diff vs9d14b0f is empty.",
+  "core_diff": ""
+}

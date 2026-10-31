@@ -1,0 +1,170 @@
+[
+  {
+    "stage": "build_vs",
+    "wall_s": 0.4255207080004766,
+    "cpu_s": 0.13,
+    "cpu_per_wall": 0.30550804592065683,
+    "rss_kib_end": 19884,
+    "hwm_kib_cumulative": 22180
+  },
+  {
+    "stage": "pcs:build_g",
+    "wall_s": 1.2337972669993178,
+    "cpu_s": 0.20999999999999996,
+    "cpu_per_wall": 0.1702062450752017,
+    "rss_kib_end": 45628,
+    "hwm_kib_cumulative": 53348
+  },
+  {
+    "stage": "pcs:pack",
+    "wall_s": 0.01816281399987929,
+    "cpu_s": 0.0,
+    "cpu_per_wall": 0.0,
+    "rss_kib_end": 46156,
+    "hwm_kib_cumulative": 53348
+  },
+  {
+    "stage": "pcs:commit",
+    "wall_s": 1.35444778999954,
+    "cpu_s": 0.61,
+    "cpu_per_wall": 0.4503680426103447,
+    "rss_kib_end": 185444,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "prepare_pcs",
+    "wall_s": 0.0074086109998461325,
+    "cpu_s": 0.010000000000000009,
+    "cpu_per_wall": 1.3497806809141006,
+    "rss_kib_end": 185444,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "prove_vs",
+    "wall_s": 14.557024584000828,
+    "cpu_s": 9.51,
+    "cpu_per_wall": 0.6532928446416271,
+    "rss_kib_end": 186768,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "twist_regs",
+    "wall_s": 2.462194513000213,
+    "cpu_s": 0.5299999999999994,
+    "cpu_per_wall": 0.2152551300076565,
+    "rss_kib_end": 186980,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "twist_ram",
+    "wall_s": 4.6337427429989475,
+    "cpu_s": 1.1799999999999997,
+    "cpu_per_wall": 0.2546537573288556,
+    "rss_kib_end": 187052,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "tape",
+    "wall_s": 6.955885391000265,
+    "cpu_s": 2.950000000000001,
+    "cpu_per_wall": 0.42410129468446967,
+    "rss_kib_end": 186268,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "scan",
+    "wall_s": 0.38450545399973635,
+    "cpu_s": 0.25,
+    "cpu_per_wall": 0.6501858358559757,
+    "rss_kib_end": 186280,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "state",
+    "wall_s": 0.06065491800109157,
+    "cpu_s": 0.03999999999999915,
+    "cpu_per_wall": 0.6594683715387973,
+    "rss_kib_end": 187460,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "shift",
+    "wall_s": 0.7388818669987813,
+    "cpu_s": 0.39000000000000057,
+    "cpu_per_wall": 0.5278245649526053,
+    "rss_kib_end": 187796,
+    "hwm_kib_cumulative": 205684
+  },
+  {
+    "stage": "store",
+    "wall_s": 1.3100715040000068,
+    "cpu_s": 0.3999999999999986,
+    "cpu_per_wall": 0.30532684573222846,
+    "rss_kib_end": 188260,
+    "hwm_kib_cumulative": 255224
+  },
+  {
+    "stage": "shout",
+    "wall_s": 5.1722572180005955,
+    "cpu_s": 2.9299999999999997,
+    "cpu_per_wall": 0.566483814803903,
+    "rss_kib_end": 188736,
+    "hwm_kib_cumulative": 274408
+  },
+  {
+    "stage": "assemble",
+    "wall_s": 0.014019697000549058,
+    "cpu_s": 0.010000000000001563,
+    "cpu_per_wall": 0.7132821771832821,
+    "rss_kib_end": 188896,
+    "hwm_kib_cumulative": 274408
+  },
+  {
+    "stage": "pcs:batch",
+    "wall_s": 32.523723278000034,
+    "cpu_s": 9.620000000000001,
+    "cpu_per_wall": 0.29578409328390887,
+    "rss_kib_end": 179224,
+    "hwm_kib_cumulative": 1101320
+  },
+  {
+    "stage": "pcs:ringswitch",
+    "wall_s": 1.0630606720005744,
+    "cpu_s": 0.5499999999999972,
+    "cpu_per_wall": 0.517374045043875,
+    "rss_kib_end": 179436,
+    "hwm_kib_cumulative": 1101320
+  },
+  {
+    "stage": "pcs",
+    "wall_s": 0.8330243239997799,
+    "cpu_s": 0.20000000000000284,
+    "cpu_per_wall": 0.2400890277005353,
+    "rss_kib_end": 24160,
+    "hwm_kib_cumulative": 1101320
+  },
+  {
+    "stage": "rom_open",
+    "wall_s": 0.24915636900004756,
+    "cpu_s": 0.03999999999999915,
+    "cpu_per_wall": 0.16054175199507548,
+    "rss_kib_end": 41448,
+    "hwm_kib_cumulative": 1101320
+  },
+  {
+    "stage": "ram0_open",
+    "wall_s": 0.14593340999999782,
+    "cpu_s": 0.019999999999999574,
+    "cpu_per_wall": 0.1370488087683271,
+    "rss_kib_end": 41816,
+    "hwm_kib_cumulative": 1101320
+  },
+  {
+    "stage": "serialize",
+    "wall_s": 0.000395827999454923,
+    "cpu_s": 0.0,
+    "cpu_per_wall": 0.0,
+    "rss_kib_end": 41816,
+    "hwm_kib_cumulative": 1101320
+  }
+]

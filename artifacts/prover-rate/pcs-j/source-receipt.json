@@ -1,0 +1,18 @@
+{
+  "mounted_sha256": {
+    "/home/agent/inputs/commission.md": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/repository.md": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4",
+    "/home/agent/inputs/director-plan.md": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "/home/agent/skills/research-director/SKILL.md": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  },
+  "git_source": "330e04a179b373a1e029cb2bc69ef9acc68c3c1d",
+  "base": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "core_diff": "",
+  "cpu_stat": "usage_usec 431766968\nuser_usec 388307119\nsystem_usec 43459849\ncore_sched.force_idle_usec 0\nnr_periods 3047\nnr_throttled 2\nthrottled_usec 26100\nnr_bursts 0\nburst_usec 0\n",
+  "cpu_pressure": "some avg10=85.24 avg60=81.16 avg300=39.62 total=241585561\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+}
