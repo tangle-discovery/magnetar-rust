@@ -22,6 +22,11 @@ const DOM: u32 = 0x100;
 /// two stream steps (lo then hi).
 struct Ts(u128);
 impl ChallengeSource for Ts {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        // Fixed-challenge algebra oracle, deliberately not a Fiat-Shamir source.
+        let _ = (dom, bytes);
+    }
+
     fn challenge_field(&mut self, _dom: u32) -> K {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 7;
@@ -62,8 +67,16 @@ fn prove_once(
     let mut ts = Ts(seed);
     let mut rps = Vec::with_capacity(rounds);
     let t0 = Instant::now();
-    for _ in 0..rounds {
+    for round in 0..rounds {
         rps.push(b.round_polynomial());
+        msumcheck::absorb_round(
+            &mut ts,
+            DOM,
+            rounds,
+            round,
+            DEG as usize,
+            rps.last().unwrap(),
+        );
         let r = ts.challenge_field256(DOM);
         b.bind(r);
     }
