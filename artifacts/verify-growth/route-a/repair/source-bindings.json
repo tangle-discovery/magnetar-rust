@@ -1,0 +1,159 @@
+{
+  "crates/msumcheck/src/lib.rs": {
+    "sha256": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "locations": {
+      "pub trait ChallengeSource": [
+        31
+      ],
+      "pub fn absorb_frame": [
+        59
+      ],
+      "pub fn absorb_round": [
+        86
+      ],
+      "pub fn round_with": [
+        482
+      ],
+      "pub fn verify_sum": [
+        509
+      ],
+      "pub fn prove(": [
+        572
+      ],
+      "pub fn verify(": [
+        593
+      ],
+      "pub fn verify_sched": [
+        616
+      ]
+    }
+  },
+  "crates/msumcheck/src/compact.rs": {
+    "sha256": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "locations": {
+      "pub fn prove_compact(": [
+        1196
+      ],
+      "pub fn prove_compact_hinted(": [
+        1220
+      ],
+      "crate::absorb_round": [
+        1660
+      ]
+    }
+  },
+  "crates/mspartan/src/lib.rs": {
+    "sha256": "49698f76a0a4a7ae37fd20d8d9009162d1dc5a89d3b81306a4b0d3f7b56b008b",
+    "locations": {
+      "pub trait ChallengeSource": [
+        51
+      ],
+      "impl ChallengeSource for mhash::Transcript": [
+        59
+      ],
+      "msumcheck::ChallengeSource for ScBridge": [
+        195
+      ],
+      "self.inner.absorb_bytes": [
+        197
+      ]
+    }
+  },
+  "crates/mspartan/src/r1cs.rs": {
+    "sha256": "1d581064248c3060e6f26d383b0a3c6b5e0ae8321666143d5d66656798d92f9c",
+    "locations": {
+      "msumcheck::absorb_round": [
+        194,
+        240
+      ],
+      "spartan-outer-terminal-v1": [
+        224,
+        301
+      ],
+      "spartan-inner-terminal-v1": [
+        257,
+        327
+      ],
+      "challenge_field256": [
+        174,
+        202,
+        229,
+        248,
+        285,
+        306,
+        360,
+        361
+      ]
+    }
+  },
+  "crates/mspartan/src/simd.rs": {
+    "sha256": "d99689974c29fb0865d1939244c435b8099451acc14db7026dd5ed731272a495",
+    "locations": {
+      "msumcheck::absorb_round": [
+        247,
+        291
+      ],
+      "spartan-outer-terminal-v1": [
+        274,
+        353
+      ],
+      "spartan-inner-terminal-v1": [
+        309,
+        383
+      ],
+      "challenge_field256": [
+        231,
+        255,
+        279,
+        299,
+        337,
+        358,
+        417,
+        418
+      ]
+    }
+  },
+  "crates/mspartan/src/virtual.rs": {
+    "sha256": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "locations": {
+      "fn absorb_outer_pair": [
+        124
+      ],
+      "fn absorb_outer_terminal": [
+        144
+      ],
+      "fn absorb_inner_terminal": [
+        161
+      ],
+      "absorb_outer_pair(ts": [
+        292,
+        518
+      ],
+      "absorb_outer_terminal(ts": [
+        314,
+        543
+      ],
+      "absorb_inner_terminal(ts": [
+        463,
+        618
+      ],
+      "challenge_field256": [
+        235,
+        238,
+        295,
+        301,
+        302,
+        319,
+        416,
+        503,
+        506,
+        520,
+        525,
+        526,
+        548,
+        791,
+        792
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "kind": "evidence",
-  "utc": "2026-10-31T16:43:07.323191+00:00",
+  "utc": "2026-10-31T16:50:52.047112+00:00",
   "allocated_sandbox": "sandbox-633ab6e876fa (runtime-declared identity)",
   "container_hostname": "d020da5be0f3",
   "uname": [
@@ -38,7 +38,7 @@
       "--json"
     ],
     "rc": 0,
-    "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"39 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"12\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-7\"\n      },{\n         \"field\": \"Off-line CPU(s) list:\",\n         \"data\": \"8-11\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"GenuineIntel\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"158\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"10\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"86%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"4600.0000\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"800.0000\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"6399.96\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"VT-x\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"1.5 MiB (6 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"12 MiB (1 instance)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-11\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"KVM: Mitigation: VMX disabled\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Mitigation; PTI\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Mitigation; IBRS\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Mitigation; TSX disabled\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Mitigation; IBPB before exit to userspace\"\n      }\n   ]\n}\n",
+    "stdout": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"39 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"12\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-7\"\n      },{\n         \"field\": \"Off-line CPU(s) list:\",\n         \"data\": \"8-11\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"GenuineIntel\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"158\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"6\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"10\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"85%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"4600.0000\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"800.0000\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"6399.96\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"VT-x\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"192 KiB (6 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"1.5 MiB (6 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"12 MiB (1 instance)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-11\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"KVM: Mitigation: VMX disabled\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Mitigation; PTI\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Mitigation; Clear CPU buffers; SMT vulnerable\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Mitigation; IBRS\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Mitigation; Microcode\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Mitigation; TSX disabled\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Mitigation; IBPB before exit to userspace\"\n      }\n   ]\n}\n",
     "stderr": ""
   },
   "compiler": {
@@ -109,7 +109,7 @@
   "served_model_verification": "Launch argv may show gpt-6.1-sol/xhigh; backend served model and subscription receipt/billing unverified.",
   "cgroup": {
     "cpu.max": "800000 100000\n",
-    "cpu.stat": "usage_usec 456358744\nuser_usec 374370186\nsystem_usec 81988557\ncore_sched.force_idle_usec 0\nnr_periods 12811\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.stat": "usage_usec 777620922\nuser_usec 665475874\nsystem_usec 112145047\ncore_sched.force_idle_usec 0\nnr_periods 16672\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
     "memory.max": "17179869184\n",
     "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
     "cpuset.cpus.effective": "0-11\n",
@@ -631,6 +631,14 @@
     }
   },
   "artifacts": {
+    ".gitignore": {
+      "bytes": 52,
+      "sha256": "b8ae0dd1c4aa0bb497f34ae19bf12efb3f530d7ea413e9ab8338d3d7ae402dac"
+    },
+    "audit-commands.json": {
+      "bytes": 1387,
+      "sha256": "f24249f672e9d4fd2f860515093d1c4bb66ac67269767beb841e4b1e0d2909de"
+    },
     "build_independent.sh": {
       "bytes": 723,
       "sha256": "fed00b16e8a234c1262372d04078e70df8d96e09968f4029a615ed5c71f67a0b"
@@ -639,9 +647,13 @@
       "bytes": 351,
       "sha256": "cdaf361bc1cf0259355dc2b7928b7d06da982fa9c5aa22541313579cc2301b9a"
     },
+    "final-core.log": {
+      "bytes": 1547,
+      "sha256": "e8ae958b26059a493dc5c49c623db1f4a6ac1b97e14c2c6d11610ab2c2c03b55"
+    },
     "focused-tests.log": {
-      "bytes": 6884,
-      "sha256": "1cb799bd4d4b1fdf2d8a608c58bc7b8cf04d7d01eb2f9fef6a34f11469fb4fb7"
+      "bytes": 12856,
+      "sha256": "3dca79a030aa69fe4a57021f240ff43586bd6248b40e183a5213739f91bc00df"
     },
     "independent-bin": {
       "bytes": 6101704,
@@ -649,7 +661,7 @@
     },
     "independent-build.log": {
       "bytes": 15159,
-      "sha256": "49ac3e54abd7b435c424868ed3e7ceb7c2b0fcc7d82f16853e257bd5d3d89872"
+      "sha256": "0711ee137a16fc751d6b27f3fab736a92e5ff2a74a43e3608ebd52b25a5b3de5"
     },
     "independent.log": {
       "bytes": 1217,
@@ -659,13 +671,21 @@
       "bytes": 19072,
       "sha256": "018400dbe3c51748922e736d14bde7e43c632cccf104f48cea73307638455f92"
     },
+    "knowledge-replay-initial-failure.log": {
+      "bytes": 5877,
+      "sha256": "c4677842ae9ee08b482adff72897a1649396e79f33b5bedbeb03b608d99150ee"
+    },
+    "knowledge-replay.log": {
+      "bytes": 1588,
+      "sha256": "6199c82018d259efdac886939a4d1cdd36b3cfc253b1ad18523c35b900ee0121"
+    },
     "ledger_snapshot.rs": {
       "bytes": 3820,
       "sha256": "1abbe6e165d36a6474efcb2a7637a33ceecdb739310cc9db20789f00f9d72acd"
     },
     "metadata.py": {
-      "bytes": 3888,
-      "sha256": "228ad7eb3a31a20de7e619ccbac55cef2320241f075e073f5fbc567f3bed7683"
+      "bytes": 4030,
+      "sha256": "67ec00307b6016201bcf8f3d373d0d963fb4a9ef6ef2af46757d94da859c3c4f"
     },
     "oracle.json": {
       "bytes": 3685,
@@ -711,17 +731,41 @@
       "bytes": 40554,
       "sha256": "9606c9b816d86d7d9ed20525787f675702859fc2e10365e85d01b873ac31f426"
     },
+    "rehydrate_repair.py": {
+      "bytes": 1656,
+      "sha256": "f2df72a69ca363422833945aec1960fef299854de5154eb7321352dc49dbe400"
+    },
+    "replay-comparison.json": {
+      "bytes": 7115,
+      "sha256": "1080828e67d24d4ccc9e64ceb413e127c1899ce760c8cfcab81e4dd991cf59e6"
+    },
+    "rerun.sh": {
+      "bytes": 2122,
+      "sha256": "70750824e316c1a4fe8b8496ead2617522d7d3e7f7c287371f6b1e964fc6db31"
+    },
     "run/base-adaptive-0.bin": {
       "bytes": 576,
       "sha256": "56a2397af9d20ba0e5bc2d5a230111b3087f2fc13ef948bd2e689fa94fed9e29"
+    },
+    "run/base-adaptive-0.bin.b64": {
+      "bytes": 779,
+      "sha256": "96fab93e3cbd199e2a13494222f4281396f2e38f9357ecaefe5c88468ddbae5f"
     },
     "run/base-adaptive-1.bin": {
       "bytes": 576,
       "sha256": "1b653aa4bbafb1d41eec49fcbedf152cc1de716f8a1d2e551ae9c60a2bc086ac"
     },
+    "run/base-adaptive-1.bin.b64": {
+      "bytes": 779,
+      "sha256": "cbe902031a2ac9586a6317445d928cdf89f949c40eca0448a833abfd27f42443"
+    },
     "run/base-honest.bin": {
       "bytes": 576,
       "sha256": "a92f8835daf6b04dde19732ceaa21f3c4ae26ebc66f358abd1d1bdd869bdad13"
+    },
+    "run/base-honest.bin.b64": {
+      "bytes": 779,
+      "sha256": "e1f0e7e7a7593e7782848006d1f0556756516d33010f5fb1ee2b1695c9678b7b"
     },
     "run/base.trace": {
       "bytes": 4221,
@@ -730,6 +774,10 @@
     "run/cm-g.bin": {
       "bytes": 32,
       "sha256": "4b80290f1d4d74e661a0ea719372cba50562116c980eda7f250ae4115017c641"
+    },
+    "run/cm-g.bin.b64": {
+      "bytes": 45,
+      "sha256": "0fe7fa8a95a0de5a2ba8df3f7664fd78fc94373edd6044ba55c6a07f83a77ec5"
     },
     "run/compact-scheduled.trace": {
       "bytes": 1820,
@@ -747,6 +795,10 @@
       "bytes": 32,
       "sha256": "377e15efdc9e493f8e1b6ab832acc34ae8f50a4b56e8d0e17bc71cf884848104"
     },
+    "run/input.bin.b64": {
+      "bytes": 45,
+      "sha256": "8df4f3c750f1b07b4d41c5ab1053f6414657da305fec1b0344e486773e21ec15"
+    },
     "run/prefix.trace": {
       "bytes": 3308,
       "sha256": "3d153191d1514f246b97b13c37af3c351afca2092e6e1ca45af7c7d4d8c1024e"
@@ -754,6 +806,10 @@
     "run/public-output.bin": {
       "bytes": 8,
       "sha256": "e59343638fceb3763d4728d4052cf978384d9e5edc19e9170cd7b28d7dd81fa8"
+    },
+    "run/public-output.bin.b64": {
+      "bytes": 13,
+      "sha256": "fdbbc5362106c341e7d524679a985cccf46f3936873f58caa511b77e4b652e28"
     },
     "run/simd-0.trace": {
       "bytes": 4221,
@@ -771,9 +827,17 @@
       "bytes": 352,
       "sha256": "a4ae9f2a7246d8a7f585f90ff918031ae12755579dfca8d3d41e9993eedc0187"
     },
+    "run/unsat-old-forgery.bin.b64": {
+      "bytes": 479,
+      "sha256": "8cf83a8f223a95cfd86ba3dae0af09e62c589aa6302cb254ed91bc3134e0f614"
+    },
     "run/unsat-repaired-attempt.bin": {
       "bytes": 352,
       "sha256": "621337c887e003e72fb689c6f3cb6e8b1c6e5908cd039b4735b468cd45ef1cd5"
+    },
+    "run/unsat-repaired-attempt.bin.b64": {
+      "bytes": 479,
+      "sha256": "8ed1496f52d306c72f6e72869ace365cbb6237746c9003a8efa7e7ba4b1c1d10"
     },
     "run/virtual-0-false.trace": {
       "bytes": 7482,
@@ -803,17 +867,33 @@
       "bytes": 155,
       "sha256": "ab4b365892fd3edd35e48d4c72fe4eace3cb7dc83c2375d4e7c5a08e8c4a764f"
     },
+    "run/vk.bin.b64": {
+      "bytes": 211,
+      "sha256": "c07c259b5208fe44c5853a744b4b3bbd7815e5b7aba881cacbc9199491b89acf"
+    },
     "selfcheck.log": {
       "bytes": 506,
       "sha256": "e76c227270231c93416a660b64d3349c8ac0b0a55ebd3b2043c1bb7a22d641ce"
     },
+    "skill-application.log": {
+      "bytes": 52,
+      "sha256": "2b09d37ffe2aa329a921e02276f873ad544f8192617666effc5601d61864e956"
+    },
+    "source-bindings.json": {
+      "bytes": 3030,
+      "sha256": "0ec40fcdf51902395d89e1a8349bb12327f63b7e52c397f24725b82397f51371"
+    },
     "table.txt": {
       "bytes": 281,
-      "sha256": "12a40ec0a360913f49a0aff37e942e80248c400d28116d38e10e490380d50235"
+      "sha256": "f7a3320097fe8012e48dc4c3e912d9e9cf06b7a8543a79f5f3003ee49acfe22b"
     },
     "vm/adaptive.bin": {
       "bytes": 8356,
       "sha256": "2cc473aa5bf7a2713fbcbe7f904f384b7215aec06984e57fd539ba484c09f54f"
+    },
+    "vm/adaptive.bin.b64": {
+      "bytes": 11291,
+      "sha256": "88020ad5b4e3095b4cf7ce4c7a08066e8656a91fd688416efa65bea49aa5454a"
     },
     "vm/challenge.txt": {
       "bytes": 64,
@@ -823,25 +903,49 @@
       "bytes": 32,
       "sha256": "4b80290f1d4d74e661a0ea719372cba50562116c980eda7f250ae4115017c641"
     },
+    "vm/cm-g.bin.b64": {
+      "bytes": 45,
+      "sha256": "0fe7fa8a95a0de5a2ba8df3f7664fd78fc94373edd6044ba55c6a07f83a77ec5"
+    },
     "vm/header.bin": {
       "bytes": 8,
       "sha256": "a656e0c5ac6e339886bdb13e64399fd3249ee1dfae3552a0794a0c873d0f9e1d"
+    },
+    "vm/header.bin.b64": {
+      "bytes": 13,
+      "sha256": "809b6eb0aea8ff1fbe413d84cf9c5c486b0fb105456fa249553d47c97235a719"
     },
     "vm/honest.bin": {
       "bytes": 8356,
       "sha256": "bff9735727c62b5c2eb168ba15f6ebaa725c9182c71f7c8d648bfc1aacfbb24f"
     },
+    "vm/honest.bin.b64": {
+      "bytes": 11291,
+      "sha256": "c39f6c05fe15961f4b6d68b6b2a7ad51fffd008300ddbd375f182efdae42b754"
+    },
     "vm/input.bin": {
       "bytes": 32,
       "sha256": "fe337eb6722ea0be7d1902e51f43d401251f1867c6fd40fa60c319ab9ec6f242"
+    },
+    "vm/input.bin.b64": {
+      "bytes": 45,
+      "sha256": "1e0ad197078d630a38d6f87c14f09132af332fe8ef8482c87b5d5d1ae59b8ead"
     },
     "vm/output.bin": {
       "bytes": 8,
       "sha256": "c0d151d5b2f86b739c1e1b1c072785c8791fd4c51d6a93ed5d4cc4e525c3b1c8"
     },
+    "vm/output.bin.b64": {
+      "bytes": 13,
+      "sha256": "4bab1dec872614ffe3e4d535a03545fe89a0eb55c33ce72f3d5b4071c4d0a3cd"
+    },
     "vm/vk.bin": {
       "bytes": 155,
       "sha256": "eca93fc115c6983286e6d477e4ebca337ad94fd917d640efc59406b80500caa7"
+    },
+    "vm/vk.bin.b64": {
+      "bytes": 211,
+      "sha256": "fb3b5e150713e6f680c3d6ddcef8871c7cd21cb707257ed72b8b83f700124525"
     },
     "vm-adaptive.stderr": {
       "bytes": 72,
@@ -856,8 +960,8 @@
       "sha256": "e8eeae89db3b19ad67ee25b63ae68245b109359b0287147a971bdc0ea803f5a6"
     },
     "vm-commands.json": {
-      "bytes": 7678,
-      "sha256": "72298aef9463e597a695059abc7d4bc5e5870e71c2743e4ec7eb716ed023c2b3"
+      "bytes": 7685,
+      "sha256": "50d5f480fe160f556228a8518e32af972dd3b4f428e0e7b6857d272ad8224015"
     },
     "vm-cross-program.stderr": {
       "bytes": 72,
@@ -929,7 +1033,7 @@
     },
     "vm-honest-0.stdout": {
       "bytes": 40,
-      "sha256": "d86ed19ee8190cbc2f427e89aa7545cb62625a5854a1033af2a7163451d730d0"
+      "sha256": "e3b501fc638dfdc8c7a10745893c55771aff4da40a5ad019cd0ceb56616cca77"
     },
     "vm-honest-1.stderr": {
       "bytes": 35,
@@ -937,7 +1041,7 @@
     },
     "vm-honest-1.stdout": {
       "bytes": 40,
-      "sha256": "ea5e92bc7bcba0b88a735a6008d2433da10fdc0eccb5d5326dbe1fa0d3ce67c6"
+      "sha256": "53a19d1211bc603d824f32b69fc8d9264f79ede9e5b844810be7ef1eeb56b8e2"
     },
     "vm-honest-2.stderr": {
       "bytes": 35,
@@ -945,7 +1049,7 @@
     },
     "vm-honest-2.stdout": {
       "bytes": 40,
-      "sha256": "76ee710b0244e1626904917e6d5c6cec38149d299ddcf8536fdc66fbfd198875"
+      "sha256": "896ea334a8aa1e0b3f3d5c58a2ded26e630f0e7349e5bd4cd0439618a4287fea"
     },
     "vm-prove.log": {
       "bytes": 137,
@@ -960,8 +1064,8 @@
       "sha256": "e3a98cb5dc548b30ce16c67d7c3dd53de74bf55408bde216bc94f768056f0a52"
     },
     "vm-summary.json": {
-      "bytes": 3354,
-      "sha256": "e0f6216dc9835856c4427cc12821ff1743119621c49268502d4603591f086af9"
+      "bytes": 4297,
+      "sha256": "7e0116dd07b073a45104aaed585c4d6f0e680104d7fcb8dfbc0c1a58c2fcf256"
     },
     "vm-warm.stderr": {
       "bytes": 35,
@@ -969,7 +1073,7 @@
     },
     "vm-warm.stdout": {
       "bytes": 214,
-      "sha256": "04d7827cebc5269ff6318c40503f51936ab824c1fada9d55c0ed241a394cd81b"
+      "sha256": "ae6aaf2f704283c4fed57f8f73f39687198d176e8a9d36204e15321f3c2c5a8c"
     },
     "vm-wrong-input.stderr": {
       "bytes": 72,

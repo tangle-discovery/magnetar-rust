@@ -1,0 +1,53 @@
+{
+  "source_fetch": [
+    "git",
+    "-C",
+    "repo",
+    "fetch",
+    "origin",
+    "+refs/disco/magnetar-rust-sandbox-20261031f/*:refs/disco/magnetar-rust-sandbox-20261031f/*"
+  ],
+  "test_worktree": [
+    "git",
+    "-C",
+    "repo",
+    "worktree",
+    "add",
+    "--detach",
+    ".route-a-repair",
+    "3f5e98cde2fa3ebee842fc743e9dcc1bb3e0218d"
+  ],
+  "independent_core": [
+    "bash",
+    "artifacts/verify-growth/route-a/repair/rerun.sh",
+    "--core"
+  ],
+  "package_test": [
+    "cargo",
+    "test",
+    "-p",
+    "msumcheck",
+    "-p",
+    "mspartan",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "full_build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "selfcheck": [
+    "bash",
+    "scripts/selfcheck.sh"
+  ],
+  "knowledge_replay": [
+    "python3",
+    "-c",
+    "import pathlib; p=pathlib.Path('pages/magnetar-rust-sandbox/artifacts/verify-growth/route-a/repair/rehydrate_repair.py.md'); exec(compile(p.read_text().split('```python\\n',1)[1].rsplit('\\n```',1)[0],str(p),'exec'),{'__file__':str(p),'__name__':'__main__'})"
+  ],
+  "notes": "Source/PREFIX extraction exact git-show argv in prepare_prefix.py; rustc argv in build_independent.sh; every native VM proving/verifier argv/cwd/env/timing in vm-commands.json. Local Knowledge replay uses AUDIT_SOURCE_REPO=/home/agent/workspace/repo; remote default is GitHub."
+}

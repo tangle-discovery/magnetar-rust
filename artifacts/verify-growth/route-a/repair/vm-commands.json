@@ -13,8 +13,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 0,
-    "cold_ms": 393.721282,
-    "cpu_ms": 215.023,
+    "cold_ms": 340.29644,
+    "cpu_ms": 209.628,
     "landlock": false
   },
   {
@@ -31,8 +31,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 0,
-    "cold_ms": 29.570472,
-    "cpu_ms": 19.121000000000002,
+    "cold_ms": 20.398924,
+    "cpu_ms": 18.702999999999992,
     "landlock": true
   },
   {
@@ -49,8 +49,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 0,
-    "cold_ms": 34.305873,
-    "cpu_ms": 19.68299999999997,
+    "cold_ms": 19.136761,
+    "cpu_ms": 17.32300000000002,
     "landlock": true
   },
   {
@@ -67,8 +67,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 0,
-    "cold_ms": 41.823699,
-    "cpu_ms": 19.631,
+    "cold_ms": 19.661085,
+    "cpu_ms": 17.604999999999965,
     "landlock": true
   },
   {
@@ -85,8 +85,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 28.920606,
-    "cpu_ms": 16.155000000000022,
+    "cold_ms": 16.2347,
+    "cpu_ms": 14.582999999999991,
     "landlock": true
   },
   {
@@ -103,8 +103,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 31.132849,
-    "cpu_ms": 16.592000000000017,
+    "cold_ms": 16.512521,
+    "cpu_ms": 14.954999999999975,
     "landlock": true
   },
   {
@@ -121,8 +121,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 21.446713,
-    "cpu_ms": 15.901999999999973,
+    "cold_ms": 18.672103,
+    "cpu_ms": 16.234000000000012,
     "landlock": true
   },
   {
@@ -139,8 +139,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 21.288444,
-    "cpu_ms": 15.579999999999982,
+    "cold_ms": 17.691066,
+    "cpu_ms": 15.997999999999971,
     "landlock": true
   },
   {
@@ -157,8 +157,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 5.483686,
-    "cpu_ms": 3.952000000000011,
+    "cold_ms": 5.318481,
+    "cpu_ms": 3.8669999999999956,
     "landlock": true
   },
   {
@@ -175,8 +175,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 5.421725,
-    "cpu_ms": 3.939000000000005,
+    "cold_ms": 5.12718,
+    "cpu_ms": 3.709000000000018,
     "landlock": true
   },
   {
@@ -193,8 +193,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 31.480891,
-    "cpu_ms": 15.830000000000018,
+    "cold_ms": 16.428396,
+    "cpu_ms": 14.380999999999991,
     "landlock": true
   },
   {
@@ -211,8 +211,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 27.910298,
-    "cpu_ms": 15.883999999999968,
+    "cold_ms": 17.825593,
+    "cpu_ms": 16.601000000000017,
     "landlock": true
   },
   {
@@ -229,8 +229,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 37.667116,
-    "cpu_ms": 16.040000000000028,
+    "cold_ms": 18.18249,
+    "cpu_ms": 16.57600000000005,
     "landlock": true
   },
   {
@@ -247,8 +247,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 31.434552,
-    "cpu_ms": 18.914000000000016,
+    "cold_ms": 20.696993,
+    "cpu_ms": 19.099000000000004,
     "landlock": true
   },
   {
@@ -265,8 +265,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 2,
-    "cold_ms": 31.449946,
-    "cpu_ms": 18.329999999999956,
+    "cold_ms": 37.877823,
+    "cpu_ms": 19.453999999999986,
     "landlock": true
   },
   {
@@ -284,8 +284,8 @@
       "RAYON_NUM_THREADS": "1"
     },
     "returncode": 0,
-    "cold_ms": 86.721681,
-    "cpu_ms": 62.89299999999998,
+    "cold_ms": 80.427869,
+    "cpu_ms": 66.49199999999999,
     "landlock": true
   }
 ]
