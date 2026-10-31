@@ -40,6 +40,7 @@ def analyze(root):
     last_wall = 0
     last_cpu = 0
     last_internal = None
+    last_kernel_hwm = 0
     rows = []
     for name, event in coarse:
         snap = event.get("snapshot")
@@ -58,6 +59,10 @@ def analyze(root):
                "cumulative_hwm_kib_at_end": snap["hwm_kib"],
                "cpu_method": "in-process getrusage" if name in resource else "external /proc ticks at marker arrival",
                "rss_method": "sampled current RSS lower bound; cumulative HWM is not a stage peak"}
+        kernel_hwm = resource.get(name, {}).get("lifetime_hwm_kib", snap["hwm_kib"])
+        row["kernel_stage_peak_rss_kib"] = kernel_hwm if kernel_hwm > last_kernel_hwm else None
+        row["kernel_stage_peak_upper_bound_kib"] = kernel_hwm
+        row["kernel_peak_note"] = "exact kernel stage high-water is known only when this interval establishes a new process high-water; proc RSS and kernel HWM accounting differ slightly"
         row["wall_method"] = "in-process cumulative clock difference" if name in resource and last_internal is not None else "external marker arrival"
         if name == "guest_exec":
             row["scope_note"] = "includes CLI preprocessing before prove_c3; first interval starts at process launch"
@@ -65,6 +70,7 @@ def analyze(root):
         rows.append(row)
         last_wall, last_cpu = wall, cpu
         last_internal = resource.get(name, {}).get("wall")
+        last_kernel_hwm = kernel_hwm
     report = {"status": "UNKNOWN until native receipt completes", "source": meta["source"],
               "binary": meta["binary"], "scope": "unsafe-baseline diagnostics",
               "completed_prover_stages": rows,
