@@ -1,0 +1,108 @@
+{
+  "status": "completed",
+  "scope": "unsafe baseline diagnostic, not certified120-bit performance",
+  "source_commit": "306ba2671015cf3ddfd73801503bf0ec8f66d7e0",
+  "seed_hex": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+  "commands": [
+    {
+      "power": 12,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "power": 12,
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/scripts/peak_rss.py",
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e12/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "power": 14,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "power": 14,
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/scripts/peak_rss.py",
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/seed.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e14/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "power": 20,
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "power": 20,
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/scripts/peak_rss.py",
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/baseline/true-trace/e20/public.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "completed": [
+    12,
+    14,
+    20
+  ],
+  "elf_sha256": {
+    "12": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "14": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "20": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  }
+}

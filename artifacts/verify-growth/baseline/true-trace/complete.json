@@ -1,0 +1,38 @@
+[
+  {
+    "power": 12,
+    "retired": 3141,
+    "padded_log_t": 12,
+    "proof_bytes": 544952,
+    "key_bytes": 155,
+    "public": {
+      "program": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "input": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+      "output": "40f131ecaebfef22"
+    }
+  },
+  {
+    "power": 14,
+    "retired": 11727,
+    "padded_log_t": 14,
+    "proof_bytes": 682736,
+    "key_bytes": 155,
+    "public": {
+      "program": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+      "input": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+      "output": "c70f6feb17afe406"
+    }
+  },
+  {
+    "power": 20,
+    "retired": 732652,
+    "padded_log_t": 20,
+    "proof_bytes": 914808,
+    "key_bytes": 155,
+    "public": {
+      "program": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "input": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+      "output": "580581369bb2ca0b"
+    }
+  }
+]
