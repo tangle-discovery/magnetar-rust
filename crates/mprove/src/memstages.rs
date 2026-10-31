@@ -2873,6 +2873,7 @@ pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {
 pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
     let mut sr = SectionReader::new(bytes);
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 4).map_err(|e| e.to_string())?;
     let mut rounds = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -2902,6 +2903,7 @@ pub fn tape_stage_from_bytes(bytes: &[u8]) -> Result<TapeStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let d4 = sr.field().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 4).map_err(|e| e.to_string())?;
     let mut scs = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -4144,6 +4146,7 @@ pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
 pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
     let mut sr = SectionReader::new(bytes);
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 4).map_err(|e| e.to_string())?;
     let mut scs = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;

@@ -221,7 +221,7 @@ def matrix(p):
         changed = bytearray(proof)
         struct.pack_into("<I", changed, off, 0xffffffff)
         add(label + "-max", changed)
-    for index, label in [(1,"regs"),(2,"ram")]:
+    for index, label in [(1,"regs"),(2,"ram"),(4,"scan")]:
         counts, fresh_at, fresh = twist_offsets(proof, section[index][1], section[index][2])
         first = dict(reversed(counts))
         for kind, off in first.items():
@@ -248,6 +248,11 @@ def matrix(p):
         changed = bytearray(proof)
         struct.pack_into("<I", changed, section[index][1]+offset, 0xffffffff)
         add(label+"-rounds-max", changed)
+    for index, prefix, label in [(3,16,"tape"),(8,0,"shout")]:
+        for delta, kind in [(0,"arguments"),(4,"argument-bytes"),(8,"rounds")]:
+            changed = bytearray(proof)
+            struct.pack_into("<I", changed, section[index][1]+prefix+delta, 0xffffffff)
+            add(f"{label}-{kind}-max", changed)
     for off,label in [(8,"security"),(10,"flags"),(75,"rom-log"),
                       (79,"rom-cols"),(115,"ram-log"),(119,"entry")]:
         changed = bytearray(vk)
