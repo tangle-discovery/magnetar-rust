@@ -199,6 +199,23 @@ fn store_high_limb_weights_claims_and_canonical_decode() {
     let enc = store_stage_to_bytes(&out.proof);
     let p = store_stage_from_bytes(&enc).unwrap();
     assert_eq!(enc, store_stage_to_bytes(&p));
+    // Established decoder regression: degree-eight cycle rounds need nine
+    // coefficients. A tenth coefficient exceeds both codec and verifier caps.
+    assert_eq!(p.sc.sc.rounds.len(), 12 + n);
+    assert!(p.sc.sc.rounds[..12].iter().all(|r| r.0.len() == 3));
+    assert!(p.sc.sc.rounds[12..].iter().all(|r| r.0.len() == 9));
+    let mut over_degree = p.clone();
+    over_degree.sc.sc.rounds[12].0.push(F256::ZERO);
+    assert!(store_stage_from_bytes(&store_stage_to_bytes(&over_degree)).is_err());
+    assert!(store_stage_verify(
+        &mut Transcript::new("store-field-lift"),
+        &fq,
+        &fj,
+        claim,
+        n,
+        &over_degree
+    )
+    .is_err());
     let mut tv = Transcript::new("store-field-lift");
     let c = store_stage_verify(&mut tv, &fq, &fj, claim, n, &p).unwrap();
     assert_eq!(tp.challenge_field256(77), tv.challenge_field256(77));
