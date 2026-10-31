@@ -5,14 +5,14 @@ QUERY_ENVELOPE_RETURN accepted=false
 ARGV ['artifacts/prover-rate/pcs/audit-bin', '--query-envelope', '35'] EXIT -6
 QUERY_ENVELOPE n=35 dims=[(29, 6), (24, 5), (19, 5), (15, 4)] rows=4294967296 u32_rows=0
 
-thread 'main' (12657) panicked at crates/mhash/src/transcript.rs:145:9:
+thread 'main' (29554) panicked at crates/mhash/src/transcript.rs:145:9:
 challenge_u32 needs n >= 1
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ARGV ['artifacts/prover-rate/pcs/audit-bin', '--query-envelope', '36'] EXIT -6
 QUERY_ENVELOPE n=36 dims=[(30, 6), (25, 5), (20, 5), (15, 5)] rows=8589934592 u32_rows=0
 
-thread 'main' (12658) panicked at crates/mhash/src/transcript.rs:145:9:
+thread 'main' (29555) panicked at crates/mhash/src/transcript.rs:145:9:
 challenge_u32 needs n >= 1
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 

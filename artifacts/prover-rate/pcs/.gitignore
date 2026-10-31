@@ -1,4 +1,5 @@
 /upstream/
 /audit-bin
+/audit-bin.*
 /ligerito.pdf
 /rustup-init.sh

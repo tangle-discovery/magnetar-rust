@@ -2,22 +2,35 @@ kind,name,level,mu,nu,physical_cols,leaves,encoded_symbols,leaf_hash_bytes,node_
 geometry,fib20,a_rom=6,log_t=20,log_output=3,log_ram_words=7,l=33,logical_bits=8589934592,component_bits=7281311808,packed_f128=67108864,packed_bytes=1073741824,f256_pairs=33554432,components=59
 security,fib20,g_n=26,rom_n=7,ram_n=6,partial_levels=2,query_union_bits=122.681174785095,g_dims=[(20, 6), (15, 5)]
 level,fib20_G,0,20,6,64,8388608,536870912,8665432064,545259455,159383550,149,109664,5368709120
+fft,fib20_G,0,basis=Tensor,general_muls=5301600320,butterfly_slots=5368709120,sks_tail_slots=5368709120
 level,fib20_G,1,15,5,64,262144,16777216,270794752,17039295,4980734,149,85824,125829120
+fft,fib20_G,1,basis=Tensor,general_muls=123732032,butterfly_slots=125829120,sks_tail_slots=125829120
 level,fib20_ROM,0,1,6,64,16,1024,16528,975,302,16,2048,512
+fft,fib20_ROM,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 level,fib20_RAM0,0,0,6,64,8,512,8264,455,150,8,768,0
+fft,fib20_RAM0,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 geometry,wide_rom20,a_rom=15,log_t=20,log_output=3,log_ram_words=7,l=36,logical_bits=68719476736,component_bits=41582329920,packed_f128=536870912,packed_bytes=8589934592,f256_pairs=268435456,components=59
 security,wide_rom20,g_n=29,rom_n=16,ram_n=6,partial_levels=4,query_union_bits=121.681174785095,g_dims=[(23, 6), (19, 4), (15, 4)]
 level,wide_rom20_G,0,23,6,64,67108864,4294967296,69323456512,4362076095,1275068414,149,123968,49392123904
+fft,wide_rom20_G,0,basis=Tensor,general_muls=48855253056,butterfly_slots=49392123904,sks_tail_slots=49392123904
 level,wide_rom20_G,1,19,4,32,4194304,134217728,2185232384,272629695,46137342,149,104896,1275068416
+fft,wide_rom20_G,1,basis=Tensor,general_muls=1258291232,butterfly_slots=1275068416,sks_tail_slots=1275068416
 level,wide_rom20_G,2,15,4,32,262144,8388608,136577024,17039295,2883582,149,85824,62914560
+fft,wide_rom20_G,2,basis=Tensor,general_muls=61866016,butterfly_slots=62914560,sks_tail_slots=62914560
 level,wide_rom20_ROM,0,10,6,64,8192,524288,8462336,532415,155646,149,61984,2621440
+fft,wide_rom20_ROM,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 level,wide_rom20_RAM0,0,0,6,64,8,512,8264,455,150,8,768,0
+fft,wide_rom20_RAM0,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 geometry,tape20,a_rom=6,log_t=20,log_output=16,log_ram_words=7,l=33,logical_bits=8589934592,component_bits=7499939840,packed_f128=67108864,packed_bytes=1073741824,f256_pairs=33554432,components=72
 security,tape20,g_n=26,rom_n=7,ram_n=6,partial_levels=2,query_union_bits=122.681174785095,g_dims=[(20, 6), (15, 5)]
 level,tape20_G,0,20,6,64,8388608,536870912,8665432064,545259455,159383550,149,109664,5368709120
+fft,tape20_G,0,basis=Tensor,general_muls=5301600320,butterfly_slots=5368709120,sks_tail_slots=5368709120
 level,tape20_G,1,15,5,64,262144,16777216,270794752,17039295,4980734,149,85824,125829120
+fft,tape20_G,1,basis=Tensor,general_muls=123732032,butterfly_slots=125829120,sks_tail_slots=125829120
 level,tape20_ROM,0,1,6,64,16,1024,16528,975,302,16,2048,512
+fft,tape20_ROM,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 level,tape20_RAM0,0,0,6,64,8,512,8264,455,150,8,768,0
+fft,tape20_RAM0,0,basis=Lagrange,work=interpolation_plus_g_split_eval_exact_count_UNKNOWN
 params,n=6,basis=Tensor,dims=[(0, 6)],partial=0
 params,n=7,basis=Tensor,dims=[(1, 6)],partial=0
 params,n=17,basis=Tensor,dims=[(11, 6)],partial=1
@@ -29,4 +42,5 @@ params,n=27,basis=Tensor,dims=[(21, 6), (18, 3), (15, 3)],partial=3
 params,n=31,basis=Tensor,dims=[(25, 6), (20, 5), (15, 5)],partial=3
 params,n=33,basis=Tensor,dims=[(25, 8), (20, 5), (15, 5)],partial=3
 params,n=36,basis=Tensor,dims=[(30, 6), (25, 5), (20, 5), (15, 5)],partial=4
+vk_corner,a_rom=30,rom_width=274,rom_padded_width=512,rom_n=32,ram_log_words=34,ram_n=33
 AUDIT_GEOMETRY_OK corner=10 hostile=14_rejected
