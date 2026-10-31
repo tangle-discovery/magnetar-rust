@@ -52,102 +52,129 @@
         "code": 101,
         "log_len": 25,
         "bits": 33554432,
-        "packed_bytes": 4194304
+        "legacy_minimum_packed_bytes": 4194304,
+        "logical_minimum_bytes": 4194304,
+        "packed_storage_bytes": 4194304
       },
       {
         "code": 102,
         "log_len": 25,
         "bits": 33554432,
-        "packed_bytes": 4194304
+        "legacy_minimum_packed_bytes": 4194304,
+        "logical_minimum_bytes": 4194304,
+        "packed_storage_bytes": 4194304
       },
       {
         "code": 110,
         "log_len": 25,
         "bits": 33554432,
-        "packed_bytes": 4194304
+        "legacy_minimum_packed_bytes": 4194304,
+        "logical_minimum_bytes": 4194304,
+        "packed_storage_bytes": 4194304
       },
       {
         "code": 111,
         "log_len": 25,
         "bits": 33554432,
-        "packed_bytes": 4194304
+        "legacy_minimum_packed_bytes": 4194304,
+        "logical_minimum_bytes": 4194304,
+        "packed_storage_bytes": 4194304
       },
       {
         "code": 105,
         "log_len": 26,
         "bits": 67108864,
-        "packed_bytes": 8388608
+        "legacy_minimum_packed_bytes": 8388608,
+        "logical_minimum_bytes": 8388608,
+        "packed_storage_bytes": 8388608
       },
       {
         "code": 106,
         "log_len": 6,
         "bits": 64,
-        "packed_bytes": 8
+        "legacy_minimum_packed_bytes": 8,
+        "logical_minimum_bytes": 8,
+        "packed_storage_bytes": 16
       },
       {
         "code": 108,
         "log_len": 24,
         "bits": 16777216,
-        "packed_bytes": 2097152
+        "legacy_minimum_packed_bytes": 2097152,
+        "logical_minimum_bytes": 2097152,
+        "packed_storage_bytes": 2097152
       },
       {
         "code": 112,
         "log_len": 28,
         "bits": 268435456,
-        "packed_bytes": 33554432
+        "legacy_minimum_packed_bytes": 33554432,
+        "logical_minimum_bytes": 33554432,
+        "packed_storage_bytes": 33554432
       },
       {
         "code": 113,
         "log_len": 26,
         "bits": 67108864,
-        "packed_bytes": 8388608
+        "legacy_minimum_packed_bytes": 8388608,
+        "logical_minimum_bytes": 8388608,
+        "packed_storage_bytes": 8388608
       },
       {
         "code": 114,
         "log_len": 26,
         "bits": 67108864,
-        "packed_bytes": 8388608
+        "legacy_minimum_packed_bytes": 8388608,
+        "logical_minimum_bytes": 8388608,
+        "packed_storage_bytes": 8388608
       },
       {
         "code": 120,
         "log_len": 24,
         "bits": 16777216,
-        "packed_bytes": 2097152
+        "legacy_minimum_packed_bytes": 2097152,
+        "logical_minimum_bytes": 2097152,
+        "packed_storage_bytes": 2097152
       },
       {
         "code": 121,
         "log_len": 24,
         "bits": 16777216,
-        "packed_bytes": 2097152
+        "legacy_minimum_packed_bytes": 2097152,
+        "logical_minimum_bytes": 2097152,
+        "packed_storage_bytes": 2097152
       },
       {
         "code": 122,
         "log_len": 24,
         "bits": 16777216,
-        "packed_bytes": 2097152
+        "legacy_minimum_packed_bytes": 2097152,
+        "logical_minimum_bytes": 2097152,
+        "packed_storage_bytes": 2097152
       }
     ],
     "aux_component_count": 13,
     "aux_logical_bits": 671088704,
-    "aux_packed_bytes": 83886088,
+    "aux_packed_bytes": 83886096,
     "aux_byte_per_bit_counterfactual_bytes": 671088704,
     "field_table_K_entries": 12582912,
     "field_table_bytes": 201326592,
     "W_tape_packed_bytes": 16777216,
-    "clone_into_pcs_extra_payload_bytes": 83886088,
+    "clone_into_pcs_extra_payload_bytes": 83886096,
     "output_bytes": 8,
     "emit_payload_bytes_per_row_capacity": 8,
     "S2_logical_cube_variables": 30,
     "S2_logical_cube_assignments": 1073741824,
     "S3_logical_cube_variables": 33,
     "S3_logical_cube_assignments": 8589934592,
-    "scope": "Exact logical lengths and payload byte counts, excluding Vec/Arc/allocator overhead and compact-engine scratch. f_off/f_offs/f_lf/f_rl have T K entries each; f_rj has8T. W tape allocation is128 bits/row. C3 clones aux bits into extra while TapeTables remains live; lifetime overlap is source-derived, not continuous RSS measurement. Router support avoids dense cube enumeration; logical cube assignments are not actual loop/operation counts."
+    "scope": "Exact logical lengths and word-rounded payload byte counts, excluding Vec/Arc/allocator overhead and compact-engine scratch. Legacy trace-geometry-v2 packed_bytes means minimum bit-packing bytes, not BitTab Vec<u128> storage. Q8 has64logical bits but16storage bytes; this corrects the initial8byte undercount. f_off/f_offs/f_lf/f_rl have T K entries each; f_rj has8T. W tape allocation is128 bits/row. C3 clones aux bits into extra while TapeTables remains live; lifetime overlap is source-derived, not continuous RSS measurement. Router support avoids dense cube enumeration; logical cube assignments are not actual loop/operation counts."
   },
   "source_commit": "948144a2d4f84455742c330318a9c770932569dc",
   "source_files": {
     "crates/mprove/src/memstages.rs": "5aa8746ec04d8bd86014ad251dc7fae44578f214430125f0052e699a816a3a36",
     "crates/mprove/src/c3.rs": "c9f3f4df8aee9e043e377e8026e76fc6f17ca12a84c094b25cc893d7c24ff1f0",
     "crates/mspartan/src/sparse_outer.rs": "5dcdfe2766a424156842b5fb179d4c12c76ac5b2631072381b79ae18ff37fe84",
-    "crates/mspartan/src/zbits.rs": "e3f3779ef465987d54f40b510ee894c019cafa79d67c4db3f8a337767c39c091"
+    "crates/mspartan/src/zbits.rs": "e3f3779ef465987d54f40b510ee894c019cafa79d67c4db3f8a337767c39c091",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3"
   }
 }
