@@ -217,6 +217,10 @@ def measure(a):
                    "prepared_source": prepared_manifest["source"],
                    "original_program": str(original_elf),
                    "cold_ms": [], "warm_ms": [], "honest": True, "probes": {}, "no_program": "UNKNOWN"}
+            trace_file = source / "trace-count.json"
+            trace = json.loads(trace_file.read_text()) if trace_file.exists() else {}
+            row["virtual_cycles"] = trace.get("virtual_first_halted_record", "UNKNOWN")
+            row["padded_virtual_cycles"] = 1 << row["proof_log2_t"]
             arms.append((row, d))
     # One complete fresh-process warmup per endpoint, then round-robin fresh CLIs.
     for row, d in arms:
@@ -300,6 +304,8 @@ def report(rows):
             issues.append(name + ": missing/invalid proof/key bytes")
         if not positive(r.get("retired")) or not 2 ** (r.get("point", 0) - 1) < r.get("retired", 0) <= 2 ** r.get("point", 0):
             issues.append(name + ": retired cycles not in endpoint bucket")
+        if r.get("proof_log2_t") != r.get("point"):
+            issues.append(name + ": padded virtual endpoint differs from requested endpoint")
     for name in sorted({str(r.get("arm", "UNKNOWN")) for r in rows}):
         selected = {r.get("point"): r for r in rows if str(r.get("arm")) == name}
         if len(selected) != sum(str(r.get("arm")) == name for r in rows):
@@ -310,15 +316,19 @@ def report(rows):
             lo, hi = selected[12], selected[20]
             results[name] = {scope: statistics.median(hi[scope]) / statistics.median(lo[scope]) for scope in ["cold_ms", "warm_ms"]}
             results[name]["within_8x"] = all(x <= 8 for x in results[name].values())
+            if 14 in selected:
+                ratio = selected[14]["proof_bytes"] / selected[12]["proof_bytes"]
+                results[name]["proof_4x_bytes_ratio"] = ratio
+                results[name]["proof_within_2x"] = ratio <= 2
     return {"validity": "UNKNOWN" if issues else "COMPLETE_LOCAL_MEASUREMENT", "issues": issues, "arms": results,
             "official_acceptance": "UNKNOWN", "proof_4x_size_gate": "UNKNOWN unless independently measured e14", "soundness": "UNKNOWN pending independent audit"}
 
 
 def calibrate():
-    base = {"arm": "canary", "point": 12, "honest": True, "no_program": True, "retired": 3141,
+    base = {"arm": "canary", "point": 12, "proof_log2_t": 12, "honest": True, "no_program": True, "retired": 3141,
             "proof_bytes": 100, "key_bytes": 155, "cold_ms": [1, 2, 3], "warm_ms": [1, 2, 3],
             "probes": {"byte_flip": True, "changed_output": True, "wrong_key": True}}
-    hi = dict(base, point=20, retired=732652)
+    hi = dict(base, point=20, proof_log2_t=20, retired=732652)
     assert report([base, hi])["validity"] == "COMPLETE_LOCAL_MEASUREMENT"
     cases = {"missing_endpoint": [base], "early_exit": [], "nan": [dict(base, cold_ms=[1, float("nan"), 2]), hi],
              "blank": [dict(base, warm_ms=[1, "", 2]), hi], "missing_timing": [dict(base, cold_ms=[]), hi],
