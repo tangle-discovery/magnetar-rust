@@ -304,6 +304,7 @@ pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {
         Ok(out)
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nr, 64).map_err(|e| e.to_string())?;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let v = rd(&mut sr, 2)?;

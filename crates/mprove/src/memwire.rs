@@ -2247,6 +2247,7 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
             .ok_or_else(|| "non-canonical field element".to_string())
     };
     let nr = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nr, 4).map_err(|e| e.to_string())?;
     let mut rounds = Vec::with_capacity(nr);
     for _ in 0..nr {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -2258,6 +2259,7 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
         rounds.push(RoundMsg(msg));
     }
     let nc = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nc, 36).map_err(|e| e.to_string())?;
     let mut claims = Vec::with_capacity(nc);
     for _ in 0..nc {
         let id = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -2265,6 +2267,7 @@ pub(crate) fn get_sc(sr: &mut SectionReader) -> Result<BoundSc, String> {
         claims.push(TableClaim { id, value: v });
     }
     let nrho = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nrho, 32).map_err(|e| e.to_string())?;
     let mut rho = Vec::with_capacity(nrho);
     for x in sr.fields256(nrho).map_err(|e| e.to_string())?.iter() {
         rho.push(rd_k(x)?);
@@ -2291,12 +2294,14 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let np = sr.u32().map_err(|e| e.to_string())? as usize;
     let prior = rd_k(&mut sr, np)?;
     let n2 = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n2, 12).map_err(|e| e.to_string())?;
     let mut i2 = Vec::with_capacity(n2);
     for _ in 0..n2 {
         i2.push(get_sc(&mut sr)?);
     }
     let i3 = get_sc(&mut sr)?;
     let n1 = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n1, 12).map_err(|e| e.to_string())?;
     let mut i1 = Vec::with_capacity(n1);
     for _ in 0..n1 {
         i1.push(get_sc(&mut sr)?);
@@ -2304,12 +2309,17 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
     let ni = sr.u32().map_err(|e| e.to_string())? as usize;
     let ram0_iota = rd_k(&mut sr, ni)?;
     let nb = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nb, 4).map_err(|e| e.to_string())?;
     let mut incw_bits = Vec::with_capacity(nb);
     for _ in 0..nb {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
         incw_bits.push(rd_k(&mut sr, m)?);
     }
-    let (fresh, fresh_pts) = if sr.u32().map_err(|e| e.to_string())? == 1 {
+    let fresh_flag = sr.u32().map_err(|e| e.to_string())?;
+    if fresh_flag > 1 {
+        return Err("non-canonical fresh presence flag".into());
+    }
+    let (fresh, fresh_pts) = if fresh_flag == 1 {
         let fq = rd_k(&mut sr, 6)?;
         let nj2 = sr.u32().map_err(|e| e.to_string())? as usize;
         let fj = rd_k(&mut sr, nj2)?;
@@ -2325,9 +2335,11 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         (None, None)
     };
     let noh = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(noh, 4).map_err(|e| e.to_string())?;
     let mut onehot = Vec::with_capacity(noh);
     for _ in 0..noh {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        sr.check_count(m, 48).map_err(|e| e.to_string())?;
         let mut ohs = Vec::with_capacity(m);
         for _ in 0..m {
             let nr = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -2350,9 +2362,11 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         onehot.push(ohs);
     }
     let nn = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nn, 4).map_err(|e| e.to_string())?;
     let mut nonempty = Vec::with_capacity(nn);
     for _ in 0..nn {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        sr.check_count(m, 12).map_err(|e| e.to_string())?;
         let mut nes = Vec::with_capacity(m);
         for _ in 0..m {
             nes.push(get_sc(&mut sr)?);
@@ -2360,6 +2374,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         nonempty.push(nes);
     }
     let nbb = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(nbb, 20).map_err(|e| e.to_string())?;
     let mut bitbind = Vec::with_capacity(nbb);
     for _ in 0..nbb {
         let ng = sr.u32().map_err(|e| e.to_string())? as usize;

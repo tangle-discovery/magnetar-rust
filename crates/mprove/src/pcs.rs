@@ -918,6 +918,7 @@ pub fn pcs_proof_from_bytes(
     let r_g = sr.fields256(nr).map_err(|e| e.to_string())?;
     let v_g = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 96).map_err(|e| e.to_string())?;
     let mut round_msgs: Vec<[F256; 3]> = Vec::with_capacity(n);
     for _ in 0..n {
         let m: [F256; 3] = sr
@@ -1633,6 +1634,7 @@ pub fn bit_table_opening_from_bytes(
     let r_g = sr.fields256(log_len).map_err(|e| e.to_string())?;
     let v_g = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    sr.check_count(n, 96).map_err(|e| e.to_string())?;
     let mut round_msgs: Vec<[F256; 3]> = Vec::with_capacity(n);
     for _ in 0..n {
         round_msgs.push(
