@@ -56,7 +56,7 @@ def hardware():
     cg = ["cpu.max", "cpu.stat", "cpuset.cpus.effective", "memory.max", "memory.events"]
     return dict(utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 platform=platform.platform(), cpuinfo="\n".join(read("/proc/cpuinfo").split("\n\n")[0].splitlines()),
-                affinity=sorted(os.sched_getaffinity(0)), cgroup=read("/proc/self/cgroup"),
+                affinity=sorted(os.sched_getaffinity(0)), cpu_pressure=read("/proc/pressure/cpu"), cgroup=read("/proc/self/cgroup"),
                 limits={p: read("/sys/fs/cgroup/" + p) for p in cg},
                 environment={k: v for k, v in os.environ.items()
                              if k.startswith("MAGNETAR_") or k in ("RAYON_NUM_THREADS", "RUSTFLAGS")})
@@ -312,6 +312,8 @@ def run(args):
                                 proof_bytes=result["proof_bytes"], checks=len(result["battery"])))
             dump(out / "summary.json", summary)
             print(f"PROFILE_COMPLETE {guest.name} log2T={result['log2_t']} retired={result['retired']} checks={len(result['battery'])}", flush=True)
+    if receipt["binary_hashes"] != {b: sha(bins / b) for b in receipt["binary_hashes"]}:
+        raise ValueError("binary changed during profile run")
     dump(out / "complete.json", dict(runs=len(summary), status="complete"))
 
 
