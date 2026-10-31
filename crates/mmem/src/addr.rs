@@ -79,7 +79,7 @@ pub fn prove_virtualize(
 pub fn expand_component(comp: &Component, i: usize, w: usize, a: usize, n: usize) -> Vec<K> {
     let d = a / w;
     let _ = d;
-    let mut t = vec![0u128; 1 << (a + n)];
+    let mut t = vec![K::ZERO; 1 << (a + n)];
     for idx in 0..(1usize << (a + n)) {
         let k = idx & ((1 << a) - 1);
         let j = idx >> a;
@@ -127,7 +127,7 @@ pub fn verify_virtualize(
     let d = comps_len;
     assert_eq!(a % d, 0);
     let w = a / d;
-    let placeholder = vec![0u128; 1 << (a + n)];
+    let placeholder = vec![K::ZERO; 1 << (a + n)];
     let comps_ph: Vec<Component> = (0..d).map(|_| placeholder.clone()).collect();
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -147,11 +147,11 @@ pub fn verify_virtualize(
 pub fn full_onehot(comps: &[Component], a: usize, n: usize) -> Vec<K> {
     let d = comps.len();
     let w = a / d;
-    let mut t = vec![0u128; 1 << (a + n)];
+    let mut t = vec![K::ZERO; 1 << (a + n)];
     for idx in 0..(1usize << (a + n)) {
         let k = idx & ((1 << a) - 1);
         let j = idx >> a;
-        let mut v: K = 1;
+        let mut v: K = K::ONE;
         for (i, c) in comps.iter().enumerate() {
             let chi = (k >> (i * w)) & ((1 << w) - 1);
             v = mul(v, c[(j << w) | chi]);
@@ -183,9 +183,9 @@ pub fn prove_bitbind(
     let w = a / d;
     let gamma: Vec<K> = (0..a).map(|_| challenges.challenge_field()).collect();
     // W_γ(k) = Σ_t γ_t k_t as a table over the a k-vars.
-    let mut wtab = vec![0u128; 1 << a];
+    let mut wtab = vec![K::ZERO; 1 << a];
     for k in 0..(1usize << a) {
-        let mut acc: K = 0;
+        let mut acc: K = K::ZERO;
         for t in 0..a {
             if (k >> t) & 1 == 1 {
                 acc = add(acc, gamma[t]);
@@ -198,9 +198,9 @@ pub fn prove_bitbind(
     let mut bits = Vec::with_capacity(a);
     for t in 0..a {
         // raf_t(j) = Σ_k k_t·ra(k,j); fold to a j-table then evaluate at ρ.
-        let mut jt = vec![0u128; 1 << n];
+        let mut jt = vec![K::ZERO; 1 << n];
         for idx in 0..(1usize << (a + n)) {
-            if full[idx] != 0 {
+            if full[idx] != K::ZERO {
                 let k = idx & ((1 << a) - 1);
                 let j = idx >> a;
                 if (k >> t) & 1 == 1 {
@@ -213,7 +213,7 @@ pub fn prove_bitbind(
     let claim: K = bits
         .iter()
         .zip(gamma.iter())
-        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        .fold(K::ZERO, |acc, (v, g)| add(acc, mul(*v, *g)));
     let mut fs = Vec::with_capacity(d + 2);
     fs.push(Factor::Eq {
         tau: rho.to_vec(),
@@ -264,9 +264,9 @@ pub fn verify_bitbind(
     if gamma != proof.gamma {
         return Err("gamma mismatch");
     }
-    let mut wtab = vec![0u128; 1 << a];
+    let mut wtab = vec![K::ZERO; 1 << a];
     for k in 0..(1usize << a) {
-        let mut acc: K = 0;
+        let mut acc: K = K::ZERO;
         for t in 0..a {
             if (k >> t) & 1 == 1 {
                 acc = add(acc, gamma[t]);
@@ -289,15 +289,15 @@ pub fn verify_bitbind(
         fs.push(Factor::Table(TableFactor::span(
             i,
             0,
-            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
-            vec![0u128; 1 << (a + n)],
+            vec![K::ZERO; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![K::ZERO; 1 << (a + n)],
         )));
     }
     let claim: K = proof
         .bits
         .iter()
         .zip(proof.gamma.iter())
-        .fold(0, |acc, (v, g)| add(acc, mul(*v, *g)));
+        .fold(K::ZERO, |acc, (v, g)| add(acc, mul(*v, *g)));
     let inst = SumcheckInstance {
         num_vars: a + n,
         claim,
@@ -309,7 +309,7 @@ pub fn verify_bitbind(
     }
     // W claim vs closed form at the k-part of ρ*.
     let wclaim = proof.sc.claims.iter().find(|c| c.id == d).unwrap();
-    let mut closed: K = 0;
+    let mut closed: K = K::ZERO;
     for t in 0..a {
         if wclaim_dummy_bit(&rho_star, t) {
             closed = add(closed, gamma[t]);
@@ -317,7 +317,7 @@ pub fn verify_bitbind(
     }
     // k-part of ρ* is NOT Boolean: W_γ's MLE at a general point is
     // Σ_t γ_t·ρ*_t (multilinear in k!). Check exactly that.
-    let closed_mle: K = (0..a).fold(0, |acc, t| add(acc, mul(gamma[t], rho_star[t])));
+    let closed_mle: K = (0..a).fold(K::ZERO, |acc, t| add(acc, mul(gamma[t], rho_star[t])));
     let _ = closed;
     if wclaim.value != closed_mle {
         return Err("W claim does not match Σ γ_t ρ*_t");
@@ -339,13 +339,13 @@ mod tests {
         let mut s = seed;
         let mut comps = Vec::new();
         for _ in 0..d {
-            let mut c = vec![0u128; 1 << (w + n)];
+            let mut c = vec![K::ZERO; 1 << (w + n)];
             for j in 0..(1usize << n) {
                 s = s
                     .wrapping_mul(6364136223846793005)
                     .wrapping_add(1442695040888963407);
                 let u = ((s >> 33) as usize) % (1usize << w);
-                c[(j << w) | u] = 1;
+                c[(j << w) | u] = K::ONE;
             }
             comps.push(c);
         }
@@ -368,7 +368,7 @@ mod tests {
         // brute-force cross-check of the claim
         let ek = crate::dep::mle::eq_table(&r_k);
         let ej = crate::dep::mle::eq_table(&r_j);
-        let mut brute = 0u128;
+        let mut brute = K::ZERO;
         for idx in 0..(1usize << (a + n)) {
             brute = crate::dep::field::add(
                 brute,
@@ -394,13 +394,13 @@ mod tests {
         let bad = FullAddressClaim {
             r_k: claim.r_k.clone(),
             r_j: claim.r_j.clone(),
-            value: add(claim.value, 1),
+            value: add(claim.value, K::ONE),
         };
         assert!(verify_virtualize(d, a, n, &bad, &proof, &mut RngSource::new(0xABC)).is_err());
         // tampered component (wrong table): claims fail
         let mut tampered = comps.clone();
         let j = 2;
-        tampered[0][(j << w) | 0] = add(tampered[0][(j << w) | 0], 1);
+        tampered[0][(j << w) | 0] = add(tampered[0][(j << w) | 0], K::ONE);
         let mut ch3 = RngSource::new(6);
         let r_k2: Vec<K> = (0..a).map(|_| ch3.challenge_field()).collect();
         let r_j2: Vec<K> = (0..n).map(|_| ch3.challenge_field()).collect();
@@ -436,7 +436,7 @@ mod tests {
             gamma: proof.gamma.clone(),
             bits: proof.bits.clone(),
         };
-        liar.bits[0] = add(liar.bits[0], 1);
+        liar.bits[0] = add(liar.bits[0], K::ONE);
         let _ = eq(&proof.rho, &proof.rho);
         let _ = eq_table(&proof.rho);
         assert!(verify_bitbind(d, a, n, &liar, &mut RngSource::new(0xF00)).is_err());

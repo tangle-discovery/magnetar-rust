@@ -94,15 +94,15 @@ pub fn final_memory_eval(r_k: &[K], output_bytes: &[u8]) -> K {
     // Î(r_low): fold packed words; tail = Π_{i≥log2 w}(1 − r_i)
     let lw = w.trailing_zeros() as usize;
     let eqt = eq_table(&r_k[..lw]);
-    let mut acc: K = 0;
+    let mut acc: K = K::ZERO;
     for (k, &v) in words.iter().enumerate() {
         if v != 0 {
-            acc = add(acc, mul(eqt[k], v as K));
+            acc = add(acc, mul(eqt[k], crate::dep::field::from_u128(v as u128)));
         }
     }
-    let mut tail: K = 1;
+    let mut tail: K = K::ONE;
     for i in lw..a {
-        tail = mul(tail, add(1, r_k[i]));
+        tail = mul(tail, add(K::ONE, r_k[i]));
     }
     mul(tail, acc)
 }
@@ -139,7 +139,10 @@ impl TapeTrace {
 
     /// The packed increment MLE table over the cycle block.
     pub fn inc_table(&self) -> Vec<K> {
-        self.incs().iter().map(|&v| v as K).collect()
+        self.incs()
+            .iter()
+            .map(|&v| crate::dep::field::from_u128(v as u128))
+            .collect()
     }
 
     pub fn components(&self, d: usize) -> Vec<Component> {
@@ -147,10 +150,10 @@ impl TapeTrace {
         let addrs = self.write_addrs();
         let mut comps = Vec::new();
         for i in 0..d {
-            let mut c = vec![0u128; 1 << (w + self.n)];
+            let mut c = vec![K::ZERO; 1 << (w + self.n)];
             for j in 0..(1usize << self.n) {
                 let chi = (addrs[j] >> (i * w)) & ((1 << w) - 1);
-                c[(j << w) | chi] = 1;
+                c[(j << w) | chi] = K::ONE;
             }
             comps.push(c);
         }
@@ -244,14 +247,14 @@ pub fn verify_tape_final(
             i,
             0,
             a + n,
-            vec![0u128; 1 << (a + n)],
+            vec![K::ZERO; 1 << (a + n)],
         )));
     }
     fs.push(Factor::Table(TableFactor::span(
         d,
         a,
         n,
-        vec![0u128; 1 << n],
+        vec![K::ZERO; 1 << n],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -323,21 +326,23 @@ pub fn prove_placing(
     let tau: Vec<K> = (0..8).map(|_| challenges.challenge_field()).collect();
     // byte column of the placed increment per cycle
     let inc = trace.incs();
-    let mut incb = vec![0u128; 8 * (1usize << n)];
+    let mut incb = vec![K::ZERO; 8 * (1usize << n)];
     for j in 0..(1usize << n) {
         for k in 0..8usize {
-            incb[(j << 3) | k] = ((inc[j] >> (8 * k)) & 0xFF) as u128;
+            incb[(j << 3) | k] = crate::dep::field::from_u128(((inc[j] >> (8 * k)) & 0xFF) as u128);
         }
     }
     // claim: Σ_k eq(τ,k)·incbyte_k(r_j)
-    let mut claim: K = 0;
+    let mut claim: K = K::ZERO;
     for k in 0..8usize {
-        let mut col = vec![0u128; 1 << n];
+        let mut col = vec![K::ZERO; 1 << n];
         for j in 0..(1usize << n) {
-            col[j] = ((inc[j] >> (8 * k)) & 0xFF) as u128;
+            col[j] = crate::dep::field::from_u128(((inc[j] >> (8 * k)) & 0xFF) as u128);
         }
         let e = {
-            let sel: Vec<K> = (0..8).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+            let sel: Vec<K> = (0..8)
+                .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                .collect();
             crate::dep::mle::eq(&tau, &sel)
         };
         claim = add(claim, mul(e, eval_mle(&col, r_j)));
@@ -347,22 +352,24 @@ pub fn prove_placing(
     // tables over (k, j): [k < len(j)]·valid(j); and the segment byte column.
     // placed-byte table: pb(k, j) = byte lane k of the placed word
     // (= emission byte k−off when off ≤ k < off+len and valid, else 0).
-    let mut pb = vec![0u128; 1 << (3 + n)];
+    let mut pb = vec![K::ZERO; 1 << (3 + n)];
     for j in 0..(1usize << n) {
         let e = &emissions[j];
         for k in 0..8usize {
             let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
             pb[(j << 3) | k] = if in_range {
-                e.bytes[k - e.off] as u128
+                crate::dep::field::from_u128(e.bytes[k - e.off] as u128)
             } else {
-                0
+                K::ZERO
             };
         }
     }
     // public byte-slot weights w_k = eq(τ, e_k) over the 3-var k-block
     let wts: Vec<K> = (0..8usize)
         .map(|k| {
-            let sel: Vec<K> = (0..8).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+            let sel: Vec<K> = (0..8)
+                .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                .collect();
             crate::dep::mle::eq(&tau, &sel)
         })
         .collect();
@@ -394,7 +401,9 @@ pub fn verify_placing(
     let tau: Vec<K> = (0..8).map(|_| challenges.challenge_field()).collect();
     let wts: Vec<K> = (0..8usize)
         .map(|k| {
-            let sel: Vec<K> = (0..8).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+            let sel: Vec<K> = (0..8)
+                .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                .collect();
             crate::dep::mle::eq(&tau, &sel)
         })
         .collect();
@@ -408,7 +417,7 @@ pub fn verify_placing(
                     tau: r_j.to_vec(),
                     first_var: 3,
                 },
-                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![0u128; 1 << (3 + n)])),
+                Factor::Table(TableFactor::span(0, 0, 3 + n, vec![K::ZERO; 1 << (3 + n)])),
             ],
         }],
     };
@@ -523,22 +532,24 @@ mod tests {
         verify_placing(n, claim, &r_j, &proof, &mut RngSource::new(43)).expect("placing verifies");
         // claims against ground truth
         let emissions = &trace.emissions;
-        let mut pb = vec![0u128; 1 << (3 + n)];
+        let mut pb = vec![K::ZERO; 1 << (3 + n)];
         for j in 0..(1usize << n) {
             let e = &emissions[j];
             for k in 0..8usize {
                 let in_range = e.valid && k >= e.off && k < e.off + e.len.min(8);
                 pb[(j << 3) | k] = if in_range {
-                    e.bytes[k - e.off] as u128
+                    crate::dep::field::from_u128(e.bytes[k - e.off] as u128)
                 } else {
-                    0
+                    K::ZERO
                 };
             }
         }
         let cs = proof.sc.claims.iter().find(|c| c.id == 0).unwrap();
         assert_eq!(cs.value, eval_mle(&pb, &proof.rho_star));
         // wrong claim fails
-        assert!(verify_placing(n, add(claim, 1), &r_j, &proof, &mut RngSource::new(43)).is_err());
+        assert!(
+            verify_placing(n, add(claim, K::ONE), &r_j, &proof, &mut RngSource::new(43)).is_err()
+        );
     }
 }
 
@@ -596,8 +607,12 @@ pub fn prove_state_tape(
     challenges: &mut dyn ChallengeSource,
 ) -> StateTapeProof {
     let n = wit.n;
-    let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
-    let claim: K = (wit.final_state() as K) ^ (wit.m0 as K); // add = xor on u128 reps
+    let incs: Vec<K> = wit
+        .incs()
+        .iter()
+        .map(|&v| crate::dep::field::from_u128(v as u128))
+        .collect();
+    let claim: K = crate::dep::field::from_u128((wit.final_state() ^ wit.m0) as u128); // word XOR embeds into the field
     let inst = SumcheckInstance {
         num_vars: n,
         claim,
@@ -617,7 +632,7 @@ pub fn verify_state_tape(
     proof: &StateTapeProof,
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
-    let claim: K = (final_state as K) ^ (m0 as K);
+    let claim: K = crate::dep::field::from_u128((final_state ^ m0) as u128);
     let inst = SumcheckInstance {
         num_vars: n,
         claim,
@@ -626,7 +641,7 @@ pub fn verify_state_tape(
                 0,
                 0,
                 n,
-                vec![0u128; 1 << n],
+                vec![K::ZERO; 1 << n],
             ))],
         }],
     };
@@ -670,7 +685,11 @@ mod state_tape_tests {
         )
         .expect("state tape verifies");
         // claim matches the increment column at ρ*
-        let incs: Vec<K> = wit.incs().iter().map(|&v| v as K).collect();
+        let incs: Vec<K> = wit
+            .incs()
+            .iter()
+            .map(|&v| crate::dep::field::from_u128(v as u128))
+            .collect();
         let c0 = proof.sc.claims.iter().find(|c| c.id == 0).unwrap();
         assert_eq!(c0.value, eval_mle(&incs, &proof.rho_star));
         // tamper: a wrong final state fails

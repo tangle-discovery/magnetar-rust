@@ -60,8 +60,8 @@ pub fn prove_shout(
     let w = a / d;
     let alpha0: K = {
         let x = challenges.challenge_field();
-        if x == 0 {
-            1
+        if x == K::ZERO {
+            K::ONE
         } else {
             x
         }
@@ -69,7 +69,7 @@ pub fn prove_shout(
     let alpha: Vec<K> = (0..a).map(|_| challenges.challenge_field()).collect();
     let gamma: Vec<K> = (0..c).map(|_| challenges.challenge_field()).collect();
     // Φ̂ as one combined table over the address block: Φ̂(k) — spans only [0,a).
-    let mut phi = vec![0u128; 1 << a];
+    let mut phi = vec![K::ZERO; 1 << a];
     for k in 0..(1usize << a) {
         let mut acc: K = alpha0;
         for t in 0..a {
@@ -141,8 +141,8 @@ pub fn verify_shout(
     let c = rom_cols;
     let alpha0: K = {
         let x = challenges.challenge_field();
-        if x == 0 {
-            1
+        if x == K::ZERO {
+            K::ONE
         } else {
             x
         }
@@ -171,15 +171,15 @@ pub fn verify_shout(
         fs.push(Factor::Table(TableFactor::span(
             i,
             0,
-            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
-            vec![0u128; 1 << (a + n)],
+            vec![K::ZERO; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![K::ZERO; 1 << (a + n)],
         )));
     }
     fs.push(Factor::Table(TableFactor::span(
         d,
         0,
-        vec![0u128; 1 << a].len().trailing_zeros() as usize,
-        vec![0u128; 1 << a],
+        vec![K::ZERO; 1 << a].len().trailing_zeros() as usize,
+        vec![K::ZERO; 1 << a],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -237,11 +237,11 @@ pub fn check_shout_claims(
 /// sequence (synthetic; production receives them from Spartan/Twist/Router).
 pub fn true_claims(rom: &[Vec<K>], addrs: &[usize], a: usize, n: usize, rc: &[K]) -> ShoutClaims {
     // raf_t(j) = bit t of addrs[j]; rv_h(j) = Val_h(addrs[j])
-    let mut bits = vec![0u128; a];
+    let mut bits = vec![K::ZERO; a];
     for t in 0..a {
-        let mut jt = vec![0u128; 1 << n];
+        let mut jt = vec![K::ZERO; 1 << n];
         for j in 0..(1usize << n) {
-            jt[j] = K::from(((addrs[j] >> t) & 1) as u8);
+            jt[j] = crate::dep::field::from_u128((((addrs[j] >> t) & 1) as u8) as u128);
         }
         bits[t] = eval_mle(&jt, rc);
     }
@@ -250,7 +250,7 @@ pub fn true_claims(rom: &[Vec<K>], addrs: &[usize], a: usize, n: usize, rc: &[K]
         .map(|col| {
             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
             // column is over {0,1}^a (micro-PC); compose with the address seq:
-            let mut t = vec![0u128; 1 << n];
+            let mut t = vec![K::ZERO; 1 << n];
             for j in 0..(1usize << n) {
                 t[j] = col[addrs[j]];
             }
@@ -275,7 +275,11 @@ mod tests {
             ((s >> 32) as u128) ^ (((s >> 16) as u128) << 64)
         };
         (0..c)
-            .map(|_| (0..(1usize << a)).map(|_| nxt()).collect())
+            .map(|_| {
+                (0..(1usize << a))
+                    .map(|_| crate::dep::field::from_u128(nxt()))
+                    .collect()
+            })
             .collect()
     }
 
@@ -292,9 +296,9 @@ mod tests {
             .collect();
         // components of the address sequence (d = 1: full one-hot)
         let comps: Vec<Component> = {
-            let mut comp = vec![0u128; 1 << (a + n)];
+            let mut comp = vec![K::ZERO; 1 << (a + n)];
             for j in 0..(1usize << n) {
-                comp[(j << a) | addrs[j]] = 1;
+                comp[(j << a) | addrs[j]] = K::ONE;
             }
             vec![comp]
         };
@@ -311,7 +315,7 @@ mod tests {
             bits: claims.bits.clone(),
             values: claims.values.clone(),
         };
-        liar.values[0] = add(liar.values[0], 1);
+        liar.values[0] = add(liar.values[0], K::ONE);
         assert!(verify_shout(c, d, a, n, &liar, &proof, &mut RngSource::new(11)).is_err());
 
         // lying about a bit claim: reject
@@ -319,7 +323,7 @@ mod tests {
             bits: claims.bits.clone(),
             values: claims.values.clone(),
         };
-        liar2.bits[1] = add(liar2.bits[1], 1);
+        liar2.bits[1] = add(liar2.bits[1], K::ONE);
         assert!(verify_shout(c, d, a, n, &liar2, &proof, &mut RngSource::new(11)).is_err());
 
         // a weight-2 address row: the α0 term forces Σ ra = 1 — the identity
@@ -329,7 +333,7 @@ mod tests {
         let mut dup = comps[0].clone();
         let jbad = 2usize;
         let second = (addrs[jbad] + 1) % (1 << a);
-        dup[(jbad << a) | second] = 1; // weight 2 in row jbad
+        dup[(jbad << a) | second] = K::ONE; // weight 2 in row jbad
         let proof_bad = prove_shout(&rom, &[dup], a, n, &rc, &claims, &mut RngSource::new(12));
         let mut chv = RngSource::new(12);
         let sc_ok = verify_shout(c, d, a, n, &claims, &proof_bad, &mut chv).is_ok();
@@ -338,7 +342,7 @@ mod tests {
             &[{
                 // rebuild dup for the checker
                 let mut x = comps[0].clone();
-                x[(jbad << a) | second] = 1;
+                x[(jbad << a) | second] = K::ONE;
                 x
             }],
             a,
@@ -425,14 +429,14 @@ pub fn prove_gated_shout(
         challenges.challenge_field(),
     ];
     // Φ̂_g over the address block.
-    let mut phi = vec![0u128; 1 << a];
+    let mut phi = vec![K::ZERO; 1 << a];
     for k in 0..(1usize << a) {
         phi[k] = add(
             add(
                 add(alpha0, mul(gamma[0], rom.pc_col[k])),
                 mul(gamma[1], rom.idx[k]),
             ),
-            mul(gamma[2], add(1, rom.head[k])),
+            mul(gamma[2], add(K::ONE, rom.head[k])),
         );
     }
     let claim = add(
@@ -471,7 +475,7 @@ pub fn prove_gated_shout(
 fn nonzero_challenge(challenges: &mut dyn ChallengeSource) -> K {
     loop {
         let x = challenges.challenge_field();
-        if x != 0 {
+        if x != K::ZERO {
             return x;
         }
     }
@@ -506,21 +510,21 @@ pub fn verify_gated_shout(
         d + 1,
         a,
         n,
-        vec![0u128; 1 << n],
+        vec![K::ZERO; 1 << n],
     )));
     for i in 0..d {
         fs.push(Factor::Table(TableFactor::span(
             i,
             0,
             a + n,
-            vec![0u128; 1 << (a + n)],
+            vec![K::ZERO; 1 << (a + n)],
         )));
     }
     fs.push(Factor::Table(TableFactor::span(
         d,
         0,
         a,
-        vec![0u128; 1 << a],
+        vec![K::ZERO; 1 << a],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -564,7 +568,7 @@ pub fn check_gated_shout_claims(
             ),
             mul(proof.gamma[1], eval_mle(&rom.idx, addr_pt)),
         ),
-        mul(proof.gamma[2], add(1, eval_mle(&rom.head, addr_pt))),
+        mul(proof.gamma[2], add(K::ONE, eval_mle(&rom.head, addr_pt))),
     );
     if cl.value != want {
         return Err("Φ̂_g claim wrong");
@@ -605,23 +609,23 @@ mod gated_tests {
         let mut idx = Vec::new();
         let mut head = Vec::new();
         for k in 0..(1usize << a) {
-            pc_col.push((nxt() % (1 << a)) as u128);
-            idx.push(k as u128);
-            head.push(((k % 4 == 0) as u128) * 1);
+            pc_col.push(crate::dep::field::from_u128((nxt() % (1 << a)) as u128));
+            idx.push(crate::dep::field::from_u128(k as u128));
+            head.push(crate::dep::field::from_bool(k % 4 == 0));
         }
         // heads exist
         let gate: Vec<K> = (0..(1usize << n))
-            .map(|_| (nxt() % 4 == 0) as u128)
+            .map(|_| crate::dep::field::from_bool(nxt() % 4 == 0))
             .collect();
         // per cycle: on gated cycles pick a row that is a head (pc_col = target)
         let mut addrs = Vec::new();
-        let mut comp = vec![0u128; 1 << (a + n)];
+        let mut comp = vec![K::ZERO; 1 << (a + n)];
         for j in 0..(1usize << n) {
-            if gate[j] != 0 {
+            if gate[j] != K::ZERO {
                 // select a head row
                 let k = ((1usize << a) - 1) & (nxt() * 4); // multiple of 4 => head in this synth
                 addrs.push(k);
-                comp[(j << a) | k] = 1;
+                comp[(j << a) | k] = K::ONE;
             } else {
                 addrs.push(0); // unused
             }
@@ -639,12 +643,12 @@ mod gated_tests {
     fn true_claims(c: &GatedCase, rc: &[K]) -> GatedShoutClaims {
         // Ĝ, Êffpc (= Σ_j eq·gate·pc_col(sel)), Ñpc (= Σ_j eq·gate·idx(sel))
         let n = c.n;
-        let mut g = vec![0u128; 1 << n];
-        let mut eff = vec![0u128; 1 << n];
-        let mut npc = vec![0u128; 1 << n];
+        let mut g = vec![K::ZERO; 1 << n];
+        let mut eff = vec![K::ZERO; 1 << n];
+        let mut npc = vec![K::ZERO; 1 << n];
         for j in 0..(1usize << n) {
             g[j] = c.gate[j];
-            if c.gate[j] != 0 {
+            if c.gate[j] != K::ZERO {
                 let k = c.addrs[j];
                 eff[j] = c.rom.pc_col[k];
                 npc[j] = c.rom.idx[k];
@@ -682,17 +686,19 @@ mod gated_tests {
         // wrong eff-pc claim: reject
         let mut liar = GatedShoutClaims {
             gate: claims.gate,
-            eff_pc: add(claims.eff_pc, 1),
+            eff_pc: add(claims.eff_pc, K::ONE),
             npc: claims.npc,
         };
-        liar.eff_pc = add(claims.eff_pc, 1);
+        liar.eff_pc = add(claims.eff_pc, K::ONE);
         assert!(verify_gated_shout(d, a, n, &liar, &proof, &mut RngSource::new(61)).is_err());
 
         // weight-2 on a gated cycle: the α0 term breaks (sum = 0 ≠ gate)
         let mut dup = case.comps[0].clone();
-        let jg = (0..(1usize << n)).find(|&j| case.gate[j] != 0).unwrap();
+        let jg = (0..(1usize << n))
+            .find(|&j| case.gate[j] != K::ZERO)
+            .unwrap();
         let second = (case.addrs[jg] + 4) % (1 << a); // another head row
-        dup[(jg << a) | second] = 1;
+        dup[(jg << a) | second] = K::ONE;
         let proof_bad = prove_gated_shout(
             &case.rom,
             &[dup],
@@ -717,13 +723,13 @@ mod gated_tests {
         // find a non-head row
         let mut kbad = 0usize;
         for k in 0..(1usize << a) {
-            if case.rom.head[k] == 0 {
+            if case.rom.head[k] == K::ZERO {
                 kbad = k;
                 break;
             }
         }
-        bad_sel[(jg << a) | kbad] = 1;
-        bad_sel[(jg << a) | case.addrs[jg]] = 0;
+        bad_sel[(jg << a) | kbad] = K::ONE;
+        bad_sel[(jg << a) | case.addrs[jg]] = K::ZERO;
         // claims for the BAD selection: npc' changes (idx of kbad) — the honest
         // claims no longer hold
         let proof_bad2 = prove_gated_shout(

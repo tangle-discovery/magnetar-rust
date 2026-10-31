@@ -67,7 +67,7 @@ pub enum ShiftKind {
 /// The public sparse routing structure Rsh as a support list. Layout of the (o,
 /// h_lo, h_hi, u) index inside the factor: o bits [0,6), h_lo [6,8), h_hi [8,14),
 /// u [14,21) — LSB-first per block (matches the instance variable order).
-pub fn rsh_support() -> Vec<(usize, usize)> {
+pub fn rsh_support() -> Vec<(usize, K)> {
     // returns (index, 1) pairs; index = o | h_lo<<6 | h_hi<<8 | u<<14
     let mut v = Vec::new();
     for m in 0..64usize {
@@ -82,7 +82,7 @@ pub fn rsh_support() -> Vec<(usize, usize)> {
                 } else {
                     ZERO_SOURCE << 14
                 });
-            v.push((idx_sll, 1));
+            v.push((idx_sll, K::ONE));
             let idx_srl = o
                 | ((ShiftKind::Srl as usize) << 6)
                 | (hhi << 8)
@@ -91,7 +91,7 @@ pub fn rsh_support() -> Vec<(usize, usize)> {
                 } else {
                     ZERO_SOURCE << 14
                 });
-            v.push((idx_srl, 1));
+            v.push((idx_srl, K::ONE));
             let idx_sra = o
                 | ((ShiftKind::Sra as usize) << 6)
                 | (hhi << 8)
@@ -100,7 +100,7 @@ pub fn rsh_support() -> Vec<(usize, usize)> {
                 } else {
                     SIGN_SOURCE << 14
                 });
-            v.push((idx_sra, 1));
+            v.push((idx_sra, K::ONE));
         }
     }
     v
@@ -110,9 +110,9 @@ pub fn rsh_support() -> Vec<(usize, usize)> {
 pub fn rsh_table() -> &'static [K] {
     static T: std::sync::OnceLock<Vec<K>> = std::sync::OnceLock::new();
     T.get_or_init(|| {
-        let mut t = vec![0u128; 1 << (SH_O + SH_HLO + SH_HHI + SH_U)];
+        let mut t = vec![K::ZERO; 1 << (SH_O + SH_HLO + SH_HHI + SH_U)];
         for (idx, one) in rsh_support() {
-            t[idx] = one as u128;
+            t[idx] = one;
         }
         t
     })
@@ -148,26 +148,26 @@ pub struct ShiftRouterWitness {
 
 /// Build the X table (65 sources padded to 128 entries per cycle, LSB-first:
 /// entry (u, j) at index u | j<<7) and the one-hot Qlo/Qhi tables.
-pub fn shift_tables(w: &ShiftRouterWitness, n: usize) -> (Vec<K>, Vec<K>, Vec<K>, Vec<K>) {
+pub fn shift_tables(w: &ShiftRouterWitness, n: usize) -> (Vec<K>, Vec<K>, Vec<K>, Vec<u64>) {
     let cycles = 1usize << n;
     assert_eq!(w.src.len(), cycles);
     assert_eq!(w.routing.len(), cycles);
-    let mut x = vec![0u128; 1 << (SH_U + n)];
-    let mut qlo = vec![0u128; 1 << (SH_HLO + n)];
-    let mut qhi = vec![0u128; 1 << (SH_HHI + n)];
+    let mut x = vec![K::ZERO; 1 << (SH_U + n)];
+    let mut qlo = vec![K::ZERO; 1 << (SH_HLO + n)];
+    let mut qhi = vec![K::ZERO; 1 << (SH_HHI + n)];
     let mut y = vec![0u64; cycles];
     for j in 0..cycles {
         let (kind, amount) = w.routing[j];
         for u in 0..64usize {
             let bit = ((w.src[j] >> u) & 1) as u128;
-            x[(j << SH_U) | u] = bit;
+            x[(j << SH_U) | u] = crate::dep::field::from_u128(bit);
         }
         // zero source stays 0; sources 65..127 unused (0)
-        qlo[(j << SH_HLO) | (kind as usize)] = 1;
-        qhi[(j << SH_HHI) | amount] = 1;
+        qlo[(j << SH_HLO) | (kind as usize)] = K::ONE;
+        qhi[(j << SH_HHI) | amount] = K::ONE;
         y[j] = apply_shift(kind, amount, w.src[j]);
     }
-    (x, qlo, qhi, y.iter().map(|&v| v as u128).collect())
+    (x, qlo, qhi, y)
 }
 
 pub struct RouterProof {
@@ -185,13 +185,13 @@ pub fn prove_shifts(
     r_j: &[K],
     n: usize,
     challenges: &mut dyn ChallengeSource,
-) -> (RouterProof, Vec<K>) {
+) -> (RouterProof, Vec<u64>) {
     let (x, qlo, qhi, y) = shift_tables(wit, n);
     // claim: êY(r_o, r_j) over the (o, j)-shaped Y table (o [0,6), j high)
-    let mut yt = vec![0u128; 1 << (SH_O + n)];
+    let mut yt = vec![K::ZERO; 1 << (SH_O + n)];
     for j in 0..(1usize << n) {
         for o in 0..64usize {
-            yt[(j << SH_O) | o] = ((y[j] >> o) & 1) as u128;
+            yt[(j << SH_O) | o] = crate::dep::field::from_u128(((y[j] >> o) & 1) as u128);
         }
     }
     let mut pt: Vec<K> = r_o.to_vec();
@@ -266,17 +266,17 @@ pub fn verify_shifts(
                 Factor::Table(TableFactor {
                     id: 0,
                     vars: (14..14 + SH_U).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (SH_U + n)],
+                    vals: vec![K::ZERO; 1 << (SH_U + n)],
                 }),
                 Factor::Table(TableFactor {
                     id: 1,
                     vars: (6..6 + SH_HLO).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (SH_HLO + n)],
+                    vals: vec![K::ZERO; 1 << (SH_HLO + n)],
                 }),
                 Factor::Table(TableFactor {
                     id: 2,
                     vars: (8..8 + SH_HHI).chain(js..js + n).collect(),
-                    vals: vec![0u128; 1 << (SH_HHI + n)],
+                    vals: vec![K::ZERO; 1 << (SH_HHI + n)],
                 }),
                 // Rsh is PUBLIC: the verifier supplies its value at ρ* itself.
                 Factor::Table(TableFactor::span(
@@ -352,7 +352,7 @@ pub fn rst_support() -> Vec<(usize, K)> {
                     let u_s = 64 + (o - 8 * a); // source bit (o − 8a)
                     for u in [u_old, u_s] {
                         let idx = o | (h << 6) | (a << 8) | (u << 11);
-                        v.push((idx, 1));
+                        v.push((idx, K::ONE));
                     }
                 }
             }
@@ -365,9 +365,9 @@ pub fn rst_support() -> Vec<(usize, K)> {
 pub fn rst_table() -> &'static [K] {
     static T: std::sync::OnceLock<Vec<K>> = std::sync::OnceLock::new();
     T.get_or_init(|| {
-        let mut t = vec![0u128; 1 << (6 + ST_H + ST_A + ST_U)];
+        let mut t = vec![K::ZERO; 1 << (6 + ST_H + ST_A + ST_U)];
         for (idx, one) in rst_support() {
-            t[idx] = one as u128;
+            t[idx] = one;
         }
         t
     })
@@ -382,12 +382,12 @@ pub fn rst_composed_table(r_o: &[K], lowbits: &[[u8; ST_A]], n: usize) -> Vec<K>
     // Σ_{o ∈ [0,64)} w_o(r_o)·Rst(o, u, h, a) with w = eq-weights of position o.
     let dense = rst_table();
     let wts = crate::twist::word_weights(r_o);
-    let mut t = vec![0u128; 1 << (ST_H + ST_U + n)];
-    let mut o_folded = vec![0u128; 1 << (ST_H + ST_A + ST_U)];
+    let mut t = vec![K::ZERO; 1 << (ST_H + ST_U + n)];
+    let mut o_folded = vec![K::ZERO; 1 << (ST_H + ST_A + ST_U)];
     for rem in 0..(1usize << (ST_H + ST_A + ST_U)) {
-        let mut acc: K = 0;
+        let mut acc: K = K::ZERO;
         for o in 0..64usize {
-            if dense[o | (rem << 6)] != 0 {
+            if dense[o | (rem << 6)] != K::ZERO {
                 acc = add(acc, wts[o]);
             }
         }
@@ -443,14 +443,14 @@ pub fn store_inc(w: &StoreRouterWitness, j: usize) -> u64 {
 
 pub fn store_tables(w: &StoreRouterWitness, n: usize) -> (Vec<K>, Vec<K>) {
     let cycles = 1usize << n;
-    let mut x = vec![0u128; 1 << (ST_U + n)];
-    let mut q = vec![0u128; 1 << (ST_H + n)];
+    let mut x = vec![K::ZERO; 1 << (ST_U + n)];
+    let mut q = vec![K::ZERO; 1 << (ST_H + n)];
     for j in 0..cycles {
         for u in 0..64usize {
-            x[(j << ST_U) | u] = ((w.old[j] >> u) & 1) as u128;
-            x[(j << ST_U) | (64 + u)] = ((w.src[j] >> u) & 1) as u128;
+            x[(j << ST_U) | u] = crate::dep::field::from_u128(((w.old[j] >> u) & 1) as u128);
+            x[(j << ST_U) | (64 + u)] = crate::dep::field::from_u128(((w.src[j] >> u) & 1) as u128);
         }
-        q[(j << ST_H) | w.width[j]] = 1;
+        q[(j << ST_H) | w.width[j]] = K::ONE;
     }
     (x, q)
 }
@@ -474,13 +474,13 @@ pub fn prove_stores(
     // R̂c as a table over (h, u, a) — public, verifier-computable.
     let wts = crate::twist::word_weights(r_o);
     let dense = rst_table();
-    let mut rc = vec![0u128; 1 << (ST_H + ST_U + ST_A)];
+    let mut rc = vec![K::ZERO; 1 << (ST_H + ST_U + ST_A)];
     for h in 0..4usize {
         for u in 0..(1usize << ST_U) {
             for a in 0..8usize {
-                let mut acc: K = 0;
+                let mut acc: K = K::ZERO;
                 for o in 0..64usize {
-                    if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+                    if dense[o | (h << 6) | (a << 8) | (u << 11)] != K::ZERO {
                         acc = add(acc, wts[o]);
                     }
                 }
@@ -491,17 +491,17 @@ pub fn prove_stores(
     // lowbit column tables (j-tables)
     let mut lbs: Vec<Vec<K>> = Vec::new();
     for t in 0..ST_A {
-        let mut col = vec![0u128; 1 << n];
+        let mut col = vec![K::ZERO; 1 << n];
         for j in 0..(1usize << n) {
-            col[j] = wit.lowbits[j][t] as u128;
+            col[j] = crate::dep::field::from_u128(wit.lowbits[j][t] as u128);
         }
         lbs.push(col);
     }
     // fresh claim on Inc at (r_o, r_j), eq-compressed over the value point r_o.
-    let mut inc = vec![0u128; 1 << n];
+    let mut inc = vec![K::ZERO; 1 << n];
     for j in 0..(1usize << n) {
         let v = store_inc(wit, j);
-        let mut cw: K = 0;
+        let mut cw: K = K::ZERO;
         for o in 0..64usize {
             if (v >> o) & 1 == 1 {
                 cw = add(cw, wts[o]);
@@ -530,10 +530,13 @@ pub fn prove_stores(
     // eq-binding factors: 1 + a_t + LB_t(j) — a per-(a_t, LB_t) product factor;
     // represent as a table over {a_t-block ∪ j-block} per t: entry = 1 + a + lb.
     for (t, lb) in lbs.iter().enumerate() {
-        let mut et = vec![0u128; 1 << (1 + n)];
+        let mut et = vec![K::ZERO; 1 << (1 + n)];
         for j in 0..(1usize << n) {
             for b in 0..2usize {
-                et[(j << 1) | b] = add(add(1, K::from(b as u8)), lb[j]);
+                et[(j << 1) | b] = add(
+                    add(K::ONE, crate::dep::field::from_u128((b as u8) as u128)),
+                    lb[j],
+                );
             }
         }
         fs.push(Factor::Table(TableFactor {
@@ -549,11 +552,11 @@ pub fn prove_stores(
     };
     let (sc, rho_star) = prove(&inst, challenges);
     // ã values for API compatibility: the lowbit MLEs at r_j*
-    let mut avals = [0u128; ST_A];
+    let mut avals = [K::ZERO; ST_A];
     for t in 0..ST_A {
-        let mut col = vec![0u128; 1 << n];
+        let mut col = vec![K::ZERO; 1 << n];
         for j in 0..(1usize << n) {
-            col[j] = wit.lowbits[j][t] as u128;
+            col[j] = crate::dep::field::from_u128(wit.lowbits[j][t] as u128);
         }
         avals[t] = eval_mle(&col, &rho_star[js..]);
     }
@@ -579,12 +582,12 @@ pub fn verify_stores(
         Factor::Table(TableFactor {
             id: 0,
             vars: (ST_H..ST_H + ST_U).chain(js..js + n).collect(),
-            vals: vec![0u128; 1 << (ST_U + n)],
+            vals: vec![K::ZERO; 1 << (ST_U + n)],
         }),
         Factor::Table(TableFactor {
             id: 1,
             vars: (0..ST_H).chain(js..js + n).collect(),
-            vals: vec![0u128; 1 << (ST_H + n)],
+            vals: vec![K::ZERO; 1 << (ST_H + n)],
         }),
         Factor::Table(TableFactor::span(
             2,
@@ -597,7 +600,7 @@ pub fn verify_stores(
         fs.push(Factor::Table(TableFactor {
             id: 3 + t,
             vars: [ST_H + ST_U + t].into_iter().chain(js..js + n).collect(),
-            vals: vec![0u128; 1 << (1 + n)],
+            vals: vec![K::ZERO; 1 << (1 + n)],
         }));
     }
     let inst = SumcheckInstance {
@@ -623,13 +626,13 @@ pub fn verify_stores(
 pub fn rst_compressed_public(r_o: &[K]) -> Vec<K> {
     let wts = crate::twist::word_weights(r_o);
     let dense = rst_table();
-    let mut rc = vec![0u128; 1 << (ST_H + ST_U + ST_A)];
+    let mut rc = vec![K::ZERO; 1 << (ST_H + ST_U + ST_A)];
     for h in 0..4usize {
         for u in 0..(1usize << ST_U) {
             for a in 0..8usize {
-                let mut acc: K = 0;
+                let mut acc: K = K::ZERO;
                 for o in 0..64usize {
-                    if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+                    if dense[o | (h << 6) | (a << 8) | (u << 11)] != K::ZERO {
                         acc = add(acc, wts[o]);
                     }
                 }
@@ -648,11 +651,11 @@ pub fn eval_rst_composed(r_o: &[K], r_u: &[K], r_h: &[K], avals: &[K; ST_A]) -> 
     // compress at the 64-coordinate value point r_o (eq-weights per position)
     let dense = rst_table();
     let wts = crate::twist::word_weights(r_o);
-    let mut o_folded = vec![0u128; 1 << (ST_H + ST_A + ST_U)];
+    let mut o_folded = vec![K::ZERO; 1 << (ST_H + ST_A + ST_U)];
     for rem in 0..(1usize << (ST_H + ST_A + ST_U)) {
-        let mut acc: K = 0;
+        let mut acc: K = K::ZERO;
         for o in 0..64usize {
-            if dense[o | (rem << 6)] != 0 {
+            if dense[o | (rem << 6)] != K::ZERO {
                 acc = add(acc, wts[o]);
             }
         }
@@ -660,7 +663,7 @@ pub fn eval_rst_composed(r_o: &[K], r_u: &[K], r_h: &[K], avals: &[K; ST_A]) -> 
     }
     // reindex to (h, a, u) with u as the LAST block for a clean MLE eval: build
     // point list (h, a, u) and fold
-    let mut tab = vec![0u128; 1 << (ST_H + ST_A + ST_U)];
+    let mut tab = vec![K::ZERO; 1 << (ST_H + ST_A + ST_U)];
     for h in 0..4usize {
         for a in 0..8usize {
             for u in 0..(1usize << ST_U) {
@@ -714,7 +717,7 @@ mod tests {
                         let idx_base = o | ((kind as usize) << 6) | (m << 8);
                         for u in 0..=ZERO_SOURCE {
                             let idx = idx_base | (u << 14);
-                            if rsh_table()[idx] != 0 {
+                            if rsh_table()[idx] != K::ZERO {
                                 let bit = if u == ZERO_SOURCE {
                                     0u64
                                 } else {
@@ -780,10 +783,10 @@ mod tests {
         let r_j: Vec<K> = (0..n).map(|_| prior.challenge_field()).collect();
         let (proof, y) = prove_shifts(&wit, &r_o, &r_j, n, &mut RngSource::new(21));
         // recompute the claim from y
-        let mut yt = vec![0u128; 1 << (SH_O + n)];
+        let mut yt = vec![K::ZERO; 1 << (SH_O + n)];
         for j in 0..(1usize << n) {
             for o in 0..64usize {
-                yt[(j << SH_O) | o] = ((y[j] >> o) & 1) as u128;
+                yt[(j << SH_O) | o] = crate::dep::field::from_u128(((y[j] >> o) & 1) as u128);
             }
         }
         let mut pt: Vec<K> = r_o.to_vec();
@@ -797,7 +800,7 @@ mod tests {
             &r_o,
             &r_j,
             n,
-            add(claim, 1),
+            add(claim, K::ONE),
             &proof,
             &mut RngSource::new(21)
         )
@@ -821,10 +824,10 @@ mod tests {
         };
         bad.src[juse] ^= 1 << bit;
         let (proof_bad, y_bad) = prove_shifts(&bad, &r_o, &r_j, n, &mut RngSource::new(22));
-        let mut ytb = vec![0u128; 1 << (SH_O + n)];
+        let mut ytb = vec![K::ZERO; 1 << (SH_O + n)];
         for j in 0..(1usize << n) {
             for o in 0..64usize {
-                ytb[(j << SH_O) | o] = ((y_bad[j] >> o) & 1) as u128;
+                ytb[(j << SH_O) | o] = crate::dep::field::from_u128(((y_bad[j] >> o) & 1) as u128);
             }
         }
         let claim_bad = eval_mle(&ytb, &pt);
@@ -881,12 +884,12 @@ mod tests {
         // direct-segment claim the PCS proves, and the relation is what the
         // verifier checks here.
         for t in 0..ST_A {
-            let mut col = vec![0u128; 1 << n];
+            let mut col = vec![K::ZERO; 1 << n];
             for j in 0..(1usize << n) {
-                col[j] = wit.lowbits[j][t] as u128;
+                col[j] = crate::dep::field::from_u128(wit.lowbits[j][t] as u128);
             }
             let lb_val = eval_mle(&col, &rs[js..]);
-            let expected = add(add(1, rs[ST_H + ST_U + t]), lb_val);
+            let expected = add(add(K::ONE, rs[ST_H + ST_U + t]), lb_val);
             let cl = proof.sc.claims.iter().find(|c| c.id == 3 + t).unwrap();
             assert_eq!(cl.value, expected);
         }
@@ -895,7 +898,7 @@ mod tests {
             &r_o,
             &r_j,
             n,
-            add(claim, 1),
+            add(claim, K::ONE),
             &proof,
             &mut RngSource::new(31)
         )
@@ -916,12 +919,12 @@ mod tests {
         // either the sum-check fails or the lowbit claims mismatch the honest table
         let mut low_ok = true;
         for t in 0..ST_A {
-            let mut col = vec![0u128; 1 << n];
+            let mut col = vec![K::ZERO; 1 << n];
             for j in 0..(1usize << n) {
-                col[j] = wit.lowbits[j][t] as u128;
+                col[j] = crate::dep::field::from_u128(wit.lowbits[j][t] as u128);
             }
             let lb_val = eval_mle(&col, &proof_lie.rho_star[js..]);
-            let expected = add(add(1, proof_lie.rho_star[ST_H + ST_U + t]), lb_val);
+            let expected = add(add(K::ONE, proof_lie.rho_star[ST_H + ST_U + t]), lb_val);
             let cl = proof_lie.sc.claims.iter().find(|c| c.id == 3 + t).unwrap();
             if cl.value != expected {
                 low_ok = false;
@@ -941,7 +944,7 @@ mod closed_form_tests {
         let r_o: Vec<K> = (0..64).map(|_| ch.challenge_field()).collect();
         let r_u: Vec<K> = (0..ST_U).map(|_| ch.challenge_field()).collect();
         let r_h: Vec<K> = (0..ST_H).map(|_| ch.challenge_field()).collect();
-        let mut avals = [0u128; ST_A];
+        let mut avals = [K::ZERO; ST_A];
         for v in avals.iter_mut() {
             *v = ch.challenge_field();
         }
@@ -949,27 +952,32 @@ mod closed_form_tests {
         // manual: Σ over the (h, u, a) cube with eq weights
         let dense = rst_table();
         let wts = crate::twist::word_weights(&r_o);
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for h in 0..4usize {
             for u in 0..(1usize << ST_U) {
                 for a in 0..8usize {
                     // R̂c(h, a, u) = Σ_o w_o Rst(o, u, h, a)
-                    let mut rc: K = 0;
+                    let mut rc: K = K::ZERO;
                     for o in 0..64usize {
-                        if dense[o | (h << 6) | (a << 8) | (u << 11)] != 0 {
+                        if dense[o | (h << 6) | (a << 8) | (u << 11)] != K::ZERO {
                             rc = add(rc, wts[o]);
                         }
                     }
                     let mut e = crate::dep::mle::eq(
                         &r_h,
-                        &[K::from(((h >> 0) & 1) as u8), K::from(((h >> 1) & 1) as u8)],
+                        &[
+                            crate::dep::field::from_u128((((h >> 0) & 1) as u8) as u128),
+                            crate::dep::field::from_u128((((h >> 1) & 1) as u8) as u128),
+                        ],
                     );
                     e = mul(
                         e,
                         crate::dep::mle::eq(
                             &r_u,
                             &(0..ST_U)
-                                .map(|t| K::from(((u >> t) & 1) as u8))
+                                .map(|t| {
+                                    crate::dep::field::from_u128((((u >> t) & 1) as u8) as u128)
+                                })
                                 .collect::<Vec<K>>(),
                         ),
                     );
@@ -978,7 +986,9 @@ mod closed_form_tests {
                         crate::dep::mle::eq(
                             &avals.to_vec(),
                             &(0..ST_A)
-                                .map(|t| K::from(((a >> t) & 1) as u8))
+                                .map(|t| {
+                                    crate::dep::field::from_u128((((a >> t) & 1) as u8) as u128)
+                                })
                                 .collect::<Vec<K>>(),
                         ),
                     );

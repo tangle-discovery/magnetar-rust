@@ -5,8 +5,7 @@
 // producer → consumer. This local mirror keeps mmem self-contained until mpoly
 // lands; the shape must stay compatible.
 
-use crate::dep::field::K as StubK;
-use StubK as K;
+use crate::dep::field::K;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum PolyId {
@@ -31,14 +30,7 @@ pub struct VirtualClaim {
     pub value: K,
 }
 
-// ─── M3 integration: mapping onto mpoly::VirtualClaim (same representation) ──
-//
-// The stub field packs elements as u128 in the polynomial basis of
-// x^128+x^7+x^2+x+1 — exactly mfield::K's representation — so conversion is the
-// type wrap `mfield::K(bits)` and every identity proven on the stub carries
-// over bit-for-bit. `PolyIdShape` maps my per-reduction claim shapes onto the
-// real `mpoly::PolyId` (Segment(u32)/Aux(u32)/Rom(u32)/Ram0/Packed(u32));
-// marith::layout's SegId/AuxId codes slot in at the ledger wiring.
+// Mapping onto the shared F256 mpoly claim interface.
 
 pub enum PolyIdShape {
     /// one-hot address component: Aux slot per (sequence, component index)
@@ -65,65 +57,40 @@ impl PolyIdShape {
     }
 }
 
-/// Wrap a proven claim (point in stub representation) as an mpoly VirtualClaim.
-pub fn to_virtual_claim(shape: PolyIdShape, point: &[StubK], value: StubK) -> mpoly::VirtualClaim {
+/// Map a memory claim without changing either limb of any point or value.
+pub fn to_virtual_claim(shape: PolyIdShape, point: &[K], value: K) -> mpoly::VirtualClaim {
     mpoly::VirtualClaim {
         poly: shape.to_poly_id(),
-        point: point
-            .iter()
-            .map(|&x| mfield::tower256::F256::from_k(mfield::K(x)))
-            .collect(),
-        value: mfield::tower256::F256::from_k(mfield::K(value)),
+        point: point.to_vec(),
+        value,
     }
 }
 
-/// Wrap the raw u128 used by the stub into mfield::K (identity function on bits).
-pub fn wrap(x: StubK) -> mfield::K {
-    mfield::K(x)
+/// Compatibility name for the now-identical shared challenge field type.
+pub const fn wrap(x: K) -> K {
+    x
 }
 
 #[cfg(test)]
 mod integration_tests {
     use super::*;
-    use crate::dep::field::{add, frobenius, inv, mul};
     use crate::dep::transcript::RngSource;
     use crate::dep::ChallengeSource;
-
-    /// The stub field IS mfield: same pentanomial basis, so every operation
-    /// agrees bit-for-bit (the architecture-required cross-check).
-    #[test]
-    fn stub_field_matches_mfield() {
-        let mut ch = RngSource::new(0x5EED);
-        for _ in 0..64 {
-            let (a, b) = (ch.challenge_field(), ch.challenge_field());
-            let (ma, mb) = (mfield::K(a), mfield::K(b));
-            assert_eq!(mul(a, b), ma.mul(mb).0);
-            assert_eq!(add(a, b), ma.add(mb).0);
-            assert_eq!(frobenius(a), ma.frob(1).0);
-            assert_eq!(frobenius(frobenius(a)), ma.frob(2).0);
-            if a != 0 {
-                assert_eq!(inv(a), ma.inv().0);
-            }
-        }
-    }
 
     /// The stub MLE utils agree with mpoly's (LSB-first convention matches).
     #[test]
     fn stub_mle_matches_mpoly() {
         let mut ch = RngSource::new(0xBEEF);
         for m in [1usize, 4, 7] {
-            let pt: Vec<u128> = (0..m).map(|_| ch.challenge_field()).collect();
-            let table: Vec<u128> = (0..(1usize << m)).map(|_| ch.challenge_field()).collect();
+            let pt: Vec<K> = (0..m).map(|_| ch.challenge_field()).collect();
+            let table: Vec<K> = (0..(1usize << m)).map(|_| ch.challenge_field()).collect();
             let mine = crate::dep::mle::eval_mle(&table, &pt);
-            let theirs = mpoly::mle_eval(
-                &table.iter().map(|&x| mfield::K(x)).collect::<Vec<_>>(),
-                &pt.iter().map(|&x| mfield::K(x)).collect::<Vec<_>>(),
-            );
-            assert_eq!(mine, theirs.0);
+            let theirs = mpoly::fold_table256(&table, &pt);
+            assert_eq!(mine, theirs);
             let eq_mine = crate::dep::mle::eq_table(&pt);
-            let eq_theirs = mpoly::eq_table(&pt.iter().map(|&x| mfield::K(x)).collect::<Vec<_>>());
+            let eq_theirs = mpoly::eq_table256(&pt);
             for i in 0..eq_mine.len() {
-                assert_eq!(eq_mine[i], eq_theirs[i].0);
+                assert_eq!(eq_mine[i], eq_theirs[i]);
             }
         }
     }
@@ -133,11 +100,11 @@ mod integration_tests {
     #[test]
     fn virtual_claim_mapping() {
         let mut ch = RngSource::new(0x1010);
-        let point: Vec<u128> = (0..6).map(|_| ch.challenge_field()).collect();
+        let point: Vec<K> = (0..6).map(|_| ch.challenge_field()).collect();
         let value = ch.challenge_field();
         let vc = to_virtual_claim(PolyIdShape::OhComponent { aux: 7 }, &point, value);
         assert_eq!(vc.poly, mpoly::PolyId::Aux(7));
-        assert_eq!(vc.value, mfield::tower256::F256::from_k(mfield::K(value)));
+        assert_eq!(vc.value, value);
         assert_eq!(vc.point.len(), 6);
         let vc2 = to_virtual_claim(PolyIdShape::IncPacked { packed: 2 }, &point, value);
         assert_eq!(vc2.poly, mpoly::PolyId::Packed(2));

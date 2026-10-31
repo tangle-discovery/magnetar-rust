@@ -50,12 +50,12 @@ pub const ELL: usize = 64; // bits per cell (RV64I words)
 /// = Π_t (1 + r_o,t + bit_t(o)). Then ⟨r_o, v⟩ = Σ_o w_o·v_o.
 pub fn word_weights(r_o: &[K]) -> Vec<K> {
     assert_eq!(r_o.len(), ELL);
-    let mut w = vec![0u128; ELL];
+    let mut w = vec![K::ZERO; ELL];
     for o in 0..ELL {
-        let mut acc: K = 1;
+        let mut acc: K = K::ONE;
         for t in 0..ELL {
-            let bit = K::from(((o >> t) & 1) as u8);
-            acc = mul(acc, add(add(1, r_o[t]), bit));
+            let bit = crate::dep::field::from_u128((((o >> t) & 1) as u8) as u128);
+            acc = mul(acc, add(add(K::ONE, r_o[t]), bit));
         }
         w[o] = acc;
     }
@@ -65,7 +65,7 @@ pub fn word_weights(r_o: &[K]) -> Vec<K> {
 /// ⟨r_o, v⟩ — the eq-weighted sum of the 64 bits of v (a K element).
 pub fn compress_word(r_o: &[K], v: u64) -> K {
     let wts = word_weights(r_o);
-    let mut acc: K = 0;
+    let mut acc: K = K::ZERO;
     for o in 0..ELL {
         if (v >> o) & 1 == 1 {
             acc = add(acc, wts[o]);
@@ -91,7 +91,7 @@ pub const REG_SP_INDEX: usize = 2;
 pub fn m0_regs(r_k: &[K], r_o: &[K]) -> K {
     debug_assert_eq!(r_k.len(), REG_ADDR_BITS);
     let sel: Vec<K> = (0..REG_ADDR_BITS)
-        .map(|i| K::from(((REG_SP_INDEX >> i) & 1) as u8))
+        .map(|i| crate::dep::field::from_u128((((REG_SP_INDEX >> i) & 1) as u8) as u128))
         .collect();
     mul(eq(r_k, &sel), compress_word(r_o, REG_SP_WORD))
 }
@@ -104,14 +104,14 @@ pub fn zero_tail_eval(r_k: &[K], words: &[u64]) -> K {
     let w = words.len().trailing_zeros() as usize;
     assert_eq!(words.len(), 1 << w, "committed table must be pow2-padded");
     assert!(w <= r_k.len());
-    let mut tail: K = 1;
+    let mut tail: K = K::ONE;
     for i in w..r_k.len() {
-        tail = mul(tail, add(1, r_k[i]));
+        tail = mul(tail, add(K::ONE, r_k[i]));
     }
     // Î(r_low) with the packed-word trick: Σ_k eq(r_low, k)·k_word as elements.
     let r_low = &r_k[..w];
     let eqt = eq_table(r_low);
-    let mut acc: K = 0;
+    let mut acc: K = K::ZERO;
     for (k, &v) in words.iter().enumerate() {
         if v != 0 {
             // pack v's bits with basis coefficients 1 (β-basis packing is a
@@ -127,7 +127,7 @@ pub fn zero_tail_eval(r_k: &[K], words: &[u64]) -> K {
 /// For the polynomial-basis stub this is the identity on the low 64 coordinates.
 #[inline]
 pub fn pack_bits(v: u64) -> K {
-    v as K
+    crate::dep::field::from_u128(v as u128)
 }
 
 // ─── history construction (prover side, synthetic) ──────────────────────────
@@ -189,10 +189,10 @@ impl TwistTrace {
         let w = self.a / d;
         let mut comps = Vec::new();
         for i in 0..d {
-            let mut c = vec![0u128; 1 << (w + self.n)];
+            let mut c = vec![K::ZERO; 1 << (w + self.n)];
             for j in 0..(1usize << self.n) {
                 let chi = (addrs[j] >> (i * w)) & ((1 << w) - 1);
-                c[(j << w) | chi] = 1;
+                c[(j << w) | chi] = K::ONE;
             }
             comps.push(c);
         }
@@ -203,10 +203,10 @@ impl TwistTrace {
     pub fn compressed_history(&self, r_o: &[K]) -> Vec<K> {
         let h = self.history();
         let wts = word_weights(r_o);
-        let mut t = vec![0u128; 1 << (self.a + self.n)];
+        let mut t = vec![K::ZERO; 1 << (self.a + self.n)];
         for k in 0..(1usize << self.a) {
             for j in 0..(1usize << self.n) {
-                let mut acc: K = 0;
+                let mut acc: K = K::ZERO;
                 for o in 0..ELL {
                     if (h[k][j] >> o) & 1 == 1 {
                         acc = add(acc, wts[o]);
@@ -221,9 +221,9 @@ impl TwistTrace {
     /// The eq-compressed increment table IncW(j) = ⟨r_o, Inc(·,j)⟩.
     pub fn compressed_incs(&self, r_o: &[K]) -> Vec<K> {
         let wts = word_weights(r_o);
-        let mut t = vec![0u128; 1 << self.n];
+        let mut t = vec![K::ZERO; 1 << self.n];
         for j in 0..(1usize << self.n) {
-            let mut acc: K = 0;
+            let mut acc: K = K::ZERO;
             for o in 0..ELL {
                 if (self.incs[j] >> o) & 1 == 1 {
                     acc = add(acc, wts[o]);
@@ -312,15 +312,15 @@ pub fn verify_read(
         fs.push(Factor::Table(TableFactor::span(
             i,
             0,
-            vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
-            vec![0u128; 1 << (a + n)],
+            vec![K::ZERO; 1 << (a + n)].len().trailing_zeros() as usize,
+            vec![K::ZERO; 1 << (a + n)],
         )));
     }
     fs.push(Factor::Table(TableFactor::span(
         d,
         0,
-        vec![0u128; 1 << (a + n)].len().trailing_zeros() as usize,
-        vec![0u128; 1 << (a + n)],
+        vec![K::ZERO; 1 << (a + n)].len().trailing_zeros() as usize,
+        vec![K::ZERO; 1 << (a + n)],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -388,7 +388,7 @@ pub fn verify_write(
     proof: &IdentityProof,
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
-    let ph = vec![0u128; 1 << (a + n)];
+    let ph = vec![K::ZERO; 1 << (a + n)];
     let mut fs1: Vec<Factor> = vec![Factor::Eq {
         tau: r_j.to_vec(),
         first_var: a,
@@ -422,8 +422,8 @@ pub fn verify_write(
     fs2.push(Factor::Table(TableFactor::span(
         d + 1,
         a,
-        vec![0u128; 1 << n].len().trailing_zeros() as usize,
-        vec![0u128; 1 << n],
+        vec![K::ZERO; 1 << n].len().trailing_zeros() as usize,
+        vec![K::ZERO; 1 << n],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -454,9 +454,11 @@ pub fn prove_val(
 ) -> IdentityProof {
     let (a, n) = (trace.a, trace.n);
     // G(j′) = lt_mle(j′-bits, r_j), as a table over the j′ block.
-    let mut g = vec![0u128; 1 << n];
+    let mut g = vec![K::ZERO; 1 << n];
     for u in 0..(1usize << n) {
-        let bits: Vec<K> = (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
+        let bits: Vec<K> = (0..n)
+            .map(|t| crate::dep::field::from_u128((((u >> t) & 1) as u8) as u128))
+            .collect();
         g[u] = lt_mle(&bits, r_j);
     }
     let incw = trace.compressed_incs(r_o);
@@ -497,7 +499,7 @@ pub fn verify_val(
     proof: &IdentityProof,
     challenges: &mut dyn ChallengeSource,
 ) -> Result<(), &'static str> {
-    let ph = vec![0u128; 1 << (a + n)];
+    let ph = vec![K::ZERO; 1 << (a + n)];
     let mut fs = vec![Factor::Eq {
         tau: r_k.to_vec(),
         first_var: 0,
@@ -513,14 +515,14 @@ pub fn verify_val(
     fs.push(Factor::Table(TableFactor::span(
         d,
         a,
-        vec![0u128; 1 << n].len().trailing_zeros() as usize,
-        vec![0u128; 1 << n],
+        vec![K::ZERO; 1 << n].len().trailing_zeros() as usize,
+        vec![K::ZERO; 1 << n],
     )));
     fs.push(Factor::Table(TableFactor::span(
         d + 1,
         a,
-        vec![0u128; 1 << n].len().trailing_zeros() as usize,
-        vec![0u128; 1 << n],
+        vec![K::ZERO; 1 << n].len().trailing_zeros() as usize,
+        vec![K::ZERO; 1 << n],
     )));
     let inst = SumcheckInstance {
         num_vars: a + n,
@@ -561,11 +563,13 @@ pub fn check_twist_claims(
             // G(j′) at the j′-part of ρ*
             let n = trace.n;
             let pt = &proof.rho_star[a..];
-            let mut want: K = 0;
+            let mut want: K = K::ZERO;
             // G's MLE at a general point: fold the table
-            let mut g = vec![0u128; 1 << n];
+            let mut g = vec![K::ZERO; 1 << n];
             for u in 0..(1usize << n) {
-                let bits: Vec<K> = (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
+                let bits: Vec<K> = (0..n)
+                    .map(|t| crate::dep::field::from_u128((((u >> t) & 1) as u8) as u128))
+                    .collect();
                 g[u] = crate::dep::mle::lt_mle(&bits, r_j);
             }
             want = eval_mle(&g, pt);
@@ -628,14 +632,14 @@ mod tests {
         let r_o: Vec<K> = (0..ELL).map(|_| ch.challenge_field()).collect();
         // brute force: Σ_{k,o} eq(r_k,k)eq(r_o,o) M0(k,o)
         let wts = word_weights(&r_o);
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for k in 0..REG_CELLS {
             let sel: Vec<K> = (0..REG_ADDR_BITS)
-                .map(|i| K::from(((k >> i) & 1) as u8))
+                .map(|i| crate::dep::field::from_u128((((k >> i) & 1) as u8) as u128))
                 .collect();
             let e = eq(&r_k, &sel);
             let word = if k == REG_SP_INDEX { REG_SP_WORD } else { 0 };
-            let mut cw: K = 0;
+            let mut cw: K = K::ZERO;
             for o in 0..ELL {
                 if (word >> o) & 1 == 1 {
                     cw = add(cw, wts[o]);
@@ -656,9 +660,11 @@ mod tests {
         let r_k: Vec<K> = (0..a).map(|_| ch.challenge_field()).collect();
         // full-table MLE with the packing basis (coefficient 1 per bit):
         // Σ_k eq(r_k,k)·pack(word_k), word_k = words[k] if k < 16 else 0
-        let mut want: K = 0;
+        let mut want: K = K::ZERO;
         for k in 0..(1usize << a) {
-            let sel: Vec<K> = (0..a).map(|i| K::from(((k >> i) & 1) as u8)).collect();
+            let sel: Vec<K> = (0..a)
+                .map(|i| crate::dep::field::from_u128((((k >> i) & 1) as u8) as u128))
+                .collect();
             let word = if k < words.len() { words[k] } else { 0 };
             want = add(want, mul(eq(&r_k, &sel), pack_bits(word)));
         }
@@ -680,11 +686,11 @@ mod tests {
 
         // ── I2 for each read: claim from the true read-value table's MLE.
         for s in 0..p {
-            let mut rv = vec![0u128; 1 << n];
+            let mut rv = vec![K::ZERO; 1 << n];
             let wts = word_weights(&r_o);
             for j in 0..(1usize << n) {
                 let v = trace.read_value(s, j);
-                let mut cw: K = 0;
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (v >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -715,7 +721,7 @@ mod tests {
                 .expect("I2 claims ok");
 
             // tamper the claim
-            let bad = add(value, 1);
+            let bad = add(value, K::ONE);
             assert!(verify_read(
                 d,
                 a,
@@ -730,11 +736,11 @@ mod tests {
 
         // ── I3: claim from the true write-value table.
         {
-            let mut wv = vec![0u128; 1 << n];
+            let mut wv = vec![K::ZERO; 1 << n];
             let wts = word_weights(&r_o);
             for j in 0..(1usize << n) {
                 let v = trace.write_value(j);
-                let mut cw: K = 0;
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (v >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -775,7 +781,7 @@ mod tests {
                 a,
                 n,
                 &r_j,
-                add(value, 1),
+                add(value, K::ONE),
                 &proof_bad,
                 &mut RngSource::new(201)
             )
@@ -791,16 +797,20 @@ mod tests {
             let h = trace.history();
             let vs_full = trace.compressed_history(&r_o);
             // êVal at (r_k, r_o, r_j) = Σ_{k,j} eq(r_k,k)eq(r_j,j)·Vs(k,j)
-            let mut value: K = 0;
+            let mut value: K = K::ZERO;
             for idx in 0..(1usize << (a + n)) {
                 let k = idx & ((1 << a) - 1);
                 let j = idx >> a;
                 let ek: K = {
-                    let sel: Vec<K> = (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+                    let sel: Vec<K> = (0..a)
+                        .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                        .collect();
                     eq(&r_k, &sel)
                 };
                 let ej: K = {
-                    let sel: Vec<K> = (0..n).map(|t| K::from(((j >> t) & 1) as u8)).collect();
+                    let sel: Vec<K> = (0..n)
+                        .map(|t| crate::dep::field::from_u128((((j >> t) & 1) as u8) as u128))
+                        .collect();
                     eq(&r_j, &sel)
                 };
                 value = add(value, mul(mul(ek, ej), vs_full[idx]));
@@ -808,10 +818,12 @@ mod tests {
             let _ = h;
             // m0 side: brute M̂0(r_k, r_o)
             let wts = word_weights(&r_o);
-            let mut m0v: K = 0;
+            let mut m0v: K = K::ZERO;
             for k in 0..(1usize << a) {
-                let sel: Vec<K> = (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
-                let mut cw: K = 0;
+                let sel: Vec<K> = (0..a)
+                    .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                    .collect();
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (trace.m0[k] >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -823,7 +835,9 @@ mod tests {
             {
                 let g: Vec<K> = (0..(1usize << n))
                     .map(|u| {
-                        let bits: Vec<K> = (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
+                        let bits: Vec<K> = (0..n)
+                            .map(|t| crate::dep::field::from_u128((((u >> t) & 1) as u8) as u128))
+                            .collect();
                         lt_mle(&bits, &r_j)
                     })
                     .collect();
@@ -833,8 +847,11 @@ mod tests {
                 for k in 0..(1usize << a) {
                     for jj in 0..(1usize << n) {
                         let ek: K = {
-                            let sel: Vec<K> =
-                                (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
+                            let sel: Vec<K> = (0..a)
+                                .map(|t| {
+                                    crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128)
+                                })
+                                .collect();
                             eq(&r_k, &sel)
                         };
                         let mut prod = mul(ek, g[jj]);
@@ -849,28 +866,47 @@ mod tests {
                 // per-k word-level check to isolate
                 for k in 0..(1usize << a) {
                     let h = trace.history();
-                    let mut lhs: K = 0;
+                    let mut lhs: K = K::ZERO;
                     for j in 0..(1usize << n) {
-                        let sel: Vec<K> = (0..n).map(|t| K::from(((j >> t) & 1) as u8)).collect();
-                        lhs = add(lhs, mul(eq(&r_j, &sel), h[k][j] as u128));
+                        let sel: Vec<K> = (0..n)
+                            .map(|t| crate::dep::field::from_u128((((j >> t) & 1) as u8) as u128))
+                            .collect();
+                        lhs = add(
+                            lhs,
+                            mul(
+                                eq(&r_j, &sel),
+                                crate::dep::field::from_u128(h[k][j] as u128),
+                            ),
+                        );
                     }
                     let g: Vec<K> = (0..(1usize << n))
                         .map(|u| {
-                            let bits: Vec<K> =
-                                (0..n).map(|t| K::from(((u >> t) & 1) as u8)).collect();
+                            let bits: Vec<K> = (0..n)
+                                .map(|t| {
+                                    crate::dep::field::from_u128((((u >> t) & 1) as u8) as u128)
+                                })
+                                .collect();
                             lt_mle(&bits, &r_j)
                         })
                         .collect();
-                    let mut rhs: K = trace.m0[k] as u128;
+                    let mut rhs: K = crate::dep::field::from_u128(trace.m0[k] as u128);
                     for jj in 0..(1usize << n) {
-                        let sel: Vec<K> = (0..n).map(|t| K::from(((jj >> t) & 1) as u8)).collect();
+                        let sel: Vec<K> = (0..n)
+                            .map(|t| crate::dep::field::from_u128((((jj >> t) & 1) as u8) as u128))
+                            .collect();
                         // wa(k, jj): one-hot via components
-                        let mut wa: K = 1;
+                        let mut wa: K = K::ONE;
                         for i in 0..d {
                             let chi = (k >> (i * w)) & ((1 << w) - 1);
                             wa = mul(wa, write_comps[i][(jj << w) | chi]);
                         }
-                        rhs = add(rhs, mul(mul(g[jj], wa), trace.incs[jj] as u128));
+                        rhs = add(
+                            rhs,
+                            mul(
+                                mul(g[jj], wa),
+                                crate::dep::field::from_u128(trace.incs[jj] as u128),
+                            ),
+                        );
                     }
                     assert_eq!(lhs, rhs, "word-level mismatch at k={}", k);
                 }
@@ -906,7 +942,7 @@ mod tests {
                 n,
                 &r_k,
                 &r_j,
-                add(value, 1),
+                add(value, K::ONE),
                 m0v,
                 &proof,
                 &mut RngSource::new(300)
@@ -941,10 +977,10 @@ mod m2_sweep_tests {
             let wts = word_weights(&r_o);
 
             // I2
-            let mut rv = vec![0u128; 1 << n];
+            let mut rv = vec![K::ZERO; 1 << n];
             for j in 0..(1usize << n) {
                 let v = trace.read_value(0, j);
-                let mut cw: K = 0;
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (v >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -965,15 +1001,22 @@ mod m2_sweep_tests {
                 .unwrap_or_else(|e| panic!("I2 n={} failed: {}", lg, e));
             check_twist_claims(&trace, &read_comps[0], &r_o, &r_j, false, &proof)
                 .unwrap_or_else(|e| panic!("I2 claims n={} failed: {}", lg, e));
-            assert!(
-                verify_read(d, a, n, &r_j, add(value, 1), &proof, &mut RngSource::new(1)).is_err()
-            );
+            assert!(verify_read(
+                d,
+                a,
+                n,
+                &r_j,
+                add(value, K::ONE),
+                &proof,
+                &mut RngSource::new(1)
+            )
+            .is_err());
 
             // I3
-            let mut wv = vec![0u128; 1 << n];
+            let mut wv = vec![K::ZERO; 1 << n];
             for j in 0..(1usize << n) {
                 let v = trace.write_value(j);
-                let mut cw: K = 0;
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (v >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -997,28 +1040,30 @@ mod m2_sweep_tests {
 
             // I1
             let vs_full = trace.compressed_history(&r_o);
-            let mut vv: K = 0;
+            let mut vv: K = K::ZERO;
             for idx in 0..(1usize << (a + n)) {
                 let k = idx & ((1 << a) - 1);
                 let j = idx >> a;
                 let ek = eq(
                     &r_k,
                     &(0..a)
-                        .map(|t| K::from(((k >> t) & 1) as u8))
+                        .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
                         .collect::<Vec<K>>(),
                 );
                 let ej = eq(
                     &r_j,
                     &(0..n)
-                        .map(|t| K::from(((j >> t) & 1) as u8))
+                        .map(|t| crate::dep::field::from_u128((((j >> t) & 1) as u8) as u128))
                         .collect::<Vec<K>>(),
                 );
                 vv = add(vv, mul(mul(ek, ej), vs_full[idx]));
             }
-            let mut m0v: K = 0;
+            let mut m0v: K = K::ZERO;
             for k in 0..(1usize << a) {
-                let sel: Vec<K> = (0..a).map(|t| K::from(((k >> t) & 1) as u8)).collect();
-                let mut cw: K = 0;
+                let sel: Vec<K> = (0..a)
+                    .map(|t| crate::dep::field::from_u128((((k >> t) & 1) as u8) as u128))
+                    .collect();
+                let mut cw: K = K::ZERO;
                 for o in 0..ELL {
                     if (trace.m0[k] >> o) & 1 == 1 {
                         cw = add(cw, wts[o]);
@@ -1056,7 +1101,7 @@ mod m2_sweep_tests {
                 n,
                 &r_k,
                 &r_j,
-                add(vv, 1),
+                add(vv, K::ONE),
                 m0v,
                 &vproof,
                 &mut RngSource::new(3)
@@ -1065,7 +1110,7 @@ mod m2_sweep_tests {
 
             // aux tamper: flip one component bit → the component claim mismatches
             let mut badcomp = write_comps.clone();
-            badcomp[0][5] = add(badcomp[0][5], 1);
+            badcomp[0][5] = add(badcomp[0][5], K::ONE);
             assert!(
                 check_twist_claims(&trace, &badcomp, &r_o, &r_j, true, &vproof).is_err()
                     || check_twist_claims(&trace, &badcomp, &r_o, &r_j, false, &wproof).is_err()
