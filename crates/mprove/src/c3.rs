@@ -1041,7 +1041,7 @@ pub fn prove_c3_with_records(
     tmark("store");
     rmark("store");
     // ---- STAGE 8: Shout ----
-    let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
+    let (shout_proof, shout_claims, rom_claims) = crate::shout256::prove_shout(
         &shout_st,
         &fetch_bits,
         &pc_bits,
@@ -1448,7 +1448,7 @@ pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Resu
     let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
     let shout_st = ShoutStage::new(log_t, a_rom, width);
     let shout_proof = shout_stage_from_bytes(&p.shout_section)?;
-    let (shout_claims, rom_claims) = crate::memstages::verify_shout(
+    let (shout_claims, rom_claims) = crate::shout256::verify_shout(
         &shout_st,
         pc_spec.alloc.trailing_zeros() as usize,
         fetch_spec.alloc.trailing_zeros() as usize,
