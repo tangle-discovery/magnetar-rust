@@ -1,0 +1,7 @@
+{
+  "pid": 47580,
+  "launch_utc": "2026-10-31T02:38:27.717429+00:00",
+  "waiting_for_prover_pid": 8810,
+  "state": "WAITING proof pending",
+  "deadline": "UNKNOWN operator owns stop"
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "evidence/process",
+  "time": "2026-10-31T02:38:58.803993+00:00",
+  "sandbox": "sandbox-0b1b8fa8b717",
+  "runtime_actor": "magnetar-rust-sandbox-20261031b:s2:s0",
+  "branch": "runs/magnetar-rust-sandbox-20261031b/sandbox-0b1b8fa8b717",
+  "head": "22adf0bdd8ad68f25900f32b9244e2acf2f800e1",
+  "code_commit": "b7ffe113d6552ece80d4cd40df95f0fdf2658588",
+  "inherited_source": "9a945f651e3b2f2e1b1e78901c497ea10b9872e5",
+  "runtime_crates_tree": "cdaf6a0ae13f8f1265f37f69f62b7cf9cc64b003",
+  "validity": "UNKNOWN fresh HEAD 2^20 proof pending; Knowledge channel HTTP404",
+  "official_acceptance": "UNKNOWN",
+  "outside_reference_and_full_soundness": "UNKNOWN root-owned",
+  "dispute": "c309bb08b9af OPEN",
+  "checks": {
+    "offline_locked_build": "PASS",
+    "selfcheck": "exit0 PASS14 FAIL0 SKIP0",
+    "check_source": "b7ffe113d6552ece80d4cd40df95f0fdf2658588",
+    "report_canaries": "PASS 9 degraded variants UNKNOWN; partial size cannot pass growth"
+  },
+  "head_2pow12": {
+    "retired": 3141,
+    "virtual": 3142,
+    "padded": 4096,
+    "proof_bytes": 543724
+  },
+  "head_2pow14": {
+    "retired": 11727,
+    "virtual": 11728,
+    "padded": 16384,
+    "proof_bytes": 681316,
+    "proof_4x_ratio": 1.2530548587150834
+  },
+  "head_2pow20": {
+    "retired": 732652,
+    "virtual": 732653,
+    "padded": 1048576,
+    "verify_ms": "UNKNOWN",
+    "reason": "proof pending",
+    "prover_pid": 8810,
+    "prover_session": 91373,
+    "final_measurement_watcher_pid": 47580,
+    "watcher_session": 32288
+  },
+  "control_summary": "control-summary.json",
+  "control_scope": "Source-compatible reused proofs, historical generator binary UNKNOWN, seeds differ between arms; no interversion speedup claim",
+  "delivery": {
+    "last_successful_knowledge_state": "magnetar-rust-sandbox-work-verify-growth-benchmark-state",
+    "last_successful_update": "2026-10-31T02:24Z",
+    "knowledge_read_record_report_blocked": "HTTP404 since ~02:28Z",
+    "pending_raw_packet": "/home/agent/workspace/pending-knowledge/control-checkpoint"
+  },
+  "next_route": "Allow existing source-bound HEAD prover to finish and auto-run six-row interleaved final measurement; restore Knowledge transport and publish queued code/raw evidence, then obtain independent same-host remeasurement."
+}
