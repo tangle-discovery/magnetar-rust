@@ -1,0 +1,111 @@
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -21,7 +21,8 @@
+     shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,
+     verify_tape, ShoutStage, TapeStageProof,
+ };
+-use crate::memwire::{self, col_weights, StageClaim, TwistStageParams, TwistStageProof};
++use crate::twist256 as memwire;
++use crate::twist256::{col_weights, StageClaim, TwistStageParams, TwistStageProof};
+ use crate::memwire_stages::{
+     self, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,
+     state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,
+@@ -156,8 +157,8 @@
+ fn f_claim(c: &StageClaim) -> (u32, Vec<F256>, F256) {
+     (
+         c.code,
+-        c.point.iter().map(|&x| memwire::fk256(x)).collect(),
+-        memwire::fk256(c.value),
++        c.point.clone(),
++        c.value,
+     )
+ }
+ 
+@@ -192,7 +193,7 @@
+     extra_codes: Vec<(u32, Vec<u8>)>,
+     claims: Vec<(u32, Vec<F256>, F256)>,
+     /// Î claims against cm_RAM0: (point [q ‖ r_low], value).
+-    iota: Vec<(Vec<MemField>, MemField)>,
++    iota: Vec<(Vec<F256>, F256)>,
+ }
+ 
+ #[allow(clippy::too_many_arguments)]
+@@ -328,7 +329,7 @@
+         ));
+     }
+     // Î claims (both sides derive them from the RAM proof struct).
+-    let iota: Vec<(Vec<MemField>, MemField)> = (0..=1)
++    let iota: Vec<(Vec<F256>, F256)> = (0..=1)
+         .map(|k| {
+             let src = if k == 0 {
+                 &ram_proof.i2[0].rho
+@@ -1025,10 +1026,9 @@
+         .fresh
+         .clone()
+         .ok_or("RAM stage missing the fresh claim")?;
+-    let mut fresh_compressed = MEM_ZERO;
++    let mut fresh_compressed = F256::ZERO;
+     for c in 0..64 {
+-        fresh_compressed =
+-            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
++        fresh_compressed = fresh_compressed.add(wts[c].mul(fbits[c]));
+     }
+     let store_wit = memwire_stages::StoreWit {
+         old: &old,
+@@ -1090,8 +1090,8 @@
+             .map(|c| {
+                 (
+                     c.code,
+-                    c.point.iter().map(|&k| memwire::fk256(k)).collect(),
+-                    memwire::fk256(c.value),
++                    c.point.clone(),
++                    c.value,
+                 )
+             })
+             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+@@ -1130,8 +1130,8 @@
+         .iter()
+         .map(|(p, v)| {
+             (
+-                p.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
++                p.clone(),
++                *v,
+             )
+         })
+         .collect();
+@@ -1423,10 +1423,9 @@
+         .fresh
+         .clone()
+         .ok_or("RAM stage missing the fresh claim")?;
+-    let mut fresh_compressed = MEM_ZERO;
++    let mut fresh_compressed = F256::ZERO;
+     for c in 0..64 {
+-        fresh_compressed =
+-            mmem::dep::field::add(fresh_compressed, mmem::dep::field::mul(wts[c], fbits[c]));
++        fresh_compressed = fresh_compressed.add(wts[c].mul(fbits[c]));
+     }
+     let store_proof = store_stage_from_bytes(&p.store_section)?;
+     let st = store_stage_verify(&mut ts, &fq, &fj, fresh_compressed, lt, &store_proof)
+@@ -1493,8 +1492,8 @@
+             .map(|c| {
+                 (
+                     c.code,
+-                    c.point.iter().map(|&k| memwire::fk256(k)).collect(),
+-                    memwire::fk256(c.value),
++                    c.point.clone(),
++                    c.value,
+                 )
+             })
+             .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+@@ -1567,8 +1566,8 @@
+         .iter()
+         .map(|(pt, v)| {
+             (
+-                pt.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
++                pt.clone(),
++                *v,
+             )
+         })
+         .collect();
