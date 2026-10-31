@@ -1,0 +1,13 @@
+# Mandatory PCS split, 2026-10-31
+
+Field: zero-knowledge proof engineering. The hypothesis is that the already deterministic witness/aux mosaic can be committed before any challenge and reused throughout opening without changing its table, encoding or standalone interface. The strongest rival is hidden challenge dependence in upstream auxiliary construction; PCS-only tests cannot eliminate that rival for C3.
+
+Expert moves: make commitment preparation unable to accept a transcript or claims by type; retain the packed table and encoded matrix in a consumed ownership object; check the same opening against an independent byte-table oracle, transcript mutation probes and actual guest execution. Primary material is retained52cac9c, crates/mprove/src/pcs.rs, shared mpcs code and actual Fibonacci ELF. Construction3 and memory workers own their seams. No sampling/replay to discover G is allowed.
+
+Named methods: Rust ownership for matrix/table reuse, independent dense bit-table MLE oracle, byte-for-byte wrapper comparison, full-F256 sampled points, adversarial cm/claim/order tests, locked offline release build and native preprocess/prove/jailed-verify/selfcheck. Structural source guard is calibrated on five degraded variants but is not a cryptographic proof. Pass: zero test/build failures and honest CLI acceptance plus dishonest CLI rejection after C3 integration. Failure: any changed table/root, repeated top-level commit, late first absorption or transcript divergence. Root's stronger full hidden acceptance and all required claim regimes are unchanged.
+
+```text
+Implement the challenge-free PCS prepare/open ownership split in pcs.rs from the preserved shared implementation. Demonstrate the prepared table and matrix match an independent oracle and survive real postcommit VS claims, preserve standalone wrapper bytes, and run offline release, relation, honest and adversarial integration checks. Keep QROM security uncertainty, n35/n36 sampler abort and c309bb08b9af open. Publish exact source, commands, hashes and logs under the owned Knowledge prefix and push only configured discovery refs. Do not tune or edit other owners' modules.
+```
+
+No descendants created. Original mounted input/skill/profile bytes preserved in artifacts/prover-rate/pcs/repair-mounts; resource paths remain workspace relative. Existing historical audit mounts are not replaced. Branch materialized as sandbox-eac4f591968b during retained-session continuation; audit52cac9c merged, old discovery ref retained. Runtime harness/provider/model/subscription settings are supplied; no settings/profile mutation was made. New host toolchain is rustc1.99.1, unlike earlier audit1.91.1; no speed comparison is inferred.
