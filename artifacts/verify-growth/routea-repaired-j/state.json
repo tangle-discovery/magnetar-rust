@@ -1,0 +1,15 @@
+{
+  "kind": "process",
+  "worker_role": "verify-growth repaired-source remeasurement",
+  "sandbox": "sandbox-969005afa8b0",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0",
+  "initial_head": "e516379760a8eda75026f30edd9a58e862c98afe",
+  "frozen_native_source": "464ca04",
+  "native_source_diff": "empty across crates, Cargo.toml, Cargo.lock, .cargo and magnetar.json",
+  "lead_ref": "refs/disco/magnetar-rust-sandbox-20261031j/sandbox-affb2d3602b8",
+  "lead_last_seen": "ae71e73139eb74743301e6fb5e6027215019b79e",
+  "status": "local build running; bounded controls next; lead large prove not duplicated",
+  "growth": "Repaired-source 256x growth: UNKNOWN pending completed matched proofs",
+  "initial_knowledge_record": "knowledge_record#3 pending",
+  "recovery": "report_blocked read recovery says knowledge_read#1 still running, not failed"
+}
