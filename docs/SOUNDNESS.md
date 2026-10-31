@@ -1,3 +1,5 @@
+> Current audit: read [SOUNDNESS-CURRENT.md](SOUNDNESS-CURRENT.md) first. The inherited blanket120-bit/F256/Fiat-Shamir claims below are not established by the active9a945f6 code; required repairs are open. Historical derivations are retained as provenance.
+
 # Soundness ledger — Magnetar-rust
 
 Target: 120 bits of provable security (knowledge error of the full non-interactive

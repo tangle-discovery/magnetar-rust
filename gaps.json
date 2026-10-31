@@ -31,5 +31,77 @@
       "succinct-verifier"
     ],
     "evidence": "Current 9a945f6 crates/mprove/src/c3.rs prove_c3 calls adaptive protocol3::run_guest_with_end with floor semantics; crates/mprove/src/bin/magnetar-verify.rs ignores requested --cycles for C3 beyond positivity. Commission requires halt within N and verification at that count. Root rvrun zero-seed keccak-f1600 reports 7038 retired instructions. Binding audit assigned to verify-growth; inherited floor disclosure is not treated as a resolution of this contract mismatch."
+  },
+  {
+    "id": "early-commitment-binding",
+    "claims": [
+      "mosaic-pcs",
+      "binary-spartan",
+      "virtual-spartan",
+      "security-bits"
+    ],
+    "evidence": "Independent Route A/PCS/algebra audits on9a945f6 show cm_G first formed/absorbed after VS and memory challenges. Paper Construction3 requires commitment first. Prover-rate team owns deterministic early preparation and full initial statement binding."
+  },
+  {
+    "id": "fiat-shamir-message-binding",
+    "claims": [
+      "fiat-shamir-standard-hash",
+      "binary-spartan",
+      "virtual-spartan",
+      "security-bits"
+    ],
+    "evidence": "Spartan and compact challenge-only bridges omit message absorption. Algebra audit accepts impossible0*0=1 relation. Root independently reproduced a65-byte coordinated outer-polynomial mutation accepted by native CLI for the same honest public output. This is a reduction/full-proof-binding defect; no false-output CLI forgery is claimed. Verify-growth owns repair and adapted attack regression."
+  },
+  {
+    "id": "active-field-ledger-mismatch",
+    "claims": [
+      "security-bits",
+      "twist-registers",
+      "twist-ram",
+      "router-shifts",
+      "router-subword-stores",
+      "shout-bytecode"
+    ],
+    "evidence": "Active reg/RAM/scan/state/router arithmetic/challenges are F128; tape/Shout F256 sums retain F128 weighting/gamma. Existing conservative F128 rows alone4866/2^128 certify only115.751bits conditionally, not actual security or a full proof bound. Proof-size team owns actual F256 field/point/codec lift and exact byte accounting."
+  },
+  {
+    "id": "virtual-segment-discharge",
+    "claims": [
+      "virtual-spartan",
+      "mosaic-pcs"
+    ],
+    "evidence": "Algebra source audit finds all real witness segment subcubes committed and VS claims mapped to PCS, with memory checks using fresh priors. The required construction does not commit virtual segments; descriptive consumer labels do not establish that reduction."
+  },
+  {
+    "id": "cross-step-continuity",
+    "claims": [
+      "rv64i-harvard",
+      "simd-r1cs",
+      "virtual-spartan"
+    ],
+    "evidence": "Source conversion rejects next_rows; replacement halted/retired final-XOR check does not itself consume adjacent StateIn/StateOut values. General execution-chain proof remains unestablished. An end-to-end false-trace counterexample is not yet executed."
+  },
+  {
+    "id": "shout-one-hotness-refinement",
+    "claims": [
+      "shout-bytecode"
+    ],
+    "evidence": "Source H1 Boolean square-sum alone admits odd-weight bit rows. Sufficiency of H2/H4 and the complete source one-hotness refinement needs independent proof or repair; do not treat H1 alone as exact-one."
+  },
+  {
+    "id": "pcs-query-index-envelope",
+    "claims": [
+      "ligerito-evaluation",
+      "mosaic-pcs"
+    ],
+    "evidence": "Tiny malformed proofs at advertised packed n35/n36 abort after2^32/2^33 row counts truncate to u32 zero in sample_queries. Operational supported envelope needs full-width sampling and no abort; n34 observed false rather than abort."
+  },
+  {
+    "id": "noninteractive-soundness-loss",
+    "claims": [
+      "security-bits",
+      "fiat-shamir-standard-hash"
+    ],
+    "evidence": "Historical SOUNDNESS.md350-360 multiplies rows1-15 byN_ch, later D6/extended notes exempt query/binding row15 using unnamed additive QROM treatment. Exact theorem/adversary regime and all loss terms remain unestablished; parameter arithmetic alone is not an end-to-end certificate."
   }
 ]
