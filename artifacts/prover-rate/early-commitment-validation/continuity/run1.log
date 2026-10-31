@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run-seam.py", line 43, in <module>
+    if p.returncode:raise ValueError('rustc failed; see compile.json')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: rustc failed; see compile.json

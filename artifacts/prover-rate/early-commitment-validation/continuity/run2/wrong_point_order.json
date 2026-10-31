@@ -1,0 +1,24 @@
+{
+  "case": "wrong_point_order",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+    "wrong_point_order"
+  ],
+  "exit": 0,
+  "elapsed_ns": 92263206,
+  "stdout": "{\"case\":\"wrong_point_order\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":false,\"accepted\":false,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+  "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+  "observations": {
+    "case": "wrong_point_order",
+    "a_rom": 6,
+    "width": 39,
+    "log_t": 4,
+    "trusted_entry": 17,
+    "module_ok": true,
+    "pcs_ok": false,
+    "accepted": false,
+    "direct_broken_trace_rejected": false,
+    "proof_bytes": 448,
+    "high_limbs_nonzero": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case": "honest",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/early-commitment-validation/continuity/run2/seam",
+    "honest"
+  ],
+  "exit": 0,
+  "elapsed_ns": 81643281,
+  "stdout": "{\"case\":\"honest\",\"a_rom\":6,\"width\":39,\"log_t\":4,\"trusted_entry\":17,\"module_ok\":true,\"pcs_ok\":true,\"accepted\":true,\"direct_broken_trace_rejected\":false,\"proof_bytes\":448,\"high_limbs_nonzero\":true}\n",
+  "stderr": "[isolated-seam-marker] pcs:build_g\n[isolated-seam-marker] pcs:pack\n[isolated-seam-marker] pcs:commit\n[isolated-seam-marker] pcs:batch\n[isolated-seam-marker] pcs:ringswitch\n",
+  "observations": {
+    "case": "honest",
+    "a_rom": 6,
+    "width": 39,
+    "log_t": 4,
+    "trusted_entry": 17,
+    "module_ok": true,
+    "pcs_ok": true,
+    "accepted": true,
+    "direct_broken_trace_rejected": false,
+    "proof_bytes": 448,
+    "high_limbs_nonzero": true
+  }
+}

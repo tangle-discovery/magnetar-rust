@@ -38,3 +38,4 @@ __pycache__/
 !fresh-baseline/vk.bin
 !fresh-baseline/public.json
 publication/
+continuity/publication/
