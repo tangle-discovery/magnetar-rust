@@ -1,0 +1,103 @@
+{
+  "source": "421c0412bb6f4426e2be1a4443c6f13640f42e7e",
+  "verifier_sha256": "a0502a67cb73050951c1b1bb82e7edf68cf0f3cbae886f1718663d61c693b84e",
+  "honest_proof_sha256": "4c60b5a58d436a3b438744eb24ae1a6b80253708d2ee4c762fa77ade1f3f0a07",
+  "controls": [
+    {
+      "name": "state-coordinated-high-limbs",
+      "offsets": [
+        [
+          179944,
+          2
+        ],
+        [
+          179976,
+          1
+        ]
+      ],
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/state-coordinated-high-limbs.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 24.23 ms REJECT\nmagnetar-verify: REJECT \u2014 state continuity: round polynomial sum mismatch\n",
+      "proof_sha256": "0c802af100612a2d1bccb8d98a30f05fe20144a6378bc07a4261a8764b6e889d"
+    },
+    {
+      "name": "shift-output-high-limb",
+      "offsets": [
+        [
+          181744,
+          1
+        ]
+      ],
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/shift-output-high-limb.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 24.29 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round does not telescope\n",
+      "proof_sha256": "d9f4ca5a6195788090ee159f80842c9360d41d63b076908ef80c81b018219d6a"
+    },
+    {
+      "name": "store-round-high-limb",
+      "offsets": [
+        [
+          187144,
+          1
+        ]
+      ],
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/store-round-high-limb.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 32.07 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round does not telescope\n",
+      "proof_sha256": "b64c86502bcaa9dffc80e19ce0807faa77e5384e77b3206646bd54544bf38ac6"
+    },
+    {
+      "name": "state-round-high-limb",
+      "offsets": [
+        [
+          179492,
+          1
+        ]
+      ],
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/state-round-high-limb.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/after/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 27.48 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state round 1 does not telescope\n",
+      "proof_sha256": "3c38b503bbf7197bfaa0e51319db0e2f8699a3512b8fd7699699282999ffad7a"
+    }
+  ]
+}

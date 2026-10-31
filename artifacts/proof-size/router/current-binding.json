@@ -1,0 +1,527 @@
+{
+  "commit": "421c0412bb6f4426e2be1a4443c6f13640f42e7e",
+  "branch": "runs/magnetar-rust-sandbox-20261031g/sandbox-3c1f2d4b097d",
+  "guest": "/home/agent/workspace/repo/guests/fibonacci.elf",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "proof_sha256": "83e3b847316f354672812ce40ddc74b4e0921c30d4bc5e3d20c91260a1666c4a",
+  "proof_bytes": 462812,
+  "vk_sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+  "vk_bytes": 155,
+  "cm_g": "117f3f78e8f95eafe8cfcd97591ed746e0617b5ad81aa6b514495225fc160d30",
+  "log_t": 7,
+  "retired": 108,
+  "output_bytes": 8,
+  "log_l2": 3,
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "sha256": "957567a48a43b8fcd5f8bced16556013b8e46780d51eeb2196d7414df8ecaec0"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "sha256": "6dcc10070670d1520a4efe21170654e749e5d4a4974a31ec49f14c65c1b9e099"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "sha256": "a0502a67cb73050951c1b1bb82e7edf68cf0f3cbae886f1718663d61c693b84e"
+    }
+  },
+  "public": {
+    "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "output": "c04d91d4175b9ee1"
+  },
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "cases": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.20197466388344765,
+      "cpu_s": 0.023793,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 4.586790353059769,
+      "cpu_s": 1.3949669999999998,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/honest/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/honest/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.22729358449578285,
+      "cpu_s": 0.06701199999999996,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/coordinated-key-public-identity-rebound/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/coordinated-key-public-identity-rebound/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/coordinated-key-public-identity-rebound/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.11820221319794655,
+      "cpu_s": 0.01963999999999999,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-rom-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-rom-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-rom-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.051781877875328064,
+      "cpu_s": 0.01926800000000012,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-ram0-root/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-ram0-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-ram0-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.05712873116135597,
+      "cpu_s": 0.019425000000000026,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-entry",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-entry/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-entry/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07991011068224907,
+      "cpu_s": 0.019670000000000132,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-config",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-config/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/vk-config/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.023518458008766174,
+      "cpu_s": 0.007783999999999902,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07242193818092346,
+      "cpu_s": 0.019670000000000076,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/input-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.046514615416526794,
+      "cpu_s": 0.019044999999999923,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.16017773002386093,
+      "cpu_s": 0.01973199999999986,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-7",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-7/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-7/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-byte-7/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.13124309480190277,
+      "cpu_s": 0.019306000000000156,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-append",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-append/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-append/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07373595610260963,
+      "cpu_s": 0.019879000000000036,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-empty",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-empty/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/output-empty/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.08604949340224266,
+      "cpu_s": 0.019062000000000023,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.008046034723520279,
+      "cpu_s": 0.00204699999999991,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-logT",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-logT/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-logT/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-logT/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.045611411333084106,
+      "cpu_s": 0.01951799999999987,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-retired/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-retired/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/header-retired/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07405195012688637,
+      "cpu_s": 0.019511000000000223,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.12346213310956955,
+      "cpu_s": 0.019391999999999687,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-31/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/cmG-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.04946616664528847,
+      "cpu_s": 0.019724000000000186,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-low",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-low/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-low/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-low/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.12781809270381927,
+      "cpu_s": 0.027181999999999762,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-input-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07082591205835342,
+      "cpu_s": 0.027068000000000092,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-output-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-output-high/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-output-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/state-continuity-output-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.12300194427371025,
+      "cpu_s": 0.02686100000000008,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "combined-state-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/combined-state-version/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/combined-state-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/combined-state-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.07225384563207626,
+      "cpu_s": 0.026926999999999923,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "VS-round-message",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/VS-round-message/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/VS-round-message/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding/VS-round-message/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size/router/current-binding",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.11967521160840988,
+      "cpu_s": 0.019781000000000104,
+      "peak_rss_kib": null
+    }
+  ],
+  "unknowns": [
+    "full hidden gate",
+    "F256 integration",
+    "virtual discharge/continuity/onehot/QROM closure",
+    "paper-scale rate/peakRSS"
+  ],
+  "scope": "CLI statement-integrity mutations, not a full honest-KeyGen forgery test"
+}

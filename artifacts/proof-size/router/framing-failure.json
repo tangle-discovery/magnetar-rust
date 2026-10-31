@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "artifacts/prover-rate/algebra/repair_probe.py",
+    "--repo",
+    ".",
+    "--out",
+    "artifacts/router/current-binding",
+    "--guest",
+    "guests/fibonacci.elf"
+  ],
+  "source": "421c0412bb6f4426e2be1a4443c6f13640f42e7e",
+  "original_script_sha256": "76288d7b541dad1b87072c6b5622997cf3bc7e442717e0e130406381bd6e8fa6",
+  "honest_exit": 1,
+  "stderr": "magnetar-verify: REJECT \u2014 invalid json\n",
+  "cause": "Inherited script writes compact JSON; native parser requires colon-space-quote. Producer JSON is accepted.",
+  "repair": "Copied script preserves all21 mutations and expected exits; only JSON serialization uses native producer spacing. Shared parser and inherited script are unchanged."
+}

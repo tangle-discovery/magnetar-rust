@@ -1,0 +1,217 @@
+{
+  "code_source": "421c0412bb6f4426e2be1a4443c6f13640f42e7e",
+  "base_source": "948144a2d4f84455742c330318a9c770932569dc",
+  "sandbox": "sandbox-3c1f2d4b097d",
+  "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "checks": [
+    {
+      "name": "offline_release",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "    Finished `release` profile [optimized] target(s) in 2m 47s"
+      ],
+      "full_log_sha256": "25a965452b1bc0ee6a75620b2a65485a92c4f004b4f04ea79889ecab665847e1"
+    },
+    {
+      "name": "selfcheck",
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "PASS=14 FAIL=0 SKIP=0"
+      ],
+      "full_log_sha256": "c4eba041a1e4df52305044cf1cd1467c6a80d3c9cd9786ecf5b9ee35a41970df"
+    },
+    {
+      "name": "router_state_pcs",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "router_state_full_width_claims_reach_actual_pcs"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "    Finished `release` profile [optimized] target(s) in 3m 50s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 0.84s"
+      ],
+      "full_log_sha256": "2ef84c62c0b2982398b73cda0938aa943ce87c7077170e7d082d8dadd5c32569"
+    },
+    {
+      "name": "continuity",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "continuity"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "    Finished `release` profile [optimized] target(s) in 0.16s",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 7.57s"
+      ],
+      "full_log_sha256": "cc77da35d8ff6bc3426bbac94fea8a69c54f17ccfbbe82158db67405dfb4c27b"
+    },
+    {
+      "name": "entry",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "forged_entry_rejected"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "    Finished `release` profile [optimized] target(s) in 0.08s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 7.22s"
+      ],
+      "full_log_sha256": "64f3000b80d346b8d9fd505c7b6f1a1963f14e233df6456ffe1754ac1a5897de"
+    },
+    {
+      "name": "router_properties",
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--test",
+        "router256_props"
+      ],
+      "environment": {
+        "RUSTC_WRAPPER": "",
+        "MAGNETAR_THREADS": "4",
+        "GUEST_ELF": "$PWD/guests/fibonacci.elf"
+      },
+      "exit": 0,
+      "decisive_stdout": [
+        "    Finished `release` profile [optimized] target(s) in 36.44s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s"
+      ],
+      "full_log_sha256": "16e98671c913bc430c5e1a04c6273cf3b068703667b7a0ddd3cbd52d6732f3bb"
+    }
+  ],
+  "proof_bytes": {
+    "before": 462812,
+    "after": 462812,
+    "delta": 0
+  },
+  "section_bytes": [
+    {
+      "name": "vs",
+      "before": 8356,
+      "after": 8356,
+      "delta": 0
+    },
+    {
+      "name": "regs",
+      "before": 48876,
+      "after": 48876,
+      "delta": 0
+    },
+    {
+      "name": "ram",
+      "before": 74836,
+      "after": 74836,
+      "delta": 0
+    },
+    {
+      "name": "tape",
+      "before": 24856,
+      "after": 24856,
+      "delta": 0
+    },
+    {
+      "name": "scan",
+      "before": 22500,
+      "after": 22500,
+      "delta": 0
+    },
+    {
+      "name": "state",
+      "before": 2260,
+      "after": 2260,
+      "delta": 0
+    },
+    {
+      "name": "shift",
+      "before": 5388,
+      "after": 5388,
+      "delta": 0
+    },
+    {
+      "name": "store",
+      "before": 4312,
+      "after": 4312,
+      "delta": 0
+    },
+    {
+      "name": "shout",
+      "before": 9796,
+      "after": 9796,
+      "delta": 0
+    },
+    {
+      "name": "mosaic",
+      "before": 261576,
+      "after": 261576,
+      "delta": 0
+    }
+  ],
+  "workload_note": "Fibonacci,32 zero seed bytes,cycles argument4096; actual logT7/retired108. Diagnostic only.",
+  "open": "Twist starting fq/fj/value still F128 on this base, full F256 Twist integration and whole-system theorem remain root-owned and open. security_bits stays0."
+}
