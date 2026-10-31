@@ -250,12 +250,18 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--bins", type=Path, default=ROOT / "target/release")
     ap.add_argument("--command", nargs=argparse.REMAINDER)
-    args = ap.parse_args()
+    # Preserve native argv literally, including the child's own `--` delimiter.
+    raw = sys.argv[1:]
+    command = None
+    if "--command" in raw:
+        index = raw.index("--command")
+        command, raw = raw[index + 1:], raw[:index]
+    args = ap.parse_args(raw)
     p = Probe(args.out, args.bins)
     if args.mode == "command":
-        if not args.command:
+        if not command:
             ap.error("command mode requires --command ARGV...")
-        row = p.run("command", args.command, timeout=2100)
+        row = p.run("command", command, timeout=2100)
         sys.exit(row["exit"] if row["exit"] >= 0 else 1)
     {"matrix": matrix, "growth": growth}[args.mode](p)
 
