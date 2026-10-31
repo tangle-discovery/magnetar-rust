@@ -1,0 +1,83 @@
+{
+  "phase": "before",
+  "source": "948144a2d4f84455742c330318a9c770932569dc",
+  "dirty": " M crates/mprove/src/lib.rs\n?? artifacts/router/\n?? crates/mprove/src/memwire_stages256.rs\n?? crates/mprove/src/router_field256.rs\n?? crates/mprove/tests/router256_props.rs\n",
+  "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "cycles_argument": 4096,
+  "machine": {
+    "system": "Linux",
+    "node": "458a51a6577c",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "binaries": {
+    "magnetar-preprocess": "7266b547c51edcebbd013cf9965567079f3d6674edd9c2f07bc46e36c24555b4",
+    "magnetar-prove": "834e0b150e1af2895989bcf11939445c8bb21b359c759c492bd0966cadb2bd24",
+    "magnetar-verify": "2eb432908f91f027bf04b5cf85e8ec44ee4b5c5abc09a60faddcf8741c433dbd"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/router/before/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.09143567085266113
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/router/before/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/router/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/router/before/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 5.201711654663086
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/router/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/router/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/router/before/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.19451141357421875
+    }
+  ],
+  "proof_bytes": 462812,
+  "proof_sha256": "84f5d62252531f7da475606caab8ebfbd296939d2a4687e93a42b671d2126223",
+  "sections": {
+    "vs": 8356,
+    "regs": 48876,
+    "ram": 74836,
+    "tape": 24856,
+    "scan": 22500,
+    "state": 2260,
+    "shift": 5388,
+    "store": 4312,
+    "shout": 9796,
+    "mosaic": 261576
+  },
+  "log_t": 7,
+  "retired": 108,
+  "parsed_end": 462812
+}

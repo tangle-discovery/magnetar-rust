@@ -1,0 +1,14 @@
+Source:948144a2d4f84455742c330318a9c770932569dc
+Sandbox:sandbox-3c1f2d4b097d
+Command:RUSTC_WRAPPER= cargo test -p mprove --offline --locked --test router256_props
+
+test state_full_width_codec_and_coordinated_claim_control ... ok
+test stores_full_width_widths_offsets_and_codec ... ok
+test shifts_full_width_all_messages_and_codec ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.64s
+
+
+Expected:3 passed; 0 failed
+Initial build: cargo absent; bootstrapped stable1.99.1; inherited RUSTC_WRAPPER=sccache unavailable so invoked with RUSTC_WRAPPER=.
+Initial protocol check found two match arms with numeric zero; repaired to F256::ZERO.

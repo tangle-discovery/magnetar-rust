@@ -13,6 +13,7 @@ pub mod memstages;
 pub mod memstages_stages;
 pub mod memwire;
 pub mod memwire_stages;
+pub mod memwire_stages256;
 pub mod pcs;
 pub mod preprocess;
 pub mod protocol;
