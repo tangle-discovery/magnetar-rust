@@ -6,8 +6,9 @@ ROL(a,1) already exists while constructing D4. The desired first-row lane is
 ROL(b^~D1,1)=~ROL(b,1)^E; ~ROL(b,1) already exists for D0.
 This eliminates a rotate triple and one NOT, with unchanged physical homes.
 The final chi reuses NOT(x23) in its home to emit lane2 without another NOT.
-Every other D1 consumer changes its rotate immediate by-1. All later source
-instructions, output order, iota pool and ECALL ABI are preserved exactly.
+Every other D1 consumer changes its rotate immediate by-1. Outside the two
+identified regions, source instructions, output order, iota pool and ECALL ABI
+are preserved exactly.
 """
 import argparse
 import hashlib
