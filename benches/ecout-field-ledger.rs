@@ -1,11 +1,22 @@
 //! Source-bound ECOUT diagnostic. Link the current production rlibs; no proof
 //! acceptance or complete security claim is inferred from local/host checks.
-use marith::{cols::Cols, layout::{Layout, SegId}, r1cs::{self, ZCols}, visa::{alu_bits as ab, MachineConfig}};
+use marith::{cols::Cols, layout::{Layout, SegId}, r1cs::ZCols, visa::{alu_bits as ab, MachineConfig}};
 use mfield::tower256::F256;
 use mhash::Transcript;
 use mprove::memwire256::*;
 use mprove::memshape256::{Factor,Product,TableFactor,SumcheckInstance,OnehotSc};
 use std::{env, fs};
+pub use marith::{cols,constraints,layout,r1cs,s1,visa};
+pub use mprove::{memshape256,memstages,memwire256};
+#[path="../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source/ecout_constraints.rs"]
+mod repair_range;
+mod repair_read {
+    include!("../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs");
+    include!("../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-factors.rs");
+    pub fn audit_prefix(t:&mut Transcript,l:&marith::layout::Layout)->Vec<F256>{prefix(t,&[0;32],l).unwrap()}
+    pub fn audit_bits(t:&mut Transcript,v:&[F256])->Vec<F256>{bit_weights(t,v).unwrap()}
+    pub fn audit_leaves(l:&marith::layout::Layout,m:&MosaicLayout,c:&[u32],r:&[F256],q:&[F256],rho:&[F256],v:&[F256],f:&[F256])->Vec<GLeaf>{leaves(l,m,c,r,q,rho,v,f).unwrap()}
+}
 type K=F256;
 include!("../artifacts/proof-size-d/ecout-field-ledger/source-registry.rs");
 
@@ -54,11 +65,76 @@ fn geometry(a: u32,n: u32,h: u32,ramlog: u32) {
 fn charge(name: &str, degree: usize, multiplicity: usize, support_delta: usize) {
     println!("{{\"type\":\"register_nonSC\",\"name\":{name:?},\"arithmetic_field\":\"GF(2^256)\",\"degree\":{degree},\"multiplicity\":{multiplicity},\"support_delta\":{support_delta},\"scope\":\"conditional fixed-polynomial public-coin charge\"}}");
 }
+fn repair_cpu_geometry(a:u32,n:u32) {
+    let l=Layout::new(a,30,n);let c=Cols::new(l.clone());let z=ZCols::new(a,l.total_cols());
+    let mut s=marith::s1::build_s1(&c,&MachineConfig::FULL,&z);
+    let old=s.mats.num_rows();
+    let before=mprove::protocol3::convert_marith(&mprove::protocol3::widen_s1(&s.mats),&z).unwrap();
+    repair_range::extend_s1(&mut s,&c,&z).unwrap();
+    let after=mprove::protocol3::convert_marith(&mprove::protocol3::widen_s1(&s.mats),&z).unwrap();
+    println!("{{\"type\":\"repair_CPU_geometry\",\"a_rom\":{a},\"log_t\":{n},\"before_rows\":{old},\"after_rows\":{},\"before_log_m\":{},\"after_log_m\":{},\"w_columns\":{},\"retirement_delta\":0,\"trace_row_delta\":0,\"new_G_tables\":0}}",s.mats.num_rows(),before.log_m,after.log_m,l.total_cols());
+}
+fn repair_audit(l:&Layout,c:&Cols,z:&ZCols,mut s:marith::s1::S1,trace:&marith::trace::Trace,recs:&[mvm::micro::StepRecord],seed:&[u8;32],retired:u32,output:&[u8]) {
+    let n=l.log_t as usize;let old=s.mats.num_rows();
+    repair_range::extend_s1(&mut s,c,z).unwrap();
+    let xb:Vec<_>=seed.iter().flat_map(|v|(0..8).map(move |i|(v>>i)&1)).collect();
+    let mut checked=0;
+    for u in 0..trace.w_bits.rows() {
+        let zz=r1cs::build_z(&trace.w_bits.to_row_bytes(u),&xb);
+        for row in &s.mats.rows[old..]{assert!(r1cs::check_row(row,&zz,&zz).is_ok());checked+=1;}
+    }
+    for row in &s.mats.rows[old..] {
+        println!("{{\"type\":\"repair_row\",\"id\":{},\"name\":{:?},\"a\":{},\"b\":{},\"c\":{}}}",row.id,s.reg.info(row.id).unwrap().name,entries(&row.a),entries(&row.b),entries(&row.c));
+    }
+    let extra=mprove::c3::stage_extra_lens(l.log_t,output.len().max(1).next_power_of_two().trailing_zeros(),l.a_rom);
+    let (ml,codes,gl)=mprove::pcs::mosaic_layout_for(l.a_rom,l.log_t,&extra).unwrap();
+    let regs=build_mem_witness(recs,l.log_t).regs;
+    let p=TwistStageParams{a:REGS_A,d:REGS_D,n,p:2,log_words:0,regs:true,inc_code:AUX_INC_REGS,prior_row_low:false};
+    let aux=build_twist_aux(&regs,&p);
+    let mut ts=Transcript::new("ECOUT/source-ledger/diagnostic-points/v1");
+    // No commitment or reduction proof is manufactured here. Root is a
+    // placeholder and rho is an arbitrary diagnostic point; the gate rejects.
+    let r=repair_read::audit_prefix(&mut ts,l);let er=mpoly::eq_table256(&r);
+    let values:Vec<_>=(0..64).map(|bit|er.iter().enumerate().fold(F256::ZERO,|a,(u,e)|if trace.w_bits.bit(u,c.a(ab::EC_A1,bit) as usize)==1{a.add(*e)}else{a})).collect();
+    let q=repair_read::audit_bits(&mut ts,&values);
+    let rho:Vec<_>=(0..n).map(|_|ts.challenge_field256(mhash::dom::TWIST)).collect();
+    let mut finals=vec![mprove::memshape256::lt_mle(&rho,&r),F256::ZERO,F256::ZERO,F256::ZERO];
+    let proto=repair_read::audit_leaves(l,&ml,&codes,&r,&q,&rho,&values,&finals);
+    for (i,leaf) in proto.iter().enumerate().skip(64) {
+        let src=aux.iter().find(|(code,b)|*code==leaf.code&&b.bits==(1usize<<leaf.point.len())).unwrap();
+        let table:Vec<_>=(0..src.1.bits).map(|k|mfield::K(src.1.bit(k) as u128)).collect();
+        finals[i-63]=mpoly::mle_eval256(&table,&leaf.point);
+    }
+    let leaves=repair_read::audit_leaves(l,&ml,&codes,&r,&q,&rho,&values,&finals);
+    let mut aliases=0;let mut misroutes=0;
+    for (i,leaf) in leaves.iter().enumerate() {
+        let matches:Vec<_>=codes.iter().enumerate().filter(|(k,v)|**v==leaf.code&&ml.log_len(*k)==leaf.point.len()).map(|(k,_)|k).collect();
+        if matches.len()!=1 {aliases+=1;}if matches[0]!=leaf.component{misroutes+=1;}
+        println!("{{\"type\":\"repair_leaf\",\"occurrence\":{i},\"component\":{},\"code\":{},\"point\":{},\"value\":\"{}\",\"G_vars\":{gl},\"suffix\":{},\"suffix_len\":{},\"code_length_candidates\":{matches:?}}}",leaf.component,leaf.code,point(&leaf.point),field(leaf.value),ml.suffix(leaf.component),ml.suffix_len(leaf.component));
+    }
+    let product=repair_read::audit_source_product(n);
+    let degrees:Vec<_>=(0..n).map(|v|product.iter().filter(|f|match f{msumcheck::CFactor::Tab{pos,..}=>pos.contains(&v),_=>panic!("new source factor needs review")}).count()).collect();
+    let caps=repair_read::audit_source_caps(n);assert_eq!(degrees,caps);
+    let shape=repair_read::ReadProof{a1_values:values,sumcheck:memstages::ScProof{rounds:caps.iter().map(|d|vec![F256::ZERO;d+1]).collect(),finals}};
+    let wire=repair_read::to_bytes(&shape,n).unwrap();let decoded=repair_read::from_bytes(&wire,n).unwrap();
+    assert_eq!(decoded.a1_values,shape.a1_values);
+    println!("{{\"type\":\"repair_degree_support\",\"cycle_coordinates\":{},\"bit_coordinates\":{},\"factor_degrees\":{degrees:?},\"verifier_caps\":{caps:?},\"arithmetic_field\":\"GF(2^256)\",\"wire_shape_bytes\":{},\"wire_scope\":\"codec shape only; no proof validity asserted\"}}",r.len(),q.len(),wire.len());
+    for bit in 0..64 {
+        let refs:Vec<_>=s.mats.rows.iter().filter(|row|row.a.iter().chain(&row.b).chain(&row.c).any(|x|x.0==c.a(ab::EC_A1,bit))).map(|row|row.id).collect();
+        println!("{{\"type\":\"repair_a1_path\",\"bit\":{bit},\"CPU_rows\":{refs:?},\"fixed_read_occurrence\":{bit},\"register\":11,\"initial_value\":0,\"scope\":\"staged reduction requires all67 leaves at early common G\"}}");
+    }
+    repair_cpu_geometry(l.a_rom,l.log_t);
+    println!("{{\"type\":\"repair_summary\",\"retired\":{retired},\"rows\":{},\"log_t\":{n},\"a_rom\":{},\"out_bytes\":{},\"added_rows\":{},\"new_row_checks\":{checked},\"leaves\":{},\"ambiguous_code_length_leaves\":{aliases},\"wrong_first_match_leaves\":{misroutes},\"new_read_ports\":0,\"new_trace_rows\":0,\"new_columns\":0,\"cryptographic_gate\":\"REJECT_UNINTEGRATED\",\"diagnostic_root\":\"placeholder; no commitment supplied\",\"history_point\":\"arbitrary diagnostic; actual verification uses sumcheck rho\"}}",recs.len(),l.a_rom,output.len(),s.mats.num_rows()-old,leaves.len());
+}
 fn main() {
     let arg: Vec<_>=env::args().collect();
     if arg.get(1).map(String::as_str)==Some("--geometry") {
         geometry(arg[2].parse().unwrap(),arg[3].parse().unwrap(),arg[4].parse().unwrap(),arg[5].parse().unwrap());
         return;
+    }
+    if arg.get(1).map(String::as_str)==Some("--repair-geometry") {
+        let a=arg[2].parse().unwrap();let n=arg[3].parse().unwrap();repair_cpu_geometry(a,n);
+        geometry(a,n,arg[4].parse().unwrap(),arg[5].parse().unwrap());return;
     }
     let bytes=fs::read(&arg[1]).unwrap();
     let prog=mvm::elf::load(&bytes).unwrap();
@@ -90,6 +166,9 @@ fn main() {
     let s1=marith::s1::build_s1(&cols,&MachineConfig::FULL,&zc);
     let s2=marith::s2::build_s2(&cols,&MachineConfig::FULL,&zc);
     let trace=marith::trace::build_trace(&recs,&seed,layout.clone());
+    if arg.get(2).map(String::as_str)==Some("--repair-ledger") {
+        repair_audit(&layout,&cols,&zc,s1,&trace,&recs,&seed,retired,&output);return;
+    }
     let xb:Vec<u8>=seed.iter().flat_map(|v|(0..8).map(move |i|(v>>i)&1)).collect();
     let mut checks=0;
     for u in 0..len {

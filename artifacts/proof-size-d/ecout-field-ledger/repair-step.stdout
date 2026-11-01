@@ -1,0 +1,2 @@
+ECOUT_FIXED_READ_LEDGER_PASS rows61 bits64 leaves67 geometries9; delta=(5n+6)/q CONDITIONAL; activation=OPEN; full_system=0/120
+ECOUT_AUTHENTICATION_REQUIRED_REJECT: canonical s1/C3 section/explicit-index common PCS integration absent

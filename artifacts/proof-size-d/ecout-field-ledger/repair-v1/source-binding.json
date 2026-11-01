@@ -1,0 +1,18 @@
+{
+  "source": "0d24c6263c8ac5f21033648100163287fb8858c9",
+  "original_sources": {
+    "crates/marith/src/ecout_constraints.rs": {
+      "sha256": "13054cf92f9ee71a14834402d9a1b56391dd11b7aecb8cab74dc42d169f7c2a0",
+      "bytes": 2671
+    },
+    "crates/mprove/src/ecout_third_read.rs": {
+      "sha256": "8a61743c25c4f6319e0b3fe20c4a5a262a5b33ca506676e3ba6d86420eeb5afd",
+      "bytes": 13034
+    }
+  },
+  "derived_body_doc_change_only": true,
+  "factor_initializer": "    let mut factors: Vec<Vec<F256>> = vec![vec![F256::ZERO; t]; 4];",
+  "factor_constructor": "    let pos: Vec<_> = (0..n).collect();\n    let product: Vec<_> = factors\n        .into_iter()\n        .map(|src| CFactor::Tab {\n            src: Arc::new(src),\n            pos: pos.clone(),\n        })\n        .collect();\n",
+  "verifier_caps_expression": "vec![4; n]",
+  "generated_factor_sha256": "f5665e64bfa6e6e25eba1ee635fbb168e469a5b471a47967bb516b67917a394c"
+}

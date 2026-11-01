@@ -1,0 +1,80 @@
+{
+  "kind": "evidence",
+  "source_parent": "5166d07feb88803cb10c2511401086c245bba683",
+  "bench_sources": {
+    "benches/ecout-field-ledger.rs": "316cdc3f661f7bf98a1db274683e08ad2b0dc4c0f8a9b5d39c2416fab232c842",
+    "benches/ecout-field-ledger.py": "73d5f0102c3ab5d403f319cdd1f02fb56f1cd7e1e7f675221e3b0b5fdfa3d454"
+  },
+  "repair_sources": {
+    "source": "0d24c6263c8ac5f21033648100163287fb8858c9",
+    "original_sources": {
+      "crates/marith/src/ecout_constraints.rs": {
+        "sha256": "13054cf92f9ee71a14834402d9a1b56391dd11b7aecb8cab74dc42d169f7c2a0",
+        "bytes": 2671
+      },
+      "crates/mprove/src/ecout_third_read.rs": {
+        "sha256": "8a61743c25c4f6319e0b3fe20c4a5a262a5b33ca506676e3ba6d86420eeb5afd",
+        "bytes": 13034
+      }
+    },
+    "derived_body_doc_change_only": true,
+    "factor_initializer": "    let mut factors: Vec<Vec<F256>> = vec![vec![F256::ZERO; t]; 4];",
+    "factor_constructor": "    let pos: Vec<_> = (0..n).collect();\n    let product: Vec<_> = factors\n        .into_iter()\n        .map(|src| CFactor::Tab {\n            src: Arc::new(src),\n            pos: pos.clone(),\n        })\n        .collect();\n",
+    "verifier_caps_expression": "vec![4; n]",
+    "generated_factor_sha256": "f5665e64bfa6e6e25eba1ee635fbb168e469a5b471a47967bb516b67917a394c"
+  },
+  "binary_sha256": "9f76d6d75624c57f8d0e5fc23edfe2fe8aaa27950d037adae8e390db909610f0",
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "rlibs": {
+    "marith": "1fa50b503e737772204f8771a40de8873d0ddef1da09d5be13bb69126fe70d9e",
+    "mvm": "7e2b2ed5436e4885e830d66b961ca6b91526befdc0544bd42fd55def18f4c971",
+    "mprove": "7cc3d3c8b7e8f2451409fa71d37db0d1d67fd2d16523bf5717aa5bb2dc05778d",
+    "mfield": "8ddf036b1f22c9972cd84030c36b3cc67b79b9a74bf499d7d16624f712a1bf89",
+    "mhash": "e1365b90acf28da84affd3ee1485d5c49a93179555d4816ee212e73f61ee34c1",
+    "mpcs": "c2ed80bd2c20235f88f3fc2353152d3e378a3e7c68f7244cff9a4bcb63a84fdf",
+    "mpoly": "96ab9c3e80cb2c9cc43009b0a2351422ea2477c64673b0598b231db9e9bf965d",
+    "msumcheck": "daeda642f8c39bf26cfb5b045aa45c5bc81ac20da5d5ae83390e57b57c744d12",
+    "mspartan": "9a3d30dacd97ba8eb243e3f4707129734f08b83fe5a076fb2ff63eb6005c6c6c"
+  },
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "cpu_max": "800000 100000\n",
+  "native_casecounts": {
+    "range_rows": 61,
+    "a1_paths": 64,
+    "explicit_G_leaves": 67,
+    "existing_write_components": 2,
+    "existing_increment_components": 1,
+    "geometry_cases": 9,
+    "evidence_controls": 5,
+    "new_cryptographic_proofs": 0
+  },
+  "controls_rejected": [
+    "missing-repair_row",
+    "missing-repair_leaf",
+    "missing-repair_a1_path",
+    "missing-repair_degree_support",
+    "missing-repair_CPU_geometry"
+  ],
+  "summary": {
+    "type": "repair_summary",
+    "retired": 73,
+    "rows": 128,
+    "log_t": 7,
+    "a_rom": 7,
+    "out_bytes": 84,
+    "added_rows": 61,
+    "new_row_checks": 7808,
+    "leaves": 67,
+    "ambiguous_code_length_leaves": 64,
+    "wrong_first_match_leaves": 64,
+    "new_read_ports": 0,
+    "new_trace_rows": 0,
+    "new_columns": 0,
+    "cryptographic_gate": "REJECT_UNINTEGRATED",
+    "diagnostic_root": "placeholder; no commitment supplied",
+    "history_point": "arbitrary diagnostic; actual verification uses sumcheck rho"
+  },
+  "cryptographic_gate": "REJECT_UNINTEGRATED",
+  "source_read_proof_scope": "No prove/verify/Mosaic/PCS proof call executed; source factor and leaf-occurrence extraction only",
+  "performance": null
+}

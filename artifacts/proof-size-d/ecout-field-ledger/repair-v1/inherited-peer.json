@@ -1,0 +1,128 @@
+{
+  "scope": "retained only; suite not rerun",
+  "receipt_source": "9239b91d73af5dbf1180e9488e19ae55485ed44a",
+  "peer": {
+    "nativeSandboxID": "sandbox-63dcce7d571d",
+    "compiled_dependencies_source": "61bb34e166db5547b8b552f0b1f8ac85460f258a",
+    "checked_source_blobs": 1123,
+    "latest_inspected_root": "7f403ca540e152127e816026129b9dec921f5fc9",
+    "root_unchanged_interfaces": [
+      {
+        "path": "crates/mprove/src/c3.rs",
+        "sha256": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb"
+      },
+      {
+        "path": "crates/mprove/src/pcs.rs",
+        "sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160"
+      },
+      {
+        "path": "crates/mprove/src/memstages.rs",
+        "sha256": "766396a3c09f7f57782058e5233cf68d71540e918fb0745405fd046788843a64"
+      },
+      {
+        "path": "crates/marith/src/s1.rs",
+        "sha256": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c"
+      }
+    ],
+    "root_missing_modules": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/agent/workspace/repo",
+          "cat-file",
+          "-e",
+          "7f403ca540e152127e816026129b9dec921f5fc9:crates/marith/src/ecout_constraints.rs"
+        ],
+        "exit": 128,
+        "error": "fatal: path 'crates/marith/src/ecout_constraints.rs' exists on disk, but not in '7f403ca540e152127e816026129b9dec921f5fc9'\n"
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/home/agent/workspace/repo",
+          "cat-file",
+          "-e",
+          "7f403ca540e152127e816026129b9dec921f5fc9:crates/mprove/src/ecout_third_read.rs"
+        ],
+        "exit": 128,
+        "error": "fatal: path 'crates/mprove/src/ecout_third_read.rs' exists on disk, but not in '7f403ca540e152127e816026129b9dec921f5fc9'\n"
+      }
+    ],
+    "root_C3_activation": "OPEN; no production repair section/leaf adapter exists in inspected root",
+    "compile_argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "/home/agent/workspace/repo/benches/tape-publicio-endpoints.rs",
+      "-L",
+      "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/deep.bin",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmvm-8e3e8785e0f923d0.rlib",
+      "--extern",
+      "marith=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "msumcheck=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mpoly=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmpoly-0111543d2c556284.rlib",
+      "--extern",
+      "mpcs=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+      "--extern",
+      "mspartan=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmspartan-96df263b05f7dc99.rlib"
+    ],
+    "compile_exit": 0,
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/deep.bin",
+      "--ecout-repair-exhaustive",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/small.elf"
+    ],
+    "exit": 0,
+    "elapsed_wall_s_diagnostic_only": 0.8108060349986772,
+    "proof_stage_scope": "actual CPU witness + repaired VS + original two-port Regs + fixed read reduced into one early G/Mosaic/ring/Ligerito; root full C3 activation OPEN",
+    "elf_sha256": "1c6b223140702a43d2ab47eff8521dd60c38aa44ec92beaaea204ecea7bf4c86",
+    "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "retired_instructions": 35,
+    "virtual_rows": 64,
+    "output_bytes": 10,
+    "leaf_omissions_rejected": 67,
+    "different_points_rejected": 67,
+    "forged_values_rejected": 67,
+    "offwrite_cpu_substitution_rejected": 1,
+    "accepted_false_proofs": 0,
+    "existing_rejections": 14,
+    "new_rejections": 202,
+    "source_sha256": {
+      "benches/tape-publicio-endpoints.rs": "76f9c21bd5ae3b34dd77007af034bfc7d612d9cce57c635251d1957615969006",
+      "run_deep.py": "b7ff22cea06b1aa1637261044e0d88c91785be60fe6ce9f0a6776f05349c0c30"
+    },
+    "binary_sha256": "8cf633f5140960aa7b1b4f557508bb8d1734f5f93ce73f16608c0fc3a732816b",
+    "native_log_sha256": "7f61d0acf39d5da87359545cc948528596a5ed1fe6c3a164dc583e8cc8d5488c",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "cpu_max": "800000 100000",
+    "full_system_established_bits": 0,
+    "target_bits": 120,
+    "NI": "UNKNOWN",
+    "c309bb08b9af": "OPEN",
+    "next_eligible_route": "root canonical s1/C3 integration and explicit physical-index common PCS; then small full-production gate"
+  },
+  "parent_qfold_source": "50a9c2720f89573d34f95ad7d8fc6b37e9667003",
+  "parent_qfold": {
+    "cases": 421,
+    "rounds": 1051,
+    "altered_comparisons": 3265,
+    "status": "parent steer receipt; not rerun"
+  }
+}

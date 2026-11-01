@@ -1,0 +1,47 @@
+warning: variable does not need to be mutable
+ --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-factors.rs:3:9
+  |
+3 |     let mut factors: Vec<Vec<F256>> = vec![vec![F256::ZERO; t]; 4];
+  |         ----^^^^^^^
+  |         |
+  |         help: remove this `mut`
+  |
+  = note: `#[warn(unused_mut)]` on by default
+
+warning: struct `PendingRead` is never constructed
+  --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs:37:12
+   |
+37 | pub struct PendingRead {
+   |            ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: method `component_claims` is never used
+  --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs:48:12
+   |
+45 | impl PendingRead {
+   | ---------------- method in this implementation
+...
+48 |     pub fn component_claims(&self) -> Vec<(usize, Vec<F256>, F256)> {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: struct `Recording` is never constructed
+  --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs:64:8
+   |
+64 | struct Recording<'a> {
+   |        ^^^^^^^^^
+
+warning: function `prove` is never used
+   --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs:208:8
+    |
+208 | pub fn prove(
+    |        ^^^^^
+
+warning: function `verify` is never used
+   --> /home/agent/workspace/repo/benches/../artifacts/proof-size-d/ecout-field-ledger/repair-v1/source-read.rs:319:8
+    |
+319 | pub fn verify(
+    |        ^^^^^^
+
+warning: 6 warnings emitted
+

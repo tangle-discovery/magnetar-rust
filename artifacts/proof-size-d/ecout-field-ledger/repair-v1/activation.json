@@ -1,0 +1,46 @@
+{
+  "root_source": "7f403ca540e152127e816026129b9dec921f5fc9",
+  "sources": [
+    {
+      "path": "crates/marith/src/s1.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+      "ecout_occurrences": []
+    },
+    {
+      "path": "crates/marith/src/lib.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "480b7a5f068506d62b7e6f13ecb22733808917133faa09d925b4826cde6beda8",
+      "ecout_occurrences": []
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+      "ecout_occurrences": []
+    },
+    {
+      "path": "crates/mprove/src/lib.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "2af9f4a4cff2d93024f88a7a6c0685576d81b614c123c34fd71071ab8ffdf2b3",
+      "ecout_occurrences": []
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+      "ecout_occurrences": []
+    },
+    {
+      "path": "crates/mprove/src/pcs/total.rs",
+      "source": "7f403ca540e152127e816026129b9dec921f5fc9",
+      "sha256": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+      "ecout_occurrences": []
+    }
+  ],
+  "canonical_s1_hook": false,
+  "C3_section": false,
+  "explicit_index_adapter": false,
+  "first_match_mapper": "fn stage_claim_to_component(\n    codes: &[u32],\n    comp_lens: &[usize],\n    code: u32,\n    pt_len: usize,\n) -> Result<usize, String> {\n    codes\n        .iter()\n        .zip(comp_lens.iter())\n        .position(|(&cc, &cl)| cc == code && cl == pt_len)\n        .ok_or_else(|| format!(\"stage claim on unknown component {code} (pt len {pt_len})\"))\n}",
+  "cryptographic_gate": "REJECT_UNINTEGRATED"
+}

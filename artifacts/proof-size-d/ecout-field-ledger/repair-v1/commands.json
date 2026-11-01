@@ -1,0 +1,210 @@
+[
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "build.stdout",
+    "stderr": "build.stderr"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "/home/agent/workspace/repo/benches/ecout-field-ledger.rs",
+      "-L",
+      "dependency=/home/agent/workspace/repo/target/release/deps",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--extern",
+      "marith=/home/agent/workspace/repo/target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/target/release/deps/libmvm-8e3e8785e0f923d0.rlib",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=/home/agent/workspace/repo/target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "mpcs=/home/agent/workspace/repo/target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+      "--extern",
+      "mpoly=/home/agent/workspace/repo/target/release/deps/libmpoly-0111543d2c556284.rlib",
+      "--extern",
+      "msumcheck=/home/agent/workspace/repo/target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mspartan=/home/agent/workspace/repo/target/release/deps/libmspartan-96df263b05f7dc99.rlib"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "native-build.stdout",
+    "stderr": "native-build.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/fixture.elf",
+      "--repair-ledger"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "native.stdout",
+    "stderr": "native.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "6",
+      "6",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-0.stdout",
+    "stderr": "geometry-0.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "6",
+      "12",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-1.stdout",
+    "stderr": "geometry-1.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "6",
+      "20",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-2.stdout",
+    "stderr": "geometry-2.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "6",
+      "20",
+      "20",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-3.stdout",
+    "stderr": "geometry-3.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "16",
+      "20",
+      "20",
+      "15"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-4.stdout",
+    "stderr": "geometry-4.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "16",
+      "24",
+      "20",
+      "15"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-5.stdout",
+    "stderr": "geometry-5.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "6",
+      "20",
+      "0",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-6.stdout",
+    "stderr": "geometry-6.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "15",
+      "12",
+      "7",
+      "19"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-7.stdout",
+    "stderr": "geometry-7.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/repair-v1/native.bin",
+      "--repair-geometry",
+      "30",
+      "12",
+      "20",
+      "33"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-8.stdout",
+    "stderr": "geometry-8.stderr"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "-vV"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "rustc.stdout",
+    "stderr": "rustc.stderr"
+  },
+  {
+    "argv": [
+      "lscpu"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "hardware.stdout",
+    "stderr": "hardware.stderr"
+  }
+]

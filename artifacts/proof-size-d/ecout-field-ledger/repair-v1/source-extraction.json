@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "ph_expand",
+      "sha256": "f7154db4b3c87a4eb26cd5f92b0aa81972740059e5e2b35ffdb025c3af8b9d59",
+      "slice": "fn ph_expand(i: usize, a: usize, n: usize) -> TableFactor {\n    TableFactor {\n        id: i,\n        vars: (0..a + n).collect(),\n        vals: Vec::new(),\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "ph_j",
+      "sha256": "a080926abed07323ef50af46cc79a07da099e099100f8abe9f9c8dcedcfe6d32",
+      "slice": "fn ph_j(id: usize, a: usize, n: usize) -> TableFactor {\n    TableFactor {\n        id,\n        vars: (a..a + n).collect(),\n        vals: Vec::new(),\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "i2_inst_v",
+      "sha256": "c624fce63862e32544a8221987f05a4b7da1a5c195725bdcb7a80d5a746383b1",
+      "slice": "pub(crate) fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {\n    let mut fs = vec![Factor::Eq {\n        tau: r_j.to_vec(),\n        first_var: a,\n    }];\n    for i in 0..d {\n        fs.push(Factor::Table(ph_expand(i, a, n)));\n    }\n    fs.push(Factor::Table(ph_expand(d, a, n)));\n    SumcheckInstance {\n        num_vars: a + n,\n        claim,\n        products: vec![Product { factors: fs }],\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "i3_inst_v",
+      "sha256": "7eb49c7c58aafb6c98cd1d139e75f70ff426f5e2f66804ace633a17bcb494998",
+      "slice": "pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {\n    let mut p1 = vec![Factor::Eq {\n        tau: r_j.to_vec(),\n        first_var: a,\n    }];\n    let mut p2 = p1.clone();\n    for i in 0..d {\n        p1.push(Factor::Table(ph_expand(i, a, n)));\n        p2.push(Factor::Table(ph_expand(i, a, n)));\n    }\n    p1.push(Factor::Table(ph_expand(d, a, n)));\n    p2.push(Factor::Table(ph_j(d + 1, a, n)));\n    SumcheckInstance {\n        num_vars: a + n,\n        claim,\n        products: vec![Product { factors: p1 }, Product { factors: p2 }],\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "i1_inst_v",
+      "sha256": "bf47aee32ce82485e12308d9cb4df04a21aa97135b6323e330c5eac2370675b2",
+      "slice": "pub(crate) fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {\n    let mut fs = vec![Factor::Eq {\n        tau: r_k.to_vec(),\n        first_var: 0,\n    }];\n    for i in 0..d {\n        fs.push(Factor::Table(ph_expand(i, a, n)));\n    }\n    fs.push(Factor::Table(ph_j(d, a, n)));\n    fs.push(Factor::Table(ph_j(d + 1, a, n)));\n    SumcheckInstance {\n        num_vars: a + n,\n        claim,\n        products: vec![Product { factors: fs }],\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "selector": "bitbind_inst_v",
+      "sha256": "62bfa27c1fc77ac8f43174ea73c9f8543cd79ef191551a9409e75f517707f7d6",
+      "slice": "fn bitbind_inst_v(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {\n    let mut fs = vec![Factor::Eq {\n        tau: rho_cycle.to_vec(),\n        first_var: a,\n    }];\n    fs.push(Factor::Table(TableFactor {\n        id: d,\n        vars: (0..a).collect(),\n        vals: Vec::new(),\n    }));\n    for i in 0..d {\n        fs.push(Factor::Table(ph_expand(i, a, n)));\n    }\n    SumcheckInstance {\n        num_vars: a + n,\n        claim,\n        products: vec![Product { factors: fs }],\n    }\n}"
+    },
+    {
+      "path": "crates/mprove/src/memshape256.rs",
+      "selector": "round_degree",
+      "sha256": "c5dca6e2bf4bc433861f250f95ce9a02887eb2d260beb32cb40d41c2e1c5c812",
+      "slice": "fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {\n    let mut d = 0;\n    for p in &inst.products {\n        let mut deg = 0;\n        for f in &p.factors {\n            match f {\n                Factor::Table(t) => deg += t.vars.contains(&v) as usize,\n                Factor::Eq { tau, first_var } => {\n                    deg += (*first_var..first_var + tau.len()).contains(&v) as usize\n                }\n                Factor::Const(_) => {}\n            }\n        }\n        d = d.max(deg);\n    }\n    d\n}"
+    },
+    {
+      "path": "crates/mprove/src/memshape256.rs",
+      "selector": "onehot_verify::instance",
+      "sha256": "7095bdccc11c3420466c2251a3f860f1232d0d0f0942bf70a2a77d2b8f6f3e77",
+      "slice": "    let ph0 = TableFactor {\n        id: 0,\n        vars: (0..n).collect(),\n        vals: Vec::new(),\n    };\n    let ph1 = TableFactor {\n        id: 1,\n        vars: (0..n).collect(),\n        vals: Vec::new(),\n    };\n    let inst = SumcheckInstance {\n        num_vars: n,\n        claim: K::ZERO,\n        products: vec![\n            Product {\n                factors: vec![\n                    Factor::Eq {\n                        tau: rho.clone(),\n                        first_var: 0,\n                    },\n                    Factor::Table(ph0.clone()),\n                    Factor::Table(ph0.clone()),\n                    Factor::Table(ph0),\n                ],\n            },\n            Product {\n                factors: vec![\n                    Factor::Eq {\n                        tau: rho,\n                        first_var: 0,\n                    },\n                    Factor::Const(proof.big_c),\n                    Factor::Table(ph1),\n                ],\n            },\n        ],\n    };\n"
+    },
+    {
+      "path": "crates/mprove/src/memshape256.rs",
+      "selector": "nonempty_verify::instance",
+      "sha256": "e7e8e69a9671f4838a3a0ad49610b7808eea612021ae0da6e0fe50cb46be1a5a",
+      "slice": "    let inst = SumcheckInstance {\n        num_vars: w + n,\n        claim: K::ONE,\n        products: vec![Product {\n            factors: vec![\n                Factor::Eq {\n                    tau: rho,\n                    first_var: w,\n                },\n                Factor::Table(TableFactor {\n                    id: 0,\n                    vars: (0..w + n).collect(),\n                    vals: Vec::new(),\n                }),\n            ],\n        }],\n    };\n"
+    }
+  ],
+  "generated_sha256": "fb6dfdf6dce728dbc5f9fbfa012b128ff93869e22e957e70e81e6d5049893c9d",
+  "scope": "actual verifier factor supports and degree function; no manually recited degree schedule"
+}

@@ -14,6 +14,9 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'artifacts/proof-size-d/ecout-field-ledger'
 PRIOR='eeab4e3454f45019fcc68b04259174fda73e0e9b'
 CONSUMER='fc8ca5477187638a8a49a6c2b8af8bffaadad3e5'
+FIXED_READ='0d24c6263c8ac5f21033648100163287fb8858c9'
+ROOT_ACTIVATION='7f403ca540e152127e816026129b9dec921f5fc9'
+REPAIR=OUT/'repair-v1'
 Q=1<<256
 SOURCES=['crates/marith/src/'+x+'.rs' for x in ['s1','s2','trace','layout','cols','visa','r1cs']]+[
  'crates/mvm/src/'+x+'.rs' for x in ['micro','interp','virt','rom','abi']]+[
@@ -44,6 +47,83 @@ def extract_registry():
     generated='// Exact source extraction; values of random rho do not affect degree support.\n'+'\n\n'.join(t for p,n,t in items[:7])+ '\n\n'+'\n\n'.join(wrappers)+'\n'
     (OUT/'source-registry.rs').write_text(generated)
     dump('source-extraction.json',dict(items=[dict(path=p,selector=n,sha256=digest(t.encode()),slice=t) for p,n,t in items],generated_sha256=digest(generated.encode()),scope='actual verifier factor supports and degree function; no manually recited degree schedule'))
+def extract_repair_sources():
+    REPAIR.mkdir(parents=True,exist_ok=True);(REPAIR/'source').mkdir(exist_ok=True)
+    sources={}
+    for p in ['crates/marith/src/ecout_constraints.rs','crates/mprove/src/ecout_third_read.rs']:
+        b=git('show',FIXED_READ+':'+p);sources[p]=dict(sha256=digest(b),bytes=len(b))
+        (REPAIR/'source'/Path(p).name).write_bytes(b)
+    original=(REPAIR/'source/ecout_third_read.rs').read_text()
+    body='\n'.join('//'+l[3:] if l.startswith('//!') else l for l in original.splitlines())+'\n'
+    (REPAIR/'source-read.rs').write_text(body)
+    prove=rust_function(original,'prove');verify=rust_function(original,'verify')
+    initializer=next(l for l in prove.splitlines() if 'let mut factors:' in l)
+    product=prove[prove.index('    let pos: Vec<_>'):prove.index('    let mut recorder =')]
+    caps=re.search(r'&vec!\[(\d+); n\]',verify).group(0)[1:]
+    generated='pub fn audit_source_product(n:usize)->Vec<CFactor>{\n    let t=1usize<<n;\n'+initializer+'\n'+product+'    product\n}\n'+'pub fn audit_source_caps(n:usize)->Vec<usize>{'+caps+'}\n'
+    (REPAIR/'source-factors.rs').write_text(generated)
+    (REPAIR/'source-binding.json').write_text(json.dumps(dict(source=FIXED_READ,original_sources=sources,derived_body_doc_change_only=True,factor_initializer=initializer,factor_constructor=product,verifier_caps_expression=caps,generated_factor_sha256=digest(generated.encode())),indent=2)+'\n')
+
+def validate_repair(data):
+    summary=next(r for r in data if r['type']=='repair_summary')
+    assert summary['cryptographic_gate']=='REJECT_UNINTEGRATED'
+    assert (summary['added_rows'],summary['leaves'],summary['new_read_ports'],summary['new_columns'],summary['new_trace_rows'])==(61,67,0,0,0)
+    leaves=[r for r in data if r['type']=='repair_leaf'];assert [r['occurrence'] for r in leaves]==list(range(67))
+    paths=[r for r in data if r['type']=='repair_a1_path'];assert [r['bit'] for r in paths]==list(range(64))
+    for p in paths:
+        assert p['fixed_read_occurrence']==p['bit'] and p['register']==11 and p['initial_value']==0
+        assert p['CPU_rows'] and leaves[p['bit']]['component'] in leaves[p['bit']]['code_length_candidates']
+    rows=[r for r in data if r['type']=='repair_row'];assert len(rows)==61
+    assert Counter(r['name'] for r in rows)=={'ecout.full.high_zero':60,'ecout.full.range_1_8':1}
+    ds=next(r for r in data if r['type']=='repair_degree_support')
+    assert ds['arithmetic_field']=='GF(2^256)' and ds['factor_degrees']==ds['verifier_caps']
+    assert len(ds['verifier_caps'])==summary['log_t']==ds['cycle_coordinates']
+    assert ds['bit_coordinates']==6 and all(type(d)==int and d>0 for d in ds['verifier_caps'])
+    geom=next(r for r in data if r['type']=='repair_CPU_geometry')
+    assert geom['after_rows']-geom['before_rows']==61 and geom['before_log_m']==geom['after_log_m']
+    return summary,ds
+
+def repair_audit_driver(binary,rlibs,rustc,require):
+    image,want,retired=fixture();(OUT/'fixture.elf').write_bytes(image)
+    dump('input-images.json',dict(elf_hex=image.hex(),elf_sha256=digest(image),seed_hex=bytes(range(32)).hex(),expected_output_hex=want.hex(),retired=retired,scope='source/geometry audit; no VM proof or reduction proof generated'))
+    raw=run([binary,OUT/'fixture.elf','--repair-ledger'],'native')
+    data=[json.loads(l) for l in raw.decode().splitlines() if l.startswith('{')]
+    summary,ds=validate_repair(data);assert summary['retired']==retired and summary['out_bytes']==len(want)
+    delta=Fraction(ds['cycle_coordinates']+ds['bit_coordinates']+sum(ds['verifier_caps']),Q)
+    controls=[]
+    for typ in ['repair_row','repair_leaf','repair_a1_path','repair_degree_support','repair_CPU_geometry']:
+        bad=deepcopy(data);bad.pop(next(i for i,r in enumerate(bad) if r['type']==typ))
+        try:validate_repair(bad)
+        except (AssertionError,StopIteration):controls.append('missing-'+typ)
+        else:raise AssertionError('incomplete repair evidence accepted')
+    old=json.loads(git('show','5166d07feb88803cb10c2511401086c245bba683:artifacts/proof-size-d/ecout-field-ledger/current-joint-ledger.json'))
+    geometries=[]
+    for i,g in enumerate(old['geometries']):
+        v=g['geometry'];gr=[json.loads(l) for l in run([binary,'--repair-geometry',v['a_rom'],v['log_t'],v['log_output'],v['log_words_ram']-1],f'geometry-{i}').decode().splitlines() if l.startswith('{')]
+        cpu=next(r for r in gr if r['type']=='repair_CPU_geometry')
+        assert cpu['after_rows']-cpu['before_rows']==61 and cpu['before_log_m']==cpu['after_log_m']
+        pcs=[r for r in gr if r['type']!='repair_CPU_geometry']
+        assert pcs==g['actual_native_geometry'],'new-column/PCS geometry drift'
+        nn=v['log_t'];local_delta=Fraction(nn+ds['bit_coordinates']+nn*ds['verifier_caps'][0],Q)
+        accounted=Fraction(int(g['current_known_local_algebra']['numerator']),int(g['current_known_local_algebra']['denominator']))
+        geometries.append(dict(geometry=v,actual=gr,fixed_read_error_if_activated=fraction(local_delta),prior_accounted_local=fraction(accounted),accounted_local_if_same_joint_batch=fraction(accounted+local_delta),new_independent_batch_error_added=0,PCS_query_delta_if_same_existing_layout=0,terminal_geometry_delta=0,condition='all67 explicit indices enter the SAME existing prebound Mosaic batch; no activation asserted',complete_bound=None))
+    activation=[]
+    for p in ['crates/marith/src/s1.rs','crates/marith/src/lib.rs','crates/mprove/src/c3.rs','crates/mprove/src/lib.rs','crates/mprove/src/pcs.rs','crates/mprove/src/pcs/total.rs']:
+        b=git('show',ROOT_ACTIVATION+':'+p);s=b.decode()
+        activation.append(dict(path=p,source=ROOT_ACTIVATION,sha256=digest(b),ecout_occurrences=[dict(line=i+1,text=l) for i,l in enumerate(s.splitlines()) if 'ecout' in l.lower()]))
+    assert all(not r['ecout_occurrences'] for r in activation),'root source changed: inspect real hooks'
+    unsafe=rust_function(git('show',ROOT_ACTIVATION+':crates/mprove/src/pcs.rs').decode(),'stage_claim_to_component')
+    assert '.position(' in unsafe
+    dump('activation.json',dict(root_source=ROOT_ACTIVATION,sources=activation,canonical_s1_hook=False,C3_section=False,explicit_index_adapter=False,first_match_mapper=unsafe,cryptographic_gate='REJECT_UNINTEGRATED'))
+    dump('ledger.json',dict(source=FIXED_READ,summary=summary,degree_support=ds,conditional_reduction_error=fraction(delta),conditional_symbolic='(5n+6)/q from n cycle coordinates +6 bit-batch coordinates +n degree4 history rounds',support=str(Q),nonsumcheck_collision_exclusions='no q-2 sampler added; existing Regs one-hotness charges unchanged',native_geometry_cases=geometries,guarded_range='61 additional rows inside existing VS, same log_m in measured geometry cases; no separate local batch is charged',leaf_inventory='64 CPU a1 column claims at r; two write-address chunk claims at fixed11 selectors and rho; one IncRegs claim at q||rho. Public LT final exact and contributes no leaf.',root_activation='OPEN',hypothetical_p3_delta_applied=False,expanded_row_delta_applied=False,full_Tape_bridge='Consumer12-owned, not implemented or priced here',static_full_mode='Root architecture34f75f3c is separate; no implementation source supplied here. Old fully revealed static row miss0 is retained; packing/basis/root/MLE/reduction/NI/extraction remain obligations.',full_system=0,target=120,complete_interactive_bound=None,NI=None,dispute='c309bb08b9af OPEN'))
+    peer=json.loads(git('show','9239b91d73af5dbf1180e9488e19ae55485ed44a:artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/deep-receipt.json'))
+    dump('inherited-peer.json',dict(scope='retained only; suite not rerun',receipt_source='9239b91d73af5dbf1180e9488e19ae55485ed44a',peer=peer,parent_qfold_source='50a9c2720f89573d34f95ad7d8fc6b37e9667003',parent_qfold=dict(cases=421,rounds=1051,altered_comparisons=3265,status='parent steer receipt; not rerun')))
+    compiler=run([rustc,'-vV'],'rustc').decode();hw=run(['lscpu'],'hardware').decode()
+    dump('receipt.json',dict(kind='evidence',source_parent=git('rev-parse','HEAD').decode().strip(),bench_sources={p:digest((ROOT/p).read_bytes()) for p in ['benches/ecout-field-ledger.rs','benches/ecout-field-ledger.py']},repair_sources=json.loads((OUT/'source-binding.json').read_text()),binary_sha256=digest(binary.read_bytes()),compiler=compiler,rlibs=rlibs,hardware=hw,cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text(),native_casecounts=dict(range_rows=61,a1_paths=64,explicit_G_leaves=67,existing_write_components=2,existing_increment_components=1,geometry_cases=len(geometries),evidence_controls=len(controls),new_cryptographic_proofs=0),controls_rejected=controls,summary=summary,cryptographic_gate='REJECT_UNINTEGRATED',source_read_proof_scope='No prove/verify/Mosaic/PCS proof call executed; source factor and leaf-occurrence extraction only',performance=None))
+    print(f'ECOUT_FIXED_READ_LEDGER_PASS rows61 bits64 leaves67 geometries{len(geometries)}; delta=(5n+6)/q CONDITIONAL; activation=OPEN; full_system=0/120')
+    if require:
+        print('ECOUT_AUTHENTICATION_REQUIRED_REJECT: canonical s1/C3 section/explicit-index common PCS integration absent');return 2
+    return 0
 def run(argv,log,cwd=ROOT):
     argv=list(map(str,argv)); env=dict(os.environ,RUSTC_WRAPPER='',MAGNETAR_THREADS='2')
     p=subprocess.run(argv,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -120,17 +200,21 @@ def source_occurrences():
     return found
 commands=[]
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--skip-build',action='store_true');ap.add_argument('--require-authentication',action='store_true');args=ap.parse_args()
+    global OUT
+    ap=argparse.ArgumentParser();ap.add_argument('--skip-build',action='store_true');ap.add_argument('--require-authentication',action='store_true');ap.add_argument('--repair-only',action='store_true');args=ap.parse_args()
+    if args.repair_only:OUT=REPAIR
     OUT.mkdir(parents=True,exist_ok=True)
     extract_registry()
+    extract_repair_sources()
     rustc=shutil.which('rustc') or '/opt/cache/cargo/bin/rustc';cargo=shutil.which('cargo') or str(Path(rustc).with_name('cargo'))
     if not args.skip_build:run([cargo,'build','--release','--offline','--locked','-p','mprove'],'build')
     argv=[rustc,'--edition=2021','-C','opt-level=3','-C','panic=abort',ROOT/'benches/ecout-field-ledger.rs','-L','dependency='+str(ROOT/'target/release/deps'),'-o',OUT/'native.bin']
     rlibs={}
-    for lib in ['marith','mvm','mprove','mfield','mhash','mpcs']:
+    for lib in ['marith','mvm','mprove','mfield','mhash','mpcs','mpoly','msumcheck','mspartan']:
         files=list((ROOT/'target/release/deps').glob('lib'+lib+'-*.rlib'));assert len(files)==1
         argv+=['--extern',lib+'='+str(files[0])];rlibs[lib]=digest(files[0].read_bytes())
     run(argv,'native-build')
+    if args.repair_only:return repair_audit_driver(OUT/'native.bin',rlibs,rustc,args.require_authentication)
     image,want,retired=fixture();(OUT/'fixture.elf').write_bytes(image);(OUT/'seed.bin').write_bytes(bytes(range(32)))
     dump('input-images.json',dict(elf_hex=image.hex(),seed_hex=bytes(range(32)).hex(),expected_output_hex=want.hex(),expected_retired=retired,requested_retired_ceiling=256,virtual_cap=4096))
     raw=run([OUT/'native.bin',OUT/'fixture.elf'],'native')
