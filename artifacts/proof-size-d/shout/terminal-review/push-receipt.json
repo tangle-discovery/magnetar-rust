@@ -1,0 +1,15 @@
+{
+  "commit": "ee91bd9c1a9354ecd046fbe91723398d8d4b3f2d",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0",
+  "command": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "exit": 0,
+  "stdout": "To https://github.com/tangle-discovery/magnetar-rust.git\n   40cb0bb..ee91bd9  runs/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0\n",
+  "earlier_commit_error": "git user identity unset; set repository-local Magnetar Shout Research identity then committed and pushed checked step",
+  "review_target": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "prior_evidence_commit": "9d1cb9050207811afa97adc128d01c4132b2c537"
+}
