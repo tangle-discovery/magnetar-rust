@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"accepted\":true,\"retained\":\"this-result\",\"stop\":true}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "accepted": true,
+      "retained": "this-result",
+      "stop": true
+    }
+  }
+}

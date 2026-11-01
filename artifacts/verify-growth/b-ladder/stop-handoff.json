@@ -1,0 +1,25 @@
+{
+  "runtime": "accepted partial result; retained this-result; stop true",
+  "submit_receipt": "submit-native-checkin.json",
+  "full_growth": "UNKNOWN",
+  "e20_proof_produced_here": false,
+  "selfcheck_actual_retired": 108,
+  "capsule_export_prepared": true,
+  "capsule_export_published": false,
+  "resume_command": [
+    "python3",
+    "artifacts/verify-growth/b-ladder/export_capsule.py",
+    "--publish"
+  ],
+  "pending_reads": [
+    "knowledge_read#7",
+    "knowledge_read#8"
+  ],
+  "pending_records": [
+    "knowledge_record#3",
+    "knowledge_record#4",
+    "knowledge_record#5",
+    "knowledge_record#6"
+  ],
+  "next": "consume producer profile and capsule;match seed;regenerate only small if required;measure own frozen verifier;publish bounded artifact capsule;no sharedcryptoedits"
+}

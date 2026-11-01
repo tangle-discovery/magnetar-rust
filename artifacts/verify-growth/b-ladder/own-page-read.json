@@ -1,0 +1,20 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"running\":true,\"receipt\":\"knowledge_read#8\",\"tool\":\"knowledge_read\",\"elapsedMs\":45999,\"instruction\":\"knowledge_read is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_read#8 when you are next woken. Continue other work, or end your turn to wait.\"}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "running": true,
+      "receipt": "knowledge_read#8",
+      "tool": "knowledge_read",
+      "elapsedMs": 45999,
+      "instruction": "knowledge_read is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_read#8 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  }
+}
