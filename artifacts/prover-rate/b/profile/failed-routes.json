@@ -1,0 +1,15 @@
+[
+  {
+    "tool": "exec_command",
+    "args": {
+      "cmd": "git -C repo commit -m 'Checkpoint exact f1b9fcf profiling identity and recover calibrated instruments'"
+    },
+    "error": "Author identity unknown; fatal: unable to auto-detect email address (got agent@06292a300179.(none))",
+    "next_route": "Set repository-local author identity to existing HEAD author, then commit and push configured refspec."
+  },
+  {
+    "route": "artifacts/prover-rate/profiler",
+    "error": "No such file or directory",
+    "next_route": "Recovered original profile-a instruments from specified ref9061287 and independent calibrator ref846d1ee."
+  }
+]

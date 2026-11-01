@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-11-01T04:56:20Z",
+  "runtime_actor": "magnetar-rust-sandbox-20261101b:s0:s0",
+  "sandbox_branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-e3694fcbdad7",
+  "native": {
+    "CONTAINER_ID": "06292a300179cf3941c76a9d3d1ccaf51ce0e7d51d6c610a1c514441b6412f44",
+    "HOSTNAME": "06292a300179",
+    "CODEX_MODEL_NAME": "gpt-6.1-sol",
+    "CODEX_SESSION_ID": "01a19575-fecf-70e2-94e6-1a83502666dd",
+    "CODEX_THREAD_ID": "01a19575-fecf-70e2-94e6-1a83502666dd",
+    "CODEX_AUTH_MODE": "oauth",
+    "AGENT_BACKEND": "codex",
+    "CODEX_TOOL_CALL_ID": "exec-c35946b8-7a47-4c45-99d8-9214738efb26"
+  },
+  "canonical_mounts": {
+    "skills/research-director/SKILL.md": {
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "bytes": 17314
+    },
+    "skills/be-ambitious/SKILL.md": {
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "bytes": 3085
+    },
+    "skills/profile-authoring/SKILL.md": {
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "bytes": 17241
+    },
+    "inputs/commission.md": {
+      "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b",
+      "bytes": 37640
+    },
+    "inputs/previous.md": {
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "bytes": 3303
+    },
+    "inputs/claims.json": {
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "bytes": 17720
+    },
+    "review/plan.md": {
+      "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000",
+      "bytes": 18568
+    },
+    "inputs/profile-examples/codex.json": {
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "bytes": 1593
+    }
+  },
+  "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "source_tree": "fd855a39e48d768e466425ad7112dd8ca08f3add",
+  "registration_commit": "50fa9a1f16d86900b4b6c229712d7a327e18efaa",
+  "controller_pid": 636,
+  "controller_session": "preflight synchronous exec; durable controller not yet launched",
+  "phase": "preflight",
+  "launch_intent": "true e12 calibration; missing/NaN/blank/truncated/short-padded rejection; exactly one exact-f1b9fcf e20 prove after all prerequisites pass",
+  "e20_launch_count": 0,
+  "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+  "status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending.",
+  "security_bits": 0,
+  "independence": "no descendants; no fleet observations; inherited specified profiler refs only"
+}
