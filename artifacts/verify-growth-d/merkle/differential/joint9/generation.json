@@ -1,0 +1,6 @@
+{
+  "family": "joint full runtime modular-sum Ch Maj sigma round9",
+  "expected": "measure full guest; reject if extra loads/stores exceed common-dataflow savings",
+  "runtime_outputs_precomputed": false,
+  "scratch_bytes": 24
+}

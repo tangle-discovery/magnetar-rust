@@ -1,0 +1,42 @@
+{
+  "family": "runtime XOR-differential state sigma sharing",
+  "rounds": 4,
+  "corrupt": false,
+  "certificate": [
+    {
+      "round": 9,
+      "a": "x22",
+      "e": "x26",
+      "slot": 160,
+      "delta": "actual_sibling1 XOR actual_sibling0; includes all modular carries"
+    },
+    {
+      "round": 10,
+      "a": "x29",
+      "e": "x25",
+      "slot": 200,
+      "delta": "actual_sibling1 XOR actual_sibling0; includes all modular carries"
+    },
+    {
+      "round": 11,
+      "a": "x28",
+      "e": "x24",
+      "slot": 240,
+      "delta": "actual_sibling1 XOR actual_sibling0; includes all modular carries"
+    },
+    {
+      "round": 12,
+      "a": "x27",
+      "e": "x23",
+      "slot": 280,
+      "delta": "actual_sibling1 XOR actual_sibling0; includes all modular carries"
+    }
+  ],
+  "source_hashes": {
+    "build.sh": "b6e8c4491ab31d1414af09aaba8f79e9b3b30cbe7d0df301fa66680bd78ad443",
+    "link.ld": "6f156c49c9a236a260738d5669540fcbbdc7f2c343bf379ed8ca35f493b38909",
+    "main.rs": "3f6975ec06836353e1572dc2166bbc9e2bdaffbaf6763c7a0e1df952100c3579",
+    "pair.S": "a261f23f524061ce35baeb92ab93ca5e05c011ff42d475477f424185fc33e7da",
+    "words.rs": "8e1f01b5084b19efc24aedb445a69b571b691c9da76daa03fb1a9994ce66a3b3"
+  }
+}
