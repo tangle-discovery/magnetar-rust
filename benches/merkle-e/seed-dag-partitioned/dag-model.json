@@ -1,0 +1,32 @@
+{
+  "nodes_including_constants_inputs": 2750,
+  "emitted_dynamic_nodes": 2637,
+  "node_kinds": {
+    "input": 8,
+    "const": 105,
+    "small0": 96,
+    "add": 859,
+    "small1": 128,
+    "and": 519,
+    "xor": 689,
+    "big1": 173,
+    "big0": 173
+  },
+  "source_sha256": "f6485e83b5bc1ebd92e28454ed4278bf7168eb9bed7341efcd2799045e12a180",
+  "partition": {
+    "shared_frontier_words": 33,
+    "shared_dynamic_nodes": 132,
+    "private_dynamic_nodes": [
+      843,
+      831,
+      831
+    ],
+    "all_dynamic_nodes_emitted_once": true,
+    "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+    "scope": "No input-specific nodes; same graph as unpartitioned seed-dag; cache full u32 intermediate expressions, not output lookup"
+  },
+  "input_seed_words": 8,
+  "output_full_digests": 3,
+  "partial_or_seed_specific_nodes": 0,
+  "scope": "Expression-node counts, not RV64I instruction counts; constants contain only FIPS IV/K and length/padding."
+}

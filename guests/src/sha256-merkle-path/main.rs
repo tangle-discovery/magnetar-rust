@@ -5,6 +5,7 @@
 #[path = "../common/mod.rs"]
 mod common;
 mod word_sha;
+mod seed_sha;
 
 use common::{emit_le, exit0, read_seed_words};
 
@@ -16,10 +17,10 @@ pub extern "C" fn _start() -> ! {
         seed[2*i] = (input[i] as u32).swap_bytes();
         seed[2*i+1] = ((input[i] >> 32) as u32).swap_bytes();
     }
-    let prefix = word_sha::seed_prefix(seed);
-    let mut h = word_sha::seed_hash(seed, prefix, 0x80000000, 256);
+    let triple = seed_sha::seed_triple(seed);
+    let mut h = triple[0];
     for i in 0..2 {
-        let s = word_sha::seed_hash(seed, prefix, (i << 24) | 0x00800000, 264);
+        let s = triple[i as usize + 1];
         h = if input[0] >> i & 1 != 0 {
             word_sha::parent(s, h)
         } else {

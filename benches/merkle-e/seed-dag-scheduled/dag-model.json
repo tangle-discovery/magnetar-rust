@@ -1,0 +1,28 @@
+{
+  "nodes_including_constants_inputs": 2750,
+  "emitted_dynamic_nodes": 2637,
+  "node_kinds": {
+    "input": 8,
+    "const": 105,
+    "small0": 96,
+    "add": 859,
+    "small1": 128,
+    "and": 519,
+    "xor": 689,
+    "big1": 173,
+    "big0": 173
+  },
+  "source_sha256": "dec3f0dcbbc94423ac3c9f0e7a64df2d51a7f2241fa132629975cfedf4664efc",
+  "schedule": {
+    "algorithm": "greedy maximize last-use deaths minus birth, then forward depth, then stable node id",
+    "peak_live_dynamic_words": 158,
+    "all_needed_nodes_emitted_once": true,
+    "immediate_full_digest_word_stores": 24,
+    "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+    "scope": "frontier words are source DAG values, not physical registers or spill counts"
+  },
+  "input_seed_words": 8,
+  "output_full_digests": 3,
+  "partial_or_seed_specific_nodes": 0,
+  "scope": "Expression-node counts, not RV64I instruction counts; constants contain only FIPS IV/K and length/padding."
+}

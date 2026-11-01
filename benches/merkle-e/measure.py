@@ -127,6 +127,8 @@ def main():
         funcs = symbols(args.raw)
     args.out.mkdir(parents=True, exist_ok=True)
     seed_path = args.seeds or args.out / "seeds.json"
+    if args.seeds is not None and not seed_path.is_file():
+        raise FileNotFoundError(f"explicit seed corpus is not a regular file: {seed_path}")
     if seed_path.exists():
         seeds = json.loads(seed_path.read_text())
     else:
