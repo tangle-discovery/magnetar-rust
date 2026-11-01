@@ -1,0 +1,20 @@
+{
+  "id": "terminal-oracle-binding",
+  "claims": [
+    "security-bits",
+    "mosaic-pcs",
+    "ligerito-evaluation"
+  ],
+  "required": true,
+  "status": "open; root repairing",
+  "sourceCommit": "fcb98c5541c7782a44e5a4944f538a75579559dd (production code unchanged in lead checkpoints)",
+  "source": "crates/mpcs/src/evalarg.rs",
+  "sha256": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+  "line": 675,
+  "evidence": "The current verifier terminal is proof.w.mul(g_final) == claim. Root reports no independent authenticated terminal-oracle check and reserves the repair; this lead independently confirmed the source terminal and hash, not a complete verification scenario.",
+  "rootMessageId": "751d0852-b136-4a06-8d08-0d80f826d0ce",
+  "owner": "root; evalarg and required codec/parameter seam",
+  "next": "Source schedule repair with authenticated terminal, native honest/rejection gates and exact before/after byte partition; then reprice composition. Keep fcb98c5 baseline diagnostic.",
+  "establishedBits": 0,
+  "targetBits": 120
+}

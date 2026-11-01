@@ -1,0 +1,15 @@
+{
+  "source_path": "crates/mpcs/src/evalarg.rs",
+  "sha256": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+  "line_count": 2919,
+  "contexts": [
+    {
+      "line": 507,
+      "context": "504: \n505: /// Verifier: recomputes every challenge in the prover's order, checks Merkle\n506: /// paths per level, the sum-check state machine, and the terminal identity.\n507: pub fn verify(\n508:     params: &LigeritoParams,\n509:     cm: &[u8; 32],\n510:     r: &[F256],\n511:     v: F256,"
+    },
+    {
+      "line": 675,
+      "context": "672:         g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));\n673:         crate::prof::mark(&format!(\"lig:lag_sum k={}\", lvl.k));\n674:     }\n675:     proof.w.mul(g_final) == claim\n676: }\n677: \n678: /// Montgomery batch inversion: inv[i] = vals[i]^{-1} for every i, one field\n679: /// inversion total. Big tables run chunk-parallel over disjoint slices:"
+    }
+  ]
+}
