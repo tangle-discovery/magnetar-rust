@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"written\":[\"pages/magnetar-rust-sandbox/handoff.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":28973,\"lockHoldMs\":7209}}"
+    }
+  ],
+  "structuredContent": {
+    "written": [
+      "pages/magnetar-rust-sandbox/handoff.md"
+    ],
+    "warnings": [],
+    "timing": {
+      "lockWaitMs": 28973,
+      "lockHoldMs": 7209
+    }
+  },
+  "isError": false
+}

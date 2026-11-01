@@ -1,0 +1,63 @@
+{
+  "firstScreenUnchanged": true,
+  "readers": [
+    {
+      "reader": 1,
+      "worker": "magnetar-rust-sandbox-20261101d:s1:s18",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "sandbox": "sandbox-7331ee6e7391",
+      "profile": "sha256:294da0c27601e1643cff949704b80f539eef2a3ea4554e3a1c997df9e52adedb",
+      "task": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac",
+      "rawReplySha256": "e77909dca47af6eabf19a4658e45fb2fead4604b065fee9fa00229b62fd2696d"
+    },
+    {
+      "reader": 2,
+      "worker": "magnetar-rust-sandbox-20261101d:s1:s19",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "sandbox": "sandbox-1a17f9596b50",
+      "profile": "sha256:32fac565c1768e4b454fd6a8577babf075e968a2d4d440fc7d7bd7fcd8b25c67",
+      "task": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac",
+      "rawReplySha256": "22c72bddcc5b0803c260ff9ca7d64403ee0564a231e743e25aa117c405821101"
+    },
+    {
+      "reader": 3,
+      "worker": "magnetar-rust-sandbox-20261101d:s1:s20",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "sandbox": "sandbox-efbbbf1fa7cd",
+      "profile": "sha256:f1bc57883d565fe8b1c493c5a0651f18c8353278e100cfd45ccc96b3c5c2c1d0",
+      "task": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac",
+      "rawReplySha256": "a5d88767a35549c92a84d96006fe3a5c4a9cac1aec7226f65fa81f9680c33b3b"
+    }
+  ],
+  "quotedCounts": [
+    4,
+    3,
+    8
+  ],
+  "listedEntries": [
+    5,
+    4,
+    9
+  ],
+  "expertListedEntries": [
+    26,
+    24,
+    25
+  ],
+  "expertQuotedCounts": [
+    0,
+    24,
+    25
+  ],
+  "render": "UNKNOWN: Chromium unavailable",
+  "noNewNativeValidationByWriter": true
+}

@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"written\":[\"pages/magnetar-rust-sandbox/glossary.md\",\"pages/magnetar-rust-sandbox/review/communicator-d/reader-round-result.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-pilot-2.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-pilot-3.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/score-pilot-all.json.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/list-counts-pilot-all.json.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/prose-reader-round-final.json.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/audit-reader-round-final.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/coldread-reader-round-final-prompt.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-round-manifest.json.md\",\"pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-round-materialization.json.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":1547,\"lockHoldMs\":29722}}"
+    }
+  ],
+  "structuredContent": {
+    "written": [
+      "pages/magnetar-rust-sandbox/glossary.md",
+      "pages/magnetar-rust-sandbox/review/communicator-d/reader-round-result.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-pilot-2.txt.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-pilot-3.txt.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/score-pilot-all.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/list-counts-pilot-all.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/prose-reader-round-final.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/audit-reader-round-final.stderr.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/coldread-reader-round-final-prompt.txt.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-round-manifest.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/communicator-d/reader-round-materialization.json.md"
+    ],
+    "warnings": [],
+    "timing": {
+      "lockWaitMs": 1547,
+      "lockHoldMs": 29722
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure proof-generation stages to choose what to rebuild.
+2. High confidence in that recommendation; eventual security and performance remain uncertain.
+3. Reconsider after all 36 claims and security arguments are settled, independent checks pass, both programs meet the budget, and measured costs suit my workloads.
+Stuck on: “construction arguments”; “proofs and statements”; “final proof value against data fixed earlier in the proof”; “compiled Rust development checks”; “matched small proof”; “120-bit bound”; “0 established bits”; “mathematical error limits”; the unfinished final sentence.

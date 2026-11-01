@@ -1,0 +1,24 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Magnetar Rust: keep it as a research prototype
+
+**Keep Magnetar as a research prototype. Require the missing mathematical arguments and independent acceptance of the repaired build before adopting it.** Measure the current proof generator stage by stage in parallel, then use those measurements to choose the expensive stages to rebuild. [Engineering plan](review/plan.md).
+
+**Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).
+
+The source repair checks the final proof value against data fixed earlier in the proof. Its local tests and compiled Rust development checks pass. The matched small proof is larger; complete security remains open. [Repair](docs/noninteractive-security-d.md), [native checks](artifacts/root-d/post-terminal/gates-receipt.json.md), [size cost](artifacts/root-d/terminal-bytes.json.md).
+
+A complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).
+
+**Reconsider adoption after** the current compiled build passes its build, valid-proof and changed-proof checks; all [36 required claims](review/plan.md) about execution, proof construction and security are settled; the complete security argument is established; and the independent correctness check passes. Two required programs must still finish within the fixed [4,096-instruction budget](docs/SOUNDNESS-CURRENT.md). An adoption decision also needs measurements of proving cost, proof size, verification time and memory on the workloads and machine you plan to use. Current costs for long executions remain **UNKNOWN**. [Measurement requirements](review/plan.md).
+
+Magnetar aims to let someone check a program's execution from a compact proof and a small verification key identifying the program, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).
+
+The next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).
+
+The latest retained independent correctness check **failed** because one required program

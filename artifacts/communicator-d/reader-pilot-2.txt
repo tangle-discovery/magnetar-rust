@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure the proof generator before choosing what to rebuild.
+2. High confidence in that recommendation; eventual security and performance remain uncertain.
+3. Reconsider when all 36 claims and security arguments are settled, build and independent checks pass, programs meet the budget, and measured costs fit my workload.
+Stuck on: “matched small proof”; “120-bit bound” and “established bits”; how checking the final proof value against earlier data works; the unfinished sentence explaining the failed independent check.
