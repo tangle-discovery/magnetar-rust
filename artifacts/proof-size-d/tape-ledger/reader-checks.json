@@ -1,0 +1,21 @@
+{
+  "prose_command": [
+    "node",
+    "/home/agent/skills/reader-quality/prose.mjs",
+    "repo/artifacts/proof-size-d/tape-ledger",
+    "--json"
+  ],
+  "words": 1411,
+  "meta_sentences": 0,
+  "slop": 0,
+  "render_command": [
+    "node",
+    "/home/agent/skills/reader-quality/audit.mjs",
+    "repo/artifacts/proof-size-d/tape-ledger",
+    "--json"
+  ],
+  "render_exit": 2,
+  "render_error": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+  "render_measurements": "UNKNOWN",
+  "cold_readers": "not run; leaf assignment, root alone staffs/monitors; no reader pass claimed"
+}

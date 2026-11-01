@@ -1,0 +1,69 @@
+[
+  {
+    "batch": 0,
+    "bytes": 85834,
+    "sha256": "e4c7ed554a113500704423c76faaa91b94a23f072eaada4b882af16779cf0b90",
+    "pages": [
+      "pages/magnetar-rust-sandbox/work/proof-size-d-tape-ledger.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/check-tape.py.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/price-tape.py.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/run-checks.py.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/artifact-index.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/checked-state.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/checker.stdout.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/consumer-contract-v0.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/fenced-replay.stdout.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/interface-process.md.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/producer.stdout.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/prose.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/reader-checks.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/case-n16-output0.json.md"
+    ]
+  },
+  {
+    "batch": 1,
+    "bytes": 83008,
+    "sha256": "a2202ecddd291b665e65e2557ba51a8be5a3861e2b2dadff2a70f1f608fb96f4",
+    "pages": [
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/case-n16-output40.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/case-n16-output65536.json.md"
+    ]
+  },
+  {
+    "batch": 2,
+    "bytes": 87337,
+    "sha256": "8da2a4f79f523eac8980c49a21896aa0749a8e49ac16e96709aceeca539de258",
+    "pages": [
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/case-n16-output8.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/case-n20-output1048576.json.md"
+    ]
+  },
+  {
+    "batch": 3,
+    "bytes": 79103,
+    "sha256": "e0f5d7d757f7b6ac0c757c902b54c339afdc6a4c88de6db79f543084d7d1c604",
+    "pages": [
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/receipts/summary.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/render.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/replay.stdout.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/report.md.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source-bindings.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source-lines.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/scan-links.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/scan-onehot.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/scan-verifier.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/sumcheck-verifier.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/tape-prover.rs.md"
+    ]
+  },
+  {
+    "batch": 4,
+    "bytes": 39312,
+    "sha256": "0200ccf7de3cd7c3fb4d0353e57a89f52dc8b47330cdec08361f2c765d7da9bd",
+    "pages": [
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/tape-shape.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/tape-verifier.rs.md",
+      "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-ledger/source/transcript-sumcheck.rs.md"
+    ]
+  }
+]

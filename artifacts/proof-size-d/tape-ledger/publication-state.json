@@ -1,0 +1,65 @@
+{
+  "utc": "2026-11-01T13:15:00Z",
+  "kind": "durable-partial-publication-state",
+  "nativeSandboxID": "sandbox-935954559df4",
+  "checked_sha": "d5a35e42dac1b5231ce8c5e3fa8d9c703667a245",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "canonical_active_ledger_compact_publication": "confirmed:11 pages; no repeated6.3MB call",
+  "tape_publication": [
+    {
+      "batch": 0,
+      "receipt": "knowledge_record#13",
+      "status": "confirmed-written"
+    },
+    {
+      "batch": 1,
+      "receipt": "knowledge_record#14",
+      "status": "pending-no-duplicate"
+    },
+    {
+      "batch": 2,
+      "receipt": "knowledge_record#15",
+      "status": "pending-no-duplicate"
+    },
+    {
+      "batch": 3,
+      "receipt": "knowledge_record#16",
+      "status": "pending-no-duplicate"
+    },
+    {
+      "batch": 4,
+      "receipt": "knowledge_record#17",
+      "status": "pending-no-duplicate"
+    }
+  ],
+  "all_tape_batches_below100KB": true,
+  "all_controls": "TAPE_REPLAY_PASS; fresh_checked=1; valid_variant=1; invalid_dimension_rejected=1; fake_report_rejected=1; degraded=9; system=UNKNOWN",
+  "old_bulk_source_native_archive": "remaining large packet preserved at52c392db18ab96e81293ee64a74e2672a6285fd2; canonical/core evidence already published; no bulk success claimed",
+  "source_interface": "Consumer DESIGN v0 frozen; producer exact factor/leaf API and matched2^16 receipts not received",
+  "concrete_errors": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 127,
+      "error": "cargo: command not found",
+      "next": "source-bound Python3 arithmetic and frozen native evidence; native gate owned by protocol integrator"
+    },
+    {
+      "tool": "knowledge_record",
+      "payload_sha256": "9d2799867ceb85b55aa98592588c41504a94edab0dd8d96f50bfc145b7272413",
+      "error": "timed out awaiting tools/call after300s; no deferred receipt",
+      "next": "confirmed small CAS canonical update supersedes old digest; await distinct bounded publication receipts"
+    }
+  ],
+  "next_eligible_route": "await distinct#14..17 outcomes; verify published page; consume exact Consumer/prover source contract; retain all missing termsUNKNOWN",
+  "complete_security_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af OPEN",
+  "protocol_edits": false,
+  "artifact_index_scope": "artifact-index.json indexes checked computational snapshotd5a; appended report/render/publication metadata are later bytes, not relabeled snapshot bytes"
+}

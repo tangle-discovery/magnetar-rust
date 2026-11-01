@@ -1,0 +1,19 @@
+{
+  "checked_sha": "d5a35e42dac1b5231ce8c5e3fa8d9c703667a245",
+  "checked_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "push_argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "push_exit": 0,
+  "push_receipt": "52593bce..d5a35e42 runs/magnetar-rust-sandbox-20261101d/sandbox-935954559df4 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "canonical_old_ledger_compact_write": "succeeded:11 pages,96487-byte argument,lockWait309ms,lockHold19606ms",
+  "old_6MB_packet_disposition": "UNKNOWN; prior CAS now superseded by confirmed compact update",
+  "old_full_archive_packet_sha": "52c392db18ab96e81293ee64a74e2672a6285fd2",
+  "new_source_interface": "DESIGN; no immutable producer implementation or matched e16 receipt received as of13:04:49UTC",
+  "next_eligible_route": "consume Consumer/prover factor/leaf/source contract; extend independently priced rows; no generic theorem wait",
+  "complete_established_bits": 0,
+  "target_bits": 120
+}

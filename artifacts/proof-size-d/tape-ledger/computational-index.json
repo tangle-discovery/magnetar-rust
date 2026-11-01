@@ -1,0 +1,23 @@
+{
+  "price-tape.py": "27dfb0939b0e7a2eceb01688e4be863e49bd06e1a5e72c26f0c42f8dbe602618",
+  "check-tape.py": "588e771c44e41691e1be14409a5058c257d70036c0735790e62a7cda37f94eaa",
+  "run-checks.py": "7be46df20629d47924e8f52e42d2b93f668a125bb12cfcf3d77e305b96ccfd7a",
+  "materialization.json": "93a433eb28eb9a7803b40a05973f53e047ae4c9ce609e9bfa64d2d855ff739cd",
+  "source-bindings.json": "47ac823be31e02388be2caea6146944c373399b3ac19b3af949e9fa69e609097",
+  "source-lines.json": "7609b9f8936d0940a064194970884a5ed289ac24397d93a840bba7500afc6f7f",
+  "consumer-contract-v0.json": "a5a54a6097cce0f7bb3127dde0996671ea3641c030d9a4018d31ca44aa5c46c2",
+  "receipts/case-n16-output0.json": "700bba2ff48e263b117697618bd442a60b94d5c2faac9af7e29b5fed1eaea3c2",
+  "receipts/case-n16-output8.json": "673f3ed309e13ea0bed918ae5f278fa3495784a3247b8f5ffade4ef205468adf",
+  "receipts/case-n16-output40.json": "3a356db8a9b4ee7bc066dc0d93a7cf35eb686997596cea6d112d277d5d9a8c81",
+  "receipts/case-n16-output65536.json": "149fe73a46a486379f84d136da4b519babe6bacfa98b1807daf79a5e53d71c59",
+  "receipts/case-n20-output1048576.json": "855998594f09a5c51b5c4d221069c993984fd67267cac923e6a0218d7e921f65",
+  "receipts/summary.json": "c35f32f84dc54b2a1f46c791e8789ad74f438b8ecaf83474050795bbda332d22",
+  "source/tape-shape.rs": "fc328ac83365389f52ab8d3888eecffa12a16aa5c0702a429be70aad9f8e6049",
+  "source/tape-prover.rs": "fe2701a06590fb9fe8314b9d198bc75ef58b6fd349df95a77a75e3e1c6ea2555",
+  "source/tape-verifier.rs": "f847af3c0e465074a32016c391f2b7bfb494d809d049c091117746fdda9d1c2f",
+  "source/transcript-sumcheck.rs": "559c9d863bd034fcb929b0e54c36aa9b9420fd70587d76d2dfa3b994d097c36a",
+  "source/sumcheck-verifier.rs": "2551763ae61cc39dc59671e015e583e32a27b8d77bdea0f83a5522690fca7458",
+  "source/scan-links.rs": "8847da51f4ce1045c65874842cb9a2ae8b61e166f43cd451bda01c3b36a66f12",
+  "source/scan-verifier.rs": "8057c40af4754bfc83b4e9745c9a221e90f6016fe611af68f7585a8b5cfb6c91",
+  "source/scan-onehot.rs": "4344e04773be30245d5d0e2dcc89234a20292a22cc47f54b9a68d9f143e92acc"
+}
