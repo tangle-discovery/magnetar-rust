@@ -123,6 +123,30 @@ fn get_blob<'a>(reader: &mut SectionReader<'a>) -> Result<&'a [u8], String> {
     let len = reader.u32().map_err(|e| e.to_string())? as usize;
     reader.take(len).map_err(|e| e.to_string())
 }
+fn get_sc(bytes: &[u8]) -> Result<ScProof, String> {
+    let mut r = SectionReader::new(bytes);
+    let n = r.u32().map_err(|e| e.to_string())? as usize;
+    if n > 64 {
+        return Err("architectural memory sumcheck round bound".into());
+    }
+    let mut rounds = Vec::with_capacity(n);
+    for _ in 0..n {
+        let degree = r.u32().map_err(|e| e.to_string())? as usize;
+        if !(2..=41).contains(&degree) {
+            return Err("architectural memory sumcheck degree bound".into());
+        }
+        rounds.push(r.fields256(degree).map_err(|e| e.to_string())?);
+    }
+    let n = r.u32().map_err(|e| e.to_string())? as usize;
+    if n > 128 {
+        return Err("architectural memory sumcheck final bound".into());
+    }
+    let finals = r.fields256(n).map_err(|e| e.to_string())?;
+    if !r.done() {
+        return Err("architectural memory sumcheck trailing bytes".into());
+    }
+    Ok(ScProof { rounds, finals })
+}
 pub fn to_bytes(section: &MemorySection) -> Vec<u8> {
     let mut out = b"MEM4".to_vec();
     put_blob(&mut out, &twist::twist_stage_to_bytes(&section.twist));
@@ -150,7 +174,7 @@ pub fn from_bytes(bytes: &[u8]) -> Result<MemorySection, String> {
     }
     let mut addresses = Vec::new();
     for _ in 0..n {
-        let sc = memstages::sc_from_bytes(get_blob(&mut r)?)?;
+        let sc = get_sc(get_blob(&mut r)?)?;
         let n = r.u32().map_err(|e| e.to_string())? as usize;
         if n > 128 {
             return Err("architectural memory column count".into());
@@ -164,7 +188,7 @@ pub fn from_bytes(bytes: &[u8]) -> Result<MemorySection, String> {
     }
     let mut initial = Vec::new();
     for _ in 0..n {
-        initial.push(memstages::sc_from_bytes(get_blob(&mut r)?)?);
+        initial.push(get_sc(get_blob(&mut r)?)?);
     }
     if !r.done() {
         return Err("trailing architectural memory section bytes".into());

@@ -1395,6 +1395,28 @@ pub struct StageClaim {
     pub value: K,
 }
 
+/// Verifier-owned evaluation request, e.g. the common point produced by a
+/// Virtual Spartan multi-query reduction. Every prior uses this same q,row.
+pub struct TwistRequest {
+    pub q: Vec<K>,
+    pub row: Vec<K>,
+    pub priors: Vec<K>,
+}
+
+fn request_shape(request: &TwistRequest, params: &TwistStageParams) -> Result<(), String> {
+    if params.d == 0 || params.a == 0 || params.a > RAM_A || params.a % params.d != 0 || params.n > 24 || params.p > 3
+        || request.q.len() != 6 || request.row.len() != params.n || request.priors.len() != params.p + 1 {
+        return Err("Twist caller-owned request geometry".into());
+    }
+    Ok(())
+}
+
+fn bind_request(tr: &mut Transcript, params: &TwistStageParams, request: &TwistRequest) {
+    msumcheck::absorb_frame(tr, dom::TWIST, b"twist-caller-owned-query-v1",
+        &[params.a as u64, params.d as u64, params.n as u64, params.p as u64], 0,
+        &[request.q.as_slice(), request.row.as_slice(), request.priors.as_slice()].concat());
+}
+
 /// The full stage output: proof + the aux bit tables to commit + claims.
 pub struct TwistStageOut {
     pub proof: TwistStageProof,
@@ -1475,7 +1497,7 @@ pub fn twist_stage_prove(
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
     let entries: Vec<_> = ram_words.iter().copied().enumerate().filter(|&(_, w)| w != 0).collect();
-    twist_stage_prove_inner(tr, trace, params, &entries, prior_codes, false)
+    twist_stage_prove_inner(tr, trace, params, &entries, prior_codes, false, None)
 }
 
 /// Full-width initial-image interface. Initial entries use actual word
@@ -1484,12 +1506,33 @@ pub fn twist_stage_prove_sparse(
     tr: &mut Transcript, trace: &TwistTrace, params: &TwistStageParams,
     entries: &[(usize, u64)], prior_codes: Vec<u32>,
 ) -> TwistStageOut {
-    twist_stage_prove_inner(tr, trace, params, entries, prior_codes, true)
+    twist_stage_prove_inner(tr, trace, params, entries, prior_codes, true, None)
+}
+
+/// Run the same sparse I1/I2/I3 construction at the caller's actual point.
+/// No fresh point replaces the request. Returned address, component and RAM0
+/// obligations still require their owning consumers/common PCS.
+pub fn twist_stage_prove_at(
+    tr: &mut Transcript, trace: &TwistTrace, params: &TwistStageParams,
+    entries: &[(usize, u64)], prior_codes: Vec<u32>, sparse_initial: bool,
+    request: &TwistRequest,
+) -> Result<TwistStageOut, String> {
+    request_shape(request, params)?;
+    let mut out = twist_stage_prove_inner(tr, trace, params, entries, prior_codes,
+        sparse_initial, Some(request));
+    if out.proof.prior != request.priors {
+        return Err("Twist caller-owned prior differs from reconstructed memory".into());
+    }
+    // These are verifier-owned INPUT claims being discharged. Re-emitting
+    // them as PCS obligations would commit the supposedly virtual segments.
+    out.claims.drain(..params.p + 1);
+    Ok(out)
 }
 
 fn twist_stage_prove_inner(
     tr: &mut Transcript, trace: &TwistTrace, params: &TwistStageParams,
     ram_words: &[(usize, u64)], prior_codes: Vec<u32>, sparse_initial: bool,
+    request: Option<&TwistRequest>,
 ) -> TwistStageOut {
     crate::rayon_pool_init();
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
@@ -1503,10 +1546,11 @@ fn twist_stage_prove_inner(
         .chain(std::iter::once(trace.write_addrs.clone()))
         .collect();
     tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/F256/v2");
-    let q = challenge_vec(tr, dom::TWIST, 6);
+    if let Some(request) = request { bind_request(tr, params, request); }
+    let q = request.map(|r| r.q.clone()).unwrap_or_else(|| challenge_vec(tr, dom::TWIST, 6));
     crate::c3::tmark("ram:presims");
     crate::c3::rmark_lite("ram:presims");
-    let r_j = challenge_vec(tr, dom::TWIST, n);
+    let r_j = request.map(|r| r.row.clone()).unwrap_or_else(|| challenge_vec(tr, dom::TWIST, n));
     let wts = col_weights(&q);
 
     // priors: eq6-compressed value columns at (q, r_j) — one mosaic claim
@@ -1945,6 +1989,27 @@ pub fn twist_stage_verify_queries(
     tr: &mut Transcript, params: &TwistStageParams, prior_codes: &[u32],
     proof: &TwistStageProof, sparse_initial: bool,
 ) -> Result<(Vec<StageClaim>, Vec<crate::address_bind::AddressQuery>), String> {
+    twist_stage_verify_inner(tr, params, prior_codes, proof, sparse_initial, None)
+}
+
+pub fn twist_stage_verify_at(
+    tr: &mut Transcript, params: &TwistStageParams, prior_codes: &[u32],
+    proof: &TwistStageProof, sparse_initial: bool, request: &TwistRequest,
+) -> Result<(Vec<StageClaim>, Vec<crate::address_bind::AddressQuery>), String> {
+    request_shape(request, params)?;
+    if proof.prior != request.priors {
+        return Err("Twist proof does not answer caller-owned prior values".into());
+    }
+    let (mut residual, addresses) =
+        twist_stage_verify_inner(tr, params, prior_codes, proof, sparse_initial, Some(request))?;
+    residual.drain(..params.p + 1);
+    Ok((residual, addresses))
+}
+
+fn twist_stage_verify_inner(
+    tr: &mut Transcript, params: &TwistStageParams, prior_codes: &[u32],
+    proof: &TwistStageProof, sparse_initial: bool, request: Option<&TwistRequest>,
+) -> Result<(Vec<StageClaim>, Vec<crate::address_bind::AddressQuery>), String> {
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     if d == 0 || a == 0 || a % d != 0 || a > RAM_A || n > 24 || p > 3 {
@@ -1959,8 +2024,9 @@ pub fn twist_stage_verify_queries(
         return Err("prior code count".into());
     }
     tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/F256/v2");
-    let q = challenge_vec(tr, dom::TWIST, 6);
-    let r_j = challenge_vec(tr, dom::TWIST, n);
+    if let Some(request) = request { bind_request(tr, params, request); }
+    let q = request.map(|r| r.q.clone()).unwrap_or_else(|| challenge_vec(tr, dom::TWIST, 6));
+    let r_j = request.map(|r| r.row.clone()).unwrap_or_else(|| challenge_vec(tr, dom::TWIST, n));
     // The codec serializes the prover's q/r_j as echoes; the verifier
     // REDRAWS them — a mismatching echo (malleable encoding: a byte flip
     // the verifier would otherwise ignore) must reject loudly.
@@ -2270,6 +2336,77 @@ fn address_port(params: &TwistStageParams, sequence: usize) -> Option<crate::add
     } else if params.a == RAM_A && params.d == RAM_D {
         Some(if sequence < params.p { Port::RamRead } else { Port::RamWrite })
     } else { None } // synthetic tape-scan is not an architectural memory port
+}
+
+/// An address-bit request at a verifier-owned cycle point. Components must
+/// also undergo the stage's collision/nonempty checks against the same PCS.
+pub struct AddressBitsRequest {
+    pub sequence: usize,
+    pub point: Vec<K>,
+    pub bits: Vec<K>,
+}
+
+fn bind_address_request(
+    tr: &mut Transcript, params: &TwistStageParams, request: &AddressBitsRequest,
+) -> Result<(), String> {
+    if params.d == 0 || params.a == 0 || params.a > RAM_A || params.a % params.d != 0 || params.n > 24 || params.p > 3
+        || request.sequence > params.p || request.point.len() != params.n || request.bits.len() != params.a {
+        return Err("Twist caller-owned address geometry".into());
+    }
+    msumcheck::absorb_frame(tr, dom::TWIST, b"twist-caller-owned-address-v1",
+        &[params.a as u64, params.d as u64, params.n as u64, request.sequence as u64], 0,
+        &[request.point.as_slice(), request.bits.as_slice()].concat());
+    Ok(())
+}
+
+fn address_request_claims(params: &TwistStageParams, request: &AddressBitsRequest, proof: &BitBindSp)
+    -> Result<(Vec<StageClaim>, crate::address_bind::AddressQuery), String>
+{
+    let w = params.a / params.d;
+    let base = aux_code_base(params.regs) + (request.sequence * params.d) as u32;
+    let claims = (0..params.d).map(|i| Ok(StageClaim { code: base + i as u32,
+        point: [&proof.sc.rho[i*w..(i+1)*w], &proof.sc.rho[params.a..]].concat(),
+        value: proof.sc.claim(i)?, })).collect::<Result<Vec<_>, String>>()?;
+    let port = address_port(params, request.sequence).ok_or("nonarchitectural address request")?;
+    Ok((claims, crate::address_bind::AddressQuery { port, point: request.point.clone(),
+        bits: request.bits.clone(), gamma: proof.gamma.clone() }))
+}
+
+pub fn address_bits_prove_at(
+    tr: &mut Transcript, trace: &TwistTrace, params: &TwistStageParams, request: &AddressBitsRequest,
+) -> Result<(BitBindSp, Vec<StageClaim>, crate::address_bind::AddressQuery), String> {
+    bind_address_request(tr, params, request)?;
+    let seq = if request.sequence < params.p { &trace.read_addrs[request.sequence] } else { &trace.write_addrs };
+    for bit in 0..params.a {
+        let column: Vec<_> = seq.iter().map(|&address| field(((address >> bit) & 1) as u128)).collect();
+        if eval_mle(&column, &request.point) != request.bits[bit] {
+            return Err("Twist caller-owned address differs from selected component index".into());
+        }
+    }
+    let gamma = challenge_vec(tr, dom::TWIST, params.a);
+    let claim = request.bits.iter().zip(&gamma).fold(K::ZERO, |v, (&b, &g)| add(v, mul(b, g)));
+    let sc = sparse_bitbind(tr, dom::TWIST, params.a, params.d, params.n, seq, &gamma, claim, &request.point);
+    let proof = BitBindSp { sc, gamma, bits: request.bits.clone() };
+    let (claims, query) = address_request_claims(params, request, &proof)?;
+    Ok((proof, claims, query))
+}
+
+pub fn address_bits_verify_at(
+    tr: &mut Transcript, params: &TwistStageParams, request: &AddressBitsRequest, proof: &BitBindSp,
+) -> Result<(Vec<StageClaim>, crate::address_bind::AddressQuery), String> {
+    bind_address_request(tr, params, request)?;
+    if params.d == 0 || params.a % params.d != 0 || proof.bits != request.bits {
+        return Err("Twist caller-owned address claim mismatch".into());
+    }
+    let gamma = challenge_vec(tr, dom::TWIST, params.a);
+    if proof.gamma != gamma { return Err("Twist caller-owned address gamma".into()); }
+    let claim = request.bits.iter().zip(&gamma).fold(K::ZERO, |v, (&b, &g)| add(v, mul(b, g)));
+    let inst = bitbind_inst_v(params.a, params.d, params.n, &request.point, claim);
+    let rho = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
+    if rho != proof.sc.rho { return Err("Twist caller-owned address sumcheck point".into()); }
+    let closed = rho.iter().zip(&gamma).fold(K::ZERO, |s, (&r, &g)| add(s, mul(r, g)));
+    if proof.sc.claim(params.d)? != closed { return Err("Twist caller-owned address public W factor".into()); }
+    address_request_claims(params, request, proof)
 }
 
 fn fld256(b: &mut Vec<u8>, v: K) {

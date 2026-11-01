@@ -54,16 +54,9 @@ pub fn rom_table(rom: &Rom) -> Vec<K> {
         .collect()
 }
 
-/// Initial RAM word table from the program's data segments.
-/// The committable initial-image window. Initial dseg data must fit in a
-/// dense word table (next_pow2 of the span); beyond this the commitment
-/// itself becomes impractical and the ELF is rejected CLEANLY instead of
-/// the old behavior — a flat span-sized allocation (wide-fuzz: a PT_LOAD
-/// at 0xFFFF0000 ending at 2^32 used to allocate a 4 GiB image and get the
-/// prover OOM-killed). Runtime accesses above 2^30 (the stack at
-/// SP_INIT = 0xFFFFF000) are unaffected: they alias consistently inside
-/// the 2^27-word RAM model and their initial value there is zero, which is
-/// exactly what the model claims.
+/// Allocation bound for the historical dense diagnostic views below.
+/// Production preprocessing and C3 use ram_init::SparseRam0 instead; this
+/// bound restricts neither real addresses nor the sparse initial-image ABI.
 pub const RAM0_MAX_WORDS: usize = 1 << 25;
 
 /// Sparse nonzero initial-image words by REAL word index (addr >> 3), plus
@@ -106,8 +99,7 @@ pub fn ram0_table(prog: &Program) -> Result<Vec<K>, String> {
     Ok(t)
 }
 
-/// Initial RAM word list (u64 view of the dseg image, zero-padded to the mpcs
-/// minimum word count 2^6 — the committed bit table's word axis).
+/// Historical dense diagnostic view. Not the production cm_RAM0 table.
 pub fn ram0_word_list(prog: &Program) -> Result<Vec<u64>, String> {
     let (sparse, max_idx) = ram0_sparse(prog)?;
     let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);

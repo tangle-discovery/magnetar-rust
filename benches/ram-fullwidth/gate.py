@@ -72,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='target/ram-fullwidth-gate')
     ap.add_argument('--bin-dir', default='target/release')
+    ap.add_argument('--seed-hex', help='Exact32byte seed from a previous receipt; default fresh randomness')
     args = ap.parse_args()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -79,7 +80,10 @@ def main():
     program = out / 'all-bits.elf'
     expected, addresses = guest(program)
     guest(out / 'other-key.elf', 1)
-    (out / 'seed.bin').write_bytes(os.urandom(32))
+    seed = bytes.fromhex(args.seed_hex) if args.seed_hex else os.urandom(32)
+    if len(seed) != 32:
+        ap.error('--seed-hex must encode exactly32bytes')
+    (out / 'seed.bin').write_bytes(seed)
     receipt = {'source': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                'dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], text=True)),
                'host': platform.node(), 'platform': platform.platform(),
@@ -121,6 +125,10 @@ def main():
     changed_public['output'] = data.hex()
     (out / 'changed-public.json').write_text(json.dumps(changed_public))
     verify('changed-output', public='changed-public.json', accept=False)
+    changed_public = dict(public)
+    changed_public['input'] = bytes([seed[0] ^ 1]) .hex() + seed[1:].hex()
+    (out / 'changed-input.json').write_text(json.dumps(changed_public))
+    verify('changed-input', public='changed-input.json', accept=False)
     run('other-preprocess', [bindir / 'magnetar-preprocess', '--program', out / 'other-key.elf', '--vk', out / 'other.bin'])
     verify('changed-key', key='other.bin', accept=False)
     verify('changed-request', cycles=4095, accept=False)
