@@ -40,6 +40,11 @@ fn main() {
     assert_eq!(observed.len(),8);
     assert_eq!(observed.iter().filter(|r| !r.halted).count(),7);
     assert!(observed.last().unwrap().halted);
+    let mut prefix=Vec::new();
+    let end=mvm::micro::run_micro_with_retired_budget_from(&prog,&exp,input,1<<24,6,exp.entry_micro_pc,
+        &mut |r| prefix.push(r.clone())).unwrap();
+    assert!(matches!(end,mvm::micro::MicroEnd::NotHalted {retired:6,cycles:6,..}));
+    assert_eq!(prefix.len(),6);
     for n in [6,7,9] {
         let expected = if n < 7 {Some("did not halt within requested --cycles 6")} else {None};
         for (api,res) in [
