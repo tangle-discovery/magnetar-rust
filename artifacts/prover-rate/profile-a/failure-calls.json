@@ -1,0 +1,101 @@
+{
+  "kind": "evidence",
+  "failures": [
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "cat /home/agent/skills/research-director/SKILL.md /home/agent/skills/be-ambitious/SKILL.md /home/agent/skills/profile-authoring/SKILL.md",
+        "max_output_tokens": 15000
+      },
+      "error": "exit1; /home/agent/skills/research-director/SKILL.md and /home/agent/skills/profile-authoring/SKILL.md: No such file or directory",
+      "action": "Original current .codex/skills mounts read; archived repair-mount copies unused",
+      "report_blocked": {
+        "called": true,
+        "response": {
+          "blocked": false,
+          "error": "unknown-tool",
+          "reason": "no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given"
+        },
+        "successful_coordinator_retry": false
+      }
+    },
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "cargo build --release --offline --locked",
+        "workdir": "/home/agent/workspace/repo",
+        "max_output_tokens": 1000
+      },
+      "error": "exit127; /bin/bash: line1: cargo: command not found",
+      "action": "Provision pinned Rust1.90.0; ambient CARGO_HOME placed rustup proxies at /opt/cache/cargo/bin",
+      "report_blocked": {
+        "called": true,
+        "response": {
+          "blocked": false,
+          "error": "unknown-tool",
+          "reason": "no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given"
+        },
+        "successful_coordinator_retry": false
+      }
+    },
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "export PATH=/opt/cache/cargo/bin:$PATH\nrustc -Vv > artifacts/prover-rate/profile-a/rustc-Vv.log\ncargo -V > artifacts/prover-rate/profile-a/cargo-V.log\nrustup show > artifacts/prover-rate/profile-a/rustup-show.log\ncargo build --release --offline --locked > artifacts/prover-rate/profile-a/build.log 2>&1",
+        "workdir": "/home/agent/workspace/repo",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 1000
+      },
+      "error": "error: could not execute process `sccache /home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc -vV` (never executed)\n\nCaused by:\n  No such file or directory (os error 2)\n",
+      "action": "Unset unavailable ambient RUSTC_WRAPPER=sccache; native build then succeeds",
+      "report_blocked": {
+        "called": true,
+        "response": {
+          "blocked": false,
+          "error": "unknown-tool",
+          "reason": "no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given"
+        },
+        "successful_coordinator_retry": false
+      }
+    },
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "python3 artifacts/prover-rate/profile-a/driver.py freeze > artifacts/prover-rate/profile-a/freeze.stdout.log 2> artifacts/prover-rate/profile-a/freeze.stderr.log\npython3 artifacts/prover-rate/profile-a/driver.py calibrate > artifacts/prover-rate/profile-a/calibrate-driver.stdout.log 2> artifacts/prover-rate/profile-a/calibrate-driver.stderr.log",
+        "workdir": "/home/agent/workspace/repo",
+        "yield_time_ms": 1000,
+        "max_output_tokens": 1000
+      },
+      "error": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py\", line 184, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py\", line 168, in main\n    work, source = native_run(12, \"calibration-e12\")\n                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py\", line 134, in native_run\n    raise RuntimeError(\"native proof header/trace mismatch\")\nRuntimeError: native proof header/trace mismatch\n",
+      "action": "Correct driver header parser from wire.rs; reuse completed native e12 proof/trace",
+      "report_blocked": {
+        "called": true,
+        "response": {
+          "blocked": false,
+          "error": "unknown-tool",
+          "reason": "no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given"
+        },
+        "successful_coordinator_retry": false
+      }
+    },
+    {
+      "tool": "exec_command",
+      "arguments": {
+        "cmd": "git commit -m 'Freeze07ebbc0 native profile baseline and calibrate strict receipt accounting'",
+        "workdir": "/home/agent/workspace/repo"
+      },
+      "error": "Author identity unknown; fatal: unable to auto-detect email address (agent@e0245cb07ff7.(none))",
+      "action": "Repository-local neutral worker identity configured; commit/push succeeds",
+      "report_blocked": {
+        "called": true,
+        "response": {
+          "blocked": false,
+          "error": "unknown-tool",
+          "reason": "no tool named exec_command is served to you, so there is nothing to probe; call the tools you were given"
+        },
+        "successful_coordinator_retry": false
+      }
+    }
+  ],
+  "additional_setup_failure": "A PATH attempt using /home/agent/.cargo/bin also failed; actual proxies were installed in ambient /opt/cache/cargo/bin. No baseline result credited until successful native direct build."
+}

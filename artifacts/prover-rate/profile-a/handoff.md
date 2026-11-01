@@ -53,3 +53,21 @@ Rerun from repo: python3 artifacts/prover-rate/profile-a/driver.py e20
 This process has no timeout and does not poll for another run. If its native
 directory exists without final.json, it refuses to duplicate it. Keep the
 controller alive across turns. Root owns monitoring and operator owns stopping.
+
+Native true-trace e20 launched2026-11-01T02:39:30Z in execsession52081.
+Protocol source07ebbc0, harness-source6e5ec50; no binary or c3.rs edit.
+Single immutable launch-snapshot includes exactargv, childPID, hardware and
+initialrawlogs; later native final receipt remains authoritative. No proof
+progress polling performed. Source work independently recordsT1048576,
+retired732652,halted315924,4096witnesscolumns,59Mosaiccomponents,
+2^33packedbits and2^26F128slots. model-ledger.json gives every stage's paper
+construction model; paper does not publish per-stage CPU/RSS stopwatches.
+
+Configured refspec pushes confirmed for6e5ec50 and7043967. Model/historical
+lines remain evidence only: rc3Cargoopt3;oldvsouter1.216->4.482sover2doublings
+=1.9198581362063956perdoubling;roughly1000xunbound. No tuning or speedup claim.
+The Knowledge batch with75additional data/source/model/rawlog pages is pending
+at this checkpoint (functions exec cell33); no write acknowledgement inferred.
+Base64 chunk pages must materialize each part to the manifest's exact byte
+length (fenced code adds a display newline); part hashes and reconstructed
+proof/source manifest hashes must agree before use.
