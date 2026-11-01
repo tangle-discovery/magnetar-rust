@@ -10,7 +10,7 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | Virtual segment; virtual discharge | Intermediate values checked through the arguments that produce them, rather than committed separately. Implementing this faithfully remains open. |
 | Commitment | A cryptographic binding to values that later proof checks must respect. |
 | PCS; MosaicPCS | Polynomial commitment scheme; Magnetar's method for packing and binding proof values and checking evaluation claims. |
-| Opening; evaluation argument | A proof check connecting a claimed value at a chosen point to a commitment. The required single evaluation argument remains open. |
+| Opening; evaluation argument | A proof check connecting a claimed value at a chosen point to a commitment. The integrated joint proof shares one authenticated fold and terminal proof; its extraction and composition argument remains open. See the [joint construction](docs/jointpcs-profile-d.md). |
 | Field; F256 | Arithmetic with a specified finite set of values. F256 is the binary field with 2^256 elements used by the repaired paths. Arithmetic, challenge points, weights and encodings must agree. |
 | Tape | The public input/output consistency path. The full F256 repair is integrated; complete reduction and extraction accounting remains open. |
 | BinarySpartan; Virtual Spartan | Arguments checking execution arithmetic constraints and connecting their intermediate values. |
@@ -47,3 +47,8 @@ The [current assessment](docs/SOUNDNESS-CURRENT.md) and [compiler audit](docs/no
 | Terminal binding | Authenticating the final evaluation value to the committed oracle. A [source repair](docs/noninteractive-security-d.md) has local and compiled-command supporting controls; full composition remains open. |
 | Root | The lead engineer coordinating shared changes and final integration. See the [plan](review/plan.md). |
 | Verifying key | The compact program commitment and public parameters needed to check a proof without receiving the program. See the [architecture](docs/ARCHITECTURE.md). |
+| ECALL; a1 | A guest instruction that requests an input/output or exit operation; a1 is the register specifying output length. Proving its full register read remains a [required repair](gaps.json.md). |
+| Core time; CPU seconds | Processor time summed across the process's threads. Elapsed time also includes waiting and scheduling. The [measurement account](docs/prover-profile-d-repaired.md) distinguishes whole-process counters from stage samples. |
+| Extraction and composition | Establishing that accepted proof claims correspond to valid underlying values, and that the separate guarantees remain valid when combined. The complete argument remains open in the [current assessment](docs/SOUNDNESS-CURRENT.md). |
+| Construction claim; construction change | A requirement about how the proof checks fit together; a change to that arrangement. The [plan](review/plan.md) requires the paper’s prescribed arrangement and a complete justification for its use. |
+| Valid-proof and changed-proof checks | Run the compiled verifier on an honest proof and require acceptance; change the proof or its claimed result, key or requested count and require rejection. These are development controls with the [source-bound scope](docs/prover-profile-e.md) recorded for each build. |
