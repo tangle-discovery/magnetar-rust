@@ -328,6 +328,17 @@ impl ConsumerPlan {
         log_cycles: usize,
         routes: Vec<SegmentRoute>,
     ) -> Result<Self, ConsumerError> {
+        // SegmentLayout has public fields. Refuse malformed shifts/totals
+        // before delegating to the legacy constructor.
+        let mut total = 0u64;
+        for seg in &layout.segments {
+            if seg.log_len >= 63 {
+                return Err(ConsumerError::Shape);
+            }
+            total = total
+                .checked_add(1u64 << seg.log_len)
+                .ok_or(ConsumerError::Shape)?;
+        }
         crate::SegmentLayout::new(layout.segments.clone()).map_err(|_| ConsumerError::Shape)?;
         if routes.len() != layout.segments.iter().filter(|s| !s.padding).count() || log_cycles > 24
         {
@@ -338,6 +349,10 @@ impl ConsumerPlan {
                 if spec.output != segment.id
                     || spec.log_width != segment.log_len
                     || spec.log_cycles != log_cycles
+                    // PrefixState defines the WHOLE output polynomial. A
+                    // decomposed segment needs a subcube-aware consumer;
+                    // matching a repeated code and dimension is insufficient.
+                    || layout.segments.iter().filter(|s| !s.padding && s.id == segment.id).count() != 1
                 {
                     return Err(ConsumerError::Shape);
                 }
