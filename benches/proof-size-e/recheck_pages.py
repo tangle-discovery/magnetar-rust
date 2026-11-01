@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', choices=['e16', 'e20'], default='e16')
     parser.add_argument('--composition', action='store_true')
+    parser.add_argument('--merkle-version', type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
     data = PREFIX / ('artifacts/proof-size/e/native-' + args.run)
     code = page(PREFIX / 'benches/proof-size-e/account.py.md')
@@ -54,7 +55,8 @@ def main():
     if args.composition:
         codec = {'__name__': 'composition_artifact'}
         exec(compile(page(PREFIX / 'benches/proof-size-e/compose.py.md'), 'compose.py', 'exec'), codec)
-        measured = json.loads(page(data / 'composition/account.json.md'))
+        variant = 'composition' if args.merkle_version == 1 else 'composition-v2'
+        measured = json.loads(page(data / variant / 'account.json.md'))
         if measured['original_sha256'] != report['proof_sha256']:
             raise ValueError('composition source mismatch')
         flags = {'baseline': (False, False), 'shout': (True, False),
@@ -63,8 +65,8 @@ def main():
             raise ValueError('missing or reordered composition arm')
         for row in measured['variants']:
             shout, merkle = flags[row['name']]
-            encoded = codec['transform'](proof, report, shout, merkle)
-            restored = codec['transform'](encoded, report, shout, merkle, decode=True)
+            encoded = codec['transform'](proof, report, shout, merkle, merkle_version=args.merkle_version)
+            restored = codec['transform'](encoded, report, shout, merkle, decode=True, merkle_version=args.merkle_version)
             if restored != proof or len(encoded) != row['proof_bytes']:
                 raise ValueError('composition byte identity')
             if namespace['sha'](encoded) != row['sha256']:

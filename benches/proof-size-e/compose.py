@@ -153,7 +153,22 @@ def width(count):
     return 1 if count <= 256 else 2 if count <= 65536 else 4
 
 
-def merkle_encode(mosaic, report):
+def merkle_magic(version, outer=False):
+    need(version in (1, 2), 'supported Merkle codec version')
+    return (('MPC3D00' if outer else 'MPCSD00') + str(version)).encode()
+
+
+def index_bytes(indexes, count, version):
+    if version == 1:
+        return b''.join(i.to_bytes(width(count), 'little') for i in indexes)
+    bits = max(0, (count - 1).bit_length())
+    packed = 0
+    for j, index in enumerate(indexes):
+        packed |= index << (j * bits)
+    return packed.to_bytes((len(indexes) * bits + 7) // 8, 'little')
+
+
+def merkle_encode(mosaic, report, version=1):
     start, paths, size = merkle_geometry(report)
     need(mosaic[32:40] == b'MPC3T001', 'frozen total PCS version')
     native = mosaic[start:]
@@ -161,34 +176,41 @@ def merkle_encode(mosaic, report):
     nodes = [native[p:p + 32] for begin, end in paths for p in range(begin, end, 32)]
     dictionary = sorted(set(nodes))
     index = {v: i for i, v in enumerate(dictionary)}
-    references = b''.join(index[v].to_bytes(width(len(dictionary)), 'little') for v in nodes)
+    references = index_bytes([index[v] for v in nodes], len(dictionary), version)
     previous, literal = 0, bytearray()
     for begin, end in paths:
         literal += native[previous:begin]
         previous = end
     literal += native[previous:]
-    encoded = b'MPCSD001' + u32(len(dictionary)) + b''.join(dictionary) + references + literal
+    encoded = merkle_magic(version) + u32(len(dictionary)) + b''.join(dictionary) + references + literal
     info = dict(native_bytes=len(native), native_paths=len(nodes) * 32,
                 literal_bytes=len(literal), dictionary_bytes=len(dictionary) * 32,
                 index_bytes=len(references), metadata_bytes=12, encoded_bytes=len(encoded))
+    if version == 2:
+        info['index_bits'] = len(nodes) * max(0, (len(dictionary) - 1).bit_length())
+        info['index_padding_bits'] = len(references) * 8 - info['index_bits']
     need(sum(info[k] for k in ['literal_bytes', 'dictionary_bytes', 'index_bytes', 'metadata_bytes']) == len(encoded), 'Merkle codec sum')
-    return mosaic[:32] + b'MPC3D001' + mosaic[40:start] + encoded, info
+    return mosaic[:32] + merkle_magic(version, outer=True) + mosaic[40:start] + encoded, info
 
 
-def merkle_decode(mosaic, report):
+def merkle_decode(mosaic, report, version=1):
     start, paths, size = merkle_geometry(report)
-    need(mosaic[32:40] == b'MPC3D001', 'dictionary PCS version')
+    need(mosaic[32:40] == merkle_magic(version, outer=True), 'dictionary PCS version')
     raw = mosaic[start:]
     r = Reader(raw)
-    need(r.take(8) == b'MPCSD001', 'Merkle codec version')
+    need(r.take(8) == merkle_magic(version), 'Merkle codec version')
     node_count = sum(end - begin for begin, end in paths) // 32
     count = r.count(node_count)
     need(count > 0, 'empty dictionary')
-    w = width(count)
-    need(len(raw) == 12 + count * 32 + node_count * w + size - node_count * 32, 'dictionary wire length')
+    bits = width(count) * 8 if version == 1 else max(0, (count - 1).bit_length())
+    ref_bytes = (node_count * bits + 7) // 8
+    need(len(raw) == 12 + count * 32 + ref_bytes + size - node_count * 32, 'dictionary wire length')
     dictionary = [r.take(32) for _ in range(count)]
     need(all(a < b for a, b in zip(dictionary, dictionary[1:])), 'dictionary sorted/unique')
-    refs = [int.from_bytes(r.take(w), 'little') for _ in range(node_count)]
+    packed = int.from_bytes(r.take(ref_bytes), 'little')
+    need(packed >> (node_count * bits) == 0, 'nonzero Merkle index padding')
+    mask = (1 << bits) - 1
+    refs = [(packed >> (j * bits)) & mask for j in range(node_count)]
     out, used, cursor = bytearray(), set(), 0
     for begin, end in paths:
         out += r.take(begin - len(out))
@@ -204,12 +226,12 @@ def merkle_decode(mosaic, report):
     return mosaic[:32] + b'MPC3T001' + mosaic[40:start] + out
 
 
-def transform(raw, report, shout=False, merkle=False, decode=False):
+def transform(raw, report, shout=False, merkle=False, decode=False, merkle_version=1):
     head, sections = outer(raw)
     if shout:
         sections['Shout'] = shout_decode(sections['Shout']) if decode else shout_encode(sections['Shout'])[0]
     if merkle:
-        sections['Mosaic'] = merkle_decode(sections['Mosaic'], report) if decode else merkle_encode(sections['Mosaic'], report)[0]
+        sections['Mosaic'] = merkle_decode(sections['Mosaic'], report, merkle_version) if decode else merkle_encode(sections['Mosaic'], report, merkle_version)[0]
     return assemble(head, sections)
 
 
@@ -217,6 +239,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--directory', type=Path, required=True)
     ap.add_argument('--bin-dir', type=Path, default=Path('target/release'))
+    ap.add_argument('--merkle-version', type=int, choices=[1, 2], default=1)
     args = ap.parse_args()
     directory = args.directory.resolve()
     report = json.loads((directory / 'account.json').read_text())
@@ -224,12 +247,15 @@ def main():
     need(hashlib.sha256(original).hexdigest() == report['proof_sha256'], 'frozen proof identity')
     verifier = args.bin_dir.resolve() / 'magnetar-verify'
     need(hashlib.sha256(verifier.read_bytes()).hexdigest() == report['identity']['binary_sha256']['magnetar-verify'], 'frozen verifier identity')
-    output = directory / 'composition'
+    output = directory / ('composition' if args.merkle_version == 1 else 'composition-v2')
     output.mkdir(exist_ok=True)
     _, original_sections = outer(original)
     _, shout_info = shout_encode(original_sections['Shout'])
-    _, merkle_info = merkle_encode(original_sections['Mosaic'], report)
+    _, merkle_info = merkle_encode(original_sections['Mosaic'], report, args.merkle_version)
     rows, native_checks = [], []
+
+    def recode(raw, shout=False, merkle=False, decode=False):
+        return transform(raw, report, shout, merkle, decode, args.merkle_version)
 
     def verify(raw, label, public=None, key=None, cycles=None, accept=True):
         pp = output / (label + '.bin')
@@ -244,8 +270,8 @@ def main():
 
     for name, shout, merkle in [('baseline', False, False), ('shout', True, False),
                                 ('merkle', False, True), ('both', True, True)]:
-        encoded = transform(original, report, shout, merkle)
-        restored = transform(encoded, report, shout, merkle, decode=True)
+        encoded = recode(original, shout, merkle)
+        restored = recode(encoded, shout, merkle, decode=True)
         need(restored == original, 'bit-for-bit composition identity ' + name)
         verify(restored, name + '-restored')
         if shout or merkle:
@@ -258,8 +284,8 @@ def main():
                          sections={n: len(sections[n]) for n in NAMES},
                          sha256=hashlib.sha256(encoded).hexdigest()))
     # Distinct-section transforms must commute as byte operations.
-    a = transform(transform(original, report, shout=True), report, merkle=True)
-    b = transform(transform(original, report, merkle=True), report, shout=True)
+    a = recode(recode(original, shout=True), merkle=True)
+    b = recode(recode(original, merkle=True), shout=True)
     need(a == b == (output / 'both.container.bin').read_bytes(), 'encoding order changed bytes')
     both = a
     decode_controls = []
@@ -271,20 +297,41 @@ def main():
         changed[offset] ^= 1
         sections[component] = bytes(changed)
         try:
-            restored = transform(assemble(head, sections), report, True, True, decode=True)
+            restored = recode(assemble(head, sections), True, True, decode=True)
         except ValueError:
             decode_controls.append(dict(label=label, rejected_by='canonical decoder'))
         else:
             verify(restored, label, accept=False)
             decode_controls.append(dict(label=label, rejected_by='native verifier'))
-    restored = transform(both, report, True, True, decode=True)
+    # Reject alternate encodings before invoking the unchanged native verifier.
+    head, sections = outer(both)
+    compact = sections['Mosaic']
+    changes = [('truncation', compact[:-1]), ('trailing', compact + b'\0')]
+    start = merkle_geometry(report)[0]
+    duplicate = bytearray(compact)
+    duplicate[start + 44:start + 76] = duplicate[start + 12:start + 44]
+    changes.append(('duplicate-dictionary', bytes(duplicate)))
+    if args.merkle_version == 2 and merkle_info['index_padding_bits']:
+        padded = bytearray(compact)
+        last = start + 12 + merkle_info['dictionary_bytes'] + merkle_info['index_bytes'] - 1
+        padded[last] |= 0x80
+        changes.append(('nonzero-padding', bytes(padded)))
+    for label, changed in changes:
+        try:
+            merkle_decode(changed, report, args.merkle_version)
+        except ValueError:
+            decode_controls.append(dict(label=label, rejected_by='canonical decoder'))
+        else:
+            raise ValueError('accepted noncanonical ' + label)
+    restored = recode(both, True, True, decode=True)
     verify(restored, 'modified-output', public=directory / 'modified-public.json', accept=False)
     verify(restored, 'different-key', key=directory / 'cross-vk.bin', accept=False)
     verify(restored, 'different-request', cycles=report['requested_cycles'] - 1, accept=False)
     result = dict(status='LOSSLESS_COMPOSITION_PASS', source='c69deb14923aca9939ab40dc8ee7c7ee179f5029',
                   scope='experimental containers; native verifier sees exact restored proof; no production integration',
                   original_sha256=report['proof_sha256'], variants=rows, shout=shout_info,
-                  merkle=merkle_info, native_checks=native_checks, component_rejections=decode_controls,
+                  merkle=merkle_info, merkle_version=args.merkle_version,
+                  native_checks=native_checks, component_rejections=decode_controls,
                   conditional_query_bits_per_level=report['conditional_query_bits_per_level'],
                   conditional_query_union_bits=report['conditional_query_union_bits'], established_system_bits=0)
     (output / 'account.json').write_text(json.dumps(result, indent=2) + '\n')
