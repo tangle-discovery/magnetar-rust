@@ -90,7 +90,8 @@ def invoke(argv, log, cwd=None, env=None):
     require(p.returncode==0, 'command failed; see '+str(log))
     return receipt
 
-def native(tape, rustc, cargo):
+def native(tape, rustc, cargo, log_dir):
+    log_dir.mkdir(parents=True,exist_ok=True)
     build=ART/'.build'; build.mkdir(exist_ok=True)
     prod=build/'production'
     raw=subprocess.check_output(['git','-C',str(REPO),'archive',CONSUMER,
@@ -106,9 +107,9 @@ def native(tape, rustc, cargo):
                         'native build source changed: '+member.name)
     env=dict(os.environ,RUSTC=str(rustc),RUSTC_WRAPPER='')
     receipts=[invoke([cargo,'build','--release','--offline','--locked','-p','mprove','--lib'],
-                     ART/'build-native.log',prod,env)]
-    raw_log=(ART/'build-native.log').read_bytes()
-    (ART/'build-native.log.gz.b64').write_bytes(base64.b64encode(gzip.compress(raw_log,mtime=0))+b'\n')
+                     log_dir/'build-native.log',prod,env)]
+    raw_log=(log_dir/'build-native.log').read_bytes()
+    (log_dir/'build-native.log.gz.b64').write_bytes(base64.b64encode(gzip.compress(raw_log,mtime=0))+b'\n')
     # Instrument only visibility: the entire original module is an unchanged prefix.
     extra='''
 pub fn ledger_leaves(l: &marith::layout::Layout, m: &MosaicLayout, c: &[u32],
@@ -125,14 +126,14 @@ pub fn ledger_leaves(l: &marith::layout::Layout, m: &MosaicLayout, c: &[u32],
         matches=list(deps.glob('lib'+name+'-*.rlib'))
         require(len(matches)==1,'ambiguous native dependency '+name)
         argv.extend(['--extern',name+'='+str(matches[0])]);libs[name]=sha(matches[0].read_bytes())
-    receipts.append(invoke(argv,ART/'compile-native.log',REPO,env))
-    raw_compile=(ART/'compile-native.log').read_bytes()
-    (ART/'compile-native.log.gz.b64').write_bytes(base64.b64encode(gzip.compress(raw_compile,mtime=0))+b'\n')
+    receipts.append(invoke(argv,log_dir/'compile-native.log',REPO,env))
+    raw_compile=(log_dir/'compile-native.log').read_bytes()
+    (log_dir/'compile-native.log.gz.b64').write_bytes(base64.b64encode(gzip.compress(raw_compile,mtime=0))+b'\n')
     extras=tape.model.extra_lens(16,3,6)
     (build/'extra-lens.tsv').write_text(''.join(f'{code}\t{ll}\n' for _,code,ll,_ in extras))
-    receipts.append(invoke([build/'native-ledger.bin',build,build/'extra-lens.tsv'],ART/'native.log',REPO,env))
+    receipts.append(invoke([build/'native-ledger.bin',build,build/'extra-lens.tsv'],log_dir/'native.log',REPO,env))
     version=subprocess.check_output([rustc,'-Vv']).decode()
-    lines=(ART/'native.log').read_text().splitlines()
+    lines=(log_dir/'native.log').read_text().splitlines()
     require(lines[-1]=='ECOUT_SOURCE_NATIVE_PASS codec_shapes=24 r1cs_shapes=16 leaves=67 production_activation=UNKNOWN',
             'incomplete native diagnostic')
     codec=[]; rows=[]; leaves=[]; geometry=None; rejected=None; vs=None; params=[]
@@ -285,7 +286,7 @@ def main():
     ap.add_argument('--root-vk',type=Path)
     ap.add_argument('--root-compare-proof',type=Path)
     a=ap.parse_args();tape=load_tape();binding=source_binding(tape)
-    obs=native(tape,a.rustc,a.cargo)
+    obs=native(tape,a.rustc,a.cargo,a.out.resolve().parent)
     result={'source_binding':binding,'standalone_source_exact':obs,'modeled_fullproof':models(tape,obs),
             'measured_actualfullproof':retained_small(tape),
             'root_e16':{'classification':'ROOT ATTRIBUTED until raw slice/pair arrives',
