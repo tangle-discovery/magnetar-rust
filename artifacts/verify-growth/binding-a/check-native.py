@@ -33,7 +33,7 @@ def main():
         result = subprocess.run(cmd, cwd=dest, capture_output=True, text=True)
         (dest / (label + '.log')).write_text(result.stdout + result.stderr)
         row = dict(label=label, argv=cmd, cwd=str(dest), exit=result.returncode,
-                   expected_accept=accept, matched=(result.returncode == 0) == accept,
+                   expected_accept=accept, matched=(result.returncode == 0 if accept else result.returncode > 0),
                    wall_seconds=time.monotonic() - start)
         rows.append(row)
         print(label, 'exit=' + str(result.returncode), 'matched=' + str(row['matched']), flush=True)
