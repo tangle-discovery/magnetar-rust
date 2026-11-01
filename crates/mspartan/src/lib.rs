@@ -23,6 +23,7 @@ use mfield::tower256::F256;
 use mfield::K;
 
 pub mod r1cs;
+mod packed_linear;
 pub mod simd;
 pub mod sparse_outer;
 // Bit-packed witness storage + the lazy z view streamed by the sparse-outer
