@@ -1,0 +1,15 @@
+{
+  "tool": "mcp__agent_runtime_coordination__knowledge_record",
+  "arguments_proposal_bytes": 1394229,
+  "arguments_proposal_sha256": "349bccf86d0afd253b1a3634e4ef25b950b4f563bba840a66ec5a27599000eeb",
+  "arguments_sources": {
+    "commit": "09539dca3b2ed36227d3a4b46ffde5b64d7e2db9",
+    "export_plan_first_filtered_pages": 30,
+    "excluded": [
+      "identity.json.md",
+      "build-initial.log.md"
+    ]
+  },
+  "error": "tool call error: tool call failed for agent-runtime-coordination/knowledge_record; timed out awaiting tools/call after 300s",
+  "next_test": "smaller 1492-byte trace.rs page succeeded in journal knowledge_record#2; 67467-byte 15-page code/evidence batch pending knowledge_record#3. Do not resubmit while pending."
+}

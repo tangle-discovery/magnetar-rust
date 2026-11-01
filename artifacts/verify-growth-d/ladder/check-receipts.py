@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 import statistics
+import struct
 from run import HERE, ROOT, sha, write
 
 
@@ -47,6 +48,13 @@ def audit(folder, k):
     assert public['output'] == r['trace']['output_hex']
     assert r['proof_bytes'] == (rung / 'proof.bin').stat().st_size
     assert r['vk_bytes'] == (rung / 'vk.bin').stat().st_size
+    proof = (rung / 'proof.bin').read_bytes()
+    assert proof[:4] == b'MAGP'
+    version, log_t, retired, codec, requested = struct.unpack_from('<5I', proof, 4)
+    assert version == 1 and codec == 4
+    assert (log_t, retired, requested) == (k, r['trace']['retired'], 1 << k)
+    r['committed_proof_header'] = dict(magic='MAGP', version=version, log_t=log_t,
+        T=1 << log_t, retired=retired, codec=codec, requested_cycles=requested)
     trials = []
     names = ['honest-warmup', 'honest-trial-1', 'honest-trial-2', 'honest-trial-3', 'honest-inprocess']
     names += ['reject-proof', 'reject-program', 'reject-input', 'reject-output', 'reject-key', 'reject-request']
