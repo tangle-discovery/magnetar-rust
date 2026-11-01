@@ -1,0 +1,6 @@
+{
+  "source": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "checked_git_blobs": 1122,
+  "git_tree": "75b9693788793e90ab8528781e4b293b1d8458eb",
+  "guard": "every extracted source/vendor/guest blob matches immutable git object before build/probe"
+}

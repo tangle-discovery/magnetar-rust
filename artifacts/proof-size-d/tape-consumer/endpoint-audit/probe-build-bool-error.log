@@ -1,0 +1,39 @@
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:78:65
+   |
+78 |     for u in 0..1<<lt {for col in 0..64 {if wb.bit(col+(u<<7))==1 {bt.set_bit(col+(u<<6));}}
+   |                                             ------------------  ^ expected `bool`, found integer
+   |                                             |
+   |                                             expected because this is `bool`
+
+error[E0308]: mismatched types
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:79:48
+   |
+79 |         for i in 0..5 {if wb.bit(64+i+(u<<7))==1 {lengths[i].set_bit(u);}}
+   |                           -------------------  ^ expected `bool`, found integer
+   |                           |
+   |                           expected because this is `bool`
+
+warning: unused variable: `lt4_jl3`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:32:9
+   |
+32 |     let lt4_jl3: Vec<usize> = (st.lq + 3..st.lq + 6)
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl3`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `lt4_jl`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:35:9
+   |
+35 |     let lt4_jl: Vec<usize> = (s2_jq..s2_jq + 3).chain(s2_jl..s2n_cube).collect();
+   |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl`
+
+warning: unused variable: `s4b_jb`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:53:9
+   |
+53 |     let s4b_jb: Vec<usize> = (st.lt..st.lt + 3).chain(kvars.iter().copied()).collect();
+   |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_s4b_jb`
+
+error: aborting due to 2 previous errors; 3 warnings emitted
+
+For more information about this error, try `rustc --explain E0308`.

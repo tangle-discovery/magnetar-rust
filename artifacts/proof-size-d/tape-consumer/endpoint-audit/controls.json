@@ -1,0 +1,3547 @@
+{
+  "scope": "current source endpoint controls plus DESIGN integration adapter; no proof of production virtual consumption",
+  "current_honest_endpoints": 130,
+  "design_honest_factors": 22,
+  "rejected": 884,
+  "outcomes": [
+    {
+      "name": "sc0.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc0.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc0.p0.f2"
+    },
+    {
+      "name": "sc0.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc0.p0.f2"
+    },
+    {
+      "name": "sc0.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc0.p0.f2"
+    },
+    {
+      "name": "sc0.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc0.p0.f2"
+    },
+    {
+      "name": "sc0.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc0.p0.f2"
+    },
+    {
+      "name": "sc0.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc0.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc0.p1.f2"
+    },
+    {
+      "name": "sc0.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc0.p1.f2"
+    },
+    {
+      "name": "sc0.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc0.p1.f2"
+    },
+    {
+      "name": "sc0.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc0.p1.f2"
+    },
+    {
+      "name": "sc0.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc0.p1.f2"
+    },
+    {
+      "name": "sc0.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc0.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc0.p2.f2"
+    },
+    {
+      "name": "sc0.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc0.p2.f2"
+    },
+    {
+      "name": "sc0.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc0.p2.f2"
+    },
+    {
+      "name": "sc0.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc0.p2.f2"
+    },
+    {
+      "name": "sc0.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc0.p2.f2"
+    },
+    {
+      "name": "sc0.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc0.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc0.p3.f2"
+    },
+    {
+      "name": "sc0.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc0.p3.f2"
+    },
+    {
+      "name": "sc0.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc0.p3.f2"
+    },
+    {
+      "name": "sc0.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc0.p3.f2"
+    },
+    {
+      "name": "sc0.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc0.p3.f2"
+    },
+    {
+      "name": "sc1.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p0.f2"
+    },
+    {
+      "name": "sc1.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p0.f2"
+    },
+    {
+      "name": "sc1.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p0.f2"
+    },
+    {
+      "name": "sc1.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p0.f2"
+    },
+    {
+      "name": "sc1.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p0.f2"
+    },
+    {
+      "name": "sc1.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p1.f2"
+    },
+    {
+      "name": "sc1.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p1.f2"
+    },
+    {
+      "name": "sc1.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p1.f2"
+    },
+    {
+      "name": "sc1.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p1.f2"
+    },
+    {
+      "name": "sc1.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p1.f2"
+    },
+    {
+      "name": "sc1.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f2"
+    },
+    {
+      "name": "sc1.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f2"
+    },
+    {
+      "name": "sc1.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f2"
+    },
+    {
+      "name": "sc1.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f2"
+    },
+    {
+      "name": "sc1.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f2"
+    },
+    {
+      "name": "sc1.p2.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p2.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f3"
+    },
+    {
+      "name": "sc1.p2.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f3"
+    },
+    {
+      "name": "sc1.p2.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f3"
+    },
+    {
+      "name": "sc1.p2.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f3"
+    },
+    {
+      "name": "sc1.p2.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p2.f3"
+    },
+    {
+      "name": "sc1.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f2"
+    },
+    {
+      "name": "sc1.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f2"
+    },
+    {
+      "name": "sc1.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f2"
+    },
+    {
+      "name": "sc1.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f2"
+    },
+    {
+      "name": "sc1.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f2"
+    },
+    {
+      "name": "sc1.p3.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p3.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f3"
+    },
+    {
+      "name": "sc1.p3.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f3"
+    },
+    {
+      "name": "sc1.p3.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f3"
+    },
+    {
+      "name": "sc1.p3.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f3"
+    },
+    {
+      "name": "sc1.p3.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p3.f3"
+    },
+    {
+      "name": "sc1.p4.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p4.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f2"
+    },
+    {
+      "name": "sc1.p4.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f2"
+    },
+    {
+      "name": "sc1.p4.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f2"
+    },
+    {
+      "name": "sc1.p4.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f2"
+    },
+    {
+      "name": "sc1.p4.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f2"
+    },
+    {
+      "name": "sc1.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f3"
+    },
+    {
+      "name": "sc1.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f3"
+    },
+    {
+      "name": "sc1.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f3"
+    },
+    {
+      "name": "sc1.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f3"
+    },
+    {
+      "name": "sc1.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p4.f3"
+    },
+    {
+      "name": "sc1.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f2"
+    },
+    {
+      "name": "sc1.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f2"
+    },
+    {
+      "name": "sc1.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f2"
+    },
+    {
+      "name": "sc1.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f2"
+    },
+    {
+      "name": "sc1.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f2"
+    },
+    {
+      "name": "sc1.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc1.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f3"
+    },
+    {
+      "name": "sc1.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f3"
+    },
+    {
+      "name": "sc1.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f3"
+    },
+    {
+      "name": "sc1.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f3"
+    },
+    {
+      "name": "sc1.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc1.p5.f3"
+    },
+    {
+      "name": "sc2.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc2.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc2.p0.f2"
+    },
+    {
+      "name": "sc2.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc2.p0.f2"
+    },
+    {
+      "name": "sc2.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc2.p0.f2"
+    },
+    {
+      "name": "sc2.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc2.p0.f2"
+    },
+    {
+      "name": "sc2.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc2.p0.f2"
+    },
+    {
+      "name": "sc2.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc2.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc2.p1.f2"
+    },
+    {
+      "name": "sc2.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc2.p1.f2"
+    },
+    {
+      "name": "sc2.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc2.p1.f2"
+    },
+    {
+      "name": "sc2.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc2.p1.f2"
+    },
+    {
+      "name": "sc2.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc2.p1.f2"
+    },
+    {
+      "name": "sc2.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc2.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc2.p2.f2"
+    },
+    {
+      "name": "sc2.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc2.p2.f2"
+    },
+    {
+      "name": "sc2.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc2.p2.f2"
+    },
+    {
+      "name": "sc2.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc2.p2.f2"
+    },
+    {
+      "name": "sc2.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc2.p2.f2"
+    },
+    {
+      "name": "sc3.p0.f1:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc3.p0.f1:value",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f1"
+    },
+    {
+      "name": "sc3.p0.f1:point",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f1"
+    },
+    {
+      "name": "sc3.p0.f1:component",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f1"
+    },
+    {
+      "name": "sc3.p0.f1:root",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f1"
+    },
+    {
+      "name": "sc3.p0.f1:suffix",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f1"
+    },
+    {
+      "name": "sc3.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc3.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f3"
+    },
+    {
+      "name": "sc3.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f3"
+    },
+    {
+      "name": "sc3.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f3"
+    },
+    {
+      "name": "sc3.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f3"
+    },
+    {
+      "name": "sc3.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f3"
+    },
+    {
+      "name": "sc3.p0.f4:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc3.p0.f4:value",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f4"
+    },
+    {
+      "name": "sc3.p0.f4:point",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f4"
+    },
+    {
+      "name": "sc3.p0.f4:component",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f4"
+    },
+    {
+      "name": "sc3.p0.f4:root",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f4"
+    },
+    {
+      "name": "sc3.p0.f4:suffix",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f4"
+    },
+    {
+      "name": "sc3.p0.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc3.p0.f5:value",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f5"
+    },
+    {
+      "name": "sc3.p0.f5:point",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f5"
+    },
+    {
+      "name": "sc3.p0.f5:component",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f5"
+    },
+    {
+      "name": "sc3.p0.f5:root",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f5"
+    },
+    {
+      "name": "sc3.p0.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f5"
+    },
+    {
+      "name": "sc3.p0.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc3.p0.f6:value",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f6"
+    },
+    {
+      "name": "sc3.p0.f6:point",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f6"
+    },
+    {
+      "name": "sc3.p0.f6:component",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f6"
+    },
+    {
+      "name": "sc3.p0.f6:root",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f6"
+    },
+    {
+      "name": "sc3.p0.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint sc3.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f3"
+    },
+    {
+      "name": "sc4.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f3"
+    },
+    {
+      "name": "sc4.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f3"
+    },
+    {
+      "name": "sc4.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f3"
+    },
+    {
+      "name": "sc4.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f3"
+    },
+    {
+      "name": "sc4.p0.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f5:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f5"
+    },
+    {
+      "name": "sc4.p0.f5:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f5"
+    },
+    {
+      "name": "sc4.p0.f5:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f5"
+    },
+    {
+      "name": "sc4.p0.f5:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f5"
+    },
+    {
+      "name": "sc4.p0.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f5"
+    },
+    {
+      "name": "sc4.p0.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f6:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f6:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f6:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f6:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f6"
+    },
+    {
+      "name": "sc4.p0.f7:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f7:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f7"
+    },
+    {
+      "name": "sc4.p0.f7:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f7"
+    },
+    {
+      "name": "sc4.p0.f7:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f7"
+    },
+    {
+      "name": "sc4.p0.f7:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f7"
+    },
+    {
+      "name": "sc4.p0.f7:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f7"
+    },
+    {
+      "name": "sc4.p0.f8:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f8:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f8"
+    },
+    {
+      "name": "sc4.p0.f8:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f8"
+    },
+    {
+      "name": "sc4.p0.f8:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f8"
+    },
+    {
+      "name": "sc4.p0.f8:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f8"
+    },
+    {
+      "name": "sc4.p0.f8:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f8"
+    },
+    {
+      "name": "sc4.p0.f9:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p0.f9:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f9"
+    },
+    {
+      "name": "sc4.p0.f9:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f9"
+    },
+    {
+      "name": "sc4.p0.f9:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f9"
+    },
+    {
+      "name": "sc4.p0.f9:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f9"
+    },
+    {
+      "name": "sc4.p0.f9:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p0.f9"
+    },
+    {
+      "name": "sc4.p1.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f3"
+    },
+    {
+      "name": "sc4.p1.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f3"
+    },
+    {
+      "name": "sc4.p1.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f3"
+    },
+    {
+      "name": "sc4.p1.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f3"
+    },
+    {
+      "name": "sc4.p1.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f3"
+    },
+    {
+      "name": "sc4.p1.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f5:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f5"
+    },
+    {
+      "name": "sc4.p1.f5:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f5"
+    },
+    {
+      "name": "sc4.p1.f5:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f5"
+    },
+    {
+      "name": "sc4.p1.f5:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f5"
+    },
+    {
+      "name": "sc4.p1.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f5"
+    },
+    {
+      "name": "sc4.p1.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f6:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f6"
+    },
+    {
+      "name": "sc4.p1.f6:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f6"
+    },
+    {
+      "name": "sc4.p1.f6:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f6"
+    },
+    {
+      "name": "sc4.p1.f6:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f6"
+    },
+    {
+      "name": "sc4.p1.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f6"
+    },
+    {
+      "name": "sc4.p1.f7:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f7:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f7"
+    },
+    {
+      "name": "sc4.p1.f7:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f7"
+    },
+    {
+      "name": "sc4.p1.f7:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f7"
+    },
+    {
+      "name": "sc4.p1.f7:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f7"
+    },
+    {
+      "name": "sc4.p1.f7:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f7"
+    },
+    {
+      "name": "sc4.p1.f8:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f8:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f8"
+    },
+    {
+      "name": "sc4.p1.f8:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f8"
+    },
+    {
+      "name": "sc4.p1.f8:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f8"
+    },
+    {
+      "name": "sc4.p1.f8:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f8"
+    },
+    {
+      "name": "sc4.p1.f8:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f8"
+    },
+    {
+      "name": "sc4.p1.f9:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc4.p1.f9:value",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f9"
+    },
+    {
+      "name": "sc4.p1.f9:point",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f9"
+    },
+    {
+      "name": "sc4.p1.f9:component",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f9"
+    },
+    {
+      "name": "sc4.p1.f9:root",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f9"
+    },
+    {
+      "name": "sc4.p1.f9:suffix",
+      "reason": "forged/aliased/different-point endpoint sc4.p1.f9"
+    },
+    {
+      "name": "sc5.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p0.f2"
+    },
+    {
+      "name": "sc5.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p0.f2"
+    },
+    {
+      "name": "sc5.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p0.f2"
+    },
+    {
+      "name": "sc5.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p0.f2"
+    },
+    {
+      "name": "sc5.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p0.f2"
+    },
+    {
+      "name": "sc5.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p3.f2"
+    },
+    {
+      "name": "sc5.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p3.f2"
+    },
+    {
+      "name": "sc5.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p3.f2"
+    },
+    {
+      "name": "sc5.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p3.f2"
+    },
+    {
+      "name": "sc5.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p3.f2"
+    },
+    {
+      "name": "sc5.p6.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p6.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p6.f2"
+    },
+    {
+      "name": "sc5.p6.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p6.f2"
+    },
+    {
+      "name": "sc5.p6.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p6.f2"
+    },
+    {
+      "name": "sc5.p6.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p6.f2"
+    },
+    {
+      "name": "sc5.p6.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p6.f2"
+    },
+    {
+      "name": "sc5.p9.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p9.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p9.f2"
+    },
+    {
+      "name": "sc5.p9.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p9.f2"
+    },
+    {
+      "name": "sc5.p9.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p9.f2"
+    },
+    {
+      "name": "sc5.p9.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p9.f2"
+    },
+    {
+      "name": "sc5.p9.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p9.f2"
+    },
+    {
+      "name": "sc5.p12.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p12.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p12.f2"
+    },
+    {
+      "name": "sc5.p12.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p12.f2"
+    },
+    {
+      "name": "sc5.p12.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p12.f2"
+    },
+    {
+      "name": "sc5.p12.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p12.f2"
+    },
+    {
+      "name": "sc5.p12.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p12.f2"
+    },
+    {
+      "name": "sc5.p14.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc5.p14.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc5.p14.f2"
+    },
+    {
+      "name": "sc5.p14.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc5.p14.f2"
+    },
+    {
+      "name": "sc5.p14.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc5.p14.f2"
+    },
+    {
+      "name": "sc5.p14.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc5.p14.f2"
+    },
+    {
+      "name": "sc5.p14.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc5.p14.f2"
+    },
+    {
+      "name": "sc6.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p0.f2"
+    },
+    {
+      "name": "sc6.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p0.f2"
+    },
+    {
+      "name": "sc6.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p0.f2"
+    },
+    {
+      "name": "sc6.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p0.f2"
+    },
+    {
+      "name": "sc6.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p0.f2"
+    },
+    {
+      "name": "sc6.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p1.f2"
+    },
+    {
+      "name": "sc6.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p1.f2"
+    },
+    {
+      "name": "sc6.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p1.f2"
+    },
+    {
+      "name": "sc6.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p1.f2"
+    },
+    {
+      "name": "sc6.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p1.f2"
+    },
+    {
+      "name": "sc6.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p2.f2"
+    },
+    {
+      "name": "sc6.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p2.f2"
+    },
+    {
+      "name": "sc6.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p2.f2"
+    },
+    {
+      "name": "sc6.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p2.f2"
+    },
+    {
+      "name": "sc6.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p2.f2"
+    },
+    {
+      "name": "sc6.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f2"
+    },
+    {
+      "name": "sc6.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f2"
+    },
+    {
+      "name": "sc6.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f2"
+    },
+    {
+      "name": "sc6.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f2"
+    },
+    {
+      "name": "sc6.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f2"
+    },
+    {
+      "name": "sc6.p3.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p3.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f3"
+    },
+    {
+      "name": "sc6.p3.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f3"
+    },
+    {
+      "name": "sc6.p3.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f3"
+    },
+    {
+      "name": "sc6.p3.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f3"
+    },
+    {
+      "name": "sc6.p3.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p3.f3"
+    },
+    {
+      "name": "sc6.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p4.f3"
+    },
+    {
+      "name": "sc6.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p4.f3"
+    },
+    {
+      "name": "sc6.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p4.f3"
+    },
+    {
+      "name": "sc6.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p4.f3"
+    },
+    {
+      "name": "sc6.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p4.f3"
+    },
+    {
+      "name": "sc6.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f2"
+    },
+    {
+      "name": "sc6.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f2"
+    },
+    {
+      "name": "sc6.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f2"
+    },
+    {
+      "name": "sc6.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f2"
+    },
+    {
+      "name": "sc6.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f2"
+    },
+    {
+      "name": "sc6.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc6.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f3"
+    },
+    {
+      "name": "sc6.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f3"
+    },
+    {
+      "name": "sc6.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f3"
+    },
+    {
+      "name": "sc6.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f3"
+    },
+    {
+      "name": "sc6.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc6.p5.f3"
+    },
+    {
+      "name": "sc7.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f2"
+    },
+    {
+      "name": "sc7.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f2"
+    },
+    {
+      "name": "sc7.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f2"
+    },
+    {
+      "name": "sc7.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f2"
+    },
+    {
+      "name": "sc7.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f2"
+    },
+    {
+      "name": "sc7.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f3"
+    },
+    {
+      "name": "sc7.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f3"
+    },
+    {
+      "name": "sc7.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f3"
+    },
+    {
+      "name": "sc7.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f3"
+    },
+    {
+      "name": "sc7.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p0.f3"
+    },
+    {
+      "name": "sc7.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p1.f2"
+    },
+    {
+      "name": "sc7.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p1.f2"
+    },
+    {
+      "name": "sc7.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p1.f2"
+    },
+    {
+      "name": "sc7.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p1.f2"
+    },
+    {
+      "name": "sc7.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p1.f2"
+    },
+    {
+      "name": "sc7.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p2.f2"
+    },
+    {
+      "name": "sc7.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p2.f2"
+    },
+    {
+      "name": "sc7.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p2.f2"
+    },
+    {
+      "name": "sc7.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p2.f2"
+    },
+    {
+      "name": "sc7.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p2.f2"
+    },
+    {
+      "name": "sc7.p4.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p4.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p4.f2"
+    },
+    {
+      "name": "sc7.p4.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p4.f2"
+    },
+    {
+      "name": "sc7.p4.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p4.f2"
+    },
+    {
+      "name": "sc7.p4.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p4.f2"
+    },
+    {
+      "name": "sc7.p4.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p4.f2"
+    },
+    {
+      "name": "sc7.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc7.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc7.p5.f3"
+    },
+    {
+      "name": "sc7.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc7.p5.f3"
+    },
+    {
+      "name": "sc7.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc7.p5.f3"
+    },
+    {
+      "name": "sc7.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc7.p5.f3"
+    },
+    {
+      "name": "sc7.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc7.p5.f3"
+    },
+    {
+      "name": "sc8.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p0.f2"
+    },
+    {
+      "name": "sc8.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p0.f2"
+    },
+    {
+      "name": "sc8.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p0.f2"
+    },
+    {
+      "name": "sc8.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p0.f2"
+    },
+    {
+      "name": "sc8.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p0.f2"
+    },
+    {
+      "name": "sc8.p1.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p1.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p1.f3"
+    },
+    {
+      "name": "sc8.p1.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p1.f3"
+    },
+    {
+      "name": "sc8.p1.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p1.f3"
+    },
+    {
+      "name": "sc8.p1.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p1.f3"
+    },
+    {
+      "name": "sc8.p1.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p1.f3"
+    },
+    {
+      "name": "sc8.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p2.f2"
+    },
+    {
+      "name": "sc8.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p2.f2"
+    },
+    {
+      "name": "sc8.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p2.f2"
+    },
+    {
+      "name": "sc8.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p2.f2"
+    },
+    {
+      "name": "sc8.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p2.f2"
+    },
+    {
+      "name": "sc8.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p3.f2"
+    },
+    {
+      "name": "sc8.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p3.f2"
+    },
+    {
+      "name": "sc8.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p3.f2"
+    },
+    {
+      "name": "sc8.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p3.f2"
+    },
+    {
+      "name": "sc8.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p3.f2"
+    },
+    {
+      "name": "sc8.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p4.f3"
+    },
+    {
+      "name": "sc8.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p4.f3"
+    },
+    {
+      "name": "sc8.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p4.f3"
+    },
+    {
+      "name": "sc8.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p4.f3"
+    },
+    {
+      "name": "sc8.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p4.f3"
+    },
+    {
+      "name": "sc8.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "sc8.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint sc8.p5.f2"
+    },
+    {
+      "name": "sc8.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint sc8.p5.f2"
+    },
+    {
+      "name": "sc8.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint sc8.p5.f2"
+    },
+    {
+      "name": "sc8.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint sc8.p5.f2"
+    },
+    {
+      "name": "sc8.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint sc8.p5.f2"
+    },
+    {
+      "name": "direct0:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "direct0:value",
+      "reason": "forged/aliased/different-point endpoint direct0"
+    },
+    {
+      "name": "direct0:point",
+      "reason": "forged/aliased/different-point endpoint direct0"
+    },
+    {
+      "name": "direct0:component",
+      "reason": "forged/aliased/different-point endpoint direct0"
+    },
+    {
+      "name": "direct0:root",
+      "reason": "forged/aliased/different-point endpoint direct0"
+    },
+    {
+      "name": "direct0:suffix",
+      "reason": "forged/aliased/different-point endpoint direct0"
+    },
+    {
+      "name": "direct1:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "direct1:value",
+      "reason": "forged/aliased/different-point endpoint direct1"
+    },
+    {
+      "name": "direct1:point",
+      "reason": "forged/aliased/different-point endpoint direct1"
+    },
+    {
+      "name": "direct1:component",
+      "reason": "forged/aliased/different-point endpoint direct1"
+    },
+    {
+      "name": "direct1:root",
+      "reason": "forged/aliased/different-point endpoint direct1"
+    },
+    {
+      "name": "direct1:suffix",
+      "reason": "forged/aliased/different-point endpoint direct1"
+    },
+    {
+      "name": "direct2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "direct2:value",
+      "reason": "forged/aliased/different-point endpoint direct2"
+    },
+    {
+      "name": "direct2:point",
+      "reason": "forged/aliased/different-point endpoint direct2"
+    },
+    {
+      "name": "direct2:component",
+      "reason": "forged/aliased/different-point endpoint direct2"
+    },
+    {
+      "name": "direct2:root",
+      "reason": "forged/aliased/different-point endpoint direct2"
+    },
+    {
+      "name": "direct2:suffix",
+      "reason": "forged/aliased/different-point endpoint direct2"
+    },
+    {
+      "name": "direct3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "direct3:value",
+      "reason": "forged/aliased/different-point endpoint direct3"
+    },
+    {
+      "name": "direct3:point",
+      "reason": "forged/aliased/different-point endpoint direct3"
+    },
+    {
+      "name": "direct3:component",
+      "reason": "forged/aliased/different-point endpoint direct3"
+    },
+    {
+      "name": "direct3:root",
+      "reason": "forged/aliased/different-point endpoint direct3"
+    },
+    {
+      "name": "direct3:suffix",
+      "reason": "forged/aliased/different-point endpoint direct3"
+    },
+    {
+      "name": "direct4:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "direct4:value",
+      "reason": "forged/aliased/different-point endpoint direct4"
+    },
+    {
+      "name": "direct4:point",
+      "reason": "forged/aliased/different-point endpoint direct4"
+    },
+    {
+      "name": "direct4:component",
+      "reason": "forged/aliased/different-point endpoint direct4"
+    },
+    {
+      "name": "direct4:root",
+      "reason": "forged/aliased/different-point endpoint direct4"
+    },
+    {
+      "name": "direct4:suffix",
+      "reason": "forged/aliased/different-point endpoint direct4"
+    },
+    {
+      "name": "c3.sc0.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc0.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p0.f2"
+    },
+    {
+      "name": "c3.sc0.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p0.f2"
+    },
+    {
+      "name": "c3.sc0.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p0.f2"
+    },
+    {
+      "name": "c3.sc0.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p0.f2"
+    },
+    {
+      "name": "c3.sc0.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p0.f2"
+    },
+    {
+      "name": "c3.sc0.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc0.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p1.f2"
+    },
+    {
+      "name": "c3.sc0.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p1.f2"
+    },
+    {
+      "name": "c3.sc0.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p1.f2"
+    },
+    {
+      "name": "c3.sc0.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p1.f2"
+    },
+    {
+      "name": "c3.sc0.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p1.f2"
+    },
+    {
+      "name": "c3.sc0.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc0.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p2.f2"
+    },
+    {
+      "name": "c3.sc0.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p2.f2"
+    },
+    {
+      "name": "c3.sc0.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p2.f2"
+    },
+    {
+      "name": "c3.sc0.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p2.f2"
+    },
+    {
+      "name": "c3.sc0.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p2.f2"
+    },
+    {
+      "name": "c3.sc0.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc0.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p3.f2"
+    },
+    {
+      "name": "c3.sc0.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p3.f2"
+    },
+    {
+      "name": "c3.sc0.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p3.f2"
+    },
+    {
+      "name": "c3.sc0.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p3.f2"
+    },
+    {
+      "name": "c3.sc0.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc0.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p0.f2"
+    },
+    {
+      "name": "c3.sc1.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p0.f2"
+    },
+    {
+      "name": "c3.sc1.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p0.f2"
+    },
+    {
+      "name": "c3.sc1.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p0.f2"
+    },
+    {
+      "name": "c3.sc1.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p0.f2"
+    },
+    {
+      "name": "c3.sc1.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p1.f2"
+    },
+    {
+      "name": "c3.sc1.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p1.f2"
+    },
+    {
+      "name": "c3.sc1.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p1.f2"
+    },
+    {
+      "name": "c3.sc1.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p1.f2"
+    },
+    {
+      "name": "c3.sc1.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p1.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f2"
+    },
+    {
+      "name": "c3.sc1.p2.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p2.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f3"
+    },
+    {
+      "name": "c3.sc1.p2.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f3"
+    },
+    {
+      "name": "c3.sc1.p2.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f3"
+    },
+    {
+      "name": "c3.sc1.p2.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f3"
+    },
+    {
+      "name": "c3.sc1.p2.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p2.f3"
+    },
+    {
+      "name": "c3.sc1.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f2"
+    },
+    {
+      "name": "c3.sc1.p3.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p3.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f3"
+    },
+    {
+      "name": "c3.sc1.p3.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f3"
+    },
+    {
+      "name": "c3.sc1.p3.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f3"
+    },
+    {
+      "name": "c3.sc1.p3.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f3"
+    },
+    {
+      "name": "c3.sc1.p3.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p3.f3"
+    },
+    {
+      "name": "c3.sc1.p4.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p4.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f2"
+    },
+    {
+      "name": "c3.sc1.p4.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f2"
+    },
+    {
+      "name": "c3.sc1.p4.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f2"
+    },
+    {
+      "name": "c3.sc1.p4.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f2"
+    },
+    {
+      "name": "c3.sc1.p4.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f2"
+    },
+    {
+      "name": "c3.sc1.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f3"
+    },
+    {
+      "name": "c3.sc1.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f3"
+    },
+    {
+      "name": "c3.sc1.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f3"
+    },
+    {
+      "name": "c3.sc1.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f3"
+    },
+    {
+      "name": "c3.sc1.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p4.f3"
+    },
+    {
+      "name": "c3.sc1.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f2"
+    },
+    {
+      "name": "c3.sc1.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f2"
+    },
+    {
+      "name": "c3.sc1.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f2"
+    },
+    {
+      "name": "c3.sc1.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f2"
+    },
+    {
+      "name": "c3.sc1.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f2"
+    },
+    {
+      "name": "c3.sc1.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc1.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f3"
+    },
+    {
+      "name": "c3.sc1.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f3"
+    },
+    {
+      "name": "c3.sc1.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f3"
+    },
+    {
+      "name": "c3.sc1.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f3"
+    },
+    {
+      "name": "c3.sc1.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc1.p5.f3"
+    },
+    {
+      "name": "c3.sc2.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc2.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p0.f2"
+    },
+    {
+      "name": "c3.sc2.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p0.f2"
+    },
+    {
+      "name": "c3.sc2.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p0.f2"
+    },
+    {
+      "name": "c3.sc2.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p0.f2"
+    },
+    {
+      "name": "c3.sc2.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p0.f2"
+    },
+    {
+      "name": "c3.sc2.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc2.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p1.f2"
+    },
+    {
+      "name": "c3.sc2.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p1.f2"
+    },
+    {
+      "name": "c3.sc2.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p1.f2"
+    },
+    {
+      "name": "c3.sc2.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p1.f2"
+    },
+    {
+      "name": "c3.sc2.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p1.f2"
+    },
+    {
+      "name": "c3.sc2.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc2.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p2.f2"
+    },
+    {
+      "name": "c3.sc2.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p2.f2"
+    },
+    {
+      "name": "c3.sc2.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p2.f2"
+    },
+    {
+      "name": "c3.sc2.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p2.f2"
+    },
+    {
+      "name": "c3.sc2.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc2.p2.f2"
+    },
+    {
+      "name": "c3.sc3.p0.f1:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc3.p0.f1:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f1"
+    },
+    {
+      "name": "c3.sc3.p0.f1:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f1"
+    },
+    {
+      "name": "c3.sc3.p0.f1:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f1"
+    },
+    {
+      "name": "c3.sc3.p0.f1:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f1"
+    },
+    {
+      "name": "c3.sc3.p0.f1:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f1"
+    },
+    {
+      "name": "c3.sc3.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc3.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f3"
+    },
+    {
+      "name": "c3.sc3.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f3"
+    },
+    {
+      "name": "c3.sc3.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f3"
+    },
+    {
+      "name": "c3.sc3.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f3"
+    },
+    {
+      "name": "c3.sc3.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f3"
+    },
+    {
+      "name": "c3.sc3.p0.f4:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc3.p0.f4:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f4"
+    },
+    {
+      "name": "c3.sc3.p0.f4:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f4"
+    },
+    {
+      "name": "c3.sc3.p0.f4:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f4"
+    },
+    {
+      "name": "c3.sc3.p0.f4:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f4"
+    },
+    {
+      "name": "c3.sc3.p0.f4:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f4"
+    },
+    {
+      "name": "c3.sc3.p0.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc3.p0.f5:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f5"
+    },
+    {
+      "name": "c3.sc3.p0.f5:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f5"
+    },
+    {
+      "name": "c3.sc3.p0.f5:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f5"
+    },
+    {
+      "name": "c3.sc3.p0.f5:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f5"
+    },
+    {
+      "name": "c3.sc3.p0.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f5"
+    },
+    {
+      "name": "c3.sc3.p0.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc3.p0.f6:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f6"
+    },
+    {
+      "name": "c3.sc3.p0.f6:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f6"
+    },
+    {
+      "name": "c3.sc3.p0.f6:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f6"
+    },
+    {
+      "name": "c3.sc3.p0.f6:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f6"
+    },
+    {
+      "name": "c3.sc3.p0.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc3.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f3"
+    },
+    {
+      "name": "c3.sc4.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f3"
+    },
+    {
+      "name": "c3.sc4.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f3"
+    },
+    {
+      "name": "c3.sc4.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f3"
+    },
+    {
+      "name": "c3.sc4.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f3"
+    },
+    {
+      "name": "c3.sc4.p0.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f5:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f5"
+    },
+    {
+      "name": "c3.sc4.p0.f5:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f5"
+    },
+    {
+      "name": "c3.sc4.p0.f5:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f5"
+    },
+    {
+      "name": "c3.sc4.p0.f5:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f5"
+    },
+    {
+      "name": "c3.sc4.p0.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f5"
+    },
+    {
+      "name": "c3.sc4.p0.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f6:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f6:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f6:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f6:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f6"
+    },
+    {
+      "name": "c3.sc4.p0.f7:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f7:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f7"
+    },
+    {
+      "name": "c3.sc4.p0.f7:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f7"
+    },
+    {
+      "name": "c3.sc4.p0.f7:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f7"
+    },
+    {
+      "name": "c3.sc4.p0.f7:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f7"
+    },
+    {
+      "name": "c3.sc4.p0.f7:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f7"
+    },
+    {
+      "name": "c3.sc4.p0.f8:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f8:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f8"
+    },
+    {
+      "name": "c3.sc4.p0.f8:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f8"
+    },
+    {
+      "name": "c3.sc4.p0.f8:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f8"
+    },
+    {
+      "name": "c3.sc4.p0.f8:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f8"
+    },
+    {
+      "name": "c3.sc4.p0.f8:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f8"
+    },
+    {
+      "name": "c3.sc4.p0.f9:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p0.f9:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f9"
+    },
+    {
+      "name": "c3.sc4.p0.f9:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f9"
+    },
+    {
+      "name": "c3.sc4.p0.f9:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f9"
+    },
+    {
+      "name": "c3.sc4.p0.f9:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f9"
+    },
+    {
+      "name": "c3.sc4.p0.f9:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p0.f9"
+    },
+    {
+      "name": "c3.sc4.p1.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f3"
+    },
+    {
+      "name": "c3.sc4.p1.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f3"
+    },
+    {
+      "name": "c3.sc4.p1.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f3"
+    },
+    {
+      "name": "c3.sc4.p1.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f3"
+    },
+    {
+      "name": "c3.sc4.p1.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f3"
+    },
+    {
+      "name": "c3.sc4.p1.f5:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f5:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f5"
+    },
+    {
+      "name": "c3.sc4.p1.f5:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f5"
+    },
+    {
+      "name": "c3.sc4.p1.f5:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f5"
+    },
+    {
+      "name": "c3.sc4.p1.f5:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f5"
+    },
+    {
+      "name": "c3.sc4.p1.f5:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f5"
+    },
+    {
+      "name": "c3.sc4.p1.f6:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f6:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f6"
+    },
+    {
+      "name": "c3.sc4.p1.f6:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f6"
+    },
+    {
+      "name": "c3.sc4.p1.f6:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f6"
+    },
+    {
+      "name": "c3.sc4.p1.f6:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f6"
+    },
+    {
+      "name": "c3.sc4.p1.f6:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f6"
+    },
+    {
+      "name": "c3.sc4.p1.f7:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f7:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f7"
+    },
+    {
+      "name": "c3.sc4.p1.f7:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f7"
+    },
+    {
+      "name": "c3.sc4.p1.f7:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f7"
+    },
+    {
+      "name": "c3.sc4.p1.f7:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f7"
+    },
+    {
+      "name": "c3.sc4.p1.f7:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f7"
+    },
+    {
+      "name": "c3.sc4.p1.f8:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f8:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f8"
+    },
+    {
+      "name": "c3.sc4.p1.f8:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f8"
+    },
+    {
+      "name": "c3.sc4.p1.f8:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f8"
+    },
+    {
+      "name": "c3.sc4.p1.f8:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f8"
+    },
+    {
+      "name": "c3.sc4.p1.f8:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f8"
+    },
+    {
+      "name": "c3.sc4.p1.f9:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc4.p1.f9:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f9"
+    },
+    {
+      "name": "c3.sc4.p1.f9:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f9"
+    },
+    {
+      "name": "c3.sc4.p1.f9:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f9"
+    },
+    {
+      "name": "c3.sc4.p1.f9:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f9"
+    },
+    {
+      "name": "c3.sc4.p1.f9:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc4.p1.f9"
+    },
+    {
+      "name": "c3.sc5.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p0.f2"
+    },
+    {
+      "name": "c3.sc5.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p0.f2"
+    },
+    {
+      "name": "c3.sc5.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p0.f2"
+    },
+    {
+      "name": "c3.sc5.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p0.f2"
+    },
+    {
+      "name": "c3.sc5.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p0.f2"
+    },
+    {
+      "name": "c3.sc5.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p3.f2"
+    },
+    {
+      "name": "c3.sc5.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p3.f2"
+    },
+    {
+      "name": "c3.sc5.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p3.f2"
+    },
+    {
+      "name": "c3.sc5.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p3.f2"
+    },
+    {
+      "name": "c3.sc5.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p3.f2"
+    },
+    {
+      "name": "c3.sc5.p6.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p6.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p6.f2"
+    },
+    {
+      "name": "c3.sc5.p6.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p6.f2"
+    },
+    {
+      "name": "c3.sc5.p6.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p6.f2"
+    },
+    {
+      "name": "c3.sc5.p6.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p6.f2"
+    },
+    {
+      "name": "c3.sc5.p6.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p6.f2"
+    },
+    {
+      "name": "c3.sc5.p9.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p9.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p9.f2"
+    },
+    {
+      "name": "c3.sc5.p9.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p9.f2"
+    },
+    {
+      "name": "c3.sc5.p9.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p9.f2"
+    },
+    {
+      "name": "c3.sc5.p9.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p9.f2"
+    },
+    {
+      "name": "c3.sc5.p9.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p9.f2"
+    },
+    {
+      "name": "c3.sc5.p12.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p12.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p12.f2"
+    },
+    {
+      "name": "c3.sc5.p12.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p12.f2"
+    },
+    {
+      "name": "c3.sc5.p12.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p12.f2"
+    },
+    {
+      "name": "c3.sc5.p12.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p12.f2"
+    },
+    {
+      "name": "c3.sc5.p12.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p12.f2"
+    },
+    {
+      "name": "c3.sc5.p14.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc5.p14.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p14.f2"
+    },
+    {
+      "name": "c3.sc5.p14.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p14.f2"
+    },
+    {
+      "name": "c3.sc5.p14.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p14.f2"
+    },
+    {
+      "name": "c3.sc5.p14.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p14.f2"
+    },
+    {
+      "name": "c3.sc5.p14.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc5.p14.f2"
+    },
+    {
+      "name": "c3.sc6.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p0.f2"
+    },
+    {
+      "name": "c3.sc6.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p0.f2"
+    },
+    {
+      "name": "c3.sc6.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p0.f2"
+    },
+    {
+      "name": "c3.sc6.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p0.f2"
+    },
+    {
+      "name": "c3.sc6.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p0.f2"
+    },
+    {
+      "name": "c3.sc6.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p1.f2"
+    },
+    {
+      "name": "c3.sc6.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p1.f2"
+    },
+    {
+      "name": "c3.sc6.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p1.f2"
+    },
+    {
+      "name": "c3.sc6.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p1.f2"
+    },
+    {
+      "name": "c3.sc6.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p1.f2"
+    },
+    {
+      "name": "c3.sc6.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p2.f2"
+    },
+    {
+      "name": "c3.sc6.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p2.f2"
+    },
+    {
+      "name": "c3.sc6.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p2.f2"
+    },
+    {
+      "name": "c3.sc6.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p2.f2"
+    },
+    {
+      "name": "c3.sc6.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p2.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f2"
+    },
+    {
+      "name": "c3.sc6.p3.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p3.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f3"
+    },
+    {
+      "name": "c3.sc6.p3.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f3"
+    },
+    {
+      "name": "c3.sc6.p3.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f3"
+    },
+    {
+      "name": "c3.sc6.p3.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f3"
+    },
+    {
+      "name": "c3.sc6.p3.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p3.f3"
+    },
+    {
+      "name": "c3.sc6.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p4.f3"
+    },
+    {
+      "name": "c3.sc6.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p4.f3"
+    },
+    {
+      "name": "c3.sc6.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p4.f3"
+    },
+    {
+      "name": "c3.sc6.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p4.f3"
+    },
+    {
+      "name": "c3.sc6.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p4.f3"
+    },
+    {
+      "name": "c3.sc6.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f2"
+    },
+    {
+      "name": "c3.sc6.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f2"
+    },
+    {
+      "name": "c3.sc6.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f2"
+    },
+    {
+      "name": "c3.sc6.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f2"
+    },
+    {
+      "name": "c3.sc6.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f2"
+    },
+    {
+      "name": "c3.sc6.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc6.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f3"
+    },
+    {
+      "name": "c3.sc6.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f3"
+    },
+    {
+      "name": "c3.sc6.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f3"
+    },
+    {
+      "name": "c3.sc6.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f3"
+    },
+    {
+      "name": "c3.sc6.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc6.p5.f3"
+    },
+    {
+      "name": "c3.sc7.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f2"
+    },
+    {
+      "name": "c3.sc7.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f2"
+    },
+    {
+      "name": "c3.sc7.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f2"
+    },
+    {
+      "name": "c3.sc7.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f2"
+    },
+    {
+      "name": "c3.sc7.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f2"
+    },
+    {
+      "name": "c3.sc7.p0.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p0.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f3"
+    },
+    {
+      "name": "c3.sc7.p0.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f3"
+    },
+    {
+      "name": "c3.sc7.p0.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f3"
+    },
+    {
+      "name": "c3.sc7.p0.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f3"
+    },
+    {
+      "name": "c3.sc7.p0.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p0.f3"
+    },
+    {
+      "name": "c3.sc7.p1.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p1.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p1.f2"
+    },
+    {
+      "name": "c3.sc7.p1.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p1.f2"
+    },
+    {
+      "name": "c3.sc7.p1.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p1.f2"
+    },
+    {
+      "name": "c3.sc7.p1.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p1.f2"
+    },
+    {
+      "name": "c3.sc7.p1.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p1.f2"
+    },
+    {
+      "name": "c3.sc7.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p2.f2"
+    },
+    {
+      "name": "c3.sc7.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p2.f2"
+    },
+    {
+      "name": "c3.sc7.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p2.f2"
+    },
+    {
+      "name": "c3.sc7.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p2.f2"
+    },
+    {
+      "name": "c3.sc7.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p2.f2"
+    },
+    {
+      "name": "c3.sc7.p4.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p4.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p4.f2"
+    },
+    {
+      "name": "c3.sc7.p4.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p4.f2"
+    },
+    {
+      "name": "c3.sc7.p4.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p4.f2"
+    },
+    {
+      "name": "c3.sc7.p4.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p4.f2"
+    },
+    {
+      "name": "c3.sc7.p4.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p4.f2"
+    },
+    {
+      "name": "c3.sc7.p5.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc7.p5.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p5.f3"
+    },
+    {
+      "name": "c3.sc7.p5.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p5.f3"
+    },
+    {
+      "name": "c3.sc7.p5.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p5.f3"
+    },
+    {
+      "name": "c3.sc7.p5.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p5.f3"
+    },
+    {
+      "name": "c3.sc7.p5.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc7.p5.f3"
+    },
+    {
+      "name": "c3.sc8.p0.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p0.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p0.f2"
+    },
+    {
+      "name": "c3.sc8.p0.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p0.f2"
+    },
+    {
+      "name": "c3.sc8.p0.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p0.f2"
+    },
+    {
+      "name": "c3.sc8.p0.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p0.f2"
+    },
+    {
+      "name": "c3.sc8.p0.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p0.f2"
+    },
+    {
+      "name": "c3.sc8.p1.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p1.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p1.f3"
+    },
+    {
+      "name": "c3.sc8.p1.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p1.f3"
+    },
+    {
+      "name": "c3.sc8.p1.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p1.f3"
+    },
+    {
+      "name": "c3.sc8.p1.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p1.f3"
+    },
+    {
+      "name": "c3.sc8.p1.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p1.f3"
+    },
+    {
+      "name": "c3.sc8.p2.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p2.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p2.f2"
+    },
+    {
+      "name": "c3.sc8.p2.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p2.f2"
+    },
+    {
+      "name": "c3.sc8.p2.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p2.f2"
+    },
+    {
+      "name": "c3.sc8.p2.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p2.f2"
+    },
+    {
+      "name": "c3.sc8.p2.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p2.f2"
+    },
+    {
+      "name": "c3.sc8.p3.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p3.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p3.f2"
+    },
+    {
+      "name": "c3.sc8.p3.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p3.f2"
+    },
+    {
+      "name": "c3.sc8.p3.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p3.f2"
+    },
+    {
+      "name": "c3.sc8.p3.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p3.f2"
+    },
+    {
+      "name": "c3.sc8.p3.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p3.f2"
+    },
+    {
+      "name": "c3.sc8.p4.f3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p4.f3:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p4.f3"
+    },
+    {
+      "name": "c3.sc8.p4.f3:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p4.f3"
+    },
+    {
+      "name": "c3.sc8.p4.f3:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p4.f3"
+    },
+    {
+      "name": "c3.sc8.p4.f3:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p4.f3"
+    },
+    {
+      "name": "c3.sc8.p4.f3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p4.f3"
+    },
+    {
+      "name": "c3.sc8.p5.f2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.sc8.p5.f2:value",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p5.f2"
+    },
+    {
+      "name": "c3.sc8.p5.f2:point",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p5.f2"
+    },
+    {
+      "name": "c3.sc8.p5.f2:component",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p5.f2"
+    },
+    {
+      "name": "c3.sc8.p5.f2:root",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p5.f2"
+    },
+    {
+      "name": "c3.sc8.p5.f2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.sc8.p5.f2"
+    },
+    {
+      "name": "c3.direct0:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.direct0:value",
+      "reason": "forged/aliased/different-point endpoint c3.direct0"
+    },
+    {
+      "name": "c3.direct0:point",
+      "reason": "forged/aliased/different-point endpoint c3.direct0"
+    },
+    {
+      "name": "c3.direct0:component",
+      "reason": "forged/aliased/different-point endpoint c3.direct0"
+    },
+    {
+      "name": "c3.direct0:root",
+      "reason": "forged/aliased/different-point endpoint c3.direct0"
+    },
+    {
+      "name": "c3.direct0:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.direct0"
+    },
+    {
+      "name": "c3.direct1:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.direct1:value",
+      "reason": "forged/aliased/different-point endpoint c3.direct1"
+    },
+    {
+      "name": "c3.direct1:point",
+      "reason": "forged/aliased/different-point endpoint c3.direct1"
+    },
+    {
+      "name": "c3.direct1:component",
+      "reason": "forged/aliased/different-point endpoint c3.direct1"
+    },
+    {
+      "name": "c3.direct1:root",
+      "reason": "forged/aliased/different-point endpoint c3.direct1"
+    },
+    {
+      "name": "c3.direct1:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.direct1"
+    },
+    {
+      "name": "c3.direct2:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.direct2:value",
+      "reason": "forged/aliased/different-point endpoint c3.direct2"
+    },
+    {
+      "name": "c3.direct2:point",
+      "reason": "forged/aliased/different-point endpoint c3.direct2"
+    },
+    {
+      "name": "c3.direct2:component",
+      "reason": "forged/aliased/different-point endpoint c3.direct2"
+    },
+    {
+      "name": "c3.direct2:root",
+      "reason": "forged/aliased/different-point endpoint c3.direct2"
+    },
+    {
+      "name": "c3.direct2:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.direct2"
+    },
+    {
+      "name": "c3.direct3:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.direct3:value",
+      "reason": "forged/aliased/different-point endpoint c3.direct3"
+    },
+    {
+      "name": "c3.direct3:point",
+      "reason": "forged/aliased/different-point endpoint c3.direct3"
+    },
+    {
+      "name": "c3.direct3:component",
+      "reason": "forged/aliased/different-point endpoint c3.direct3"
+    },
+    {
+      "name": "c3.direct3:root",
+      "reason": "forged/aliased/different-point endpoint c3.direct3"
+    },
+    {
+      "name": "c3.direct3:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.direct3"
+    },
+    {
+      "name": "c3.direct4:missing",
+      "reason": "missing/unregistered endpoint"
+    },
+    {
+      "name": "c3.direct4:value",
+      "reason": "forged/aliased/different-point endpoint c3.direct4"
+    },
+    {
+      "name": "c3.direct4:point",
+      "reason": "forged/aliased/different-point endpoint c3.direct4"
+    },
+    {
+      "name": "c3.direct4:component",
+      "reason": "forged/aliased/different-point endpoint c3.direct4"
+    },
+    {
+      "name": "c3.direct4:root",
+      "reason": "forged/aliased/different-point endpoint c3.direct4"
+    },
+    {
+      "name": "c3.direct4:suffix",
+      "reason": "forged/aliased/different-point endpoint c3.direct4"
+    },
+    {
+      "name": "duplicate-current",
+      "reason": "duplicate/aliased occurrence"
+    },
+    {
+      "name": "alias-current",
+      "reason": "duplicate/aliased occurrence"
+    },
+    {
+      "name": "in.mask:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.mask:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.mask"
+    },
+    {
+      "name": "in.mask:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.mask"
+    },
+    {
+      "name": "in.A0:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.A0:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A0"
+    },
+    {
+      "name": "in.A0:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A0"
+    },
+    {
+      "name": "in.match0:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.match0:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match0"
+    },
+    {
+      "name": "in.match0:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match0"
+    },
+    {
+      "name": "in.match0:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match0"
+    },
+    {
+      "name": "in.match0:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match0"
+    },
+    {
+      "name": "in.match0:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match0"
+    },
+    {
+      "name": "in.A1:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.A1:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A1"
+    },
+    {
+      "name": "in.A1:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A1"
+    },
+    {
+      "name": "in.match1:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.match1:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match1"
+    },
+    {
+      "name": "in.match1:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match1"
+    },
+    {
+      "name": "in.match1:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match1"
+    },
+    {
+      "name": "in.match1:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match1"
+    },
+    {
+      "name": "in.match1:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match1"
+    },
+    {
+      "name": "in.A2:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.A2:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A2"
+    },
+    {
+      "name": "in.A2:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A2"
+    },
+    {
+      "name": "in.match2:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.match2:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match2"
+    },
+    {
+      "name": "in.match2:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match2"
+    },
+    {
+      "name": "in.match2:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match2"
+    },
+    {
+      "name": "in.match2:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match2"
+    },
+    {
+      "name": "in.match2:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match2"
+    },
+    {
+      "name": "in.A3:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.A3:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A3"
+    },
+    {
+      "name": "in.A3:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A3"
+    },
+    {
+      "name": "in.match3:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.match3:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match3"
+    },
+    {
+      "name": "in.match3:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match3"
+    },
+    {
+      "name": "in.match3:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match3"
+    },
+    {
+      "name": "in.match3:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match3"
+    },
+    {
+      "name": "in.match3:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match3"
+    },
+    {
+      "name": "in.A4:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.A4:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A4"
+    },
+    {
+      "name": "in.A4:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.A4"
+    },
+    {
+      "name": "in.match4:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.match4:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match4"
+    },
+    {
+      "name": "in.match4:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match4"
+    },
+    {
+      "name": "in.match4:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match4"
+    },
+    {
+      "name": "in.match4:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match4"
+    },
+    {
+      "name": "in.match4:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.match4"
+    },
+    {
+      "name": "in.public:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "in.public:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.public"
+    },
+    {
+      "name": "in.public:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint in.public"
+    },
+    {
+      "name": "out.mask:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.mask:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.mask"
+    },
+    {
+      "name": "out.mask:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.mask"
+    },
+    {
+      "name": "out.A0:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.A0:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A0"
+    },
+    {
+      "name": "out.A0:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A0"
+    },
+    {
+      "name": "out.match0:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.match0:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match0"
+    },
+    {
+      "name": "out.match0:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match0"
+    },
+    {
+      "name": "out.match0:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match0"
+    },
+    {
+      "name": "out.match0:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match0"
+    },
+    {
+      "name": "out.match0:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match0"
+    },
+    {
+      "name": "out.A1:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.A1:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A1"
+    },
+    {
+      "name": "out.A1:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A1"
+    },
+    {
+      "name": "out.match1:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.match1:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match1"
+    },
+    {
+      "name": "out.match1:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match1"
+    },
+    {
+      "name": "out.match1:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match1"
+    },
+    {
+      "name": "out.match1:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match1"
+    },
+    {
+      "name": "out.match1:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match1"
+    },
+    {
+      "name": "out.A2:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.A2:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A2"
+    },
+    {
+      "name": "out.A2:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A2"
+    },
+    {
+      "name": "out.match2:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.match2:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match2"
+    },
+    {
+      "name": "out.match2:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match2"
+    },
+    {
+      "name": "out.match2:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match2"
+    },
+    {
+      "name": "out.match2:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match2"
+    },
+    {
+      "name": "out.match2:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match2"
+    },
+    {
+      "name": "out.A3:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.A3:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A3"
+    },
+    {
+      "name": "out.A3:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.A3"
+    },
+    {
+      "name": "out.match3:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.match3:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match3"
+    },
+    {
+      "name": "out.match3:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match3"
+    },
+    {
+      "name": "out.match3:parent",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match3"
+    },
+    {
+      "name": "out.match3:equation",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match3"
+    },
+    {
+      "name": "out.match3:parent_point",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.match3"
+    },
+    {
+      "name": "out.public:missing",
+      "reason": "omitted match/leaf endpoint"
+    },
+    {
+      "name": "out.public:value",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.public"
+    },
+    {
+      "name": "out.public:root",
+      "reason": "forged/aliased/different-point DESIGN endpoint out.public"
+    },
+    {
+      "name": "wrong-input-sequentialization",
+      "reason": "wrong input sequentialization"
+    },
+    {
+      "name": "off-read-ECIN-without-CPU-binding",
+      "reason": "masked ECIN substitution has no CPU relation"
+    },
+    {
+      "name": "wrong-output-sequence",
+      "reason": "wrong prefix counter"
+    },
+    {
+      "name": "wrong-public-output",
+      "reason": "sequential output"
+    },
+    {
+      "name": "virtual-Tape69-omitted-byte_value",
+      "reason": "omitted Tape69 byte/len/valid endpoint"
+    },
+    {
+      "name": "virtual-Tape69-omitted-length_values",
+      "reason": "omitted Tape69 byte/len/valid endpoint"
+    },
+    {
+      "name": "virtual-Tape69-omitted-valid_value",
+      "reason": "omitted Tape69 byte/len/valid endpoint"
+    },
+    {
+      "name": "virtual-Tape69-omitted-cycle_point",
+      "reason": "omitted Tape69 byte/len/valid endpoint"
+    },
+    {
+      "name": "virtual-Tape69-omitted-padding_zero",
+      "reason": "omitted Tape69 byte/len/valid endpoint"
+    }
+  ],
+  "full_system_knowledge": "UNKNOWN",
+  "established_bits": 0,
+  "target": 120
+}

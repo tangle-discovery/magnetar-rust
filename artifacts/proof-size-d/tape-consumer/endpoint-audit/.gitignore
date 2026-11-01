@@ -1,0 +1,5 @@
+.build-source/
+.knowledge-store/
+__pycache__/
+*.bin
+publication-batch-*.json

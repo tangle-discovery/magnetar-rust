@@ -1,0 +1,154 @@
+error: extern location for mfield does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmfield.rlib
+ --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:2:5
+  |
+2 | use mfield::{tower256::F256, K};
+  |     ^^^^^^
+
+error: extern location for mhash does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmhash.rlib
+ --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:3:5
+  |
+3 | use mhash::{dom, Transcript};
+  |     ^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:44:9
+   |
+44 |     use marith::{r1cs,visa::alu_bits as ab};
+   |         ^^^^^^
+
+error: extern location for msumcheck does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmsumcheck.rlib
+ --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:9:13
+  |
+9 | fn mle(tab:&msumcheck::BitTab,p:&[F256])->F256 {
+  |             ^^^^^^^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:16:44
+   |
+16 | fn design_factors(tt:&TapeTables,records:&[mvm::micro::StepRecord],seed:&[u8;32],output:&[u8]) {
+   |                                            ^^^
+
+error: extern location for msumcheck does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmsumcheck.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:22:22
+   |
+22 |         let mut mask=msumcheck::BitTab::zeroed(1<<(lt+3));
+   |                      ^^^^^^^^^
+
+error: extern location for msumcheck does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmsumcheck.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:23:46
+   |
+23 |         let mut address:Vec<_>=(0..a).map(|_|msumcheck::BitTab::zeroed(1<<(lt+3))).collect();
+   |                                              ^^^^^^^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:43:53
+   |
+43 | fn cpu_equations(sys:&protocol3::VsSystem,records:&[mvm::micro::StepRecord],seed:&[u8;32],layout:&marith::layout::Layout) {
+   |                                                     ^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:43:99
+   |
+43 | fn cpu_equations(sys:&protocol3::VsSystem,records:&[mvm::micro::StepRecord],seed:&[u8;32],layout:&marith::layout::Layout) {
+   |                                                                                                   ^^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:45:14
+   |
+45 |     let cols=marith::cols::Cols::new(layout.clone());let zc=r1cs::ZCols::new(sys.a_rom,layout.total_cols());
+   |              ^^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:46:12
+   |
+46 |     let s1=marith::s1::build_s1(&cols,&marith::visa::MachineConfig::FULL,&zc);
+   |            ^^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:46:40
+   |
+46 |     let s1=marith::s1::build_s1(&cols,&marith::visa::MachineConfig::FULL,&zc);
+   |                                        ^^^^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:70:11
+   |
+70 |     let p=mvm::elf::load(&fs::read(&args[1]).unwrap()).unwrap();
+   |           ^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:71:13
+   |
+71 |     let exp=mvm::virt::expand(&p).unwrap();
+   |             ^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:72:69
+   |
+72 |     let mut records=Vec::new(); let mut before=[0u64;32]; before[2]=mvm::abi::SP_INIT as u64;
+   |                                                                     ^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:74:13
+   |
+74 |     let end=mvm::micro::run_micro_trace(&p,&exp,seed,256,&mut |r,s|{
+   |             ^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:75:25
+   |
+75 |         if r.row.class==mvm::rom::class_lane::ECALL {
+   |                         ^^^
+
+error: extern location for mvm does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmvm.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:81:34
+   |
+81 |     let (retired,out)=match end {mvm::micro::MicroEnd::Halted{retired,output,..}=>(retired,output),_=>panic!("not halted")};
+   |                                  ^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:83:16
+   |
+83 |     let layout=marith::layout::Layout::new(sys.a_rom,30,sys.log_t);
+   |                ^^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:84:47
+   |
+84 |     let tape=layout.segs.iter().find(|s|s.id==marith::layout::SegId::Tape).unwrap();
+   |                                               ^^^^^^
+
+error: extern location for marith does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmarith.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:85:87
+   |
+85 |     let alloc=tape.alloc.trailing_zeros() as usize;let lt=sys.log_t as usize;let code=marith::layout::SegId::Tape.code();
+   |                                                                                       ^^^^^^
+
+error: extern location for msumcheck does not exist: /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/libmsumcheck.rlib
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs:89:16
+   |
+89 |     let mut wb=msumcheck::BitTab::zeroed((1<<alloc)*(1<<lt));
+   |                ^^^^^^^^^
+
+warning: unused variable: `lt4_jl3`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:32:9
+   |
+32 |     let lt4_jl3: Vec<usize> = (st.lq + 3..st.lq + 6)
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl3`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `lt4_jl`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:35:9
+   |
+35 |     let lt4_jl: Vec<usize> = (s2_jq..s2_jq + 3).chain(s2_jl..s2n_cube).collect();
+   |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl`
+
+warning: unused variable: `s4b_jb`
+  --> /home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/source-registry.rs:53:9
+   |
+53 |     let s4b_jb: Vec<usize> = (st.lt..st.lt + 3).chain(kvars.iter().copied()).collect();
+   |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_s4b_jb`
+
+error: aborting due to 22 previous errors; 3 warnings emitted
+

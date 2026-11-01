@@ -1,0 +1,185 @@
+{
+  "source": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "status": "current source registry checked; proposed virtual consumer DESIGN; complete binding UNKNOWN",
+  "current_observations": {
+    "type": "summary",
+    "retired": 35,
+    "virtual_rows": 256,
+    "log_t": 8,
+    "log_l2": 4,
+    "a_rom": 6,
+    "reads": 6,
+    "writes": 3,
+    "output_hex": "21030056040000008907",
+    "base_occurrences": 60,
+    "direct": 5,
+    "public_finals": 122,
+    "native_local_rejections": 3,
+    "d4_local_accept_requires_pcs": true,
+    "source_mle_checks": 65,
+    "wire_bytes": 27380
+  },
+  "actual_c3_observations": {
+    "type": "c3-summary",
+    "retired": 35,
+    "log_t": 6,
+    "source_mle_checks": 65,
+    "source": "actual full proof transcript; VS/Regs/RAM prefix replay"
+  },
+  "nodes": [
+    {
+      "id": "public-input",
+      "root": "public statement",
+      "width": 256,
+      "use": "s1 xcol -> ECIN by full-u64 offset; random access, rereads/backward allowed"
+    },
+    {
+      "id": "CPU-kind",
+      "parents": [
+        "Fetch.class",
+        "Rs1v=register17",
+        "state.halted"
+      ],
+      "bind": "s1 ecall decode, s1 state equations; Shout and register/state consumers in C3",
+      "status": "source links plus small native proof, not full semantic certificate"
+    },
+    {
+      "id": "CPU-input-offset",
+      "parents": [
+        "Rs2v=register10"
+      ],
+      "bind": "full64 high-zero tree, low5 OH32/OHR; s1 ecall.window/window0/zero",
+      "off_read": "ECIN remains constrained; native masked substitution fails12 s1 rows"
+    },
+    {
+      "id": "CPU-output-source",
+      "parents": [
+        "Rs2v=register10",
+        "CPU-kind"
+      ],
+      "bind": "s1 tape.byte/tape.zero; 8 byte lanes, bit-valued W"
+    },
+    {
+      "id": "CPU-output-length",
+      "parents": [
+        "Alu.EC_A1.low4"
+      ],
+      "missing_parent": "authenticated register11 full64 value",
+      "bind": "s1 tape.len, tapeoh decode; valid bound to WRITE flag",
+      "status": "OPEN source dependency: EC_A1 rows only low4; full64/range/register read owner repair required"
+    },
+    {
+      "id": "Tape69",
+      "width": 69,
+      "alloc": 128,
+      "current_root": "direct pinned W segment code15",
+      "byte_parent": "CPU-output-source",
+      "len_parent": "CPU-output-length",
+      "valid_parent": "CPU-kind",
+      "design": "full128 MLE decomposes to byte +4len +valid; five native changed metadata checks reject; actual virtual consumer absent"
+    },
+    {
+      "id": "OFF/OFFS",
+      "width": 32,
+      "parents": [
+        "LF5",
+        "CL"
+      ],
+      "bind": "S1v integer carry residual, S1c carries; D2 zero/D3 exact public length; S7 wrappers"
+    },
+    {
+      "id": "counter-successor",
+      "parents": [
+        "OFFW",
+        "OFFSW"
+      ],
+      "bind": "C3 scan Twist p1/a1/d1 with prior_row_low=true; AUX_INC_SCAN; common PCS",
+      "design": "21-bit counter +no-wrap carries/boundaries required; no production new code"
+    },
+    {
+      "id": "output-masks",
+      "parents": [
+        "LH",
+        "LF5",
+        "Tape69.len"
+      ],
+      "bind": "S6 LH+LF5, S1t LF5+W.Tape, public j<l; all committed Base endpoints"
+    },
+    {
+      "id": "current-match",
+      "parents": [
+        "OFF",
+        "CJ",
+        "EQM_k"
+      ],
+      "bind": "S4b/S4c pin1+qt+bit(OFF+j); S2n/S3n use EQM at exact recorded positions",
+      "status": "current EQM committed; proposed A/affine virtualization distinct"
+    },
+    {
+      "id": "DESIGN-affine",
+      "parents": [
+        "DESIGN.A_k(t,j)",
+        "rho_qk"
+      ],
+      "equation": "match_final=1+rho_qk+A_final",
+      "point_order": "b[3],q[a],j[3],t[n]; A/M point t then j; public P point q then b",
+      "status": "every A and M requires authenticated G root/local CPU bind; symbols unallocated; Derived alone rejected"
+    },
+    {
+      "id": "public-output",
+      "parents": [
+        "Q8"
+      ],
+      "bind": "D1 exact verifier q8 MLE at fresh q,b; S3n routesPB8, D4 pairsPB8 to W.Tape bytes; S2n public want coverage"
+    },
+    {
+      "id": "common-G",
+      "parents": [
+        "every Base occurrence",
+        "five direct claims",
+        "scan claims",
+        "state continuity",
+        "Shout claims"
+      ],
+      "bind": "C3 assemble_claims -> pcs::total::verify; deterministic(code,len,suffix), disjoint layout; exact local point permutation",
+      "status": "all65 Tape endpoints match source MLE in actual n6 C3 transcript; D4 changed-value rejects at common mosaic round0; no terminal/NI theorem claim"
+    }
+  ],
+  "required_owner_changes": [
+    "Authenticate full64 EC_A1 against register11 and range1..8 before replacing current length relation",
+    "Provide actual publicIO production source and symbol-to-component registry",
+    "Consume incoming full Tape128 byte/len/valid claim, not only byte64 slice",
+    "Provide explicit CPU equality for masked read value preserving unmasked off-read ECIN obligations",
+    "Close every affine match through A at exact final point and emit common-G A/M leaves",
+    "Implement and expose local bitness/range/mask/carry/flag/state/bytecode endpoint registry",
+    "Expose counter successor/no-wrap/boundary claims at exact points; retain common field/hash/transcript/PCS interfaces"
+  ],
+  "ledger_schema": {
+    "occurrence": [
+      "scope",
+      "stage",
+      "product",
+      "factor",
+      "component",
+      "positions",
+      "rho",
+      "point",
+      "value",
+      "g_component",
+      "g_suffix",
+      "g_suffix_len",
+      "root"
+    ],
+    "duplicates": "retain every occurrence; no deduplication changes dependency accounting",
+    "errors": "paper per-round, composed interactive, NI concrete-adversary scenarios distinct; none computed here"
+  },
+  "bytes_schema": {
+    "current": "Tape69 alloc128; aliases require(code,point_len,suffix); n8/a4 and actualC3 n6/a4 recorded separately",
+    "proposed": "A/M/counter families remain symbolic and unallocated; no byte saving or complete partition claim"
+  },
+  "full_system_established_bits": 0,
+  "target": 120,
+  "NI": "UNKNOWN",
+  "required_claims": "all preserved, including all13 requested open obligations; no gaps.json edit",
+  "dispute": "c309bb08b9af OPEN"
+}

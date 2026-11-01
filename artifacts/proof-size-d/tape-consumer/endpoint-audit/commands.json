@@ -1,0 +1,177 @@
+[
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source",
+    "exit": 0,
+    "wall_s": 0.14106154441833496,
+    "log": "build-rerun.log"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.rs",
+      "-L",
+      "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.bin",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmvm-8e3e8785e0f923d0.rlib",
+      "--extern",
+      "marith=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "msumcheck=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mpoly=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/deps/libmpoly-0111543d2c556284.rlib"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 5.175860166549683,
+    "log": "probe-build.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/endpoint-small.elf",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/tape.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.2577207088470459,
+    "log": "native.jsonl"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/endpoint-small.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.00959157943725586,
+    "log": "preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/endpoint-small.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/input.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.8919274806976318,
+    "log": "prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.03733015060424805,
+    "log": "verify.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/wrong-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 1,
+    "wall_s": 0.027168989181518555,
+    "log": "wrong-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/.build-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/bad-proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 1,
+    "wall_s": 0.04637575149536133,
+    "log": "bad-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/native.bin",
+      "--full-controls",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/vk.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/public.json",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/proof.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/endpoint-small.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.08575725555419922,
+    "log": "d4-pcs-rejection.log"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "-vV"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.03520989418029785,
+    "log": "rustc.log"
+  },
+  {
+    "argv": [
+      "lscpu"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.015501976013183594,
+    "log": "hardware.log"
+  }
+]

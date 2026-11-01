@@ -1,0 +1,38 @@
+{
+  "pending_prior_actor": [
+    "knowledge_record#9",
+    "knowledge_read#6",
+    "knowledge_read#7",
+    "knowledge_read#8"
+  ],
+  "prior_scope": "not visible in fresh actor journal, not repeated; root must drain original actor receipts",
+  "fresh_pending": [
+    "knowledge_record#4 start page"
+  ],
+  "fresh_terminal_errors": [
+    "knowledge_search#1 and knowledge_read#2/#3 failed stable mutation epoch; waited120s behind s2:s7 writer holding since2026-11-01T13:29:11.417Z;8 queued writers"
+  ],
+  "native_errors": [
+    {
+      "command": "cargo build --release --offline --locked --manifest-path <extracted>/Cargo.toml -p mprove from outer cwd",
+      "error": "no matching package named libc found; kellnr registry replacing crates-io",
+      "repair": "run from extracted workspace cwd; vendored .cargo/config active; release build passed"
+    },
+    {
+      "command": "rustc native.rs --extern <release>/libmfield.rlib ...",
+      "error": "dependency rlibs reside in release/deps",
+      "repair": "use exactly one hashed rlib per dependency"
+    },
+    {
+      "command": "rustc native.rs -C opt-level=3 ...",
+      "error": "panic strategy unwind incompatible with release abort",
+      "repair": "-C panic=abort"
+    },
+    {
+      "command": "rustc native.rs ...",
+      "error": "BitTab::bit returns bool, compared to1",
+      "repair": "use bool directly"
+    }
+  ],
+  "next_eligible_route": "publish compact immutable source/evidence batches; obtain expected digest after failed read settles; producer repairs full EC_A1/read binding and implements real virtual consumer; no generic theorem wait"
+}
