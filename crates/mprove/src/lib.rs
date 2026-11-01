@@ -66,3 +66,5 @@ pub(crate) fn rayon_pool_init() {
 pub mod virtual_discharge;
 
 pub mod virtual_pullback;
+
+pub mod virtual_queue;
