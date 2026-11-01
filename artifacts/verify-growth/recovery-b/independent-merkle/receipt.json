@@ -109,14 +109,964 @@
       "exit_code": 0,
       "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
       "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23415"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23414"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23417"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "23417"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "23415"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "23415"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "23415"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "23414"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "23417"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: unused variable: `w0`\n  --> /home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs:59:5\n   |\n59 | let w0:u32=seed[0];\n   |     ^^ help: if this is intentional, prefix it with an underscore: `_w0`\n   |\n   = note: `#[warn(unused_variables)]` on by default\n\nwarning: unused variable: `w0`\n   --> /home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs:302:5\n    |\n302 | let w0:u32=seed[0];\n    |     ^^ help: if this is intentional, prefix it with an underscore: `_w0`\n\nwarning: unused variable: `w0`\n   --> /home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs:545:5\n    |\n545 | let w0:u32=seed[0];\n    |     ^^ help: if this is intentional, prefix it with an underscore: `_w0`\n\nwarning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 7 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23116"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23114"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23113"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23116"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "23116"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "23114"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "23114"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "23114"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "23113"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "23116"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "23115"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "8000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
     }
   ],
-  "rows": [],
+  "rows": [
+    {
+      "route": "inherited",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 23417,
+      "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "retired": 23415,
+      "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "sequence",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "retired": 23417,
+      "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+      "retired": 23417,
+      "output": "93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+      "retired": 23416,
+      "output": "74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+      "retired": 23416,
+      "output": "d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+      "retired": 23415,
+      "output": "dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "boundary-msb",
+      "seed_hex": "8000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 23417,
+      "output": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 23116,
+      "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "retired": 23114,
+      "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "sequence",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "retired": 23116,
+      "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "fcf17877bfbf4ad8ae24c5ca0a2a0ea25d20a8903ef16df5e77897dae5cbc07f",
+      "retired": 23116,
+      "output": "93679c35333d8df740b81bf70aa30d43a5fae867490d15b5642770732468f9b9",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "bd5d067f5dd45cb901aff91e9bde9715b15049620f4f237d9311e32161f66c1c",
+      "retired": 23115,
+      "output": "74469b03ca65418c700ac5f3c0a8941b36c3880d40f0fb378a7f9c62221b9f92",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "02bc257d64e7ff8e37df4e29a1c0201d7acd79c37d2b4bfc78bb2682abfdf8e0",
+      "retired": 23115,
+      "output": "d8c6366f2fb20c5ff96d4af44eca7a462cd8f78cdcaa42c79fed1b4b099e1805",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "834c8dde34396a2f7cecbb654d80b95eee48dba8a3b60bc20a00008819cfb230",
+      "retired": 23114,
+      "output": "dc666134ae01093ef49c7c337c1939d9ef8a93516b3069c0802e2d150da08a1a",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "boundary-msb",
+      "seed_hex": "8000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 23116,
+      "output": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b",
+      "halted": true,
+      "qemu_full_output": true,
+      "budget_pass": false,
+      "qemu_transcript": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl"
+    }
+  ],
   "hashes": {
     "artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
     "artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
-    "artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+    "artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+    "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+    "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs": "f6a0b14c1f272579cafc50eb95528df61a833fbb1eed5ff404f5101235fdd97d",
+    "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/built.elf": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+    "artifacts/verify-growth/recovery-b/independent-merkle/check.py": "ff35f63d4a66d193229f44b6e45b2db8e686ccd6227d0b9b1db989b3d5119e72",
+    "artifacts/verify-growth/recovery-b/independent-merkle/native-run.rs": "dcf410e7fc3961f23bf5dd0338446777a9f7866e3ba21f104efe78c7eaa09887",
+    "artifacts/verify-growth/recovery-b/independent-merkle/native-run": "9399379b7884fba55057bd10ca8d94576fa43a1f6db297c9aaaa84b09a106fbc",
+    "artifacts/verify-growth/recovery-b/independent-merkle/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "artifacts/verify-growth/recovery-b/independent-merkle/fresh-seeds.json": "d0c2c247c00eacac2f1ec7b570bf11eb4952a4b6a95da2dabea511c0a4785c18",
+    "target/release/libmvm.rlib": "7e2b2ed5436e4885e830d66b961ca6b91526befdc0544bd42fd55def18f4c971",
+    "artifacts/reference-rv64i/qemu_abi.py": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876"
   },
-  "complete": false,
-  "scope": "independent retained candidate correctness/count diagnostic"
+  "complete": true,
+  "scope": "independent retained candidate correctness/count diagnostic",
+  "matched_instruction_savings": 301,
+  "budget_pass": false,
+  "proof_acceptance": "UNRUN",
+  "security_acceptance": "OPEN"
 }

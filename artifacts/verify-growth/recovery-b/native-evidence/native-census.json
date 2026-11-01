@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-01T04:15:25.109040+00:00",
+  "lead": {
+    "runtime": "magnetar-rust-sandbox-20261101a:s11",
+    "sandbox": "sandbox-61f9d2ed9c28",
+    "providerSessionId": "01a19547-7e32-77d0-a56a-51579df3263f"
+  },
+  "children": [
+    {
+      "runtime": "magnetar-rust-sandbox-20261101a:s11:s0",
+      "status": "running",
+      "sandbox": "sandbox-765848a73a83",
+      "providerSessionId": "01a1954b-f965-79b0-b6df-7da9e2d4fd9d",
+      "native_tool_action": "exec_command pwd chunk9aa613 exit0",
+      "author_native_result": "c70f2ce control5081 variablecomplement5078;80scenarios;rootindependentpending"
+    },
+    {
+      "runtime": "magnetar-rust-sandbox-20261101a:s11:s1",
+      "status": "queued",
+      "sandbox": "UNKNOWN",
+      "providerSessionId": "UNKNOWN",
+      "native_tool_action": "NONEobserved"
+    },
+    {
+      "runtime": "magnetar-rust-sandbox-20261101a:s11:s2",
+      "status": "queued",
+      "sandbox": "UNKNOWN",
+      "providerSessionId": "UNKNOWN",
+      "native_tool_action": "NONEobserved"
+    }
+  ],
+  "three_way_native_concurrency": false,
+  "requested_each": {
+    "maxTokens": 500000,
+    "maxIterations": 100
+  },
+  "queue_cause": "UNKNOWN; receiptfreeSlots11 rulesoutlocalworker-slotexhaustiononly",
+  "currencyCost": "UNKNOWN"
+}

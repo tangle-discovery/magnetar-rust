@@ -1,0 +1,215 @@
+{
+  "scope": "same16Merkle reference seeds as frozenFIPS driver; candidate ELF substituted explicitly, no claim of directNIST Merkle vector",
+  "elf_sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+  "rows": [
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152\"}\n",
+      "stderr": "",
+      "expected": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f\"}\n",
+      "stderr": "",
+      "expected": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75\"}\n",
+      "stderr": "",
+      "expected": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d\"}\n",
+      "stderr": "",
+      "expected": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55\"}\n",
+      "stderr": "",
+      "expected": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18\"}\n",
+      "stderr": "",
+      "expected": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b\"}\n",
+      "stderr": "",
+      "expected": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386\"}\n",
+      "stderr": "",
+      "expected": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf\"}\n",
+      "stderr": "",
+      "expected": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713\"}\n",
+      "stderr": "",
+      "expected": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282\"}\n",
+      "stderr": "",
+      "expected": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326\"}\n",
+      "stderr": "",
+      "expected": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197\"}\n",
+      "stderr": "",
+      "expected": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8\"}\n",
+      "stderr": "",
+      "expected": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38\"}\n",
+      "stderr": "",
+      "expected": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    },
+    {
+      "argv": [
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "repo/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+        "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+        "1048576"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c\"}\n",
+      "stderr": "",
+      "expected": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+      "source": "Python hashlib / OpenSSL SHA-256"
+    }
+  ],
+  "pass": true
+}
