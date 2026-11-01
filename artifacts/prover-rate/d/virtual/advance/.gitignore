@@ -1,3 +1,7 @@
 native-*/immutable-bins/
 native-*/native-projection
 current-binding/check-binding
+final-binding/check-binding
+**/native-projection
+**/immutable-bins/
+**/check-binding

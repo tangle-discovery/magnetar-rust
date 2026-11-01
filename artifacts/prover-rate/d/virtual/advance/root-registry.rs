@@ -35,8 +35,9 @@ pub fn virtual_consumer_plan(
                     id == SegId::StateOut,
                 ).map_err(|e| format!("state consumer definition: {e:?}"))?)
             }
-            SegId::Rs1v | SegId::Rs2v | SegId::Rdv => SegmentRoute::Pending(
+            SegId::Rs1v | SegId::Rs2v => SegmentRoute::Pending(
                 "TwistRegs must consume exact VS value and point, then authenticate every leaf".into()),
+            SegId::Rdv => SegmentRoute::Projection(virtual_rdv_spec(layout)?),
             SegId::RamWv => SegmentRoute::Store(virtual_store_spec(layout)?),
             SegId::RamR => SegmentRoute::Pending(
                 "TwistRam must consume exact VS value and point, then authenticate every leaf".into()),
@@ -83,6 +84,7 @@ pub fn virtual_store_spec(layout: &marith::layout::Layout)
 /// exact consumer verified; existing PCS must authenticate every tuple.
 pub fn virtual_store_residuals(receipt: &mspartan::consumer::ReductionReceipt,
     log_t: u32) -> Result<Vec<(u32,Vec<mfield::tower256::F256>,mfield::tower256::F256)>,String> {
+    if receipt.projection_residuals().is_some() { return Err("projection requires exact subcube residual adapter".into()); }
     receipt.outputs().iter().map(|c| {
         let code = match c.poly { mpoly::PolyId::Segment(code) => code,
             _ => return Err("store consumer emitted nonsegment leaf".into()) };
@@ -159,4 +161,29 @@ pub fn virtual_projection_residuals(receipt:&mspartan::consumer::ReductionReceip
         let point=c.point[n..].iter().chain(&c.point[..n]).copied().collect();
         Ok((label,point,c.value))
     }).collect()
+}
+
+/// Exact register write-value consumer. trace.rs computes rdv_seg as
+/// WEFF*OUT, and s2 rd.weff enforces the same identity on every row.
+/// All64 output bits map into one exact ALU subcube; WEFF is direct Flags15.
+pub fn virtual_rdv_spec(layout:&marith::layout::Layout)
+    ->Result<mspartan::projection_consumer::Projection,String>{
+    use marith::layout::{SegId,flags_bits};
+    use mspartan::store_consumer::ColumnTarget;
+    let cubes=layout.seg_subcubes();
+    let first=layout.col_base(SegId::Alu)+marith::visa::alu_bits::OUT as u64;
+    let source=cubes.iter().find(|c|c.id==Some(SegId::Alu)&&first>=c.start&&first+63<c.start+(1u64<<c.log_len))
+        .ok_or("Rdv OUT range crosses source subcubes")?;
+    let whole:Vec<_>=cubes.iter().filter(|c|c.id==Some(SegId::Rdv)).collect();
+    if whole.len()!=1{return Err("Rdv must be whole".into());}
+    let gate_abs=layout.col_base(SegId::Flags)+flags_bits::WEFF as u64;
+    let gate=cubes.iter().find(|c|c.id==Some(SegId::Flags)&&gate_abs>=c.start&&gate_abs<c.start+(1u64<<c.log_len))
+        .ok_or("Rdv gate has no source subcube")?;
+    let segment=|c:&marith::layout::Subcube|mspartan::Segment{id:mpoly::PolyId::Segment(c.id.unwrap().code()),
+        log_len:c.log_len as usize,suffix:c.start>>c.log_len,padding:false};
+    mspartan::projection_consumer::Projection::gated(segment(whole[0]),segment(source),layout.log_t as usize,
+        (0..64usize).map(|b|(b,(first-source.start) as usize+b)).collect(),
+        ColumnTarget::new(mpoly::PolyId::Segment(SegId::Flags.code()),gate.log_len as usize,
+            gate.start>>gate.log_len,(gate_abs-gate.start) as usize).map_err(|e|format!("Rdv gate: {e:?}"))?)
+        .map_err(|e|format!("Rdv projection: {e:?}"))
 }

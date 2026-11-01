@@ -1,0 +1,132 @@
+[
+  {
+    "label": "build",
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.1574338259997603,
+    "log_sha256": "389957196367fd68405b4b907df818f4be3cdf080fc229e38712be132813c050"
+  },
+  {
+    "label": "selfcheck",
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "exit": 0,
+    "wall_seconds": 4.400666399000329,
+    "log_sha256": "a098bb2c890b2beb1083f32838e9a0343dea7c95c786477b187003ff79ccee3a"
+  },
+  {
+    "label": "mspartan",
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mspartan"
+    ],
+    "exit": 0,
+    "wall_seconds": 3.4028078240007744,
+    "log_sha256": "d72b90e6bf28b86fc5fd2b5000f5bb115cf0428e1fda24238ccbf0127a2700b4"
+  },
+  {
+    "label": "binding",
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/binding"
+    ],
+    "exit": 0,
+    "wall_seconds": 3.528499773998192,
+    "log_sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+  },
+  {
+    "label": "wide-controls",
+    "argv": [
+      "python3",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/check-store-native.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide",
+      "--program",
+      "guests/wide/w-store-parity.elf"
+    ],
+    "exit": 0,
+    "wall_seconds": 2.936254057000042,
+    "log_sha256": "056a4a188424ac6720b49e0aaa2628f83a5fe59f8f279d35360dc9e8eff190ab"
+  },
+  {
+    "label": "wide-reductions",
+    "argv": [
+      "bash",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/run-native-projection.sh",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide",
+      "guests/wide/w-store-parity.elf"
+    ],
+    "exit": 0,
+    "wall_seconds": 4.493193717997201,
+    "log_sha256": "546ab9c5ca8ad50d29827c9fc23c0eeaed83b0c67d2c1d035ec4de1f4aaec49a"
+  },
+  {
+    "label": "wide-program-free",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide/native-projection",
+      "--verify-lower",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide/input.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide/vk.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide/proof.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/wide/public.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.05741825500081177,
+    "log_sha256": "07cd3d4e49e04e1d87126b5a40089e5418cf37321c56048407f4c80b0ff4d564"
+  },
+  {
+    "label": "entry-controls",
+    "argv": [
+      "python3",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/check-store-native.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry",
+      "--program",
+      "guests/fresh/fresh-entry-mid.elf"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.3578765769998427,
+    "log_sha256": "805b5e630c84b83de59e27102829e93812ace49b861d7fad2cfb36fafeef1226"
+  },
+  {
+    "label": "entry-reductions",
+    "argv": [
+      "bash",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/run-native-projection.sh",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry",
+      "guests/fresh/fresh-entry-mid.elf"
+    ],
+    "exit": 0,
+    "wall_seconds": 4.0987550579993695,
+    "log_sha256": "23b2e0ae7ca090ee40a0c00bfeb7170c40b92801f8daa734f7a1b9f5abe5a875"
+  },
+  {
+    "label": "entry-program-free",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry/native-projection",
+      "--verify-lower",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry/input.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry/vk.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry/proof.bin",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/advance/replay-check/entry/public.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.030578484998841304,
+    "log_sha256": "07cd3d4e49e04e1d87126b5a40089e5418cf37321c56048407f4c80b0ff4d564"
+  }
+]

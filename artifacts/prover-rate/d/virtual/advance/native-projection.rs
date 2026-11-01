@@ -1,5 +1,5 @@
 //! Native C3domainv4 exact-VS replay plus a lower VS -> consumers -> PCS
-//! scenario whose committed witness contains ZERO StateIn/Out/RamWv values.
+//! scenario whose commitment contains ZERO Pc/Rdv/RamWa/StateIn/Out/RamWv values.
 //! Every other virtual segment remains committed; no full C3 activation.
 use marith::layout::{Layout, SegId};
 use mfield::{tower256::F256, K};
@@ -44,16 +44,18 @@ fn check_leaves(sys: &protocol3::VsSystem, layout: &Layout, leaves: &[VirtualCla
     }
 }
 fn projection_spec(code:u32,vk:&Vk,layout:&Layout)->Projection {
-    if code==SegId::Pc.code(){virtual_pc_spec(vk,layout).unwrap()}else{virtual_ram_address_spec(layout).unwrap()}
+    if code==SegId::Pc.code(){virtual_pc_spec(vk,layout).unwrap()}
+    else if code==SegId::RamWa.code(){virtual_ram_address_spec(layout).unwrap()}
+    else{assert_eq!(code,SegId::Rdv.code());virtual_rdv_spec(layout).unwrap()}
 }
 fn projection_data(sys:&protocol3::VsSystem,layout:&Layout,code:u32)->ProjectionInputs {
     if code==SegId::Pc.code(){
         ProjectionInputs{source:direct_table(sys,layout.col_base(SegId::IncState) as usize,layout.alloc_width(SegId::IncState) as usize),gate:None}
     }else{
-        let first=layout.col_base(SegId::Alu)+marith::visa::alu_bits::SUM as u64+3;
+        let first=layout.col_base(SegId::Alu)+if code==SegId::RamWa.code(){marith::visa::alu_bits::SUM as u64+3}else{marith::visa::alu_bits::OUT as u64};
         let c=layout.seg_subcubes().into_iter().find(|c|c.id==Some(SegId::Alu)&&first>=c.start&&first<c.start+(1u64<<c.log_len)).unwrap();
         ProjectionInputs{source:direct_table(sys,c.start as usize,1usize<<c.log_len),
-            gate:Some(direct_table(sys,layout.col_base(SegId::Flags) as usize+14,1))}
+            gate:Some(direct_table(sys,layout.col_base(SegId::Flags) as usize+if code==SegId::RamWa.code(){14}else{15},1))}
     }
 }
 fn check_receipt(sys:&protocol3::VsSystem,layout:&Layout,r:&mspartan::consumer::ReductionReceipt){
@@ -68,6 +70,41 @@ fn check_receipt(sys:&protocol3::VsSystem,layout:&Layout,r:&mspartan::consumer::
 fn residuals(r:&mspartan::consumer::ReductionReceipt,layout:&Layout)->Vec<(u32,Vec<F256>,F256)>{
     if r.projection_residuals().is_some(){virtual_projection_residuals(r,layout).unwrap()}
     else{virtual_store_residuals(r,layout.log_t).unwrap()}
+}
+// Bind the actual no-extra diagnostic PCS geometry, in addition to the
+// inherited C3 statement. This is distinct from production stage geometry.
+fn lower_start(vk:&Vk,input:&[u8;32],output:&[u8],n:u32,retired:u32,requested:u32,cm:&[u8;32])->Transcript{
+    let mut ts=Transcript::new("Magnetar/partial-virtual-projection-native/v2");
+    c3::bind_c3_statement(&mut ts,vk,input,output,n,retired,requested,cm).unwrap();
+    let (ml,codes,l)=pcs::mosaic_layout_for(vk.log_rows_rom,n,&[]).unwrap();
+    let p=mpcs::params::params_for_log_len((l-mpcs::ringswitch::PACK_VARS) as u32);
+    let mut bytes=Vec::new();
+    for v in [n,l as u32,mpcs::ringswitch::PACK_VARS as u32,p.queries as u32,p.log_inv_rate,p.dims.len() as u32]{bytes.extend_from_slice(&v.to_le_bytes());}
+    bytes.extend_from_slice(&match p.basis{mpcs::rs::PcsBasis::Tensor=>0u32,mpcs::rs::PcsBasis::Lagrange=>1u32}.to_le_bytes());
+    for (mu,nu) in p.dims{bytes.extend_from_slice(&mu.to_le_bytes());bytes.extend_from_slice(&nu.to_le_bytes());}
+    bytes.extend_from_slice(&(codes.len() as u32).to_le_bytes());
+    for (i,code) in codes.iter().enumerate(){bytes.extend_from_slice(&code.to_le_bytes());bytes.extend_from_slice(&(ml.log_len(i) as u32).to_le_bytes());bytes.extend_from_slice(&ml.suffix(i).to_le_bytes());}
+    ts.absorb_bytes(dom::PCS,b"partial-virtual-actual-pcs-geometry-v2");ts.absorb_bytes(dom::PCS,&bytes);
+    ts
+}
+fn write_statements(path:&str,layout:&Layout,root:&[u8;32],claims:&[(u32,Vec<F256>,F256)]){
+    let (ml,codes,l)=pcs::mosaic_layout_for(layout.a_rom,layout.log_t,&[]).unwrap();
+    let params=mpcs::params::params_for_log_len((l-mpcs::ringswitch::PACK_VARS) as u32);
+    let basis=match params.basis{mpcs::rs::PcsBasis::Tensor=>"Tensor",mpcs::rs::PcsBasis::Lagrange=>"Lagrange"};
+    let dims=params.dims.iter().map(|(mu,nu)|format!("[{},{}]",mu,nu)).collect::<Vec<_>>().join(",");
+    let mut statements=Vec::new();
+    for (label,point,value) in claims{
+        let matches:Vec<_>=codes.iter().enumerate().filter(|(i,code)|
+            if label&0x80000000!=0{*i==(label&0x7fffffff) as usize}else{**code==*label&&ml.log_len(*i)==point.len()}).collect();
+        assert_eq!(matches.len(),1);let index=matches[0].0;
+        let cube=layout.seg_subcubes()[index];
+        let mut full=point.clone();full.extend((0..ml.suffix_len(index)).map(|b|F256::from_k(K(((ml.suffix(index)>>b)&1) as u128))));
+        let points=full.iter().map(|v|format!("\"{}\"",mprove::audit::hex(&v.canonical_bytes()))).collect::<Vec<_>>().join(",");
+        statements.push(format!("{{\"label\":{{\"segment_code\":{},\"component_index\":{},\"column_log_width\":{},\"column_suffix\":{}}},\"params\":{{\"bit_log_len\":{},\"packed_log_len\":{},\"pack_vars\":{},\"queries\":{},\"log_inv_rate\":{},\"basis\":\"{}\",\"dims\":[{}]}},\"root\":\"{}\",\"point\":[{}],\"value\":\"{}\"}}",
+            cube.id.unwrap().code(),index,cube.log_len,cube.start>>cube.log_len,l,l-mpcs::ringswitch::PACK_VARS,mpcs::ringswitch::PACK_VARS,
+            params.queries,params.log_inv_rate,basis,dims,mprove::audit::hex(root),points,mprove::audit::hex(&value.canonical_bytes())));
+    }
+    std::fs::write(path,format!("{{\"scope\":\"bit-G residuals require existing Mosaic batching and ring switching before Ligerito; root is the packed G commitment\",\"statements\":[{}]}}\n",statements.join(","))).unwrap();
 }
 enum SavedConsumer {
     Store(mspartan::store_consumer::StoreProof),
@@ -108,7 +145,7 @@ fn main() {
     println!("C3_V4_EXACT_STORE_REPLAY_PASS log_t={} payload_bytes={} leaves={}",n,payload.len(),checked.outputs().len());
     std::fs::write(format!("{}.store-consumer",args[4]),payload).unwrap();
 
-    for id in [SegId::Pc,SegId::RamWa] {
+    for id in [SegId::Pc,SegId::RamWa,SegId::Rdv] {
         let (mut tp,claims)=replay();let (mut tv,verified)=replay();
         let c=claims.iter().position(|c|c.poly==PolyId::Segment(id.code())).unwrap();
         let spec=projection_spec(id.code(),&vk,&layout);let data=projection_data(&sys,&layout,id.code());
@@ -118,9 +155,9 @@ fn main() {
         println!("C3_V4_EXACT_PROJECTION_REPLAY_PASS segment={} payload_bytes={} leaves={}",id.name(),payload.len(),r.outputs().len());
         std::fs::write(format!("{}.{}-consumer",args[4],id.name()),payload).unwrap();
     }
-    // Eliminate all five covered virtual VALUE tables from the committed
+    // Eliminate all six covered virtual VALUE tables from the committed
     // witness before any challenges. Their allocated slots contain zeros.
-    let covered=[SegId::Pc,SegId::RamWa,SegId::RamWv,SegId::StateIn,SegId::StateOut];
+    let covered=[SegId::Pc,SegId::RamWa,SegId::Rdv,SegId::RamWv,SegId::StateIn,SegId::StateOut];
     let mut rows=vec![vec![0u8;sys.w_rows.w_vars()];sys.w_rows.rows()];
     let mut erased_ones=0;
     for j in 0..rows.len() { for c in 0..rows[j].len() {
@@ -133,9 +170,7 @@ fn main() {
     let prepared=pcs::prepare_pcs(&projected,sys.a_rom,sys.log_t,vec![]).unwrap();
     let cm=prepared.cm_g;
     let start=|| {
-        let mut ts=Transcript::new("Magnetar/partial-virtual-projection-native/v1");
-        c3::bind_c3_statement(&mut ts,&vk,&seed,&native.output,sys.log_t,native.retired,native.requested_cycles,&cm).unwrap();
-        ts
+        lower_start(&vk,&seed,&native.output,sys.log_t,native.retired,native.requested_cycles,&cm)
     };
     let mut tp=start();
     let (vs,_)=protocol3::prove_vs(&sys,&seed,&mut tp).unwrap();
@@ -143,7 +178,7 @@ fn main() {
     let mut routes=vec![]; let mut receipts=vec![]; let mut saved=vec![];
     for (slot,c) in claims.iter().enumerate() {
         match c.poly {
-            PolyId::Segment(code) if code==SegId::Pc.code() || code==SegId::RamWa.code() => {
+            PolyId::Segment(code) if code==SegId::Pc.code() || code==SegId::RamWa.code() || code==SegId::Rdv.code() => {
                 let spec=projection_spec(code,&vk,&layout);
                 let p=spec.prove(c,&projection_data(&sys,&layout,code),&mut tp).unwrap();
                 let r=spec.verify(c,&spec.decode(&spec.encode(&p).unwrap()).unwrap(),&mut tv).unwrap();
@@ -175,7 +210,7 @@ fn main() {
     }
     let plan=ConsumerPlan::new(&sys.seg,n,routes).unwrap();
     let pending=plan.resolve(&claims,&receipts).unwrap();
-    assert_eq!(pending.consumer_outputs.len(),12);
+    assert_eq!(pending.consumer_outputs.len(),14);
     // Only residual committed claims reach PCS. No erased virtual claim is
     // passed to this PCS; its zero slots cannot authenticate the VS values.
     let mut residuals=vec![];
@@ -192,6 +227,7 @@ fn main() {
         }
         ts
     };
+    write_statements(&format!("{}.residual-statements.json",args[4]),&layout,&cm,&residuals);
     let pcs=pcs::open_prepared_pcs(prepared,&pending.direct,&residuals,&mut tp).unwrap();
     std::fs::write(format!("{}.lower-vs",args[4]),protocol3::vs_proof_to_bytes(&vs)).unwrap();
     std::fs::write(format!("{}.lower-pcs",args[4]),pcs::pcs_proof_to_bytes(&pcs,sys.log_t,sys.a_rom,&[])).unwrap();
@@ -219,7 +255,7 @@ fn main() {
     assert!(protocol3::verify_vs(sys.a_rom,sys.log_t,&seed,&vs,&mut badroot).is_err());
     let full=virtual_consumer_plan(&vk,&layout).unwrap();
     assert!(matches!(full.resolve(&claims,&receipts),Err(mspartan::consumer::ConsumerError::MissingConsumer(1))));
-    println!("PARTIAL_UNCOMMITTED_PCS_PASS covered=Pc,RamWa,RamWv,StateIn,StateOut erased_ones={} leaves=12 all_leaf_changes_reject=12",erased_ones);
+    println!("PARTIAL_UNCOMMITTED_PCS_PASS covered=Pc,RamWa,Rdv,RamWv,StateIn,StateOut erased_ones={} leaves=14 all_leaf_changes_reject=14",erased_ones);
     println!("FULL_VIRTUAL_COVERAGE=MissingConsumer(1); all other virtual commitments retained; established_bits=0");
 }
 
@@ -237,8 +273,7 @@ fn verify_lower(args: &[String]) {
     let n=native.log2_t; let a=vk.log_rows_rom;
     let layout=Layout::new(a,30,n);
     let lower=pcs::pcs_proof_from_bytes(&std::fs::read(format!("{}.lower-pcs",args[4])).unwrap(),n,a,&[]).unwrap();
-    let mut ts=Transcript::new("Magnetar/partial-virtual-projection-native/v1");
-    c3::bind_c3_statement(&mut ts,&vk,&input,&output,n,native.retired,native.requested_cycles,&lower.cm_g).unwrap();
+    let mut ts=lower_start(&vk,&input,&output,n,native.retired,native.requested_cycles,&lower.cm_g);
     let vs=protocol3::vs_proof_from_bytes(&std::fs::read(format!("{}.lower-vs",args[4])).unwrap()).unwrap();
     let claims=protocol3::verify_vs(a,n,&input,&vs,&mut ts).unwrap();
     let payload=std::fs::read(format!("{}.lower-consumers",args[4])).unwrap();
@@ -248,7 +283,7 @@ fn verify_lower(args: &[String]) {
     let store=virtual_store_spec(&layout).unwrap(); let mut routes=vec![]; let mut receipts=vec![];
     for (slot,c) in claims.iter().enumerate() {
         match c.poly {
-            PolyId::Segment(code) if code==SegId::Pc.code() || code==SegId::RamWa.code()=>{
+            PolyId::Segment(code) if code==SegId::Pc.code() || code==SegId::RamWa.code() || code==SegId::Rdv.code()=>{
                 let spec=projection_spec(code,&vk,&layout);
                 let p=spec.decode(read()).unwrap();let r=spec.verify(c,&p,&mut ts).unwrap();
                 routes.push(SegmentRoute::Projection(spec));receipts.push((slot,r));
@@ -273,5 +308,5 @@ fn verify_lower(args: &[String]) {
     let remaining=plan.resolve(&claims,&receipts).unwrap();
     let mut leaves=vec![]; for (_,r) in &receipts { leaves.extend(residuals(r,&layout)); }
     pcs::verify_pcs_after_commit(a,n,&[],&remaining.direct,&leaves,&lower,&mut ts).unwrap();
-    println!("PROGRAM_FREE_LOWER_VERIFY_PASS covered=5 residual_leaves={} established_bits=0",leaves.len());
+    println!("PROGRAM_FREE_LOWER_VERIFY_PASS covered=6 residual_leaves={} established_bits=0",leaves.len());
 }

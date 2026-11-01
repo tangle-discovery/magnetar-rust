@@ -72,5 +72,18 @@
       "accessed": "full",
       "applied": true
     }
-  ]
+  ],
+  "native_model_observations": [
+    {
+      "process_executable": "codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh"
+    },
+    {
+      "process_executable": "codex-code-mode-host",
+      "model": "UNEXPOSED",
+      "reasoning": "UNEXPOSED"
+    }
+  ],
+  "model_assessment": "Declared canonical profile; native model/effort only confirmed if selected options exposed above. Runtime effective-profile receipt unavailable."
 }
