@@ -19,7 +19,7 @@ R = [0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14]
 assert len(RC) == 24
 
 
-def generate(complement, specialize=False, mask_value=None):
+def generate(complement, specialize=False, mask_value=None, immediate_iota=False):
     lanes = [1,3,4,5] + [x for x in range(1,26) if x not in (1,3,4,5)]
     temps = list(range(26,32))
     lines, marks = [], []
@@ -109,9 +109,12 @@ def generate(complement, specialize=False, mask_value=None):
             tr(ctmp,4);xor(b[0],b[0],a);xor(b[1],b[1],btmp);xor(b[4],b[4],ctmp)
         mask=fixed[:]
         # Load public round constants, never seed-dependent answers.
-        op(f'lui x{temps[0]}, %hi(.Lrc+{8*rnd})')
-        op(f'ld x{temps[0]}, %lo(.Lrc+{8*rnd})(x{temps[0]})')
-        xor(lanes[0],lanes[0],temps[0])
+        if immediate_iota and rc < 2048:
+            op(f'xori x{lanes[0]}, x{lanes[0]}, {rc}')
+        else:
+            op(f'lui x{temps[0]}, %hi(.Lrc+{8*rnd})')
+            op(f'ld x{temps[0]}, %lo(.Lrc+{8*rnd})(x{temps[0]})')
+            xor(lanes[0],lanes[0],temps[0])
     for i,m in enumerate(mask):
         if m: op(f'xori x{lanes[i]}, x{lanes[i]}, -1')
     # a0/a1/a7 also hold state: save them before using the ECALL registers.
@@ -142,8 +145,8 @@ fn panic(_: &core::panic::PanicInfo) -> ! { loop {} }
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--complement', action='store_true');p.add_argument('--specialize', action='store_true');p.add_argument('--mask',type=int);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();src,marks=generate(a.complement,a.specialize,a.mask);a.out.write_text(src)
+    p=argparse.ArgumentParser();p.add_argument('--complement', action='store_true');p.add_argument('--specialize', action='store_true');p.add_argument('--mask',type=int);p.add_argument('--immediate-iota',action='store_true');p.add_argument('--out',type=Path,required=True)
+    a=p.parse_args();src,marks=generate(a.complement,a.specialize,a.mask,a.immediate_iota);a.out.write_text(src)
     a.out.with_suffix('.schedule.json').write_text(json.dumps(marks,indent=2)+'\n')
     print('GENERATED_FULL24_RV64I',a.out)
 
