@@ -1,0 +1,39 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T05:07:44.027215+00:00",
+  "runtime_identity": "UNKNOWN: no Runtime agent id in supplied task or empty own journal",
+  "native_session": {
+    "id": "retained-session-b19ca5598c3d8ab9b7ff5ab3cefe48ff4b2b679811660b62a757421d8263907f",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T05:05:05.625Z",
+    "lastAccessedAt": "2026-11-01T05:05:06.324Z",
+    "providerSessionId": "01a1957f-3ba3-7a61-8f13-e95efc97c23d",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/6e9c525d6d882680b7bcafe499b1d4235863d4db8895cf3559183c7f1ff00025"
+  },
+  "action": {
+    "cwd": "/home/agent/workspace",
+    "hostname": "e856addb02fe",
+    "sandbox": "sandbox-88599cc7ffa9",
+    "branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-88599cc7ffa9",
+    "source": "f1b9fcf3122136e84f94ad21f80607b042316412"
+  },
+  "supplied_profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "measured_provider_route": "UNKNOWN: supplied profile does not independently attest invocation route",
+  "source_finding": "Native tape is mprove/memstages.rs; rounds/finals F256; fresh_point/CFactor::Eq point/D1-D4 evaluation/D4 wire F128. F128 committed source tables are legitimate embeddings; F128 random weights are separate remaining support restriction.",
+  "status": "tapeF256=PARTIAL; established0; target120; not a certificate",
+  "mounted_sha256": {
+    ".codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    ".codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    ".codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/commission.md": "4f81d8db3b25d4c84f161c9fe4b6aba0005b1993cbc74a9c7a04df308cf51b92",
+    "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/repository.md": "3461b1b488c321999975534c173c356a06a8429108905173c8c9661e09594be6"
+  }
+}
