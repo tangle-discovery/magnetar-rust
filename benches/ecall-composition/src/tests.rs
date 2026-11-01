@@ -9,6 +9,7 @@ fn claims(xs: &[tw::StageClaim]) -> Vec<Claim> {
     xs.iter().map(|x| (x.code, x.point.clone(), x.value)).collect()
 }
 fn eq_claims(a: &[Claim], b: &[Claim]) { assert_eq!(a, b); }
+fn hex(bytes: &[u8]) -> String {bytes.iter().map(|x|format!("{x:02x}")).collect()}
 fn addi(rd: u32, rs: u32, imm: u32) -> u32 { (imm << 20) | (rs << 15) | (rd << 7) | 0x13 }
 fn fixture() -> mvm::elf::Program {
     // A high x11 bit is legal between outputs, and must survive until an
@@ -133,7 +134,27 @@ fn mem4_a1_range_tape_scan_one_common_pcs_and_complete_residual_inventory() {
     eq_claims(&claims(&scan_out.claims),&claims(&sc));
     let groups=[claims(&mc),claims(&av),tcv,claims(&sc)];
     let stage:Vec<_>=groups.iter().flatten().cloned().collect();
+    let mut certificate=String::from("group\tordinal\tcode\tvariables\tpoint_F256_LE\tvalue_F256_LE\tsource_F256_LE\n");
     for (i,c) in stage.iter().enumerate() {assert_eq!(c.2,source(c,&layout,&sys.w_rows,&extras),"source claim {i} code {}",c.0);}
+    for (name,group) in ["MEM4","A1","Tape","Scan"].iter().zip(&groups) {
+        for (i,c) in group.iter().enumerate() {
+            let bytes:Vec<_>=c.1.iter().flat_map(|x|x.canonical_bytes()).collect();
+            certificate+=&format!("{name}\t{i}\t{}\t{}\t{}\t{}\t{}\n",c.0,c.1.len(),hex(&bytes),
+                hex(&c.2.canonical_bytes()),hex(&source(c,&layout,&sys.w_rows,&extras).canonical_bytes()));
+        }
+    }
+    assert_eq!(vsc.len(),layout.seg_subcubes().len());
+    for (i,(c,cube)) in vsc.iter().zip(layout.seg_subcubes()).enumerate() {
+        assert_eq!(c.poly,mpoly::PolyId::Segment(cube.id.unwrap().code()));
+        let point=c.point[n..].iter().chain(&c.point[..n]).copied().collect();
+        let source_claim=(ecall_a1::EXACT_COMPONENT|i as u32,point,c.value);
+        let actual=source(&source_claim,&layout,&sys.w_rows,&extras);
+        assert_eq!(actual,c.value,"VS source subcube {i}");
+        let bytes:Vec<_>=c.point.iter().flat_map(|x|x.canonical_bytes()).collect();
+        certificate+=&format!("VS:{:?}:{:?}\t{i}\t{}\t{}\t{}\t{}\t{}\n",cube.id.unwrap(),
+            vs::consumer_for_seg(&cube.id.unwrap()),cube.id.unwrap().code(),c.point.len(),hex(&bytes),
+            hex(&c.value.canonical_bytes()),hex(&actual.canonical_bytes()));
+    }
     let rom=tape::rom_bit_table(&mvm::rom::Rom::build(&exp));
     let ram=mprove::preprocess::ram0_bit_table(&mprove::preprocess::ram0_word_list(&program).unwrap());
     let rn=rom.len().trailing_zeros()-7;
@@ -161,8 +182,10 @@ fn mem4_a1_range_tape_scan_one_common_pcs_and_complete_residual_inventory() {
         pcs::total::ProgramClaims{claims:&ic,params_log_len:an,root:vk.cm_ram0},&proof,ts);
     verify(&stage,&mut replay()).unwrap();
     for i in 0..stage.len() {
-        let mut changed=stage.clone(); changed[i].2=changed[i].2+F::ONE;
-        assert!(verify(&changed,&mut replay()).is_err(),"changed residual {i}");
+        for delta in [F::ONE,F{lo:K::ZERO,hi:K(1<<127)}] {
+            let mut changed=stage.clone(); changed[i].2=changed[i].2+delta;
+            assert!(verify(&changed,&mut replay()).is_err(),"changed residual {i}");
+        }
         let mut omitted=stage.clone(); omitted.remove(i);
         assert!(verify(&omitted,&mut replay()).is_err(),"omitted residual {i}");
     }
@@ -171,6 +194,23 @@ fn mem4_a1_range_tape_scan_one_common_pcs_and_complete_residual_inventory() {
         assert!(pcs::total::verify(sys.a_rom,sys.log_t,&lens,&changed,&stage,
             pcs::total::ProgramClaims{claims:&rc,params_log_len:rn,root:vk.cm_rom},
             pcs::total::ProgramClaims{claims:&ic,params_log_len:an,root:vk.cm_ram0},&proof,&mut replay()).is_err());
+        let mut omitted=vsc.clone();omitted.remove(i);
+        assert!(pcs::total::verify(sys.a_rom,sys.log_t,&lens,&omitted,&stage,
+            pcs::total::ProgramClaims{claims:&rc,params_log_len:rn,root:vk.cm_rom},
+            pcs::total::ProgramClaims{claims:&ic,params_log_len:an,root:vk.cm_ram0},&proof,&mut replay()).is_err());
+    }
+    if let Some(path)=std::env::var_os("ECALL_COMPOSITION_OUT") {
+        let out=std::path::PathBuf::from(path);std::fs::create_dir_all(&out).unwrap();
+        for (name,data) in [("VS.bin",vs::vs_proof_to_bytes(&vsp)),("MEM4.bin",memory_bytes.clone()),
+            ("A1.bin",ap.to_bytes()),("Tape.bin",tape::tape_stage_to_bytes(&tape_proof)),
+            ("Scan.bin",tw::twist_stage_to_bytes(&scan_out.proof)),("Mosaic.bin",encoded.clone()),
+            ("key.bin",vk.to_bytes()),("input.bin",input.to_vec()),("output.bin",output.clone())] {
+            std::fs::write(out.join(name),data).unwrap();
+        }
+        std::fs::write(out.join("coverage.tsv"),certificate).unwrap();
+        let (spans,codewords)=super::accounting::describe(&proof,&encoded,sys.a_rom,sys.log_t,&lens,rn,an);
+        std::fs::write(out.join("mosaic-spans.tsv"),spans).unwrap();
+        std::fs::write(out.join("codewords.tsv"),codewords).unwrap();
     }
     eprintln!("COMPOSED rows={} output_B={} VS_claims={} MEM4_claims={} A1_claims={} Tape_claims={} Scan_claims={} MEM4_B={} A1_B={} Tape_B={} Scan_B={} totalPCS_B={}",
         1usize<<n,output.len(),vsc.len(),groups[0].len(),groups[1].len(),groups[2].len(),groups[3].len(),

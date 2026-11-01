@@ -9,7 +9,7 @@ fn main() {
         ("ram_init", "50831d977b01a948146edaaffc3b2fcb1e67fa35"),
         ("memory_construction", "50831d977b01a948146edaaffc3b2fcb1e67fa35"),
         ("memwire256", "50831d977b01a948146edaaffc3b2fcb1e67fa35"),
-        ("ecall_a1", "95603f8"),
+        ("ecall_a1", "95603f8503164304964b3b77162e1e285d684809"),
     ] {
         let source = format!("{revision}:crates/mprove/src/{name}.rs");
         let bytes = Command::new("git").args(["show", &source]).current_dir(&root).output().unwrap();

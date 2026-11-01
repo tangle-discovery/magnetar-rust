@@ -18,3 +18,5 @@ pub(crate) fn rayon_pool_init() {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod accounting;
