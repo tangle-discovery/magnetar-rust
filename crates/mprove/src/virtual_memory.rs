@@ -322,3 +322,74 @@ pub fn remap_exact(
         .position(|&i| i == full)
         .ok_or("virtual source cannot enter direct-only PCS".into())
 }
+
+/// Canonical owner payload. The root still owns C3 section selection and
+/// its transport codec. Batch shape is derived from the verifier's geometry;
+/// the optional RamWa proof uses the existing bounded MEM4 address encoding.
+pub fn to_bytes(
+    layout: &Layout,
+    params: &twist::TwistStageParams,
+    proof: &MemoryProof,
+) -> Result<Vec<u8>, String> {
+    geometry(layout, params)?;
+    if proof.batch.rounds.len() != params.n + 6
+        || proof.batch.values.len() != 3
+        || proof.write_address.is_some() == params.regs
+    {
+        return Err("virtual memory codec proof geometry".into());
+    }
+    let mut output = b"VMEM0001".to_vec();
+    for round in &proof.batch.rounds {
+        crate::wire::put_fields256(&mut output, round);
+    }
+    crate::wire::put_fields256(&mut output, &proof.batch.values);
+    let mut memory = proof.memory.clone();
+    if let Some(address) = &proof.write_address {
+        memory.addresses.push(address.clone());
+    }
+    output.extend_from_slice(&memory::to_bytes(&memory));
+    Ok(output)
+}
+
+pub fn from_bytes(
+    layout: &Layout,
+    params: &twist::TwistStageParams,
+    bytes: &[u8],
+) -> Result<MemoryProof, String> {
+    geometry(layout, params)?;
+    let prefix = 8 + 32 * (3 * (params.n + 6) + 3);
+    if bytes.len() < prefix || bytes.len() > 1 << 24 {
+        return Err("virtual memory codec length".into());
+    }
+    let mut reader = crate::wire::SectionReader::new(&bytes[..prefix]);
+    if reader.take(8).map_err(|e| e.to_string())? != b"VMEM0001" {
+        return Err("virtual memory codec version".into());
+    }
+    let mut rounds = Vec::with_capacity(params.n + 6);
+    for _ in 0..params.n + 6 {
+        rounds.push(
+            reader
+                .fields256(3)
+                .map_err(|e| e.to_string())?
+                .try_into()
+                .map_err(|_| "virtual memory codec batch degree")?,
+        );
+    }
+    let values = reader.fields256(3).map_err(|e| e.to_string())?;
+    let mut memory = memory::from_bytes(&bytes[prefix..])?;
+    if memory.addresses.len() != params.p + 1 + usize::from(!params.regs)
+        || memory.initial.len() != if params.regs { 0 } else { params.p + 1 }
+    {
+        return Err("virtual memory codec reduction count".into());
+    }
+    let write_address = if params.regs {
+        None
+    } else {
+        memory.addresses.pop()
+    };
+    Ok(MemoryProof {
+        batch: BatchProof { rounds, values },
+        memory,
+        write_address,
+    })
+}

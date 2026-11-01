@@ -476,6 +476,11 @@ fn caller_batch_memory_addresses_and_sparse_initializer_close_in_one_total_pcs()
         &aq,
     )
     .unwrap();
+    // Use the canonical, verifier-shaped payloads on the verifier path.
+    let rbytes = owner::to_bytes(&f.l, &params(&f, true), &rp).unwrap();
+    let abytes = owner::to_bytes(&f.l, &params(&f, false), &ap).unwrap();
+    let rp = owner::from_bytes(&f.l, &params(&f, true), &rbytes).unwrap();
+    let ap = owner::from_bytes(&f.l, &params(&f, false), &abytes).unwrap();
     discharge_public_metadata(&f, &rr.bytecode).unwrap();
     discharge_public_metadata(&f, &ar.bytecode).unwrap();
     assert!(rr.initial.is_empty());
@@ -584,6 +589,26 @@ fn caller_batch_memory_addresses_and_sparse_initializer_close_in_one_total_pcs()
         Ok(())
     };
     check(&rq, &aq, &rp, &ap, root, ram_root, &total).unwrap();
+    for (registers, bytes) in [(true, &rbytes), (false, &abytes)] {
+        for cut in [0, 7, 8, bytes.len() - 1] {
+            assert!(owner::from_bytes(&f.l, &params(&f, registers), &bytes[..cut]).is_err());
+        }
+        let mut trailing = bytes.clone();
+        trailing.push(0);
+        assert!(owner::from_bytes(&f.l, &params(&f, registers), &trailing).is_err());
+        for i in (0..bytes.len()).step_by((bytes.len() / 32).max(1)) {
+            let mut changed = bytes.clone();
+            changed[i] ^= 1;
+            if let Ok(proof) = owner::from_bytes(&f.l, &params(&f, registers), &changed) {
+                let result = if registers {
+                    check(&rq, &aq, &proof, &ap, root, ram_root, &total)
+                } else {
+                    check(&rq, &aq, &rp, &proof, root, ram_root, &total)
+                };
+                assert!(result.is_err(), "codec byte {i} registers={registers}");
+            }
+        }
+    }
     for (register, qs) in [(true, &rq), (false, &aq)] {
         for i in 0..qs.len() {
             let mut changed = qs.clone();
