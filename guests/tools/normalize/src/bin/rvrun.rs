@@ -43,6 +43,10 @@ fn main() -> ExitCode {
     }
     match normalize::interp::run(&elf, &seed, max_cycles) {
         Ok(out) => {
+            if !out.halted {
+                eprintln!("rvrun: guest did not halt within {max_cycles} instructions");
+                return ExitCode::from(1);
+            }
             let hex: String = out.output.iter().map(|b| format!("{b:02x}")).collect();
             println!("{hex}");
             eprintln!("cycles: {}", out.cycles);

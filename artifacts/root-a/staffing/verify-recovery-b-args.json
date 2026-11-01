@@ -1,0 +1,214 @@
+{
+  "profile": {
+    "name": "verify-growth-recovery-b",
+    "description": "Restore three concurrent execution-budget and verifier-growth paths after the old team budget stop",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verifier-growth recovery lead: you own faithful RV64I guest fits at 4096 instructions and exact-source true-trace verifier scaling within eightfold growth.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted research-director, be-ambitious and profile-authoring; carry exact skills and mounted Codex subscription profile gpt-6.1-sol/xhigh to every depth. Start3independent Runtime workers each own sandbox via serialized admission, keep work concurrent, root alone monitors. End turn to wait. Shared primitives canonical and c3.rs integration via root."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/reader-standard.json",
+          "resource": {
+            "kind": "inline",
+            "name": "reader-standard.json",
+            "path": "inputs/reader-standard.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/directors/communicator.json",
+          "resource": {
+            "kind": "inline",
+            "name": "directors/communicator.json",
+            "path": "inputs/directors/communicator.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "research-directors",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "execution-and-credentials",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "acceptance-examples",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": {
+    "instruction": "Start fresh source/state recovery from root78ae09dd3286bb623dd6389ac119350f58335773 and published checked refs. Old s6 is LIVE/no-inbox despite steerable status, has all4descendants terminal (3done/1down) and cannot admit growth due0free token budget; root steer was ineffective. Do not call this native session resumption or repeat successorOf unownedchildren. Canonical profiles/resources/model are mounted Codex subscription gpt-6.1-sol/xhigh, with canonical be-ambitious/research-director/profile-authoring at every depth. Root alone monitors; consume own child outputs and end turns for re-entry. Restore THREE independent Runtime workers, separate sandboxes, serialized maintained admissions then concurrent work, sufficient budget/context headroom (suggest500000tokens each). Preserve source/state and real failures; do not hide unfunded roles in a serial queue. Read saved work/verify-growth/recovery-a, branchsandbox-2289ee8084c2/d8297f1, child fc40b04/1302ef9 Keccak and sandbox-cc23d2c0684c/580a3be Merkle, and growth7f24e20. Exact source files/artifacts are in git; Knowledge reads currently suffer120s mutation-lock waits, so use authorized git source while queued publications drain, then record deliverables once. 1) Keccak next algorithmic route from5081-instruction candidate fc40b04: root independently verifies actualrc3original7038, intermediate5535, candidate5081 over8fresh/boundaryseeds using same nativehelper, all full200B outputs agree mandatoryreference. Candidate8fresh/boundaryQEMU outputs and161source/CLI/proof/rejection calls pass, FIPS34, selfcheck14 and workloadtests pass. Strict4096 stillrejects/no proof. Root will integrate the checked candidate and strict rvrun fix after same-native before/after proofbyte measurement, nowrunning in root. Continue next independent theta/rotation representation fusion/per-round complement-mask or another high-leverage algorithm, not duplicate complement/map/base arms already measured5150/5104/5081. Preserve24rounds, full200B ABI, runtime seed, plainRV64I, no host/precomputedanswers/ceiling bypass. Deliver exact generator/source/ELF and source-matched native, FIPS, officialrv64i QEMU proof/rejections and counts. Goal <=4096, no false optimality/impossibility claim. 2) Merkle next route: source580a3be/62cf1a0/903601f preserves exact incumbent23415..23417 from initial32651..32653. Previous shared-schedule partial regressed; read exact failed arms and next route from worker report, do not rerun broadbaseline. Preserve complete fixed workload/hash semantics, input/publicoutput, Harvard RV64I and all steps. Seek real shared/block/representation/round algorithm changes, measure exact retired/halt atN/N-1/4096 and full output under native/reference QEMU/FIPS. Do not claim an RV64I impossibility from one implementation's cost. No opcode/ABI/gas-budget change. 3) True-trace verifier-growth: old07e20 native run in sandbox990aee1cd701 is UNKNOWN/unrecoverable under self-scopedcredentials; preserve329b086 retained e12 proof and olde20RUNNING state, do not repeat foreignbox403 or falsely say resumed. Root newproverlead s10 is ALREADY admitted fresh2.4M budget and owns a NEW exact-currentrelease78ae e20 stage profile; use its produced/currentproof when complete, not a duplicate large prove. While that runs, freeze own exact-source verifier/binary, generate actuale12Fibonacci-scale proof with3141retired/4096rows (not short halted fixture), run honest/rejection/access-denial controls and register matched verifier ladder. Fetch completed currente20 proof/VK/public via explicitlyallowedgitrefs/capsule, then time BOTH endpoints on YOUR SAME verifier binary/inputs/hardware/quota, warmup+median3 or more according paper, report actual row and retirement growth and every command/hash. Preserve publication and account.py calibration/degraded-control knowledge; do not substitute old/current or mismatched-source/hardware timing ratios. Required <=8xgrowth, VK<=4096, honestaccepts and wronginput/output/key/proof/request rejects; no program accessible to separate verifier (kernel read-denial where supported). First publish exact measurement limitations if endpoint absent. Root's own independent profileproducer mayfreeze78ae before guestlanding; commoncrypto unchanged22dd98c, but require actualsource identities, not asserted equivalentbyte binaries. All required whole-system claims/security open; manifest0 and diagnosticS149/rho1/8 remain frozen for same-source comparisons, no prover microtuning before regime/parameter/gap gates. Larger adequate security parameters may be proposed by theoremowner as separate candidate, never silently applied mid-benchmark. Shared fields/hash/transcript/PCS canonical; root owns c3.rs. Own exact page work/verify-growth/recovery-b.md plus artifacts/verify-growth/recovery-b profiles/admissions/nativeevidence, each worker distinct evidence path. Example line 'Keccak budget pass=False; counted instructions=5081; true-trace growth=UNKNOWN'. Every code/artifact to Knowledge as full fencedfile pages and each workingstep committed/pushed only configured disco ref, no scratch publicheads/tags. Check in immediately with native sandbox/session and3admissions or exact refusals, then direct first native algorithm/reference/growth result. Report blocked exact tool/args/error and execute next authorized independent repair. Preserve code and sampler/measurement partials in git DURING long native jobs so budget stops cannot lose completed evidence. Operator controls deadline;40mincheckline is not runstop. Root rc3outsidecheck03:44:08.808Z still fails Keccak4096; all mandatory security/virtual/tape/PCS/ISA claims remainopen. Continue until fixed check, then climb paper speed/size bar. Your job is checked constructive progress, not setup/status prose."
+  },
+  "key": "verify-growth-recovery-b",
+  "label": "Restore three measured execution and growth routes",
+  "budget": {
+    "maxTokens": 2400000,
+    "maxIterations": 240
+  }
+}

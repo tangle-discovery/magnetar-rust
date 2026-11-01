@@ -1,0 +1,100 @@
+[
+  {
+    "arm": "rc3",
+    "label": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/root-a/keccak-counts-a/rc3-keccak.elf",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/vk.bin"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.14300016200013488
+  },
+  {
+    "arm": "rc3",
+    "label": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/root-a/keccak-counts-a/rc3-keccak.elf",
+      "--input",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/public.json"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 19.652779252000073
+  },
+  {
+    "arm": "rc3",
+    "label": "verify",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/public.json"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.04658968700005062
+  },
+  {
+    "arm": "candidate",
+    "label": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/vk.bin"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.14996989199971722
+  },
+  {
+    "arm": "candidate",
+    "label": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+      "--input",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/public.json"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 19.232707852000203
+  },
+  {
+    "arm": "candidate",
+    "label": "verify",
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/public.json"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.050186340999971435
+  }
+]

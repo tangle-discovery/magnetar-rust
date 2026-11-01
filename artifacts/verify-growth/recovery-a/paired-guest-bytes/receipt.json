@@ -1,0 +1,223 @@
+{
+  "source": "ea0f826688203d4f7b0bbb625eaf31c38dbe7e54",
+  "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+  "requested_cycles": 8192,
+  "results": {
+    "rc3": {
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "proof_bytes": 861704,
+      "proof_sha256": "5f697ca2154ca451853ea48d483488986e5a2f0028d26b46e540a5f9e3a14dce",
+      "vk_bytes": 155,
+      "public": {
+        "program": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+        "input": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "sections": [
+        {
+          "section": "request",
+          "bytes": 4
+        },
+        {
+          "section": "VS",
+          "bytes": 9908
+        },
+        {
+          "section": "registers",
+          "bytes": 70888
+        },
+        {
+          "section": "RAM",
+          "bytes": 94856
+        },
+        {
+          "section": "tape",
+          "bytes": 40184
+        },
+        {
+          "section": "scan",
+          "bytes": 32344
+        },
+        {
+          "section": "state",
+          "bytes": 3224
+        },
+        {
+          "section": "shift",
+          "bytes": 6568
+        },
+        {
+          "section": "store",
+          "bytes": 6260
+        },
+        {
+          "section": "Shout",
+          "bytes": 6456
+        },
+        {
+          "section": "Mosaic",
+          "bytes": 590952
+        }
+      ]
+    },
+    "candidate": {
+      "elf_sha256": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+      "proof_bytes": 1060328,
+      "proof_sha256": "4652239999e94a91f3475885d7d0a83f5c596fe348226517fbf6a5f143be74e5",
+      "vk_bytes": 155,
+      "public": {
+        "program": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+        "input": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "sections": [
+        {
+          "section": "request",
+          "bytes": 4
+        },
+        {
+          "section": "VS",
+          "bytes": 9908
+        },
+        {
+          "section": "registers",
+          "bytes": 70888
+        },
+        {
+          "section": "RAM",
+          "bytes": 94856
+        },
+        {
+          "section": "tape",
+          "bytes": 40184
+        },
+        {
+          "section": "scan",
+          "bytes": 32344
+        },
+        {
+          "section": "state",
+          "bytes": 3224
+        },
+        {
+          "section": "shift",
+          "bytes": 6568
+        },
+        {
+          "section": "store",
+          "bytes": 6260
+        },
+        {
+          "section": "Shout",
+          "bytes": 6456
+        },
+        {
+          "section": "Mosaic",
+          "bytes": 789576
+        }
+      ]
+    }
+  },
+  "calls": [
+    {
+      "arm": "rc3",
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/root-a/keccak-counts-a/rc3-keccak.elf",
+        "--vk",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/vk.bin"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.14300016200013488
+    },
+    {
+      "arm": "rc3",
+      "label": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/root-a/keccak-counts-a/rc3-keccak.elf",
+        "--input",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/public.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 19.652779252000073
+    },
+    {
+      "arm": "rc3",
+      "label": "verify",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/rc3/public.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.04658968700005062
+    },
+    {
+      "arm": "candidate",
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/vk.bin"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.14996989199971722
+    },
+    {
+      "arm": "candidate",
+      "label": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/public.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 19.232707852000203
+    },
+    {
+      "arm": "candidate",
+      "label": "verify",
+      "argv": [
+        "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/paired-guest-bytes/candidate/public.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.050186340999971435
+    }
+  ],
+  "delta_bytes": 198624,
+  "scope": "Before/after guest proof bytes on the same current native prover, seed and requested8192. Both remain over4096; no full-security or prover performance comparison. Sequential unisolated diagnostic timings."
+}

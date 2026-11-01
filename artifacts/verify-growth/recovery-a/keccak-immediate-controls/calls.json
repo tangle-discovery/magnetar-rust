@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak-immediate-controls/candidate.vk"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/worktrees/guest-check/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/worktrees/guest-check/guests/keccak-f1600.elf",
+      "--input",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak-immediate-controls/honest.proof",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/guest-check/artifacts/verify-growth/recovery-a/keccak-immediate-controls/public.json"
+    ],
+    "exit": 0
+  }
+]

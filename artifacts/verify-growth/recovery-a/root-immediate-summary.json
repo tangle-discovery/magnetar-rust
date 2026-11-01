@@ -1,0 +1,31 @@
+{
+  "status": "CHECKED_PARTIAL",
+  "current_release_source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "source_base": "ea0f826688203d4f7b0bbb625eaf31c38dbe7e54",
+  "program_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+  "rust_source_sha256": "338ec225b7fec8565d409869f767a45db8ef77a3ac0badb86652751c9150303a",
+  "before_retired": 7038,
+  "after_retired": 5135,
+  "requested_proof_cycles": 8192,
+  "before_proof_bytes": 861704,
+  "after_proof_bytes": 861704,
+  "proof_delta_bytes": 0,
+  "proof_sha256": "46c866dd46e27e81abe720ca55983e5934a30cab2cd7679894b83c6d8783d663",
+  "ram_log_words": 7,
+  "native_qemu_fresh_cases": 8,
+  "independent_validation_calls": 161,
+  "strict4096": "REJECT; no proof/public files",
+  "budget_pass": false,
+  "security_bits": 0,
+  "held_loser": {
+    "retired": 5081,
+    "proof_bytes": 1060328,
+    "extra_bytes": 198624,
+    "cause": "Public RC data at0x20000 expands initial RAM domain log_words7->15; all added bytes in separateRAM0PCS opening"
+  },
+  "commands": [
+    "python3 artifacts/verify-growth/recovery-a/keccak/gen-immediate-mapped-complement.py",
+    "python3 artifacts/verify-growth/recovery-a/verify-keccak-immediate.py"
+  ],
+  "scope": "Faithful guest implementation and strict rvrun exit repair. No prover microkernel, accepted4096 gate, paper performance comparison or complete soundness certificate."
+}
