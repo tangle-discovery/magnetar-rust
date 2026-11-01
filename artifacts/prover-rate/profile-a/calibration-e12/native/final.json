@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "exit_code": 0,
+  "elapsed_s": 10.983523706999904,
+  "cpu_user_s": 9.232134,
+  "cpu_system_s": 1.444483,
+  "cpu_s": 10.676617,
+  "average_parallelism": 0.972057536799023,
+  "rss_kib_lifetime_peak": 308564,
+  "samples": 860,
+  "sampled_peak_rss_kib": 309756,
+  "max_threads": 17,
+  "last_proc": {
+    "wall_s": 10.974945562999892,
+    "cpu_s": 10.67,
+    "rss_kib": 34772,
+    "hwm_kib": 308564,
+    "threads": 4,
+    "state": "R"
+  },
+  "wait4_minus_last_proc_cpu_s": 0.006617000000000317,
+  "minor_faults": 330449,
+  "major_faults": 0,
+  "voluntary_switches": 7311,
+  "involuntary_switches": 25797,
+  "sampler_cpu_s": 0.338410372,
+  "cgroup_final": {
+    "cpu.stat": "usage_usec 233172217\nuser_usec 203697382\nsystem_usec 29474834\ncore_sched.force_idle_usec 0\nnr_periods 3434\nnr_throttled 1\nthrottled_usec 147282\nnr_bursts 0\nburst_usec 0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  }
+}

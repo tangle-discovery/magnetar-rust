@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py", line 184, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py", line 168, in main
+    work, source = native_run(12, "calibration-e12")
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/driver.py", line 134, in native_run
+    raise RuntimeError("native proof header/trace mismatch")
+RuntimeError: native proof header/trace mismatch

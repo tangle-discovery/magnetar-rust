@@ -1,0 +1,38 @@
+{"case": "native_honest_complete", "status": "ACCEPTED", "target_log": 12}
+{"case": "missing_elapsed_s", "status": "REJECTED", "reason": "'elapsed_s'"}
+{"case": "blank_elapsed_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_elapsed_s", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_elapsed_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "missing_cpu_s", "status": "REJECTED", "reason": "'cpu_s'"}
+{"case": "blank_cpu_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_cpu_s", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_cpu_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "missing_cpu_user_s", "status": "REJECTED", "reason": "'cpu_user_s'"}
+{"case": "blank_cpu_user_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_cpu_user_s", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_cpu_user_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "missing_cpu_system_s", "status": "REJECTED", "reason": "'cpu_system_s'"}
+{"case": "blank_cpu_system_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_cpu_system_s", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_cpu_system_s", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "missing_rss_kib_lifetime_peak", "status": "REJECTED", "reason": "'rss_kib_lifetime_peak'"}
+{"case": "blank_rss_kib_lifetime_peak", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_rss_kib_lifetime_peak", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_rss_kib_lifetime_peak", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "missing_samples", "status": "REJECTED", "reason": "'samples'"}
+{"case": "blank_samples", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "NaN_samples", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "null_samples", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "incomplete", "status": "REJECTED", "reason": "incomplete or failed native child"}
+{"case": "failed_child", "status": "REJECTED", "reason": "incomplete or failed native child"}
+{"case": "no_samples", "status": "REJECTED", "reason": "missing samples or events"}
+{"case": "no_events", "status": "REJECTED", "reason": "missing samples or events"}
+{"case": "missing_stage", "status": "REJECTED", "reason": "missing/repeated/out-of-order stage boundaries"}
+{"case": "sample_blank_cpu", "status": "REJECTED", "reason": "missing numeric observation"}
+{"case": "sample_nan_rss", "status": "REJECTED", "reason": "nonfinite or negative observation"}
+{"case": "wrong_source", "status": "REJECTED", "reason": "source identity mismatch"}
+{"case": "changed_binary_hash", "status": "REJECTED", "reason": "artifact bytes changed: /home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-prove"}
+{"case": "short_padded_trace", "status": "REJECTED", "reason": "short padded trace, not a true target-bucket workload"}
+{"case": "small_trace_relabelled_e20", "status": "REJECTED", "reason": "wrong target trace bucket"}
+{"case": "self_reported_verdict_with_incomplete_data", "status": "REJECTED", "reason": "incomplete or failed native child"}
+{"status": "CALIBRATION_PASS", "native_positive": 1, "degraded_rejected": 36}

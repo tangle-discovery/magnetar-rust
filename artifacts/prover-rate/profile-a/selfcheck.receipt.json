@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "bash",
+    "/home/agent/workspace/repo/scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit_code": 0,
+  "elapsed_s_controller": 4.481078919000083,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/selfcheck.stdout.log",
+    "bytes": 795,
+    "sha256": "70c32c9302d6c4b934a019023baedae3cca86487ad6c0de7a3ae82086f39f8ca"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/selfcheck.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
