@@ -1,0 +1,20 @@
+{
+  "command": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-842a85c41f5b",
+    "--json"
+  ],
+  "exit": 0,
+  "timestamp_utc": "2026-11-01T10:10:22.934968+00:00",
+  "id": "sandbox-842a85c41f5b",
+  "status": "running",
+  "resources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  },
+  "filesystemIncarnationId": "eb0834db-20f6-4c1d-ba0e-d7cb52a57d17",
+  "scope": "This lead only; no fleet census. Whitelisted identity/resource fields; credentials and connections omitted."
+}

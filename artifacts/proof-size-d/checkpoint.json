@@ -1,0 +1,48 @@
+{
+  "kind": "partial-checkpoint",
+  "inherited": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61",
+  "tape": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "baselineEvidenceCommit": "5f84484b7474432374d9b9f705397eb414930e09",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-842a85c41f5b",
+  "children": [
+    {
+      "route": "bytes",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s0",
+      "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+      "receiptPage": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/bytes/identity.json.md",
+      "basis": "Worker read authenticated local context and confirmed own Sandbox with tangle sandbox get; no fleet census."
+    },
+    {
+      "route": "ledger",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s1",
+      "nativeSandboxID": "sandbox-00f2243fea8c",
+      "receiptPage": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/materialization.json.md",
+      "basis": "Worker branch/context report and materialized mount digests; independent platform confirmation pending."
+    },
+    {
+      "route": "shout",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s2",
+      "nativeSandboxID": "sandbox-fe6434786a4f",
+      "receiptPage": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/shout/registration.json.md",
+      "basis": "Worker registration page and materialized mount digests."
+    }
+  ],
+  "gates": {
+    "lockedOfflineBuild": "PASS",
+    "currentBinding": "PASS",
+    "selfcheck": "PASS=14 FAIL=0 SKIP=0"
+  },
+  "limitations": [
+    "Historical25b binding pending",
+    "Exact current full byte partition pending",
+    "Complete interactive bound pending",
+    "Shared-PCS/virtual-consumer composition pending",
+    "Short halted selfcheck is not true-trace scaling",
+    "All known required gaps retained",
+    "c309bb08b9af open"
+  ],
+  "establishedBits": 0,
+  "targetBits": 120,
+  "codecGain": false,
+  "next": "End turn to await Runtime settlements; consume findings, resolve shared seams with root/prover, continue checked work. No submit_result or completion while descendants live."
+}
