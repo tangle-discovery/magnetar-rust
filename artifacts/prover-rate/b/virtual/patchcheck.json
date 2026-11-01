@@ -1,0 +1,7 @@
+{
+  "base": "0aac4a76329f8ae971def83f1818ffa360fdefe3",
+  "files_matched": 16,
+  "patch_sha256": "922576aeb1c4d8cee0044e597cbaeacb45efea40d4b7c660ac255a8307b29b6b",
+  "apply_check": true,
+  "applied_source_hashes_match": true
+}

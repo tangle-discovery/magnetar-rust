@@ -1,0 +1,5 @@
+CURRENT_UNSAT_RELATION_REJECTED=true
+
+thread 'main' panicked at /home/agent/workspace/validation-virtual/scripts/check-current-binding.rs:17:77:
+called `Result::unwrap()` on an `Err` value: "truncated input"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

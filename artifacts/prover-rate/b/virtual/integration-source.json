@@ -1,0 +1,80 @@
+{
+  "status": "checked integration artifact, root alone applies",
+  "patch_base": "0aac4a76329f8ae971def83f1818ffa360fdefe3",
+  "canonical_joint_source": "02f274e1df31ea12564da80c41e1b078440b2a51",
+  "patch_sha256": "922576aeb1c4d8cee0044e597cbaeacb45efea40d4b7c660ac255a8307b29b6b",
+  "sources": {
+    "crates/mpcs/src/evalarg.rs": {
+      "sha256": "c71fffd573ce6517c1c3df86d1eb4a4bb9f70513d2557b0ffff0a7aaba52f374",
+      "bytes": 117751
+    },
+    "crates/mpcs/src/evalarg/total.rs": {
+      "sha256": "cfa4e5668eeaa4b898bd2142017efa2c689b821a62c0181c1feb9b6fc4c6a3d0",
+      "bytes": 17121
+    },
+    "crates/mpcs/src/evalarg/total/tests.rs": {
+      "sha256": "24cab6576b6c1ee87af37034e1ecf5b4103948ce6d2f1b9a0bb47d63c367a2c3",
+      "bytes": 11498
+    },
+    "crates/mprove/examples/direct-layout-probe.rs": {
+      "sha256": "457661eaeda135b66c32453ae30c3b6081743b23c7797f6ee2b81c1adddaad8b",
+      "bytes": 1919
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "d5c959107cd761bcbc11b2bd1e545f06ebd7f073298cc9c6d542ef8d404069e9",
+      "bytes": 110162
+    },
+    "crates/mprove/src/pcs.rs": {
+      "sha256": "2e2046ff9b83f2cfaa8187d1612340bf09aa15e82861cd8790f90e0f175f1d27",
+      "bytes": 74036
+    },
+    "crates/mprove/src/pcs/total.rs": {
+      "sha256": "57ff0773f2e0ce867fc81a4352efb43c8c51ee3bfb186edc72bc4e4306e07e03",
+      "bytes": 11317
+    },
+    "crates/mprove/src/pcs/total/tests.rs": {
+      "sha256": "32e8e452f07f9fe84430e6ab04b4f0beb607fb81c3c5ed1293928064286d60ec",
+      "bytes": 5836
+    },
+    "crates/mprove/src/pcs/virtual_boundary.rs": {
+      "sha256": "298fc448d3a6fe94ca808cf680b7a59084f0926aeb07f0280490dac8f843892e",
+      "bytes": 7057
+    },
+    "scripts/check-current-binding.rs": {
+      "sha256": "c40bbec876beb75e79083be0debe3c0818ffbb9f4c9109300c3e6ae190a9220f",
+      "bytes": 5633
+    },
+    "crates/mprove/src/virtual_queue.rs": {
+      "sha256": "77a89610dbc9a67979628d4d3d247cd16216ca60fd796ea2cb3970841540f9c6",
+      "bytes": 16002
+    },
+    "crates/mprove/src/virtual_discharge.rs": {
+      "sha256": "2284b0322289b948a7ade76e126e7e2bd66018517e53f2614777d0c4c0accd3b",
+      "bytes": 15647
+    },
+    "crates/mprove/src/virtual_pullback.rs": {
+      "sha256": "a59ec6325fc763dab3c51c2d2003d535196cb4f79add2c99aaaaf298ddfaae61",
+      "bytes": 25121
+    },
+    "crates/mprove/src/memwire256.rs": {
+      "sha256": "1a0beb70fe7c639ac2c77f0fd67cef16a93e61d25294117f3de0b057cece602f",
+      "bytes": 92714
+    },
+    "crates/mprove/src/memwire_stages256.rs": {
+      "sha256": "7f1986637c251fa7e3326b9d88c15e8c7b544e2c0d3ee46dc5b017688809fcfd",
+      "bytes": 68717
+    },
+    "crates/mprove/src/lib.rs": {
+      "sha256": "6e8bd3858c1cb9caadb0a4134490fc4f141211fdf48d6e8270c9ad95c5669488",
+      "bytes": 2400
+    }
+  },
+  "security_bits": 0,
+  "full_ni_bound": "UNKNOWN",
+  "binaries": {
+    "magnetar-preprocess": "b8ccc231a2075dd438442e1f1abcacc8d8b5b8839681011b77636e02f90f52c1",
+    "magnetar-stage-bench": "358431ff04959da6e81d8f81518c164a21445ecdbb5f7c0f031fb4d801346b80",
+    "magnetar-verify": "9ae436277d6517eca0a340339440639eeae85fcb9f1d951d92946377327be931",
+    "magnetar-prove": "bcf16f7e8f98361b495eb1847ff303cf20f4e216254df1f43169555a4a9b1aa8"
+  }
+}

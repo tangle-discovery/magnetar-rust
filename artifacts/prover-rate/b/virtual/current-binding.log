@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/../validation-virtual/scripts/check-current-binding.py", line 67, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/../validation-virtual/scripts/check-current-binding.py", line 47, in main
+    assert result.returncode == 0, observations[-1]
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'argv': ['/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/current-binding/check-binding', '/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/current-binding/vk.bin', '/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/current-binding/public.json', '/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/current-binding/proof.bin', '/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/current-binding/modified.bin'], 'exit': -6}

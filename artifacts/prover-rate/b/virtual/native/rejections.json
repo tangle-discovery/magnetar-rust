@@ -1,0 +1,315 @@
+{
+  "honest": 1,
+  "rejected": 17,
+  "queue_steps": 1059,
+  "proof_bytes": 3727688,
+  "observations": [
+    {
+      "name": "honest",
+      "exit": 0,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/honest.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7",
+      "stderr": "[verify-warm] run 1/1 117.29 ms ACCEPT\n"
+    },
+    {
+      "name": "missing_consumer",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/missing_consumer.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "8bcdc844e4491df4c16cf8b5a660a8c927f25759fab235ee7b692eeba2aec6fb",
+      "stderr": "[verify-warm] run 1/1 70.79 ms REJECT\nmagnetar-verify: REJECT \u2014 missing virtual consumer proof\n"
+    },
+    {
+      "name": "extra_consumer",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/extra_consumer.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "939ae456ff66b5749a2d39f9b8c290436092fc63a87048853a2be5a0948fe230",
+      "stderr": "[verify-warm] run 1/1 62.77 ms REJECT\nmagnetar-verify: REJECT \u2014 unused virtual consumer proof\n"
+    },
+    {
+      "name": "reordered_consumers",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/reordered_consumers.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "798c290938f5f6c2d7df4f30420ee40a57e55561768d6aa78b09e49a0d9c71ad",
+      "stderr": "[verify-warm] run 1/1 52.06 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue consumer substitution\n"
+    },
+    {
+      "name": "direct_as_virtual_consumer",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/direct_as_virtual_consumer.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "a5dc17e9885be0b5e0951ac1b0f67b58689360a6f6383f75e87137a14f616b80",
+      "stderr": "[verify-warm] run 1/1 42.71 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec consumer\n"
+    },
+    {
+      "name": "terminal_high_limb_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/terminal_high_limb_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "8974c175f04dbdbda29876d331bef83d1fffa52c4a73e7adbfc812070dfb24cd",
+      "stderr": "[verify-warm] run 1/1 92.65 ms REJECT\nmagnetar-verify: REJECT \u2014 sumcheck: FinalMismatch\n"
+    },
+    {
+      "name": "terminal_low_limb_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/terminal_low_limb_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "bc235528367a5e6ca10bd09c58813c2dd5b1cadfdcfa58c94464b0c098d6142b",
+      "stderr": "[verify-warm] run 1/1 64.91 ms REJECT\nmagnetar-verify: REJECT \u2014 sumcheck: FinalMismatch\n"
+    },
+    {
+      "name": "exact_one_terminal_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/exact_one_terminal_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "e67b480f2dbd3856bca71110e1f4156943a81b9e81adc47e6e07dd7d645489a0",
+      "stderr": "[verify-warm] run 1/1 32.91 ms REJECT\nmagnetar-verify: REJECT \u2014 nonempty \u03c1* mismatch\n"
+    },
+    {
+      "name": "queue_truncated",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/queue_truncated.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "be99f5935bd522678b405e62119008b33b875ec1169de105e28ef94f056d196d",
+      "stderr": "[verify-warm] run 1/1 24.97 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "name": "queue_trailing",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/queue_trailing.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "eba8714271caa2fd1ec9330c705a2da08b3408036b53364ba941908fbf30641c",
+      "stderr": "[verify-warm] run 1/1 50.22 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue trailing bytes\n"
+    },
+    {
+      "name": "queue_version",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/queue_version.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "2c5b774a2fac977380b0b1d6a2b68cfea5d85ad03e555eb4d62f2aafec7a94be",
+      "stderr": "[verify-warm] run 1/1 48.89 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec version/size\n"
+    },
+    {
+      "name": "queue_count_bound",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/queue_count_bound.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "39b54c4eafdd5222734dee9fd3ae8de0fe3d38f825ba1e1210d34446b856032c",
+      "stderr": "[verify-warm] run 1/1 40.32 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec count\n"
+    },
+    {
+      "name": "online_root_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/online_root_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "5ffb136a22b73d3d705e1e3f089e526b9afbbb8b76e27650b12c570f9ea94661",
+      "stderr": "[verify-warm] run 1/1 21.04 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "joint_terminal_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/joint_terminal_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "2bdbaec936a4856454e94cbe4635abee4ff7e51eb03ef393ade339c0a7abb4dd",
+      "stderr": "[verify-warm] run 1/1 88.28 ms REJECT\nmagnetar-verify: REJECT \u2014 joint direct PCS evaluation rejected\n"
+    },
+    {
+      "name": "input_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/input_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/input_substitution.json"
+      ],
+      "proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7",
+      "stderr": "[verify-warm] run 1/1 8.74 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "output_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/output_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/output_substitution.json"
+      ],
+      "proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7",
+      "stderr": "[verify-warm] run 1/1 21.68 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "requested_cycles_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/requested_cycles_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7",
+      "stderr": "[verify-warm] run 1/1 10.44 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 8192\n"
+    },
+    {
+      "name": "key_root_substitution",
+      "exit": 1,
+      "argv": [
+        "/home/agent/workspace/virtual-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/substituted-key.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/key_root_substitution.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/virtual/native/public.json"
+      ],
+      "proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7",
+      "stderr": "[verify-warm] run 1/1 21.11 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    }
+  ],
+  "scope": "native integrated uncommitted queue with direct G and one canonical joint PCS; not full NI/security theorem"
+}
