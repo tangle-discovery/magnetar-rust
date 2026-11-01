@@ -9,6 +9,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import secrets
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REF = ROOT / "artifacts/reference-rv64i"
 sys.path[:0] = [str(REF / "corrected"), str(REF / "frozen"), str(REF)]
 from rvref import VM
-from qemu_abi import elf, execute, engine_env, engine_path
+from qemu_abi import elf, engine_env, engine_path
 
 
 def sha(data):
@@ -98,14 +99,17 @@ def main():
             typ, flags, off, v, _, n, _, _ = struct.unpack_from("<IIQQQQQQ", raw, ph+i*ps)
             if typ == 1 and flags & 1:
                 texts.append((v, raw[off:off+n]))
-        assert [(v, len(b)) for v, b in texts] == [(v, len(b)) for v, f, b, _ in segs if f & 1]
-        assert all(struct.unpack_from("<I", b, i)[0] & 3 == 3
-                   for _, b in texts for i in range(0, len(b), 4)), "compressed raw text changes addresses"
+        if [(v, len(b)) for v, b in texts] != [(v, len(b)) for v, f, b, _ in segs if f & 1]:
+            raise ValueError("raw/normalized text address ranges differ")
+        if not all(struct.unpack_from("<I", b, i)[0] & 3 == 3
+                   for _, b in texts for i in range(0, len(b), 4)):
+            raise ValueError("compressed raw text changes addresses")
         # AUIPC pairs become JAL/NOP or LUI/ADDI without moving symbols.
         with tempfile.TemporaryDirectory(dir=ROOT / "target") as td:
             normalized = Path(td) / "replay.elf"
             subprocess.run([str(ROOT / "target/release/normalize"), str(args.raw), str(normalized)], check=True)
-            assert normalized.read_bytes() == image, "normalizer replay mismatch"
+            if normalized.read_bytes() != image:
+                raise ValueError("normalizer replay mismatch")
         funcs = symbols(args.raw)
     args.out.mkdir(parents=True, exist_ok=True)
     seed_path = args.seeds or args.out / "seeds.json"
@@ -119,16 +123,21 @@ def main():
             s = bytearray(secrets.token_bytes(32)); s[0] = s[0] & 252 | i
             seeds[f"fresh-bits-{i}"] = s.hex()
         seed_path.write_text(json.dumps(seeds, indent=2)+"\n")
+    if not isinstance(seeds, dict) or not seeds:
+        raise ValueError("empty or malformed seed corpus")
     rows = []
     for name, value in seeds.items():
         seed = bytes.fromhex(value)
+        if len(seed) != 32:
+            raise ValueError(f"seed {name} must have exactly32 bytes")
         vm = ProfileVM(segs, entry, funcs)
         got = vm.run(seed)
         target = expected(seed, args.guest)
         cmd = [str(ROOT / "target/release/rvrun"), str(args.elf.resolve()), value, "--cycles", "1048576"]
         r = subprocess.run(cmd, text=True, capture_output=True, check=True)
         native_count = int(r.stderr.rsplit("cycles: ", 1)[1])
-        assert native_count == vm.cycles and r.stdout.strip() == got.hex() == target.hex()
+        if native_count != vm.cycles or not (r.stdout.strip() == got.hex() == target.hex()):
+            raise RuntimeError(f"output/count mismatch for {name}: native={r.stdout.strip()} independent={got.hex()} expected={target.hex()}; retired={native_count}/{vm.cycles}")
         row = dict(name=name, seed_hex=value, input_sha256=sha(seed), output_hex=got.hex(),
                    expected_hex=target.hex(), retired=vm.cycles, requested=1048576,
                    strict4096=vm.cycles <= 4096, native_command=cmd,
@@ -136,9 +145,21 @@ def main():
                    function_retired=dict(vm.functions), function_entry_segments=dict(vm.calls),
                    opcode_funct3=dict(vm.ops))
         if args.qemu:
-            output, calls = execute(args.elf, seed, args.out / f"qemu-{name}.jsonl")
-            assert output == got
-            row.update(qemu_output_hex=output.hex(), qemu_ecalls=calls)
+            # The frozen adapter has essential RSP actions inside asserts.
+            # Run that unchanged adapter in its own unoptimized interpreter,
+            # even if this measurement runner was launched with python -O.
+            env = os.environ.copy()
+            env.pop("PYTHONOPTIMIZE", None)
+            command = [sys.executable, str(REF / "qemu_abi.py"), str(args.elf.resolve()),
+                       value, str((args.out / f"qemu-{name}.jsonl").resolve())]
+            qemu = subprocess.run(command, env=env, cwd=ROOT, text=True,
+                                  capture_output=True, timeout=120, check=True)
+            data = json.loads(qemu.stdout)
+            output, calls = bytes.fromhex(data["output_hex"]), data["ecalls"]
+            if output != got:
+                raise RuntimeError(f"QEMU output mismatch for {name}")
+            row.update(qemu_output_hex=output.hex(), qemu_ecalls=calls,
+                       qemu_adapter_command=command, qemu_adapter_optimized=False)
         rows.append(row)
     sources = [p.resolve() for p in args.source] if args.source else [ROOT / "guests/src/sha256-merkle-path/main.rs", ROOT / "guests/src/common/mod.rs"] + list((ROOT / "guests/src/sha256-merkle-path").glob("*.rs"))
     report = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),

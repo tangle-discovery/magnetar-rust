@@ -1,6 +1,7 @@
 [
   {
-    "case": "correct output rejected for wrong workload",
+    "case": "wrong-workload",
+    "optimized_python": false,
     "command": [
       "python3",
       "benches/merkle-e/measure.py",
@@ -9,14 +10,15 @@
       "--seeds",
       "benches/merkle-e/baseline/run/seeds.json",
       "--out",
-      "benches/merkle-e/ruler-negative"
+      "benches/merkle-e/ruler-check"
     ],
     "exit": 1,
     "stdout": "",
-    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 157, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 131, in main\n    assert native_count == vm.cycles and r.stdout.strip() == got.hex() == target.hex()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 163, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 136, in main\n    raise RuntimeError(f\"output/count mismatch for {name}: native={r.stdout.strip()} independent={got.hex()} expected={target.hex()}; retired={native_count}/{vm.cycles}\")\nRuntimeError: output/count mismatch for zero: native=0000000000000000 independent=0000000000000000 expected=76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338; retired=108/108\n"
   },
   {
-    "case": "empty corpus cannot report PASS",
+    "case": "empty-corpus",
+    "optimized_python": false,
     "command": [
       "python3",
       "benches/merkle-e/measure.py",
@@ -25,10 +27,46 @@
       "--seeds",
       "benches/merkle-e/empty-seeds.json",
       "--out",
-      "benches/merkle-e/ruler-empty"
+      "benches/merkle-e/ruler-check"
     ],
     "exit": 1,
     "stdout": "",
-    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 157, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 153, in main\n    print(f\"MERKLE_OUTPUTS_PASS rows={len(rows)} retired={min(r['retired'] for r in rows)}..{max(r['retired'] for r in rows)} strict4096={all(r['strict4096'] for r in rows)}\")\n                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: min() iterable argument is empty\n"
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 163, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 123, in main\n    raise ValueError(\"empty or malformed seed corpus\")\nValueError: empty or malformed seed corpus\n"
+  },
+  {
+    "case": "wrong-workload",
+    "optimized_python": true,
+    "command": [
+      "python3",
+      "-O",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/fibonacci.elf",
+      "--seeds",
+      "benches/merkle-e/baseline/run/seeds.json",
+      "--out",
+      "benches/merkle-e/ruler-check"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 163, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 136, in main\n    raise RuntimeError(f\"output/count mismatch for {name}: native={r.stdout.strip()} independent={got.hex()} expected={target.hex()}; retired={native_count}/{vm.cycles}\")\nRuntimeError: output/count mismatch for zero: native=0000000000000000 independent=0000000000000000 expected=76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338; retired=108/108\n"
+  },
+  {
+    "case": "empty-corpus",
+    "optimized_python": true,
+    "command": [
+      "python3",
+      "-O",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/sha256-merkle-path.elf",
+      "--seeds",
+      "benches/merkle-e/empty-seeds.json",
+      "--out",
+      "benches/merkle-e/ruler-check"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 163, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 123, in main\n    raise ValueError(\"empty or malformed seed corpus\")\nValueError: empty or malformed seed corpus\n"
   }
 ]

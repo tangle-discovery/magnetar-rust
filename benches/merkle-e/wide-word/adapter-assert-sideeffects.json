@@ -1,0 +1,19 @@
+{
+  "source": "artifacts/reference-rv64i/qemu_abi.py",
+  "sha256": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+  "essential_rsp_actions_inside_asserts": [
+    {
+      "line": 105,
+      "assert": "assert self.cmd(f'P{n:x}=' + struct.pack('<Q', value).hex()) == 'OK'"
+    },
+    {
+      "line": 167,
+      "assert": "assert r.cmd('G' + struct.pack('<33Q', *initial).hex()) == 'OK'"
+    },
+    {
+      "line": 170,
+      "assert": "assert r.cmd(f'Z1,{pc:x},4') == 'OK'"
+    }
+  ],
+  "observation": "Direct import under python-O timed out because assertion expressions, including G register setup and Z1 breakpoints, were removed. Frozen adapter left unchanged; measurement now launches it in a separate interpreter with no -O and removes PYTHONOPTIMIZE from that subprocess environment."
+}

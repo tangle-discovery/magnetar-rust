@@ -22,12 +22,14 @@ def main():
     folder = args.dir.resolve()
     public = json.loads((folder / "public.json").read_text())
     seed = (folder / "input.bin").read_bytes()
-    assert public["input"] == seed.hex()
+    if public["input"] != seed.hex():
+        raise ValueError("public input differs from seed")
     h = hashlib.sha256(seed).digest()
     for i in range(2):
         s = hashlib.sha256(seed + bytes([i])).digest()
         h = hashlib.sha256(s+h if seed[0] >> i & 1 else h+s).digest()
-    assert public["output"] == h.hex()
+    if public["output"] != h.hex():
+        raise ValueError("public output differs from independent hashlib construction")
     rows = []
     with tempfile.TemporaryDirectory(dir=ROOT / "target") as tmp:
         tmp = Path(tmp)
@@ -65,7 +67,8 @@ def main():
                   proof_sha256=hashlib.sha256(original).hexdigest(), rows=rows,
                   scope="Native proof controls at explicitly requested cycles; no strict4096 fit claim")
     (folder / "controls.json").write_text(json.dumps(report, indent=2)+"\n")
-    assert all(r["pass_"] for r in rows), rows
+    if not all(r["pass_"] for r in rows):
+        raise RuntimeError(json.dumps(rows))
     print(f"NATIVE_MERKLE_CONTROLS_PASS rows={len(rows)} cycles={args.cycles} proof_bytes={len(original)}")
 
 
