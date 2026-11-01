@@ -845,7 +845,11 @@ fn full_controls(args: &[String]) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     if args.get(1).map(String::as_str) == Some("--ecout-repair") {
-        ecout_repair_gate(&args[2]);
+        ecout_repair_gate(&args[2], false);
+        return;
+    }
+    if args.get(1).map(String::as_str) == Some("--ecout-repair-exhaustive") {
+        ecout_repair_gate(&args[2], true);
         return;
     }
     assert_eq!(
@@ -1046,7 +1050,7 @@ fn main() {
 /// Native integration of the new CPU relation and fixed read into ONE early G.
 /// It uses existing register/VS/Mosaic/ring/PCS implementations unchanged.
 /// Root still owns the production C3 section and explicit-index PCS hook.
-fn ecout_repair_gate(elf_path: &str) {
+fn ecout_repair_gate(elf_path: &str, exhaustive: bool) {
     use mprove::memwire256 as mw;
     let seed = core::array::from_fn(|i| i as u8);
     let program = mvm::elf::load(&fs::read(elf_path).unwrap()).unwrap();
@@ -1326,6 +1330,51 @@ fn ecout_repair_gate(elf_path: &str) {
         absorb(&mut t, &c);
         assert!(mpcs::mosaic::verify_batch(&mut t, &ml, &c, &batch.round_msgs, batch.v_G).is_err());
         rejections += 1;
+    }
+    if exhaustive {
+        // Each verifier-produced occurrence is a mandatory common-G endpoint.
+        // Reuse the genuine proof; every altered claim inventory must reject.
+        for leaf in 0..67 {
+            for mutation in 0..3 {
+                let mut bad = claims.clone();
+                match mutation {
+                    0 => {
+                        bad.remove(offset + leaf);
+                    }
+                    1 => bad[offset + leaf].2 = bad[offset + leaf].2.add(F256::ONE),
+                    _ => {
+                        let last = bad[offset + leaf].1.len() - 1;
+                        bad[offset + leaf].1[last] = bad[offset + leaf].1[last].add(F256::ONE);
+                    }
+                }
+                let mut t = prefix();
+                ecout_third_read::verify(&mut t, &cm_g, &l, &ml, &codes, &decoded).unwrap();
+                t.challenge_field256(dom::MOSAIC);
+                absorb(&mut t, &bad);
+                assert!(
+                    mpcs::mosaic::verify_batch(&mut t, &ml, &bad, &batch.round_msgs, batch.v_G)
+                        .is_err(),
+                    "accepted altered ECOUT occurrence {leaf}/{mutation}"
+                );
+            }
+        }
+        // A prover supplied EC_A1 value on a non-output row must still equal
+        // the register's pre-state. Test the reduction's rejection directly;
+        // no altered witness is ever accepted as a complete proof.
+        let off_write = records.iter().position(|row| row.ecall_kind != 3).unwrap();
+        let mut rows: Vec<Vec<u8>> = (0..sys.w_rows.rows())
+            .map(|u| {
+                (0..sys.w_rows.w_vars())
+                    .map(|c| sys.w_rows.bit(u, c))
+                    .collect()
+            })
+            .collect();
+        rows[off_write][cols.a(marith::visa::alu_bits::EC_A1, 63) as usize] ^= 1;
+        let bad_w = mspartan::WitnessBits::from_bits(&rows, sys.w_rows.w_vars());
+        let (forged, _) =
+            ecout_third_read::prove(&mut prefix(), &cm_g, &l, &bad_w, &aux, &ml, &codes).unwrap();
+        assert!(ecout_third_read::verify(&mut prefix(), &cm_g, &l, &ml, &codes, &forged).is_err());
+        println!("ECOUT_ALL_LEAVES_PASS missing=67 different_point=67 forged_value=67 offwrite_cpu_substitution=1 accepted_false_proofs=0");
     }
     let retired = records.iter().find(|r| r.halted).unwrap().retired;
     let plain = mvm::interp::run(&program, seed, 256).unwrap();
