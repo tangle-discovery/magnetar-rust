@@ -1,0 +1,34 @@
+{
+  "receipt": "spawn_worker#17",
+  "tool": "spawn_worker",
+  "ok": true,
+  "eventSeq": 78,
+  "elapsedMs": 106096,
+  "source": "Delivered Runtime tool-outcome user event; core admission fields retained here. Full resource receipts remain in Runtime event.",
+  "value": {
+    "workerId": "magnetar-rust-sandbox-20261101d:s0:s6",
+    "assignmentId": "ordinal:3",
+    "identity": {
+      "profileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+      "taskDigest": "sha256:4d53d5c4770fb8d09fd7dc449fea0329ad59595d5387c29f3eb7f4fbe42c20a5"
+    },
+    "continuity": "resume",
+    "resume": {
+      "ofWorker": "magnetar-rust-sandbox-20261101d:s0:s4",
+      "sequence": 3
+    },
+    "successorOf": "magnetar-rust-sandbox-20261101d:s0:s4",
+    "status": "acquiring",
+    "live": 2,
+    "queued": 0,
+    "freeSlots": 6
+  },
+  "scope": "Next actual exact-input virtual consumers after checked RamWv/StateIn/StateOut partial; no cold duplicate, no full-coverage or rate claim.",
+  "native_materialization": "UNKNOWN until successor binding/physical Sandbox receipt",
+  "profile": "Unchanged authored codex/openai/gpt-6.1-sol/xhigh/subscription profile from saved admission args",
+  "pcs_worker_live": "magnetar-rust-sandbox-20261101d:s0:s5",
+  "knowledge_publication": "knowledge_record#16 remains pending; follow-up 5-page proposal saved locally and not duplicated",
+  "tool_availability": "Runtime coordination tools absent from ALL_TOOLS during this receipt-consumption turn; used delivered event and Git fallback, no unavailable function call attempted.",
+  "monitoring": "Root alone monitors; manager awaits settlements and remains open.",
+  "full_established_security_bits": 0
+}
