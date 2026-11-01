@@ -1,0 +1,255 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s8",
+  "status": "done",
+  "assignmentId": "ordinal:5",
+  "identity": {
+    "profileDigest": "sha256:d6b452d64154617594a754c8dbbc2e7ee328934b7873efbcdb74eeae4539d71c",
+    "taskDigest": "sha256:7b099f55825dfd3d02bdb40645d83e32d81e81159b8f7d6bd2d715d45ffff539"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:d6b452d64154617594a754c8dbbc2e7ee328934b7873efbcdb74eeae4539d71c",
+    "effectiveProfileDigest": "sha256:50c658cb602d720ae83f4aaf61f638598ef15e432e3763d3bdfbd888157975de",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-7eb28a7d190b"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s8:attempt:3f4ecb81-f47f-48ba-8b57-fcf62e71e63e",
+      "materializationReceiptDigest": "sha256:fd61fdf30689d8693a2f3aab10defc3245767ee288331e2e7067de85857f9b03",
+      "bindingDigest": "sha256:ec58d9f3dbd3a94e9e55566fba67820f43a6e5f9bb70ff82cdb43a893b9ab20f",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s8:attempt:dd04b9af-88e6-4ede-b6fc-c5821ee5887b",
+      "materializationReceiptDigest": "sha256:fd61fdf30689d8693a2f3aab10defc3245767ee288331e2e7067de85857f9b03",
+      "bindingDigest": "sha256:0fba8cb0d8c671ab87c20a732eea3411690c7a39fc2ab55e183ca111882c396e",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s8:attempt:5554e3f1-54ef-4d40-aee6-9bab0b499735",
+      "materializationReceiptDigest": "sha256:fd61fdf30689d8693a2f3aab10defc3245767ee288331e2e7067de85857f9b03",
+      "bindingDigest": "sha256:f9df012ab6f0ed46c8675926fd5b208a1552838e31f1fcfbc684c45b6468518d",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793541897233,
+  "outRef": "sha256:dfd5a1d4f5facd5753b7f9894c43c3483338a4bcde1ab25a28596c3dc5dd8993",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "partial checked diagnostic improvement; strict4096 requirement remains unmet",
+    "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/representation/final-checkpoint.md",
+    "work_page": "pages/magnetar-rust-sandbox/work/verify-growth/merkle-d.md",
+    "latest_frontier_page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/superopt/frontier-checkpoint.md",
+    "summary_page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/representation/final-summary.json.md",
+    "source_commit": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+    "best_guest_commit": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7eb28a7d190b",
+    "best_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+    "incumbent_elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+    "incumbent_preserved": true,
+    "retired_min": 17376,
+    "retired_max": 17378,
+    "retired_gain": 902,
+    "strict4096fit": false,
+    "strict4096_deficit_min": 13280,
+    "strict4096_deficit_max": 13282,
+    "universal_feasibility": "UNKNOWN; no rigorous universal lower bound and no CHECK-DISPUTE",
+    "literal_status": "Merkle retired=18278-18280; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+    "changes": "Rotated partial-repeat big-sigma representation saves848 instructions; common runtime seed round8 state DAG saves54. Full arbitrary runtime input and commission formula,32-byte output, strict RV64I and4096 ceiling includingecalls preserved.",
+    "validation": {
+      "independent_outputs": "QEMU/native/corrected Python/hashlib same10 seeds for incumbent and candidate including all4 direction values; candidate278 boundary seeds; canonical FIPS34/34",
+      "controls": "native honest accepts; changed proof/output/key/request reject; strict4096 proving rejects without writing proof",
+      "framework": "offline locked release build PASS; selfcheck14/14 PASS after unsetting missing sccache wrapper; current-binding PASS",
+      "kernel_scope": "all2^32 sigma identity via linear basis and SMT; four direction-cell control/address audit leaves254 input bits unknown, conditional on transfer semantics; full guest output validation finite",
+      "source_ownership": "owned Merkle artifacts only; shared SHA, NI,prover,PCS,codecs unchanged; no integration or root-independent reproduction of new candidate claimed"
+    },
+    "matched_native_metrics": {
+      "trace_T": 32768,
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "before": {
+        "retired": 18278,
+        "active_micro_rows": 18289,
+        "halted_rows": 14479,
+        "proof_bytes": 1071520,
+        "vk_bytes": 155,
+        "prove_wall_s": 37.52311274036765,
+        "prove_cpu_s": 151.249516,
+        "prove_peak_rss_kib": 1768796,
+        "verify_median3_wall_s": 0.07168461382389069,
+        "verify_median3_cpu_s": 0.071594,
+        "verify_median3_peak_rss_kib": 23184
+      },
+      "after": {
+        "retired": 17376,
+        "active_micro_rows": 17387,
+        "halted_rows": 15381,
+        "proof_bytes": 1071520,
+        "vk_bytes": 155,
+        "prove_wall_s": 39.32315822690725,
+        "prove_cpu_s": 152.467222,
+        "prove_peak_rss_kib": 1769284,
+        "verify_median3_wall_s": 0.051100753247737885,
+        "verify_median3_cpu_s": 0.05121,
+        "verify_median3_peak_rss_kib": 23184
+      },
+      "scope": "one verification warmup plus3 trials per arm; raw local metrics, no timing speedup/hardware normalization; historical898848B source arm excluded"
+    },
+    "finite_frontier": {
+      "instances_per_sigma": 2995092195,
+      "cells_per_sigma": 1039,
+      "hits": 0,
+      "scope": "registered single-deletion/one-prior-node rewiring families with all legal shifts and at most one remaining shift-opcode variation; overlapping instances, not unique programs; does not cover arbitrary six-op programs",
+      "broad_smt": "UNKNOWN timeout, no proposed kernel or UNSAT verdict",
+      "route_discriminator": "Actual421 calls per sigma; hypothetical one-instruction savings each still16534–16536. Shift/bitwise-excluded delivered-trace arithmetic leaves4935–4937 other instructions. Diagnostic only, not runnable optimization or lower bound."
+    },
+    "rerun_command": [
+      "bash",
+      "artifacts/verify-growth-d/merkle/representation/rerun.sh",
+      "artifacts/verify-growth-d/merkle/representation/NEW_RESULT"
+    ],
+    "identity": {
+      "actor": "magnetar-rust-sandbox-20261101d:s3:s8",
+      "configured_sandbox_branch": "sandbox-7eb28a7d190b",
+      "provider_session": "01a19704-fb19-71c0-b056-3668c4cd5b20",
+      "effective_materialization": "UNKNOWN; requested exact Codex gpt-6.1-sol/xhigh/subscription, no descendants",
+      "native_cpu_report": "Intel i7-8700; cpu quota8; memory quota16GiB"
+    },
+    "knowledge": {
+      "published": "representation best source/evidence; frontier-summary and compact opcode certificates; records#7,#8,#10,#11 confirmed successful; work page previously updated safely",
+      "failed": "knowledge_record#6 local-linear registration/code failed after900s lock wait; source/evidence preserved in restricted Git; no pending-call retry made",
+      "next": "repair the failed small local-linear code publication and update work page with delivered digest; no further source experiments before requested deadline submission"
+    },
+    "assessment": "Best available partial result submitted at explicit deadline request; not a strict4096 success or full scientific completion."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s8",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793534978186,
+    "lastActivityAt": 1793541888845,
+    "idleMs": 51742,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 3,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793541514094,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793541720987,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793541721277,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793541721294,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793541744062,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793541795766,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793541839720,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793541839721,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793541839721,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793541864399,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793541865853,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793541882220,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

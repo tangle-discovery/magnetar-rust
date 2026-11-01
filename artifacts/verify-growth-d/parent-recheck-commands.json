@@ -1,5 +1,5 @@
 {
-  "scope": "Run from the current restricted repository checkout after fetching the pinned d refs. Each --out directory must be new. These reproduce parent finite count/output checks, not proof verification or security claims.",
+  "scope": "Run from repo after fetching pinned d refs, using a new --out directory. Count checks reproduce finite guest output/retirement; explicit proof checks separately reproduce native honest/rejection behavior. Child timing remains on child hardware; no universal equivalence or security claim.",
   "working_directory": "repo",
   "checks": [
     {
@@ -52,16 +52,48 @@
         "artifacts/verify-growth-d/ladder-parent/recheck-complete"
       ],
       "expect": "PARENT_COMPLETE_LADDER_CHECK_PASS honest=5 rejection=20 childLogs=105 missingLog=REJECT growth=1.697304605 proofRatiosUnder2 VK155"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/merkle-parent/check.py",
+        "--candidate-ref",
+        "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+        "--candidate-path",
+        "artifacts/verify-growth-d/merkle/representation/round8-shared.elf",
+        "--candidate-min",
+        "17376",
+        "--candidate-max",
+        "17378",
+        "--candidate-sha256",
+        "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+        "--direction-boundaries",
+        "--out",
+        "artifacts/verify-growth-d/merkle-parent/recheck-representation"
+      ],
+      "expect": "PARENT_MERKLE_CHECK_PASS seeds=10 arms=2 incumbent32651-32653 candidate17376-17378 strict4096rejects both"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/merkle-parent/check-representation-proof.py",
+        "--out",
+        "artifacts/verify-growth-d/merkle-parent/recheck-representation-proof"
+      ],
+      "expect": "PARENT_MERKLE_PROOF_CHECK_PASS honest=2 rejection=8 proofBytes1071520Both VK155 protocolTerminalV4"
     }
   ],
-  "publication_recovery": {
-    "main_page_read_receipt": "knowledge_read#24",
-    "expected_digest": "sha256:b821d8db95aa62ceb3eb5d62a87f0f05daaf9deeae36641d2708980c113a02a3",
-    "failed_writes": [
-      "knowledge_record#20",
-      "knowledge_record#21"
-    ],
-    "confirmed_merkle_pages": "knowledge_record#23 succeeded",
-    "intent": "CAS rewrite the current summary and retry only pages whose transactions failed; do not repeat pending calls."
+  "historical_publication_recovery": {
+    "scope": "Historical prior recovery. Superseded by acknowledged complete publication; root now prohibits publication retries.",
+    "record": {
+      "main_page_read_receipt": "knowledge_read#24",
+      "expected_digest": "sha256:b821d8db95aa62ceb3eb5d62a87f0f05daaf9deeae36641d2708980c113a02a3",
+      "failed_writes": [
+        "knowledge_record#20",
+        "knowledge_record#21"
+      ],
+      "confirmed_merkle_pages": "knowledge_record#23 succeeded",
+      "intent": "CAS rewrite the current summary and retry only pages whose transactions failed; do not repeat pending calls."
+    }
   }
 }

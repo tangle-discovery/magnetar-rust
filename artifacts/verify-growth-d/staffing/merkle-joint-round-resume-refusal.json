@@ -1,0 +1,7 @@
+{
+  "error": "resume-no-prior",
+  "reason": "Node 'verify-growth-merkle-joint-round-d' has no settled prior worker in this process to resume — resume continues a FINISHED session. Spawn the node fresh first (omit continuity or pass 'fresh').",
+  "hint": "Node 'verify-growth-merkle-joint-round-d' has no settled prior worker in this process to resume — resume continues a FINISHED session. Spawn the node fresh first (omit continuity or pass 'fresh').",
+  "live": 2,
+  "freeSlots": 6
+}

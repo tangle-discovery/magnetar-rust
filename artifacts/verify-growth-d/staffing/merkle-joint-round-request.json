@@ -1,0 +1,196 @@
+{
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101d:s3:s8",
+  "label": "Merkle production patch and joint-round dataflow continuation",
+  "profile": {
+    "name": "verify-growth-merkle-d",
+    "description": "Continue the retained Merkle lineage: production guest integration patch and joint round/state/message dataflow optimization under strict4096 RV64I.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth merkle-d worker: Own faithful strictRV64I SHA256-Merkle-path guest fitting the full fixed workload within4096retired instructions.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        },
+        {
+          "path": "inputs/merkle-representation-settlement.json",
+          "resource": {
+            "kind": "inline",
+            "name": "merkle-representation-settlement.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/staffing/merkle-s8-settlement.json"
+          }
+        },
+        {
+          "path": "inputs/merkle-parent-representation-check.json",
+          "resource": {
+            "kind": "inline",
+            "name": "merkle-parent-representation-check.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-checked/receipt.json"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Resume your exact retained s3:s8 Merkle context, same role and canonical skills, after checked partial settlement; no cold replacement or publication-only work. Parent independently reproduced your ELF cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6 at17376-17378 on10 inputs/all4 directions, full frozen commission output and strict4096 rejection. Preserve best guest83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b and full evidence519871fe83659ba198a1dfe9ce87cd5b2d213585 under ref sandbox-7eb28a7d190b. Source+code work first: prepare an integration-ready change to the owned production Merkle guest/builder source using this best representation, with reproducible Rust1.90 byte binding or explicit compiler difference; preserve the incumbent artifacts. Do not merge root or shared SHA/proof files. If production build requires a shared seam, identify exact ownership and continue in isolated owned guest files meanwhile.\nThen pursue a NEW joint round/state/message dataflow route, using the delivered trace cost as discriminator: update sigma/Ch/Maj/modular-sum state representations or cross-round scheduling together and score register/memory/conversion costs on the whole guest. Do not repeat the covered single-deletion/one-node sigma search, broad timeout, packed/shared-schedule losses, or mistake their finite no-hit outcomes for a lower bound. A kernel-only one-instruction saving per sigma would still leave16534-16536; this is diagnostic only. Scope a new candidate family with calibration and corrupted-candidate rejection before long search, and produce actual guest code and measured ELFs. Prioritize an improvement over17376, not documentation.\nFull runtime commission workload remains exact: h=SHA256(seed); for i=0,1 s=SHA256(seed||byte(i)), then hash ordered pair by bit i of little-endian a; emit32 bytes. Strict RV64I only, <=4096 retired including ecalls. Do not relax cycles/floor, bypass ISA, replace output, precompute runtime seed/output or compare halted padding as true execution. Hypothesis optimization feasible; rival fixed ceiling incompatible; universal feasibility UNKNOWN without rigorous universal lower bound. Only a rigorous impossibility justifies exact-format committed CHECK-DISPUTE+reproducer, and keep working.\nRoot has moved PCS to terminal-v5 joint source c040dc1 integrated6a125d0c, bench support62beb812. This does not change guest retired counts; retain all historical terminal-v4 matched1071520B proof pair as that arm only. Any new native proof-byte claim needs fresh source/prover/verifier/ELF/seed/params binding and matched before/after, no v4/v5 ratios. Root owns NI/PCS/codecs and prover profiles; never touch those. Sole Merkle owner; coordinate any shared SHA helper seam first.\nValidation: inspect argv/options, offline locked release build, selfcheck/current-binding, canonical FIPS, independent QEMU/native/Python/hashlib fresh+boundary seeds including all4 direction bits. For improvements include honest plus changed proof/output/key/request rejections with program absent; strict4096 reject/no proof until actual fit. Report T,retired,active_micro_rows,halted rows,proof/VK bytes; warmup+median3 verifier wall/CPU, actual RSS and hardware/quota, no normalization or timing-speedup claim. A larger-budget correct output stays diagnostic.\nDeliver durable partial code/evidence pages under pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/joint-round/ and source as single-fence <file>.md; work page pages/magnetar-rust-sandbox/work/verify-growth/merkle-d.md safely CAS update only if read completes. Literal example: Merkle retired=17376-17378; strict4096fit=FAIL; universal_feasibility=UNKNOWN. Canonical skills/full mounted commission,previous,claims,plan apply at every depth; exact Codex gpt-6.1-sol/xhigh/subscription. Root alone monitors; record own new Sandbox/native identity and distinguish Runtime resume from physical continuity. No descendants/polling. No publication retries per root: failed/pending calls stay recorded, never duplicate pending writes or queue source work behind publication. If blocked retain exact command/error and next viable source test. Commit/push checked source steps only configured d restricted ref and exact SHA. At30min record partial source/attempts, then continue next viable route; deadline is check-in, not scientific completion.",
+  "budget": {
+    "deadlineMs": 7200000,
+    "maxIterations": 150,
+    "maxTokens": 3000000
+  }
+}

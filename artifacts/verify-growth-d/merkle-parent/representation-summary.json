@@ -1,0 +1,153 @@
+{
+  "utc": "2026-11-01T12:46:17.877873+00:00",
+  "status": "partial check-in; no scientific completion submitted",
+  "incumbent_status": "Merkle retired=18278-18280; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "candidate_retired_min": 17376,
+  "candidate_retired_max": 17378,
+  "candidate_strict4096fit": false,
+  "candidate_deficit_min": 13280,
+  "candidate_deficit_max": 13282,
+  "retired_gain": 902,
+  "best_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "native_framework_source": "017746a9frozen initial workspace; source framework unchanged through artifact-only commits",
+  "source_commit_before_final": "0bfc7cc07c8ecdbb9e165643024a6650136f112e",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7eb28a7d190b",
+  "validation": {
+    "same_ten_seeds": "QEMU/native/Python/hashlib both fused incumbent and new candidate, all4 direction bits; each strict4096 rejects",
+    "boundary": "278 native/Python/hashlib cases",
+    "FIPS": "34/34 canonical script with private fixture",
+    "control_scope": "four direction cells, other254 input bits unknown, control/address audit conditional on abstract transfer semantics; no all-seed SHA equivalence proof",
+    "sigma_scope": "all2^32 kernel identity by GF(2) linearity/basis, broken canary rejected",
+    "native": "matched T32768 honest accepts; changed proof/output/key/request reject; strict4096 prove rejects without proof",
+    "framework": "offline locked release PASS; selfcheck14/14 PASS after unset RUSTC_WRAPPER; current-binding PASS"
+  },
+  "metrics": {
+    "before": {
+      "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+      "proof_bytes": 1071520,
+      "proof_sha256": "b225e9e65fb48fc679e8f77cb4a6efae63cddcf55a1ad937303701858ac349cf",
+      "vk_bytes": 155,
+      "retired": 18278,
+      "micro_rows": 32768,
+      "active_micro_rows": 18289,
+      "halted_rows": 14479,
+      "halted_fraction": 0.441864013671875,
+      "a_rom": 13,
+      "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "prove_wall_s": 37.52311274036765,
+      "prove_cpu_s": 151.249516,
+      "prove_peak_rss_kib": 1768796,
+      "verify_warmup_count": 1,
+      "verify_trials_count": 3,
+      "verify_median_wall_s": 0.07168461382389069,
+      "verify_median_cpu_s": 0.07159399999999999,
+      "verify_median_peak_rss_kib": 23184
+    },
+    "after": {
+      "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "proof_bytes": 1071520,
+      "proof_sha256": "e9b66b24ce4b0a418efb913dfa82da9a4fb1d120ac7403391ba0939bffebf04a",
+      "vk_bytes": 155,
+      "retired": 17376,
+      "micro_rows": 32768,
+      "active_micro_rows": 17387,
+      "halted_rows": 15381,
+      "halted_fraction": 0.469390869140625,
+      "a_rom": 13,
+      "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "prove_wall_s": 39.32315822690725,
+      "prove_cpu_s": 152.46722200000002,
+      "prove_peak_rss_kib": 1769284,
+      "verify_warmup_count": 1,
+      "verify_trials_count": 3,
+      "verify_median_wall_s": 0.051100753247737885,
+      "verify_median_cpu_s": 0.05120999999999999,
+      "verify_median_peak_rss_kib": 23184
+    }
+  },
+  "timing_scope": "raw local runs, no claimed speedup or hardware normalization; verify warmup+median3. Old898848B source arm excluded. Other local diagnostics may overlap; not an isolated timing benchmark.",
+  "rows": [
+    {
+      "arm": "incumbent-rerun",
+      "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+      "cases": 8,
+      "retired_min": 18278,
+      "retired_max": 18280,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "rotated-check",
+      "elf_sha256": "b0743c20cb808785bc1c1ed21577ca85a27c5d3ee121fa32e5fc29b7dae3f807",
+      "cases": 8,
+      "retired_min": 17430,
+      "retired_max": 17432,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "shared-schedule-check",
+      "elf_sha256": "a4b6da1d94d6692defda6a24273cbcb422af0810320fefd3cf8ae43ce57c5201",
+      "cases": 8,
+      "retired_min": 22875,
+      "retired_max": 22877,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "sparse-schedule-check",
+      "elf_sha256": "98081fdee3e39018ebc94ced4c03aa1f5e9e63adfd01b5903f122a69c8a090e3",
+      "cases": 8,
+      "retired_min": 20240,
+      "retired_max": 20242,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "packed-check2",
+      "elf_sha256": "4873dab884df38ba5b59c0cdf313b4c459b62a2c9c5c7f06889974f7fdab60ed",
+      "cases": 8,
+      "retired_min": 20707,
+      "retired_max": 20709,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "packed5-check",
+      "elf_sha256": "422c2a1252dae3a388e7596186469c1c7333d7b4acf02e1da16fa2b6b616fc45",
+      "cases": 8,
+      "retired_min": 20201,
+      "retired_max": 20203,
+      "qemu_cases": 8,
+      "strict4096fit": false
+    },
+    {
+      "arm": "round8-same-ten",
+      "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "cases": 10,
+      "retired_min": 17376,
+      "retired_max": 17378,
+      "qemu_cases": 10,
+      "strict4096fit": false
+    }
+  ],
+  "source_hashes": {
+    "generate-rotated.py": "940f0527d659d1f45f8f064a33465f4b4b3a0d96ccc9d75aa0a53bc824147821",
+    "generate-round8-shared.py": "73643e9de1335e3c4807b70831a1a3f8f1cae790721780440c0aab75a55e184d",
+    "round8-shared/main.rs": "3323201fcc745663a24bd33ad598eb82970dddf673d73593bea3091a838d6a62",
+    "round8-shared/words.rs": "de611d0256f4456cda6d88cee23d446217e4be72fd098e1e9ca93dc7fa2c8e82",
+    "round8-shared/pair.S": "1860ec096c09c0d2657161143657042e3d79920b5f47811daf8a1792846dea59",
+    "round8-shared.elf": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+    "measure.py": "d14b61301c52e89b7e5bea0d6ad022a03ba1b27acaee1211ce9f95af90b043f2",
+    "control-taint.py": "52e4bfce9b90678b05cf4dd5462087697d0a469455dbcb0cb2b9d276342965f0",
+    "fips-candidate.py": "1fe9ccab9596ac141c07fe7f57be155e77f551c6f863f428b9408e8ba4459695",
+    "proof-pair.py": "fa6af22eacafc5e75bba618a8facb1950bdca1f79acafb4f55415341661b07a7",
+    "rerun.sh": "82ac5fb48d56df89a72723955989b1409fb399e092ae8c82c57cc44519c7757a"
+  },
+  "blockers": {
+    "work_page": "awaiting deferred knowledge_read#1 pageDigest before safe update",
+    "publication": "knowledge_record#2,#3,#4 deferred; no reported failure and no retries",
+    "code_or_execution": null
+  },
+  "next_source_route": "seek a new state/message representation or restricted sigma-DAG synthesis; prior packed/shared-DAG losses retained. No universal lower bound and no CHECK-DISPUTE."
+}

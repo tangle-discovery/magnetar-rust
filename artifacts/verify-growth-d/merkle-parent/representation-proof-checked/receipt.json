@@ -1,0 +1,253 @@
+{
+  "child_commit": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+  "child_receipt_sha256": "037631ec71cbb00c95496ba3455ba88d0fa2f20e3853ca07bec2424579920ac5",
+  "proof_source": "f68fb5840eff64e19ea5cfa3f02735be4e66685e",
+  "production_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "verifier_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+  "protocol": "terminal-v4",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope": "Parent fresh 2 honest/8 rejection native calls in program-free cwd plus committed byte/metric checks. No new kernel read-denial, independent ISA, parent timing or universal equivalence claim. Child timings are raw local diagnostics and not a speedup claim. Full-system established bits remain zero.",
+  "rows": [
+    {
+      "arm": "before",
+      "trace": {
+        "retired": 18278,
+        "micro_rows": 32768,
+        "active_micro_rows": 18289,
+        "halted_rows": 14479,
+        "halted_fraction": 0.441864013671875,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+      "proof_sha256": "b225e9e65fb48fc679e8f77cb4a6efae63cddcf55a1ad937303701858ac349cf",
+      "vk_sha256": "cd893891bed75811f06b7504a62b8f8d209951bc39ae1aaf0b19a630bfe34fd7",
+      "public_sha256": "b1971602f82c5aa6be96f8fa0275850ab341b2f8014cc5eb533cf16cd261df52",
+      "child_verify_medians": {
+        "wall_s": 0.07168461382389069,
+        "cpu_s": 0.07159399999999999,
+        "peak_rss_kib": 23184
+      },
+      "child_prove": {
+        "wall_s": 37.52311274036765,
+        "user_s": 146.14638,
+        "system_s": 5.103136,
+        "peak_rss_kib": 1768796
+      }
+    },
+    {
+      "arm": "after",
+      "trace": {
+        "retired": 17376,
+        "micro_rows": 32768,
+        "active_micro_rows": 17387,
+        "halted_rows": 15381,
+        "halted_fraction": 0.469390869140625,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "proof_sha256": "e9b66b24ce4b0a418efb913dfa82da9a4fb1d120ac7403391ba0939bffebf04a",
+      "vk_sha256": "c4d52807be0d42f75ad4afd543c0fa5e85df09bc814993a0fbe44c25031da195",
+      "public_sha256": "439b123a1bce314f82165f1358097640c33383bc555bc358c52aafb67244e319",
+      "child_verify_medians": {
+        "wall_s": 0.051100753247737885,
+        "cpu_s": 0.05120999999999999,
+        "peak_rss_kib": 23184
+      },
+      "child_prove": {
+        "wall_s": 39.32315822690725,
+        "user_s": 147.513797,
+        "system_s": 4.953425,
+        "peak_rss_kib": 1769284
+      }
+    }
+  ],
+  "calls": [
+    {
+      "arm": "before",
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 41.08 ms ACCEPT\n"
+    },
+    {
+      "arm": "before",
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/changed.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 25.96 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "arm": "before",
+      "label": "modified-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/changed.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 17.22 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "arm": "before",
+      "label": "different-key",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/other.vk",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "arm": "before",
+      "label": "different-request",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 2.61 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 65536\n"
+    },
+    {
+      "arm": "after",
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 40.68 ms ACCEPT\n"
+    },
+    {
+      "arm": "after",
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/changed.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 44.12 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "arm": "after",
+      "label": "modified-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/changed.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 7.03 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "arm": "after",
+      "label": "different-key",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/other.vk",
+        "--cycles",
+        "32768",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "arm": "after",
+      "label": "different-request",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/vk.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/representation-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.32 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 65536\n"
+    }
+  ],
+  "proof_byte_ratio": 1.0
+}

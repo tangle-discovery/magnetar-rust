@@ -1,0 +1,10 @@
+{
+  "error": "invalid-profile",
+  "reason": "resources.skills[0]: environment sandbox-f445521deaac: The sandbox host is restarting its agent; retry shortly.",
+  "issues": [
+    {
+      "path": "resources.skills[0]",
+      "message": "environment sandbox-f445521deaac: The sandbox host is restarting its agent; retry shortly."
+    }
+  ]
+}

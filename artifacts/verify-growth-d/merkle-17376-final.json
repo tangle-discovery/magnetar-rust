@@ -1,0 +1,97 @@
+{
+  "status": "CHECKED_PARTIAL_NOT_STRICT4096",
+  "guest": "sha256-merkle-path",
+  "actor": "magnetar-rust-sandbox-20261101d:s3:s8",
+  "sandbox": "sandbox-7eb28a7d190b",
+  "provider_session": "01a19704-fb19-71c0-b056-3668c4cd5b20",
+  "materialization_receipt": "sha256:fd61fdf30689d8693a2f3aab10defc3245767ee288331e2e7067de85857f9b03",
+  "runtime_model": {
+    "status": "known",
+    "id": "gpt-6.1-sol"
+  },
+  "configured_profile": "Codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "retired_min": 17376,
+  "retired_max": 17378,
+  "retired_gain_over_previous": 902,
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN; no rigorous universal lower bound",
+  "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "guest_source_commit": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "evidence_commit": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7eb28a7d190b",
+  "candidate_path": "artifacts/verify-growth-d/merkle/representation/round8-shared.elf",
+  "parent_counts": "10 finite inputs/all4 direction patterns; larger-budget outputs match frozen commission model; strict4096 rejects",
+  "parent_proof_controls": "2 honest/8 rejection native calls in program-free cwd",
+  "proof_source": "f68fb5840eff64e19ea5cfa3f02735be4e66685e",
+  "protocol": "terminal-v4",
+  "production_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "proof_bytes_before": 1071520,
+  "proof_bytes_after": 1071520,
+  "vk_bytes": 155,
+  "matched_rows": [
+    {
+      "arm": "before",
+      "trace": {
+        "retired": 18278,
+        "micro_rows": 32768,
+        "active_micro_rows": 18289,
+        "halted_rows": 14479,
+        "halted_fraction": 0.441864013671875,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+      "proof_sha256": "b225e9e65fb48fc679e8f77cb4a6efae63cddcf55a1ad937303701858ac349cf",
+      "vk_sha256": "cd893891bed75811f06b7504a62b8f8d209951bc39ae1aaf0b19a630bfe34fd7",
+      "public_sha256": "b1971602f82c5aa6be96f8fa0275850ab341b2f8014cc5eb533cf16cd261df52",
+      "child_verify_medians": {
+        "wall_s": 0.07168461382389069,
+        "cpu_s": 0.07159399999999999,
+        "peak_rss_kib": 23184
+      },
+      "child_prove": {
+        "wall_s": 37.52311274036765,
+        "user_s": 146.14638,
+        "system_s": 5.103136,
+        "peak_rss_kib": 1768796
+      }
+    },
+    {
+      "arm": "after",
+      "trace": {
+        "retired": 17376,
+        "micro_rows": 32768,
+        "active_micro_rows": 17387,
+        "halted_rows": 15381,
+        "halted_fraction": 0.469390869140625,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "proof_sha256": "e9b66b24ce4b0a418efb913dfa82da9a4fb1d120ac7403391ba0939bffebf04a",
+      "vk_sha256": "c4d52807be0d42f75ad4afd543c0fa5e85df09bc814993a0fbe44c25031da195",
+      "public_sha256": "439b123a1bce314f82165f1358097640c33383bc555bc358c52aafb67244e319",
+      "child_verify_medians": {
+        "wall_s": 0.051100753247737885,
+        "cpu_s": 0.05120999999999999,
+        "peak_rss_kib": 23184
+      },
+      "child_prove": {
+        "wall_s": 39.32315822690725,
+        "user_s": 147.513797,
+        "system_s": 4.953425,
+        "peak_rss_kib": 1769284
+      }
+    }
+  ],
+  "timing_scope": "Child one warmup+median3 on Intel i7-8700, quota8 CPU/memory16GiB. Parent audited raw metrics and matched hashes; fresh parent calls untimed. No hardware normalization, isolated timing or speedup claim.",
+  "independent_validation": "Child QEMU/native/Python/hashlib10 including4directions; boundary278; FIPS34; offline locked release/selfcheck14/current-binding. Scope finite. Parent count/proof replay is a separate check.",
+  "next_worker": "magnetar-rust-sandbox-20261101d:s3:s11",
+  "continuation": "resume of s3:s8 sequence4; physical continuity not claimed; new Sandbox UNKNOWN at admission",
+  "next_route": "Owned production guest patch from best17376, then joint round/state/message dataflow. Retain finite sigma no-hit/search timeouts as scoped diagnostics; do not retry publication.",
+  "pending_manager_knowledge": "knowledge_read#27 is pending; no publication writer started while own reader is pending"
+}
