@@ -65,7 +65,7 @@ def main():
         tmp = Path(tmp); data=tmp/'data'; decoder=tmp/'decoder'
         data.mkdir(); decoder.mkdir()
         for name in ['ledger.py','anatomy-a.py']:
-            (decoder/name).write_text(unfence(a.store/PREFIX/'anatomy'/(name+'.md')))
+            (decoder/name).write_text(unfence(a.store/PREFIX/'matched-tape/decoder'/(name+'.md')))
         for name in ['receipt.json','before/public.json','after/public.json']:
             dest=data/name; dest.parent.mkdir(parents=True,exist_ok=True)
             dest.write_text(unfence(a.store/PREFIX/'matched-tape'/(name+'.md')))
