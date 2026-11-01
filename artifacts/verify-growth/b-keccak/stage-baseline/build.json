@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+    "-C",
+    "panic=abort",
+    "-C",
+    "code-model=small",
+    "--target",
+    "riscv64imac-unknown-none-elf",
+    "-C",
+    "link-arg=-Tguests/link.ld",
+    "-C",
+    "link-arg=--build-id=none",
+    "/home/agent/workspace/repo/artifacts/verify-growth/b-keccak/stage-baseline/main.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/verify-growth/b-keccak/stage-baseline/raw.elf"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: 1 warning emitted\n\n"
+}
