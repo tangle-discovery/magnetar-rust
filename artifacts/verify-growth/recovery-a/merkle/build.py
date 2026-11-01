@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -24,7 +25,7 @@ def run(argv):
 run(['rustc','--version','--verbose'])
 run(['rustc','--edition','2021','-O','-C','panic=abort','-C','strip=symbols',HERE/'native-run.rs',
      '--extern','mvm=target/release/libmvm.rlib','-L','dependency=target/release/deps','-o',HERE/'native-run'])
-for name in ['inherited','shared','shared-pair']:
+for name in (sys.argv[1:] or ['inherited','shared','shared-pair']):
     out=HERE/name
     run(['rustc','--edition','2021','-C','opt-level=3',
         '-C','target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb',

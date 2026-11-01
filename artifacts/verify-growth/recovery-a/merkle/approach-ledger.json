@@ -1,0 +1,58 @@
+{
+  "scope": "provisional diagnostic observations; recovery-lead independent acceptance pending",
+  "budget_line": "Merkle budget pass=UNKNOWN; incumbent counted instructions=23415..23417",
+  "routes": {
+    "inherited": {
+      "cases": 15,
+      "min_retired": 23415,
+      "max_retired": 23417,
+      "elf_bytes": 45464,
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+    },
+    "shared": {
+      "cases": 15,
+      "min_retired": 25297,
+      "max_retired": 25299,
+      "elf_bytes": 63512,
+      "elf_sha256": "57207292a89e082e4729c77ad878456920977b0be3ad076d6d92942d58dad3f9"
+    },
+    "shared-pair": {
+      "cases": 15,
+      "min_retired": 25139,
+      "max_retired": 25141,
+      "elf_bytes": 63212,
+      "elf_sha256": "7742b5b1008e4181371135a7b3921f323efac1d19bb8825ad9321802ef89785e"
+    },
+    "specialized": {
+      "cases": 15,
+      "min_retired": 23268,
+      "max_retired": 23270,
+      "elf_bytes": 72092,
+      "elf_sha256": "e5c3ceac90e2a97df5c37ac42cfc041e1ad98cbb0020d98394c08e6684709f46"
+    },
+    "partial-shared": {
+      "cases": 15,
+      "min_retired": 23114,
+      "max_retired": 23116,
+      "elf_bytes": 71476,
+      "elf_sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3"
+    }
+  },
+  "all_security_claims": "OPEN",
+  "root_gates": "official QEMU/FIPS, offline locked release, native scenarios, selfcheck required before integration",
+  "remaining_work": "await independent lead review; bit-parallel route untried, no instruction estimate or impossibility claim",
+  "candidate_matched_savings": [
+    301
+  ],
+  "partial_sharing_savings_over_specialized_control": [
+    154
+  ],
+  "controls": {
+    "native_route_seed_groups": 90,
+    "native_boundary_calls": 360,
+    "invalid_seed_rejections": 8,
+    "python_reference_cases": 45,
+    "fixed_cli_cases": 90,
+    "fixed_cli_rejections": 60
+  }
+}

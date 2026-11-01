@@ -1,0 +1,3573 @@
+{
+  "utc": "2026-11-01T03:37:15.212332+00:00",
+  "argv": [
+    "artifacts/verify-growth/recovery-a/merkle/measure.py",
+    "matrix-partial",
+    "inherited",
+    "specialized",
+    "partial-shared"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "host": "f8eaa8ffe670",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "source_commit": "903601f354a8d3b1d80f4c6d2a849480587f50bd",
+  "status": " M artifacts/verify-growth/recovery-a/merkle/build-receipt.json\n M artifacts/verify-growth/recovery-a/merkle/build.py\n?? artifacts/verify-growth/recovery-a/merkle/build-partial.log\n?? artifacts/verify-growth/recovery-a/merkle/build-shared-receipt.json\n?? artifacts/verify-growth/recovery-a/merkle/gen-partial.py\n?? artifacts/verify-growth/recovery-a/merkle/matrix-partial.log\n?? artifacts/verify-growth/recovery-a/merkle/partial-shared/\n?? artifacts/verify-growth/recovery-a/merkle/specialized/\n",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "hashes": {
+    "artifacts/verify-growth/recovery-a/merkle/measure.py": "750c2fa47b6ac7667e187ed292c9efc3d3674284cdecd7d878014713328b8449",
+    "artifacts/verify-growth/recovery-a/merkle/gen-shared.py": "0d2bab2e5e8dc68cff94cdedc87bcdfa02c6255c8cc597b572142cf1dd7ee6ac",
+    "artifacts/verify-growth/recovery-a/merkle/build.py": "df6f16eae54dae441ec68587c9912800b8647b11884d224deff56954eb816b17",
+    "artifacts/verify-growth/recovery-a/merkle/native-run.rs": "dcf410e7fc3961f23bf5dd0338446777a9f7866e3ba21f104efe78c7eaa09887",
+    "artifacts/verify-growth/recovery-a/merkle/native-run": "a6b5f7a4f8de9a3e553d030321c15581f0f40bf3bdf639c725added0f708faca",
+    "target/release/libmvm.rlib": "7e2b2ed5436e4885e830d66b961ca6b91526befdc0544bd42fd55def18f4c971",
+    "target/release/normalize": "e2a54540912e20fcf644d6b357c2637f2a6237ef2e2b1f05810645d4333846e6",
+    "guests/link.ld": "f577e287c72365cd6347bf35b0bef2333e7feda3b09c7f142368bb624044cae7",
+    "artifacts/verify-growth/recovery-a/merkle/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "artifacts/verify-growth/recovery-a/merkle/seeds.json": "80068cdb97b01f3accab4a3a1fdc7ff214ca3deeb64947ce1157bcd81b6c6066",
+    "artifacts/verify-growth/recovery-a/merkle/identity.json": "4648db6817da9909863b6aef0fa8e0909a89fd649c584d0f07c683d49ac90a75",
+    "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+    "artifacts/verify-growth/recovery-a/merkle/inherited/main.rs": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
+    "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf": "e5c3ceac90e2a97df5c37ac42cfc041e1ad98cbb0020d98394c08e6684709f46",
+    "artifacts/verify-growth/recovery-a/merkle/specialized/main.rs": "2a8bbbd2f682ce99a1cadb26750cf3cb114cfe651acccfcf1ad79d55ff979dbf",
+    "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+    "artifacts/verify-growth/recovery-a/merkle/partial-shared/main.rs": "f6a0b14c1f272579cafc50eb95528df61a833fbb1eed5ff404f5101235fdd97d"
+  },
+  "rows": [
+    {
+      "route": "inherited",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "order": 0,
+      "expected_root": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23417"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23416,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23417,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "order": 3,
+      "expected_root": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23414"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23414,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23415,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "order": 0,
+      "expected_root": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23417"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23416,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23417,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "order": 0,
+      "expected_root": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23417"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23416,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23417,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "order": 1,
+      "expected_root": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "order": 2,
+      "expected_root": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "order": 3,
+      "expected_root": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23414"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23414,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23415,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "order": 0,
+      "expected_root": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23417"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23416,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23417,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "order": 0,
+      "expected_root": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23417"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23417,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23416,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23417,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "order": 1,
+      "expected_root": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "order": 1,
+      "expected_root": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "order": 2,
+      "expected_root": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "order": 2,
+      "expected_root": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23416"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23416,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23416,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23415,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23415,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23416,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "order": 3,
+      "expected_root": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23414"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23414,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23415,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "order": 3,
+      "expected_root": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23415"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23415,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23415,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23414"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23414,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23414,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23415,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "order": 0,
+      "expected_root": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23270"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23269,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23269,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23270,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "order": 3,
+      "expected_root": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23267"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23267,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23267,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23268,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "order": 0,
+      "expected_root": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23270"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23269,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23269,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23270,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "order": 0,
+      "expected_root": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23270"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23269,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23269,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23270,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "order": 1,
+      "expected_root": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "order": 2,
+      "expected_root": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "order": 3,
+      "expected_root": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23267"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23267,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23267,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23268,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "order": 0,
+      "expected_root": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23270"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23269,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23269,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23270,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "order": 0,
+      "expected_root": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23270"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23270,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23270,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23269,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23269,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23270,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "order": 1,
+      "expected_root": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "order": 1,
+      "expected_root": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "order": 2,
+      "expected_root": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "order": 2,
+      "expected_root": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23269"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23269,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23269,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23268,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23268,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23269,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "order": 3,
+      "expected_root": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23267"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23267,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23267,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23268,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "specialized",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "order": 3,
+      "expected_root": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23268"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23268,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23268,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23267"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23267,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23267,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23268,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "order": 0,
+      "expected_root": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23116"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23115,
+            "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23116,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "order": 3,
+      "expected_root": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "23113"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23113,
+            "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23114,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "order": 0,
+      "expected_root": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23116"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23115,
+            "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23116,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "order": 0,
+      "expected_root": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23116"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23115,
+            "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23116,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "order": 1,
+      "expected_root": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "order": 2,
+      "expected_root": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "order": 3,
+      "expected_root": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "23113"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23113,
+            "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23114,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "order": 0,
+      "expected_root": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23116"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23115,
+            "output": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23116,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "order": 0,
+      "expected_root": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23116"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23116,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23116,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23115,\"output\":\"36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23115,
+            "output": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23116,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "order": 1,
+      "expected_root": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "order": 1,
+      "expected_root": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "order": 2,
+      "expected_root": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "order": 2,
+      "expected_root": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23115"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23115,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23115,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23114,\"output\":\"99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23114,
+            "output": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23115,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "order": 3,
+      "expected_root": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "23113"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23113,
+            "output": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23114,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "order": 3,
+      "expected_root": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba",
+      "runs": [
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "1048576"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23114"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":true,\"retired\":23114,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": true,
+            "retired": 23114,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "23113"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":23113,\"output\":\"25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 23113,
+            "output": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba"
+          }
+        },
+        {
+          "argv": [
+            "artifacts/verify-growth/recovery-a/merkle/native-run",
+            "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+            "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+            "4096"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+          "stderr": "",
+          "result": {
+            "halted": false,
+            "retired": 4096,
+            "output": ""
+          }
+        }
+      ],
+      "retired": 23114,
+      "output_pass": true,
+      "boundary_pass": true,
+      "within_4096": false
+    }
+  ],
+  "invalid_seed_rejections": [
+    {
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/native-run",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "",
+        "4096"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "expected ELF, exactly 32 seed bytes as 64 hex digits, and retirement ceiling\n"
+    },
+    {
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/native-run",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "00000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "expected ELF, exactly 32 seed bytes as 64 hex digits, and retirement ceiling\n"
+    },
+    {
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/native-run",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "000000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "expected ELF, exactly 32 seed bytes as 64 hex digits, and retirement ceiling\n"
+    },
+    {
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/native-run",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+        "4096"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "expected ELF, exactly 32 seed bytes as 64 hex digits, and retirement ceiling\n"
+    }
+  ],
+  "scope": "native guest output and retirement diagnostics; no security, proof, official QEMU or budget acceptance inferred",
+  "summary": {
+    "inherited": {
+      "cases": 15,
+      "min_retired": 23415,
+      "max_retired": 23417
+    },
+    "specialized": {
+      "cases": 15,
+      "min_retired": 23268,
+      "max_retired": 23270
+    },
+    "partial-shared": {
+      "cases": 15,
+      "min_retired": 23114,
+      "max_retired": 23116
+    }
+  },
+  "all_output_boundary_controls_pass": true,
+  "all_within_4096": false
+}

@@ -21,7 +21,7 @@ p=ROOT/sys.argv[1]
 assert p.resolve().is_relative_to(HERE)
 data=p.read_bytes()
 digest=hashlib.sha256(data).hexdigest()
-is_binary=p.suffix=='.elf' or p.name=='native-run'
+is_binary=p.suffix=='.elf' or p.name in ('native-run','rvrun-fixed')
 encoding='gzip+base64' if is_binary else 'utf-8'
 body=base64.b64encode(gzip.compress(data,mtime=0)).decode() if is_binary else data.decode()
 fence='`'*max(3,max((len(s)-len(s.lstrip('`'))+1 for s in body.splitlines()),default=3))

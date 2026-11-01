@@ -1,0 +1,1560 @@
+{
+  "source": "eafbdcf:guests/tools/normalize/src/bin/rvrun.rs",
+  "compile_argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "-C",
+    "strip=symbols",
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed.rs",
+    "--extern",
+    "normalize=target/release/libnormalize.rlib",
+    "-L",
+    "dependency=target/release/deps",
+    "-o",
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed"
+  ],
+  "hashes": {
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed.rs": "4997bb8ac4613f868c9f876490df1690f4564e85a36f1fe9fc3780c7ab78a7fc",
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed": "1b01c486b5809b5304ae6cc9993aafd1ce0da5dee908ebcfd82e8c27fd45a80c",
+    "target/release/libnormalize.rlib": "746f40105727af0a76280cbf30dc3bed579632da4a3bb58441e22569504c11ec",
+    "artifacts/verify-growth/recovery-a/merkle/cli-boundaries.py": "26574214851f5fe4d2025830d847a7dd03be3e17216e5d2fad25e6ce4ccd5da7"
+  },
+  "rows": [
+    {
+      "route": "inherited",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 23417,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "23417"
+      ],
+      "exit_code": 0,
+      "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "stderr": "cycles: 23417\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 23416,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23416 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 4096,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 23415,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 0,
+      "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+      "stderr": "cycles: 23415\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 23414,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "23414"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23414 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 4096,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 23417,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "23417"
+      ],
+      "exit_code": 0,
+      "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "stderr": "cycles: 23417\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 23416,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23416 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 4096,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 23417,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "23417"
+      ],
+      "exit_code": 0,
+      "stdout": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\n",
+      "stderr": "cycles: 23417\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 23416,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23416 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 4096,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 23415,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 0,
+      "stdout": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\n",
+      "stderr": "cycles: 23415\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 23414,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "23414"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23414 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 4096,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 23417,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "23417"
+      ],
+      "exit_code": 0,
+      "stdout": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\n",
+      "stderr": "cycles: 23417\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 23416,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23416 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 4096,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 23417,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "23417"
+      ],
+      "exit_code": 0,
+      "stdout": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\n",
+      "stderr": "cycles: 23417\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 23416,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23416 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 4096,
+      "halt_n": 23417,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 23416,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "23416"
+      ],
+      "exit_code": 0,
+      "stdout": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\n",
+      "stderr": "cycles: 23416\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 23415,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23415 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 4096,
+      "halt_n": 23416,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 23415,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 0,
+      "stdout": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\n",
+      "stderr": "cycles: 23415\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 23414,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "23414"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23414 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 4096,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 23415,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "23415"
+      ],
+      "exit_code": 0,
+      "stdout": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\n",
+      "stderr": "cycles: 23415\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 23414,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "23414"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23414 instructions\n"
+    },
+    {
+      "route": "inherited",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 4096,
+      "halt_n": 23415,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 23116,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "23116"
+      ],
+      "exit_code": 0,
+      "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "stderr": "cycles: 23116\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 23115,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23115 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": 4096,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 23114,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 0,
+      "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+      "stderr": "cycles: 23114\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 23113,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "23113"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23113 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "ceiling": 4096,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 23116,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "23116"
+      ],
+      "exit_code": 0,
+      "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "stderr": "cycles: 23116\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 23115,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23115 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ceiling": 4096,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 23116,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "23116"
+      ],
+      "exit_code": 0,
+      "stdout": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf\n",
+      "stderr": "cycles: 23116\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 23115,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23115 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "ceiling": 4096,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 23114,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 0,
+      "stdout": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0\n",
+      "stderr": "cycles: 23114\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 23113,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "23113"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23113 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "ceiling": 4096,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 23116,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "23116"
+      ],
+      "exit_code": 0,
+      "stdout": "204f45b4cd46596495a7cece0e06880314b06c6fdcab15b4d4dff052cc9002dc\n",
+      "stderr": "cycles: 23116\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 23115,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23115 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-0",
+      "seed_hex": "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+      "ceiling": 4096,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "14706f259151494456188f607edf2c082b876e3fdc464ef3574f3ea8d4020291",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 23116,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "23116"
+      ],
+      "exit_code": 0,
+      "stdout": "36b14eb4d0b4ae271eb4ee7aee5b401e48da1795cf49717ccb950ca7cd59fb45\n",
+      "stderr": "cycles: 23116\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 23115,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23115 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-0-1",
+      "seed_hex": "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+      "ceiling": 4096,
+      "halt_n": 23116,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "dcf16f00181fef7df7aaa5b6102221812a130a469ebb93b38f6fb87a8dbf8a3c",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "fb55ab3308735e9e9d1ab357d9305a044a54c21d6fa54093eef81928a6f733e2\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-0",
+      "seed_hex": "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "359ac25402aef82972acb961dd0273467ebd7c82b58c9ccadf17648138dc14f8",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "c0c36febc7cdbbe16be1e51828d8298f171c5e16036d0300b70b30e4b5fe3a1d\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-1-1",
+      "seed_hex": "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "a5bfcc59aaaf8431d9a8a4c3539494fc50569fe0f7c66ab31977d213fed5cff8",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "1d4b14eac68367ef7bd5025af0e62d42b3e2b1468af3d836c1054520cf4b2b7f\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-0",
+      "seed_hex": "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "aaba4c945a29d1822f95392bc357a1f7e6b17f48318ef000b3cee372611d976d",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 23115,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "23115"
+      ],
+      "exit_code": 0,
+      "stdout": "99b5e3adf6c5d37204319e38b183629531833182b9c087e6464406e2d1755695\n",
+      "stderr": "cycles: 23115\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 23114,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23114 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-2-1",
+      "seed_hex": "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+      "ceiling": 4096,
+      "halt_n": 23115,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "da806b1cf14b040fae6a8e683f2e0acda8bf15375faa8da1895b1d0c72ee7b45",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 23114,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 0,
+      "stdout": "bc3c80e055439b5df2b309229dac75d263847e8f79c3dbfa888af4975beb7b26\n",
+      "stderr": "cycles: 23114\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 23113,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "23113"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23113 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-0",
+      "seed_hex": "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+      "ceiling": 4096,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "c35beb764539e8fa1ccafe40724f90c47b88c2fa737fe511f85d266457a0d298",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 23114,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "23114"
+      ],
+      "exit_code": 0,
+      "stdout": "25713b5178b5edb00dd8b7ab2bfbd251164764d22ff6cfb41411bead6a85fdba\n",
+      "stderr": "cycles: 23114\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 23113,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "23113"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 23113 instructions\n"
+    },
+    {
+      "route": "partial-shared",
+      "seed_label": "recovery-fresh-order-3-1",
+      "seed_hex": "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+      "ceiling": 4096,
+      "halt_n": 23114,
+      "argv": [
+        "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed",
+        "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf",
+        "eb3b2238e57fc820363d041e665f83e34f5b7d0b046f2976fca0684658928408",
+        "--cycles",
+        "4096"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+    }
+  ],
+  "pass_all": true,
+  "scope": "helper CLI rejection diagnostics; production helper not modified"
+}
