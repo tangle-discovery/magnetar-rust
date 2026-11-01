@@ -94,3 +94,20 @@ Rebase only the coherent Shout extraction and repair onto464ca04. Re-derive at-m
 ```
 
 Canonical research-director, be-ambitious, profile-authoring and reader-quality skills plus full mounted inputs were read. No descendants implement or monitor protocol work. The first-screen handoff is the reader artifact; technical details stay here. skill-run-log is unavailable. Root alone integrates C3 and publishes releases; source variants are pages only under this team's artifact prefix.
+
+## Executed checks and exact comparison
+
+Offline locked release builds pass on both source refs. All77 mprove library tests pass on b8ea0a0; selfcheck14/14 with zero skips passes on c30a09a (identical production code). Each source passes17 native commands: preprocessing, proving and honest verification plus14 modified-proof/public-output rejections. Six extra controls accept the honest proof and reject a wrong budget flag, an edited budget with matching flag, Shout high-limb flip, all Shout high-limb projection, and a budget below108 retired instructions.
+
+| Frozen measurement | Strict baseline464ca04 | Repairedc30a09a |
+|---|---:|---:|
+| Total bytes | [462820](strict-baseline-native/receipt.json.md) | [457196](isolated-native/receipt.json.md) |
+| Shout bytes | [9796](comparison.json.md) | [4172](comparison.json.md) |
+| Padded rows / retired | [128 /108](comparison.json.md) | [128 /108](comparison.json.md) |
+| Requested cycles | [4096](comparison.json.md) | [4096](comparison.json.md) |
+
+Every other section length agrees; total and Shout delta are both-5624. Receipts retain exact source/input/ELF/binary/proof digests, commands, CPU/wall/RSS, key and public output. Both source trees were clean at measurement. The separate-directory verifier is not an OS-enforced program-read jail. No true2^20 proof was run here.
+
+From repo, use Rust1.90.0 and run cargo build --release --offline --locked; cargo test --release --offline --locked -p mprove --lib; bash scripts/selfcheck.sh. All commands used env -u RUSTC_WRAPPER -u RUSTC_WORKSPACE_WRAPPER PATH=/opt/cache/cargo/bin:$PATH. To check the retained native bytes, run python3 artifacts/proof-size/shout-current-j/native-controls.py --repo . --evidence artifacts/proof-size/shout-current-j. Each rerun creates a new controls directory and preserves prior bytes. Expected: SHOUT_STRICT_REBASE_CHECKED before=462820/9796 after=457196/4172 delta=-5624 controls=6.
+
+The [native runner](measure-native-review.py.md) regenerates each source's proof and modified examples; the [independent controls](native-controls.py.md) decode the schedule and test strict binding. [Tests](tests.log.md), [selfcheck](selfcheck.log.md), [comparison](comparison.json.md), [controls](controls.log.md), and [receipt](isolated-native/receipt.json.md) retain the executed evidence. Raw honest before/after proof, seed, key and public bytes are preserved.

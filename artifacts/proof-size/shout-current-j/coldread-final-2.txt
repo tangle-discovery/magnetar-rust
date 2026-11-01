@@ -1,0 +1,4 @@
+1. Keep the Shout repair and leave declared security at zero.
+2. Tests support the repair; complete system security remains unproved.
+3. An invalid proof passing an independent test, or a complete security proof.
+Stuck on: none.

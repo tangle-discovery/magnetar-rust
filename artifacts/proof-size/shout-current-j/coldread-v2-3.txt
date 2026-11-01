@@ -1,0 +1,4 @@
+1. Keep the Shout repair; leave the declared security level at zero.
+2. Tests support the repair, but the complete system’s security remains unproven.
+3. An independently found invalid proof that passes, or a complete security proof.
+Stuck on: “program-code lookup,” “program rows,” “proof,” “verifier,” “worker-access problem.”

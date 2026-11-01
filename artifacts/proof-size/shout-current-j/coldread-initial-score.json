@@ -1,0 +1,16 @@
+reader 1: stuck on 3; answered 3 of 3
+  1. Keep the Shout repair and leave the declared security level at zero.
+  2. Tests support this repair, but the whole-system security guarantee remains unproved.
+  3. An accepted invalid proof or a complete security proof would change the recommendation.
+  stuck on: "Shout"; "120-bit guarantee"; "security losses when verifier challenges are derived from proof messages."
+reader 2: stuck on 0; answered 3 of 3
+  1. Keep the Shout repair and leave the declared security level at zero.
+  2. Tests support the local fix; the whole-system guarantee remains unproved.
+  3. An accepted invalid proof or a complete security proof would change the recommendation.
+  stuck on: nothing
+reader 3: stuck on 4; answered 3 of 3
+  1. Keep the repair and leave the declared security level at zero.
+  2. Tests support the repair; the whole-system security guarantee remains unproved.
+  3. An accepted invalid proof or a complete security proof would change this.
+  stuck on: "Shout"; "120-bit guarantee"; "security losses"; "verifier challenges are derived from proof messages."
+stuck per reader: 3/0/4; 3 of 3 answered all three questions

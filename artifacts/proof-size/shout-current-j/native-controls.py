@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import struct
 import subprocess
+import tempfile
 
 
 def sha(path):
@@ -76,8 +77,8 @@ def main():
     assert ad[1]['coeffs'] == [3] * (n + 6 + 8) and ad[1]['finals'] == 21
     assert ass['Shout']['bytes'] == 924 + 264 * n + 100 * (6 + 8)
     assert any(any(data[i + 16:i + 32]) for i in offsets)
-    controls_dir = evidence / 'extra-controls'
-    controls_dir.mkdir(exist_ok=False)
+    # Every rerun gets a new output directory, preserving all prior bytes.
+    controls_dir = Path(tempfile.mkdtemp(prefix='shout-controls-', dir=evidence))
     binary = root / 'target/release/magnetar-verify'
     assert sha(binary) == ar['binary_sha256']['magnetar-verify']
     observations = []
@@ -125,7 +126,7 @@ def main():
               'delta_bytes': -5624, 'n': n, 'a': 6, 'w': 8,
               'legacy_scs': bd, 'repaired_scs': ad, 'native_extra_controls': observations,
               'scope': 'small fixed-input native diagnostics; full-system bound unestablished'}
-    (evidence / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
+    (controls_dir / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
     print('SHOUT_STRICT_REBASE_CHECKED before=462820/9796 after=457196/4172 delta=-5624 controls=6')
 
 

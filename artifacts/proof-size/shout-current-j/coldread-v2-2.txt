@@ -1,0 +1,4 @@
+1. Keep the Shout repair and leave the declared security level at zero.
+2. Small tests support the repair; the complete system’s security remains unproved.
+3. An accepted invalid proof or a complete security proof would change the answer.
+Stuck on: “program-code lookup,” “program rows,” “verifier,” “required guarantee,” “worker-access problem.”

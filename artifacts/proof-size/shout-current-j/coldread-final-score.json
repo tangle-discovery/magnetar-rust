@@ -1,0 +1,16 @@
+reader 1: stuck on 0; answered 3 of 3
+  1. Keep the Shout repair and the declared security level at zero.
+  2. Tests support the repair; complete system security remains unproved.
+  3. An invalid proof passing, or a complete system security proof, would change the recommendation.
+  stuck on: nothing
+reader 2: stuck on 0; answered 3 of 3
+  1. Keep the Shout repair and leave declared security at zero.
+  2. Tests support the repair; complete system security remains unproved.
+  3. An invalid proof passing an independent test, or a complete security proof.
+  stuck on: nothing
+reader 3: stuck on 0; answered 3 of 3
+  1. Keep the Shout repair and leave the declared system security at zero.
+  2. Tests support the repair; the complete system’s security remains unproved.
+  3. An independently found invalid proof that passes, or a complete security proof, would change the answer.
+  stuck on: nothing
+stuck per reader: 0/0/0; 3 of 3 answered all three questions
