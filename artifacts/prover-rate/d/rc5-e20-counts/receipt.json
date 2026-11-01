@@ -1,0 +1,43 @@
+{
+  "status": "RC5_EXACT_E20_SEPARATE_FIELD_COUNTS_PASS",
+  "production_source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "production_crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "proof_sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+  "release_proof_identical": true,
+  "count_snapshot_sha256": "e607b3f1293972d0fe6cde40e8b02ab441786a4748d9d2968353b8d507e74ff2",
+  "counts_schema_sha256": "8e39197c41375630f8e43f93416813cd2774f0ad37bad3916336a10349405747",
+  "instrumented_native": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 893.2841951209994,
+    "cpu_user_s": 2718.420651,
+    "cpu_system_s": 72.092008,
+    "cpu_s": 2790.512659,
+    "average_parallelism": 3.123880030836113,
+    "rss_kib_lifetime_peak": 6842132,
+    "samples": 42715,
+    "sampled_peak_rss_kib": 6842656,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 893.2704168499986,
+      "cpu_s": 2790.49,
+      "rss_kib": 82648,
+      "hwm_kib": 6842132,
+      "threads": 9,
+      "state": "R"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.022659000000203378,
+    "minor_faults": 23320361,
+    "major_faults": 0,
+    "voluntary_switches": 25673,
+    "involuntary_switches": 1552244,
+    "sampler_cpu_s": 18.640636699,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 4811094392\nuser_usec 4567597500\nsystem_usec 243496891\ncore_sched.force_idle_usec 0\nnr_periods 19476\nnr_throttled 1209\nthrottled_usec 51990026\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "timing": "INSTRUMENTED; not release speed",
+  "paper_corresponding_operation_counts": "UNKNOWN",
+  "security": "Full-system established0 target120; inherited required claims and c309bb08b9af OPEN"
+}

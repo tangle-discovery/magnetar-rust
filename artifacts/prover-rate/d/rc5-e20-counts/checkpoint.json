@@ -30,5 +30,6 @@
     "store"
   ],
   "next": "preserve current native process; driver auto-finalizes counts and honest verification, no new proof launch",
-  "utc": "2026-11-01T15:37:45.709750+00:00"
+  "utc": "2026-11-01T15:37:45.709750+00:00",
+  "superseded_by": "../rc5-e20/final-checkpoint.json"
 }

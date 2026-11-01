@@ -1,0 +1,101 @@
+{
+  "prose": {
+    "words": 1158,
+    "visibleWords": 1158,
+    "budget": null,
+    "ratio": null,
+    "overBy": null,
+    "sentences": 58,
+    "meta": {
+      "sentences": 0,
+      "share": 0,
+      "selfReferences": {}
+    },
+    "negations": {
+      "count": 4,
+      "per100Words": 0.3,
+      "core": 1,
+      "byPhrase": {
+        "cannot": 2,
+        "were not": 1,
+        "is not": 1
+      },
+      "contrasts": 0
+    },
+    "jargon": {
+      "uses": 0,
+      "per100Words": 0,
+      "terms": {
+        "Mode A": {
+          "uses": 0,
+          "glossed": false
+        },
+        "Mode B": {
+          "uses": 0,
+          "glossed": false
+        },
+        "release candidate": {
+          "uses": 0,
+          "glossed": false
+        },
+        "success check": {
+          "uses": 0,
+          "glossed": false
+        },
+        "checker": {
+          "uses": 0,
+          "glossed": false
+        },
+        "readback": {
+          "uses": 0,
+          "glossed": false
+        },
+        "hash": {
+          "uses": 0,
+          "glossed": false
+        },
+        "handoff": {
+          "uses": 0,
+          "glossed": false
+        },
+        "Knowledge page": {
+          "uses": 0,
+          "glossed": false
+        },
+        "run id": {
+          "uses": 0,
+          "glossed": false
+        },
+        "subagent": {
+          "uses": 0,
+          "glossed": false
+        }
+      },
+      "unglossed": []
+    },
+    "figures": {
+      "percentSigns": 0,
+      "percentiles": 0,
+      "per100Words": 0
+    },
+    "slop": {
+      "count": 1,
+      "per100Words": 0.1,
+      "byWord": {
+        "end-to-end": 1
+      }
+    },
+    "debris": {
+      "count": 8
+    },
+    "numbers": {
+      "total": 232,
+      "traced": 179,
+      "untraced": 53,
+      "share": 77.2
+    }
+  },
+  "render": "UNKNOWN: audit exited2; no Chromium available",
+  "cold_readers": "UNKNOWN: explicit sole-profiler/no-descendants instruction; no cold-reader pass claimed",
+  "template": "benches/prover-profile/report_rc5_e20.py"
+}

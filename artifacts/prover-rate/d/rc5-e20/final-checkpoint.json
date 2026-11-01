@@ -1,0 +1,22 @@
+{
+  "status": "RC5_E20_AND_EXACT_SOURCE_FIELD_COUNTS_FINALIZED",
+  "native_pid": 610,
+  "native_complete": true,
+  "count_pid": 10590,
+  "count_complete": true,
+  "descendants": 0,
+  "active_native_jobs": 0,
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "next": "Root independent archive recheck and integration; no additional profiler proof authorized or needed",
+  "rerun": [
+    "python3",
+    "benches/prover-profile/check_rc5_e20.py"
+  ],
+  "expected": "RC5_E20_NATIVE_COUNTS_ARCHIVE_RECHECK_PASS",
+  "knowledge": {
+    "launch_receipt": "knowledge_record#1",
+    "launch_status": "confirmed failed global store lock after900s; not retried",
+    "final_delivery": "not yet attempted"
+  },
+  "utc": "2026-11-01T15:43:58.033051+00:00"
+}
