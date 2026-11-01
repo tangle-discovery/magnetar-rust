@@ -1,6 +1,6 @@
 {
   "state": "NOT_ATTEMPTED",
-  "reason": "knowledge_record tool not served; no known documented Runtime bridge",
-  "proposal": "knowledge-partial-proposal.json",
-  "utc": "2026-11-01T12:46:42.255418+00:00"
+  "reason": "knowledge_record and ask_parent tools not served; no configured MCP servers",
+  "partial_proposal": "knowledge-routed-partial-proposal.json",
+  "utc": "2026-11-01T13:06:01.934267+00:00"
 }
