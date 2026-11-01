@@ -164,6 +164,7 @@ fn fuzz_loader_never_panics() {
                         Fault::FetchMisaligned { .. }
                         | Fault::FetchOutsideImem { .. }
                         | Fault::DecodeInvalid { .. }
+                        | Fault::DataAddressOutside { .. }
                         | Fault::LoadMisaligned { .. }
                         | Fault::StoreMisaligned { .. }
                         | Fault::StoreToImem { .. }

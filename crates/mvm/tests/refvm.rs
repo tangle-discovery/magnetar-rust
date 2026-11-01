@@ -141,7 +141,7 @@ impl RefVM {
                 return Ok(());
             }
             (0x03, k, _) if k <= 6 => {
-                let addr = self.addr(v1, imm_i(w));
+                let addr = self.addr(v1, imm_i(w))?;
                 let v = match k {
                     0 => sx(self.load(addr, 1)?, 8),
                     1 => sx(self.load(addr, 2)?, 16),
@@ -154,7 +154,7 @@ impl RefVM {
                 w64!(v);
             }
             (0x23, k, _) if k <= 3 => {
-                let addr = self.addr(v1, imm_s(w));
+                let addr = self.addr(v1, imm_s(w))?;
                 self.store(addr, 1u32 << k, v2)?;
             }
             (0x13, 0, _) => w64!(v1.wrapping_add(imm_i(w) as u64)),
@@ -264,8 +264,10 @@ impl RefVM {
         Ok(())
     }
 
-    fn addr(&self, base: u64, imm: i64) -> u32 {
-        base.wrapping_add(imm as u64) as u32
+    fn addr(&self, base: u64, imm: i64) -> Result<u32, Fault> {
+        let sum = base.wrapping_add(imm as u64);
+        if sum >= 0x1_0000_0000 { return Err(Fault::DataAddressOutside { addr: sum }); }
+        Ok(sum as u32)
     }
 
     fn fetch_word(&self) -> Result<u32, Fault> {

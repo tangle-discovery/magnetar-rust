@@ -292,7 +292,8 @@ impl<'a> Cpu<'a> {
                 self.write(rd, v);
             }
             VInst::Load { kind, rd, rs1, imm } => {
-                let addr = self.read(rs1).wrapping_add(imm as u64) as u32;
+                let effective = self.read(rs1).wrapping_add(imm as u64);
+                let addr = u32::try_from(effective).map_err(|_| Fault::DataAddressOutside { addr: effective })?;
                 let (width, signed, _w) = match kind {
                     ldk::LB => (1u32, true, 1),
                     ldk::LH => (2, true, 2),
@@ -333,7 +334,8 @@ impl<'a> Cpu<'a> {
                 rs2,
                 imm,
             } => {
-                let addr = self.read(rs1).wrapping_add(imm as u64) as u32;
+                let effective = self.read(rs1).wrapping_add(imm as u64);
+                let addr = u32::try_from(effective).map_err(|_| Fault::DataAddressOutside { addr: effective })?;
                 let w = 1u32 << width;
                 if addr % w != 0 {
                     return Err(Fault::StoreMisaligned {

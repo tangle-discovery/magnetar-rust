@@ -1,0 +1,44 @@
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+   Compiling marith v0.1.0 (/home/agent/workspace/repo/crates/marith)
+    Finished `release` profile [optimized] target(s) in 3.25s
+     Running tests/address32.rs (target/release/deps/address32-6fe5d285393049e9)
+
+running 1 test
+test memory_upper_sum_bits_are_constrained_without_touching_real32_bits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

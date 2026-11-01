@@ -50,6 +50,8 @@ pub enum Fault {
     FetchOutsideImem { pc: u32 },
     /// The fetched word is not a valid uncompressed RV64I encoding.
     DecodeInvalid { pc: u32, word: u32 },
+    /// The RV64 effective address lies outside the fixed32-bit guest space.
+    DataAddressOutside { addr: u64 },
     /// Load effective address not naturally aligned (`addr % width != 0`).
     LoadMisaligned { addr: u32, width: u8 },
     /// Store effective address not naturally aligned.
@@ -83,6 +85,9 @@ impl core::fmt::Display for Fault {
             Fault::DecodeInvalid { pc, word } => write!(
                 f,
                 "FAULT decode invalid: word 0x{word:08x} at pc=0x{pc:08x} is not uncompressed RV64I base (no M/A/F/D/C, no CSR/privileged)"
+            ),
+            Fault::DataAddressOutside { addr } => write!(
+                f, "FAULT data address outside the 32-bit ABI: addr=0x{addr:016x}"
             ),
             Fault::LoadMisaligned { addr, width } => write!(
                 f,

@@ -150,8 +150,9 @@ impl Machine {
     }
 
     fn load(&self, addr: u64, n: u64, signed: bool, cycle: u64) -> Result<u64, Fault> {
-        // effective address is taken modulo 2^32 (the machine's address space)
-        let addr = addr & 0xffff_ffff;
+        if addr >= 1 << 32 {
+            return Err(self.fault(cycle, format!("data address {addr:#x} outside the 32-bit ABI")));
+        }
         if addr % n != 0 {
             return Err(self.fault(cycle, format!("misaligned {n}-byte load at {addr:#x}")));
         }
@@ -163,7 +164,9 @@ impl Machine {
     }
 
     fn store(&mut self, addr: u64, n: u64, v: u64, cycle: u64) -> Result<(), Fault> {
-        let addr = addr & 0xffff_ffff;
+        if addr >= 1 << 32 {
+            return Err(self.fault(cycle, format!("data address {addr:#x} outside the 32-bit ABI")));
+        }
         if addr % n != 0 {
             return Err(self.fault(cycle, format!("misaligned {n}-byte store at {addr:#x}")));
         }

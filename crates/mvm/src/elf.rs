@@ -77,15 +77,11 @@ impl Program {
             return None;
         }
         for &(base, ref bytes) in &self.ximgs {
-            let off = pc.wrapping_sub(base);
-            if off + 4 <= bytes.len() as u32 {
+            if let Some(off) = pc.checked_sub(base) {
                 let i = off as usize;
-                return Some(u32::from_le_bytes([
-                    bytes[i],
-                    bytes[i + 1],
-                    bytes[i + 2],
-                    bytes[i + 3],
-                ]));
+                if let Some(word) = bytes.get(i..i + 4) {
+                    return Some(u32::from_le_bytes(word.try_into().unwrap()));
+                }
             }
         }
         None
@@ -96,7 +92,7 @@ impl Program {
     pub fn in_xseg(&self, pc: u32) -> bool {
         self.xsegs
             .iter()
-            .any(|&(b, l)| pc >= b && pc < b.wrapping_add(l))
+            .any(|&(b, l)| pc >= b && (pc as u64) < b as u64 + l as u64)
     }
 
     /// Does the byte range `[addr, addr+width)` intersect any X range?

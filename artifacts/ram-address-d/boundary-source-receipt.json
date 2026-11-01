@@ -1,0 +1,25 @@
+{
+  "base": "f9671022",
+  "status": "component checks passed; final workspace/native rerun pending",
+  "changes": [
+    "fault on effective addresses outside [0,2^32) in native engines",
+    "packed R1CS memory.addr32 fixes upper32 SUM bits to zero on load/store",
+    "non-wrapping X range and safe instruction-word containment",
+    "legacy differential reference engines explicitly implement the same fixed address bound",
+    "top-word fixture corrected to actually use zero-extended0xfffffff8"
+  ],
+  "checks": {
+    "mvm-boundary-tests.log": {
+      "sha256": "50f20fc2fa1f77c6ca93a420bef61eb035cbf730e12373c7d1c934e518fcc361",
+      "success": true
+    },
+    "address-boundary-tests.log": {
+      "sha256": "ca2b2175f4f6bfbb5431ad51d03e6b55ab4e4713c660d832b2563f419199c5e2",
+      "success": true
+    },
+    "bounded-build.log": {
+      "sha256": "fbaed48f9dc57f5391024315783d99da5b7134c106fd789fea91e6bb459ab0ec",
+      "success": true
+    }
+  }
+}

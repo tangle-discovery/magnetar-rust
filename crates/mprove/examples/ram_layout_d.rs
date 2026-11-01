@@ -88,6 +88,14 @@ fn main() {
     }
     println!("{{\"kind\":\"envelope\",\"machine_geometries\":{},\"inside_table_envelope\":{valid},\"outside_existing_table_envelope\":{outside},\"distinct_g_rom_shapes\":{},\"initial_row_logs\":[7,29],\"distinct_triples\":{checked},\"query_budget_rejections\":{rejected},\"max_joint_partial_levels\":{max_levels},\"max_logs\":{max_shape:?},\"conditional_query_bits\":{},\"queries\":{},\"log_inv_rate\":{},\"old_l_minus_new_l\":{:?},\"terminal_schedules\":{:?}}}",
         valid+outside,shapes.len(),params::provable_bits(params::QUERIES,params::LOG_INV_RATE)-(max_levels as f64).log2(),params::QUERIES,params::LOG_INV_RATE,old_new.into_iter().collect::<Vec<_>>(),terminals.into_iter().collect::<Vec<_>>());
+    for a_rom in [1, 6, 12, 20, 30] {
+        let layout = marith::layout::Layout::new(a_rom, 32, 0);
+        let c = marith::cols::Cols::new(layout.clone());
+        let z = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
+        let s1 = marith::s1::build_s1(&c, &marith::visa::MachineConfig::FULL, &z);
+        let s2 = marith::s2::build_s2(&c, &marith::visa::MachineConfig::FULL, &z);
+        println!("{{\"kind\":\"arithmetization\",\"a_rom\":{a_rom},\"total_columns\":{},\"s1_rows\":{},\"s2_rows_after\":{},\"s2_rows_before_address_bound\":{},\"common_row_domain_before\":{},\"common_row_domain_after\":{}}}",layout.total_cols(),s1.mats.rows.len(),s2.mats.rows.len(),s2.mats.rows.len()-1,s1.mats.rows.len().max(s2.mats.rows.len()-1).next_power_of_two(),s1.mats.rows.len().max(s2.mats.rows.len()).next_power_of_two());
+    }
     for n in [3usize, 12, 20, 24] {
         let extra = mprove::c3::stage_extra_lens(n as u32, 20, 12);
         let (ml, codes, l) = mprove::pcs::mosaic_layout_for(12, n as u32, &extra).unwrap();

@@ -270,6 +270,17 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
             .collect(),
         vec![],
     );
+    // The ABI has32-bit byte addresses. The proof must reject an RV64
+    // effective sum outside that space, rather than authenticate its low
+    // bits after a host-side cast. Bit witness columns use the independent
+    // packing basis, so zero of this packed form fixes every upper bit.
+    b.row(
+        "memory.addr32",
+        "(class[LOAD]+class[STORE])·Σβ_{32≤i<64} SUM_i = 0",
+        vec![(c.fclass(class::LOAD), 1), (c.fclass(class::STORE), 1)],
+        (32..64).map(|i| (c.a(ab::SUM,i), beta(i))).collect(),
+        vec![],
+    );
     b.row(
         "store.wa",
         "class[STORE]·(Σβ_{3≤i<32}(ram_wa_i ⊕ SUM_i)) = 0",
