@@ -161,7 +161,8 @@ def controls(directory, bins, report):
         run = subprocess.run(argv, capture_output=True, text=True, cwd=directory)
         (directory / (label + '.log')).write_text(run.stdout + run.stderr)
         require(run.returncode == 0 if accept else run.returncode > 0, label + ' rejection')
-        results.append(dict(name=label, argv=argv, exit=run.returncode))
+        results.append(dict(name=label, argv=argv, exit=run.returncode,
+                            diagnostic=(run.stdout + run.stderr).strip()))
     return results
 
 
