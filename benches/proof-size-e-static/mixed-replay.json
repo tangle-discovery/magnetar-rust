@@ -1,0 +1,14 @@
+{
+  "bytes": 1329744,
+  "sha256": "be5aaf52d300e6b5a1809d452af5fd95587bf3d72560f4491bab662d1f7577d7",
+  "parts": [
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/mixed-replay.tar.xz.part00.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/mixed-replay.tar.xz.part01.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/mixed-replay.tar.xz.part02.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/mixed-replay.tar.xz.part03.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/mixed-replay.tar.xz.part04.base64.md"
+  ],
+  "source": "4323d2d49414347585be64168b042f2ef14f0258",
+  "rust_source": "a43adda4cc51f7e4ffef9c5739b6efa2f3ed4d03",
+  "scope": "supplemental real C3 partial-ROM/full-RAM0 native replay; no production activation"
+}
