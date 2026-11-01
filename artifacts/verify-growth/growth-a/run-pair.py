@@ -102,10 +102,16 @@ def main():
 
     def run(argv, name, cwd=ROOT, jailed=False, repeat=None, expected=0):
         command_env = dict(env)
+        if jailed:
+            # Stage/RSS logging is useful while proving; the fixed timing
+            # comparison uses the ordinary verifier environment instead.
+            command_env.pop('MAGNETAR_TIMING', None)
+            command_env.pop('MAGNETAR_RSS', None)
         if repeat:
             command_env['MAGNETAR_VERIFY_REPEAT'] = str(repeat)
         row = {'argv': [str(x) for x in argv], 'cwd': str(cwd), 'landlock': jailed,
-               'repeat': repeat, 'expected_exit': expected, 'status': 'RUNNING', 'log': name + '.log'}
+               'repeat': repeat, 'expected_exit': expected, 'status': 'RUNNING', 'log': name + '.log',
+               'measurement_environment': {k: command_env.get(k) for k in ['MAGNETAR_THREADS', 'MAGNETAR_TIMING', 'MAGNETAR_RSS', 'MAGNETAR_VERIFY_REPEAT']}}
         receipt['commands'].append(row)
         save()
         start = time.monotonic_ns()
@@ -199,6 +205,13 @@ def main():
             (jail/f'e{k}-wrong-output.json').write_text(json.dumps(public)+'\n')
             run(verify(k, '', public=jail/f'e{k}-wrong-output.json'), f'reject-output-e{k}', cwd=jail, jailed=True, expected='reject')
             run(verify(k, '', vk=jail/f'e{32-k}-vk.bin'), f'reject-cross-program-e{k}', cwd=jail, jailed=True, expected='reject')
+            # Also test a cross-key instance whose public program identity
+            # agrees with the alternate key, beyond the identity guard.
+            alternate = json.loads((jail/f'e{k}-public.json').read_text())
+            alternate['program'] = json.loads((jail/f'e{32-k}-public.json').read_text())['program']
+            (jail/f'e{k}-cross-key-consistent.json').write_text(json.dumps(alternate)+'\n')
+            run(verify(k, '', vk=jail/f'e{32-k}-vk.bin', public=jail/f'e{k}-cross-key-consistent.json'),
+                f'reject-cross-key-consistent-e{k}', cwd=jail, jailed=True, expected='reject')
             for n in [(1<<k)-1, (1<<k)+1]:
                 run(verify(k, '', n=n), f'reject-cycles-e{k}-{n}', cwd=jail, jailed=True, expected='reject')
             proof = (jail/f'e{k}-proof.bin').read_bytes()

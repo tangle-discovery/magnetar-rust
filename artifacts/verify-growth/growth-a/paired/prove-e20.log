@@ -45,3 +45,21 @@
 [c3-mall]      prepare_pcs arena 2 MiB mmap 5760 MiB inuse 0 MiB free 1 MiB
 [c3-top]      prepare_pcs anon_regions 6 total 5469 MiB top: 2560M 2310M 288M 210M 50M 50M
 [c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer   280.076 s
+[c3-timing]   vs:minner_prep     0.011 s
+[c3-timing]            vs:vw     0.034 s
+[c3-timing]          vs:segs     2.203 s
+[c3-timing]         prove_vs   282.417 s
+[c3-rss]         prove_vs VmRSS 5612156 KiB VmHWM 9477176 KiB
+[c3-mall]         prove_vs arena 2 MiB mmap 5760 MiB inuse 0 MiB free 1 MiB
+[c3-top]         prove_vs anon_regions 6 total 5469 MiB top: 2560M 2310M 288M 210M 50M 50M
+[c3-timing]      ram:presims     0.141 s
+[c3-rss2]      ram:presims VmRSS 5662312 KiB VmHWM 9477176 KiB
+[c3-timing]       ram:priors     0.990 s
+[c3-rss2]       ram:priors VmRSS 5711476 KiB VmHWM 9477176 KiB
+[c3-timing]       ram:i1i2i3    29.344 s
+[c3-rss2]       ram:i1i2i3 VmRSS 5777072 KiB VmHWM 9477176 KiB
+[c3-timing]         ram:incw     8.407 s
+[c3-rss2]         ram:incw VmRSS 5777136 KiB VmHWM 9477176 KiB
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-rss2]     seq:comps[0] VmRSS 5777136 KiB VmHWM 9477176 KiB

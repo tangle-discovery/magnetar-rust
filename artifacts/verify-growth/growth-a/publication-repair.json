@@ -1,0 +1,14 @@
+{
+  "tool": "mcp__agent_runtime_coordination__knowledge_record",
+  "arguments_shape": {
+    "proposal": "45 FILE blocks with exact artifact file contents, 2170803 content characters; reconstructed from base64-gzip byte pages and text files in Knowledge",
+    "expectedPageDigests": "per-page digest map obtained by knowledge_read"
+  },
+  "error": "Transport send error: unexpected server response HTTP 502",
+  "report_blocked": {
+    "tool": "mcp__agent_runtime_coordination__report_blocked",
+    "arguments": "same knowledge_record tool and exact proposal/expectedPageDigests plus original HTTP502 error",
+    "error": "Transport send error: unexpected server response HTTP502"
+  },
+  "repair": "Read canonical normalized page IDs; independently publish <=650000-character batches. All45 current immutable artifact pages are now recorded; running e20 state remains partial."
+}
