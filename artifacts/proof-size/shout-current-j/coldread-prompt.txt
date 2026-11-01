@@ -1,0 +1,15 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Keep the Shout repair; keep the security claim at zero
+
+The repaired lookup passes native honest and modified-proof checks after rebasing onto the strict cycle-budget source. Keep this correction for the established multiple-selection defect. A whole-system security claim still needs a proof covering the common commitment, virtual consumers, and conversion to a noninteractive protocol.
+
+The short diagnostic proof contains 4,172 Shout bytes. Its 5,624-byte reduction remains an encoding measurement, not a security bound or a paper-scale result. The same fixed input now produces 457,196 bytes on the isolated Shout branch; the lead's combined 457,220-byte result includes six other field-version tags. These different source trees must stay distinct.
+
+The requested retained sandbox could not be opened: the current credential returned HTTP403. Work continued from its preserved Git commits in the actual mounted sandbox. Exact identity, source mapping, checks, remaining assumptions, and rerun commands follow in the [technical audit](audit.md).
+

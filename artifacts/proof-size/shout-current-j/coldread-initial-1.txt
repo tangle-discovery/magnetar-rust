@@ -1,0 +1,4 @@
+1. Keep the Shout repair and leave the declared security level at zero.
+2. Tests support this repair, but the whole-system security guarantee remains unproved.
+3. An accepted invalid proof or a complete security proof would change the recommendation.
+Stuck on: “Shout”; “120-bit guarantee”; “security losses when verifier challenges are derived from proof messages.”

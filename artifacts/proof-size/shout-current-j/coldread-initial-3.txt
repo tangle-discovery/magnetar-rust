@@ -1,0 +1,4 @@
+1. Keep the repair and leave the declared security level at zero.
+2. Tests support the repair; the whole-system security guarantee remains unproved.
+3. An accepted invalid proof or a complete security proof would change this.
+Stuck on: “Shout”; “120-bit guarantee”; “security losses”; “verifier challenges are derived from proof messages.”
