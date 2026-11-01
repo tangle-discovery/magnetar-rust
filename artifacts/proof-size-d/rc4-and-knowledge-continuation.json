@@ -1,0 +1,32 @@
+{
+  "kind": "rc4-and-knowledge-continuation",
+  "observedUTC": "2026-11-01T11:44:08.898972+00:00",
+  "candidate": {
+    "name": "rc4",
+    "commit": "3834738947a32bc34fa090731e4a78c4624b8d14",
+    "checkedUTC": "2026-11-01T11:31:10.121Z",
+    "line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1"
+  },
+  "knowledgeRead17": {
+    "ok": false,
+    "elapsedMs": 83719,
+    "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 1167 s); 9 writer(s) still queued"
+  },
+  "knowledgeRecord16": {
+    "ok": false,
+    "elapsedMs": 857033,
+    "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 1335 s); 6 writer(s) still queued"
+  },
+  "workPageDraft": "artifacts/proof-size-d/work-page-draft.md",
+  "draftChecks": {
+    "exactProofColumns": 5,
+    "sectionSumsEqualFullBytes": true,
+    "codecSumsEqualFullBytes": true,
+    "literalEarlyLine": "Inherited byte anatomy is historical until exact source and workload are bound."
+  },
+  "sourceWorkerContinuation": "s2:s3,s2:s4,s2:s5 source work remains live; root alone monitors",
+  "nextEligibleRoute": "One small recovery/continuation publication only after failed16 is drained; root resolves long-held store writer. Fresh main page digest required before main edit. No duplicate pending calls, no inference of physical materialization.",
+  "establishedBits": 0,
+  "targetBits": 120,
+  "openDispute": "c309bb08b9af"
+}
