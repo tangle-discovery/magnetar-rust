@@ -15,6 +15,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 mod routed;
+mod suffix;
 #[cfg(test)]
 thread_local! { static TEST_LEGACY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
 
@@ -120,7 +121,7 @@ fn pairs(runs: &Runs, len: usize) -> PairRuns {
 #[derive(Clone)]
 enum View {
     /// Fully public suffix values, with the common cycle equality removed.
-    Public { values: Vec<F256>, cycle_eq: bool },
+    Public { values: Vec<F256> },
     /// Original factor's own suffix order, mapped to pooled cycle columns.
     Witness {
         columns: Vec<usize>,
@@ -251,15 +252,11 @@ fn prepare(spec: &ScSpec, lt: usize) -> Option<Prepared> {
                         }
                         values.push(v);
                     }
-                    pv.push(View::Public {
-                        values,
-                        cycle_eq: true,
-                    });
+                    pv.push(View::Public { values });
                 }
                 (FacKind::Public, cf) if positions(cf).iter().all(|&p| p >= lt) => {
                     pv.push(View::Public {
                         values: (0..suffix).map(|s| boolean(cf, s << lt)).collect(),
-                        cycle_eq: false,
                     });
                 }
                 _ => return None,
@@ -396,55 +393,15 @@ pub(crate) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> Option<(Sc
             *column = next;
         }
     }
-    // Only a <=2^13 suffix remains. Expand ORIGINAL factors, including
-    // their individual public finals, and retain the original tight degrees.
-    let suffix = 1usize << (spec.num_vars - lt);
-    let materialized: Vec<Vec<Vec<F256>>> = prepared
-        .views
-        .iter()
-        .map(|product| {
-            product
-                .iter()
-                .map(|view| {
-                    (0..suffix)
-                        .map(|s| match view {
-                            View::Public { values, cycle_eq } => {
-                                if *cycle_eq {
-                                    values[s].mul(equality_bound)
-                                } else {
-                                    values[s]
-                                }
-                            }
-                            View::Witness {
-                                columns,
-                                suffix_pos,
-                            } => prepared.columns[columns[gather(suffix_pos, s << lt)]][0].1,
-                        })
-                        .collect()
-                })
-                .collect()
-        })
-        .collect();
-    let mut builder = msumcheck::SumcheckBuilder::new256(materialized);
-    for r in lt..spec.num_vars {
-        let dr = prepared.degrees[r];
-        let mut polynomial = builder.round_polynomial();
-        assert!(polynomial.iter().skip(dr + 1).all(|v| *v == F256::ZERO));
-        polynomial.resize(dr + 1, F256::ZERO);
-        msumcheck::absorb_round(ts, spec.domv, spec.num_vars, r, dr, &polynomial);
-        let challenge = ts.challenge_field256(spec.domv);
-        builder.bind(challenge);
-        rho.push(challenge);
-        rounds.push(polynomial);
-    }
-    let finals: Vec<F256> = builder.finish().into_iter().flatten().collect();
-    let mut claims = Vec::new();
-    for (factor, &value) in spec.products.iter().flatten().zip(&finals) {
-        if let FacKind::Base(code, pos) = &factor.kind {
-            claims.push((*code, pos.iter().map(|&p| rho[p]).collect(), value));
-        }
-    }
-    Some((ScProof { rounds, finals }, claims))
+    Some(suffix::finish(
+        spec,
+        lt,
+        &prepared,
+        equality_bound,
+        rho,
+        rounds,
+        ts,
+    ))
 }
 
 /// Existing transcript/PCS contract, with an explicit diagnostic baseline.
