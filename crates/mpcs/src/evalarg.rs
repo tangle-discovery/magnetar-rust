@@ -32,6 +32,9 @@
 //! mu_R rounds run to the end; terminal check w * g == last round value at the
 //! last challenge, with the verifier's own g-table.
 
+/// Joint authenticated-fold extension; extraction applicability remains open.
+pub mod total;
+
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
