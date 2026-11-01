@@ -1,0 +1,4 @@
+1. Keep Magnetar experimental; prioritize construction and security repairs plus diagnostic measurement before speed tuning.
+2. High confidence in deferring adoption; production readiness and whole-system security remain unestablished.
+3. Reconsider when gaps close, the complete 120-bit argument is independently checked, and the unchanged outside check passes.
+Stuck on: construction repairs; diagnostic measurement; 120-bit security; conditional commitment-check levels; native selfchecks; hash-output cases; binding rejection controls; recorded sources; witness recovery; oracle assumptions; noninteractive security; run c’s second candidate; Keccak; proof size; virtual values; committing values; commitment evaluations combined into one argument; complete error ledger; implemented transcript; extraction; finite constants; adversary-query budget; Merkle-path guests; genuinely executed traces; true-trace scaling; verification without the program.
