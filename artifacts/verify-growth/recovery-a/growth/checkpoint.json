@@ -1,0 +1,43 @@
+{
+  "kind": "evidence",
+  "assessment": "PARTIAL; wait for supported old-native recovery",
+  "utc": "2026-11-01T03:28:29.905338+00:00",
+  "growth": "UNKNOWN pending paired true traces",
+  "code_commit": "eb75e4398e5a0a267f3f843bd987f3ab5a927262",
+  "publication_ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-17077dc1a00c",
+  "prior_publication_receipt": "2a01ccc..eb75e43 runs/magnetar-rust-sandbox-20261101a/sandbox-17077dc1a00c -> refs/disco/magnetar-rust-sandbox-20261101a/sandbox-17077dc1a00c",
+  "native_actor": "magnetar-rust-sandbox-20261101a:s6:s2",
+  "native_provider_session": "01a1951e-538e-70b0-ae54-eff1227d740a",
+  "same_native_session_resumed": false,
+  "old_native_provider_session": "UNKNOWN; no accessible old session receipt",
+  "old_implementation": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "old_ref_snapshot": "329b086d380b93a781236fe3f72b5fc399106ad0",
+  "canonical_current_source_diff_from_worker_start": "",
+  "checks": "ACCOUNTING_CALIBRATION_PASS cases=10; accountant incomplete exit2; current source preflight refused exit2; native proves0",
+  "code_and_evidence_hashes": {
+    "old-sandbox-accounting-call.json": "39b58ea0e4aabcbce4ecef26d28dd39a4625446917a30da4f42a63f54b435551",
+    "old-sandbox-fs-call.json": "586ea20db76bcb1d82ed592df0fd6ee175b38bb579e45c89cf179d71c87331e9",
+    "knowledge-recovery-receipts.json": "262a0de2587c0bbfa8d27c152c0c90f6a1e845965a24fa48e8baf2449be3f191",
+    "admission-native-source.json": "03ec7e0a750e8217de3ef0ec95b46a3aa94ed317658ec9c1c776b34d27e715da",
+    "PLAN.md": "388a00141c3884cc08351ead8639b86adfcd2017b0704ff33ec0ecf8f4d7fbb1",
+    "parent-admission-recovery.json": "c8f5ff885260625b586cdd453d0d45a4fdd7fbf0d2e86aff7c077e1a652781fe",
+    "account-retained.py": "cc5c9d001d7df63fa834d2bd01a50c85607a9bcdb3094bf28315325104ac9ec7",
+    "verify-retained.py": "43b8813c87b9f33b106d2570f23075f5dc103eb6f297ab651103c59a25831e80",
+    "check-accounting.py": "8fb16674578ff7d0137132ce2765a74ce961a2d43659f95390bae015c8e10bcf",
+    "accounting-calibration.log": "4201fb2a81da850f1e5446b5492005992aedecb658ab2b4aa44ab6400d0a624e",
+    "retained-accounting.log": "833d94109d07eacd6744f5e635f92f457acfac5729400cfecf9d2e8fbc804481",
+    "current-regime-preflight.log": "8807ef3c749f2ab53516d2db900b04151cce05060d94b325fec5a8ca97e01ebe",
+    "accounting-check-receipt.json": "b3f5b8dfb5fa0ae7b3f95a9994938c0953549fa56a5e7500ecc0e9dd11678416"
+  },
+  "blocker": "Supported tangle exec/fs exact old sandbox denied403; report_blocked unknown-tool; old e20 current live/completed state unaccounted",
+  "next": "Source-side preserve old process/session/output or supported authorized access; recover completed e20; run original pair verify and supplemental wrong-input controls only after preflight. Required native integration gates and security premises remain open. Root alone monitors. Operator controls deadline.",
+  "skill_assessment": {
+    "be-ambitious": "PARTIAL; exact-source recovery and calibrated independent diagnostic guard; original e20 recovery blocked",
+    "log_command": "skill-run-log unavailable in this environment; equivalent assessment retained here"
+  },
+  "initial_git_identity_repair": {
+    "call": "git -C repo commit -m Preserve original growth proof lineage and exact recovery access failures",
+    "error": "Author identity unknown; fatal: unable to auto-detect email address",
+    "repair": "set repository-local growth recovery worker identity; original commit succeeded2a01ccc"
+  }
+}
