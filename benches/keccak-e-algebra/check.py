@@ -121,7 +121,7 @@ def main():
     # delivered code gets only the seed, and the checker computes the verdict.
     bad_source=out/'canary.rs'
     good_text=src.read_text()
-    bad_text=good_text.replace('xori x26, x26, 1','xori x26, x26, 0',1)
+    bad_text=re.sub(r'(?m)^xori (x[0-9]+), (x[0-9]+), 1$',r'xori \1, \2, 0',good_text,count=1)
     assert bad_text!=good_text, 'canary mutation did not apply'
     bad_source.write_text(bad_text)
     canary_commands=build(bad_source,out/'canary.elf',args.linker_script)

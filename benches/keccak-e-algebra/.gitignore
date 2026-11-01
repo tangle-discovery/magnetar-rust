@@ -8,3 +8,6 @@ candidate/
 *.elf.base64
 peer-check/
 winner-ruler-control/
+mask-guest-check/
+mask-guest-fixed/
+mask-guest-rebuild.rs
