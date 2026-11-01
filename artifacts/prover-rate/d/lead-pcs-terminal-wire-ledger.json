@@ -1,0 +1,153 @@
+{
+  "before": {
+    "total_bytes": 480244,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 8620
+      },
+      {
+        "name": "registers",
+        "offset": 8652,
+        "bytes": 52548
+      },
+      {
+        "name": "RAM",
+        "offset": 61204,
+        "bytes": 78176
+      },
+      {
+        "name": "tape",
+        "offset": 139384,
+        "bytes": 26060
+      },
+      {
+        "name": "scan",
+        "offset": 165448,
+        "bytes": 24144
+      },
+      {
+        "name": "state",
+        "offset": 189596,
+        "bytes": 2424
+      },
+      {
+        "name": "shift",
+        "offset": 192024,
+        "bytes": 5588
+      },
+      {
+        "name": "store",
+        "offset": 197616,
+        "bytes": 4640
+      },
+      {
+        "name": "Shout",
+        "offset": 202260,
+        "bytes": 4436
+      },
+      {
+        "name": "Mosaic",
+        "offset": 206700,
+        "bytes": 273544
+      }
+    ],
+    "ligerito": [
+      {
+        "oracle": 0,
+        "offset": 218936,
+        "bytes": 214016
+      },
+      {
+        "oracle": 1,
+        "offset": 443592,
+        "bytes": 17216
+      },
+      {
+        "oracle": 2,
+        "offset": 471220,
+        "bytes": 9024
+      }
+    ],
+    "proof_sha256": "2c555b5b66be221eb52f34803335934d189f1b0c753c96556c61dc5a665ee717"
+  },
+  "after": {
+    "total_bytes": 608572,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 8620
+      },
+      {
+        "name": "registers",
+        "offset": 8652,
+        "bytes": 52548
+      },
+      {
+        "name": "RAM",
+        "offset": 61204,
+        "bytes": 78176
+      },
+      {
+        "name": "tape",
+        "offset": 139384,
+        "bytes": 26060
+      },
+      {
+        "name": "scan",
+        "offset": 165448,
+        "bytes": 24144
+      },
+      {
+        "name": "state",
+        "offset": 189596,
+        "bytes": 2424
+      },
+      {
+        "name": "shift",
+        "offset": 192024,
+        "bytes": 5588
+      },
+      {
+        "name": "store",
+        "offset": 197616,
+        "bytes": 4640
+      },
+      {
+        "name": "Shout",
+        "offset": 202260,
+        "bytes": 4436
+      },
+      {
+        "name": "Mosaic",
+        "offset": 206700,
+        "bytes": 401872
+      }
+    ],
+    "ligerito": [
+      {
+        "oracle": 0,
+        "offset": 472028,
+        "bytes": 136544
+      }
+    ],
+    "proof_sha256": "1ce2bb1d9d72114aa6342ec86ae65794845cfb31dfdd10c09dc4a69e2061402c"
+  },
+  "delta_bytes": 128328,
+  "root_model": "current canonical modeled_bytes_per_opening",
+  "scope": "Wire conservation only; no extractor/NI/security theorem"
+}

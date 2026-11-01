@@ -1,0 +1,501 @@
+{
+  "status": "LEAD_PCS_TERMINAL_PACKET_RECHECK_PASS",
+  "worker_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-13b4e49251ff",
+  "worker_commit": "8c80db8cab69c11035b40c4fca2f594e48e18c9a",
+  "checked_source_packet": "0267230c6ed102a62325a9569377aee456fec91f",
+  "source_base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "root_terminal": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "source_identity": "base+four proposed shared-seam patches+four exact owned modules, no integrated candidate SHA",
+  "checked_source_files": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "magnetar.json",
+    "gaps.json",
+    "crates/mpcs/src/params.rs",
+    "crates/mpcs/src/evalarg.rs",
+    "crates/mpcs/src/evalarg/total.rs",
+    "crates/mpcs/src/evalarg/total/tests.rs",
+    "crates/mprove/src/c3.rs",
+    "crates/mprove/src/pcs.rs",
+    "crates/mprove/src/pcs/total.rs",
+    "crates/mprove/src/pcs/total/tests.rs",
+    "crates/mprove/src/preprocess.rs",
+    "scripts/check-current-binding.py",
+    "scripts/check-current-binding.rs",
+    "guests/committed/fibonacci.elf",
+    "guests/committed/hot-cell-increment.elf"
+  ],
+  "patches": [
+    {
+      "patch": "c3-terminal-integration.patch",
+      "sha256": "1c4d98aa97f870dbf42e44ab2758273dec43840c7bc1edabea49b39638167a95",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "patch": "evalarg-module-terminal.patch",
+      "sha256": "a75a1a73808d96d6847623ace47958d3d7435fd6dbde1483f0ad57c05a06d8b9",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "patch": "mprove-terminal-seam.patch",
+      "sha256": "123ce82030ba1ce253021eaa951e8d037cf825e5988613a94044aed1ec31ef44",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "patch": "current-binding-terminal.patch",
+      "sha256": "ec322818fc54a0820286eb27b5b705f81ac20211b6fc438a9fecda22042066fb",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/check-bytes.py",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/lead-pcs-terminal-wire-ledger.json",
+        "--calibrate"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c",
+      "exit_code": 0,
+      "log": "artifacts/prover-rate/d/lead-pcs-terminal-wire.log",
+      "output": "BYTE_DEGRADED_REJECTED missing-terminal-ledger\nBYTE_DEGRADED_REJECTED missing-terminal-wire\nBYTE_DEGRADED_REJECTED truncated-source-wire\nPYTHON_WIRE_CONSERVATION_PASS {\"before\": 480244, \"after\": 608572, \"delta\": 128328}\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/assess-native.py",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c",
+      "exit_code": 0,
+      "log": "artifacts/prover-rate/d/lead-pcs-terminal-native-before-final-assessment.log",
+      "output": "NATIVE_RECOMPUTED_ASSESSMENT_PASS {\"output_hex\": \"cbcad4d4d4d4d4d4\", \"vk_bytes\": 155, \"proof_bytes\": 480244, \"honest\": 1, \"rejections\": 8, \"read_denials\": 3, \"scope\": \"Native diagnostic only; root integration and full theorem remain pending\"}\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/assess-native.py",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c",
+      "exit_code": 0,
+      "log": "artifacts/prover-rate/d/lead-pcs-terminal-native-after-assessment.log",
+      "output": "NATIVE_RECOMPUTED_ASSESSMENT_PASS {\"output_hex\": \"cbcad4d4d4d4d4d4\", \"vk_bytes\": 155, \"proof_bytes\": 608572, \"honest\": 1, \"rejections\": 10, \"read_denials\": 3, \"scope\": \"Native diagnostic only; root integration and full theorem remain pending\"}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/agent/workspace/repo",
+        "worktree",
+        "add",
+        "--detach",
+        "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/materialized-joint-source",
+        "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c",
+      "exit_code": 0,
+      "log": "artifacts/prover-rate/d/lead-pcs-terminal-materialize.log",
+      "output": "Preparing worktree (detached HEAD 40cb0bb0)\nHEAD is now at 40cb0bb0 Integrate communicator handoff with current rejection and scoped profile evidence\n"
+    }
+  ],
+  "fresh_native": [
+    {
+      "arm": "native-before-final",
+      "honest": 1,
+      "rejections": 8,
+      "commands": [
+        {
+          "label": "honest",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 0,
+          "expected_accept": true,
+          "output": "[verify-warm] run 1/1 49.48 ms ACCEPT\n"
+        },
+        {
+          "label": "byteflip",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "byteflip.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 23.93 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+        },
+        {
+          "label": "wrong-output",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "wrong-output.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 6.29 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "cross-program",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+        },
+        {
+          "label": "stale-rom-root",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "stale-rom-root.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 6.54 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "stale-ram0-root",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "stale-ram0-root.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 6.59 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "bottom-oracle",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "bottom-oracle.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 33.83 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+        },
+        {
+          "label": "final-w",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "final-w.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 33.22 ms REJECT\nmagnetar-verify: REJECT \u2014 bit-table Ligerito argument rejected\n"
+        },
+        {
+          "label": "wrong-request",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4095",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 2.00 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 4095\n"
+        }
+      ]
+    },
+    {
+      "arm": "native-after",
+      "honest": 1,
+      "rejections": 10,
+      "commands": [
+        {
+          "label": "honest",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 0,
+          "expected_accept": true,
+          "output": "[verify-warm] run 1/1 57.68 ms ACCEPT\n"
+        },
+        {
+          "label": "byteflip",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "byteflip.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 30.62 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+        },
+        {
+          "label": "wrong-output",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "wrong-output.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 16.10 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "cross-program",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+        },
+        {
+          "label": "stale-rom-root",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "stale-rom-root.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 16.26 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "stale-ram0-root",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "stale-ram0-root.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 15.50 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+        },
+        {
+          "label": "bottom-oracle",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "bottom-oracle.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 45.83 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+        },
+        {
+          "label": "final-w",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "final-w.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 55.24 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+        },
+        {
+          "label": "wrong-request",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4095",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 5.61 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 4095\n"
+        },
+        {
+          "label": "joint-source-row",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "joint-source-row.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 30.86 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+        },
+        {
+          "label": "joint-source-path",
+          "argv": [
+            "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "joint-source-path.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/work/prover-rate-d/pcs-terminal-review-8c80db8c/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier",
+          "exit_code": 1,
+          "expected_accept": false,
+          "output": "[verify-warm] run 1/1 24.14 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+        }
+      ]
+    }
+  ],
+  "wire_delta_bytes": 128328,
+  "before_proof_bytes": 480244,
+  "after_proof_bytes": 608572,
+  "terminal_arguments": {
+    "before": 3,
+    "after": 1
+  },
+  "vk_bytes": 155,
+  "scope": "Independent raw-wire/receipt/source reconstruction plus fresh honest and18rejection checks. No new prove, no rebuild or production integration. Saved Landlock ABI4/three denial controls per arm verified by hashes; fresh replay used verifier-only cwd and did not claim fresh kernel confinement.",
+  "limitations": [
+    "short fibonacci seed25x32/request4096/133retirements/256rows, not2^20 or paper speed",
+    "adaptive multi-oracle extraction and NI composition open",
+    "virtual discharge and root integration/remeasurement open",
+    "all inherited required gaps open; no tuning or promotion",
+    "c309bb08b9af OPEN"
+  ],
+  "full_established_security_bits": 0
+}

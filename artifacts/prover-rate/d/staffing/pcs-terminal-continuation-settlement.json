@@ -1,0 +1,290 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s0:s5",
+  "status": "done",
+  "assignmentId": "ordinal:2",
+  "identity": {
+    "profileDigest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2",
+    "taskDigest": "sha256:dae372c1684f52e3af2e7ecf51961a820d454f1d40138a3681459e824dca70a9"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2",
+    "effectiveProfileDigest": "sha256:49e599e7078344260638773ce52db6f184a6b01a7ea39518682a9b7b3d74fb2a",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-13b4e49251ff"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s0:s5:attempt:acda3c2a-c26c-4746-9911-4dd5fa8f83ac",
+      "materializationReceiptDigest": "sha256:9d8ed42cb5a83a59328f59639af067986bd56510526a9ae9e4751eabc129e44f",
+      "bindingDigest": "sha256:66b1adad966e107f54fc5312f021761700d367b4043a124769bc2af0d0711561",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s0:s5:attempt:a0f12ff2-bc44-48d6-9dcd-46d2283661dc",
+      "materializationReceiptDigest": "sha256:9d8ed42cb5a83a59328f59639af067986bd56510526a9ae9e4751eabc129e44f",
+      "bindingDigest": "sha256:e29d1b09b3412bfbba7e5f1791b31f37e30db41173397b4465c34d4e24fbf12e",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s0:s5:attempt:a040979d-ed45-45a7-84e4-4e05793f65c3",
+      "materializationReceiptDigest": "sha256:9d8ed42cb5a83a59328f59639af067986bd56510526a9ae9e4751eabc129e44f",
+      "bindingDigest": "sha256:320851c9d0d883063afb4ffc102c0b959a955d2a2e2cf932024341e531e6c0e7",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793534173328,
+  "outRef": "sha256:ed71efa26a927a832d83d40168e3176013475f09483522d4752f643fc690f98a",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "validity": "PARTIAL_EXPERIMENTAL",
+    "completion": "SOURCE_AND_NATIVE_PACKET_CHECKED; KNOWLEDGE_PUBLICATION_UNCONFIRMED",
+    "summary": "Fixed ByteBreakdown using current canonical modeled_bytes_per_opening, including every bottom F256 element, raw length-prefix byte count and authenticated source-row path. Adapted joint engine/adapters to root terminal-v4. Actual source is base plus exact proposed shared-seam patches/modules, not an integrated candidate SHA.",
+    "git": {
+      "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-13b4e49251ff",
+      "head": "8c80db8cab69c11035b40c4fca2f594e48e18c9a",
+      "checked_source_packet": "0267230c6ed102a62325a9569377aee456fec91f",
+      "frozen_executables_evidence": "927467cedca992e9e9d3c370918021123755f3de",
+      "source_base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+      "root_terminal": "442edfac066b3a0321770fbd220f60770e9b51fd",
+      "recovered": "8b06cd32af58a152c2ed034171b321ff7f3bde98"
+    },
+    "native": {
+      "terminal_arguments": {
+        "before": 3,
+        "after": 1,
+        "oracles": [
+          "G",
+          "ROM",
+          "RAM0"
+        ]
+      },
+      "proof_bytes": {
+        "before": 480244,
+        "after": 608572,
+        "delta": 128328
+      },
+      "mosaic_bytes": {
+        "before": 273544,
+        "after": 401872
+      },
+      "vk_bytes": 155,
+      "request": 4096,
+      "retired_rv64i": 133,
+      "padded_virtual_rows": 256,
+      "seed_hex": "2525252525252525252525252525252525252525252525252525252525252525",
+      "lifted_claims": {
+        "G": 315,
+        "ROM": 1,
+        "RAM0": 2,
+        "total": 318,
+        "reduced_statements": 3
+      },
+      "source_rows_bytes": 177152,
+      "source_paths_bytes": 53984,
+      "terminal_bottom": {
+        "elements": 4,
+        "bytes": 128,
+        "raw_length_prefix_bytes": 0
+      },
+      "honest_accepts_per_arm": 1,
+      "rejections": {
+        "before": 8,
+        "after": 10
+      },
+      "kernel_read_denials_per_arm": 3
+    },
+    "checks": {
+      "release_build_both": "PASS env -u RUSTC_WRAPPER cargo build --release --offline --locked",
+      "selfcheck_both": "PASS 14/14",
+      "current_binding_both": "PASS fresh output directories",
+      "workspace": "578 passed, 2 ignored, 0 failed",
+      "rust_codec_canonical_model_python_raw_wire": "PASS",
+      "degraded_byte_evidence_refused": 3,
+      "degraded_native_receipts_refused": 5,
+      "fresh_base_patch_source_materialization": "PASS exact per-file SHA256",
+      "all_17_code_pages": "one fenced block each",
+      "native_rebuilt_while_active": false
+    },
+    "interfaces": {
+      "statement": "mpcs::evalarg::total::Statement { label:u32, params:LigeritoParams, root:[u8;32], point:Vec<F256>, value:F256 }",
+      "labels": {
+        "G": 0,
+        "ROM": 1,
+        "RAM0": 2
+      },
+      "root_ownership": "evalarg.rs export, params, terminal serde, C3/VK/shared field/hash/transcript interfaces, full extractor/NI theorem",
+      "virtual_boundary": "Reviewed virtual worker state digest sha256:a1821a2f09398719b58051e0f0fed5fba0ca9f6c176d26bcf9ca8952a0165c5c. Current commitments retained; no residual-only migration claimed. MissingConsumer(0) remains OPEN."
+    },
+    "pages": {
+      "early_owned_state": "pages/magnetar-rust-sandbox/work/prover-rate-d/pcs.md",
+      "current_state_copy_unconfirmed": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/current-state.md",
+      "assessment_unconfirmed": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/assessment.md",
+      "source_manifest_unconfirmed": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/source-manifest.json.md",
+      "code_evidence_prefix": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/",
+      "exact_batch_in_git": "artifacts/prover-rate/d/pcs/terminal-repair/publication-new-pages.txt",
+      "batch_index_in_git": "artifacts/prover-rate/d/pcs/terminal-repair/publication-new-index.json",
+      "timeout_receipt_in_git": "artifacts/prover-rate/d/pcs/terminal-repair/publication-outcome.json",
+      "page_count": 67,
+      "code_files": 17
+    },
+    "publication": {
+      "owned_state_initial": "SAVED successfully during first turn; final update unconfirmed",
+      "reads": "knowledge_read#1 failed stable mutation epoch; coordinator retry knowledge_read#2 failed behind same global writer pid338326. No third read.",
+      "write": "One all-new-page knowledge_record batch submitted once; timed out awaiting tools/call after 300s. Server mutation outcome UNKNOWN. No duplicate write attempted.",
+      "proposal_sha256": "3e30f017fb64b6bb0a5c4158333bd7aabb1bd67ed6b8d114318109881e6a8ac5",
+      "root_recovery": "Resolve original mutation/global lock before replay; do not blindly duplicate this write. Then CAS-update owned state from current-state.md with a fresh digest."
+    },
+    "limitations": {
+      "full_system_bits": 0,
+      "target_bits": 120,
+      "open": [
+        "adaptive multi-oracle extraction",
+        "NI composition",
+        "virtual discharge",
+        "root integration",
+        "independent root remeasurement",
+        "all inherited required gaps"
+      ],
+      "profile_2e20": "UNKNOWN until complete native receipt and honest verification",
+      "paper_rate": "UNKNOWN; target 7.2M cycles/s with all required soundness premises",
+      "historical": "rc3opt3, 1.92x, 1000x and pre-terminal 473364->633468B remain historical; c309bb08b9af remains open",
+      "outside_check": "Root rc4 3834738947a32bc34fa090731e4a78c4624b8d14 still NOT SOLVED: Keccak does not halt within4096; separately owned guest gap retained.",
+      "promotion": "NONE; no release/promotion claim",
+      "reader": "No Chromium; render UNKNOWN. Root communicator owns final reader acceptance.",
+      "continuity": "API Sandbox13b4/hostfcf4dd2fc3b4/provider01a196ce-0ec7-75b3-814d-4c4d0028180c retained across these turns. Historical8b06 native/provider differs. Codex gpt-6.1-sol/xhigh flags observed; subscription declared, admission/seat/turns UNKNOWN."
+    },
+    "rerun": "bash artifacts/prover-rate/d/pcs/terminal-repair/reproduce.sh ../pcs-terminal-rerun-FRESH"
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s0:s5",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793531409634,
+    "lastActivityAt": 1793534040890,
+    "idleMs": 182011,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 3,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793533627619,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627620,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793533627620,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627622,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793533627622,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627623,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793533627623,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627625,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793533627625,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627626,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793533627627,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793533627627,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      }
+    ]
+  }
+}
