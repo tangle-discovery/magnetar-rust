@@ -1,7 +1,7 @@
 ---
 kind: process
 ---
-# Repaired source profile: preparing native gate
+# Repaired source profile: native run active
 
 Current 2^20 profile: UNKNOWN until complete native receipt and honest verification.
 
@@ -15,6 +15,8 @@ Declared model: Codex/openai/gpt-6.1-sol/xhigh/subscription. Canonical skills an
 
 The pinned Rust 1.90.0 toolchain was absent and installed after checking available toolchains. [Failed command](preflight-blockers.log.md) is retained. Separate-target offline release build PASS; selfcheck PASS=14 FAIL=0 SKIP=0; current-binding PASS. The accounting ruler accepted its full fixture and rejected 19 degraded controls; native collector controls passed. These checks completed before the native profile.
 
-Next: freeze new immutable binaries, execute the small occupied native gate, then the exact same 2^20 ELF/seed/request as the inherited diagnostic. New raw evidence belongs here; old immutable binaries/data stay intact. Stage RSS remains sampled, kernel maxRSS lifetime only; nested markers use arrival windows. Scale guest remains separate from the contracted short Fibonacci ABI and paper-calibrated guest.
+The occupied native gate passed. Full native run started at 2026-11-01T11:11:05Z; PID 18906, native exec session 79826. Frozen source 3b2c9373b4f8b1913701ceb8daf52e09195400cd; prover SHA256 fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15. New raw evidence belongs here; old immutable binaries/data stay intact. Stage RSS remains sampled, kernel maxRSS lifetime only; nested markers use arrival windows. Scale guest remains separate from the contracted short Fibonacci ABI and paper-calibrated guest.
 
 Required gaps remain open and gate tuning. Full established security bits remain 0. S149/rho1/8 arithmetic is conditional. Target 7.2M cycles/s with every required premise; rc3opt3, 1.92x and 1000x remain historical pending bound-workload validation. c309bb08b9af stays open. No performance/security qualification or promotion follows from partial gates.
+
+Resume: inspect repaired-442edfa/e20/native/partial.json and final.json, then resume native exec session 79826. The existing runner performs honest verification and stage reconciliation after prove. Never rebuild/replace repaired-442edfa/frozen-bin or restart the completed baseline.
