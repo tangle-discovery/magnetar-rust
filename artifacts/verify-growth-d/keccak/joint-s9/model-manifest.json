@@ -1,0 +1,37 @@
+{
+  "files": {
+    "joint-two-boundaries.py": "33e6941ef8d9879b697ba38f23f3e4c17945619191700bcd010e1932100cbe49",
+    "two-boundaries.json": "4f98d293c788a5d4b76b3363e7bd7fdb8d76adc4c47bec32dbc377710361ec53",
+    "two-boundaries.log": "941be342cbf9fe924e171ba04daa8989afdc02f50c515211b7f5fb7935738a05",
+    "joint-global.py": "596c0d73961f54c595cdcf09e7b2531bc0c9d5d6c0bea94f33bf8358f5c496e8",
+    "global-search.json": "debb8a2409e641d72be1e73404257b2d1737281207101b6f278a6a32e4cc7437",
+    "global-search.log": "30beb993c8bf5e33c042e44fd77927cdd773e5a3547465361d0ac4c4bb14c083",
+    "global-wide.py": "d1f633d9cadb1a53fbb42c7a8ab959fa5bb089e9d60cb73bdfa36a122caf835e",
+    "global-wide.json": "cf474359d8e4ca0210a77dcda0c69a4d358ad8ab79fe47ae148a4b5a6ac95a10",
+    "global-wide.log": "d53379f34b97eeae0c5ef149d4826f962565c98c035108f1886c745ad9a202e6",
+    "nonlinear-bases.py": "73704cf1fa05603eeabc08fd8f49d5405fbbd1895166c4f6a13680dc4b06b95b",
+    "nonlinear-bases.json": "32eef162bc5209950d2f4666814437a372ad00cc853f11493ef1ed43064dffac",
+    "nonlinear-bases-seeded.log": "8ec0176b11c42c00cbbd1d3e20c7bd84b08cfba6fb3af68fa1ed213bfb523ba5",
+    "nonlinear-bases-unseeded.py": "521caeab581d706e5c37132f31066541b2bf0c260bc8981bb3b2a050524a1632",
+    "nonlinear-bases-unseeded.json": "1a4643807bfc3a82a343880042e23a1b7e698549881915088e36d44cc96d99b9",
+    "nonlinear-bases.log": "90db7fc1b3974249fdf570c35598dfb6bcfdf82d2a68d805c195ab8186875f6e",
+    "root-qemu-final.log": "e11dd7daffc8a41e92530b147a12fe27c192e6d981767af3dc2e1c436b545259"
+  },
+  "archive_bytes": 105324,
+  "archive_sha256": "4f28233328d04779b6d99379602b3fc1a273889c7a8ae1ee3ae254317d73bcc8",
+  "parts": [
+    {
+      "path": "model-capsule.00.b64",
+      "sha256": "27ebd1d5fa7203e21def8a52f8c409bc904fcd63c815598d6401e2668873a422"
+    },
+    {
+      "path": "model-capsule.01.b64",
+      "sha256": "4f36e4b8f38af3b9c1fd4230a450097ee7e38af319c92b2da971c685912c5806"
+    },
+    {
+      "path": "model-capsule.02.b64",
+      "sha256": "9df9bfaa8087767951607890955ef98bd71d099db2fbc179f16c6b5e15cdb850"
+    }
+  ],
+  "scope": "Finitepost30minmodeldiagnostics only, actual resourceusage, no nativeimprovementover4712, no universalbound. Seededbasis193 control retained; identity195 is a worse control, not a minimum."
+}

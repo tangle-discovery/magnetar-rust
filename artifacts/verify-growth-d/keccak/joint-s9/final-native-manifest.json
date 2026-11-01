@@ -1,0 +1,178 @@
+{
+  "files": {
+    "matched-sparse-proof/honest.stderr": "701ca0aae76b935d646e74dc9040da2a5500ae51e592857b9a4e5f7cdaf16a47",
+    "matched-sparse-proof/honest.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/modified-proof.stderr": "364acd136e0620518cb5325b198b4dcc2e39cbe0b965ce84d77638aa530dffa3",
+    "matched-sparse-proof/modified-proof.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/modified.bin": "72f6bec3584e0153dcd1b5eb6b62c56a59cec9bfc53c56ae11c52175110c3d24",
+    "matched-sparse-proof/other-preprocess.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/other-preprocess.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/other.vk": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "matched-sparse-proof/preprocess.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/preprocess.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/proof.bin": "5c91dd84fe36bc3263c644de07a866407426a2a17896b57fbfc3957aaec4a6bb",
+    "matched-sparse-proof/prove8192.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/prove8192.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/public.json": "814d47f5115fc27686f16e4f3cf0f7a1f7cc26db4f779db2ade6e0905879b403",
+    "matched-sparse-proof/receipt.json": "724da25db90a5b0dd30c2cd109795ad03f44395825707a58a7ec88b4915a1c4d",
+    "matched-sparse-proof/seed.bin": "219c906af7b0618db3d1fa377ab196a11a345377649ef7cce6f7ba91a3979db2",
+    "matched-sparse-proof/strict4096.stderr": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd",
+    "matched-sparse-proof/strict4096.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/vk.bin": "8f167ee3618e44895b401ba0269b7b9df66d57a237c2b002c1623e09e3a42c47",
+    "matched-sparse-proof/wrong-input.json": "1b8816ca4107005820f80cf20af0913614fb076022d54ede420da6f95cb1534b",
+    "matched-sparse-proof/wrong-input.stderr": "af3ea453e391dc7dd3f2e9e78a71708c6e58b248c46ab8112acd4fb6abf6a4c5",
+    "matched-sparse-proof/wrong-input.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/wrong-key.stderr": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "matched-sparse-proof/wrong-key.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/wrong-output.json": "00ef37a9576e2545938e47460c55b54a2aa6451caf65df3c4474dd21df45ef9b",
+    "matched-sparse-proof/wrong-output.stderr": "3565ca987820be4891c4b7a88f897b3b0b18afe1ee6341ce9b16e097084a90b1",
+    "matched-sparse-proof/wrong-output.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched-sparse-proof/wrong-request.stderr": "146d72d1bf8ae3aa583cca613ae7c78a1f592044acedac9655fb54ba6aeb2f7c",
+    "matched-sparse-proof/wrong-request.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sparse-counts/alt.qemu.jsonl": "29e2edec2c124efca072d2b0e932f5832a1ee69295eb5cf79af31b3aba199fd2",
+    "sparse-counts/alt.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/ff.qemu.jsonl": "b3eba088bd7844a8ef1f8b5bbd7fe445360e4e8a56ab14cbc78e04167921ff32",
+    "sparse-counts/ff.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-0.qemu.jsonl": "a002d47a58316d3cba052e062b8160bc3a80f617bc380f7844ad3da88a0729d2",
+    "sparse-counts/fresh-0.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-1.qemu.jsonl": "fde30bb8deced6f9f4aacbb0d170bd24ac7b3fe5ec4bb35ff581d2f8deec8d58",
+    "sparse-counts/fresh-1.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-2.qemu.jsonl": "1330f904f27787e287082393135b14e26763097bbb765dc8febdc8a069c92197",
+    "sparse-counts/fresh-2.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-3.qemu.jsonl": "7fbca1fbc91c47f4bce29b2bf5c34cf3582f9ba33de310b02fee988dfe2c8139",
+    "sparse-counts/fresh-3.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-4.qemu.jsonl": "a840d1ba645e8dd67c486d6cdf239a90d26aa857372ceedfd6df6b5744200406",
+    "sparse-counts/fresh-4.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/fresh-5.qemu.jsonl": "ac802d20604bf4eefa40665a91e51626a404899180742f4203f110fd7aeaacbe",
+    "sparse-counts/fresh-5.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/receipt.json": "0643bb9755a1944cb2bbf1de5811a9fb6a5729bd21b2137fd518d3715bcc10b8",
+    "sparse-counts/seq.qemu.jsonl": "6731092c3b29005884355b6968f765b8089162dde4514b6c0605c69c22d2e50d",
+    "sparse-counts/seq.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w0-bit0.qemu.jsonl": "61d960b5dc7f53d35f5d3f4f19ff178ae40d5d09753d156a58b4580fe1dcd2d6",
+    "sparse-counts/w0-bit0.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w0-bit63.qemu.jsonl": "06dc58b457d605cb53e9485a94a0ad95c687e9d50f642cf8dea03f484e389ff3",
+    "sparse-counts/w0-bit63.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w1-bit0.qemu.jsonl": "7944fff347a4bc2c108d5dba6021fa360b5d1d029d57be61c3415bd0c4be405f",
+    "sparse-counts/w1-bit0.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w1-bit63.qemu.jsonl": "a7c172a3780a8b55d5ee4e51e7351026f4b574e4c9339dda74021e13335baf99",
+    "sparse-counts/w1-bit63.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w2-bit0.qemu.jsonl": "80d62cdc8c3c4c18d4d2da91d6ccffa4a6685cf3862d0628761f6bc5ff1294c5",
+    "sparse-counts/w2-bit0.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w2-bit63.qemu.jsonl": "8745777c156931fab00f8a753a37abd306e8cf46342e3e56ea354ca4bf35d8d9",
+    "sparse-counts/w2-bit63.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w3-bit0.qemu.jsonl": "b5e717dd028fe453b7641c5a32885915a5ba5cd15f20a018ae2268c0204cd714",
+    "sparse-counts/w3-bit0.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/w3-bit63.qemu.jsonl": "d0cf6b1c64f8afbc51d05201b24e624463ea52832f4c17c024643c04c2281116",
+    "sparse-counts/w3-bit63.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-counts/zero.qemu.jsonl": "d5a81582a35c4784a067a161cd04b41aa59630404eabd0e2f94a44f7eba7f42a",
+    "sparse-counts/zero.qemu.jsonl.stderr": "412dbc3e6c740473603da94ab25e8a4f630e1aceba9187bcb26fb9c91f5d7afb",
+    "sparse-main.rs": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+    "sparse-main.json": "383e505a4ba673a2a7db1d004668df1c08f6bcb25108c69442f78307218c7e5e",
+    "sparse.elf": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+    "sparse-symbolic.json": "264e742937b53c4d25337686a1973d16b61b2a068bbe6e56503a885e7d7f31a9",
+    "sparse-symbolic.log": "5ead60a250b172e194f96f29cf4e4488f359351aeebbe38221485951eece3821",
+    "sparse-generation.log": "fbc008b2f6da8a59fe3b6939616d33fc2eaf06c3737e62be8bb6d9fe692715ae",
+    "sparse-build.log": "f6496be23d654084f2b343cb74c34f4447c4744f78c9857f7a47546243f16270",
+    "sparse-counts.log": "0c89d4fa9790c63b540c520d5139c63fcd8c6d3fffb23ba3ed562639c4c38ffd",
+    "matched-sparse.log": "8c535da09b95c78a61bb8d15ba5f2a4eb6314a031bf56c1a387cabfef8e4c055",
+    "final-summary.json": "9b8482c9eabb0a2ce7fe00558970ecbb300c8157e83aca302a7bd27c42f40160",
+    "final-evidence-manifest.json": "ea7d85bbc738f0f019baec18958bf76a040b803de5976b4cfa0616d5c13165f5",
+    "elf-audit.json": "87b52b0eb14525d46c4f2ae060ec1e99b9d91229f2d68978de4718e7052e9866",
+    "sparse-fips-final.json": "7013d0fe1334912144667ecbc31c9e0a117eb18b68b9a45f22a33e6dd85a47f2",
+    "sparse-selfcheck.log": "4dedf4e72c2c353439c2ac40444c29ffcdac713080822cba3cf08e863c9facac",
+    "sparse-workloads.log": "c0483016a42779b25baa012b425ee4c9431c7b5ed55170719a2ce087e24cdcd2",
+    "sparse-final-build.log": "9d6bea02fb83cdf5976662751becbd9150f6fba283080f00c337ef4832e2806b",
+    "sparse-final-binding.log": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+    "replay-final.log": "147eedf566364767990d6626ba61e95121aa9f99e539af2e82c8ea0e75a66c0b",
+    "seeds.json": "b78cd82a5d1b237851cbfddc3b6d31328d26f10adabe011e9aa26aa46222d969"
+  },
+  "archive_sha256": "37213a177b9715d1a56df43ae033300401c855d2aed4142de4609ebc261f3a14",
+  "archive_bytes": 747828,
+  "parts": [
+    {
+      "path": "final-native-capsule.00.b64",
+      "sha256": "5865f308d3a1cd0f9df8d01daed7f2d7b4a9c43af0f389278ff47244975fb9cf"
+    },
+    {
+      "path": "final-native-capsule.01.b64",
+      "sha256": "8e9cccdb326688ac693d3c667e66a8bba0f36753ebccc0037cbfb31b61ad14c1"
+    },
+    {
+      "path": "final-native-capsule.02.b64",
+      "sha256": "e983ba795a59d516c10bbd526037251d8952335611f8f59d3a1056a8f931cb36"
+    },
+    {
+      "path": "final-native-capsule.03.b64",
+      "sha256": "59ed44a7cca1d3d0b33ff145a6af4421a9e436f014462dd09e874dfde5e22057"
+    },
+    {
+      "path": "final-native-capsule.04.b64",
+      "sha256": "47259dd559ae03a98ea12a97e0a5fd0f5bd7efc16f4c60284fb06a624c996cfb"
+    },
+    {
+      "path": "final-native-capsule.05.b64",
+      "sha256": "7049e11ba6b8fa275cba7925ac31baa182d2e28f85f3924f9e8d165ea153e337"
+    },
+    {
+      "path": "final-native-capsule.06.b64",
+      "sha256": "8e56363f362e9bb522b5ad4e6ada4aa9530911e9b097a49cc277d6d6a235b263"
+    },
+    {
+      "path": "final-native-capsule.07.b64",
+      "sha256": "d0ba22cd379a2cf23ff8536bee6c5a6dc8f919e1be64c457d9a0680359ad37b1"
+    },
+    {
+      "path": "final-native-capsule.08.b64",
+      "sha256": "480c5dd91002e7209fdbc1a85096f882edcbb258dc7c50bab5bbab410736c943"
+    },
+    {
+      "path": "final-native-capsule.09.b64",
+      "sha256": "71d02913838f740e5e7eb14ede5f50ebf503d1d27fbd0ad0d812c52508e8a4f9"
+    },
+    {
+      "path": "final-native-capsule.10.b64",
+      "sha256": "6d5f7bb52677dcf6b87c2ac6b8a884d7602dd6f5dd93a5fee61111ae79821e19"
+    },
+    {
+      "path": "final-native-capsule.11.b64",
+      "sha256": "c99e5bab3c6ed4a791555e313c0f6d467d694a814afa9c92aecbf555ec6da053"
+    },
+    {
+      "path": "final-native-capsule.12.b64",
+      "sha256": "6235a94fe9937bae16c4de20e5a6ec2f9bfedbd6380dc7ef1faea92543904d42"
+    },
+    {
+      "path": "final-native-capsule.13.b64",
+      "sha256": "47f091db94a08f275c6c7018f701157fd1df8df213ed5e2b6159dc30b986db12"
+    },
+    {
+      "path": "final-native-capsule.14.b64",
+      "sha256": "683bfae69187aea80cb57dd1bf8b82b2f2f30e4490211e04ef51414919641fee"
+    },
+    {
+      "path": "final-native-capsule.15.b64",
+      "sha256": "f1b382f5ab4b30cb372b5fbae7f50b3cf0e00e07e7e4b56f9fa4a84384f4b348"
+    },
+    {
+      "path": "final-native-capsule.16.b64",
+      "sha256": "d2e57e8351456574f38a4cccb5f453df414a04946fee6785e3a2ead6bc5c73f6"
+    },
+    {
+      "path": "final-native-capsule.17.b64",
+      "sha256": "33add745beca76437cfe87539f0e1fe9351dee01afd7cef82e0a72ebb9ce96d9"
+    },
+    {
+      "path": "final-native-capsule.18.b64",
+      "sha256": "47734d4d5862d5ece32488a487e8e05c38883ef727052a19e26f3258c6b6be41"
+    },
+    {
+      "path": "final-native-capsule.19.b64",
+      "sha256": "68ea62b8cc8647668e31e310a4074018842e9c778667a8556afe265469225802"
+    },
+    {
+      "path": "final-native-capsule.20.b64",
+      "sha256": "0c4b78f4532ab9b221ff4ce7d9bfd9c9d5307fc36682d5c49b9c713b99a949a8"
+    }
+  ],
+  "scope": "Exact final4712 source/ELF, fullmatchednativeproofbytes,18independentQEMU/count traces, sourcecertificate andgates. Requested8192 isdiagnosticonly;4096fails;universalfeasibilityUNKNOWN."
+}
