@@ -224,7 +224,7 @@ fn complete_plan_rejects_missing_duplicate_swapped_or_relabelled_receipts() {
         ],
     )
     .unwrap();
-    let proof = spec.prove(&input, bits, &mut start()).unwrap();
+    let proof = spec.prove(&input, bits.clone(), &mut start()).unwrap();
     let receipt = spec.verify(&input, &proof, &mut start()).unwrap();
     let inputs = [input.clone(), direct.clone()];
     let result = plan.resolve(&inputs, &[(0, receipt.clone())]).unwrap();
@@ -245,6 +245,16 @@ fn complete_plan_rejects_missing_duplicate_swapped_or_relabelled_receipts() {
     let mut changed = inputs.clone();
     changed[0].value = changed[0].value + F256::ONE;
     assert!(plan.resolve(&changed, &[(0, receipt.clone())]).is_err());
+    // A valid reduction under another increment identity cannot satisfy this
+    // verifier-owned registry, even when all supplied table values coincide.
+    let initial: Vec<u8> = (0..8).map(|b| ((b * 31 + 13) & 1) as u8).collect();
+    let alternative =
+        PrefixState::new(PolyId::Segment(9), PolyId::Aux(16), 3, 3, initial, false).unwrap();
+    let alternate_proof = alternative.prove(&input, bits, &mut start()).unwrap();
+    let alternate_receipt = alternative
+        .verify(&input, &alternate_proof, &mut start())
+        .unwrap();
+    assert!(plan.resolve(&inputs, &[(0, alternate_receipt)]).is_err());
     let pending = ConsumerPlan::new(
         &layout,
         3,
@@ -276,7 +286,7 @@ fn repeated_segment_codes_use_subcube_slots() {
         },
     ])
     .unwrap();
-    let plan = ConsumerPlan::new(
+    assert!(ConsumerPlan::new(
         &layout,
         2,
         vec![
@@ -284,10 +294,25 @@ fn repeated_segment_codes_use_subcube_slots() {
             SegmentRoute::Pending("second subcube".into()),
         ],
     )
-    .unwrap();
-    let proof = spec.prove(&input, bits, &mut start()).unwrap();
-    let receipt = spec.verify(&input, &proof, &mut start()).unwrap();
-    assert!(plan
-        .resolve(&[input.clone(), input], &[(0, receipt)])
-        .is_err());
+    .is_err());
+    // Direct repeated-code subcubes retain their distinct ordered slots.
+    let plan =
+        ConsumerPlan::new(&layout, 2, vec![SegmentRoute::Direct, SegmentRoute::Direct]).unwrap();
+    assert_eq!(
+        plan.resolve(&[input.clone(), input], &[])
+            .unwrap()
+            .direct
+            .len(),
+        2
+    );
+    let _ = bits;
+    let malformed = SegmentLayout {
+        segments: vec![Segment {
+            id: PolyId::Segment(0),
+            log_len: usize::MAX,
+            suffix: 0,
+            padding: false,
+        }],
+    };
+    assert!(ConsumerPlan::new(&malformed, 2, vec![SegmentRoute::Direct]).is_err());
 }
