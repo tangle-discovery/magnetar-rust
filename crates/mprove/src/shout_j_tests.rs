@@ -191,6 +191,7 @@ fn shout_j_split_witness_requires_common_commitment() {
     let ap = vec![mpoly::eq_table256(&rp)[3]; 2];
     let spec = collision_spec(&st, a, ap, rho, c);
     let (p0, _) = sc_prove(&spec.sc, None, &mut tp);
+    shout_bind_terminal(&p0, &mut tp);
     let a0 = shout_nonzero(&mut tp);
     let alpha = shout_point(2, &mut tp);
     let gamma = shout_point(2, &mut tp);
@@ -210,6 +211,7 @@ fn shout_j_split_witness_requires_common_commitment() {
         Some((&[1, 1, 0, 0], &[1; 4], &support, &[1, 1, 1, 0, 0, 0, 0, 1])),
     );
     let (p1, _) = sc_prove(&spec.sc, None, &mut tp);
+    shout_bind_terminal(&p1, &mut tp);
     let proof = ShoutStageProof { scs: vec![p0, p1] };
     let (cls, _) = verify_shout(
         &st,
@@ -230,4 +232,53 @@ fn shout_j_split_witness_requires_common_commitment() {
         "split witness escaped common commitment"
     );
     println!("SPLIT_WITNESS_REJECTED_BY_COMMON_COMMITMENT");
+}
+
+#[test]
+fn shout_a_collision_terminals_precede_lookup_challenges() {
+    let st = ShoutStage::new(1, 2, 2);
+    let mut tp = Transcript::new("shout-a-terminal-boundary");
+    let (proof, _, _) = prove_shout(
+        &st,
+        &[0, 0, 1, 1],
+        &[1; 4],
+        &[6, 7],
+        &[1, 1, 1, 0, 0, 0, 0, 1],
+        5, 1, 6, 1, &mut tp,
+    ).unwrap();
+    // Replay the actual collision sumcheck through the common engine. That
+    // engine authenticates rounds; its caller owns terminal-message framing.
+    let replay_rounds = || {
+        let mut tr = Transcript::new("shout-a-terminal-boundary");
+        let (_, _, c) = collision_points(st.la, &mut tr);
+        let rho = shout_point(st.lt, &mut tr);
+        let spec = collision_spec(&st, vec![], vec![], rho, c);
+        let kinds: Vec<Vec<FacKind>> = spec.sc.products.iter()
+            .map(|p| p.iter().map(|f| f.kind.clone()).collect()).collect();
+        sc_verify(&kinds, st.lt, st.lt, F256::ZERO, dom::SHOUT,
+            &[], &proof.scs[0], &mut tr, None).unwrap();
+        tr
+    };
+    let mut required = replay_rounds();
+    let mut frame = b"Magnetar/Shout/sumcheck-terminal/v1".to_vec();
+    put_u32(&mut frame, proof.scs[0].finals.len() as u32);
+    put_fields256(&mut frame, &proof.scs[0].finals);
+    required.absorb_bytes(dom::SHOUT, &frame);
+    let expected = shout_nonzero(&mut required);
+    let unbound = shout_nonzero(&mut replay_rounds());
+    assert_ne!(expected, unbound, "omitting the message must change the next draw");
+
+    let mut actual = Transcript::new("shout-a-terminal-boundary");
+    let (_, _, c) = collision_points(st.la, &mut actual);
+    let rho = shout_point(st.lt, &mut actual);
+    collision_spec(&st, vec![], vec![], rho, c)
+        .verify(&proof.scs[0], &mut actual).unwrap();
+    assert_eq!(shout_nonzero(&mut actual), expected,
+        "collision terminal values must be fixed before lookup coefficients");
+
+    // The lookup terminal message must likewise precede later PCS challenges.
+    let mut tv = Transcript::new("shout-a-terminal-boundary");
+    verify_shout(&st, 1, 1, 6, 5, 3, &proof, &mut tv).unwrap();
+    assert_eq!(tp.challenge_field256(dom::PCS), tv.challenge_field256(dom::PCS));
+    println!("SHOUT_TERMINAL_BOUNDARY_PASS");
 }
