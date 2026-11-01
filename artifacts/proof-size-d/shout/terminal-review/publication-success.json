@@ -1,0 +1,19 @@
+{
+  "kind": "process",
+  "state": "47 final evidence/result pages published; requested terminal-review alias update pending its CAS read",
+  "at": "2026-11-01T12:09:43.158565+00:00",
+  "publication_receipt": "knowledge_record#9",
+  "publication_ok": true,
+  "pages_written": 47,
+  "publication_timing_ms": {
+    "lockWaitMs": 861495,
+    "lockHoldMs": 61653
+  },
+  "checked_review_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "checked_commit": "ee91bd9c1a9354ecd046fbe91723398d8d4b3f2d",
+  "branch_head": "9b39dde4a48a1f19905ac35ddd5383436a62a167",
+  "result_page": "pages/magnetar-rust-sandbox/work/proof-size-d-terminal-review-result.md",
+  "required_alias": "pages/magnetar-rust-sandbox/work/proof-size-d-terminal-review.md",
+  "pending_read": "knowledge_read#10",
+  "next": "Consume own read#10, update requested alias, submit_result. Never repeat pending calls. Fullsecurity0,target120; requiredgaps/c309bb08b9af open."
+}
