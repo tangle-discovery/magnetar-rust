@@ -223,6 +223,7 @@ def main():
     ap.add_argument('--arms',type=int,default=16)
     ap.add_argument('--sweeps',type=int,default=8)
     ap.add_argument('--cluster-trials',type=int,default=0)
+    ap.add_argument('--baseline-only',action='store_true')
     args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=False)
     original=json.loads(args.dag.read_text());finding=json.loads(args.finding.read_text())
     nodes,roots=graph(original,finding['dag']['outputs'])
@@ -240,9 +241,9 @@ def main():
     for arm in range(args.arms):
         rng=random.Random(0xF1600+arm)
         initial=baseline[:]
-        if arm % 3 == 1:
+        if not args.baseline_only and arm % 3 == 1:
             initial=[rng.randrange(64) if n['op'] not in ('seed','li','ld') else 0 for n in nodes]
-        elif arm % 3 == 2:
+        elif not args.baseline_only and arm % 3 == 2:
             for n in nodes:
                 if n['args']:
                     a,k=rng.choice(n['args']);initial[n['id']]=(initial[a]-k) % 64
@@ -259,10 +260,10 @@ def main():
     report=dict(status='CHECKED_ROTATION_FRAME_CONSTRUCTION_PRICING',scope=__doc__,host=host(),
         exact_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         benchmark_sha256=sha(Path(__file__).read_bytes()),dag_sha256=sha(args.dag.read_bytes()),
-        source_sha256=finding['source_sha256'],elf_sha256=finding['elf_sha256'],input_sha256=finding['input_sha256'],actual_retired=4658,requested=8192,
+        source_sha256=finding['source_sha256'],elf_sha256=finding['elf_sha256'],input_sha256=finding['input_sha256'],actual_retired=finding['actual_retired'],requested=8192,
         control=dict(rotations=cost(nodes,roots,baseline),price=control_price),
-        best=dict(rotations=best[0],price=price(circ,rr)),cluster_trials=args.cluster_trials,arms=args.arms,seeds_per_arm=len(seeds),rows=rows,
-        commands=[['python3','benches/keccak_rotation_frames.py','--dag',str(args.dag),'--finding',str(args.finding),'--out',str(args.out),'--arms',str(args.arms),'--sweeps',str(args.sweeps),'--cluster-trials',str(args.cluster_trials)]],
+        best=dict(rotations=best[0],price=price(circ,rr)),baseline_only=args.baseline_only,cluster_trials=args.cluster_trials,arms=args.arms,seeds_per_arm=len(seeds),rows=rows,
+        commands=[['python3','benches/keccak_rotation_frames.py','--dag',str(args.dag),'--finding',str(args.finding),'--out',str(args.out),'--arms',str(args.arms),'--sweeps',str(args.sweeps),'--cluster-trials',str(args.cluster_trials)]+(['--baseline-only'] if args.baseline_only else [])],
         next='If frames fail, test packed bit-plane/row representations with full transpose and RV64I shift costs; do not infer a global lower bound.')
     (args.out/'finding.json').write_text(json.dumps(report,indent=2)+'\n')
     print('KECCAK_FRAMES_PASS','control='+str(report['control']['rotations']),'best='+str(best[0]))
