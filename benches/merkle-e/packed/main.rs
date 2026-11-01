@@ -4,7 +4,7 @@
 
 #[path = "../../../guests/src/common/mod.rs"]
 mod common;
-#[path="../../../guests/src/sha256-merkle-path/word_sha.rs"]
+#[path="scalar_sha.rs"]
 mod word_sha;
 mod pair;
 

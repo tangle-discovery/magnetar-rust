@@ -1,13 +1,13 @@
 {
-  "commit": "b8bd584ad920cbeca07cf82fda26f2c61a5a761f",
+  "commit": "1b34b07177dfebfe31b858c7952057a18365e6ae",
   "elf_sha256": "196f6cffb301b236c7a2219090cd60e721f7f7f810232648b5cee809912a28fd",
   "raw_sha256": "7b9b8e4a600b8fbca06d62c7d6fd9370412d69a91cafc3a48a6ece2781f6e88d",
   "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
   "source_sha256": {
-    "benches/merkle-e/packed/main.rs": "b04e50bdb63d57445edc4b85c8998e7ffdd81851bdd5c40d8b44aa45e54b6a52",
-    "benches/merkle-e/packed/pair.rs": "2a2f31ff511dbdb65b10a345bc356f9c3705f96877f7fefce0033a5c1085a4c1",
-    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
-    "guests/src/sha256-merkle-path/word_sha.rs": "26bb3a2a451b28d26ad3942eea97c59220d0182eda96f255cea4c1d622cc7bf2"
+    "benches/merkle-e/packed/main.rs": "ae7b24bedab0946decc1e10288a721d4d3be1b2aa048c765f4923eac31a09031",
+    "benches/merkle-e/packed/pair.rs": "c8e85e2809d81680babe86763d582ad1585a8751ffe41a8a1bd93813215a59d4",
+    "benches/merkle-e/packed/scalar_sha.rs": "26bb3a2a451b28d26ad3942eea97c59220d0182eda96f255cea4c1d622cc7bf2",
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d"
   },
   "host": "3c3411f264a7",
   "cpu_model": "model name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",

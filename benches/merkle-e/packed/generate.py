@@ -19,8 +19,8 @@ const GUARD: u64=0x7fff_ffff_7fff_ffff;
 
 #[inline(always)]
 pub const fn dup(x:u32)->u64 { (x as u64)|((x as u64)<<32) }
-// Keep variable broadcast as shifts/OR even when prebuilt libcore's array
-// iterator functions have target attributes permitting multiplication.
+// Keep variable broadcast as shifts/OR. The first broadcast/array-map
+// source emitted MUL and was correctly refused; its compiler cause is open.
 #[inline(always)]
 pub fn dup_var(x:u32)->u64 {
     let out:u64;
