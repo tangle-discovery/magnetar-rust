@@ -44,7 +44,11 @@ def audit(data):
         geometry=raw[prefix+'geometry-after.stdout']
         assert f'proof\tretired={row["retired"]}\trequested={row["requested"]}\tlog_t={e}' in geometry
         assert f'a1\tlog_t={e}\tsource_blocks=16\tpcs_claims=19\trounds={e}\tdegree=4\twire_bytes={688+160*e}' in geometry
-        assert 's1\trows=4349\tnnz=15731' in geometry
+        before=raw[prefix+'geometry-before.stdout']
+        assert re.search(r'geometry[^\n]+',geometry).group() == re.search(r'geometry[^\n]+',before).group()
+        assert re.search(r's1\trows=\d+\tnnz=\d+',geometry).group() == re.search(r's1\trows=\d+\tnnz=\d+',before).group()
+        if meta.get('shape','fibonacci-scale') == 'fibonacci-scale':
+            assert 's1\trows=4349\tnnz=15731' in geometry
         wall=[]; cpu=[]
         for i in range(5):
             rec=json.loads(raw[prefix+f'matched-cold-{i}.json'])
