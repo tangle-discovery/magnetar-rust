@@ -16,6 +16,8 @@
 //! runs mosaic batching -> ring switch -> ONE evalarg open. The standalone
 //! prove_pcs/verify_pcs wrappers absorb cm_G immediately before this opening.
 
+pub mod total;
+
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
 use mfield::K;
@@ -503,6 +505,23 @@ pub fn open_prepared_pcs(
     stage_claims: &[(u32, Vec<F256>, F256)],
     ts: &mut Transcript,
 ) -> Result<PcsProof, String> {
+    let (reduced, input) = reduce_prepared_pcs(prepared, vs_claims, stage_claims, ts)?;
+    let mut prover = LigeritoProver::with_matrix(input.statement.params, input.table, input.matrix);
+    let lig = prover.open(ts, &input.statement.point, input.statement.value);
+    Ok(PcsProof {
+        cm_g: reduced.cm_g,
+        batch: reduced.batch,
+        rs: reduced.rs,
+        lig,
+    })
+}
+
+fn reduce_prepared_pcs(
+    prepared: PreparedPcs,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    ts: &mut Transcript,
+) -> Result<(total::WitnessReduction, mpcs::evalarg::total::ProverInput), String> {
     let PreparedPcs {
         cm_g,
         g,
@@ -646,6 +665,7 @@ pub fn open_prepared_pcs(
         claims.push((i, pt.clone(), v));
     }
     canonicalize(&mut claims);
+    total::trace_claims(total::WITNESS, &ml, &codes, &claims);
     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
         for (i, pt, v) in claims.iter() {
             eprintln!("PIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
@@ -723,15 +743,21 @@ pub fn open_prepared_pcs(
     let (rs, r_eval, v_eval) = prove_ringswitch_with_eval_packed(ts, &g, &batch.r_G, batch.v_G);
     crate::c3::tmark("pcs:ringswitch");
     crate::c3::rmark("pcs:ringswitch");
-    // the packed G moves into the Ligerito prover as its table `t`
-    let mut prover = LigeritoProver::with_matrix(params, g, matrix);
-    let lig = prover.open(ts, &r_eval, v_eval);
-    Ok(PcsProof {
-        cm_g,
-        batch,
-        rs,
-        lig,
-    })
+    let statement = mpcs::evalarg::total::Statement {
+        label: total::WITNESS,
+        params,
+        root: cm_g,
+        point: r_eval,
+        value: v_eval,
+    };
+    Ok((
+        total::WitnessReduction { cm_g, batch, rs },
+        mpcs::evalarg::total::ProverInput {
+            statement,
+            table: g,
+            matrix,
+        },
+    ))
 }
 
 /// Section 6.1 gate (operator ruling 2026-10-20): the verifier DERIVES the
@@ -817,6 +843,34 @@ pub fn verify_pcs_after_commit(
     proof: &PcsProof,
     ts: &mut Transcript,
 ) -> Result<(), String> {
+    let s = verify_witness_reduction(
+        a_rom,
+        log_t,
+        extra,
+        vs_claims,
+        stage_claims,
+        &proof.cm_g,
+        &proof.batch,
+        &proof.rs,
+        ts,
+    )?;
+    if !lig_verify(&s.params, &s.root, &s.point, s.value, &proof.lig, ts) {
+        return Err("Ligerito eval argument rejected".into());
+    }
+    Ok(())
+}
+
+fn verify_witness_reduction(
+    a_rom: u32,
+    log_t: u32,
+    extra: &[(u32, usize)],
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    cm_g: &[u8; 32],
+    batch: &BatchOutput,
+    rs: &RingSwitchProof,
+    ts: &mut Transcript,
+) -> Result<mpcs::evalarg::total::Statement, String> {
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
     mpcs::prof::mark("vpcs:layout");
     let mut comp_lens = seg_comp_lens(a_rom, log_t);
@@ -861,21 +915,22 @@ pub fn verify_pcs_after_commit(
         ts.absorb_field256(dom::MOSAIC, *v_i);
     }
     mpcs::prof::mark("vpcs:claim_absorbs");
-    let r_g_derived =
-        mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
-            .map_err(|e| format!("mosaic batch: {e}"))?;
+    let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &batch.round_msgs, batch.v_G)
+        .map_err(|e| format!("mosaic batch: {e}"))?;
     mpcs::prof::mark("vpcs:mosaic_batch");
-    if r_g_derived != proof.batch.r_G {
+    if r_g_derived != batch.r_G {
         return Err("mosaic: echoed r_G != redrawn round challenges".into());
     }
-    let (r_eval, v_eval) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
-        .map_err(|e| format!("ring switch: {e}"))?;
+    let (r_eval, v_eval) =
+        check_ringswitch(ts, &batch.r_G, batch.v_G, rs).map_err(|e| format!("ring switch: {e}"))?;
     mpcs::prof::mark("vpcs:ringswitch");
-    if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
-        return Err("Ligerito eval argument rejected".into());
-    }
-    mpcs::prof::mark("vpcs:ligerito");
-    Ok(())
+    Ok(mpcs::evalarg::total::Statement {
+        label: total::WITNESS,
+        params,
+        root: *cm_g,
+        point: r_eval,
+        value: v_eval,
+    })
 }
 
 // ---- SECTION_MOSAIC codec ----
@@ -1365,16 +1420,40 @@ pub struct BitTableOpening {
 
 pub fn open_bit_table_claims(
     bits: &[u8],
-    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
+    claims: &[(Vec<F256>, F256)],
     params_log_len: u32,
     ts: &mut Transcript,
 ) -> Result<(BitTableOpening, [u8; 32]), String> {
+    let (reduced, input) = reduce_bit_table_claims(total::ROM, bits, claims, params_log_len, ts)?;
+    let s = input.statement;
+    let lig = LigeritoProver::with_matrix(s.params, input.table, input.matrix)
+        .open(ts, &s.point, s.value);
+    Ok((
+        BitTableOpening {
+            batch: reduced.batch,
+            rs: reduced.rs,
+            lig,
+        },
+        s.root,
+    ))
+}
+
+fn reduce_bit_table_claims(
+    label: u32,
+    bits: &[u8],
+    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<(total::BitTableReduction, mpcs::evalarg::total::ProverInput), String> {
     let log_len = bits.len().trailing_zeros() as usize;
     if bits.len() != 1usize << log_len {
         return Err("bit table not a power-of-two length".into());
     }
     if log_len < PACK_VARS + 1 {
         return Err("bit table too small for the ring switch".into());
+    }
+    if params_log_len as usize + PACK_VARS != log_len {
+        return Err("bit table parameter/table length mismatch".into());
     }
     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
         .map_err(|e| format!("bit-table layout: {e}"))?;
@@ -1412,11 +1491,24 @@ pub fn open_bit_table_claims(
         }
         ts.absorb_field256(dom::MOSAIC, *v);
     }
+    total::trace_claims(label, &layout, &[label], &mclaims);
     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
     let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
-    let mut prover = LigeritoProver::with_matrix(lig_params, packed, matrix);
-    let lig = prover.open(ts, &r_eval, v_eval);
-    Ok((BitTableOpening { batch, rs, lig }, cm))
+    let statement = mpcs::evalarg::total::Statement {
+        label,
+        params: lig_params,
+        root: cm,
+        point: r_eval,
+        value: v_eval,
+    };
+    Ok((
+        total::BitTableReduction { batch, rs },
+        mpcs::evalarg::total::ProverInput {
+            statement,
+            table: packed,
+            matrix,
+        },
+    ))
 }
 
 pub fn verify_bit_table_claims(
@@ -1426,6 +1518,30 @@ pub fn verify_bit_table_claims(
     params_log_len: u32,
     ts: &mut Transcript,
 ) -> Result<(), String> {
+    let reduced = total::BitTableReduction {
+        batch: BatchOutput {
+            r_G: opening.batch.r_G.clone(),
+            v_G: opening.batch.v_G,
+            round_msgs: opening.batch.round_msgs.clone(),
+        },
+        rs: RingSwitchProof::from_bytes(&opening.rs.to_bytes()).ok_or("ring clone")?,
+    };
+    let s = verify_bit_table_reduction(total::ROM, claims, cm, &reduced, params_log_len, ts)?;
+    if lig_verify(&s.params, &s.root, &s.point, s.value, &opening.lig, ts) {
+        Ok(())
+    } else {
+        Err("bit-table Ligerito argument rejected".into())
+    }
+}
+
+fn verify_bit_table_reduction(
+    label: u32,
+    claims: &[(Vec<F256>, F256)],
+    cm: &[u8; 32],
+    opening: &total::BitTableReduction,
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<mpcs::evalarg::total::Statement, String> {
     let n = claims.len();
     if n == 0 {
         return Err("no claims".into());
@@ -1474,19 +1590,13 @@ pub fn verify_bit_table_claims(
     }
     let (r_eval, v_eval) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
         .map_err(|e| format!("bit-table ring switch: {e}"))?;
-    let ok = lig_verify(
-        &params_for_log_len_lagrange(params_log_len),
-        cm,
-        &r_eval,
-        v_eval,
-        &opening.lig,
-        ts,
-    );
-    if ok {
-        Ok(())
-    } else {
-        Err("bit-table Ligerito argument rejected".into())
-    }
+    Ok(mpcs::evalarg::total::Statement {
+        label,
+        params: params_for_log_len_lagrange(params_log_len),
+        root: *cm,
+        point: r_eval,
+        value: v_eval,
+    })
 }
 
 #[cfg(test)]

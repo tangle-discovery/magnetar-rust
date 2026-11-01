@@ -34,6 +34,8 @@
 //! is disclosed and absorbed before the last query set; the verifier folds
 //! it independently to obtain the terminal oracle value.
 
+pub mod total;
+
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
