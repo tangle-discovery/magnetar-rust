@@ -778,6 +778,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         put(&mut r, cols.fl_retired(0) as u64, retired, 32);
 
         // store_copy / lowbits / tape
+        r[cols.a(alu_bits::STORE_ALIGN0, 0) as usize] = ((c == class::STORE) as u8) & (row.width & 1);
+        r[cols.a(alu_bits::STORE_ALIGN1, 0) as usize] = ((c == class::STORE) as u8) & ((row.width >> 1) & 1);
+        r[cols.a(alu_bits::STORE_ALIGN2, 0) as usize] = ((c == class::STORE) as u8) & (row.width & (row.width >> 1) & 1);
         put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
         put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);

@@ -7,8 +7,8 @@
 //!   the run; halting is ECALL 93 with a0 == 0.
 //! - Loads/stores must be naturally aligned (`addr % width == 0`), else
 //!   `LoadMisaligned`/`StoreMisaligned`. Effective address =
-//!   `(rs1 + imm) mod 2^64`, then taken modulo 2^32 (the address space
-//!   wraps; conforming programs never rely on it).
+//!   `(rs1 + imm) mod 2^64`, which must lie in `[0,2^32)`; otherwise
+//!   `DataAddressOutOfRange`. Memory indices never truncate upper bits.
 //! - Stores fault with `StoreToImem` if ANY byte of `[addr, addr+width)`
 //!   intersects a PF_X range. Check order: alignment first, then IMEM.
 //! - Harvard memory: loads read the data image (dsegs) with zero fill for
@@ -378,13 +378,13 @@ impl Machine {
                 }
             }
             Inst::Lb { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 let v = self.load_raw(addr, 1);
                 wr!(rd, (v as u8 as i8) as i64 as u64);
                 self.pc = next4(pc)?;
             }
             Inst::Lh { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 if addr % 2 != 0 {
                     return Err(Fault::LoadMisaligned { addr, width: 2 });
                 }
@@ -393,7 +393,7 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Lw { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 if addr % 4 != 0 {
                     return Err(Fault::LoadMisaligned { addr, width: 4 });
                 }
@@ -402,7 +402,7 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Ld { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 if addr % 8 != 0 {
                     return Err(Fault::LoadMisaligned { addr, width: 8 });
                 }
@@ -411,13 +411,13 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Lbu { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 let v = self.load_raw(addr, 1);
                 wr!(rd, v & 0xff);
                 self.pc = next4(pc)?;
             }
             Inst::Lhu { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 if addr % 2 != 0 {
                     return Err(Fault::LoadMisaligned { addr, width: 2 });
                 }
@@ -426,7 +426,7 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Lwu { rd, rs1, imm } => {
-                let addr = ea(self.x[rs1 as usize], imm);
+                let addr = ea(self.x[rs1 as usize], imm)?;
                 if addr % 4 != 0 {
                     return Err(Fault::LoadMisaligned { addr, width: 4 });
                 }
@@ -435,12 +435,12 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Sb { rs1, rs2, imm } => {
-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
+                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
                 self.store(addr, 1, val)?;
                 self.pc = next4(pc)?;
             }
             Inst::Sh { rs1, rs2, imm } => {
-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
+                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
                 if addr % 2 != 0 {
                     return Err(Fault::StoreMisaligned { addr, width: 2 });
                 }
@@ -448,7 +448,7 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Sw { rs1, rs2, imm } => {
-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
+                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
                 if addr % 4 != 0 {
                     return Err(Fault::StoreMisaligned { addr, width: 4 });
                 }
@@ -456,7 +456,7 @@ impl Machine {
                 self.pc = next4(pc)?;
             }
             Inst::Sd { rs1, rs2, imm } => {
-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
+                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
                 if addr % 8 != 0 {
                     return Err(Fault::StoreMisaligned { addr, width: 8 });
                 }
@@ -649,10 +649,10 @@ impl Machine {
     }
 }
 
-/// Effective address: (rs1 + imm) mod 2^32.
+/// Full RV64 effective address, checked against the guest data space.
 #[inline]
-fn ea(rs1v: u64, imm: i64) -> u32 {
-    rs1v.wrapping_add(imm as u64) as u32
+fn ea(rs1v: u64, imm: i64) -> Result<u32, Fault> {
+    data_address(rs1v.wrapping_add(imm as u64))
 }
 
 /// Sign-extend a u32 to u64.

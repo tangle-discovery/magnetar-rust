@@ -928,6 +928,30 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
     }
 
     // ---------- binds ----------
+    // Natural alignment is a source constraint even when all loaded or
+    // stored bits are zero. Extracting a zero window cannot prove it.
+    for (bit, kinds) in [
+        (0, vec![crate::visa::loadk::LH, crate::visa::loadk::LHU,
+            crate::visa::loadk::LW, crate::visa::loadk::LWU, crate::visa::loadk::LD]),
+        (1, vec![crate::visa::loadk::LW, crate::visa::loadk::LWU, crate::visa::loadk::LD]),
+        (2, vec![crate::visa::loadk::LD]),
+    ] {
+        b.zeq("load.aligned", "gated load kind forbids low SUM address bit",
+            kinds.into_iter().map(|k| c.fldkoh(k)).collect(), vec![c.a(ab::SUM, bit)]);
+    }
+    for (target, lhs, rhs) in [
+        (ab::STORE_ALIGN0, c.fclass(class::STORE), c.fwidth(0)),
+        (ab::STORE_ALIGN1, c.fclass(class::STORE), c.fwidth(1)),
+        (ab::STORE_ALIGN2, c.a(ab::STORE_ALIGN0, 0), c.fwidth(1)),
+    ] {
+        b.prod("store.align_gate", "store alignment gate from authenticated width bits",
+            vec![lhs], vec![rhs], c.a(target, 0));
+    }
+    for (gate, bit) in [(ab::STORE_ALIGN0, 0), (ab::STORE_ALIGN1, 0),
+        (ab::STORE_ALIGN1, 1), (ab::STORE_ALIGN2, 2)] {
+        b.zeq("store.aligned", "gated store width forbids low SUM address bit",
+            vec![c.a(gate, 0)], vec![c.a(ab::SUM, bit)]);
+    }
     b.lin(
         "bind.valid",
         "flags.VALID = ROM retire",

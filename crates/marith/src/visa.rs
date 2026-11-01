@@ -287,7 +287,10 @@ pub mod alu_bits {
     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
-    pub const WIDTH: u32 = 1743;
+    pub const STORE_ALIGN0: u32 = 1743; // class[STORE] * width[0]
+    pub const STORE_ALIGN1: u32 = 1744; // class[STORE] * width[1]
+    pub const STORE_ALIGN2: u32 = 1745; // class[STORE] * width[0] * width[1]
+    pub const WIDTH: u32 = 1746;
 }
 
 /// Machine config: which classes the emitted matrices cover.
