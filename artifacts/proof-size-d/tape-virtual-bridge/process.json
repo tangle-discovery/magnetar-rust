@@ -1,0 +1,93 @@
+{
+  "kind": "process",
+  "identity_source": "configured current branch and native execution in this renewed container",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-4859246575ec",
+  "nativeSandboxID": "sandbox-4859246575ec",
+  "inherited_nativeSandboxID": "sandbox-63dcce7d571d",
+  "profile": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "materialization_receipt": "not supplied; mounted profile is declared capability, not a separate admission receipt",
+  "mounts": {
+    "/home/agent/skills/research-director/SKILL.md": {
+      "bytes": 17314,
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+    },
+    "/home/agent/skills/be-ambitious/SKILL.md": {
+      "bytes": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    "/home/agent/skills/profile-authoring/SKILL.md": {
+      "bytes": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    "/home/agent/inputs/commission.md": {
+      "bytes": 37640,
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025"
+    },
+    "/home/agent/inputs/previous.md": {
+      "bytes": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    "/home/agent/inputs/claims.json": {
+      "bytes": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    "/home/agent/inputs/profile-examples/codex.json": {
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    }
+  },
+  "descendants": 0,
+  "hypothesis": "Full Tape128 claims can be checked by the actual common G using all source-defined byte/length/valid/padding terms.",
+  "rival": "D4 byte equality alone supplies the whole incoming Tape claim.",
+  "decisive_observation": "65 children consumed by native common PCS; producer adapter rejects its 65 missing same-point endpoints.",
+  "owned_new_source": [
+    "benches/tape-virtual-consumer-bridge.rs",
+    "crates/mprove/src/tape_virtual_bridge.rs"
+  ],
+  "production_shared_files_changed": [],
+  "retained_prior_code": "0d24c6263c8ac5f21033648100163287fb8858c9",
+  "retained_prior_evidence": "9239b91d73af5dbf1180e9488e19ae55485ed44a",
+  "prior_publications_12_through_15": "pending; not retried",
+  "lookup_this_turn": "one Knowledge lookup did not return; stopped without retry",
+  "next_eligible_route": "root/prover native Tape incoming-claim producer plus root C3 activation; consumer integration uses explicit Request.component and PendingTape leaves",
+  "diagnostics": [
+    {
+      "operation": "first exploratory compilation against retained 9239 dependencies",
+      "error_log": "compile-first.log",
+      "resolved": "replay verifier prefixes instead of unsupported Transcript/EncodedMatrix cloning; source root frozen to c69"
+    },
+    {
+      "operation": "frozen archive offline build",
+      "error_log": "failed-build-missing-guest-tool.log",
+      "resolved": "include the workspace member guests/tools in the archive; canonical sources unchanged"
+    },
+    {
+      "operation": "one formatting command",
+      "argv": [
+        "/",
+        "home/agent/.cargo/bin/rustfmt",
+        "--check",
+        "--edition",
+        "2021",
+        "repo/benches/tape-virtual-consumer-bridge.rs",
+        "repo/crates/mprove/src/tape_virtual_bridge.rs"
+      ],
+      "exit": 126,
+      "error": "/bin/bash: line 9: /: Is a directory",
+      "resolved": "corrected absolute rustfmt path; final check exit 0"
+    },
+    {
+      "operation": "git commit",
+      "exit": 128,
+      "error": "Author identity unknown; fatal: unable to auto-detect email address",
+      "resolved": "set repository-local Codex identity matching retained code; no global git configuration changed"
+    }
+  ]
+}

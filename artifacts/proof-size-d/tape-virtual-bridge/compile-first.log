@@ -1,0 +1,36 @@
+warning: unused import: `ComponentClaim`
+  --> /home/agent/workspace/repo/benches/tape-virtual-consumer-bridge.rs:12:42
+   |
+12 | use tape_virtual_bridge::{absorb_claims, ComponentClaim, TapeBridge, Term, CHILDREN};
+   |                                          ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+error[E0599]: no method named `clone` found for struct `Transcript` in the current scope
+  --> /home/agent/workspace/repo/benches/tape-virtual-consumer-bridge.rs:69:21
+   |
+69 |     let mut tv = tp.clone();
+   |                     ^^^^^ method not found in `Transcript`
+
+error[E0599]: no method named `clone` found for struct `Transcript` in the current scope
+  --> /home/agent/workspace/repo/benches/tape-virtual-consumer-bridge.rs:89:21
+   |
+89 |     let prefix = tp.clone(); let verify_prefix = tv.clone();
+   |                     ^^^^^ method not found in `Transcript`
+
+error[E0599]: no method named `clone` found for struct `EncodedMatrix` in the current scope
+   --> /home/agent/workspace/repo/benches/tape-virtual-consumer-bridge.rs:120:101
+    |
+120 |     let mut lig_prover = mpcs::evalarg::LigeritoProver::with_matrix(params.clone(),g.clone(),matrix.clone());
+    |                                                                                                     ^^^^^ method not found in `EncodedMatrix`
+
+error[E0308]: mismatched types
+   --> /home/agent/workspace/repo/benches/tape-virtual-consumer-bridge.rs:205:197
+    |
+205 | ...al_claims={} cm_g={}",records.iter().filter(|x| x.retired).count(),1usize<<n,sys.log_t,sys.a_rom,output.len(),g_log,ml.n_components(),...
+    |                                                    ^^^^^^^^^ expected `bool`, found `u32`
+
+error: aborting due to 4 previous errors; 1 warning emitted
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.

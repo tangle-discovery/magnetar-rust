@@ -1,0 +1,10 @@
+.source/
+.target/
+bridge.bin
+*.gate.bin
+*.values.bin
+vs.bin
+tape.bin
+.small.elf
+build.log
+compile.log

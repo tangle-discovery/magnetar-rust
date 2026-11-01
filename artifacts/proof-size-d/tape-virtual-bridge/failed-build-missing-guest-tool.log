@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/run_bridge.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/run_bridge.py", line 90, in main
+    run([cargo, 'build', '--release', '--offline', '--locked', '-p', 'mprove'], 'build.log', source)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/run_bridge.py", line 45, in run
+    raise RuntimeError(f'{log}: exit {p.returncode}: {p.stdout[-3000:]!r}')
+RuntimeError: build.log: exit 101: b'error: failed to load manifest for workspace member `/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/.source/guests/tools/normalize`\nreferenced by workspace at `/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/.source/Cargo.toml`\n\nCaused by:\n  failed to read `/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/.source/guests/tools/normalize/Cargo.toml`\n\nCaused by:\n  No such file or directory (os error 2)\n'
