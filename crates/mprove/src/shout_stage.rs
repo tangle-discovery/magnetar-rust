@@ -88,6 +88,27 @@ pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {
 // Bits are committed before these draws. Collision and lookup terminal
 // claims are discharged against the SAME OHF/Pc/Fetch/ROM commitments.
 // No PF/Fy/Ry prover-derived factor is accepted without a consumer.
+// Version 1 binds every terminal before dependent challenges. Prior
+// unversioned encodings/transcripts are incompatible and are rejected.
+const SHOUT_TRANSCRIPT_VERSION: u32 = 1;
+const SHOUT_COLLISION_TERMINAL: &[u8] = b"shout-collision-terminal-v1";
+const SHOUT_LOOKUP_TERMINAL: &[u8] = b"shout-lookup-terminal-v1";
+
+fn absorb_shout_terminal(label: &[u8], proof: &ScProof, ts: &mut Transcript) {
+    let mut shape = vec![SHOUT_TRANSCRIPT_VERSION as u64, proof.rounds.len() as u64];
+    shape.extend(proof.rounds.iter().map(|r| r.len() as u64));
+    // Reuse the shared frame and transcript: stage, version, round shape,
+    // terminal count, and all canonical 32-byte F256 values in wire order.
+    msumcheck::absorb_frame(
+        &mut TsBridge(ts),
+        dom::SHOUT,
+        label,
+        &shape,
+        proof.rounds.len() as u64,
+        &proof.finals,
+    );
+}
+
 #[derive(Clone)]
 pub struct ShoutStageProof {
     pub scs: Vec<ScProof>,
@@ -464,6 +485,7 @@ pub fn prove_shout(
     }
     let spec = collision_spec(st, a, ap, rho, c);
     let (collision, cls) = sc_prove(&spec.sc, None, ts);
+    absorb_shout_terminal(SHOUT_COLLISION_TERMINAL, &collision, ts);
     let mut claims = collision_claims(cls, &r, &rp);
     let alpha0 = shout_nonzero(ts);
     let alpha = shout_point(st.la, ts);
@@ -482,6 +504,7 @@ pub fn prove_shout(
         Some((fetch, pc, support, &rom[..1usize << (st.la + st.lw)])),
     );
     let (lookup, cls) = sc_prove(&spec.sc, None, ts);
+    absorb_shout_terminal(SHOUT_LOOKUP_TERMINAL, &lookup, ts);
     let mut rom_claims = vec![];
     for (code, pt, v) in cls {
         if code == 999 {
@@ -518,6 +541,7 @@ pub fn verify_shout(
     // are needed to verify. No table has length proportional to the trace.
     let spec = collision_spec(st, vec![], vec![], rho, c);
     let cls = spec.verify(&proof.scs[0], ts)?;
+    absorb_shout_terminal(SHOUT_COLLISION_TERMINAL, &proof.scs[0], ts);
     let mut claims = collision_claims(cls, &r, &rp);
     let alpha0 = shout_nonzero(ts);
     let alpha = shout_point(st.la, ts);
@@ -536,6 +560,7 @@ pub fn verify_shout(
         None,
     );
     let cls = spec.verify(&proof.scs[1], ts)?;
+    absorb_shout_terminal(SHOUT_LOOKUP_TERMINAL, &proof.scs[1], ts);
     let mut rom_claims = vec![];
     for (code, pt, v) in cls {
         if code == 999 {
@@ -548,6 +573,7 @@ pub fn verify_shout(
 }
 pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
     let mut b = vec![];
+    put_u32(&mut b, SHOUT_TRANSCRIPT_VERSION);
     put_u32(&mut b, p.scs.len() as u32);
     for sc in &p.scs {
         let sub = sc_to_bytes(sc);
@@ -558,6 +584,9 @@ pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
 }
 pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
     let mut sr = SectionReader::new(bytes);
+    if sr.u32().map_err(|e| e.to_string())? != SHOUT_TRANSCRIPT_VERSION {
+        return Err("shout: unsupported transcript version".into());
+    }
     let n = sr.u32().map_err(|e| e.to_string())?;
     if n != 2 {
         return Err("shout: unsupported sumcheck count".into());

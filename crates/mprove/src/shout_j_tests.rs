@@ -191,6 +191,7 @@ fn shout_j_split_witness_requires_common_commitment() {
     let ap = vec![mpoly::eq_table256(&rp)[3]; 2];
     let spec = collision_spec(&st, a, ap, rho, c);
     let (p0, _) = sc_prove(&spec.sc, None, &mut tp);
+    absorb_shout_terminal(SHOUT_COLLISION_TERMINAL, &p0, &mut tp);
     let a0 = shout_nonzero(&mut tp);
     let alpha = shout_point(2, &mut tp);
     let gamma = shout_point(2, &mut tp);
@@ -210,6 +211,7 @@ fn shout_j_split_witness_requires_common_commitment() {
         Some((&[1, 1, 0, 0], &[1; 4], &support, &[1, 1, 1, 0, 0, 0, 0, 1])),
     );
     let (p1, _) = sc_prove(&spec.sc, None, &mut tp);
+    absorb_shout_terminal(SHOUT_LOOKUP_TERMINAL, &p1, &mut tp);
     let proof = ShoutStageProof { scs: vec![p0, p1] };
     let (cls, _) = verify_shout(
         &st,
@@ -230,4 +232,190 @@ fn shout_j_split_witness_requires_common_commitment() {
         "split witness escaped common commitment"
     );
     println!("SPLIT_WITNESS_REJECTED_BY_COMMON_COMMITMENT");
+}
+
+// Independent byte construction of the documented shared frame, using
+// only the production transcript and canonical F256 codec as primitives.
+// Do not call absorb_shout_terminal or absorb_frame in this reference.
+fn reference_terminal(label: &[u8], sc: &ScProof, ts: &mut Transcript) {
+    let mut bytes = b"MAGNETAR-FS-FRAME-V1".to_vec();
+    bytes.extend_from_slice(&dom::SHOUT.to_le_bytes());
+    bytes.extend_from_slice(&(label.len() as u64).to_le_bytes());
+    bytes.extend_from_slice(label);
+    bytes.extend_from_slice(&(2 + sc.rounds.len() as u64).to_le_bytes());
+    bytes.extend_from_slice(&1u64.to_le_bytes());
+    bytes.extend_from_slice(&(sc.rounds.len() as u64).to_le_bytes());
+    for round in &sc.rounds {
+        bytes.extend_from_slice(&(round.len() as u64).to_le_bytes());
+    }
+    bytes.extend_from_slice(&(sc.rounds.len() as u64).to_le_bytes());
+    bytes.extend_from_slice(&(sc.finals.len() as u64).to_le_bytes());
+    for value in &sc.finals {
+        bytes.extend_from_slice(&value.canonical_bytes());
+    }
+    ts.absorb_bytes(dom::SHOUT, &bytes);
+}
+
+fn terminal_fixture() -> (ShoutStageProof, Transcript) {
+    let mut ts = Transcript::new("shout-terminal-v1-regression");
+    let (proof, _, _) = prove_shout(
+        &ShoutStage::new(1, 2, 2),
+        &[0, 0, 1, 1],
+        &[1; 4],
+        &[6, 7],
+        &[1, 1, 1, 0, 0, 0, 0, 1],
+        5,
+        1,
+        6,
+        1,
+        &mut ts,
+    )
+    .unwrap();
+    (proof, ts)
+}
+
+#[test]
+fn shout_terminal_independent_prover_verifier_order() {
+    let (proof, mut tp) = terminal_fixture();
+    let st = ShoutStage::new(1, 2, 2);
+    let mut tv = Transcript::new("shout-terminal-v1-regression");
+    verify_shout(&st, 1, 1, 6, 5, 3, &proof, &mut tv).unwrap();
+
+    // Replay each checked sumcheck with independently encoded terminals.
+    // This pins collision -> terminal -> lookup coefficients -> lookup ->
+    // terminal -> subsequent challenges, for both production entry points.
+    let mut independent = Transcript::new("shout-terminal-v1-regression");
+    let (_, _, c) = collision_points(2, &mut independent);
+    let rho = shout_point(1, &mut independent);
+    collision_spec(&st, vec![], vec![], rho, c)
+        .verify(&proof.scs[0], &mut independent)
+        .unwrap();
+    reference_terminal(
+        b"shout-collision-terminal-v1",
+        &proof.scs[0],
+        &mut independent,
+    );
+    let alpha0 = shout_nonzero(&mut independent);
+    let alpha = shout_point(2, &mut independent);
+    let gamma = shout_point(2, &mut independent);
+    let rho = shout_point(1, &mut independent);
+    lookup_spec(&st, 1, 1, 6, 5, alpha0, &alpha, &gamma, rho, None)
+        .verify(&proof.scs[1], &mut independent)
+        .unwrap();
+    reference_terminal(b"shout-lookup-terminal-v1", &proof.scs[1], &mut independent);
+    for _ in 0..4 {
+        let want = independent.challenge_field256(dom::SHOUT);
+        assert_eq!(tp.challenge_field256(dom::SHOUT), want);
+        assert_eq!(tv.challenge_field256(dom::SHOUT), want);
+    }
+    println!("SHOUT_TERMINAL_INDEPENDENT_ORDER_PASS");
+}
+
+// Transcript-only diagnostic: replay actual coefficient messages up to a
+// terminal boundary. Changed terminals need not satisfy the sumcheck;
+// this measures challenge dependence, never complete-proof acceptance.
+fn before_terminal(proof: &ShoutStageProof, stage: usize) -> Transcript {
+    let mut ts = Transcript::new("shout-terminal-v1-regression");
+    collision_points(2, &mut ts);
+    shout_point(1, &mut ts);
+    for index in 0..=stage {
+        let sc = &proof.scs[index];
+        for (r, coefficients) in sc.rounds.iter().enumerate() {
+            msumcheck::absorb_round(
+                &mut TsBridge(&mut ts),
+                dom::SHOUT,
+                sc.rounds.len(),
+                r,
+                coefficients.len() - 1,
+                coefficients,
+            );
+            ts.challenge_field256(dom::SHOUT);
+        }
+        if index < stage {
+            reference_terminal(b"shout-collision-terminal-v1", sc, &mut ts);
+            shout_nonzero(&mut ts);
+            shout_point(2, &mut ts);
+            shout_point(2, &mut ts);
+            shout_point(1, &mut ts);
+        }
+    }
+    ts
+}
+
+#[test]
+fn shout_terminal_high_limb_changes_next_challenge() {
+    let (proof, _) = terminal_fixture();
+    for (stage, label) in [(0, SHOUT_COLLISION_TERMINAL), (1, SHOUT_LOOKUP_TERMINAL)] {
+        let sc = &proof.scs[stage];
+        let mut ts = before_terminal(&proof, stage);
+        absorb_shout_terminal(label, sc, &mut ts);
+        let expected = ts.challenge_field256(dom::SHOUT);
+        for i in 0..sc.finals.len() {
+            let mut changed = sc.clone();
+            changed.finals[i].hi = changed.finals[i].hi + K::ONE;
+            assert_eq!(changed.finals[i].lo, sc.finals[i].lo);
+            // Calibrate the old omission: identical round messages and
+            // different finals left the next challenge identical.
+            let old = before_terminal(&proof, stage).challenge_field256(dom::SHOUT);
+            let mut changed_proof = proof.clone();
+            changed_proof.scs[stage] = changed.clone();
+            assert_eq!(
+                old,
+                before_terminal(&changed_proof, stage).challenge_field256(dom::SHOUT)
+            );
+            let mut ts = before_terminal(&proof, stage);
+            absorb_shout_terminal(label, &changed, &mut ts);
+            let observed = ts.challenge_field256(dom::SHOUT);
+            assert_ne!(
+                observed, expected,
+                "unbound high limb stage={stage} final={i}"
+            );
+            let mut reference = before_terminal(&proof, stage);
+            reference_terminal(label, &changed, &mut reference);
+            assert_eq!(observed, reference.challenge_field256(dom::SHOUT));
+        }
+        // Same values under another stage label or shape must not alias.
+        let mut ts = before_terminal(&proof, stage);
+        let other = if stage == 0 {
+            SHOUT_LOOKUP_TERMINAL
+        } else {
+            SHOUT_COLLISION_TERMINAL
+        };
+        absorb_shout_terminal(other, sc, &mut ts);
+        assert_ne!(ts.challenge_field256(dom::SHOUT), expected);
+        let mut changed = sc.clone();
+        changed.rounds[0].push(F256::ZERO);
+        let mut ts = before_terminal(&proof, stage);
+        absorb_shout_terminal(label, &changed, &mut ts);
+        assert_ne!(ts.challenge_field256(dom::SHOUT), expected);
+        let mut changed = sc.clone();
+        changed.finals.push(F256::ZERO);
+        let mut ts = before_terminal(&proof, stage);
+        absorb_shout_terminal(label, &changed, &mut ts);
+        assert_ne!(ts.challenge_field256(dom::SHOUT), expected);
+    }
+    println!("SHOUT_TERMINAL_HIGH_LIMB_PASS collision=7 lookup=21");
+}
+
+#[test]
+fn shout_terminal_version_rejects_prior_wire() {
+    let (proof, _) = terminal_fixture();
+    let wire = shout_stage_to_bytes(&proof);
+    assert_eq!(&wire[..8], &[1, 0, 0, 0, 2, 0, 0, 0]);
+    assert_eq!(
+        wire,
+        shout_stage_to_bytes(&shout_stage_from_bytes(&wire).unwrap())
+    );
+    // The prior format began with the sumcheck count (2), without version.
+    let old = &wire[4..];
+    assert!(shout_stage_from_bytes(old)
+        .err()
+        .unwrap()
+        .contains("version"));
+    for version in [0u32, 2, u32::MAX] {
+        let mut changed = wire.clone();
+        changed[..4].copy_from_slice(&version.to_le_bytes());
+        assert!(shout_stage_from_bytes(&changed).is_err());
+    }
+    println!("SHOUT_TERMINAL_PRIOR_VERSION_REJECTED");
 }
