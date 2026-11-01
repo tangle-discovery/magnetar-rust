@@ -1,0 +1,15 @@
+{
+  "raw_sha256": "00f45af178b97ef8713fc6189553afcdffb69879b9646e40e157dc77094e551e",
+  "archive_sha256": "2988b7e61456ae0f8f4bb8e6bd6e02621d9970e9f5023fbf064aa6e70c3e9779",
+  "raw_bytes": 1048576,
+  "archive_bytes": 6243,
+  "codec": "MXD1 header, u64LE XOR delta, zlib",
+  "raw_write_status": "Knowledge direct base64 write timed out after300s; persistence unconfirmed",
+  "decode": [
+    "python3",
+    "benches/merkle-e/sigma-table/table_archive.py",
+    "unpack",
+    "benches/merkle-e/sigma-table/sigma-pair.bin.xdz",
+    "benches/merkle-e/sigma-table/sigma-pair.bin"
+  ]
+}
