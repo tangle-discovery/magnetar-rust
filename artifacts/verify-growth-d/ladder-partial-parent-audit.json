@@ -1,0 +1,137 @@
+{
+  "child_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b73b9e6ed736",
+  "child_sha": "428b675a484529e5839400bfc0b2c92c37148543",
+  "assessment": "parent independent static artifact length/hash/conservation audit; native verification is child measurement, no parent remeasurement",
+  "rungs": [
+    {
+      "point": 12,
+      "trace": {
+        "requested_cycles": 4096,
+        "T": 4096,
+        "log_t": 12,
+        "retired": 3141,
+        "active_rows": 3141,
+        "halted_rows": 955,
+        "active_fraction": 0.766845703125,
+        "output_hex": "1b18980793231835",
+        "a_rom": 6
+      },
+      "proof_bytes": 537876,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.039791721,
+        "cpu_seconds": 0.039039,
+        "maxrss_bytes": 19922944
+      },
+      "committed_proof_header": {
+        "magic": "MAGP",
+        "version": 1,
+        "log_t": 12,
+        "T": 4096,
+        "retired": 3141,
+        "codec": 4,
+        "requested_cycles": 4096
+      }
+    },
+    {
+      "point": 14,
+      "trace": {
+        "requested_cycles": 16384,
+        "T": 16384,
+        "log_t": 14,
+        "retired": 11727,
+        "active_rows": 11727,
+        "halted_rows": 4657,
+        "active_fraction": 0.71575927734375,
+        "output_hex": "6d0a5a22b81a7282",
+        "a_rom": 6
+      },
+      "proof_bytes": 675060,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.038241335,
+        "cpu_seconds": 0.03757,
+        "maxrss_bytes": 24453120
+      },
+      "committed_proof_header": {
+        "magic": "MAGP",
+        "version": 1,
+        "log_t": 14,
+        "T": 16384,
+        "retired": 11727,
+        "codec": 4,
+        "requested_cycles": 16384
+      }
+    },
+    {
+      "point": 16,
+      "trace": {
+        "requested_cycles": 65536,
+        "T": 65536,
+        "log_t": 16,
+        "retired": 46057,
+        "active_rows": 46057,
+        "halted_rows": 19479,
+        "active_fraction": 0.7027740478515625,
+        "output_hex": "7debf26cd8c94bff",
+        "a_rom": 6
+      },
+      "proof_bytes": 716852,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.039599951,
+        "cpu_seconds": 0.038925999999999995,
+        "maxrss_bytes": 25243648
+      },
+      "committed_proof_header": {
+        "magic": "MAGP",
+        "version": 1,
+        "log_t": 16,
+        "T": 65536,
+        "retired": 46057,
+        "codec": 4,
+        "requested_cycles": 65536
+      }
+    },
+    {
+      "point": 18,
+      "trace": {
+        "requested_cycles": 262144,
+        "T": 262144,
+        "log_t": 18,
+        "retired": 183372,
+        "active_rows": 183372,
+        "halted_rows": 78772,
+        "active_fraction": 0.6995086669921875,
+        "output_hex": "711f5d31b0eb333f",
+        "a_rom": 6
+      },
+      "proof_bytes": 758644,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.040594571,
+        "cpu_seconds": 0.040175,
+        "maxrss_bytes": 25243648
+      },
+      "committed_proof_header": {
+        "magic": "MAGP",
+        "version": 1,
+        "log_t": 18,
+        "T": 262144,
+        "retired": 183372,
+        "codec": 4,
+        "requested_cycles": 262144
+      }
+    }
+  ],
+  "exact256active": "UNKNOWN; e20 artifact pending; ELFs retire732652/3141=233.254x",
+  "continuation": "same key larger budget requested; spawn_worker#9 pending"
+}
