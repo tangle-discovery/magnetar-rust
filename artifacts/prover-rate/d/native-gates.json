@@ -1,0 +1,148 @@
+{
+  "kind": "native-gate-evidence",
+  "status": "passed native controls; full profile and soundness unassessed",
+  "source_commit": "d6a1f5e32a2d4214468dc04af8e88d793106f178",
+  "protocol_base": "3d17c0b",
+  "protocol_diff_from_base": "",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "env": {
+    "PATH_prefix": "/home/agent/.cargo/bin",
+    "CARGO_HOME": "/home/agent/.cargo",
+    "RUSTUP_HOME": "/home/agent/.rustup",
+    "RUSTC_WRAPPER": "unset"
+  },
+  "build": {
+    "argv": [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 0,
+    "log": "artifacts/prover-rate/d/build.log"
+  },
+  "selfcheck": {
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "exit": 0,
+    "decisive_stdout": "PASS=14 FAIL=0 SKIP=0",
+    "log": "artifacts/prover-rate/d/selfcheck.log"
+  },
+  "current_binding": {
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "artifacts/prover-rate/d/current-binding",
+      "--seed",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    "exit": 0,
+    "decisive_stdout": "NATIVE_CURRENT_BINDING_PASS",
+    "receipt": "artifacts/prover-rate/d/current-binding/receipt.json"
+  },
+  "host": {
+    "hostname": "6216e5916ac0",
+    "uname": [
+      "Linux",
+      "6216e5916ac0",
+      "6.8.0-147-generic",
+      "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "files": {
+    "artifacts/prover-rate/d/build.log": {
+      "bytes": 37374,
+      "sha256": "801eb5127de16f7c800da4eb4246d2d383c06cda0f98d8733f679eabd28bf75a"
+    },
+    "artifacts/prover-rate/d/current-binding/check-binding": {
+      "bytes": 5331600,
+      "sha256": "df572ed6310a46e16932396979caee33f1be92b73b62079c16c8427daa4003d8"
+    },
+    "artifacts/prover-rate/d/current-binding/command-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/prover-rate/d/current-binding/command-1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/prover-rate/d/current-binding/command-2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/prover-rate/d/current-binding/command-3.log": {
+      "bytes": 38,
+      "sha256": "9c18d52e82f6d2e781d4feeae80f248c1e3bb7170fa1aec39b431a6d4dc692d2"
+    },
+    "artifacts/prover-rate/d/current-binding/command-4.log": {
+      "bytes": 151,
+      "sha256": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a"
+    },
+    "artifacts/prover-rate/d/current-binding/command-5.log": {
+      "bytes": 93,
+      "sha256": "4f433705032e8795a244632b9416998bf5ad88f12870d0865d5862ecd171984f"
+    },
+    "artifacts/prover-rate/d/current-binding/input.bin": {
+      "bytes": 32,
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+    },
+    "artifacts/prover-rate/d/current-binding/modified.bin": {
+      "bytes": 457236,
+      "sha256": "8ae000d123149b492a8fee517bf219505286a7f68734186155fa4883e289e806"
+    },
+    "artifacts/prover-rate/d/current-binding/proof.bin": {
+      "bytes": 457236,
+      "sha256": "d908577cc69f7cee8a3903ab4f1eeb7a99c8c1df00d44e66ce7e3b9d82b024c7"
+    },
+    "artifacts/prover-rate/d/current-binding/public.json": {
+      "bytes": 187,
+      "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+    },
+    "artifacts/prover-rate/d/current-binding/receipt.json": {
+      "bytes": 5191,
+      "sha256": "e61f9e4b20412d5192e74244bc9f973cb49c863e5c04a9f89adbb931e69fc0d7"
+    },
+    "artifacts/prover-rate/d/current-binding/vk.bin": {
+      "bytes": 155,
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+    },
+    "artifacts/prover-rate/d/current-binding.log": {
+      "bytes": 179,
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    "artifacts/prover-rate/d/selfcheck.log": {
+      "bytes": 795,
+      "sha256": "4aeb077d368fcc63bf8c77873516b2075fca3460de6c1f5c8bf4b277fc052ee5"
+    }
+  },
+  "scope": "small halted Fibonacci controls; verifier cwd has no program, not an OS access-denial jail; no true-trace growth or 2^20 profile; no full-system security certificate; children continue separately"
+}
