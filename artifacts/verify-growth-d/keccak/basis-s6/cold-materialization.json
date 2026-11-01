@@ -1,0 +1,12 @@
+{
+  "scope": "Cold local materialization of submitted fenced code/evidence packets; not acknowledgement by the Knowledge service.",
+  "files_from_fences": 30,
+  "command": [
+    "python3",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/materialized/repo/artifacts/verify-growth-d/keccak/basis-s6/unpack-s6-xz.py"
+  ],
+  "exit": 0,
+  "stdout": "KECCAK_S6_EVIDENCE_PASS files=440 archive_sha256=34a149d196707f735be5bf8b66088e1b4a0347dd3cb7c2ad879d65d5dbd3f243\n",
+  "stderr": "",
+  "archive_sha256": "34a149d196707f735be5bf8b66088e1b4a0347dd3cb7c2ad879d65d5dbd3f243"
+}
