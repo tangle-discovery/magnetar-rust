@@ -2,27 +2,27 @@
 
 **Keep Magnetar as research code. Finish the remaining security work and repair the two programs that exceed the fixed instruction limit. In parallel, measure how much time and memory each proving step takes on the current release. Use that evidence to choose the major redesign.** This is the work order in the [engineering plan](review/plan.md).
 
-Magnetar aims to produce a compact proof that lets someone check a program's execution without receiving or rerunning the program. Whether engineers can build on it depends on correctness, a complete security argument, and measured costs. Those decisions remain open in the [current release](release/rc2.md).
+Magnetar aims to produce a compact proof that lets someone check a program's execution without receiving or rerunning the program. Whether engineers can build on it depends on correctness, a complete security argument, and measured costs. Those decisions remain open in the [current release](release/rc3.md).
 
 The latest repair fixes how the program identity, input and claimed output are read and checked. It also requires the input to have exactly the specified length. Independent tests pass, including checks that deliberately supply invalid statements. These results support keeping the repair. A complete mathematical argument for the security of the whole system is still [missing](docs/noninteractive-security-a.md).
 
-**Confidence is high in this work order; confidence in eventual security and speed remains limited.** Passing examples and rejection tests give evidence about the paths they exercise. They leave the remaining construction arguments and the outside correctness decision open. The current release's costs on long executions are [UNKNOWN](work/prover-rate/run-a.md).
+**Confidence is high in this work order; confidence in eventual security and speed remains limited.** Passing examples and rejection tests give evidence about the paths they exercise. The unfinished proof steps and the requester’s correctness check remain open. The current release's costs on long executions are [UNKNOWN](work/prover-rate/run-a.md).
 
-**What changes the decision:** finish the missing construction, support the complete security argument at the fixed target, make both programs fit the unchanged limit, and pass the outside correctness check. Those results would support building on the implementation. Independently reproduced measurements of that repaired version would identify where performance work should start. [Required evidence](review/plan.md).
+**What changes the decision:** finish the missing proof steps, support a complete argument meeting the required [120-bit security level](docs/noninteractive-security-a.md), make both programs fit the unchanged limit, and pass the outside correctness check. Those results would support building on the implementation. Independently reproduced measurements of that repaired version would identify where performance work should start. [Required evidence](review/plan.md).
 
 The next steps have [named owners](review/plan.md):
 
-- **Proving team:** finish the missing links between proof checks and publish the time and memory taken by each proving step.
-- **Proof-size team:** finish the arithmetic checks for program input and output, and review the repaired instruction checks as part of the whole proof.
+- **Proving team:** bring the proof system into line with the paper and publish the time and memory taken by each proving step.
+- **Proof-size team:** finish checking how program input, output and executed instructions are included in the proof.
 - **Verifier team:** make both over-budget programs finish within [4,096 instructions](gaps.json), meaning that many executed program steps; measure the cost of checking genuinely longer executions.
 - **Coordinating engineer:** integrate independently checked repairs and complete the security argument, including every remaining source of error.
 
-Keep older timings attached to the version and program that produced them. A short program allowed a large instruction limit remains a short execution. The teams' [retained long-run results](work/verify-growth/recovery-a-growth.md) still need recovery before they can establish current costs. A missing result, or an agent finishing its assignment, supplies no measured speedup.
+Keep older timings attached to the version and program that produced them. A short program allowed a large instruction limit remains a short execution. The teams' [retained long-run results](work/verify-growth/recovery-a-growth.md) still need recovery before they can establish current costs. Only completed measurements can establish a speedup.
 
 
 ## Evidence and detail
 
-The [current candidate](release/rc2.md) contains the JSON/input repair and a source-bound partial security audit. Its cryptographic files retain the regime audited in [the security report](docs/noninteractive-security-a.md). Historical results below keep their original source and workload. Current large-trace metrics and the actual live box count remain UNKNOWN; requested capacity and admission receipts are separate from observed execution.
+The [current candidate](release/rc3.md) retains the production protocol and JSON/input repair from the preceding release. Its outside correctness gate remains blocked by the Keccak program’s failure to halt within the fixed instruction ceiling. A source-bound partial security audit remains separate from a complete theorem. Its cryptographic files retain the regime audited in [the security report](docs/noninteractive-security-a.md). Historical results below keep their original source and workload. Current large-trace metrics and the actual live box count remain UNKNOWN; requested capacity and admission receipts are separate from observed execution.
 
 ## Reproduced baseline
 
@@ -30,14 +30,14 @@ The current JSON/input repair passes [560 workspace checks, 34 native controls a
 
 The offline locked release build passed on source `a72a28c`, retaining the protocol code from `9d14b0f`. The native selfcheck passed [14 checks with no skips](artifacts/root-j/gate-1.log). Honest verification succeeds; changed output, wrong key and sampled byte flips reject. The stronger native control rejects an impossible algebraic relation and a coordinated polynomial mutation built from the current prefix and honest message challenge. FIPS guest-output checks passed [34 cases](artifacts/root-j/fips.json). The [receipt](artifacts/root-j/gates-receipt.json) records commands, source, executable digests and hardware.
 
-This host is an AMD EPYC-Genoa sandbox with an [8-CPU quota and 16 GiB memory limit](artifacts/root-j/gates-receipt.json), using [Rust 1.90.0, opt-level 3, thin LTO and four codegen units](artifacts/root-j/gates-receipt.json). A missing compiler and stale `sccache` environment setting were corrected locally. Vendored dependencies support the network-free build.
+That historical baseline used an AMD EPYC-Genoa sandbox with an [8-CPU quota and 16 GiB memory limit](artifacts/root-j/gates-receipt.json), using [Rust 1.90.0, opt-level 3, thin LTO and four codegen units](artifacts/root-j/gates-receipt.json). A missing compiler and stale `sccache` environment setting were corrected locally. Vendored dependencies support the network-free build.
 
 ```sh
 cargo build --release --offline --locked
 python3 scripts/check-release-baseline.py --out artifacts/recheck-baseline
 ```
 
-The selfcheck uses a short halted guest. Its flat proof size and verification timings settle only those executions. True-trace growth remains a separate measurement. Running verification from a directory without programs also leaves OS-enforced file-read denial to the external jail.
+That historical selfcheck uses a short halted guest. Its flat proof size and verification timings settle only those executions. True-trace growth remains a separate measurement. Running verification from a directory without programs also leaves OS-enforced file-read denial to the external jail.
 
 ## Machine and proof construction
 
@@ -63,6 +63,10 @@ The [library ledger](docs/library-choices.md) preserves licences, vendored RustC
 
 ## Measurements and next decision
 
+The latest release adds an independently checked byte anatomy for the production baseline: [905,316 total proof bytes, including 566,152 Mosaic bytes, at 1,048,576 padded rows and 732,652 executed instructions](release/rc3.md). This result belongs to its recorded source and workload. It supplies byte accounting, while the complete current-release stage CPU/RSS profile remains UNKNOWN.
+
+An isolated joint-PCS experiment also passes [565 tests with zero failures and two ignored tests, 14 selfchecks, binding/FIPS checks, five rejection controls and three kernel file-read denials](release/rc3.md). On its matched small workload the proof grows from [457,220 to 535,308 bytes](release/rc3.md). The experiment remains outside production pending security, extraction and intermediate-value review. Those checks support further review; they supply no completed theorem or production size improvement.
+
 The prover-rate team owns the [exact-release stage profile at 2^20](work/prover-rate/run-a.md), with wall/CPU/RSS/work/parallelism beside the paper cost model. Its completed small-trace calibration is supporting measurement work; the large-run result remains UNKNOWN pending native recovery. The [proof-size team's anatomy](work/proof-size/run-a.md) keeps short halted proofs separate from true large traces. [Verifier-growth recovery](work/verify-growth/recovery-a-growth.md) recovered the smaller proof, while the larger retained proof and paired growth result remain UNKNOWN. An admitted recovery worker or a finished agent session proves neither that the native measurement finished nor that its output was recovered.
 
 The [bound pre-field-repair release profile](work/prover-rate/current-release-j.md) completed at [2^20: 447.895 seconds, 1579.820 CPU seconds, 6.529 GiB peak RSS and 914816 bytes](work/prover-rate/current-release-j.md). Virtual Spartan, tape, PCS and RAM occupy two-thirds of elapsed time. The later field and Shout repairs pass the native gate; their matched small proof changes from [479248 to 473348 bytes](artifacts/root-j/field-shout-byte-account/receipt.json). Their current [2^20 and 2^22 metrics remain **UNKNOWN pending remeasurement**](review/plan.md). The paper bar remains [7.2–8.7 million cycles/s, about 599 KiB, and 11–13 ms](https://eprint.iacr.org/2026/2423) at its stated workload, scale and hardware. No cross-machine normalization or new speedup is claimed. The historical 1.92x-per-doubling calculation and roughly 1000x diagnosis retain their attribution caveats; referee dispute `c309bb08b9af` stays open.
@@ -74,3 +78,5 @@ The [bound pre-field-repair release profile](work/prover-rate/current-release-j.
 | Verifier milliseconds and prover peak RSS | UNKNOWN | UNKNOWN |
 
 The [dependency plan](review/plan.md) assigns concurrent proving-speed, proof-size and verifier-growth teams. Their reports distinguish admissions, actual native identities and missing output. Root owns monitoring, the noninteractive theorem, integration and outside acceptance. The [previous registration](review/registration-20261031j.md) and [previous account](docs/handoff-before-20261031h.md) preserve earlier work.
+
+The [published staffing census](release/rc3.md) records nine in-flight descendants, including three gap-manager roles. Their working-worker counts were zero for proving speed, one for verifier growth, and two plus one queued for proof size. Physical live boxes remain UNKNOWN. This dated snapshot falls short of the requested parallel staffing; root owns recovery and resourcing.
