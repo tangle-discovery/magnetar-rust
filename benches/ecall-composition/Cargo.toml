@@ -1,0 +1,20 @@
+[package]
+name = "ecall-composition-e"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[workspace]
+
+[dependencies]
+mprove = { path = "../../crates/mprove" }
+mfield = { path = "../../crates/mfield" }
+mhash = { path = "../../crates/mhash" }
+mpoly = { path = "../../crates/mpoly" }
+msumcheck = { path = "../../crates/msumcheck" }
+mvm = { path = "../../crates/mvm" }
+marith = { path = "../../crates/marith" }
+mspartan = { path = "../../crates/mspartan" }
+mmem = { path = "../../crates/mmem" }
+mpcs = { path = "../../crates/mpcs" }
+rayon = "1.12.0"

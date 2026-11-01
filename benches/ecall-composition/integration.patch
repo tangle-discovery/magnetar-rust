@@ -1,0 +1,70 @@
+--- a/crates/mprove/src/ecall_a1.rs
++++ b/crates/mprove/src/ecall_a1.rs
+@@ -228,7 +228,11 @@
+ /// Composite register section for C3 activation. Its version marker requires
+ /// both the existing register argument and this third-read argument.
+ pub fn register_section(regs: &crate::memwire256::TwistStageProof, a1: &A1Proof) -> Vec<u8> {
+-    let first = crate::memwire256::twist_stage_to_bytes(regs);
++    register_section_bytes(&crate::memwire256::twist_stage_to_bytes(regs), a1)
++}
++
++/// Frame the complete architectural register section, including MEM4.
++pub fn register_section_bytes(first: &[u8], a1: &A1Proof) -> Vec<u8> {
+     let second = a1.to_bytes();
+     let mut out = b"RGA1v001".to_vec();
+     put_u32(&mut out, first.len() as u32);
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -46,7 +46,7 @@
+ const MEM_ZERO: F256 = F256::ZERO;
+ fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
+ 
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-v1";
++pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-MEM4-v2";
+ 
+ /// Output geometry is public and is always derived from the full output,
+ /// including when a proof has just been decoded from the legacy wire framing.
+@@ -932,7 +932,10 @@
+         }
+     }
+     // ---- STAGE 2: TwistRegs ----
+-    let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
++    let (mut regs, regs_arch, regs_initial) = crate::memory_construction::prove(
++        &mut ts, &w_mem.regs, &regs_params, None, regs_codes, &layout, &sys.w_rows,
++    )?;
++    if !regs_initial.is_empty() { return Err("unexpected register initializer claims".into()); }
+     regs.aux.clear();
+     // Authenticate all64 x11 bits before each cycle from the same register writes.
+     let a1_base = layout.col_base(marith::layout::SegId::Alu) as usize
+@@ -1173,7 +1176,8 @@
+         retired: retired as u32,
+         log_l2,
+         vs_section: vs_proof_to_bytes(&vs_proof),
+-        regs_section: crate::ecall_a1::register_section(&regs.proof, &a1_proof),
++        regs_section: crate::ecall_a1::register_section_bytes(
++            &crate::memory_construction::to_bytes(&regs_arch), &a1_proof),
+         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
+         tape_section: tape_stage_to_bytes(&tape_proof),
+         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
+@@ -1377,7 +1381,7 @@
+     let lt = log_t as usize;
+     // TwistRegs.
+     let (regs_bytes, a1_proof) = crate::ecall_a1::split_register_section(&p.regs_section, &layout)?;
+-    let regs_proof = memwire::twist_stage_from_bytes(regs_bytes)?;
++    let regs_arch = crate::memory_construction::from_bytes(regs_bytes)?;
+     let regs_params = TwistStageParams {
+         a: memwire::REGS_A,
+         d: memwire::REGS_D,
+@@ -1393,8 +1397,10 @@
+         marith::layout::SegId::Rs2v.code(),
+         marith::layout::SegId::Rdv.code(),
+     ];
+-    let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
+-        .map_err(|e| format!("TwistRegs: {e}"))?;
++    let (regs_claims, regs_initial) = crate::memory_construction::verify(
++        &mut ts, &regs_params, &regs_codes, &regs_arch, &layout, false,
++    ).map_err(|e| format!("TwistRegs/MEM4: {e}"))?;
++    if !regs_initial.is_empty() { return Err("unexpected register initializer claims".into()); }
+     let a1_claims = crate::ecall_a1::verify(&mut ts, &layout, &a1_proof)?;
+     tmark("v_twist_regs");
+     // TwistRam.
