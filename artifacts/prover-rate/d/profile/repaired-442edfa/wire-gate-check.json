@@ -1,0 +1,41 @@
+{
+  "status": "SMALL_NATIVE_WIRE_MODEL_PASS",
+  "openings": [
+    {
+      "name": "G",
+      "packed_log": 18,
+      "dims": [
+        [
+          12,
+          6
+        ]
+      ],
+      "ligerito_bytes": 356352,
+      "terminal_bytes": 131072
+    },
+    {
+      "name": "ROM",
+      "packed_log": 7,
+      "dims": [
+        [
+          0,
+          7
+        ]
+      ],
+      "ligerito_bytes": 17216,
+      "terminal_bytes": 32
+    },
+    {
+      "name": "RAM0",
+      "packed_log": 6,
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "ligerito_bytes": 9024,
+      "terminal_bytes": 32
+    }
+  ]
+}
