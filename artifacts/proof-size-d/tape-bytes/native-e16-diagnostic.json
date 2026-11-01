@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "repo/artifacts/proof-size-d/tape-bytes/publication/native/native_receipt",
+    "repo/guests/scale/bin/fibonacci-scale.e16.elf",
+    "repo/artifacts/proof-size-d/tape-bytes/publication/native/seed32.bin",
+    "65536"
+  ],
+  "exit": 0,
+  "stdout": "{\"requested_cycles\":65536,\"retired_rv64i\":46057,\"padded_micro_rows\":65536,\"first_halted_index\":46057,\"halted_rows\":19479,\"a_rom\":6,\"mosaic_log_bits\":29,\"output\":\"7debf26cd8c94bff\"}\n",
+  "stderr": "",
+  "utc": "2026-11-01T13:09:42.189806+00:00",
+  "binary_git_blob": "7037f88702cf8ee0a30d7bc850c4f4c54867c5ca:artifacts/proof-size-d/bytes/continuation/native_receipt",
+  "binary_sha256": "36514b6461b571de2b83978bab586cd029c4508c6fe3bb593cae1a2cc19d7276",
+  "wrapper_source_sha256": "9dd9c0d9b7ff89ee7a7b12ae6fcb64bd73ab182dc22f632dc3762fa060969397",
+  "ELF_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+  "ELF_bytes": 4228,
+  "seed_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "compiler_identity_scope": "Retained earlier replay compiler rustc1.99.1; exact binary hash cross-checks previous report; linking-source attestation remains the previous checked report scope",
+  "analysis_host": "analysis-host.json",
+  "scope": "Native guest/geometry diagnostic only; no proof and no field-operation counters; not the prover owner actual2^16 before/after pair",
+  "decoded": {
+    "requested_cycles": 65536,
+    "retired_rv64i": 46057,
+    "padded_micro_rows": 65536,
+    "first_halted_index": 46057,
+    "halted_rows": 19479,
+    "a_rom": 6,
+    "mosaic_log_bits": 29,
+    "output": "7debf26cd8c94bff"
+  },
+  "active_fraction": 0.7027740478515625,
+  "original_compiler_file_sha256": "b719e7d28d3ca805366086ead0c02d14f3ccf60b8cde178209a216198d829e66"
+}

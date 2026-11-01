@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-01T13:05:50.656665+00:00",
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "To https://github.com/tangle-discovery/magnetar-rust.git\n * [new reference]     runs/magnetar-rust-sandbox-20261101d/sandbox-e72e440ad0d6 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-e72e440ad0d6\n",
+  "sha": "0c973d9bff0a250616cb5f790130dd659797caa3",
+  "refspec": "refs/heads/runs/magnetar-rust-sandbox-20261101d/sandbox-e72e440ad0d6:refs/disco/magnetar-rust-sandbox-20261101d/sandbox-e72e440ad0d6"
+}

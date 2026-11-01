@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "diff",
+    "--exit-code",
+    "017746a9ffdcb19e0018a2963940618de987879d",
+    "--",
+    "crates",
+    "guests",
+    "Cargo.toml",
+    "Cargo.lock",
+    ".cargo",
+    "vendor",
+    "gaps.json",
+    "magnetar.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "repo/artifacts/proof-size-d/tape-bytes/recheck.py",
+    "repo/artifacts/proof-size-d/tape-bytes"
+  ],
+  "exit": 0,
+  "stdout": "TAPE_GEOMETRY_RECHECK_PASS tape_e16_MODEL=35564 G_components=59 G_bits=455082048 opening_MODEL=523648 byte_maps=3 degraded=3\nSCOPE actual_new_e16_before=UNKNOWN after=UNKNOWN established_security_bits=0 target=120 dispute_c309bb08b9af=OPEN\n",
+  "stderr": ""
+}

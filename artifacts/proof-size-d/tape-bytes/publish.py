@@ -46,7 +46,7 @@ def main():
     st='|Sumcheck|Rounds|Degree sum|F256 coefficients|F256 finals|Framing B|F256 B|Total B|\n|---|---:|---:|---:|---:|---:|---:|---:|\n'
     for x in shape['sumchecks']:
         st+=f'|{x["name"]}|{x["rounds"]}|{x["degree_sum"]}|{x["coefficients"]}|{x["finals"]}|{x["framing_bytes"]}|{x["F256_bytes"]}|{x["total_bytes"]}|\n'
-    text='---\nkind: result\noutcome: partial-source-accounting\nevidence_artifacts: '+json.dumps([str(x) for x in artifacts])+'\nrerun_command: '+json.dumps(ARGV)+'\nrerun_expect: "TAPE_GEOMETRY_RECHECK_PASS tape_e16_MODEL=35564 G_components=59 G_bits=455082048 opening_MODEL=523648 byte_maps=3 degraded=3"\n---\n'
+    text='---\nkind: evidence\noutcome: partial-source-accounting\nevidence_artifacts: '+json.dumps([str(x) for x in artifacts])+'\nrerun_command: '+json.dumps(ARGV)+'\nrerun_expect: "TAPE_GEOMETRY_RECHECK_PASS tape_e16_MODEL=35564 G_components=59 G_bits=455082048 opening_MODEL=523648 byte_maps=3 degraded=3"\n---\n'
     text+='''# Tape byte accounting: current geometry, frozen baselines, owner pair pending
 
 Use the registry and thresholds below to price the producer/consumer design. The actual new 2^16 BEFORE/AFTER proof, trace, stage and honest/rejection receipts remain **UNKNOWN**. Prover-rate owns those runs and production changes; this worker launched no whole prove or counter run. No size or codec improvement is claimed. Complete established security stays 0, target 120, and c309bb08b9af remains open.

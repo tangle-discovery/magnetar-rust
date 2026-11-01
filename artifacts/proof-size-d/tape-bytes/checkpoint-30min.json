@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-01T13:11:05.298883+00:00",
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "checked_commit_pushed": "0c973d9bff0a250616cb5f790130dd659797caa3",
+  "retained_prior_checked_commit": "7037f88702cf8ee0a30d7bc850c4f4c54867c5ca",
+  "publication": "Compact batches0..2 written; batch3 knowledge_record#5 pending, never duplicated; batches4/source and5/summary next. Small native e16 diagnostic supplemental pending publication.",
+  "blocked_owner_input": "Actual current-source2^16 before/after full proof, stage, trace, source/ELF/compiler/seed/hardware and honest/rejection receipts; no duplicate prove/counters launched.",
+  "last_native_command": [
+    "repo/artifacts/proof-size-d/tape-bytes/publication/native/native_receipt",
+    "repo/guests/scale/bin/fibonacci-scale.e16.elf",
+    "repo/artifacts/proof-size-d/tape-bytes/publication/native/seed32.bin",
+    "65536"
+  ],
+  "last_native_exit": 0,
+  "native_e16_trace": {
+    "requested_cycles": 65536,
+    "retired_rv64i": 46057,
+    "padded_micro_rows": 65536,
+    "first_halted_index": 46057,
+    "halted_rows": 19479,
+    "a_rom": 6,
+    "mosaic_log_bits": 29,
+    "output": "7debf26cd8c94bff"
+  },
+  "native_command_currently_running": false,
+  "next_eligible_route": "Deliver current registry/threshold interface to Consumer and Ledger; consume their interface and prover frozen pair on Runtime re-entry. Source-bound model and old-stage baseline can proceed without it.",
+  "established_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af open"
+}

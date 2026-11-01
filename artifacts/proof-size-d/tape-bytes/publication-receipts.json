@@ -1,0 +1,92 @@
+[
+  {
+    "batch": 0,
+    "result": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/.gitignore.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/account.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/analysis-host.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/analysis-run.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/analyze.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/after-leaves.csv.gz.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/after-stages.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/before-leaves.csv.gz.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/before-stages.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/checked-params.jsonl.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 3630,
+        "lockHoldMs": 30556
+      }
+    }
+  },
+  {
+    "batch": 1,
+    "result": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/inherited-e20-leaves.csv.gz.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/inherited-e20-provenance.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/inherited-e20-stages.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/inherited-tape-binding.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/inherited-tape.bin.gz.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/legacy-params.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/matched-params.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/native-old-geometry.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/native-old-trace.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 23561,
+        "lockHoldMs": 17029
+      }
+    }
+  },
+  {
+    "batch": 2,
+    "result": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/previous-checked-report.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/report.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/source-identity.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/compiler-unavailable.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/diagnostic-errors.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/freeze.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/geometry-e16.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/git-first-errors.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/materialization.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/model.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/mounts.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/publish.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/push-step1.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/recheck-run.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/recheck.py.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 21416,
+        "lockHoldMs": 22252
+      }
+    }
+  },
+  {
+    "batch": 3,
+    "result": {
+      "running": true,
+      "receipt": "knowledge_record#5",
+      "tool": "knowledge_record",
+      "elapsedMs": 45002,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#5 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "batch": 4,
+    "result": {
+      "running": true,
+      "receipt": "knowledge_record#6",
+      "tool": "knowledge_record",
+      "elapsedMs": 45001,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#6 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  }
+]

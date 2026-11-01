@@ -1,0 +1,157 @@
+{
+  "status": "CURRENT SOURCE geometry; replacement event/table contract PENDING",
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "coordinate_rows": [
+    {
+      "components": [
+        "W segments"
+      ],
+      "local_coordinate_order": [
+        "column/subcube_local",
+        "cycle"
+      ],
+      "index": "column_local + (cycle << column_local_bits)",
+      "note": "VS incoming points [rinst,rcol_local] are reordered to [rcol_local,rinst]."
+    },
+    {
+      "components": [
+        "OFF",
+        "OFFS",
+        "LF5",
+        "CL"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "bit_index_5"
+      ],
+      "index": "cycle + (bit_index << log_t)"
+    },
+    {
+      "components": [
+        "PB8"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "byte_lane_3",
+        "bit_in_byte_3"
+      ],
+      "index": "cycle + (byte_lane << log_t) + (bit_in_byte << (log_t+3))"
+    },
+    {
+      "components": [
+        "Q8"
+      ],
+      "local_coordinate_order": [
+        "output_byte_index_log_l2",
+        "bit_in_byte_3"
+      ],
+      "index": "output_byte_index + (bit_in_byte << log_l2)"
+    },
+    {
+      "components": [
+        "LH"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "length_value_4"
+      ],
+      "index": "cycle + (length_value << log_t)"
+    },
+    {
+      "components": [
+        "CJ"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "byte_lane_3",
+        "carry_index_5"
+      ],
+      "index": "cycle + (byte_lane << log_t) + (carry_index << (log_t+3))"
+    },
+    {
+      "components": [
+        "OFFW",
+        "OFFSW"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "bit_index_6"
+      ],
+      "index": "cycle + (bit_index << log_t)",
+      "note": "scan prior_row_low=true requires [r_j,q] on these wrappers."
+    },
+    {
+      "components": [
+        "EQM_k"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "byte_lane_3",
+        "target_bit_1"
+      ],
+      "index": "cycle + (byte_lane << log_t) + (target_bit << (log_t+3))",
+      "value": "eq(target_bit,bit_k(OFF(cycle)+byte_lane))"
+    },
+    {
+      "components": [
+        "OHF"
+      ],
+      "local_coordinate_order": [
+        "cycle",
+        "micro_pc_a_rom"
+      ],
+      "index": "cycle + (micro_pc << log_t)"
+    },
+    {
+      "components": [
+        "OH_REG_s_k",
+        "OH_RAM_s_k",
+        "OH_SCAN_READ",
+        "OH_SCAN_WRITE"
+      ],
+      "local_coordinate_order": [
+        "address_chunk",
+        "cycle"
+      ],
+      "index": "address_chunk + (cycle << address_chunk_bits)",
+      "address_chunk_bits": {
+        "register": 3,
+        "RAM": 9,
+        "scan": 1
+      }
+    },
+    {
+      "components": [
+        "INC_REGS",
+        "INC_RAM",
+        "INC_SCAN"
+      ],
+      "local_coordinate_order": [
+        "word_bit_6",
+        "cycle"
+      ],
+      "index": "word_bit + (cycle << 6)"
+    }
+  ],
+  "G_lift": "Append fixed Boolean suffix, local LSB-first coordinates remain unchanged. F256 evaluations/challenges use32-byte canonical encoding; packed committed words/RS rows use16-byte F128.",
+  "mapping": "Full identity(component_index,code,log_len,suffix_len,suffix). VS uses monotone component order; whole pinned/aux stage claims use(code,point_length).",
+  "new_publicIO_candidate_conditional_model": {
+    "assumption": "Only replace the8-byte Q8 table by a single combined input32+output8 public table; keep all other components. This is not an approved production interface.",
+    "old_committed_bits": 64,
+    "new_bit_table_rows": 64,
+    "new_bit_table_columns": 8,
+    "new_committed_bits_if_inside_G": 512,
+    "component_delta_bits": 448,
+    "predicted_G_log_bits": 29,
+    "predicted_G_opening_bytes": 523648,
+    "predicted_opening_delta_bytes": 0,
+    "classification": "DESIGN/MODEL only; no full-proof gain claimed"
+  },
+  "production_gates": [
+    "Consumer/prover agree public/event/table dimensions and bit coordinate order before source mutation",
+    "All necessary O(T) execution binding survives",
+    "Full matched BEFORE/AFTER bytes conserved, including framing and induced PCS schedules",
+    "Both source-bound native honest/rejection gates pass",
+    "Required security/parameter gaps remain gating; complete established0,target120; c309bb08b9af open"
+  ]
+}
