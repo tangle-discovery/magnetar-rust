@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.constructive-noninteractive-b.v1",
-  "source_commit": "f370db2167d43b529c659c3f6ec1d7cba35a76ed",
+  "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
   "source_files_sha256": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
     "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
@@ -33,13 +33,13 @@
     "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
     "crates/mpcs/tests/noninteractive_extractor_b.rs": "35e22a5a101b740972a426489878ac30315df27ea608ab0c16176947d3caf181",
     "artifacts/noninteractive-b/extraction-proof.md": "032c09da63bdd0bb3579c20b26ccf27745683d3cc1c20a8e1811e9404d70df13",
-    "artifacts/noninteractive-b/pcs-rbr-route.md": "8afeda7f382a0bce2345d54b7276ae65539ad96ed5e84d5175926be31bdee24e",
-    "artifacts/noninteractive-b/security-ledger-b.py": "bc647a30d757afcd2ad4d268d901744b96719de3356d5adef6593c2a72223ca7",
+    "artifacts/noninteractive-b/pcs-rbr-route.md": "3e147505a5c92882276d78de8a4d76a2b0b5117188cf67eb4790585e9af15c6f",
+    "artifacts/noninteractive-b/security-ledger-b.py": "eace5f71ca8c745f7051c7021c82570910268e2a795477743339d8f85ddfa9fc",
     "artifacts/noninteractive-b/check-counter-proposal.py": "326208b3d42231f1759a8530e6c11506b9db7480967bd1cf955d309320f218e1",
     "artifacts/noninteractive-b/counter-cap.patch": "c1228635d4b64877312acdd7bbb4cf8fbe236886aa81a85afda4921b6891d81d",
     "artifacts/noninteractive-b/composition.json": "f9090b8cbe7d1e518e095ee84542626efbc10b55e01c0399d3c2a39883309a2d"
   },
-  "script_sha256": "bc647a30d757afcd2ad4d268d901744b96719de3356d5adef6593c2a72223ca7",
+  "script_sha256": "eace5f71ca8c745f7051c7021c82570910268e2a795477743339d8f85ddfa9fc",
   "native_schedule_log_sha256": "ce7b2d0f359d4c3e1629cc8df4b15322e1e38331a4dfef9666b29167c4f8c86c",
   "opening_oracle_route": {
     "6": {
@@ -1971,6 +1971,13 @@
     "bits": 120.37415399917154,
     "at_most_2^-120": true
   },
+  "terminal_authentication": {
+    "status": "MISSING",
+    "source_oracle_budget_applicable": false,
+    "arithmetic_scope": "uninstantiated fixed-terminal-table hypothesis",
+    "source_observation": "proof.w is used only in the final scalar product equality",
+    "repair_proposal": "artifacts/noninteractive-b/terminal-consumer.rs"
+  },
   "scope": "conditional interactive IOP recovery route including local fold/query/glue; global predicate and compiler OPEN",
   "inherited_parameter_union": {
     "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
@@ -2498,7 +2505,7 @@
   },
   "interface_map": {
     "scope": "lexical source sites, includes prover/verifier/support paths; never dynamic rounds or Q",
-    "source_commit": "f370db2167d43b529c659c3f6ec1d7cba35a76ed",
+    "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
     "sites": [
       {
         "file": "crates/mhash/src/transcript.rs",
@@ -4405,5 +4412,5 @@
   },
   "manifest_established_bits": 0,
   "complete_bound": "UNKNOWN",
-  "missing_theorem_premise": "source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants"
+  "missing_theorem_premise": "fixed authenticated terminal table; source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants"
 }

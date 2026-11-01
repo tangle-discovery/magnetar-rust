@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.noninteractive-source.v1",
-  "source_commit": "f370db2167d43b529c659c3f6ec1d7cba35a76ed",
+  "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
   "protocol_continuation": "f1b9fcf",
   "files": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
@@ -34,11 +34,11 @@
     "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
     "crates/mpcs/tests/noninteractive_extractor_b.rs": "35e22a5a101b740972a426489878ac30315df27ea608ab0c16176947d3caf181",
     "artifacts/noninteractive-b/extraction-proof.md": "032c09da63bdd0bb3579c20b26ccf27745683d3cc1c20a8e1811e9404d70df13",
-    "artifacts/noninteractive-b/pcs-rbr-route.md": "8afeda7f382a0bce2345d54b7276ae65539ad96ed5e84d5175926be31bdee24e",
-    "artifacts/noninteractive-b/security-ledger-b.py": "bc647a30d757afcd2ad4d268d901744b96719de3356d5adef6593c2a72223ca7",
+    "artifacts/noninteractive-b/pcs-rbr-route.md": "3e147505a5c92882276d78de8a4d76a2b0b5117188cf67eb4790585e9af15c6f",
+    "artifacts/noninteractive-b/security-ledger-b.py": "eace5f71ca8c745f7051c7021c82570910268e2a795477743339d8f85ddfa9fc",
     "artifacts/noninteractive-b/check-counter-proposal.py": "326208b3d42231f1759a8530e6c11506b9db7480967bd1cf955d309320f218e1",
     "artifacts/noninteractive-b/counter-cap.patch": "c1228635d4b64877312acdd7bbb4cf8fbe236886aa81a85afda4921b6891d81d",
     "artifacts/noninteractive-b/composition.json": "f9090b8cbe7d1e518e095ee84542626efbc10b55e01c0399d3c2a39883309a2d"
   },
-  "scope": "production cryptographic bytes unchanged from f1b9fcf; additional evidence source files exist at source_commit"
+  "scope": "production cryptographic bytes unchanged from f1b9fcf; terminal-premise correction concerns evidence code and proof text"
 }

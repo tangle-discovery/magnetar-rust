@@ -4,6 +4,12 @@ review_pdf_sources: [{"url":"https://cic.iacr.org/p/1/4/8/pdf","page":7},{"url":
 ---
 # Constructive PCS round-by-round route
 
+**Applicability correction:** the displayed PCS budget assumes a fixed,
+authenticated terminal table. Current scalar-only source does not supply that
+consumer. Its applicability to current PCS is withdrawn; the decoder and local
+DG folding lemma remain valid. See [terminal seam](../../work/noninteractive/b-terminal-seam.md)
+and the isolated [consumer proposal](terminal-consumer.rs).
+
 **New applicability result:** the native component-split and tensor code admit
 the unique-decoding recovery map in `extraction-proof.md`. Diamond--Gruen's
 published interleaved affine-line proximity theorem supplies the missing LOCAL
@@ -96,9 +102,11 @@ paper's1/|E| error for an S-vector of independent batching coefficients.
 
 Every source quadratic sumcheck round costs at most2/2^256 by the false-claim
 predicate in `extraction-proof.md`; there are mu0 such rounds in an opening.
-The final source equality `proof.w*g_final==claim` is the terminal consumer.
-If the last decoded scalar is not the supplied w, the final query/glue and
-sumcheck residual remain bad except for the same charged events.
+The final source equality `proof.w*g_final==claim` does not by itself
+supply the required fixed-table evaluation consumer. The previous assertion that
+it closed this terminal predicate is withdrawn. The formula below assumes an
+independently authenticated terminal table/evaluation; this premise is absent
+from the current scalar-only interface.
 
 These facts give the following candidate conservative INTERACTIVE ORACLE
 knowledge budget per source opening (each conditional premise is explicit):

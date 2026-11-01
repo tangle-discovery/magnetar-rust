@@ -4,6 +4,12 @@ review_pdf_sources: [{"url":"https://cic.iacr.org/p/1/4/8/pdf","page":7},{"url":
 ---
 # Noninteractive B: constructive recovery and interface ledger
 
+**Continuation correction:** the 120.374153999172-bit candidate PCS oracle
+budget is an uninstantiated hypothesis. Current source does not discharge its
+fixed-terminal-table premise. The scalar terminal equality alone supplies no
+oracle authentication for the last evaluation. The decoder and local affine
+proximity lemmas remain valid. See [terminal seam](b-terminal-seam.md).
+
 **Complete bound=UNKNOWN; missing theorem premise=source-compatible composed
 round-by-round knowledge plus finite noninteractive extraction mapping/constants.**
 Keep manifest established security at **0**. This is source/evidence continuation

@@ -1,0 +1,649 @@
+{
+  "schema": "magnetar.terminal-premise-b.v1",
+  "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
+  "source_premise": {
+    "terminal_scalar_uses": [
+      "proof.w.mul(g_final) == claim"
+    ],
+    "proof_interface": "pub roots: Vec<[u8; 32]>,\n    pub rows: Vec<Vec<Vec<K>>>,\n    pub paths: Vec<Vec<Vec<[u8; 32]>>>,\n    pub rounds: Vec<[F256; 3]>,\n    pub w: F256,",
+    "fixed_terminal_table_premise": "MISSING",
+    "source_oracle_budget_applicable": false,
+    "reason": "final scalar equality does not discharge the fixed-table terminal evaluation premise",
+    "complete_bound": "UNKNOWN"
+  },
+  "native_terminal_controls": 6,
+  "files_sha256": {
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "artifacts/noninteractive-b/terminal-consumer.rs": "17300ea1888551c8a0baec28f33206a1aa715a6e186fc673e78a6c0bd7c20fb4",
+    "crates/mpcs/tests/noninteractive_terminal_b.rs": "47106b084c4681db1db065bbee8bab3429af446370a8090d9337d691dfdab2a3",
+    "artifacts/noninteractive-b/native-terminal.log": "0ab55ca30aaa35b9c07cf3735d01b243ed0e4e5ea050a05d8074c618b96186c2",
+    "artifacts/noninteractive-b/check-terminal-b.py": "343eab26bea6a51e118b9d82f5261d1fd540b530b5b1482c09c11ca93906e5cc"
+  },
+  "native_schedule_costs": [
+    {
+      "table_log_len": 6,
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "terminal_mu": 0,
+      "current_raw_PCS_payload_bytes": 8992,
+      "proposed_terminal_vector_bytes": 32,
+      "removed_tail_round_and_scalar_bytes": 32,
+      "raw_PCS_payload_delta_bytes": 0,
+      "proposed_raw_PCS_payload_bytes": 8992,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 7,
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "terminal_mu": 1,
+      "current_raw_PCS_payload_bytes": 18560,
+      "proposed_terminal_vector_bytes": 64,
+      "removed_tail_round_and_scalar_bytes": 128,
+      "raw_PCS_payload_delta_bytes": -64,
+      "proposed_raw_PCS_payload_bytes": 18496,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 8,
+      "dims": [
+        [
+          2,
+          6
+        ]
+      ],
+      "terminal_mu": 2,
+      "current_raw_PCS_payload_bytes": 38112,
+      "proposed_terminal_vector_bytes": 128,
+      "removed_tail_round_and_scalar_bytes": 224,
+      "raw_PCS_payload_delta_bytes": -96,
+      "proposed_raw_PCS_payload_bytes": 38016,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 9,
+      "dims": [
+        [
+          3,
+          6
+        ]
+      ],
+      "terminal_mu": 3,
+      "current_raw_PCS_payload_bytes": 78144,
+      "proposed_terminal_vector_bytes": 256,
+      "removed_tail_round_and_scalar_bytes": 320,
+      "raw_PCS_payload_delta_bytes": -64,
+      "proposed_raw_PCS_payload_bytes": 78080,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 10,
+      "dims": [
+        [
+          4,
+          6
+        ]
+      ],
+      "terminal_mu": 4,
+      "current_raw_PCS_payload_bytes": 160160,
+      "proposed_terminal_vector_bytes": 512,
+      "removed_tail_round_and_scalar_bytes": 416,
+      "raw_PCS_payload_delta_bytes": 96,
+      "proposed_raw_PCS_payload_bytes": 160256,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 11,
+      "dims": [
+        [
+          5,
+          6
+        ]
+      ],
+      "terminal_mu": 5,
+      "current_raw_PCS_payload_bytes": 191232,
+      "proposed_terminal_vector_bytes": 1024,
+      "removed_tail_round_and_scalar_bytes": 512,
+      "raw_PCS_payload_delta_bytes": 512,
+      "proposed_raw_PCS_payload_bytes": 191744,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 12,
+      "dims": [
+        [
+          6,
+          6
+        ]
+      ],
+      "terminal_mu": 6,
+      "current_raw_PCS_payload_bytes": 196096,
+      "proposed_terminal_vector_bytes": 2048,
+      "removed_tail_round_and_scalar_bytes": 608,
+      "raw_PCS_payload_delta_bytes": 1440,
+      "proposed_raw_PCS_payload_bytes": 197536,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 13,
+      "dims": [
+        [
+          7,
+          6
+        ]
+      ],
+      "terminal_mu": 7,
+      "current_raw_PCS_payload_bytes": 200960,
+      "proposed_terminal_vector_bytes": 4096,
+      "removed_tail_round_and_scalar_bytes": 704,
+      "raw_PCS_payload_delta_bytes": 3392,
+      "proposed_raw_PCS_payload_bytes": 204352,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 14,
+      "dims": [
+        [
+          8,
+          6
+        ]
+      ],
+      "terminal_mu": 8,
+      "current_raw_PCS_payload_bytes": 205824,
+      "proposed_terminal_vector_bytes": 8192,
+      "removed_tail_round_and_scalar_bytes": 800,
+      "raw_PCS_payload_delta_bytes": 7392,
+      "proposed_raw_PCS_payload_bytes": 213216,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 15,
+      "dims": [
+        [
+          9,
+          6
+        ]
+      ],
+      "terminal_mu": 9,
+      "current_raw_PCS_payload_bytes": 210688,
+      "proposed_terminal_vector_bytes": 16384,
+      "removed_tail_round_and_scalar_bytes": 896,
+      "raw_PCS_payload_delta_bytes": 15488,
+      "proposed_raw_PCS_payload_bytes": 226176,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 16,
+      "dims": [
+        [
+          10,
+          6
+        ]
+      ],
+      "terminal_mu": 10,
+      "current_raw_PCS_payload_bytes": 215552,
+      "proposed_terminal_vector_bytes": 32768,
+      "removed_tail_round_and_scalar_bytes": 992,
+      "raw_PCS_payload_delta_bytes": 31776,
+      "proposed_raw_PCS_payload_bytes": 247328,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 17,
+      "dims": [
+        [
+          11,
+          6
+        ]
+      ],
+      "terminal_mu": 11,
+      "current_raw_PCS_payload_bytes": 220416,
+      "proposed_terminal_vector_bytes": 65536,
+      "removed_tail_round_and_scalar_bytes": 1088,
+      "raw_PCS_payload_delta_bytes": 64448,
+      "proposed_raw_PCS_payload_bytes": 284864,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 18,
+      "dims": [
+        [
+          12,
+          6
+        ]
+      ],
+      "terminal_mu": 12,
+      "current_raw_PCS_payload_bytes": 225280,
+      "proposed_terminal_vector_bytes": 131072,
+      "removed_tail_round_and_scalar_bytes": 1184,
+      "raw_PCS_payload_delta_bytes": 129888,
+      "proposed_raw_PCS_payload_bytes": 355168,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 19,
+      "dims": [
+        [
+          13,
+          6
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "terminal_mu": 10,
+      "current_raw_PCS_payload_bytes": 330304,
+      "proposed_terminal_vector_bytes": 32768,
+      "removed_tail_round_and_scalar_bytes": 992,
+      "raw_PCS_payload_delta_bytes": 31776,
+      "proposed_raw_PCS_payload_bytes": 362080,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 20,
+      "dims": [
+        [
+          14,
+          6
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "terminal_mu": 11,
+      "current_raw_PCS_payload_bytes": 339936,
+      "proposed_terminal_vector_bytes": 65536,
+      "removed_tail_round_and_scalar_bytes": 1088,
+      "raw_PCS_payload_delta_bytes": 64448,
+      "proposed_raw_PCS_payload_bytes": 404384,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 21,
+      "dims": [
+        [
+          15,
+          6
+        ],
+        [
+          12,
+          3
+        ]
+      ],
+      "terminal_mu": 12,
+      "current_raw_PCS_payload_bytes": 349568,
+      "proposed_terminal_vector_bytes": 131072,
+      "removed_tail_round_and_scalar_bytes": 1184,
+      "raw_PCS_payload_delta_bytes": 129888,
+      "proposed_raw_PCS_payload_bytes": 479456,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 22,
+      "dims": [
+        [
+          16,
+          6
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "terminal_mu": 13,
+      "current_raw_PCS_payload_bytes": 359200,
+      "proposed_terminal_vector_bytes": 262144,
+      "removed_tail_round_and_scalar_bytes": 1280,
+      "raw_PCS_payload_delta_bytes": 260864,
+      "proposed_raw_PCS_payload_bytes": 620064,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 23,
+      "dims": [
+        [
+          17,
+          6
+        ],
+        [
+          14,
+          3
+        ]
+      ],
+      "terminal_mu": 14,
+      "current_raw_PCS_payload_bytes": 368832,
+      "proposed_terminal_vector_bytes": 524288,
+      "removed_tail_round_and_scalar_bytes": 1376,
+      "raw_PCS_payload_delta_bytes": 522912,
+      "proposed_raw_PCS_payload_bytes": 891744,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 24,
+      "dims": [
+        [
+          18,
+          6
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 378464,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1425568,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 25,
+      "dims": [
+        [
+          19,
+          6
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 421472,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1468576,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 26,
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 502624,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1549728,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 27,
+      "dims": [
+        [
+          21,
+          6
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 531360,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1578464,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 28,
+      "dims": [
+        [
+          22,
+          6
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 574368,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1621472,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 29,
+      "dims": [
+        [
+          23,
+          6
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 622144,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1669248,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 30,
+      "dims": [
+        [
+          24,
+          6
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 703296,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1750400,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 31,
+      "dims": [
+        [
+          25,
+          6
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 789216,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1836320,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 32,
+      "dims": [
+        [
+          25,
+          7
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 941792,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1988896,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 33,
+      "dims": [
+        [
+          25,
+          8
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 1246944,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 2294048,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 34,
+      "dims": [
+        [
+          28,
+          6
+        ],
+        [
+          23,
+          5
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 923040,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 1970144,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 35,
+      "dims": [
+        [
+          29,
+          6
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          15,
+          4
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 1008960,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 2056064,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    },
+    {
+      "table_log_len": 36,
+      "dims": [
+        [
+          30,
+          6
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "terminal_mu": 15,
+      "current_raw_PCS_payload_bytes": 1099648,
+      "proposed_terminal_vector_bytes": 1048576,
+      "removed_tail_round_and_scalar_bytes": 1472,
+      "raw_PCS_payload_delta_bytes": 1047104,
+      "proposed_raw_PCS_payload_bytes": 2146752,
+      "scope": "payload model for unchanged geometry/root/row/path fields; outer codec version and proof-wide size require root integration"
+    }
+  ],
+  "production_files_changed": false,
+  "root_review_and_integration": "PENDING",
+  "quantum_row_commitment_extraction": "UNKNOWN",
+  "concrete_noninteractive_compiler": "UNKNOWN",
+  "complete_bound": "UNKNOWN"
+}

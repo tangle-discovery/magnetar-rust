@@ -171,6 +171,11 @@ def audit(root):
             "source_files_sha256":hashes,"script_sha256":sha(Path(__file__).read_bytes()),
             "native_schedule_log_sha256":sha(native.encode()),"opening_oracle_route":openings,
             "corner_three_opening_oracle_budget":exact(c),
+            "terminal_authentication":{"status":"MISSING",
+                "source_oracle_budget_applicable":False,
+                "arithmetic_scope":"uninstantiated fixed-terminal-table hypothesis",
+                "source_observation":"proof.w is used only in the final scalar product equality",
+                "repair_proposal":"artifacts/noninteractive-b/terminal-consumer.rs"},
             "scope":"conditional interactive IOP recovery route including local fold/query/glue; global predicate and compiler OPEN",
             "inherited_parameter_union":inherited["parameters"]["partial_level_union"],
             "inherited_tape_weighting":inherited["tape_weighting"],
@@ -196,7 +201,7 @@ def audit(root):
             "calibration":{"inherited_negative_count":inherited["calibration"]["negative_count"],
                            "additional_negative_count":len(neg),"additional_rejected":neg},
             "manifest_established_bits":inherited["manifest_security_bits"],
-            "complete_bound":"UNKNOWN","missing_theorem_premise":"source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants"}
+            "complete_bound":"UNKNOWN","missing_theorem_premise":"fixed authenticated terminal table; source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants"}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -211,6 +216,7 @@ def main():
             c=result["corner_three_opening_oracle_budget"]
             print("CONSTRUCTIVE_LEDGER_PASS; native_schedules=31; calibrated_refusals=19+13")
             print(f"conditional_three_PCS_oracle_budget_bits={c['bits']:.12f}; scope=interactive_oracle_candidate")
+            print("source_PCS_budget_applicability=WITHDRAWN; fixed_terminal_table_premise=MISSING")
             print("complete bound=UNKNOWN; missing theorem premise="+result["missing_theorem_premise"])
             print("manifest established=0; no finite O-notation constants or unbounded QROM assumptions")
         return 1 if args.require_full else 0
