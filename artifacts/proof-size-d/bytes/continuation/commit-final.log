@@ -1,0 +1,4 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba 955313c] Retain final checked publication state with exact push argv
+ 3 files changed, 13 insertions(+), 3 deletions(-)
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/commit-step3.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/push-step3.log

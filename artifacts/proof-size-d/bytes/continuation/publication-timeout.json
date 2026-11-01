@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-01T11:49:18.679256+00:00",
+  "tool": "knowledge_record",
+  "proposal_file": "final.proposal",
+  "proposal_characters": 11495055,
+  "expected_main_digest": "sha256:a5699e435571704add6dd9236fe18a46f8ceeacdf0a23d3232b16f5bb12e7f5f",
+  "error": "tool call error: tool call failed for agent-runtime-coordination/knowledge_record; timed out awaiting tools/call after 300s",
+  "state": "outcome UNKNOWN; inspect existing page before retry; checked code and native measurements already pushed at 955313cc6bd70150686cdcc5b197fd9f7dc3fccf",
+  "next_route": "read exact main/current new page state; publish missing evidence in smaller batches with CAS"
+}
