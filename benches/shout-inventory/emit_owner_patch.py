@@ -109,7 +109,8 @@ def c3_patch(source):
             new = block + '''    use crate::memstages::inventory as shout_owner;
     let a1_owner: Vec<_> = a1_claims.iter().map(f_claim).collect();
     let scan_owner: Vec<_> = scan_claims.iter().map(f_claim).collect();
-    let catalog = shout_owner::Catalog::current(a_rom, log_t, &extra, cm_g, vk.cm_rom)?;
+    let catalog = shout_owner::Catalog::current(a_rom, log_t,
+        &stage_extra_lens(log_t, log_l2, a_rom), cm_g, vk.cm_rom)?;
     let shout_proof = shout_owner::owner_from_bytes(&p.shout_section, lt)?;
     let shout_discharge = shout_owner::verify_owned(
         &catalog, &shout_st, shout_owner::PriorOwners {

@@ -207,7 +207,7 @@
      let asm = assemble_claims(
          &layout,
          log_t,
-@@ -1552,22 +1521,20 @@
+@@ -1552,22 +1521,21 @@
          st.x_claim,
          &st.lb,
      );
@@ -230,7 +230,8 @@
 +    use crate::memstages::inventory as shout_owner;
 +    let a1_owner: Vec<_> = a1_claims.iter().map(f_claim).collect();
 +    let scan_owner: Vec<_> = scan_claims.iter().map(f_claim).collect();
-+    let catalog = shout_owner::Catalog::current(a_rom, log_t, &extra, cm_g, vk.cm_rom)?;
++    let catalog = shout_owner::Catalog::current(a_rom, log_t,
++        &stage_extra_lens(log_t, log_l2, a_rom), cm_g, vk.cm_rom)?;
 +    let shout_proof = shout_owner::owner_from_bytes(&p.shout_section, lt)?;
 +    let shout_discharge = shout_owner::verify_owned(
 +        &catalog, &shout_st, shout_owner::PriorOwners {
@@ -244,7 +245,7 @@
      if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
          eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
          for (c, pt, v) in stage_claims.iter() {
-@@ -1595,7 +1562,7 @@
+@@ -1595,7 +1563,7 @@
          .collect();
      let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
          &extra, rom_params_log, ram0_params_log)?;
