@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fused.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/strict-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/strict-public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+  "wall_s": 0.17912394700033474,
+  "user_s": 0.203403,
+  "system_s": 0.04068,
+  "peak_rss_kib": 22572
+}
