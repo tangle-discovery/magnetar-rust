@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 packet = m.load(here / "compact-native-receipts.json")
 work = m.load(here / "work-units.json")
 elf = m.digest(Path("guests/scale/bin/fibonacci-scale.e20.elf"))
-seed = m.digest(Path("/home/agent/workspace/independent-profile-j/seed.bin"))
+seed = m.digest(here / "seed.bin")
 assert m.assess(packet, work, elf, seed)["status"] == "RECEIPT_RECONCILIATION_COMPLETE"
 rows = [{"case": "actual_native_packet", "outcome": "reconciled"}]
 

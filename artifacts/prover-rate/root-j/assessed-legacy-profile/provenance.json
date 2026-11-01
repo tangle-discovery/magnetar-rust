@@ -12,9 +12,41 @@
     "work-units.json": "04ac5f0d8a7fe314f5640c008cb60709d685436be78e6f8dba1820a2b9d177b9",
     "assess.py": "fb85dac5667c57f475e5dbf34d03da26034be337003f6d1837dc50ed76501f70",
     "assessment.json": "c91ee3b16d4754435136899d77c43221885fd7b61cffa9caf78bd2b315df6cc1",
-    "calibrate.py": "5acefc71f8f8e82b9e70f88c4d95ebda127d65dafcc307627bfd663fae128878",
+    "calibrate.py": "6461a40e99b7f176d108c628f198739c662fc7f03d0eb1e756d23e796dbee60a",
     "calibration.json": "01819d11eee8a4ea8300869d157143bdf4957f7f9872e3b8eca7b9eb9b596c78",
-    "paper-cost-model.json": "f0fa145af0dc27e23baa522f0cbf1e0f8adffdb189a4725ef006a0beaf937631"
+    "paper-cost-model.json": "f0fa145af0dc27e23baa522f0cbf1e0f8adffdb189a4725ef006a0beaf937631",
+    "seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
   },
-  "assessment_utc": "2026-11-01T00:11:41.117343+00:00"
+  "assessment_utc": "2026-11-01T00:11:41.117343+00:00",
+  "geometry_compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=target/release/deps",
+    "--extern",
+    "mprove=target/release/libmprove.rlib",
+    "--extern",
+    "mspartan=target/release/libmspartan.rlib",
+    "--extern",
+    "marith=target/release/libmarith.rlib",
+    "--extern",
+    "mfield=target/release/libmfield.rlib",
+    "--extern",
+    "mpcs=target/release/libmpcs.rlib",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "artifacts/prover-rate/root-j/assessed-legacy-profile/work_units.rs",
+    "-o",
+    "/home/agent/workspace/profile-work-units-j"
+  ],
+  "library_hashes": {
+    "libmprove.rlib": "a36ed3d38c2e56a9867e23e6eebd507f64a3733216da2c5c573b833424891964",
+    "libmfield.rlib": "8ddf036b1f22c9972cd84030c36b3cc67b79b9a74bf499d7d16624f712a1bf89",
+    "libmspartan.rlib": "e5be74aa9b254b626414768f9af0eabfa54bac204b5b86a9d5c0e5d5bfea0fff",
+    "libmarith.rlib": "d2bc970fc433deafc6e3aedb644de04aca094f4ad9129500e800eeb64e7705b8"
+  }
 }
