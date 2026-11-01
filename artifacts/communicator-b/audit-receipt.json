@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "node",
+    "/home/agent/skills/reader-quality/audit.mjs",
+    "repo",
+    "--standard",
+    "/home/agent/inputs/reader-standard.json",
+    "--json"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH\n",
+  "render_metrics": "UNKNOWN"
+}
