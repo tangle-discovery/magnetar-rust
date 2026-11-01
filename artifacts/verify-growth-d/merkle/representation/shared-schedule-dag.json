@@ -1,0 +1,14 @@
+{
+  "scope": "runtime expression graph only; no retired cost claim until execution",
+  "nodes": {
+    "seed": 8,
+    "const": 61,
+    "small0": 96,
+    "add": 134,
+    "small1": 128
+  },
+  "schedule_slots": 168,
+  "distinct_output_nodes": 140,
+  "multiply_used_output_nodes": 9,
+  "folding": "only padding/length constants; every seed word remains runtime"
+}

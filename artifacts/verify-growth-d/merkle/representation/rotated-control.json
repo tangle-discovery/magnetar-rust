@@ -1,0 +1,105 @@
+{
+  "elf_sha256": "b0743c20cb808785bc1c1ed21577ca85a27c5d3ee121fa32e5fc29b7dae3f807",
+  "scope": "all seeds control/address audit for this ELF, conditional on sound transfer semantics; full SHA output proof is not claimed; universal feasibility UNKNOWN",
+  "domain": "four cells fixing seed bits0,1; all254 other bits unknown",
+  "calibration": "exhaustive two-bit bitwise abstract transfers plus unfixed-direction canary",
+  "canary": "branch condition depends on unfixed input at pc=0x1020c mask=0x1",
+  "rows": [
+    {
+      "direction": 0,
+      "retired": 17430,
+      "branches": {
+        "0x1020c": 1,
+        "0x134d0": 16,
+        "0x10328": 1
+      },
+      "indirect_jumps": 11,
+      "memory_accesses": 970,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 1,
+      "retired": 17432,
+      "branches": {
+        "0x1020c": 1,
+        "0x134d0": 16,
+        "0x10328": 1
+      },
+      "indirect_jumps": 11,
+      "memory_accesses": 970,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 2,
+      "retired": 17430,
+      "branches": {
+        "0x1020c": 1,
+        "0x134d0": 16,
+        "0x10328": 1
+      },
+      "indirect_jumps": 11,
+      "memory_accesses": 970,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 3,
+      "retired": 17432,
+      "branches": {
+        "0x1020c": 1,
+        "0x134d0": 16,
+        "0x10328": 1
+      },
+      "indirect_jumps": 11,
+      "memory_accesses": 970,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    }
+  ]
+}

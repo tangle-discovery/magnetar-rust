@@ -1,0 +1,35 @@
+{
+  "scope": "reduced-width exhaustive validation and finite RV64 cases; algebraic identity follows because bitN of a^b^sum is carry into bitN",
+  "reduced_width": [
+    {
+      "lane_bits": 1,
+      "pairs": 16
+    },
+    {
+      "lane_bits": 2,
+      "pairs": 256
+    },
+    {
+      "lane_bits": 3,
+      "pairs": 4096
+    },
+    {
+      "lane_bits": 4,
+      "pairs": 65536
+    },
+    {
+      "lane_bits": 5,
+      "pairs": 1048576
+    }
+  ],
+  "rv64_pairs": 10049,
+  "degraded_uncorrected_canary": "REJECTED",
+  "rv64_instruction_sequence": [
+    "add",
+    "xor",
+    "xor",
+    "and",
+    "sub"
+  ],
+  "mask": "0x0000000100000000"
+}

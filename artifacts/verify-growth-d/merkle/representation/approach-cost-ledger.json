@@ -1,0 +1,72 @@
+{
+  "kind": "evidence",
+  "scope": "measured candidate/input costs only; no universal lower bound",
+  "rows": [
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/representation/packed-cost.json",
+      "elf_sha256": "4873dab884df38ba5b59c0cdf313b4c459b62a2c9c5c7f06889974f7fdab60ed",
+      "retired": 20707,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/representation/packed5-cost.json",
+      "elf_sha256": "422c2a1252dae3a388e7596186469c1c7333d7b4acf02e1da16fa2b6b616fc45",
+      "retired": 20201,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/representation/rotated-cost.json",
+      "elf_sha256": "b0743c20cb808785bc1c1ed21577ca85a27c5d3ee121fa32e5fc29b7dae3f807",
+      "retired": 17430,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/representation/shared-schedule-cost.json",
+      "elf_sha256": "a4b6da1d94d6692defda6a24273cbcb422af0810320fefd3cf8ae43ce57c5201",
+      "retired": 22875,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/representation/sparse-schedule-cost.json",
+      "elf_sha256": "98081fdee3e39018ebc94ced4c03aa1f5e9e63adfd01b5903f122a69c8a090e3",
+      "retired": 20240,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/resume/duplicated-seed-cost.json",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "retired": 18374,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/resume/fused-cost.json",
+      "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+      "retired": 18278,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/resume/registers-cost.json",
+      "elf_sha256": "4d9e0a512515752f5977319cede1ec47e716b424089b0ba269833e4c7ca7b427",
+      "retired": 18956,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/resume/specialized-cost.json",
+      "elf_sha256": "565d1017edc99f1e1576675897d82658302c9c777650ca0662305b7585c73cb6",
+      "retired": 18885,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/resume/v9-cost.json",
+      "elf_sha256": "b7c4fef57538f0888ffcf2c18079e79020763447562cfa5845d46b368738718a",
+      "retired": 19118,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    },
+    {
+      "artifact": "artifacts/verify-growth-d/merkle/v9-cost.json",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "retired": 19042,
+      "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound."
+    }
+  ]
+}
