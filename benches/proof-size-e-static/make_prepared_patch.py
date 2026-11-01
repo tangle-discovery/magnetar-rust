@@ -22,7 +22,7 @@ def main():
     core_after = core + "\n" + addition
     c3 = Path(c3_path).read_text()
     after = replace_once(c3,
-        'pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";',
+        'pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-v1";',
         'pub const C3_TRANSCRIPT: &str = crate::static_opening::consumer::C3_DOMAIN;')
     after = replace_once(after,
         '    crate::pcs::total::check_query_budget(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;\n'

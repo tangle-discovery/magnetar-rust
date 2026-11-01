@@ -183,7 +183,7 @@
  const MEM_ZERO: F256 = F256::ZERO;
  fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
  
--pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-v1";
 +pub const C3_TRANSCRIPT: &str = crate::static_opening::consumer::C3_DOMAIN;
  
  /// Output geometry is public and is always derived from the full output,
@@ -241,7 +241,7 @@
          verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
      };
      if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
-@@ -1148,14 +1158,12 @@
+@@ -1157,14 +1167,12 @@
      let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
          .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
          .collect();
@@ -261,7 +261,7 @@
      tmark("serialize");
      rmark("serialize");
      Ok(C3Proof {
-@@ -1336,6 +1344,9 @@
+@@ -1345,6 +1353,9 @@
          .ok_or("missing early cm_G")?
          .try_into()
          .unwrap();
@@ -271,7 +271,7 @@
      let mut ts = Transcript::new(C3_TRANSCRIPT);
      bind_c3_statement(
          &mut ts,
-@@ -1347,6 +1358,7 @@
+@@ -1356,6 +1367,7 @@
          p.requested_cycles,
          &cm_g,
      )?;
@@ -279,7 +279,7 @@
      let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
      let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
      tmark("v_verify_vs");
-@@ -1581,13 +1593,10 @@
+@@ -1593,13 +1605,10 @@
      let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
          .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
          .collect();

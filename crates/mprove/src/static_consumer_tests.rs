@@ -171,6 +171,26 @@ fn mixed_static_consumers_keep_one_joint_argument_and_reject_omission_and_prefix
             };
         let context = b"key/input/output/exact-request";
         assert!(verify([&lists[0], &lists[1]], context, &wire));
+        // Exercise both complete ordered inventories, every claim and both
+        // value/point coordinates. Honest duplicate requests remain meaningful;
+        // inserting or reordering them after proof generation changes the bound
+        // inventory and must reject at the single joint argument.
+        for oracle in 0..2 {
+            for index in 0..lists[oracle].len() {
+                for mode in 0..5 {
+                    let mut candidate = lists.clone();
+                    match mode {
+                        0 => { candidate[oracle].remove(index); }
+                        1 => candidate[oracle][index].1 = candidate[oracle][index].1.add(F256::ONE),
+                        2 => candidate[oracle][index].0[0] = candidate[oracle][index].0[0].add(F256::ONE),
+                        3 => { let duplicate = candidate[oracle][index].clone(); candidate[oracle].insert(index, duplicate); }
+                        _ => candidate[oracle].swap(index, (index + 1) % lists[oracle].len()),
+                    }
+                    assert!(!verify([&candidate[0], &candidate[1]], context, &wire),
+                        "oracle={oracle} index={index} mode={mode}");
+                }
+            }
+        }
         assert!(!verify([&lists[0][..1], &lists[1]], context, &wire));
         assert!(!verify([&lists[0], &lists[1][..1]], context, &wire));
         assert!(!verify([&[], &lists[1]], context, &wire));

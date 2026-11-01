@@ -10,6 +10,7 @@ use super::{geometry, open, prepare, DirectStaticOpening, PreparedDirectOracle};
 use crate::wire::Vk;
 use mfield::{tower256::F256, K};
 use mhash::{dom, Transcript};
+use std::borrow::Cow;
 use mpcs::{
     commit::LigeritoParams,
     evalarg::total::{self, ProverInput, Statement},
@@ -18,7 +19,7 @@ use mpcs::{
 
 pub const ROM: u32 = 1;
 pub const RAM0: u32 = 2;
-pub const C3_DOMAIN: &str = "magnetar-m3-c3-prepared-static-totalpcs-v1";
+pub const C3_DOMAIN: &str = "magnetar-m3-c3-prepared-static-totalpcs-v1-a1full64-v1";
 const DISCLOSURE_MAGIC: &[u8; 8] = b"MSTCS001";
 const PREFIX: &[u8] = b"C3-STATIC-PREPARED-PREFIX-v1";
 const CLAIMS: &[u8] = b"C3-STATIC-COMPLETE-CONSUMERS-v1";
@@ -288,13 +289,18 @@ pub struct BoundStatics<'p> {
 /// not decoded from a proof-supplied list. Binding this list catches omission or
 /// reordering between the two parties when the remaining joint proof is checked.
 pub struct VerifierClaims<'a> {
-    ordered: [&'a [(Vec<F256>, F256)]; 2],
+    ordered: [Cow<'a, [(Vec<F256>, F256)]>; 2],
 }
 
 impl<'a> VerifierClaims<'a> {
     pub fn new(rom: &'a [(Vec<F256>, F256)], ram0: &'a [(Vec<F256>, F256)]) -> Self {
+        let ordered = [Cow::Borrowed(rom), Cow::Borrowed(ram0)];
+        #[cfg(test)]
+        let ordered = native_tests::probe(rom, ram0)
+            .map(|lists| lists.map(Cow::Owned))
+            .unwrap_or(ordered);
         Self {
-            ordered: [rom, ram0],
+            ordered,
         }
     }
 }
@@ -314,8 +320,18 @@ impl BoundStatics<'_> {
         claims: VerifierClaims<'a>,
         tr: &mut Transcript,
     ) -> Result<DischargedStatics<'a>, String> {
+        if std::env::var("MAGNETAR_STATIC_INVENTORY").as_deref() == Ok("1") {
+            let hex = |bytes: &[u8]| bytes.iter().map(|x| format!("{x:02x}")).collect::<String>();
+            for (spec, list) in self.prepared.plan.specs.iter().zip(&claims.ordered) {
+                for (index, (point, value)) in list.iter().enumerate() {
+                    let bytes: Vec<u8> = point.iter().flat_map(|x| x.canonical_bytes()).collect();
+                    eprintln!("STATIC_CLAIM label={} index={} vars={} point={} value={}",
+                        spec.label, index, point.len(), hex(&bytes), hex(&value.canonical_bytes()));
+                }
+            }
+        }
         for (i, s) in self.prepared.plan.specs.iter().enumerate() {
-            let list = claims.ordered[i];
+            let list = &claims.ordered[i];
             if list.is_empty()
                 || list.len() > u32::MAX as usize
                 || list.iter().any(|(p, _)| p.len() > s.log as usize + 7)
@@ -329,7 +345,7 @@ impl BoundStatics<'_> {
             }
         }
         tr.absorb_bytes(dom::PCS, CLAIMS);
-        for (s, list) in self.prepared.plan.specs.iter().zip(claims.ordered) {
+        for (s, list) in self.prepared.plan.specs.iter().zip(&claims.ordered) {
             tr.absorb_u32(dom::PCS, s.label);
             tr.absorb_u32(dom::PCS, list.len() as u32);
             for (index, (point, value)) in list.iter().enumerate() {
@@ -353,7 +369,7 @@ impl<'a> DischargedStatics<'a> {
     pub fn partial_claims(
         &self,
         label: u32,
-    ) -> Result<Option<crate::pcs::total::ProgramClaims<'a>>, String> {
+    ) -> Result<Option<crate::pcs::total::ProgramClaims<'_>>, String> {
         let (i, s) = self
             .plan
             .specs
@@ -362,7 +378,7 @@ impl<'a> DischargedStatics<'a> {
             .find(|(_, s)| s.label == label)
             .ok_or("static consumers: unknown label")?;
         Ok((!s.direct).then_some(crate::pcs::total::ProgramClaims {
-            claims: self.claims.ordered[i],
+            claims: &self.claims.ordered[i],
             params_log_len: s.log,
             root: s.root,
         }))
@@ -435,3 +451,7 @@ impl<'a> DischargedStatics<'a> {
 #[cfg(test)]
 #[path = "static_consumer_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "static_native_tests.rs"]
+mod native_tests;
