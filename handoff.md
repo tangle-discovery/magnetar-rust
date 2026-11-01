@@ -25,6 +25,7 @@ BinarySpartan and Virtual Spartan check execution arithmetic; BinaryTwist checks
 | Required construction or security obligation | Current position |
 |---|---|
 | Virtual Spartan | Virtual segments are still committed. The required construction must discharge their values through the arguments that produce them, without those commitments. |
+| PCS terminal binding | The final value needs authentication to the committed oracle before it can justify evaluation claims. This is a newly required repair; root owns it. [Source confirmation](work/proof-size-d-terminal-gap.md). |
 | One total PCS evaluation argument | Production opens the witness, program table and initial memory separately. The isolated joint construction has development evidence; production integration and its theorem remain open. |
 | Active fields and reduction errors | The public I/O tape now uses full F256 points, weights, equality factors and encoding. Complete active-support, reduction-error and consumer composition accounting remains open, including BinaryShout's exact-one selection. |
 | Extraction and Fiat–Shamir | Conditional row recovery has supporting native tests. The actual folded PCS oracles, protocol prefixes, terminal consumers and hash interface still need a source-compatible knowledge argument. |
@@ -39,7 +40,7 @@ SHA-256 supplies transcript and Merkle hashing; the source introduces no trusted
 
 The inherited native baseline passed the offline locked build, [14 selfchecks without skips, binding controls and 34 hash-output cases](artifacts/root-c/baseline/gates-receipt.json.md). These are development checks on their recorded source and binaries. A program-free working directory does not establish an OS access-denial jail. Current-release gates must be rerun after integration. [Scope](docs/SOUNDNESS-CURRENT.md).
 
-The integrated tape-field repair changed the matched small proof from [473,348 to 473,364 bytes, with the same 155-byte key](artifacts/root-b/tape-byte-ledger.json.md). The control has [256 rows and 178 retired instructions at an 8,192-instruction request](artifacts/root-b/tape-byte-ledger.json.md). This establishes a small-case byte cost; paper-scale size and full security remain open. The earlier Keccak improvement reached [5,135 retired instructions](artifacts/verify-growth/recovery-a/root-immediate-summary.json.md), still above the fixed budget. The later outside failure remains the acceptance evidence.
+The integrated tape-field repair changed the matched small proof from [473,348 to 473,364 bytes, with the same 155-byte key](artifacts/root-b/tape-byte-ledger.json.md). The control has [256 rows and 178 retired instructions at an 8,192-instruction request](artifacts/root-b/tape-byte-ledger.json.md). This establishes a small-case byte cost; paper-scale size and full security remain open. Fresh existing-ELF checks on four seeds found [5,135 retired instructions for Keccak and 32,651–32,653 for SHA-256 Merkle-path](work/verify-growth-d.md); both strict requests reject. Their outputs match at a larger diagnostic budget. These counts show the present gap; they establish no impossibility result. The retained outside failure remains the acceptance evidence.
 
 | Scale | Current proving rate / proof bytes / verification time / peak memory |
 |---|---|

@@ -41,3 +41,9 @@ The current [parameter plan](review/plan.md) distinguishes a conditional bound f
 | Proximity query; code rate; union bound | A sampled check of closeness to a code; the ratio of data to encoded symbols; adding component failure bounds. The [plan](review/plan.md) gives the conditional calculation. |
 
 The [current assessment](docs/SOUNDNESS-CURRENT.md) and [compiler audit](docs/noninteractive-security-c.md) govern the active-field and extraction terms above. The earlier theorem audit retains its own older source binding.
+
+| Term | Meaning here |
+|---|---|
+| Terminal binding | Authenticating the final evaluation value to the committed oracle. The [new required repair](work/proof-size-d-terminal-gap.md) remains open. |
+| Root | The lead engineer coordinating shared changes and final integration. See the [plan](review/plan.md). |
+| Verifying key | The compact program commitment and public parameters needed to check a proof without receiving the program. See the [architecture](docs/ARCHITECTURE.md). |
