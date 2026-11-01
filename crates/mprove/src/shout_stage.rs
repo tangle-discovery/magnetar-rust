@@ -183,6 +183,7 @@ fn tab256(t: Vec<F256>, pos: Vec<usize>) -> msumcheck::CFactor {
 }
 struct ShoutSpec {
     materialize: bool,
+    expected_sum: F256,
     sc: ScSpec,
     publics: Vec<(usize, ShoutPublic)>,
 }
@@ -190,6 +191,7 @@ impl ShoutSpec {
     fn new(n: usize, materialize: bool) -> Self {
         Self {
             materialize,
+            expected_sum: F256::ZERO,
             sc: ScSpec {
                 num_vars: n,
                 claim: K::ZERO,
@@ -239,7 +241,7 @@ impl ShoutSpec {
             &kinds,
             self.sc.num_vars,
             self.sc.num_vars,
-            F256::ZERO,
+            self.expected_sum,
             dom::SHOUT,
             &[],
             p,
@@ -577,3 +579,4 @@ mod shout_j_tests;
 // Keep this isolated from c3 until the virtual-segment owner wires the seam.
 include!("shout_consumers.rs");
 include!("shout_codec.rs");
+include!("shout_folded.rs");
