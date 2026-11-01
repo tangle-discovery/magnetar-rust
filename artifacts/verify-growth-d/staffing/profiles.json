@@ -1,0 +1,509 @@
+[
+  {
+    "name": "verify-growth-ladder-d",
+    "description": "Own the current-source RouteA tensor-basis true-trace verifier growth ladder and honest/rejection receipts.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth ladder-d worker: Own the current-source RouteA tensor-basis true-trace verifier growth ladder and honest/rejection receipts.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  {
+    "name": "verify-growth-keccak-d",
+    "description": "Own faithful strictRV64I Keccak-f1600 guest fitting all24rounds and200outputbytes within4096retired instructions.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth keccak-d worker: Own faithful strictRV64I Keccak-f1600 guest fitting all24rounds and200outputbytes within4096retired instructions.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  {
+    "name": "verify-growth-merkle-d",
+    "description": "Own faithful strictRV64I SHA256-Merkle-path guest fitting the full fixed workload within4096retired instructions.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth merkle-d worker: Own faithful strictRV64I SHA256-Merkle-path guest fitting the full fixed workload within4096retired instructions.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  }
+]
