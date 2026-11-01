@@ -72,7 +72,8 @@ def main():
               "probe_sha256": sha(__file__), "vectors_sha256": sha(vectors_file),
               "runner_sha256": sha(root / "target/release/rvrun"),
               "normalizer_sha256": sha(root / "target/release/normalize"),
-              "source_files": {"guests/link.ld": sha(root / "guests/link.ld")},
+              "source_files": {"guests/link.ld": sha(root / "guests/link.ld"),
+                               "guests/build.sh": sha(root / "guests/build.sh")},
               "guests": [], "commands": commands,
               "scope": "source rebuild identity, hash outputs and retired counts only; "
                        "no proof, independent ISA or universal lower-bound conclusion"}
@@ -88,13 +89,18 @@ def main():
             report["source_files"][str(main_rs.relative_to(root))] = sha(main_rs)
             for module in sorted(main_rs.parent.rglob("*.rs")):
                 report["source_files"][str(module.relative_to(root))] = sha(module)
+            linker = root / "guests/link.ld"
+            local_linker = main_rs.parent / "link.ld"
+            if name == "keccak-f1600" and local_linker.is_file():
+                linker = local_linker
+                report["source_files"][str(linker.relative_to(root))] = sha(linker)
             if name == "sha256-merkle-path":
                 common = root / "guests/src/common/mod.rs"
                 report["source_files"][str(common.relative_to(root))] = sha(common)
             run(["rustc", "--edition", "2021", "-C", "opt-level=3", "-C",
                  "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
                  "-C", "panic=abort", "-C", "code-model=small", "--target",
-                 "riscv64imac-unknown-none-elf", "-C", "link-arg=-T" + str(root / "guests/link.ld"),
+                 "riscv64imac-unknown-none-elf", "-C", "link-arg=-T" + str(linker),
                  "-C", "link-arg=--build-id=none", main_rs.relative_to(root), "-o", raw])
             run([root / "target/release/normalize", raw, rebuilt])
             shipped = root / "guests" / (name + ".elf")
