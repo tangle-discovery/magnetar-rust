@@ -22,7 +22,7 @@ BASE = 'b7d202cb3be39ad9b749e1339c473fed366a4a2a'
 SOURCE = 'guests/src/keccak-f1600/main.rs'
 
 
-def construct(src, defer_rho=True):
+def construct(src, defer_rho=True, seed_order=None):
     start = src.rindex('or x1, x6, x23\n')
     prefix, tail = src[:start], src[start:].split('"#);')[0]
     nodes = [('input', r) for r in range(32)]
@@ -75,11 +75,37 @@ def construct(src, defer_rho=True):
     uses = Counter(outputs)
     for i in reachable:
         uses.update(args(i))
-    boundary_map = {}
+    permutation = {r: r for r in range(32)}
+    if seed_order is not None:
+        assert sorted(seed_order) == list(range(4))
+        last_reg = 10+seed_order[-1]
+        permutation[10], permutation[last_reg] = last_reg, 10
+        begin = prefix.index('li x17, 2\n')
+        end = begin
+        for _ in range(4):
+            end = prefix.index('ecall\n', end) + len('ecall\n')
+        prelude = ['li x17, 2']
+        for pos, word in enumerate(seed_order):
+            if pos or word:
+                prelude.append(f'li x10, {word*8}')
+            prelude.append('ecall')
+            dst = permutation[10+word]
+            if dst != 10:
+                prelude.append(f'mv x{dst}, x10')
+        # The fixed ABI starts a0 at zero; the discarded prefix does not
+        # write it. Rename only computation, never the ECALL ABI itself.
+        before_read = prefix[prefix.index('_start:\n')+len('_start:\n'):begin]
+        assert 'ecall' not in before_read
+        assert not any(re.match(r'^(?!sd\b)\w+\s+x10(?:,|$)', l)
+                       for l in before_read.splitlines())
+        body = re.sub(r'\bx([0-9]+)\b', lambda m: f'x{permutation[int(m[1])]}', prefix[end:])
+        prefix = prefix[:begin] + '\n'.join(prelude) + '\n' + body
+    inverse = {v: k for k, v in permutation.items()}
+    boundary_map = {i: permutation[i] for i in reachable if nodes[i][0] == 'input'}
     if defer_rho:
         asm_start = prefix.index('_start:\n') + len('_start:\n')
         instructions = prefix[asm_start:].splitlines()
-        input_regs = {i for i in reachable if nodes[i][0] == 'input' and i != 0}
+        input_regs = {permutation[i] for i in reachable if nodes[i][0] == 'input' and i != 0}
         available = sorted(set(range(1, 32)) - input_regs - {10, 11, 17})
         destinations, scratch = available[:3], available[3]
         remove, deferred = set(), []
@@ -112,7 +138,7 @@ def construct(src, defer_rho=True):
             deferred.extend([f'srli x{scratch}, x{old}, {a[3]}',
                              f'slli x{new}, x{old}, {b[3]}',
                              f'or x{new}, x{new}, x{scratch}'])
-            boundary_map[old] = new
+            boundary_map[inverse[old]] = new
         prefix = prefix[:asm_start] + '\n'.join(l for j, l in enumerate(instructions) if j not in remove) + '\n'
         prefix += '# Three rho outputs are unused until final chi.\n' + '\n'.join(deferred) + '\n'
     loc = {i: boundary_map.get(i, i) for i in reachable if nodes[i][0] == 'input' and i != 0}
@@ -120,11 +146,12 @@ def construct(src, defer_rho=True):
     lines = []
     peak = len(loc)
     for abi in (10, 11, 17):
-        if abi in loc and loc[abi] == abi:
+        live = next((i for i, r in loc.items() if r == abi), None)
+        if live is not None:
             r = min(free)
             free.remove(r)
             lines.append(f'mv x{r}, x{abi}')
-            loc[abi] = r
+            loc[live] = r
     lines += ['li x11, 8', 'li x17, 3']
 
     def release(i):
@@ -187,7 +214,8 @@ def construct(src, defer_rho=True):
     return out, dict(suffix_before=len(tail.splitlines()),
                      suffix_after=sum(not l.startswith('#') for l in lines),
                      peak_live_ssa=peak, input_moves=sum(l.startswith('mv ') for l in lines),
-                     deferred_rho=boundary_map,
+                     deferred_rho={i: r for i, r in boundary_map.items() if i != r},
+                     seed_order=seed_order,
                      scheduled_prefix_sha256=hashlib.sha256(prefix.encode()).hexdigest())
 
 
