@@ -1,0 +1,3 @@
+CONSUMER DIAGNOSTIC PASS honest=16 malformed_rejected=240 vm_faults=4 events=177; production_authentication=UNPROVEN
+GEOMETRY REPLAY PASS current_base=56 direct=5 public=114 DESIGN_schedules=20
+KNOWLEDGE SOURCE REPLAY PASS; immutable fenced source and ELF images only

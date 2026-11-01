@@ -1,0 +1,226 @@
+{
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101d:s2:s6",
+  "profile": {
+    "name": "proof-size-d-shout",
+    "description": "You own BinaryShout exact-one, common-PCS and virtual-consumer composition, preserving one owner per primitive and the shared C3 seam.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You own BinaryShout exact-one, common-PCS and virtual-consumer composition, preserving one owner per primitive and the shared C3 seam.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply the exact canonical mounted skills/research-director, be-ambitious, profile-authoring; read full inputs/commission.md, previous.md, claims.json, all inherited Sources and mounted plan before research. Canonical mounts may be /home/agent/inputs and /home/agent/skills. Copy this exact gpt-6.1-sol/xhigh/subscription profile, all canonical skills and inputs through every descendant. Runtime spawn_worker is the maintained serialized own-Sandbox admission route. Root alone monitors; do not call observe_agent or poll other workers. You are a leaf unless an independent necessity warrants another Runtime worker.",
+        "Inherit 3d17c0b and tape F256 52c1519. Required regimes and parameters gate tuning. Premise repairs and diagnostic measurements are authorized. Complete established system security remains 0 and target 120. Keep paper per-round statistical error, composed interactive bound and concrete-adversary noninteractive scenarios distinct. Root owns NI compiler and extractor applicability; root owns C3, prover team owns PCS internals and virtual-consumer main implementation. Preserve shared field/hash/transcript/PCS interfaces. Read shared approaches before claiming a new path. One owner per file: use your assigned prefix; communicate shared seam changes through Knowledge before editing.",
+        "Persist partial work early in Knowledge under pages/magnetar-rust-sandbox/, including every source/evidence file as its own .md page with one fenced file block. Record exact source, binary, compiler, ELF, seed, workload, cycles and hardware for every measured claim. For claim/result pages include evidence_artifacts, JSON argv rerun_command and decisive rerun_expect in frontmatter, and execute before recording; incomplete state is process/evidence. Commit and push checked working steps to your configured current d branch via git -C repo push. Never push scratch refs or tags. Give exact SHAs and push receipts.",
+        "At 30 minutes preserve durable partial state, exact commands/errors and the next eligible route, then continue. A concrete blocker is evidence, not a stop: follow next eligible diagnostic/repair path. Never relax the check or treat codec savings as a gain without exact before/after byte sums and honest/rejection gates. Preserve required gaps and open c309bb08b9af. At settlement record state and submit_result with the Knowledge page; end your turn. Do not finish a manager while its descendants remain live."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/directors/communicator.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/directors/communicator.json",
+            "path": "inputs/directors/communicator.json"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/reader-standard.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/reader-standard.json",
+            "path": "inputs/reader-standard.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/acceptance-examples.md",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/execution-and-credentials.md",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/research-directors.md",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "workspace/repo/review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "/home/agent/inputs/profile-examples/codex.json",
+      "owner": "proof-size",
+      "reason": "Three independent source-bound byte, interactive-security, and Shout-composition routes explicitly commissioned.",
+      "reverseChoice": "A route duplicates another owner or cannot produce independent checked evidence."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Continue your same Tape consumer context after valid f75bddf18339884609b53a88a31cf062841f3c46 delivery; do not repeat passed16/240/4stream or20degree fixtures without a changed source/interface. Root operatorsteer146 requires all3routes useful beside active prover implementation, no generic theorem wait. Your next owned route is INDEPENDENT SOURCE/CPU/G ENDPOINT DISCHARGE AUDIT and executable integration controls for the actual publicIO proposal. Root/prover-rate owns production tape/prove_vs and2^16field-operation counters; do not edit or duplicate these implementations. Root owns C3, NI/compiler/extractor and ABI32-versusproof30 engineer; no fullABI claim. Own only artifacts/proof-size-d/tape-consumer/ new endpoint-audit subdir and work/proof-size-d-tape-consumer.md expected-digest updates. Preserve same canonical4skills/17inputfiles and gpt-6.1-sol/xhigh/subscription at every depth. Root alone monitors; report early materialization/nativeSandboxID. Start by consuming any new immutable root/prover tape source, then construct a source-derived dependency/leaf registry from actual CPU execution events through Tape counters/bitness/masks/affine finals to W/G and public table. Verify random-access input semantics, sequential output, ECIN off-read obligations, every affine match A final, exact producer evaluation points, byte/len/valid virtual consumer and state/bytecode links. Build a fail-closed executable audit/adapter that rejects missing/forged/aliased/different-point consumer endpoints, masked-off-read ECIN substitutions without CPU binding, wrong input sequentialization, and omitted match finals or unbound Derived labels. When new production code is available, run its small honest and rejection gate and compare its actual returned claims to this registry; capture exact source/build/ELF/input/trace counts. Do not duplicate the owner's e20 proof or2^16operation counter run. If production code is still absent, do current-source compiled/equation-level endpoint checks and explicit proposed-interface controls labeled DESIGN, produce exact incompatibility/required-owner-change report, and continue useful source work rather than waiting. Ledger sibling s2:s5 owns supports/degrees/PCS inventory; Bytes sibling s2:s7 owns full byte partitions and Ggeometry; exchange compact leaf/factor schemas through published Tape pages. Source-contract critical facts already established: currentTape69/alloc128,56Base occurrences,5directclaims,114publicfinals. Passing a host-event validator is insufficient evidence of proof-consumer binding. Scope native proof checks and source-graph checks honestly; full-system knowledge and NI remain UNKNOWN/0established,target120. Preserve all13requiredclaims andc309bb08b9af. Keep every new Knowledge batch source+summary+receipt<100KB, never repeat pending calls (your prior finalknowledge_record#9 andreads6/7/8 must be drained, not blindly repeated), bulk archives later. Commit/push current d restricted refs and provide exact SHAs. Concrete blocker: preserve exact command/error and next eligible independent route; don't idle. Durable partial by30min thencontinue; endturn for Runtime settlements.",
+  "budget": {
+    "deadlineMs": 7200000
+  }
+}

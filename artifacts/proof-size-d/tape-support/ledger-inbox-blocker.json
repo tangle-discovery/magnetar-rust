@@ -1,0 +1,32 @@
+{
+  "kind": "concrete-control-plane-blocker",
+  "tool": "steer_agent",
+  "arguments": {
+    "workerId": "magnetar-rust-sandbox-20261101d:s2:s5",
+    "instructionDigest": "sha256:67d3c90859e547286e587f390a2df486a331f64f3193b15ec101c5664199ef44",
+    "interrupt": false
+  },
+  "observed_result": {
+    "delivered": false,
+    "outcome": "runtime-has-no-inbox"
+  },
+  "coordinator_retry": {
+    "delivered": false,
+    "outcome": "runtime-has-no-inbox",
+    "reason": "that worker runs on an executor with no inbox, so it can never receive a message — re-spawn it on a steerable executor if it must be corrected mid-run"
+  },
+  "scope": "Runtime still listed worker running. No live replacement, duplicate field worker or intentional live monitoring attempted; root must resolve. report_blocked's blocked:false reflects successful tool transport, not successful delivery.",
+  "next_eligible_route": "Read source-bound published consumer contract through Knowledge; source/VM replay continues. Bytes got contract; endpoint Consumer s2:s8 admitted. Root resolves Ledger executor/inbox/settlement before any replacement or three-working-route claim.",
+  "semantic_risks": [
+    "Input reads random access, output sequential.",
+    "ECIN has off-read constraints; masking requires CPU binding.",
+    "Affine match final must close to A and commonG.",
+    "Virtual Tape consumes bytes+length+valid at producer point; oldD4 alone insufficient."
+  ],
+  "preserved": {
+    "established": 0,
+    "target": 120,
+    "dispute": "c309bb08b9af",
+    "requiredGaps": "open"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "settled-consumer-design",
+  "id": "magnetar-rust-sandbox-20261101d:s2:s6",
+  "status": "done",
+  "identity": {
+    "profileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "taskDigest": "sha256:bcfbd50761125d8ba7543991a5854f0ed79db2c11b2cb00cf904adbc07378b03"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "effectiveProfileDigest": "sha256:648fb47b42b290273352c7a7d83e77fed20099f854458b48b0305730dd70c7fa",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-7b0b05739945"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s6:attempt:4270a2d5-1636-4549-8e43-a9579048aad3",
+      "materializationReceiptDigest": "sha256:5b4a324852fb67eadc87b8881213c2782fc07b91bb2d5b5f488edd1f85e5bd1b",
+      "bindingDigest": "sha256:26b3bd839e1a4844a3767cd5a577a3bb0de7c8022d48cb86a461407d73f23985",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s6:attempt:b377618f-38fd-4b83-bf65-2682b4e51d12",
+      "materializationReceiptDigest": "sha256:5b4a324852fb67eadc87b8881213c2782fc07b91bb2d5b5f488edd1f85e5bd1b",
+      "bindingDigest": "sha256:6b725623dfdf8d5b9e70f389e6cd0112ffa189c1430ae3852c49023e3cc8132f",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "output": {
+    "status": "COMPLETE_SCOPED_DELIVERY: source-bound DESIGN consumer/reduction contract plus executed diagnostic; production integration OPEN",
+    "knowledge_page": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-consumer/contract.md",
+    "handoff_page": "pages/magnetar-rust-sandbox/work/proof-size-d-tape-consumer.md",
+    "checked_and_pushed_commit": "f75bddf18339884609b53a88a31cf062841f3c46",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7b0b05739945",
+    "counts": {
+      "honest_streams": 16,
+      "malformed_event_end_rejections": 240,
+      "invalid_ELF_program_faults": 4,
+      "reads": 68,
+      "writes": 109,
+      "events": 177,
+      "current_tape_Base_occurrences": 56,
+      "current_tape_direct_claims": 5,
+      "current_tape_checked_public_finals": 114,
+      "DESIGN_degree_fixtures": 20
+    },
+    "recheck": "knowledge_rerun.py reconstructs exact fenced VM source and ELF bytes and passes all counts, current literal factor-kind geometry and twenty degree schedules; executed Knowledge-store mirror log is published.",
+    "delivered": "Exact direction/order/offset/length/flags/byte bitness/range/end relation, random-access input and sequential output counters, full Tape69/alloc128 consumption, lookup and counter reductions, factor positions/degrees, common-G/public discharge inventory, and padded Bytes geometry. Current source is audited; proposed production publicIO code absent, hence DESIGN.",
+    "root_and_prover_requirements": [
+      "Do not turn input reads into a sequential input counter.",
+      "Current ECIN has constraints off read rows; any masked definition requires a CPU bind.",
+      "Explicitly close every affine match final and forward A evaluations to common G; Derived labels alone do not authenticate.",
+      "A virtual Tape consumer must consume bytes, length and valid fields at the exact producer point; old D4 alone is insufficient.",
+      "Bind local/mask/carry/counter/state/bytecode leaves to the same W/G and independently replay implemented proof controls."
+    ],
+    "preserved": "Prior terminal target442edfac and counts20/200/140/20/24 retained without rerun. No production tape, prove_vs, PCS, codec, params or C3 edits. No duplicate e20 proves or field-operation counters. Security0/target120, required gaps and c309bb08b9af remain.",
+    "publication_state": "All7 compact source/evidence batches ACK. Final22,779-byte CAS summary/settlement/push-log batch pending knowledge_record#9, not repeated. Coordination reads#6/#7/#8 pending. Both delivered lead messages have been read and applied. Own journal has no rows beyond6; no worker monitoring.",
+    "next_route": "Root/prover confirms and implements the exact interface; Ledger independently prices actual source; Bytes conserves all G/wire bytes; source-bound honest/rejection gates precede integration."
+  },
+  "scope": "Read only after settlement. Full-system0/120; native cost/turn instrumentation UNKNOWN. Root alone monitors."
+}
