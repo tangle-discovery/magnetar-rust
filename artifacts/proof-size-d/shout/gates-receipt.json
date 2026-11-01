@@ -1,0 +1,125 @@
+{
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "log": "build.log",
+      "sha256": "ee01c94d0cfe8eeb811cd163b0f6ebd4de0cc1baa0578be0e42fdc6f39254dca"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "shout_j",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "shout-existing.log",
+      "sha256": "2e3a83e7ac2fd61fbb497f87fd067a5f78b1ad462f7fc99aa1f7c4aae5359a2d"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "log": "selfcheck.log",
+      "sha256": "6ce734c158ef46d38ca0086962950aea8cae59d1e87609cfdf4658912c89ac92"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "artifacts/proof-size-d/shout/current-binding",
+        "--seed",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exit": 0,
+      "log": "current-binding.log",
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mhash",
+        "field256_",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "f256-transcript.log",
+      "sha256": "17c762ef0b068483d493bdd8dc41f6338b35fcd04e91023a3040571409d20579"
+    }
+  ],
+  "environment": {
+    "PATH_prefix": "/opt/cache/cargo/bin",
+    "RUSTC_WRAPPER": ""
+  },
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
+  "native_workload": {
+    "guest": "guests/fibonacci.elf",
+    "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requested_cycles": 8192,
+    "proof_log2_rows": 7,
+    "proof_rows": 128,
+    "retired_RV64I_instructions": 108,
+    "proof_bytes": 457236,
+    "scope": "binding controls; no paper scale benchmark"
+  },
+  "toolchain_failures": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 127,
+      "error": "cargo: command not found"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 101,
+      "error": "sccache rustc -vV never executed: No such file or directory"
+    },
+    {
+      "argv": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "contract.rs",
+        "endpoint_bridge.rs"
+      ],
+      "exit": 1,
+      "error": "rustfmt not installed; formatting attempt left source unchanged"
+    }
+  ],
+  "next_eligible_route": "Root/prover integrate explicit endpoint consumers, then repeat contract and native gates; no shared source edited."
+}

@@ -1,0 +1,177 @@
+{
+  "crates/mprove/src/shout_stage.rs": {
+    "sha256": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+    "excerpts": [
+      {
+        "needle": "pub fn rom_bit_table",
+        "line": 7,
+        "text": "pub fn rom_bit_table(rom: &mvm::rom::Rom) -> Vec<u8> {\n    let a = rom.a_rom as usize;\n    let rows = rom.rows.len().max(1usize << a);\n    let w = mvm::rom::RomRow::width_bits(rom.a_rom) as usize;\n    let wp = w.next_power_of_two();\n    let mut bits = vec![0u8; rows * wp];\n    for (m, row) in rom.rows.iter().enumerate() {\n        for (b, &bit) in row.to_bits(rom.a_rom).iter().enumerate() {\n            bits[m + (b << a)] = bit;\n        }\n    }\n    let min = 1usize << 13;\n    let target = bits.len().next_power_of_two().max(min);\n    bits.resize(target, 0);\n    bits\n}\n\n/// The witness-side fetch line per cycle: width_bits bits from the Fetch\n/// segment (cols [base, base+width)). Returns (fetch_bits, pc_bits).\npub fn shout_witness_bits(\n    w_bits: &mspartan::WitnessBits,\n    a_rom: u32,"
+      },
+      {
+        "needle": "pub fn shout_witness_bits",
+        "line": 26,
+        "text": "pub fn shout_witness_bits(\n    w_bits: &mspartan::WitnessBits,\n    a_rom: u32,\n    log_t: u32,\n    pc_base: usize,\n    fetch_base: usize,\n) -> (Vec<u8>, Vec<u8>) {\n    let t = 1usize << log_t;\n    let w = mvm::rom::RomRow::width_bits(a_rom) as usize;\n    let wp = w.next_power_of_two();\n    let mut fb = vec![0u8; t * wp];\n    let ap = (a_rom as usize).next_power_of_two();\n    let mut pb = vec![0u8; t * ap];\n    for u in 0..t {\n        for b in 0..w {\n            fb[u + (b << log_t as usize)] = w_bits.bit_padded(u, fetch_base + b) & 1;\n        }\n        for m in 0..a_rom as usize {\n            pb[u + (m << log_t as usize)] = w_bits.bit_padded(u, pc_base + m) & 1;\n        }\n    }\n    (fb, pb)"
+      },
+      {
+        "needle": "pub fn build_ohf_support",
+        "line": 72,
+        "text": "pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {\n    let t = 1usize << log_t as usize;\n    let a = a_rom as usize;\n    let mut sup = Vec::with_capacity(t);\n    for u in 0..t {\n        let mut m = 0usize;\n        for i in 0..a {\n            m |= (pc_bits[u + (i << log_t as usize)] as usize) << i;\n        }\n        sup.push((u + (m << log_t as usize)) as u64);\n    }\n    sup.sort_unstable();\n    sup\n}\n\n// Source: Magnetar \u00a74.4, pp22\u201325. d=1 (one full address component).\n// Bits are committed before these draws. Collision and lookup terminal\n// claims are discharged against the SAME OHF/Pc/Fetch/ROM commitments.\n// No PF/Fy/Ry prover-derived factor is accepted without a consumer.\n#[derive(Clone)]\npub struct ShoutStageProof {\n    pub scs: Vec<ScProof>,"
+      },
+      {
+        "needle": "fn shout_point",
+        "line": 257,
+        "text": "fn shout_point(n: usize, ts: &mut Transcript) -> Vec<F256> {\n    (0..n).map(|_| ts.challenge_field256(dom::SHOUT)).collect()\n}\nfn shout_nonzero(ts: &mut Transcript) -> F256 {\n    loop {\n        let x = ts.challenge_field256(dom::SHOUT);\n        if x != F256::ZERO {\n            return x;\n        }\n    }\n}\nfn collision_points(la: usize, ts: &mut Transcript) -> (Vec<F256>, Vec<F256>, F256) {\n    let mut r = vec![];\n    let mut rp = vec![];\n    let mut cprod = F256::ONE;\n    for _ in 0..la {\n        loop {\n            let x = ts.challenge_field256(dom::SHOUT);\n            let c = F256::ONE + x + x.square();\n            if c != F256::ZERO {\n                r.push(x);\n                rp.push(x.square() * x * c.inv());"
+      },
+      {
+        "needle": "fn collision_points",
+        "line": 268,
+        "text": "fn collision_points(la: usize, ts: &mut Transcript) -> (Vec<F256>, Vec<F256>, F256) {\n    let mut r = vec![];\n    let mut rp = vec![];\n    let mut cprod = F256::ONE;\n    for _ in 0..la {\n        loop {\n            let x = ts.challenge_field256(dom::SHOUT);\n            let c = F256::ONE + x + x.square();\n            if c != F256::ZERO {\n                r.push(x);\n                rp.push(x.square() * x * c.inv());\n                cprod = cprod * c;\n                break;\n            }\n        }\n    }\n    (r, rp, cprod)\n}\nfn collision_spec(\n    st: &ShoutStage,\n    a: Vec<F256>,\n    ap: Vec<F256>,"
+      },
+      {
+        "needle": "fn collision_claims",
+        "line": 301,
+        "text": "fn collision_claims(\n    mut cls: Vec<(u32, Vec<F256>, F256)>,\n    r: &[F256],\n    rp: &[F256],\n) -> Vec<(u32, Vec<F256>, F256)> {\n    // A(r,u) appears three times, A(r',u) once. Shared commitment checks\n    // force repeated occurrences to have the SAME value at the SAME point.\n    assert_eq!(cls.len(), 4);\n    for (i, (_, pt, _)) in cls.iter_mut().enumerate() {\n        pt.extend_from_slice(if i < 3 { r } else { rp });\n    }\n    cls\n}\nfn lookup_spec(\n    st: &ShoutStage,\n    pc_alloc: usize,\n    fetch_alloc: usize,\n    pc_code: u32,\n    fetch_code: u32,\n    alpha0: F256,\n    alpha: &[F256],\n    gamma: &[F256],"
+      },
+      {
+        "needle": "fn lookup_spec",
+        "line": 314,
+        "text": "fn lookup_spec(\n    st: &ShoutStage,\n    pc_alloc: usize,\n    fetch_alloc: usize,\n    pc_code: u32,\n    fetch_code: u32,\n    alpha0: F256,\n    alpha: &[F256],\n    gamma: &[F256],\n    rho: Vec<F256>,\n    source: Option<(&[u8], &[u8], &[u64], &[u8])>,\n) -> ShoutSpec {\n    let (lt, la, lw) = (st.lt, st.la, st.lw);\n    let cube = lt + la + lw;\n    let up: Vec<_> = (0..lt).collect();\n    let mp: Vec<_> = (lt..lt + la).collect();\n    let bp: Vec<_> = (lt + la..cube).collect();\n    let eq = ShoutPublic::Eq(rho, up.clone());\n    let dm = ShoutPublic::Delta(mp.clone());\n    let db = ShoutPublic::Delta(bp.clone());\n    let pa: Vec<_> = (0..1usize << pc_alloc)\n        .map(|i| alpha.get(i).copied().unwrap_or(F256::ZERO))"
+      },
+      {
+        "needle": "pub fn prove_shout",
+        "line": 423,
+        "text": "pub fn prove_shout(\n    st: &ShoutStage,\n    fetch: &[u8],\n    pc: &[u8],\n    support: &[u64],\n    rom: &[u8],\n    fetch_code: u32,\n    fetch_alloc: usize,\n    pc_code: u32,\n    pc_alloc: usize,\n    ts: &mut Transcript,\n) -> Result<\n    (\n        ShoutStageProof,\n        Vec<(u32, Vec<F256>, F256)>,\n        Vec<(Vec<F256>, F256)>,\n    ),\n    String,\n> {\n    geometry(st, pc_alloc, fetch_alloc)?;\n    let t = 1usize << st.lt;\n    if fetch.len() != t * (1usize << st.lw)"
+      },
+      {
+        "needle": "pub fn verify_shout",
+        "line": 501,
+        "text": "pub fn verify_shout(\n    st: &ShoutStage,\n    pc_alloc: usize,\n    fetch_alloc: usize,\n    pc_code: u32,\n    fetch_code: u32,\n    _rom_log_len: usize,\n    proof: &ShoutStageProof,\n    ts: &mut Transcript,\n) -> Result<(Vec<(u32, Vec<F256>, F256)>, Vec<(Vec<F256>, F256)>), String> {\n    geometry(st, pc_alloc, fetch_alloc)?;\n    if proof.scs.len() != 2 {\n        return Err(\"shout: expected collision and combined lookup sumchecks\".into());\n    }\n    let (r, rp, c) = collision_points(st.la, ts);\n    let rho = shout_point(st.lt, ts);\n    // Empty witness tables here: only kinds, positions and public factors\n    // are needed to verify. No table has length proportional to the trace.\n    let spec = collision_spec(st, vec![], vec![], rho, c);\n    let cls = spec.verify(&proof.scs[0], ts)?;\n    let mut claims = collision_claims(cls, &r, &rp);\n    let alpha0 = shout_nonzero(ts);"
+      }
+    ]
+  },
+  "crates/mprove/src/c3.rs": {
+    "sha256": "3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9",
+    "excerpts": [
+      {
+        "needle": "pub fn bind_c3_statement",
+        "line": 64,
+        "text": "pub fn bind_c3_statement(\n    ts: &mut Transcript,\n    vk: &Vk,\n    input: &[u8; 32],\n    output: &[u8],\n    log_t: u32,\n    retired: u32,\n    requested_cycles: u32,\n    cm_g: &[u8; 32],\n) -> Result<(), String> {\n    crate::budget::CycleBudget::new(requested_cycles as u64)?.check_retired(retired)?;\n    vk.check_c3()?;\n    if vk.flags != 1 || log_t > 24 || (retired as u64) > (1u64 << log_t) {\n        return Err(\"unsupported Construction 3 statement header\".into());\n    }\n    let log_l2 = output_log_l2(output)?;\n    let extra = stage_extra_lens(log_t, log_l2, vk.log_rows_rom);\n    let (ml, codes, l) = crate::pcs::mosaic_layout_for(vk.log_rows_rom, log_t, &extra)?;\n    let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);\n    let packed_g_log = l\n        .checked_sub(mpcs::ringswitch::PACK_VARS)\n        .ok_or(\"G too small for ring switching\")? as u32;"
+      },
+      {
+        "needle": "let prepared = prepare_pcs",
+        "line": 880,
+        "text": "    let prepared = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, extra)?;\n    tmark(\"prepare_pcs\");\n    rmark(\"prepare_pcs\");\n    let mut ts = Transcript::new(C3_TRANSCRIPT);\n    bind_c3_statement(\n        &mut ts,\n        &vk,\n        input,\n        &out,\n        sys.log_t,\n        retired as u32,\n        requested_cycles,\n        &prepared.cm_g,\n    )?;\n    let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;\n    tmark(\"prove_vs\");\n    rmark(\"prove_vs\");\n    let vs_claims = {\n        let mut tv = Transcript::new(C3_TRANSCRIPT);\n        bind_c3_statement(\n            &mut tv,\n            &vk,"
+      },
+      {
+        "needle": "let prepared = prepare_pcs",
+        "line": 1732,
+        "text": "        let prepared = prepare_pcs(&witness, a_rom, log_t, vec![]).unwrap();\n        let cm = prepared.cm_g;\n        let start = || {\n            let mut ts = Transcript::new(\"C3-state-PCS-seam-test\");\n            ts.absorb_bytes(dom::PCS, &cm);\n            ts\n        };\n        let mut tp = start();\n        let (proof, raw) =\n            crate::state_continuity::prove(&mut tp, width, initial, &input_words, &output_words)\n                .unwrap();\n        let mapped = continuity_claims_to_pcs(raw.clone(), log_t, width).unwrap();\n        assert!(mapped\n            .iter()\n            .any(|(_, p, v)| v.hi != mfield::K::ZERO || p.iter().any(|r| r.hi != mfield::K::ZERO)));\n        for (code, point, value) in &mapped {\n            assert_eq!(evaluate_g_component(*code, point), *value);\n        }\n        assert!(\n            raw.iter()\n                .any(|(code, point, value)| evaluate_g_component(*code, point) != *value),\n            \"unrotated cycle-first points must fail the G oracle control\""
+      },
+      {
+        "needle": "let (shout_proof",
+        "line": 1061,
+        "text": "    let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(\n        &shout_st,\n        &fetch_bits,\n        &pc_bits,\n        &ohf_sup,\n        &rom_bits,\n        marith::layout::SegId::Fetch.code(),\n        fetch_spec.alloc.trailing_zeros() as usize,\n        marith::layout::SegId::Pc.code(),\n        pc_spec.alloc.trailing_zeros() as usize,\n        &mut ts,\n    )?;\n    tmark(\"shout\");\n    rmark(\"shout\");\n    // ---- claim assembly + mosaic extras ----\n    let asm = assemble_claims(\n        &layout,\n        sys.log_t,\n        sys.a_rom,\n        entry_pc,\n        &regs.claims,\n        &ram.claims,"
+      },
+      {
+        "needle": "stage_claims.extend(shout_claims",
+        "line": 1116,
+        "text": "    stage_claims.extend(shout_claims.clone());\n    // ledger (debug replay of producer/consumer edges)\n    let mut ledger = crate::ledger::ClaimLedger::new();\n    for (i, c) in stage_claims.iter().enumerate() {\n        let _ = i;\n        ledger.record(\n            mpoly::VirtualClaim {\n                poly: mpoly::PolyId::Aux(c.0),\n                point: c.1.clone(),\n                value: c.2,\n            },\n            crate::ledger::Stage::Mosaic,\n            crate::ledger::Stage::Mosaic,\n        );\n    }\n    // ---- STAGE 9: PCS + openings ----\n    // G and its commitment matrix were built once before VS. Release the\n    // execution witness now; opening consumes that retained preparation.\n    drop(records);\n    drop(std::mem::take(&mut sys.w_rows));\n    let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;\n    tmark(\"pcs\");"
+      },
+      {
+        "needle": "stage_claims.extend(shout_claims",
+        "line": 1566,
+        "text": "    stage_claims.extend(shout_claims);\n    if std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").is_ok() {\n        eprintln!(\"VDUMPTOTAL {} vs {}\", claims.len(), stage_claims.len());\n        for (c, pt, v) in stage_claims.iter() {\n            eprintln!(\n                \"VDUMP {c} {} {}\",\n                pt.len(),\n                v.canonical_bytes()\n                    .iter()\n                    .map(|b| format!(\"{b:02x}\"))\n                    .collect::<String>()\n            );\n        }\n    }\n    // PCS over segments + aux.\n    tmark(\"v_assemble\");\n    let extra = stage_extra_lens(log_t, log_l2, a_rom);\n    let rom_log = ((1usize << a_rom) * (width as usize).next_power_of_two())\n        .max(1 << 13)\n        .trailing_zeros() as u32;\n    let rom_params_log = rom_log - 7;\n    let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;"
+      },
+      {
+        "needle": "let pcs = open_prepared_pcs",
+        "line": 1136,
+        "text": "    let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;\n    tmark(\"pcs\");\n    rmark(\"pcs\");\n    let rom_log = rom_bits.len().trailing_zeros() as u32;\n    let (rom_open, _cm) =\n        crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;\n    tmark(\"rom_open\");\n    let ram0_bits = crate::preprocess::ram0_bit_table(&words);\n    let ram0_log = ram0_bits.len().trailing_zeros() as u32;\n    let iota_f: Vec<(Vec<F256>, F256)> = asm\n        .iota\n        .iter()\n        .map(|(p, v)| {\n            (\n                p.iter().map(|&x| memwire::fk256(x)).collect(),\n                memwire::fk256(*v),\n            )\n        })\n        .collect();\n    let (ram0_open, _cm0) =\n        crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;\n    tmark(\"ram0_open\");"
+      },
+      {
+        "needle": "// ROM opening against vk.cm_rom.",
+        "line": 1610,
+        "text": "    // ROM opening against vk.cm_rom.\n    let rom_len = {\n        let mut tail = SectionReader::new(&p.mosaic_section[pcs_len..]);\n        tail.u32().map_err(|e| e.to_string())? as usize\n    };\n    let rom_open_bytes = &p.mosaic_section[pcs_len + 4..pcs_len + 4 + rom_len];\n    let ram0_open_bytes = &p.mosaic_section[pcs_len + 4 + rom_len..];\n    let rom_open = bit_table_opening_from_bytes(rom_open_bytes, rom_params_log, rom_log as usize)?;\n    crate::pcs::verify_bit_table_claims(\n        &rom_claims,\n        &vk.cm_rom,\n        &rom_open,\n        rom_params_log,\n        &mut ts,\n    )?;\n    tmark(\"v_rom_open\");\n    // RAM0 opening against vk.cm_ram0 (the \u00ce claims).\n    let ram0_bits_log = (log_words as u32) + 6;\n    let ram0_params_log = ram0_bits_log - 7;\n    let iota_f: Vec<(Vec<F256>, F256)> = asm\n        .iota\n        .iter()"
+      }
+    ]
+  },
+  "crates/mprove/src/pcs.rs": {
+    "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "excerpts": [
+      {
+        "needle": "pub fn build_g_direct",
+        "line": 137,
+        "text": "pub fn build_g_direct(\n    w_bits: &mspartan::WitnessBits,\n    a_rom: u32,\n    log_t: u32,\n    mut extra: Vec<(u32, ExtraTab)>,\n    ml: &mpcs::mosaic::MosaicLayout,\n) -> Result<(Vec<K>, Vec<u32>), String> {\n    let layout = marith::layout::Layout::new(a_rom, 30, log_t);\n    let q = 1usize << log_t;\n    if w_bits.rows() != q {\n        return Err(format!(\n            \"trace has {} rows, expected q = 2^{log_t}\",\n            w_bits.rows()\n        ));\n    }\n    let l = ml.l();\n    assert!(l >= 7, \"packed G needs at least one K word\");\n    let scs = layout.seg_subcubes();\n    if ml.n_components() != scs.len() + extra.len() {\n        return Err(format!(\n            \"mosaic has {} components for {} subcubes + {} extras\",\n            ml.n_components(),"
+      },
+      {
+        "needle": "fn canonicalize",
+        "line": 290,
+        "text": "fn canonicalize(claims: &mut Vec<(usize, Vec<F256>, F256)>) {\n    claims.sort_by(|a, b| {\n        let ka = (\n            a.0,\n            a.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),\n            a.2.canonical_bytes(),\n        );\n        let kb = (\n            b.0,\n            b.1.iter().map(|k| k.canonical_bytes()).collect::<Vec<_>>(),\n            b.2.canonical_bytes(),\n        );\n        ka.cmp(&kb)\n    });\n}\n\n/// 128 bits per K element, LSB-first (matches mpcs::ringswitch::pack_bits).\nfn pack_bits(bits: &[u8]) -> Vec<K> {\n    assert_eq!(bits.len() % 128, 0);\n    bits.chunks_exact(128)\n        .map(|c| {\n            let mut v = 0u128;"
+      },
+      {
+        "needle": "pub fn vs_claims_to_components",
+        "line": 336,
+        "text": "pub fn vs_claims_to_components(\n    codes: &[u32],\n    comp_lens: &[usize],\n    log_t: u32,\n    claims: &[mpoly::VirtualClaim],\n) -> Result<Vec<(usize, Vec<F256>, F256)>, String> {\n    if claims.len() > codes.len() {\n        return Err(format!(\n            \"{} VS claims for {} components\",\n            claims.len(),\n            codes.len()\n        ));\n    }\n    let s = log_t as usize;\n    let mut out = Vec::with_capacity(claims.len());\n    let mut next = 0usize;\n    for c in claims {\n        let code = match c.poly {\n            PolyId::Segment(c) => c,\n            other => return Err(format!(\"not a segment claim: {other:?}\")),\n        };\n        let k = c.point.len().checked_sub(s).ok_or_else(|| {"
+      },
+      {
+        "needle": "fn stage_claim_to_component",
+        "line": 383,
+        "text": "fn stage_claim_to_component(\n    codes: &[u32],\n    comp_lens: &[usize],\n    code: u32,\n    pt_len: usize,\n) -> Result<usize, String> {\n    codes\n        .iter()\n        .zip(comp_lens.iter())\n        .position(|(&cc, &cl)| cc == code && cl == pt_len)\n        .ok_or_else(|| format!(\"stage claim on unknown component {code} (pt len {pt_len})\"))\n}\n\npub struct PcsProof {\n    pub cm_g: [u8; 32],\n    pub batch: BatchOutput,\n    pub rs: RingSwitchProof,\n    pub lig: LigeritoProof,\n}\n\n/// Challenge-free commitment state. The packed G and its encoded matrix are\n/// owned here and moved into the opening prover; no second top-level commitment"
+      },
+      {
+        "needle": "pub fn open_prepared_pcs",
+        "line": 500,
+        "text": "pub fn open_prepared_pcs(\n    prepared: PreparedPcs,\n    vs_claims: &[mpoly::VirtualClaim],\n    stage_claims: &[(u32, Vec<F256>, F256)],\n    ts: &mut Transcript,\n) -> Result<PcsProof, String> {\n    let PreparedPcs {\n        cm_g,\n        g,\n        matrix,\n        ml,\n        codes,\n        comp_lens,\n        params,\n        log_t,\n    } = prepared;\n    // [attack-sumcheck] heavy diagnostics (unpack G + MLE-eval whole\n    // component tables for DUP-DIAG/STAGECLAIMVAL \u2014 minutes at scale, they\n    // polluted the pcs:build_g stage wall) moved behind =2; =1 keeps the\n    // cheap PBATCH/GDBG geometry prints only.\n    let deep_dbg = std::env::var(\"MAGNETAR_MOSAIC_DEBUG\").as_deref() == Ok(\"2\");\n    if deep_dbg {"
+      },
+      {
+        "needle": "pub fn verify_pcs_after_commit",
+        "line": 811,
+        "text": "pub fn verify_pcs_after_commit(\n    a_rom: u32,\n    log_t: u32,\n    extra: &[(u32, usize)],\n    vs_claims: &[mpoly::VirtualClaim],\n    stage_claims: &[(u32, Vec<F256>, F256)],\n    proof: &PcsProof,\n    ts: &mut Transcript,\n) -> Result<(), String> {\n    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;\n    mpcs::prof::mark(\"vpcs:layout\");\n    let mut comp_lens = seg_comp_lens(a_rom, log_t);\n    comp_lens.extend(extra.iter().map(|(_, len)| *len));\n    debug_assert_eq!(codes.len(), comp_lens.len());\n    let mut claims: Vec<(usize, Vec<F256>, F256)> =\n        vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;\n    for &(code, ref pt, v) in stage_claims {\n        let i = stage_claim_to_component(&codes, &comp_lens, code, pt.len())?;\n        claims.push((i, pt.clone(), v));\n    }\n    canonicalize(&mut claims);\n    mpcs::prof::mark(\"vpcs:claims_prep\");"
+      },
+      {
+        "needle": "pub fn verify_bit_table_claims",
+        "line": 1422,
+        "text": "pub fn verify_bit_table_claims(\n    claims: &[(Vec<F256>, F256)],\n    cm: &[u8; 32],\n    opening: &BitTableOpening,\n    params_log_len: u32,\n    ts: &mut Transcript,\n) -> Result<(), String> {\n    let n = claims.len();\n    if n == 0 {\n        return Err(\"no claims\".into());\n    }\n    // The committed table's log-len is pinned by the preprocess params\n    // (params cover 2^log_len bits packed 128/K), NOT by the claims: at\n    // tiny shapes the table is zero-padded past the claims' logical cube\n    // and the batch runs at the TABLE width (see open_bit_table_claims).\n    let log_len = params_log_len as usize + PACK_VARS;\n    for (p, _) in claims {\n        if p.len() > log_len {\n            return Err(format!(\n                \"bit-table claim point {} vars exceeds table 2^{log_len}\",\n                p.len()\n            ));"
+      }
+    ]
+  },
+  "crates/mprove/src/protocol3.rs": {
+    "sha256": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "excerpts": [
+      {
+        "needle": "pub fn consumer_for_seg",
+        "line": 476,
+        "text": "pub fn consumer_for_seg(id: &marith::layout::SegId) -> Stage {\n    use marith::layout::SegId::*;\n    match id {\n        Rs1v | Rs2v | Rdv => Stage::TwistRegs,\n        RamR | RamWa | RamWv => Stage::TwistRam,\n        Tape => Stage::TwistTape,\n        ShiftOut => Stage::RouterShift,\n        Pc | Fetch => Stage::Shout,\n        Alu | Flags | StoreCopy | LowBits => Stage::Mosaic,\n        _ => Stage::Mosaic,\n    }\n}\n\n/// marith Layout -> mspartan SegmentLayout. The packed registry v2 column\n/// space decomposes EXACTLY into aligned subcubes: each segment's owned\n/// range (single `alloc` subcube when pinned, greedy exact decomposition\n/// otherwise), then the zero tail as padding subcubes. The partition is\n/// exact by construction (marith::layout::Layout::subcubes).\npub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {\n    let mut segs: Vec<Segment> = Vec::new();\n    for sc in layout.subcubes() {\n        let code = sc.id.map(|s| s.code()).unwrap_or(u32::MAX);"
+      },
+      {
+        "needle": "pub fn ledger_vs_claims",
+        "line": 682,
+        "text": "pub fn ledger_vs_claims(ledger: &mut ClaimLedger, claims: &[VirtualClaim]) {\n    for c in claims {\n        let consumer = match c.poly {\n            mpoly::PolyId::Segment(code) => marith::layout::SegId::from_code(code)\n                .map(|id| consumer_for_seg(&id))\n                .unwrap_or(Stage::Mosaic),\n            _ => Stage::Mosaic,\n        };\n        ledger.record(c.clone(), Stage::VirtualSpartan, consumer);\n    }\n}\n\n// ---- wire codec for the SECTION_VS payload ----\n\npub fn vs_proof_to_bytes(p: &VirtualProof) -> Vec<u8> {\n    let mut b = Vec::new();\n    for rel in 0..2 {\n        put_u32(&mut b, p.outer[rel].len() as u32);\n        for round in &p.outer[rel] {\n            put_u32(&mut b, round.len() as u32);\n            put_fields256(&mut b, round);\n        }"
+      }
+    ]
+  },
+  "crates/mhash/src/transcript.rs": {
+    "sha256": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "excerpts": [
+      {
+        "needle": "pub fn challenge_field256",
+        "line": 137,
+        "text": "    pub fn challenge_field256(&mut self, dom: u32) -> F256 {\n        let h = self.challenge_hash(b\"MAGNETAR-CHAL\", dom);\n        F256::from_canonical_bytes(h)\n    }\n\n    /// u32 challenge in [0, n) via rejection sampling on SHA-256 bytes:\n    /// each try hashes b\"MAGNETAR-U32\" || dom_4be || state || u32_be(counter)\n    /// (counter++), reads u32 BE from the first 4 bytes and accepts when\n    /// val < (u32::MAX/n)*n, returning val % n.\n    pub fn challenge_u32(&mut self, dom: u32, n: u32) -> u32 {\n        assert!(n >= 1, \"challenge_u32 needs n >= 1\");\n        let limit = (u32::MAX / n) * n;\n        loop {\n            let h = self.challenge_hash(b\"MAGNETAR-U32\", dom);\n            let val = u32::from_be_bytes([h[0], h[1], h[2], h[3]]);\n            if val < limit {\n                return val % n;\n            }\n        }\n    }\n\n    /// Uniform index in [0, n), including domains with >= 2^32 elements."
+      }
+    ]
+  },
+  "crates/mprove/src/ledger.rs": {
+    "sha256": "1abbe6e165d36a6474efcb2a7637a33ceecdb739310cc9db20789f00f9d72acd",
+    "excerpts": [
+      {
+        "needle": "pub fn discharge",
+        "line": 65,
+        "text": "    pub fn discharge(&mut self, idx: usize) {\n        self.entries[idx].discharged = true;\n    }\n\n    pub fn entries(&self) -> &[LedgerEntry] {\n        &self.entries\n    }\n\n    /// Debug check: every recorded claim is discharged, and every stage that\n    /// produces claims has a matching consumer. Returns the list of violations.\n    pub fn replay_check(&self) -> Vec<String> {\n        let mut bad = Vec::new();\n        for (i, e) in self.entries.iter().enumerate() {\n            if !e.discharged {\n                bad.push(format!(\n                    \"entry {i}: claim on {:?} from {:?} never discharged by {:?}\",\n                    e.claim.poly, e.producer, e.consumer\n                ));\n            }\n        }\n        bad\n    }"
+      },
+      {
+        "needle": "pub fn replay_check",
+        "line": 75,
+        "text": "    pub fn replay_check(&self) -> Vec<String> {\n        let mut bad = Vec::new();\n        for (i, e) in self.entries.iter().enumerate() {\n            if !e.discharged {\n                bad.push(format!(\n                    \"entry {i}: claim on {:?} from {:?} never discharged by {:?}\",\n                    e.claim.poly, e.producer, e.consumer\n                ));\n            }\n        }\n        bad\n    }\n\n    /// Replayer hook for debug builds: recompute each claim's value from the\n    /// recorded point against a value oracle supplied per polynomial id.\n    pub fn replay_values(&self, oracle: impl Fn(&VirtualClaim) -> Option<F256>) -> Vec<String> {\n        let mut bad = Vec::new();\n        for (i, e) in self.entries.iter().enumerate() {\n            match oracle(&e.claim) {\n                Some(v) if v == e.claim.value => {}\n                Some(_) => bad.push(format!(\"entry {i}: value mismatch\")),\n                None => bad.push(format!(\"entry {i}: no oracle for {:?}\", e.claim.poly)),"
+      }
+    ]
+  }
+}

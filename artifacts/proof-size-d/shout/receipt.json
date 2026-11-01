@@ -1,0 +1,92 @@
+{
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "nativeSandboxID": "sandbox-fe6434786a4f",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "compiler": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
+  "commands": [
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/repo/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/repo/target/release/libmhash.rlib",
+        "--extern",
+        "mpoly=/home/agent/workspace/repo/target/release/libmpoly.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/repo/target/release/libmspartan.rlib",
+        "--extern",
+        "marith=/home/agent/workspace/repo/target/release/libmarith.rlib",
+        "--extern",
+        "mvm=/home/agent/workspace/repo/target/release/libmvm.rlib",
+        "--extern",
+        "mpcs=/home/agent/workspace/repo/target/release/libmpcs.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/repo/target/release/libmsumcheck.rlib",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/contract.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/contract"
+      ],
+      "exit": 0,
+      "elapsed_s": 3.342604924000625
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/contract"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.6978225679995376
+    }
+  ],
+  "files": {
+    "contract.rs": "11e0b63de57e9dfec9ce9772146901035e0dc2b873b3c28377ce54390b634921",
+    "endpoint_bridge.rs": "2e6d9f0f7ebafd25f938cc6a1e4dbfd542fcedbb6d43fffe6bd9ad63b102b6c4",
+    "run.py": "98edb32ef68c317ede0bbc53e7e2c783ce426f4dd4761eb26a6e71784fca77b2",
+    "contract": "34eeab77e7d771db1c72eeb5c9e168e4ba5a5f0f693f10bac104dbb935df3f94",
+    "contract.log": "ffa5721f6e8b1b892b772c4a64fea3290ff7ced8f35bdede42b55a24358d0eff",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "production_sources": {
+    "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+    "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/c3.rs": "3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/msumcheck/src/compact.rs": "44517d51f8bcbb00c52bb55ae41447c3e71d7a163a90b7301b9a237d8e70c6c9",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+  },
+  "libraries": {
+    "mprove": "7905e36f0c10d3f6f2cfe7b4ef82014a6502ea172c7dcbe0c6c258669570fe3e",
+    "mfield": "c9c6623489c94c7f846416c6309b85426daa2ddd78420a1b4fa86dd93778b8a8",
+    "mhash": "8c46474862a8c149b71047b7ba02872943e91ec0ef0f4ad7963b88bf16c8a60b",
+    "mpoly": "e82acdfaf6305da6174fadbbf2503b848d78c212d2eead5cf6f06b82399aa87b",
+    "mspartan": "aa0a080a56c5b650197414b8c52019a257c65fc4359f9889ca58e7f7729d9367",
+    "marith": "433e23ea091bcffc0082509a3c215485667e99fc1650518b773c5a0b42a2db8d",
+    "mvm": "382aaeaf44de2d9c7343b32f498ac5551557ead8ff10283b0347b3981327d598",
+    "mpcs": "053e9a39dc3d0b872a2cb00e6f0728c6911af6f78c77dee2271943928fe25515",
+    "msumcheck": "73bf45f57659d519e3c6b14f71901e296fe51c5685d0e66fb0c652113ab7cbc1"
+  },
+  "workload": "synthetic Boolean Shout: lt1/la2,width2 exhaustive masks; common PCS lt1/la2,width218,28 committed segments plus OHF; diagnostic uncommitted Fetch endpoint bridge",
+  "seed": "transcript domains shout-d-local-0..3 and shout-d-common-pcs-contract; deterministic tables in contract.rs",
+  "ELF": "none: synthetic algebra contract; separate native current-binding receipt uses fibonacci.elf",
+  "cycles": "two synthetic Boolean cycle rows; no retired RV64I instruction claim",
+  "security": "established full system 0, target120; diagnostic bridge not integrated in C3",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 16\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+  "quota": {
+    "/sys/fs/cgroup/cpu.max": "800000 100000\n",
+    "/sys/fs/cgroup/memory.max": "17179869184\n",
+    "/sys/fs/cgroup/cpuset.cpus.effective": "0-15\n"
+  }
+}
