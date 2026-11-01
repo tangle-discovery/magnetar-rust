@@ -1,0 +1,485 @@
+{
+  "kind": "evidence",
+  "status": "INHERITED_PROFILE_INDEPENDENT_RECHECK_PASS",
+  "artifact_commit": "4a86fcd7ec789a9f77522510c135d8b6dd67dc5a",
+  "profile_completion_commit": "b5faa09d7908bc520bc8d9f4ee0f69db1dfc0457",
+  "source_commit": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+  "protocol_base": "3d17c0b",
+  "reviewer_hostname": "6216e5916ac0",
+  "reviewer_head": "9669f388c9a307eb4c20226d782aebace7ede5cc",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "benches/prover-profile/restore_d.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "benches/prover-profile/assess_d.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "benches/prover-profile/calibrate_d.py"
+      ],
+      "exit": 0
+    }
+  ],
+  "assessment": {
+    "status": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+    "security_bits_established": 0,
+    "source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+    "native_source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+    "binary_sha256": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "magic": "4d414750",
+    "version": 1,
+    "trace": {
+      "records": 1048576,
+      "log_t": 20,
+      "active_micro_rows": 732652,
+      "first_halt_index": 732652,
+      "halted_rows": 315924,
+      "retired_rv64i": 732652,
+      "active_fraction": 0.6987113952636719,
+      "a_rom": 6,
+      "step_record_bytes": 144,
+      "output": "7f511615282440b6"
+    },
+    "cli_nominal_cycles_per_s": 1840.0820632755854,
+    "retired_instructions_per_s": 1285.6863058309405,
+    "proof_bytes": 905332,
+    "vk_bytes": 155,
+    "honest_verification": {
+      "argv": [
+        "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit_code": 0
+    },
+    "matched_rejection_controls": [
+      {
+        "label": "modified-proof",
+        "argv": [
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/modified-proof.bin",
+          "--public",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/public.json"
+        ],
+        "exit_code": 1
+      },
+      {
+        "label": "modified-output",
+        "argv": [
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/proof.bin",
+          "--public",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/modified-public.json"
+        ],
+        "exit_code": 1
+      },
+      {
+        "label": "different-program-key",
+        "argv": [
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/gate/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/proof.bin",
+          "--public",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/public.json"
+        ],
+        "exit_code": 1
+      },
+      {
+        "label": "different-request",
+        "argv": [
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/vk.bin",
+          "--cycles",
+          "1048575",
+          "--proof",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/proof.bin",
+          "--public",
+          "/home/agent/workspace/work/prover-rate-d/profile-review-b5faa09d/artifacts/prover-rate/d/profile/e20/public.json"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "stage_accounting": {
+      "status": "ACCOUNTING_COMPLETE",
+      "schema": "profile-arrival-accounting-v2",
+      "scope": "unsafe-baseline diagnostics only",
+      "full_system_security": "UNESTABLISHED",
+      "source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+      "binary_sha256": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+      "trace": {
+        "records": 1048576,
+        "log_t": 20,
+        "active_micro_rows": 732652,
+        "first_halt_index": 732652,
+        "halted_rows": 315924,
+        "retired_rv64i": 732652,
+        "active_fraction": 0.6987113952636719,
+        "a_rom": 6,
+        "step_record_bytes": 144,
+        "output": "7f511615282440b6"
+      },
+      "wall_s_lifetime": 569.852845657002,
+      "cpu_s_wait4": 1965.432099,
+      "rss_kib_lifetime_peak_wait4": 6846388,
+      "observed_cpu_parallelism_lifetime": 3.449016906696305,
+      "stage_peak_rss_exact": "UNKNOWN; asynchronous proc snapshots only",
+      "sampled_peak_minus_wait4_peak_kib": 748,
+      "rss_accounting_source": "https://docs.kernel.org/filesystems/proc.html",
+      "identity_verification": "metadata declarations only; exact source/input/binary bytes require separate verification",
+      "work_unit_counts": "trace geometry only; operation counts require source/probe evidence",
+      "arrival_boundary_uncertainty": "pipe/scheduler delay; see raw events and samples",
+      "stages": [
+        {
+          "stage": "guest_exec",
+          "wall_s_arrival": 0.19881155800248962,
+          "cpu_s_sampled": 0.13,
+          "observed_cpu_parallelism": 0.6538855250979527,
+          "rss_kib_sampled_peak": 141532,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "build_vs",
+          "wall_s_arrival": 10.021699000997614,
+          "cpu_s_sampled": 9.959999999999999,
+          "observed_cpu_parallelism": 0.9938434589792137,
+          "rss_kib_sampled_peak": 751220,
+          "threads_max_observed": 1
+        },
+        {
+          "stage": "prepare_pcs",
+          "wall_s_arrival": 28.298628297001414,
+          "cpu_s_sampled": 65.38,
+          "observed_cpu_parallelism": 2.310359333103358,
+          "rss_kib_sampled_peak": 6847136,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "prove_vs",
+          "wall_s_arrival": 141.01399250399845,
+          "cpu_s_sampled": 616.3199999999999,
+          "observed_cpu_parallelism": 4.370630098871388,
+          "rss_kib_sampled_peak": 2885908,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "twist_regs",
+          "wall_s_arrival": 46.65254268400167,
+          "cpu_s_sampled": 87.47000000000003,
+          "observed_cpu_parallelism": 1.8749246014836332,
+          "rss_kib_sampled_peak": 3425668,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "twist_ram",
+          "wall_s_arrival": 65.06327028699889,
+          "cpu_s_sampled": 206.44000000000005,
+          "observed_cpu_parallelism": 3.17291152272823,
+          "rss_kib_sampled_peak": 3441348,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "tape",
+          "wall_s_arrival": 91.51068037200093,
+          "cpu_s_sampled": 394.54999999999995,
+          "observed_cpu_parallelism": 4.31151859428988,
+          "rss_kib_sampled_peak": 4820484,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "scan",
+          "wall_s_arrival": 17.6522208819988,
+          "cpu_s_sampled": 40.38000000000011,
+          "observed_cpu_parallelism": 2.2875308591440984,
+          "rss_kib_sampled_peak": 3303208,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "state",
+          "wall_s_arrival": 3.5470517540015862,
+          "cpu_s_sampled": 3.5399999999999636,
+          "observed_cpu_parallelism": 0.9980119393539529,
+          "rss_kib_sampled_peak": 2918792,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "shift",
+          "wall_s_arrival": 19.17109648299811,
+          "cpu_s_sampled": 70.40999999999985,
+          "observed_cpu_parallelism": 3.6727163760530326,
+          "rss_kib_sampled_peak": 3009692,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "store",
+          "wall_s_arrival": 41.45388704900324,
+          "cpu_s_sampled": 41.100000000000136,
+          "observed_cpu_parallelism": 0.9914631154230538,
+          "rss_kib_sampled_peak": 5201992,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "shout",
+          "wall_s_arrival": 68.71900595099942,
+          "cpu_s_sampled": 299.0999999999999,
+          "observed_cpu_parallelism": 4.352507663065955,
+          "rss_kib_sampled_peak": 4804548,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "assemble",
+          "wall_s_arrival": 0.19463824299964472,
+          "cpu_s_sampled": 0.20000000000004547,
+          "observed_cpu_parallelism": 1.0275472944975697,
+          "rss_kib_sampled_peak": 4306136,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "pcs",
+          "wall_s_arrival": 36.116036376999546,
+          "cpu_s_sampled": 130.19000000000005,
+          "observed_cpu_parallelism": 3.6047698767661944,
+          "rss_kib_sampled_peak": 3085592,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "rom_open",
+          "wall_s_arrival": 0.08739309999873512,
+          "cpu_s_sampled": 0.09999999999990905,
+          "observed_cpu_parallelism": 1.1442550956695252,
+          "rss_kib_sampled_peak": 948968,
+          "threads_max_observed": 17
+        },
+        {
+          "stage": "ram0_open",
+          "wall_s_arrival": 0.0212146150006447,
+          "cpu_s_sampled": 0.029999999999972715,
+          "observed_cpu_parallelism": 1.414119464296714,
+          "rss_kib_sampled_peak": 611900,
+          "threads_max_observed": 16
+        },
+        {
+          "stage": "serialize",
+          "wall_s_arrival": 0.0005532550021598581,
+          "cpu_s_sampled": 0.0,
+          "observed_cpu_parallelism": 0.0,
+          "rss_kib_sampled_peak": 610716,
+          "threads_max_observed": 9
+        },
+        {
+          "stage": "cli_tail_selfverify_io",
+          "wall_s_arrival": 0.13012324499868555,
+          "cpu_s_sampled": 0.13209900000015296,
+          "observed_cpu_parallelism": 1.015183720644896,
+          "rss_kib_sampled_peak": 611116,
+          "threads_max_observed": 9
+        }
+      ]
+    },
+    "limitations": [
+      "single diagnostic; no warmup/median",
+      "69.87% active; remaining rows halted",
+      "selfcheck overlaps opening portion; small collector controls overlap VS",
+      "sampled stage CPU/RSS; marker-arrival latency and nested clocks",
+      "no multiplication counts or per-stage paper milliseconds",
+      "required soundness gaps open; no normalization or promotion",
+      "2^22 and matched historical growth validation remain UNKNOWN"
+    ]
+  },
+  "native_wait4": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 569.852845657002,
+    "cpu_user_s": 1897.079026,
+    "cpu_system_s": 68.353073,
+    "cpu_s": 1965.432099,
+    "average_parallelism": 3.449016906696305,
+    "rss_kib_lifetime_peak": 6846388,
+    "samples": 27397,
+    "sampled_peak_rss_kib": 6847136,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 569.8473339410011,
+      "cpu_s": 1965.41,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 1,
+      "state": "R"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.022099000000025626,
+    "minor_faults": 24802059,
+    "major_faults": 0,
+    "voluntary_switches": 31961,
+    "involuntary_switches": 895095,
+    "sampler_cpu_s": 10.534686334,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 2322126111\nuser_usec 2185778673\nsystem_usec 136347438\ncore_sched.force_idle_usec 0\nnr_periods 8265\nnr_throttled 67\nthrottled_usec 739365\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "calibration": {
+    "status": "CALIBRATION_PASS",
+    "full_fixture": "synthetic accepted; wall/CPU conserved",
+    "nested_clock_control": "printed deltas deliberately false; arrival accounting unchanged",
+    "degraded_controls": [
+      {
+        "control": "missing stage",
+        "rejected": true
+      },
+      {
+        "control": "repeated stage",
+        "rejected": true
+      },
+      {
+        "control": "wrong source",
+        "rejected": true
+      },
+      {
+        "control": "blank binary hash",
+        "rejected": true
+      },
+      {
+        "control": "missing input identity",
+        "rejected": true
+      },
+      {
+        "control": "partial native receipt",
+        "rejected": true
+      },
+      {
+        "control": "nonzero native exit",
+        "rejected": true
+      },
+      {
+        "control": "NaN elapsed",
+        "rejected": true
+      },
+      {
+        "control": "blank CPU",
+        "rejected": true
+      },
+      {
+        "control": "missing RSS",
+        "rejected": true
+      },
+      {
+        "control": "zero RSS",
+        "rejected": true
+      },
+      {
+        "control": "NaN sampled CPU",
+        "rejected": true
+      },
+      {
+        "control": "reversed event clock",
+        "rejected": true
+      },
+      {
+        "control": "negative CPU delta",
+        "rejected": true
+      },
+      {
+        "control": "wrong trace bucket",
+        "rejected": true
+      },
+      {
+        "control": "underoccupied trace",
+        "rejected": true
+      },
+      {
+        "control": "missing retired count",
+        "rejected": true
+      },
+      {
+        "control": "inconsistent padding",
+        "rejected": true
+      },
+      {
+        "control": "child prints own verdict",
+        "rejected": true
+      }
+    ]
+  },
+  "dominant_intervals": [
+    {
+      "stage": "prove_vs",
+      "wall_s_arrival": 141.01399250399845,
+      "cpu_s_sampled": 616.3199999999999,
+      "observed_cpu_parallelism": 4.370630098871388,
+      "rss_kib_sampled_peak": 2885908,
+      "threads_max_observed": 9
+    },
+    {
+      "stage": "tape",
+      "wall_s_arrival": 91.51068037200093,
+      "cpu_s_sampled": 394.54999999999995,
+      "observed_cpu_parallelism": 4.31151859428988,
+      "rss_kib_sampled_peak": 4820484,
+      "threads_max_observed": 17
+    },
+    {
+      "stage": "shout",
+      "wall_s_arrival": 68.71900595099942,
+      "cpu_s_sampled": 299.0999999999999,
+      "observed_cpu_parallelism": 4.352507663065955,
+      "rss_kib_sampled_peak": 4804548,
+      "threads_max_observed": 17
+    },
+    {
+      "stage": "twist_ram",
+      "wall_s_arrival": 65.06327028699889,
+      "cpu_s_sampled": 206.44000000000005,
+      "observed_cpu_parallelism": 3.17291152272823,
+      "rss_kib_sampled_peak": 3441348,
+      "threads_max_observed": 9
+    }
+  ],
+  "dominant_wall_fraction": 0.6428097216776559,
+  "full_established_security_bits": 0,
+  "current_repaired_source_profile": "UNKNOWN",
+  "scope": "Independent restore/hash/source identity, full stage reconciliation, honest verification and four rejection controls; no new prover run or same-host gain; inherited unsafe source, single contended run, sampled stage peaks and padded occupancy; original native timing retained unchanged.",
+  "review_artifacts": {
+    "artifacts/prover-rate/d/lead-restore.log": {
+      "sha256": "737928cff24b734891131c6d7b9678a8ba32785ee258cc5cb2031c1980523530",
+      "bytes": 22
+    },
+    "artifacts/prover-rate/d/lead-profile-assessment.log": {
+      "sha256": "3a020886821f280581b8c17aa0a6a814f76555c56fb10f734791a317417f5655",
+      "bytes": 37
+    },
+    "artifacts/prover-rate/d/lead-profile-calibration.json": {
+      "sha256": "b629fc99361e5ef56e0f135483683a01e7c3d8b5ecdc55db38ee7d8ca78f3e68",
+      "bytes": 1613
+    }
+  }
+}
