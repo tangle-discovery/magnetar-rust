@@ -1,0 +1,4826 @@
+{
+  "magnetar.json": [],
+  "gaps.json": [],
+  "crates/marith/src/layout.rs": [
+    {
+      "line": 71,
+      "text": "pub const FETCH_FIXED_W: u32 = 214;"
+    },
+    {
+      "line": 84,
+      "text": "pub const ALU_WIDTH: u32 = 1743;"
+    },
+    {
+      "line": 86,
+      "text": "pub const FLAGS_WIDTH: u32 = 48;"
+    },
+    {
+      "line": 159,
+      "text": "pub fn code(self) -> u32 {"
+    },
+    {
+      "line": 166,
+      "text": "pub fn from_code(c: u32) -> Option<SegId> {"
+    },
+    {
+      "line": 170,
+      "text": "pub const ORDER: [SegId; 17] = ["
+    },
+    {
+      "line": 189,
+      "text": "pub const fn name(self) -> &'static str {"
+    },
+    {
+      "line": 214,
+      "text": "pub fn code(self) -> u32 {"
+    },
+    {
+      "line": 220,
+      "text": "pub fn from_code(c: u32) -> Option<AuxId> {"
+    },
+    {
+      "line": 224,
+      "text": "pub const ORDER: [AuxId; 9] = ["
+    },
+    {
+      "line": 235,
+      "text": "pub const fn name(self) -> &'static str {"
+    },
+    {
+      "line": 254,
+      "text": "pub const HALTED: u32 = 0;"
+    },
+    {
+      "line": 257,
+      "text": "pub const VALID: u32 = 1;"
+    },
+    {
+      "line": 259,
+      "text": "pub const ECALL_OH: u32 = 2;"
+    },
+    {
+      "line": 260,
+      "text": "pub const ECALL_OH_W: u32 = 8;"
+    },
+    {
+      "line": 262,
+      "text": "pub const EQ: u32 = 10;"
+    },
+    {
+      "line": 264,
+      "text": "pub const LT: u32 = 11;"
+    },
+    {
+      "line": 266,
+      "text": "pub const LTU: u32 = 12;"
+    },
+    {
+      "line": 268,
+      "text": "pub const TAKEN: u32 = 13;"
+    },
+    {
+      "line": 270,
+      "text": "pub const STORE_EN: u32 = 14;"
+    },
+    {
+      "line": 273,
+      "text": "pub const WEFF: u32 = 15;"
+    },
+    {
+      "line": 275,
+      "text": "pub const RETIRED: u32 = 16;"
+    },
+    {
+      "line": 276,
+      "text": "pub const RETIRED_W: u32 = 32;"
+    },
+    {
+      "line": 282,
+      "text": "pub const LOW_ADDR: u32 = 0; // 3 bits"
+    },
+    {
+      "line": 284,
+      "text": "pub const WIDTH_MODE: u32 = 3; // 2 bits"
+    },
+    {
+      "line": 290,
+      "text": "pub const OLD_WORD: u32 = 0; // 64 bits"
+    },
+    {
+      "line": 292,
+      "text": "pub const SRC_WORD: u32 = 64; // 64 bits"
+    },
+    {
+      "line": 298,
+      "text": "pub const BYTES: u32 = 0; // 64 bits"
+    },
+    {
+      "line": 300,
+      "text": "pub const LEN: u32 = 64; // 4 bits"
+    },
+    {
+      "line": 302,
+      "text": "pub const VALID: u32 = 68;"
+    },
+    {
+      "line": 352,
+      "text": "fn ceil_log2(x: u32) -> u32 {"
+    },
+    {
+      "line": 357,
+      "text": "fn next_pow2(x: u64) -> u64 {"
+    },
+    {
+      "line": 365,
+      "text": "pub fn is_pinned(s: SegId) -> bool {"
+    },
+    {
+      "line": 390,
+      "text": "fn largest_subcube_at(c: u64, end: u64) -> u32 {"
+    },
+    {
+      "line": 404,
+      "text": "pub fn new(a_rom: u32, a_ram: u32, log_t: u32) -> Layout {"
+    },
+    {
+      "line": 462,
+      "text": "pub fn exact_width(s: SegId, a_rom: u32, a_ram: u32) -> u32 {"
+    },
+    {
+      "line": 483,
+      "text": "pub fn aux_exact_width(a: AuxId, a_ram: u32) -> u32 {"
+    },
+    {
+      "line": 493,
+      "text": "pub fn width(&self, s: SegId) -> u32 {"
+    },
+    {
+      "line": 502,
+      "text": "pub fn alloc_width(&self, s: SegId) -> u32 {"
+    },
+    {
+      "line": 511,
+      "text": "pub fn col_base(&self, s: SegId) -> u64 {"
+    },
+    {
+      "line": 520,
+      "text": "pub fn aux_width(&self, a: AuxId) -> u32 {"
+    },
+    {
+      "line": 528,
+      "text": "pub fn aux_alloc_width(&self, a: AuxId) -> u32 {"
+    },
+    {
+      "line": 536,
+      "text": "pub fn aux_col_base(&self, a: AuxId) -> u64 {"
+    },
+    {
+      "line": 545,
+      "text": "pub fn total_cols(&self) -> u64 {"
+    },
+    {
+      "line": 551,
+      "text": "pub fn seg_end(&self, s: SegId) -> u64 {"
+    },
+    {
+      "line": 566,
+      "text": "pub fn packed_end(&self) -> u64 {"
+    },
+    {
+      "line": 574,
+      "text": "pub fn seg_subcubes(&self) -> Vec<Subcube> {"
+    },
+    {
+      "line": 595,
+      "text": "pub fn tail_subcubes(&self) -> Vec<Subcube> {"
+    },
+    {
+      "line": 625,
+      "text": "pub fn subcubes(&self) -> Vec<Subcube> {"
+    },
+    {
+      "line": 632,
+      "text": "pub fn log_total_cols(&self) -> u32 {"
+    },
+    {
+      "line": 637,
+      "text": "pub fn aux_total_cols(&self) -> u64 {"
+    },
+    {
+      "line": 642,
+      "text": "pub const PUBLIC_INPUT_BITS: u32 = 256;"
+    },
+    {
+      "line": 647,
+      "text": "pub fn public_input_poly(input32: &[u8; 32]) -> Vec<u8> {"
+    },
+    {
+      "line": 691,
+      "text": "pub const SP_INIT: u64 = 0xffff_f000;"
+    },
+    {
+      "line": 693,
+      "text": "pub const SP_REG: u32 = 2;"
+    },
+    {
+      "line": 695,
+      "text": "pub fn initial_bounds(&self, spec: &BoundarySpec) -> Vec<BoundaryBind> {"
+    },
+    {
+      "line": 710,
+      "text": "pub fn final_bounds(&self, spec: &BoundarySpec) -> Vec<BoundaryBind> {"
+    },
+    {
+      "line": 732,
+      "text": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {"
+    },
+    {
+      "line": 773,
+      "text": "pub fn parse(s: &str) -> Result<Layout, String> {"
+    },
+    {
+      "line": 792,
+      "text": "fn normalize(s: &str) -> String {"
+    },
+    {
+      "line": 810,
+      "text": "fn as_obj(&self) -> Option<&Vec<(String, Val)>> {"
+    },
+    {
+      "line": 817,
+      "text": "fn as_int(&self) -> Option<i128> {"
+    },
+    {
+      "line": 826,
+      "text": "fn parse_json(s: &str) -> Result<Val, String> {"
+    },
+    {
+      "line": 841,
+      "text": "fn ws(&mut self) {"
+    },
+    {
+      "line": 846,
+      "text": "fn value(&mut self) -> Result<Val, String> {"
+    },
+    {
+      "line": 856,
+      "text": "fn obj(&mut self) -> Result<Val, String> {"
+    },
+    {
+      "line": 887,
+      "text": "fn arr(&mut self) -> Result<Val, String> {"
+    },
+    {
+      "line": 911,
+      "text": "fn string(&mut self) -> Result<String, String> {"
+    },
+    {
+      "line": 927,
+      "text": "fn int(&mut self) -> Result<Val, String> {"
+    }
+  ],
+  "crates/mprove/src/c3.rs": [
+    {
+      "line": 47,
+      "text": "fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }"
+    },
+    {
+      "line": 49,
+      "text": "pub const C3_TRANSCRIPT: &str = \"magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4\";"
+    },
+    {
+      "line": 53,
+      "text": "fn output_log_l2(output: &[u8]) -> Result<u32, String> {"
+    },
+    {
+      "line": 64,
+      "text": "pub fn bind_c3_statement("
+    },
+    {
+      "line": 163,
+      "text": "fn f_claim(c: &StageClaim) -> (u32, Vec<F256>, F256) {"
+    },
+    {
+      "line": 173,
+      "text": "fn col_claim("
+    },
+    {
+      "line": 206,
+      "text": "fn assemble_claims("
+    },
+    {
+      "line": 362,
+      "text": "fn continuity_claims_to_pcs("
+    },
+    {
+      "line": 393,
+      "text": "fn committed_state_words("
+    },
+    {
+      "line": 414,
+      "text": "fn state_section_to_bytes("
+    },
+    {
+      "line": 425,
+      "text": "fn state_section_from_bytes("
+    },
+    {
+      "line": 453,
+      "text": "pub(crate) fn tmark(label: &str) {"
+    },
+    {
+      "line": 474,
+      "text": "pub(crate) fn rmark_lite(label: &str) {"
+    },
+    {
+      "line": 494,
+      "text": "pub(crate) fn tmark_seq(label: &str, s: usize) {"
+    },
+    {
+      "line": 501,
+      "text": "pub(crate) fn rmark(label: &str) {"
+    },
+    {
+      "line": 593,
+      "text": "pub fn prove_c3("
+    },
+    {
+      "line": 615,
+      "text": "pub fn prove_c3_with_records("
+    },
+    {
+      "line": 1136,
+      "text": "let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;"
+    },
+    {
+      "line": 1141,
+      "text": "crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;"
+    },
+    {
+      "line": 1156,
+      "text": "crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;"
+    },
+    {
+      "line": 1190,
+      "text": "pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)> {"
+    },
+    {
+      "line": 1225,
+      "text": "pub fn c3_to_bytes(p: &C3Proof) -> Vec<u8> {"
+    },
+    {
+      "line": 1241,
+      "text": "pub fn c3_from_bytes(bytes: &[u8]) -> Result<C3Proof, String> {"
+    },
+    {
+      "line": 1291,
+      "text": "pub fn verify_c3(vk: &Vk, input: &[u8; 32], output: &[u8], bytes: &[u8]) -> Result<(), String> {"
+    },
+    {
+      "line": 1297,
+      "text": "pub fn verify_c3_for_cycles("
+    },
+    {
+      "line": 1308,
+      "text": "fn verify_c3_inner("
+    },
+    {
+      "line": 1656,
+      "text": "fn load_fib() -> mvm::elf::Program {"
+    },
+    {
+      "line": 1665,
+      "text": "fn vk_of(prog: &mvm::elf::Program) -> Vk {"
+    },
+    {
+      "line": 1671,
+      "text": "fn continuity_claims_match_committed_g_and_reject_broken_edges() {"
+    },
+    {
+      "line": 1788,
+      "text": "let opening = open_prepared_pcs(prepared, &coverage, &mapped, &mut tp).unwrap();"
+    },
+    {
+      "line": 1794,
+      "text": "tp.challenge_field256(dom::PCS),"
+    },
+    {
+      "line": 1795,
+      "text": "tv.challenge_field256(dom::PCS)"
+    },
+    {
+      "line": 1884,
+      "text": "fn records_counter_splice_preserving_xor_is_rejected_by_continuity() {"
+    },
+    {
+      "line": 1977,
+      "text": "fn deterministic_twist_aux_matches_boolean_trace_tables() {"
+    },
+    {
+      "line": 2063,
+      "text": "fn early_prefix_binds_key_header_input_output_and_commitment() {"
+    },
+    {
+      "line": 2073,
+      "text": "Ok::<_, String>(ts.challenge_field256(dom::VSO))"
+    },
+    {
+      "line": 2132,
+      "text": "fn c3_roundtrip_wire_and_tamper() {"
+    },
+    {
+      "line": 2196,
+      "text": "fn c3_second_guest_roundtrip() {"
+    },
+    {
+      "line": 2231,
+      "text": "fn forged_entry_rejected() {"
+    },
+    {
+      "line": 2372,
+      "text": "fn vk_mutations_never_panic_and_reject() {"
+    },
+    {
+      "line": 2450,
+      "text": "fn c3_guest_body(name: &str, input: [u8; 32]) {"
+    },
+    {
+      "line": 2526,
+      "text": "fn c3_battery_fibonacci() {"
+    },
+    {
+      "line": 2530,
+      "text": "fn c3_battery_hot_cell_increment() {"
+    },
+    {
+      "line": 2534,
+      "text": "fn c3_battery_stream_copy() {"
+    },
+    {
+      "line": 2538,
+      "text": "fn c3_battery_pointer_chase() {"
+    },
+    {
+      "line": 2542,
+      "text": "fn c3_battery_binary_search() {"
+    },
+    {
+      "line": 2546,
+      "text": "fn c3_battery_radix_sort_u64() {"
+    },
+    {
+      "line": 2550,
+      "text": "fn c3_battery_varint_decode() {"
+    },
+    {
+      "line": 2554,
+      "text": "fn c3_battery_erc20_transfer() {"
+    },
+    {
+      "line": 2558,
+      "text": "fn c3_battery_lz4_decode() {"
+    },
+    {
+      "line": 2573,
+      "text": "fn small_arom_body(name: &str, expect_hex: &str) {"
+    },
+    {
+      "line": 2612,
+      "text": "fn c3_small_arom_tiny3_exit() {"
+    },
+    {
+      "line": 2616,
+      "text": "fn c3_small_arom_tiny4_shift() {"
+    },
+    {
+      "line": 2620,
+      "text": "fn c3_small_arom_tiny5_seedcmp() {"
+    },
+    {
+      "line": 2624,
+      "text": "fn c3_small_arom_ar3() {"
+    },
+    {
+      "line": 2628,
+      "text": "fn c3_small_arom_ar4() {"
+    },
+    {
+      "line": 2632,
+      "text": "fn c3_small_arom_ar5() {"
+    },
+    {
+      "line": 2636,
+      "text": "fn c3_small_arom_ar6() {"
+    },
+    {
+      "line": 2646,
+      "text": "fn c3_battery_binary_search_seed_sweep() {"
+    },
+    {
+      "line": 2720,
+      "text": "fn lz4_regs_witness_vs_sim_rowdiff() {"
+    }
+  ],
+  "crates/mprove/src/protocol3.rs": [
+    {
+      "line": 27,
+      "text": "pub fn run_guest("
+    },
+    {
+      "line": 39,
+      "text": "pub fn run_guest_with_end("
+    },
+    {
+      "line": 52,
+      "text": "pub fn run_guest_from_pc("
+    },
+    {
+      "line": 62,
+      "text": "fn run_guest_inner("
+    },
+    {
+      "line": 116,
+      "text": "pub fn build_dual("
+    },
+    {
+      "line": 130,
+      "text": "pub fn build_dual_with_records("
+    },
+    {
+      "line": 159,
+      "text": "pub fn v22_violations("
+    },
+    {
+      "line": 178,
+      "text": "pub fn widen_s1(mats: &marith::r1cs::SparseR1cs<u8>) -> marith::r1cs::SparseR1cs<u128> {"
+    },
+    {
+      "line": 196,
+      "text": "fn remap_col(c: u32, w_cols: u32, one: u32, x0: u32) -> u32 {"
+    },
+    {
+      "line": 210,
+      "text": "pub fn convert_marith("
+    },
+    {
+      "line": 264,
+      "text": "fn _k_marker(_: K) {}"
+    },
+    {
+      "line": 270,
+      "text": "fn load_fibonacci() -> mvm::elf::Program {"
+    },
+    {
+      "line": 280,
+      "text": "fn real_guest_micro_pipeline_smoke() {"
+    },
+    {
+      "line": 294,
+      "text": "fn v22_gate_reports_current_marith_state() {"
+    },
+    {
+      "line": 321,
+      "text": "fn gate_rejects_next_rows_and_bc_refs() {"
+    },
+    {
+      "line": 366,
+      "text": "fn bin_relation_is_full_s1() {"
+    },
+    {
+      "line": 414,
+      "text": "fn converter_remap_preserves_satisfaction() {"
+    },
+    {
+      "line": 476,
+      "text": "pub fn consumer_for_seg(id: &marith::layout::SegId) -> Stage {"
+    },
+    {
+      "line": 494,
+      "text": "pub fn segment_layout_from(layout: &Layout) -> Result<SegmentLayout, String> {"
+    },
+    {
+      "line": 510,
+      "text": "fn x_row(input32: &[u8; 32], x_vars: usize) -> Vec<K> {"
+    },
+    {
+      "line": 522,
+      "text": "pub fn build_dual_relation("
+    },
+    {
+      "line": 577,
+      "text": "pub const VS_STUBS: &[&str] = &["
+    },
+    {
+      "line": 582,
+      "text": "pub fn build_vs("
+    },
+    {
+      "line": 592,
+      "text": "pub fn build_vs_with_records("
+    },
+    {
+      "line": 602,
+      "text": "fn build_vs_from_dual(mut dual_sys: DualSystem, input: &[u8; 32]) -> Result<VsSystem, String> {"
+    },
+    {
+      "line": 630,
+      "text": "fn absorb_vs_statement(ts: &mut Transcript, a_rom: u32, log_t: u32, input32: &[u8; 32]) {"
+    },
+    {
+      "line": 637,
+      "text": "pub fn prove_vs("
+    },
+    {
+      "line": 651,
+      "text": "fn sys_claims(seg: &SegmentLayout, proof: &VirtualProof) -> Vec<VirtualClaim> {"
+    },
+    {
+      "line": 666,
+      "text": "pub fn verify_vs("
+    },
+    {
+      "line": 682,
+      "text": "pub fn ledger_vs_claims(ledger: &mut ClaimLedger, claims: &[VirtualClaim]) {"
+    },
+    {
+      "line": 696,
+      "text": "pub fn vs_proof_to_bytes(p: &VirtualProof) -> Vec<u8> {"
+    },
+    {
+      "line": 719,
+      "text": "pub fn vs_proof_from_bytes(bytes: &[u8]) -> Result<VirtualProof, String> {"
+    },
+    {
+      "line": 763,
+      "text": "fn load_fib() -> mvm::elf::Program {"
+    },
+    {
+      "line": 772,
+      "text": "fn load_hot_cell() -> mvm::elf::Program {"
+    },
+    {
+      "line": 782,
+      "text": "fn dual_sats_over_real_witness() {"
+    },
+    {
+      "line": 802,
+      "text": "fn dual_sats_over_real_witness_hot_cell() {"
+    },
+    {
+      "line": 824,
+      "text": "fn dual_relation_is_log_t_independent() {"
+    },
+    {
+      "line": 844,
+      "text": "fn fibonacci_vs_roundtrip_and_tamper() {"
+    },
+    {
+      "line": 911,
+      "text": "pub fn serialize_sparse<T: Copy + Into<u128>>(mats: &marith::r1cs::SparseR1cs<T>) -> Vec<u8> {"
+    },
+    {
+      "line": 937,
+      "text": "pub fn machine_constraint_hash(a_rom: u32) -> [u8; 32] {"
+    },
+    {
+      "line": 957,
+      "text": "fn machine_constraint_hash_is_log_t_independent_and_a_rom_sensitive() {"
+    }
+  ],
+  "crates/mprove/src/pcs.rs": [
+    {
+      "line": 44,
+      "text": "pub fn mosaic_layout_for("
+    },
+    {
+      "line": 86,
+      "text": "fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {"
+    },
+    {
+      "line": 116,
+      "text": "pub fn log_len(&self) -> usize {"
+    },
+    {
+      "line": 137,
+      "text": "pub fn build_g_direct("
+    },
+    {
+      "line": 230,
+      "text": "pub fn g_components("
+    },
+    {
+      "line": 290,
+      "text": "fn canonicalize(claims: &mut Vec<(usize, Vec<F256>, F256)>) {"
+    },
+    {
+      "line": 307,
+      "text": "fn pack_bits(bits: &[u8]) -> Vec<K> {"
+    },
+    {
+      "line": 322,
+      "text": "fn unpack_bits(packed: &[K], n: usize) -> Vec<u8> {"
+    },
+    {
+      "line": 336,
+      "text": "pub fn vs_claims_to_components("
+    },
+    {
+      "line": 383,
+      "text": "fn stage_claim_to_component("
+    },
+    {
+      "line": 420,
+      "text": "pub fn prepare_pcs("
+    },
+    {
+      "line": 482,
+      "text": "pub fn prove_pcs("
+    },
+    {
+      "line": 494,
+      "text": "open_prepared_pcs(prepared, vs_claims, stage_claims, ts)"
+    },
+    {
+      "line": 500,
+      "text": "pub fn open_prepared_pcs("
+    },
+    {
+      "line": 746,
+      "text": "fn check_derived_security(params: &LigeritoParams) -> Result<(), String> {"
+    },
+    {
+      "line": 769,
+      "text": "pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), String> {"
+    },
+    {
+      "line": 796,
+      "text": "pub fn verify_pcs("
+    },
+    {
+      "line": 811,
+      "text": "pub fn verify_pcs_after_commit("
+    },
+    {
+      "line": 883,
+      "text": "pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, usize)]) -> Vec<u8> {"
+    },
+    {
+      "line": 903,
+      "text": "pub fn pcs_proof_from_bytes("
+    },
+    {
+      "line": 953,
+      "text": "pub fn packed_witness(w_bits: &[Vec<u8>], a_rom: u32, log_t: u32) -> Result<Vec<K>, String> {"
+    },
+    {
+      "line": 962,
+      "text": "fn _unpack_marker(p: &[K]) -> Vec<u8> {"
+    },
+    {
+      "line": 971,
+      "text": "fn load_fib() -> mvm::elf::Program {"
+    },
+    {
+      "line": 981,
+      "text": "fn component_geometry_matches_vs_claims() {"
+    },
+    {
+      "line": 1014,
+      "text": "fn sys_w_bits(sys: &crate::protocol3::VsSystem) -> Vec<Vec<u8>> {"
+    },
+    {
+      "line": 1023,
+      "text": "fn prepared_extras() -> Vec<(u32, ExtraTab)> {"
+    },
+    {
+      "line": 1047,
+      "text": "fn early_prefix(cm_g: &[u8; 32]) -> Transcript {"
+    },
+    {
+      "line": 1055,
+      "text": "fn prepared_pcs_early_vs_roundtrip_and_rejections() {"
+    },
+    {
+      "line": 1087,
+      "text": "let first_challenge = early_prefix(&cm_g).challenge_field256(dom::PROOF_INIT);"
+    },
+    {
+      "line": 1097,
+      "text": ".map(|_| ts_p.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1100,
+      "text": ".map(|_| ts_v.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1107,
+      "text": "let proof = open_prepared_pcs(prepared, &claims, &stage_claims, &mut ts_p).expect(\"open\");"
+    },
+    {
+      "line": 1120,
+      "text": "ts_p.challenge_field256(dom::PCS),"
+    },
+    {
+      "line": 1121,
+      "text": "ts_v.challenge_field256(dom::PCS),"
+    },
+    {
+      "line": 1130,
+      "text": "ts.challenge_field256(dom::MOSAIC);"
+    },
+    {
+      "line": 1139,
+      "text": "early_prefix(&changed_cm).challenge_field256(dom::PROOF_INIT)"
+    },
+    {
+      "line": 1183,
+      "text": "fn prepared_pcs_wrapper_bytes_and_determinism() {"
+    },
+    {
+      "line": 1233,
+      "text": "open_prepared_pcs(prepared, &vs_claims, stage_claims, &mut explicit_ts).unwrap();"
+    },
+    {
+      "line": 1251,
+      "text": "explicit_ts.challenge_field256(dom::PCS),"
+    },
+    {
+      "line": 1252,
+      "text": "wrapped_ts.challenge_field256(dom::PCS)"
+    },
+    {
+      "line": 1269,
+      "text": "fn prepared_pcs_reports_bad_shape_and_short_vs_point() {"
+    },
+    {
+      "line": 1281,
+      "text": "fn fibonacci_vs_pcs_roundtrip_and_tamper() {"
+    },
+    {
+      "line": 1340,
+      "text": "fn clone_cm(&self, params: &LigeritoParams) -> PcsProof {"
+    },
+    {
+      "line": 1366,
+      "text": "pub fn open_bit_table_claims("
+    },
+    {
+      "line": 1422,
+      "text": "pub fn verify_bit_table_claims("
+    },
+    {
+      "line": 1497,
+      "text": "fn bit_table_opening_roundtrip_and_tamper() {"
+    },
+    {
+      "line": 1520,
+      "text": "open_bit_table_claims(&bits, &claims, (log_len - PACK_VARS) as u32, &mut ts).unwrap();"
+    },
+    {
+      "line": 1553,
+      "text": "fn bit_table_opening_short_claims_zero_extend() {"
+    },
+    {
+      "line": 1583,
+      "text": "open_bit_table_claims(&bits, &claims, (table_log - PACK_VARS) as u32, &mut ts).unwrap();"
+    },
+    {
+      "line": 1606,
+      "text": "pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {"
+    },
+    {
+      "line": 1624,
+      "text": "pub fn bit_table_opening_from_bytes("
+    },
+    {
+      "line": 1669,
+      "text": "fn protocol3_vs_logt(_vs: &[mpoly::VirtualClaim]) -> usize {"
+    },
+    {
+      "line": 1680,
+      "text": "pub fn pcs_wire_len(bytes: &[u8], n_rounds: usize, _rom_table_log: usize) -> Result<usize, String> {"
+    },
+    {
+      "line": 1703,
+      "text": "fn magnetar_json_parameters_match_engine() {"
+    },
+    {
+      "line": 1758,
+      "text": "fn derived_union_verdicts_at_envelope_shapes() {"
+    }
+  ],
+  "crates/mprove/src/memwire256.rs": [
+    {
+      "line": 39,
+      "text": "fn row_blocks(n: usize) -> Vec<(usize, usize)> {"
+    },
+    {
+      "line": 57,
+      "text": "fn par_map_k<F>(n: usize, f: F) -> Vec<K>"
+    },
+    {
+      "line": 75,
+      "text": "pub fn fk256(x: K) -> F256 {"
+    },
+    {
+      "line": 79,
+      "text": "pub(crate) fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {"
+    },
+    {
+      "line": 87,
+      "text": "pub(crate) fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {"
+    },
+    {
+      "line": 91,
+      "text": "pub(crate) fn challenge_fld(tr: &mut Transcript, d: u32) -> K {"
+    },
+    {
+      "line": 92,
+      "text": "tr.challenge_field256(d)"
+    },
+    {
+      "line": 95,
+      "text": "pub(crate) fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {"
+    },
+    {
+      "line": 104,
+      "text": "fn absorb_claims_sorted(tr: &mut Transcript, d: u32, claims: &[TableClaim]) {"
+    },
+    {
+      "line": 115,
+      "text": "pub const AUX_OH_RS1: u32 = 110;"
+    },
+    {
+      "line": 116,
+      "text": "pub const AUX_OH_RS2: u32 = 112;"
+    },
+    {
+      "line": 117,
+      "text": "pub const AUX_OH_RD: u32 = 114;"
+    },
+    {
+      "line": 118,
+      "text": "pub const AUX_OH_RAMR: u32 = 124;"
+    },
+    {
+      "line": 119,
+      "text": "pub const AUX_OH_RAMW: u32 = 127;"
+    },
+    {
+      "line": 120,
+      "text": "pub const AUX_INC_REGS: u32 = 122;"
+    },
+    {
+      "line": 121,
+      "text": "pub const AUX_INC_RAM: u32 = 123;"
+    },
+    {
+      "line": 124,
+      "text": "pub const AUX_INC_SCAN: u32 = 150;"
+    },
+    {
+      "line": 126,
+      "text": "pub const REGS_A: usize = 6;"
+    },
+    {
+      "line": 127,
+      "text": "pub const REGS_D: usize = 2;"
+    },
+    {
+      "line": 128,
+      "text": "pub const RAM_A: usize = 27;"
+    },
+    {
+      "line": 129,
+      "text": "pub const RAM_D: usize = 3;"
+    },
+    {
+      "line": 133,
+      "text": "pub const CLASS_ECALL_LANE: u32 = 11;"
+    },
+    {
+      "line": 134,
+      "text": "pub const FETCH_RS1: u32 = 22;"
+    },
+    {
+      "line": 135,
+      "text": "pub const FETCH_RS2: u32 = 28;"
+    },
+    {
+      "line": 137,
+      "text": "pub const FLAGS_STORE_EN: u32 = 14;"
+    },
+    {
+      "line": 139,
+      "text": "pub const LOWBITS_WIDTH0: u32 = 3;"
+    },
+    {
+      "line": 153,
+      "text": "fn ram_word_addr(rec: &StepRecord) -> usize {"
+    },
+    {
+      "line": 161,
+      "text": "fn ram_load_word_addr(rec: &StepRecord) -> usize {"
+    },
+    {
+      "line": 166,
+      "text": "fn weff_of(rec: &StepRecord) -> bool {"
+    },
+    {
+      "line": 177,
+      "text": "pub fn decode_routing(hlo: u16, hhi: u16) -> (mmem::router::ShiftKind, usize) {"
+    },
+    {
+      "line": 206,
+      "text": "pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {"
+    },
+    {
+      "line": 307,
+      "text": "pub fn attach_ram0(w: &mut MemWitness, words: &[u64], log_words: usize) {"
+    },
+    {
+      "line": 327,
+      "text": "fn eval(&self, pt: &[K]) -> K {"
+    },
+    {
+      "line": 362,
+      "text": "pub(crate) fn eqv(pt: &[K], x: usize) -> K {"
+    },
+    {
+      "line": 371,
+      "text": "fn eq_range(u: usize, y: usize, lo: usize, hi: usize) -> K {"
+    },
+    {
+      "line": 389,
+      "text": "fn new(iota0: &Iota0) -> Option<IotaWords> {"
+    },
+    {
+      "line": 407,
+      "text": "fn iota0_affine("
+    },
+    {
+      "line": 456,
+      "text": "fn intern_buckets(keys: &[usize]) -> (Vec<usize>, Vec<usize>) {"
+    },
+    {
+      "line": 472,
+      "text": "fn round_from_ys(ys: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 477,
+      "text": "fn round_io(tr: &mut Transcript, d: u32, msg: &[K]) -> K {"
+    },
+    {
+      "line": 485,
+      "text": "fn sparse_kv("
+    },
+    {
+      "line": 777,
+      "text": "fn sparse_i1("
+    },
+    {
+      "line": 925,
+      "text": "fn sparse_bitbind("
+    },
+    {
+      "line": 1069,
+      "text": "fn ph_expand(i: usize, a: usize, n: usize) -> TableFactor {"
+    },
+    {
+      "line": 1077,
+      "text": "fn ph_j(id: usize, a: usize, n: usize) -> TableFactor {"
+    },
+    {
+      "line": 1085,
+      "text": "pub(crate) fn i2_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {"
+    },
+    {
+      "line": 1101,
+      "text": "pub(crate) fn i3_inst_v(a: usize, d: usize, n: usize, r_j: &[K], claim: K) -> SumcheckInstance {"
+    },
+    {
+      "line": 1120,
+      "text": "pub(crate) fn i1_inst_v(a: usize, d: usize, n: usize, r_k: &[K], claim: K) -> SumcheckInstance {"
+    },
+    {
+      "line": 1137,
+      "text": "fn bitbind_inst_v(a: usize, d: usize, n: usize, rho_cycle: &[K], claim: K) -> SumcheckInstance {"
+    },
+    {
+      "line": 1166,
+      "text": "pub fn col_weights(q: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 1176,
+      "text": "fn compress(wts: &[K], v: u64) -> K {"
+    },
+    {
+      "line": 1214,
+      "text": "pub fn n_messages(&self) -> usize {"
+    },
+    {
+      "line": 1254,
+      "text": "pub fn flip_message(&mut self, i: usize) -> bool {"
+    },
+    {
+      "line": 1413,
+      "text": "fn comp_bits(addrs: &[usize], i: usize, w: usize, n: usize) -> msumcheck::BitTab {"
+    },
+    {
+      "line": 1422,
+      "text": "fn inc_bits(incs: &[u64], n: usize) -> msumcheck::BitTab {"
+    },
+    {
+      "line": 1436,
+      "text": "pub fn build_twist_aux("
+    },
+    {
+      "line": 1467,
+      "text": "pub fn twist_stage_prove("
+    },
+    {
+      "line": 1891,
+      "text": "fn aux_code_base(regs: bool) -> u32 {"
+    },
+    {
+      "line": 1901,
+      "text": "pub fn twist_stage_verify("
+    },
+    {
+      "line": 1937,
+      "text": "sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!(\"I2[{s}]: {e}\"))?;"
+    },
+    {
+      "line": 1945,
+      "text": "sc_verify_bound(tr, dom::TWIST, &inst, &proof.i3.sc).map_err(|e| format!(\"I3: {e}\"))?;"
+    },
+    {
+      "line": 1996,
+      "text": "sc_verify_bound(tr, dom::TWIST, &inst, &x.sc).map_err(|e| format!(\"I1[{k}]: {e}\"))?;"
+    },
+    {
+      "line": 2091,
+      "text": "let got = sc_verify_bound(tr, dom::TWIST, &inst, &bb.sc.sc)"
+    },
+    {
+      "line": 2219,
+      "text": "fn fld256(b: &mut Vec<u8>, v: K) {"
+    },
+    {
+      "line": 2223,
+      "text": "fn flds256(b: &mut Vec<u8>, vs: &[K]) {"
+    },
+    {
+      "line": 2229,
+      "text": "pub(crate) fn get_sc(mut sr: &mut SectionReader) -> Result<BoundSc, String> {"
+    },
+    {
+      "line": 2272,
+      "text": "pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {"
+    },
+    {
+      "line": 2400,
+      "text": "pub fn twist_stage_to_bytes(p: &TwistStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 2464,
+      "text": "pub(crate) fn put_sc(b: &mut Vec<u8>, sc: &BoundSc) {"
+    },
+    {
+      "line": 2479,
+      "text": "fn read_count(sr: &mut SectionReader) -> Result<usize, String> {"
+    },
+    {
+      "line": 2487,
+      "text": "fn validate_shape("
+    }
+  ],
+  "crates/mprove/src/memshape256.rs": [
+    {
+      "line": 6,
+      "text": "pub fn k(v: u128) -> K {"
+    },
+    {
+      "line": 10,
+      "text": "fn field(self) -> K;"
+    },
+    {
+      "line": 13,
+      "text": "fn field(self) -> K {"
+    },
+    {
+      "line": 18,
+      "text": "fn field(self) -> K {"
+    },
+    {
+      "line": 23,
+      "text": "fn field(self) -> K {"
+    },
+    {
+      "line": 28,
+      "text": "pub fn add(a: impl Value, b: impl Value) -> K {"
+    },
+    {
+      "line": 32,
+      "text": "pub fn mul(a: impl Value, b: impl Value) -> K {"
+    },
+    {
+      "line": 36,
+      "text": "pub fn inv(a: K) -> K {"
+    },
+    {
+      "line": 50,
+      "text": "pub fn span(id: usize, lo: usize, n: usize, vals: Vec<K>) -> Self {"
+    },
+    {
+      "line": 87,
+      "text": "fn eval_poly(cs: &[K], x: K) -> K {"
+    },
+    {
+      "line": 90,
+      "text": "fn absorb_flds(tr: &mut Transcript, d: u32, vs: &[K]) {"
+    },
+    {
+      "line": 97,
+      "text": "fn challenge_fld(tr: &mut Transcript, d: u32) -> K {"
+    },
+    {
+      "line": 98,
+      "text": "tr.challenge_field256(d)"
+    },
+    {
+      "line": 100,
+      "text": "fn challenge_vec(tr: &mut Transcript, d: u32, n: usize) -> Vec<K> {"
+    },
+    {
+      "line": 104,
+      "text": "pub fn sample_point(j: usize) -> K {"
+    },
+    {
+      "line": 107,
+      "text": "pub fn interpolate(v: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 111,
+      "text": "pub fn lt_mle(x: &[K], y: &[K]) -> K {"
+    },
+    {
+      "line": 127,
+      "text": "fn absorb_fld(tr: &mut Transcript, d: u32, v: K) {"
+    },
+    {
+      "line": 144,
+      "text": "pub fn claim(&self, id: usize) -> Result<K, String> {"
+    },
+    {
+      "line": 154,
+      "text": "fn materialize(f: &Factor) -> Option<(Vec<usize>, Vec<K>, Option<usize>)> {"
+    },
+    {
+      "line": 166,
+      "text": "fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {"
+    },
+    {
+      "line": 187,
+      "text": "fn round_message("
+    },
+    {
+      "line": 270,
+      "text": "fn fold_all(folded: &mut [Vec<FoldedFactor>], v: usize, r: K) {"
+    },
+    {
+      "line": 281,
+      "text": "fn dedup_claims(folded: &[Vec<FoldedFactor>]) -> Vec<TableClaim> {"
+    },
+    {
+      "line": 299,
+      "text": "fn absorb_claims(tr: &mut Transcript, d: u32, claims: &[TableClaim]) {"
+    },
+    {
+      "line": 310,
+      "text": "pub fn sc_prove_bound(tr: &mut Transcript, d: u32, inst: &SumcheckInstance) -> BoundSc {"
+    },
+    {
+      "line": 357,
+      "text": "pub fn sc_verify_bound("
+    },
+    {
+      "line": 433,
+      "text": "pub fn onehot_verify("
+    },
+    {
+      "line": 485,
+      "text": "let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;"
+    },
+    {
+      "line": 494,
+      "text": "pub fn nonempty_verify("
+    },
+    {
+      "line": 519,
+      "text": "let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc)?;"
+    },
+    {
+      "line": 539,
+      "text": "fn chunk_of(addrs: &[usize], j: usize, i: usize, w: usize) -> usize {"
+    },
+    {
+      "line": 545,
+      "text": "fn fix_address_block_at(addrs: &[usize], i: usize, w: usize, n: usize, r: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 553,
+      "text": "pub fn onehot_prove_at("
+    },
+    {
+      "line": 609,
+      "text": "pub fn nonempty_prove_at("
+    },
+    {
+      "line": 683,
+      "text": "pub(crate) fn round_io_pub(tr: &mut Transcript, msg: &[K]) -> K {"
+    },
+    {
+      "line": 688,
+      "text": "pub fn g_table(n: usize, r_j: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 702,
+      "text": "fn delta_params(tr: &mut Transcript, w: usize) -> DeltaParams {"
+    }
+  ],
+  "crates/mprove/src/memwire_stages256.rs": [
+    {
+      "line": 48,
+      "text": "fn mle6_word(pt: &[K], word: u64) -> K {"
+    },
+    {
+      "line": 63,
+      "text": "fn mle7_pair(pt: &[K], old: u64, src: u64) -> K {"
+    },
+    {
+      "line": 83,
+      "text": "pub(crate) fn col_mle(bits: &[u8], rho_j: &[K]) -> K {"
+    },
+    {
+      "line": 88,
+      "text": "fn ph(id: usize, vars: Vec<usize>) -> Factor {"
+    },
+    {
+      "line": 96,
+      "text": "fn add_round(tr: &mut Transcript, dtag: u32, ys: &[K]) -> (Vec<K>, K) {"
+    },
+    {
+      "line": 104,
+      "text": "fn j_round("
+    },
+    {
+      "line": 159,
+      "text": "pub fn state_stage_prove(tr: &mut Transcript, bits: &[Vec<u8>], retired: u32) -> StateStageOut {"
+    },
+    {
+      "line": 219,
+      "text": "pub fn state_stage_verify("
+    },
+    {
+      "line": 258,
+      "text": "pub fn n_messages(&self) -> usize {"
+    },
+    {
+      "line": 261,
+      "text": "pub fn flip_message(&mut self, i: usize) -> bool {"
+    },
+    {
+      "line": 283,
+      "text": "pub fn state_stage_to_bytes(p: &StateStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 299,
+      "text": "pub fn state_stage_from_bytes(bytes: &[u8]) -> Result<StateStageProof, String> {"
+    },
+    {
+      "line": 335,
+      "text": "pub(crate) fn route_source(kind: usize, m: usize, o: usize) -> usize {"
+    },
+    {
+      "line": 379,
+      "text": "pub(crate) fn lanes_of(kind: usize, m: usize) -> (usize, usize) {"
+    },
+    {
+      "line": 387,
+      "text": "fn eq4(pt: &[K], lane: usize) -> K {"
+    },
+    {
+      "line": 398,
+      "text": "pub fn lanes_pub(kind: usize, m: usize) -> (usize, usize) {"
+    },
+    {
+      "line": 402,
+      "text": "pub fn route_pub(kind: usize, m: usize, o: usize) -> usize {"
+    },
+    {
+      "line": 406,
+      "text": "pub fn wired_rsh_mle(pt: &[K]) -> K {"
+    },
+    {
+      "line": 433,
+      "text": "fn route_dot(kind: usize, m: usize, word: u64, eqo: &[K]) -> K {"
+    },
+    {
+      "line": 469,
+      "text": "pub fn decode_lanes(h: (u16, u16)) -> (ShiftKind, usize) {"
+    },
+    {
+      "line": 473,
+      "text": "pub fn shift_stage_prove("
+    },
+    {
+      "line": 1010,
+      "text": "pub fn shift_stage_verify("
+    },
+    {
+      "line": 1040,
+      "text": "let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;"
+    },
+    {
+      "line": 1086,
+      "text": "pub fn n_messages(&self) -> usize {"
+    },
+    {
+      "line": 1092,
+      "text": "pub fn flip_message(&mut self, i: usize) -> bool {"
+    },
+    {
+      "line": 1137,
+      "text": "pub fn shift_stage_to_bytes(p: &ShiftStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 1148,
+      "text": "pub fn shift_stage_from_bytes(bytes: &[u8]) -> Result<ShiftStageProof, String> {"
+    },
+    {
+      "line": 1178,
+      "text": "fn fld256s(b: &mut Vec<u8>, vs: &[K]) {"
+    },
+    {
+      "line": 1213,
+      "text": "pub const WIDTH_BYTES: [usize; 4] = [1, 2, 4, 8];"
+    },
+    {
+      "line": 1216,
+      "text": "fn rc_val(w: &[K], h: usize, u: usize, a: usize) -> K {"
+    },
+    {
+      "line": 1234,
+      "text": "pub fn rc_mle(fq: &[K], pt: &[K]) -> K {"
+    },
+    {
+      "line": 1268,
+      "text": "pub fn store_stage_prove("
+    },
+    {
+      "line": 1432,
+      "text": "// holding it to fn end."
+    },
+    {
+      "line": 1632,
+      "text": "pub fn store_stage_verify("
+    },
+    {
+      "line": 1685,
+      "text": "let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;"
+    },
+    {
+      "line": 1720,
+      "text": "pub fn n_messages(&self) -> usize {"
+    },
+    {
+      "line": 1726,
+      "text": "pub fn flip_message(&mut self, i: usize) -> bool {"
+    },
+    {
+      "line": 1751,
+      "text": "pub fn store_stage_to_bytes(p: &StoreStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 1759,
+      "text": "pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {"
+    },
+    {
+      "line": 1792,
+      "text": "fn store_xfold_half_lazy_matches_materialized() {"
+    },
+    {
+      "line": 1842,
+      "text": "fn read_count(sr: &mut SectionReader) -> Result<usize, String> {"
+    }
+  ],
+  "crates/mprove/src/memstages.rs": [
+    {
+      "line": 54,
+      "text": "pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {"
+    },
+    {
+      "line": 58,
+      "text": "pub const AUX_OFF: u32 = 101;"
+    },
+    {
+      "line": 59,
+      "text": "pub const AUX_OFFS: u32 = 102;"
+    },
+    {
+      "line": 60,
+      "text": "pub const AUX_LF: u32 = 103;"
+    },
+    {
+      "line": 64,
+      "text": "pub const AUX_PB8: u32 = 105;"
+    },
+    {
+      "line": 65,
+      "text": "pub const AUX_Q8: u32 = 106;"
+    },
+    {
+      "line": 68,
+      "text": "pub const AUX_LH: u32 = 108; // (u, l:4) one-hot of tape_len(u)"
+    },
+    {
+      "line": 69,
+      "text": "pub const AUX_OHF: u32 = 109; // (u, m:a_rom) one-hot of pc(u)"
+    },
+    {
+      "line": 72,
+      "text": "pub const AUX_LF5: u32 = 110;"
+    },
+    {
+      "line": 74,
+      "text": "pub const AUX_CL: u32 = 111;"
+    },
+    {
+      "line": 76,
+      "text": "pub const AUX_CJ: u32 = 112;"
+    },
+    {
+      "line": 81,
+      "text": "pub const AUX_OFFW: u32 = 113;"
+    },
+    {
+      "line": 82,
+      "text": "pub const AUX_OFFSW: u32 = 114;"
+    },
+    {
+      "line": 87,
+      "text": "pub const AUX_EQM: u32 = 120;"
+    },
+    {
+      "line": 91,
+      "text": "pub fn tape_component_lens(log_t: u32, log_l2: u32) -> Vec<(u32, usize)> {"
+    },
+    {
+      "line": 112,
+      "text": "pub fn kb(b: u8) -> K {"
+    },
+    {
+      "line": 116,
+      "text": "pub fn as_k(bits: &[u8]) -> Vec<K> {"
+    },
+    {
+      "line": 131,
+      "text": "pub fn mle_eval_bits(table: &msumcheck::BitTab, point: &[K]) -> K {"
+    },
+    {
+      "line": 163,
+      "text": "fn fill_threads() -> usize {"
+    },
+    {
+      "line": 169,
+      "text": "pub fn replicate(tab: &[K], low_vars: usize, total_vars: usize) -> Vec<K> {"
+    },
+    {
+      "line": 199,
+      "text": "pub fn expand_to(src: &[K], positions: &[usize], total_vars: usize) -> Vec<K> {"
+    },
+    {
+      "line": 229,
+      "text": "fn eq_high(total: usize, n: usize, point: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 240,
+      "text": "pub fn ones(cube: usize) -> Vec<K> {"
+    },
+    {
+      "line": 279,
+      "text": "pub fn carry_residual(a: u64, b: u64) -> K {"
+    },
+    {
+      "line": 292,
+      "text": "pub fn build_tape_tables("
+    },
+    {
+      "line": 512,
+      "text": "pub fn pref(n: usize) -> Vec<usize> {"
+    },
+    {
+      "line": 516,
+      "text": "pub fn fac(kind: FacKind, cf: impl Into<msumcheck::CFactor>) -> Factor {"
+    },
+    {
+      "line": 524,
+      "text": "pub fn fac_t(kind: FacKind, src: Vec<K>, pos: Vec<usize>) -> Factor {"
+    },
+    {
+      "line": 532,
+      "text": "pub fn fac_eq(kind: FacKind, pt: Vec<K>, pos: Vec<usize>) -> Factor {"
+    },
+    {
+      "line": 542,
+      "text": "pub fn bexp("
+    },
+    {
+      "line": 557,
+      "text": "fn materialize256(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<F256> {"
+    },
+    {
+      "line": 635,
+      "text": "fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 639,
+      "text": "fn challenge_field(&mut self, domv: u32) -> K {"
+    },
+    {
+      "line": 640,
+      "text": "self.0.challenge_field(domv)"
+    },
+    {
+      "line": 643,
+      "text": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+    },
+    {
+      "line": 644,
+      "text": "self.0.challenge_field256(domv)"
+    },
+    {
+      "line": 648,
+      "text": "pub fn sc_prove("
+    },
+    {
+      "line": 913,
+      "text": "fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 917,
+      "text": "fn challenge_field(&mut self, domv: u32) -> K {"
+    },
+    {
+      "line": 918,
+      "text": "self.ts.challenge_field(domv)"
+    },
+    {
+      "line": 921,
+      "text": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+    },
+    {
+      "line": 922,
+      "text": "let v = self.ts.challenge_field256(domv);"
+    },
+    {
+      "line": 940,
+      "text": "fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 949,
+      "text": "fn challenge_field(&mut self, _domv: u32) -> K {"
+    },
+    {
+      "line": 953,
+      "text": "fn challenge_field256(&mut self, domv: u32) -> F256 {"
+    },
+    {
+      "line": 1009,
+      "text": "pub const PUBTAB_SMALL_MAX: usize = 12;"
+    },
+    {
+      "line": 1012,
+      "text": "pub fn eval(&self, rho: &[F256]) -> F256 {"
+    },
+    {
+      "line": 1098,
+      "text": "fn pubtab_positions(t: &PubTab) -> Vec<usize> {"
+    },
+    {
+      "line": 1115,
+      "text": "fn sc_round_degs("
+    },
+    {
+      "line": 1160,
+      "text": "pub fn sc_verify("
+    },
+    {
+      "line": 1197,
+      "text": "let rho = msumcheck::verify_sched("
+    },
+    {
+      "line": 1246,
+      "text": "pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {"
+    },
+    {
+      "line": 1247,
+      "text": "(0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()"
+    },
+    {
+      "line": 1251,
+      "text": "pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1256,
+      "text": "pub fn pow2_u_i(cube: usize, lt: usize, per: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1266,
+      "text": "fn jf_ujq(cube: usize, lt: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1276,
+      "text": "fn qf_ujq(cube: usize, lt: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1286,
+      "text": "fn pow2_i_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1291,
+      "text": "fn pow2_u_pub(cube: usize, lt: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1296,
+      "text": "fn succ_delta_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1305,
+      "text": "fn corner_delta_tab(a: usize, b: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1313,
+      "text": "fn len_sel_tab(alloc: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1322,
+      "text": "fn len_zero_hi_tab(alloc: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1331,
+      "text": "fn c0_delta_tab(cb: usize) -> Vec<K> {"
+    },
+    {
+      "line": 1338,
+      "text": "fn pow2_64_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1343,
+      "text": "fn i6_zero_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1348,
+      "text": "fn i6_32_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1355,
+      "text": "fn i0_delta_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1362,
+      "text": "fn j_bit_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1374,
+      "text": "fn lt4_tab() -> Vec<K> {"
+    },
+    {
+      "line": 1400,
+      "text": "pub fn new(log_t: u32, log_l2: u32, out_len: usize) -> TapeStage {"
+    },
+    {
+      "line": 1410,
+      "text": "fn c_u(&self) -> usize {"
+    },
+    {
+      "line": 1414,
+      "text": "fn c_ui(&self, bits: usize) -> usize {"
+    },
+    {
+      "line": 1417,
+      "text": "fn c_ujq(&self) -> usize {"
+    },
+    {
+      "line": 1420,
+      "text": "fn c_ujqb(&self) -> usize {"
+    },
+    {
+      "line": 1423,
+      "text": "fn c_ujql(&self) -> usize {"
+    },
+    {
+      "line": 1426,
+      "text": "fn c_qc(&self) -> usize {"
+    },
+    {
+      "line": 1433,
+      "text": "pub fn prove_tape("
+    },
+    {
+      "line": 2188,
+      "text": "fn tape_sc_kinds(st: &TapeStage, tape_alloc: usize, tape_code: u32) -> Vec<Vec<Vec<FacKind>>> {"
+    },
+    {
+      "line": 2189,
+      "text": "fn e() -> FacKind {"
+    },
+    {
+      "line": 2404,
+      "text": "fn tape_sc_tabs("
+    },
+    {
+      "line": 2744,
+      "text": "fn tape_sc_num_vars(i: usize, st: &TapeStage, tape_alloc: usize) -> usize {"
+    },
+    {
+      "line": 2766,
+      "text": "pub fn verify_tape("
+    },
+    {
+      "line": 2855,
+      "text": "pub fn q8_public_mle(output: &[u8], log_l2: u32, pt: &[K]) -> K {"
+    },
+    {
+      "line": 2859,
+      "text": "pub fn q8_public_mle256(output: &[u8], log_l2: u32, pt: &[F256]) -> F256 {"
+    },
+    {
+      "line": 2873,
+      "text": "pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {"
+    },
+    {
+      "line": 2885,
+      "text": "pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {"
+    },
+    {
+      "line": 2901,
+      "text": "pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 2913,
+      "text": "pub fn tape_stage_from_bytes(bytes: &[u8]) -> Result<TapeStageProof, String> {"
+    },
+    {
+      "line": 2929,
+      "text": "fn tape_map_opt("
+    },
+    {
+      "line": 2955,
+      "text": "fn tape_round_degree_schedules_pinned() {"
+    },
+    {
+      "line": 2976,
+      "text": "fn fib_setup() -> (mspartan::WitnessBits, usize, Vec<u8>, u32) {"
+    },
+    {
+      "line": 2998,
+      "text": "fn tape_stage_roundtrip_and_tamper() {"
+    },
+    {
+      "line": 3025,
+      "text": "let fp1 = ts.challenge_field(0x9999_0001);"
+    },
+    {
+      "line": 3034,
+      "text": "let fp2 = tv.challenge_field(0x9999_0001);"
+    },
+    {
+      "line": 3068,
+      "text": "fn tape_stage_rejects_short_output() {"
+    },
+    {
+      "line": 3080,
+      "text": "fn carry_residual_identity_exact() {"
+    },
+    {
+      "line": 3111,
+      "text": "fn tape_stage_carried_additions_roundtrip() {"
+    },
+    {
+      "line": 3173,
+      "text": "fn expanded_factor_final_is_source_mle_at_mapped_point() {"
+    },
+    {
+      "line": 3223,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 3230,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 3234,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 3241,
+      "text": "fn materialize(tab: &PubTab, cube: usize) -> Vec<K> {"
+    },
+    {
+      "line": 3286,
+      "text": "fn pubtab_shapes_match_materialized() {"
+    },
+    {
+      "line": 3341,
+      "text": "fn eqm_tables_match_bit_definition() {"
+    },
+    {
+      "line": 3401,
+      "text": "fn tape_stage_long_output_roundtrip() {"
+    },
+    {
+      "line": 3450,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 3457,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 3465,
+      "text": "fn mle_eval_bits_matches_mle_eval_as_k() {"
+    },
+    {
+      "line": 3482,
+      "text": "pub fn fresh_point256(n: usize, ts: &mut Transcript) -> Vec<F256> {"
+    },
+    {
+      "line": 3483,
+      "text": "(0..n).map(|_| ts.challenge_field256(dom::TWIST)).collect()"
+    },
+    {
+      "line": 3486,
+      "text": "pub fn fac_eq256(kind: FacKind, pt: Vec<F256>, pos: Vec<usize>) -> Factor {"
+    },
+    {
+      "line": 3491,
+      "text": "pub fn mle_eval_bits256(table: &msumcheck::BitTab, point: &[F256]) -> F256 {"
+    }
+  ],
+  "crates/mprove/src/shout_stage.rs": [
+    {
+      "line": 7,
+      "text": "pub fn rom_bit_table(rom: &mvm::rom::Rom) -> Vec<u8> {"
+    },
+    {
+      "line": 26,
+      "text": "pub fn shout_witness_bits("
+    },
+    {
+      "line": 53,
+      "text": "pub fn build_ohf(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u8> {"
+    },
+    {
+      "line": 72,
+      "text": "pub fn build_ohf_support(pc_bits: &[u8], a_rom: u32, log_t: u32) -> Vec<u64> {"
+    },
+    {
+      "line": 102,
+      "text": "pub fn new(log_t: u32, a_rom: u32, width_bits: u32) -> Self {"
+    },
+    {
+      "line": 123,
+      "text": "fn pos(&self) -> Vec<usize> {"
+    },
+    {
+      "line": 131,
+      "text": "fn eval(&self, rho: &[F256]) -> F256 {"
+    },
+    {
+      "line": 151,
+      "text": "fn factor(&self) -> Factor {"
+    },
+    {
+      "line": 178,
+      "text": "fn tab256(t: Vec<F256>, pos: Vec<usize>) -> msumcheck::CFactor {"
+    },
+    {
+      "line": 190,
+      "text": "fn new(n: usize, materialize: bool) -> Self {"
+    },
+    {
+      "line": 204,
+      "text": "fn product(&mut self, factors: Vec<Result<Factor, ShoutPublic>>) {"
+    },
+    {
+      "line": 227,
+      "text": "fn verify("
+    },
+    {
+      "line": 257,
+      "text": "fn shout_point(n: usize, ts: &mut Transcript) -> Vec<F256> {"
+    },
+    {
+      "line": 258,
+      "text": "(0..n).map(|_| ts.challenge_field256(dom::SHOUT)).collect()"
+    },
+    {
+      "line": 260,
+      "text": "fn shout_nonzero(ts: &mut Transcript) -> F256 {"
+    },
+    {
+      "line": 262,
+      "text": "let x = ts.challenge_field256(dom::SHOUT);"
+    },
+    {
+      "line": 268,
+      "text": "fn collision_points(la: usize, ts: &mut Transcript) -> (Vec<F256>, Vec<F256>, F256) {"
+    },
+    {
+      "line": 274,
+      "text": "let x = ts.challenge_field256(dom::SHOUT);"
+    },
+    {
+      "line": 286,
+      "text": "fn collision_spec("
+    },
+    {
+      "line": 301,
+      "text": "fn collision_claims("
+    },
+    {
+      "line": 314,
+      "text": "fn lookup_spec("
+    },
+    {
+      "line": 407,
+      "text": "pub fn seg_positions_public(lt: usize, alloc: usize) -> Vec<usize> {"
+    },
+    {
+      "line": 410,
+      "text": "fn geometry(st: &ShoutStage, pa: usize, fa: usize) -> Result<(), String> {"
+    },
+    {
+      "line": 423,
+      "text": "pub fn prove_shout("
+    },
+    {
+      "line": 501,
+      "text": "pub fn verify_shout("
+    },
+    {
+      "line": 549,
+      "text": "pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {"
+    },
+    {
+      "line": 559,
+      "text": "pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {"
+    }
+  ],
+  "crates/mprove/src/state_continuity.rs": [
+    {
+      "line": 29,
+      "text": "pub fn successor_eq_eval(r: &[F256], s: &[F256]) -> Result<F256, String> {"
+    },
+    {
+      "line": 47,
+      "text": "fn shape(log_t: u32, width: u32, initial: u128) -> Result<(usize, usize), String> {"
+    },
+    {
+      "line": 57,
+      "text": "fn fold_word(mut word: u128, column_weights: &[F256]) -> F256 {"
+    },
+    {
+      "line": 67,
+      "text": "fn points(ts: &mut Transcript, log_t: u32, width: u32, initial: u128)"
+    },
+    {
+      "line": 75,
+      "text": "let column: Vec<_> = (0..column_vars).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+    },
+    {
+      "line": 76,
+      "text": "let row: Vec<_> = (0..log_t).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+    },
+    {
+      "line": 81,
+      "text": "fn round_challenge(ts: &mut Transcript, index: usize, coeff: &[F256; 3]) -> F256 {"
+    },
+    {
+      "line": 85,
+      "text": "ts.challenge_field256(dom::TWIST)"
+    },
+    {
+      "line": 88,
+      "text": "fn claims(column: &[F256], input_point: &[F256], output_point: &[F256],"
+    },
+    {
+      "line": 98,
+      "text": "pub fn prove(ts: &mut Transcript, width: u32, initial: u128,"
+    },
+    {
+      "line": 134,
+      "text": "check.verify_sum(&coeff, 2).map_err(|e| e.to_string())?;"
+    },
+    {
+      "line": 150,
+      "text": "pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,"
+    },
+    {
+      "line": 161,
+      "text": "check.verify_sum(coeff, 2).map_err(|e| e.to_string())?;"
+    },
+    {
+      "line": 174,
+      "text": "pub fn to_bytes(&self) -> Vec<u8> {"
+    },
+    {
+      "line": 183,
+      "text": "pub fn from_bytes(bytes: &[u8], log_t: u32) -> Result<Self, String> {"
+    },
+    {
+      "line": 200,
+      "text": "fn rnd(s: &mut u128) -> F256 {"
+    },
+    {
+      "line": 206,
+      "text": "fn eq_bit_point(p: &[F256], i: usize) -> F256 {"
+    },
+    {
+      "line": 211,
+      "text": "fn successor_kernel_matches_independent_cube_sum() {"
+    },
+    {
+      "line": 226,
+      "text": "fn authenticated(words_in:&[u128],words_out:&[u128],cs:&[ComponentClaim], n:usize)->bool {"
+    },
+    {
+      "line": 236,
+      "text": "fn honest_chains_bind_both_components_and_full_field_codec() {"
+    }
+  ],
+  "crates/mspartan/src/virtual.rs": [
+    {
+      "line": 31,
+      "text": "pub fn new(bin: SimdR1cs, fld: SimdR1cs) -> Result<Self, SpartanError> {"
+    },
+    {
+      "line": 42,
+      "text": "pub fn rel(&self, t: Rel) -> &SimdR1cs {"
+    },
+    {
+      "line": 49,
+      "text": "pub fn log_q(&self) -> usize {"
+    },
+    {
+      "line": 53,
+      "text": "pub fn log_m(&self) -> usize {"
+    },
+    {
+      "line": 58,
+      "text": "pub fn sat(&self, w_rows: &[Vec<K>], x_rows: &[Vec<K>]) -> bool {"
+    },
+    {
+      "line": 90,
+      "text": "fn round_polynomial(&mut self) -> Vec<F256> {"
+    },
+    {
+      "line": 101,
+      "text": "fn round_polynomial_pair(&mut self, other: &mut Eng<'a>) -> (Vec<F256>, Vec<F256>) {"
+    },
+    {
+      "line": 108,
+      "text": "fn bind(&mut self, c: F256) {"
+    },
+    {
+      "line": 114,
+      "text": "fn finish(&self) -> [F256; 3] {"
+    },
+    {
+      "line": 124,
+      "text": "fn absorb_outer_pair<S: ChallengeSource>("
+    },
+    {
+      "line": 144,
+      "text": "fn absorb_outer_terminal<S: ChallengeSource>("
+    },
+    {
+      "line": 161,
+      "text": "fn absorb_inner_terminal<S: ChallengeSource>("
+    },
+    {
+      "line": 199,
+      "text": "pub fn virtual_spartan_prove<S: ChallengeSource>("
+    },
+    {
+      "line": 235,
+      "text": ".map(|_| ts.challenge_field256(dom::VS_TAU_BIN))"
+    },
+    {
+      "line": 238,
+      "text": ".map(|_| ts.challenge_field256(dom::VS_TAU_FLD))"
+    },
+    {
+      "line": 295,
+      "text": "let r = ts.challenge_field256(dom::VS_RINST);"
+    },
+    {
+      "line": 301,
+      "text": "let rb = ts.challenge_field256(dom::VS_RROW_BIN);"
+    },
+    {
+      "line": 302,
+      "text": "let rf = ts.challenge_field256(dom::VS_RROW_FLD);"
+    },
+    {
+      "line": 319,
+      "text": "alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);"
+    },
+    {
+      "line": 416,
+      "text": "let r = ts.challenge_field256(dom::VS_INNER);"
+    },
+    {
+      "line": 474,
+      "text": "pub fn virtual_spartan_verify<S: ChallengeSource>("
+    },
+    {
+      "line": 503,
+      "text": ".map(|_| ts.challenge_field256(dom::VS_TAU_BIN))"
+    },
+    {
+      "line": 506,
+      "text": ".map(|_| ts.challenge_field256(dom::VS_TAU_FLD))"
+    },
+    {
+      "line": 516,
+      "text": "sv[0].verify_sum(&proof.outer[0][i], 3)?;"
+    },
+    {
+      "line": 517,
+      "text": "sv[1].verify_sum(&proof.outer[1][i], 3)?;"
+    },
+    {
+      "line": 520,
+      "text": "let r = ts.challenge_field256(dom::VS_RINST);"
+    },
+    {
+      "line": 525,
+      "text": "let rb = ts.challenge_field256(dom::VS_RROW_BIN);"
+    },
+    {
+      "line": 526,
+      "text": "let rf = ts.challenge_field256(dom::VS_RROW_FLD);"
+    },
+    {
+      "line": 548,
+      "text": "alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);"
+    },
+    {
+      "line": 560,
+      "text": "sv2.round_with(&mut ScBridge { inner: ts }, dom::VS_INNER, p, 2)?;"
+    },
+    {
+      "line": 636,
+      "text": "fn rand_k(rng: &mut XorShift) -> F {"
+    },
+    {
+      "line": 641,
+      "text": "fn beta(i: u32) -> F {"
+    },
+    {
+      "line": 650,
+      "text": "pub(super) fn dual_system("
+    },
+    {
+      "line": 763,
+      "text": "fn pack_bits_le(bits: &[bool]) -> F {"
+    },
+    {
+      "line": 774,
+      "text": "fn dual_relations_sat_and_roundtrip() {"
+    },
+    {
+      "line": 783,
+      "text": "fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 787,
+      "text": "fn challenge_field(&mut self, dom: u32) -> F {"
+    },
+    {
+      "line": 788,
+      "text": "self.inner.challenge_field(dom)"
+    },
+    {
+      "line": 791,
+      "text": "fn challenge_field256(&mut self, dom: u32) -> F256 {"
+    },
+    {
+      "line": 792,
+      "text": "let k = self.inner.challenge_field256(dom);"
+    },
+    {
+      "line": 858,
+      "text": "fn virtual_tamper() {"
+    },
+    {
+      "line": 915,
+      "text": "fn virtual_rejects_unsat() {"
+    },
+    {
+      "line": 928,
+      "text": "fn layout_log_cols_check() {"
+    },
+    {
+      "line": 971,
+      "text": "fn random_virtual_tampering_always_rejects() {"
+    },
+    {
+      "line": 1025,
+      "text": "fn segment_identity_random_points() {"
+    }
+  ],
+  "crates/msumcheck/src/lib.rs": [
+    {
+      "line": 27,
+      "text": "/// Fiat-Shamir challenge source. `challenge_field256` is the D6-canonical"
+    },
+    {
+      "line": 33,
+      "text": "fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]);"
+    },
+    {
+      "line": 34,
+      "text": "fn challenge_field(&mut self, dom: u32) -> K;"
+    },
+    {
+      "line": 35,
+      "text": "fn challenge_field256(&mut self, dom: u32) -> F256;"
+    },
+    {
+      "line": 39,
+      "text": "/// MAGNETAR-CHAL digest (lo = legacy K), so `challenge_field256(dom).lo =="
+    },
+    {
+      "line": 40,
+      "text": "/// challenge_field(dom)` per draw."
+    },
+    {
+      "line": 42,
+      "text": "fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 46,
+      "text": "fn challenge_field(&mut self, dom: u32) -> K {"
+    },
+    {
+      "line": 47,
+      "text": "mhash::Transcript::challenge_field(self, dom)"
+    },
+    {
+      "line": 50,
+      "text": "fn challenge_field256(&mut self, dom: u32) -> F256 {"
+    },
+    {
+      "line": 51,
+      "text": "mhash::Transcript::challenge_field256(self, dom)"
+    },
+    {
+      "line": 59,
+      "text": "pub fn absorb_frame<S: ChallengeSource + ?Sized>("
+    },
+    {
+      "line": 86,
+      "text": "pub fn absorb_round<S: ChallengeSource + ?Sized>("
+    },
+    {
+      "line": 113,
+      "text": "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {"
+    },
+    {
+      "line": 132,
+      "text": "pub const MAX_PRODUCT_FACTORS: usize = 40;"
+    },
+    {
+      "line": 142,
+      "text": "fn validate_shape<T>(products: &[Vec<Vec<T>>]) -> Result<(), SumcheckError> {"
+    },
+    {
+      "line": 168,
+      "text": "fn embed_products(products: Vec<Vec<Vec<K>>>) -> Vec<Vec<Vec<F256>>> {"
+    },
+    {
+      "line": 184,
+      "text": "pub fn new(products: Vec<Vec<Vec<K>>>) -> Self {"
+    },
+    {
+      "line": 193,
+      "text": "pub fn try_new(products: Vec<Vec<Vec<K>>>) -> Result<Self, SumcheckError> {"
+    },
+    {
+      "line": 203,
+      "text": "pub fn new256(products: Vec<Vec<Vec<F256>>>) -> Self {"
+    },
+    {
+      "line": 211,
+      "text": "pub fn try_new256(products: Vec<Vec<Vec<F256>>>) -> Result<Self, SumcheckError> {"
+    },
+    {
+      "line": 221,
+      "text": "pub fn with_threads(mut self, threads: usize) -> Self {"
+    },
+    {
+      "line": 226,
+      "text": "fn cur_len(&self) -> usize {"
+    },
+    {
+      "line": 235,
+      "text": "pub fn total(&self) -> F256 {"
+    },
+    {
+      "line": 250,
+      "text": "pub fn num_rounds(&self) -> usize {"
+    },
+    {
+      "line": 254,
+      "text": "pub fn max_degree(&self) -> usize {"
+    },
+    {
+      "line": 264,
+      "text": "pub fn round_polynomial(&mut self) -> Vec<F256> {"
+    },
+    {
+      "line": 306,
+      "text": "pub fn bind(&mut self, r: F256) {"
+    },
+    {
+      "line": 331,
+      "text": "pub fn finish(self) -> Vec<Vec<F256>> {"
+    },
+    {
+      "line": 340,
+      "text": "fn bind_vec(t: &mut Vec<F256>, r: F256) {"
+    },
+    {
+      "line": 355,
+      "text": "fn accumulate_round_contribs(products: &[Vec<Vec<F256>>], i: usize, tt: &[F256], acc: &mut [F256]) {"
+    },
+    {
+      "line": 403,
+      "text": "pub fn vandermonde_pub(evals: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 407,
+      "text": "fn vandermonde_solve(evals: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 450,
+      "text": "pub fn new(claimed_sum: F256, num_rounds: usize) -> Self {"
+    },
+    {
+      "line": 469,
+      "text": "pub fn round("
+    },
+    {
+      "line": 476,
+      "text": "self.round_with(ts, dom, round_poly, max_deg)"
+    },
+    {
+      "line": 482,
+      "text": "pub fn round_with<S: ChallengeSource>("
+    },
+    {
+      "line": 489,
+      "text": "self.verify_sum(round_poly, max_deg)?;"
+    },
+    {
+      "line": 498,
+      "text": "let r = ts.challenge_field256(dom);"
+    },
+    {
+      "line": 509,
+      "text": "pub fn verify_sum(&self, round_poly: &[F256], max_deg: usize) -> Result<(), SumcheckError> {"
+    },
+    {
+      "line": 526,
+      "text": "pub fn fold(&mut self, round_poly: &[F256], r: F256) {"
+    },
+    {
+      "line": 540,
+      "text": "pub fn running_claim(&self) -> F256 {"
+    },
+    {
+      "line": 547,
+      "text": "pub fn final_check(&self, rebuilt_final: F256) -> Result<(), SumcheckError> {"
+    },
+    {
+      "line": 563,
+      "text": "pub fn engine_threads() -> usize {"
+    },
+    {
+      "line": 572,
+      "text": "pub fn prove("
+    },
+    {
+      "line": 584,
+      "text": "let r = ts.challenge_field256(dom);"
+    },
+    {
+      "line": 593,
+      "text": "pub fn verify("
+    },
+    {
+      "line": 616,
+      "text": "pub fn verify_sched("
+    },
+    {
+      "line": 684,
+      "text": "pub fn new_k(az: Vec<K>, bz: Vec<K>, cz: Vec<K>, tau: Vec<F256>) -> Self {"
+    },
+    {
+      "line": 701,
+      "text": "pub fn with_threads(mut self, threads: usize) -> Self {"
+    },
+    {
+      "line": 706,
+      "text": "pub fn num_rounds(&self) -> usize {"
+    },
+    {
+      "line": 712,
+      "text": "pub fn eq_scalar(&self) -> F256 {"
+    },
+    {
+      "line": 720,
+      "text": "pub fn round_polynomial(&mut self) -> Vec<F256> {"
+    },
+    {
+      "line": 736,
+      "text": "fn factor_a(&self, i: usize) -> F256 {"
+    },
+    {
+      "line": 745,
+      "text": "fn factor_b(&self, i: usize) -> F256 {"
+    },
+    {
+      "line": 754,
+      "text": "fn factor_c(&self, i: usize) -> F256 {"
+    },
+    {
+      "line": 765,
+      "text": "pub fn bind(&mut self, c: F256) {"
+    },
+    {
+      "line": 852,
+      "text": "pub fn finish(self) -> [F256; 3] {"
+    },
+    {
+      "line": 861,
+      "text": "fn eval_pass(&mut self, half: usize) -> [F256; 4] {"
+    },
+    {
+      "line": 1011,
+      "text": "fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {"
+    },
+    {
+      "line": 1016,
+      "text": "fn challenge_field(&mut self, _dom: u32) -> K {"
+    },
+    {
+      "line": 1023,
+      "text": "fn challenge_field256(&mut self, _dom: u32) -> F256 {"
+    },
+    {
+      "line": 1024,
+      "text": "let lo = self.challenge_field(_dom);"
+    },
+    {
+      "line": 1025,
+      "text": "let hi = self.challenge_field(_dom);"
+    },
+    {
+      "line": 1030,
+      "text": "fn rng(mut s: u128) -> impl FnMut() -> u128 {"
+    },
+    {
+      "line": 1039,
+      "text": "fn rand_table(len: usize, next: &mut impl FnMut() -> u128) -> Vec<K> {"
+    },
+    {
+      "line": 1043,
+      "text": "fn rand_f256(next: &mut impl FnMut() -> u128) -> F256 {"
+    },
+    {
+      "line": 1055,
+      "text": "fn r1cs_eq_check_matches_generic() {"
+    },
+    {
+      "line": 1098,
+      "text": "fn brute_total(products: &[Vec<Vec<K>>]) -> F256 {"
+    },
+    {
+      "line": 1115,
+      "text": "fn rebuilt_final(finals: &[Vec<F256>]) -> F256 {"
+    },
+    {
+      "line": 1132,
+      "text": "fn round_trip_random_products() {"
+    },
+    {
+      "line": 1187,
+      "text": "fn round_trip_native_f256_products() {"
+    },
+    {
+      "line": 1215,
+      "text": "b.bind(ts.challenge_field256(DOM));"
+    },
+    {
+      "line": 1248,
+      "text": "fn tamper_detection_exhaustive() {"
+    },
+    {
+      "line": 1319,
+      "text": "fn degree_five_product() {"
+    },
+    {
+      "line": 1344,
+      "text": "fn eq_weighted_form_matches_brute_force() {"
+    },
+    {
+      "line": 1381,
+      "text": "fn bind_layout_sanity() {"
+    },
+    {
+      "line": 1434,
+      "text": "fn multithreaded_prove_bit_identical() {"
+    },
+    {
+      "line": 1450,
+      "text": "let r = ts.challenge_field256(DOM);"
+    },
+    {
+      "line": 1455,
+      "text": "fn ser(v: &[Vec<F256>]) -> Vec<Vec<u8>> {"
+    },
+    {
+      "line": 1475,
+      "text": "fn bad_shape_rejected() {"
+    },
+    {
+      "line": 1518,
+      "text": "fn vandermonde_recovers_known_polynomials() {"
+    },
+    {
+      "line": 1541,
+      "text": "fn zero_rounds_instance() {"
+    },
+    {
+      "line": 1555,
+      "text": "fn verify_sum_fold_matches_round_with() {"
+    },
+    {
+      "line": 1568,
+      "text": "direct.round_with(&mut ts_a, DOM, rp, 2).unwrap();"
+    },
+    {
+      "line": 1578,
+      "text": "lock.verify_sum(rp, 2).unwrap();"
+    },
+    {
+      "line": 1579,
+      "text": "let r = ts_b.challenge_field256(DOM);"
+    },
+    {
+      "line": 1591,
+      "text": "v.verify_sum(&short, 2).unwrap_err(),"
+    },
+    {
+      "line": 1597,
+      "text": "v.verify_sum(&long, 2).unwrap_err(),"
+    },
+    {
+      "line": 1604,
+      "text": "v.verify_sum(&bad, 2).unwrap_err(),"
+    }
+  ],
+  "crates/mpcs/src/params.rs": [
+    {
+      "line": 133,
+      "text": "pub const QUERIES: usize = 149;"
+    },
+    {
+      "line": 137,
+      "text": "pub const MIN_QUERIES: usize = 145;"
+    },
+    {
+      "line": 145,
+      "text": "pub const MAX_PARTIAL_LEVELS: usize = 10;"
+    },
+    {
+      "line": 160,
+      "text": "pub const MAX_LOG_LEN: u32 = 36;"
+    },
+    {
+      "line": 163,
+      "text": "pub const LOG_INV_RATE: u32 = 3;"
+    },
+    {
+      "line": 172,
+      "text": "pub fn provable_bits(queries: usize, log_inv_rate: u32) -> f64 {"
+    },
+    {
+      "line": 181,
+      "text": "pub fn rs_proximity_units(levels: usize, queries: usize, log_inv_rate: u32) -> f64 {"
+    },
+    {
+      "line": 194,
+      "text": "pub fn partial_levels(p: &LigeritoParams) -> usize {"
+    },
+    {
+      "line": 209,
+      "text": "pub fn r(&self) -> usize {"
+    },
+    {
+      "line": 220,
+      "text": "pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {"
+    },
+    {
+      "line": 243,
+      "text": "fn admissible_schedules(n: u32) -> Vec<Vec<(u32, u32)>> {"
+    },
+    {
+      "line": 273,
+      "text": "fn extend_schedule(sched: &mut Vec<(u32, u32)>, out: &mut Vec<Vec<(u32, u32)>>) {"
+    },
+    {
+      "line": 290,
+      "text": "pub fn params_for_log_len(n: u32) -> LigeritoParams {"
+    },
+    {
+      "line": 330,
+      "text": "pub fn params_for_log_len_lagrange(n: u32) -> LigeritoParams {"
+    },
+    {
+      "line": 346,
+      "text": "fn provable_bits_matches_exact_integer_comparison() {"
+    },
+    {
+      "line": 409,
+      "text": "fn per_level_minimums_by_rate() {"
+    },
+    {
+      "line": 418,
+      "text": "fn ceil_div(_x: f64, per: f64) -> usize {"
+    },
+    {
+      "line": 428,
+      "text": "fn queries_meet_derived_minimum() {"
+    },
+    {
+      "line": 468,
+      "text": "fn schedule_constraints_hold_for_8_to_36() {"
+    },
+    {
+      "line": 534,
+      "text": "fn authenticated_terminal_schedules_keep_query_envelope() {"
+    },
+    {
+      "line": 568,
+      "text": "fn row15_union_at_extended_corner() {"
+    },
+    {
+      "line": 603,
+      "text": "fn proven_window_at_deployed_s() {"
+    },
+    {
+      "line": 635,
+      "text": "fn envelope_rejects_beyond_max_log_len() {"
+    },
+    {
+      "line": 642,
+      "text": "fn chosen_schedule_minimizes_modeled_bytes() {"
+    },
+    {
+      "line": 667,
+      "text": "fn authenticated_terminal_size_table() {"
+    },
+    {
+      "line": 706,
+      "text": "fn growth_12_to_14_under_1_5x() {"
+    },
+    {
+      "line": 717,
+      "text": "fn worst_size_is_single_level() {"
+    }
+  ],
+  "crates/mpcs/src/mosaic.rs": [
+    {
+      "line": 33,
+      "text": "//! (challenge_field256); then per round: absorb the 3 round coefficients (one"
+    },
+    {
+      "line": 62,
+      "text": "pub fn new(components: &[usize]) -> Result<Self, String> {"
+    },
+    {
+      "line": 86,
+      "text": "pub fn with_log_len(components: &[usize], l: usize) -> Result<Self, String> {"
+    },
+    {
+      "line": 183,
+      "text": "pub fn l(&self) -> usize {"
+    },
+    {
+      "line": 187,
+      "text": "pub fn n_components(&self) -> usize {"
+    },
+    {
+      "line": 191,
+      "text": "pub fn log_len(&self, i: usize) -> usize {"
+    },
+    {
+      "line": 195,
+      "text": "pub fn suffix(&self, i: usize) -> u64 {"
+    },
+    {
+      "line": 199,
+      "text": "pub fn suffix_len(&self, i: usize) -> usize {"
+    },
+    {
+      "line": 204,
+      "text": "pub fn block_start(&self, i: usize) -> usize {"
+    },
+    {
+      "line": 216,
+      "text": "pub fn suffix_subcubes_overlap(s_a: u64, len_a: usize, s_b: u64, len_b: usize) -> bool {"
+    },
+    {
+      "line": 226,
+      "text": "pub fn build_g(layout: &MosaicLayout, components: &[&[u8]]) -> Vec<u8> {"
+    },
+    {
+      "line": 241,
+      "text": "pub fn lift_claim(layout: &MosaicLayout, i: usize, r_i: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 266,
+      "text": "fn h_table("
+    },
+    {
+      "line": 333,
+      "text": "fn fill_h_block("
+    },
+    {
+      "line": 358,
+      "text": "fn validate_claims("
+    },
+    {
+      "line": 414,
+      "text": "fn new(point: &[F256]) -> EqFac {"
+    },
+    {
+      "line": 432,
+      "text": "fn at(&self, j: usize) -> F256 {"
+    },
+    {
+      "line": 444,
+      "text": "fn bind2_bits(g0: u8, g1: u8, r: &F256) -> F256 {"
+    },
+    {
+      "line": 455,
+      "text": "fn bit_f256(b: u64) -> F256 {"
+    },
+    {
+      "line": 470,
+      "text": "fn blockwise_batch("
+    },
+    {
+      "line": 1267,
+      "text": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 1419,
+      "text": "pub fn prove_batch("
+    },
+    {
+      "line": 1430,
+      "text": "pub fn prove_batch_packed("
+    },
+    {
+      "line": 1442,
+      "text": "pub const DEFAULT_TAB_CAP_LOG: usize = 25;"
+    },
+    {
+      "line": 1446,
+      "text": "pub fn prove_batch_with_cap("
+    },
+    {
+      "line": 1458,
+      "text": "pub fn prove_batch_with_cap_packed("
+    },
+    {
+      "line": 1470,
+      "text": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1525,
+      "text": "pub fn verify_batch("
+    },
+    {
+      "line": 1543,
+      "text": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1584,
+      "text": "let rho = transcript.challenge_field256(dom::MOSAIC);"
+    },
+    {
+      "line": 1629,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 1636,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 1645,
+      "text": "fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {"
+    },
+    {
+      "line": 1649,
+      "text": "fn absorb_statement(t: &mut Transcript, claims: &[(usize, Vec<F256>, F256)]) {"
+    },
+    {
+      "line": 1663,
+      "text": "fn blockwise_matches_materialized() {"
+    },
+    {
+      "line": 1724,
+      "text": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1757,
+      "text": "fn blockwise_capped_tabs_match_eager() {"
+    },
+    {
+      "line": 1818,
+      "text": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "line": 1840,
+      "text": "fn blockwise_big_factorized_match_eager() {"
+    },
+    {
+      "line": 1893,
+      "text": "fn eqfac_matches_eq_table() {"
+    },
+    {
+      "line": 1936,
+      "text": "fn overlap_predicate_matches_block_intersection() {"
+    },
+    {
+      "line": 1966,
+      "text": "fn layout_disjoint_canonical() {"
+    },
+    {
+      "line": 2019,
+      "text": "fn first_free_matches_brute_force() {"
+    },
+    {
+      "line": 2106,
+      "text": "fn build_g_matches_registry() {"
+    },
+    {
+      "line": 2136,
+      "text": "fn lift_exactness() {"
+    },
+    {
+      "line": 2171,
+      "text": "fn batch_roundtrip_and_tamper() {"
+    },
+    {
+      "line": 2285,
+      "text": "fn batch_and_ringswitch_deterministic_across_threads() {"
+    },
+    {
+      "line": 2335,
+      "text": "fn end_to_end_mosaic_then_ringswitch() {"
+    }
+  ],
+  "crates/mpcs/src/ringswitch.rs": [
+    {
+      "line": 74,
+      "text": "pub const PACK_VARS: usize = 7;"
+    },
+    {
+      "line": 76,
+      "text": "pub const PACK_SIZE: usize = 1 << PACK_VARS; // 128"
+    },
+    {
+      "line": 78,
+      "text": "pub const F256_PACK_VARS: usize = 8;"
+    },
+    {
+      "line": 80,
+      "text": "pub const F256_PACK_SIZE: usize = 1 << F256_PACK_VARS; // 256"
+    },
+    {
+      "line": 85,
+      "text": "pub(crate) fn absorb_f256s(tr: &mut Transcript, dom_tag: u32, vs: &[F256]) {"
+    },
+    {
+      "line": 99,
+      "text": "pub fn pack_bits(bits: &[u8]) -> Vec<K> {"
+    },
+    {
+      "line": 126,
+      "text": "pub fn unpack_bits(packed: &[K]) -> Vec<u8> {"
+    },
+    {
+      "line": 139,
+      "text": "pub fn pack_bits256(bits: &[u8]) -> Vec<F256> {"
+    },
+    {
+      "line": 172,
+      "text": "pub fn unpack_bits256(packed: &[F256]) -> Vec<u8> {"
+    },
+    {
+      "line": 187,
+      "text": "pub fn pair_view(packed: &[K]) -> Vec<F256> {"
+    },
+    {
+      "line": 200,
+      "text": "pub fn pair_split(table: &[F256]) -> Vec<K> {"
+    },
+    {
+      "line": 211,
+      "text": "pub(crate) fn lift_bits256(bits: &[u8]) -> Vec<F256> {"
+    },
+    {
+      "line": 226,
+      "text": "pub(crate) fn bind_var_buf256(table: &[F256], j: usize, r: F256) -> Vec<F256> {"
+    },
+    {
+      "line": 251,
+      "text": "pub(crate) fn round_poly2(a: &[F256], b: &[F256]) -> [F256; 3] {"
+    },
+    {
+      "line": 281,
+      "text": "pub(crate) fn poly2_eval(c: &[F256; 3], x: F256) -> F256 {"
+    },
+    {
+      "line": 287,
+      "text": "pub(crate) fn mle_bind_into(src: &[F256], dst: &mut [F256], r: F256) {"
+    },
+    {
+      "line": 304,
+      "text": "pub(crate) fn mle_bind_into_spare(src: &[F256], dst: &mut Vec<F256>, r: F256) {"
+    },
+    {
+      "line": 347,
+      "text": "pub(crate) fn sumcheck2_prove("
+    },
+    {
+      "line": 364,
+      "text": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 381,
+      "text": "pub(crate) fn round_poly2_bit0(bits: &[u8], b: &[F256]) -> [F256; 3] {"
+    },
+    {
+      "line": 423,
+      "text": "pub(crate) fn bind_bits0(bits: &[u8], r: F256) -> Vec<F256> {"
+    },
+    {
+      "line": 450,
+      "text": "pub(crate) fn sumcheck2_prove_bits_a("
+    },
+    {
+      "line": 463,
+      "text": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 477,
+      "text": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 518,
+      "text": "pub fn to_bytes(&self) -> Vec<u8> {"
+    },
+    {
+      "line": 533,
+      "text": "pub fn from_bytes(bytes: &[u8]) -> Option<Self> {"
+    },
+    {
+      "line": 573,
+      "text": "pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: F256) -> Vec<F256> {"
+    },
+    {
+      "line": 602,
+      "text": "fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 608,
+      "text": "fn s_vector_packed(g: &[K], r: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 681,
+      "text": "fn g_table(alpha: &[F256], r_high: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 705,
+      "text": "fn g_lut(alpha: &[F256]) -> [[F256; 256]; 32] {"
+    },
+    {
+      "line": 719,
+      "text": "fn eq_fac(r_high: &[F256]) -> (Vec<F256>, Vec<F256>, usize) {"
+    },
+    {
+      "line": 741,
+      "text": "fn rs_stream_rounds() -> usize {"
+    },
+    {
+      "line": 762,
+      "text": "pub fn set_rs_stream_rounds(n: usize) {"
+    },
+    {
+      "line": 781,
+      "text": "fn sumcheck2_ringswitch("
+    },
+    {
+      "line": 894,
+      "text": "let ch = t.challenge_field256(dom_tag);"
+    },
+    {
+      "line": 983,
+      "text": "fn zero() -> Self {"
+    },
+    {
+      "line": 995,
+      "text": "pub fn transpose_bits256_ref(m: &BitMatrix256) -> BitMatrix256 {"
+    },
+    {
+      "line": 1018,
+      "text": "fn transpose_block64(w: &mut [[u64; 4]; 256], base: usize, lane: usize) {"
+    },
+    {
+      "line": 1045,
+      "text": "pub fn transpose_bits256(m: &BitMatrix256) -> BitMatrix256 {"
+    },
+    {
+      "line": 1078,
+      "text": "fn rowscale_bits256(m: &BitMatrix256, s: F256) -> BitMatrix256 {"
+    },
+    {
+      "line": 1093,
+      "text": "fn colscale_bits256(m: &BitMatrix256, s: F256) -> BitMatrix256 {"
+    },
+    {
+      "line": 1103,
+      "text": "pub fn a_rows_transposition(rho: &[F256], r_high: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 1125,
+      "text": "pub fn a_rows_naive(rho: &[F256], r_high: &[F256]) -> Vec<F256> {"
+    },
+    {
+      "line": 1163,
+      "text": "pub fn pair_fold_claim(rho: &[F256], vstar: F256) -> (Vec<F256>, F256) {"
+    },
+    {
+      "line": 1190,
+      "text": "pub fn pbit(g: &[K], i: usize) -> u8 {"
+    },
+    {
+      "line": 1198,
+      "text": "pub fn prove_ringswitch("
+    },
+    {
+      "line": 1210,
+      "text": "pub fn prove_ringswitch_packed("
+    },
+    {
+      "line": 1242,
+      "text": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1268,
+      "text": "pub fn prove_ringswitch_with_eval("
+    },
+    {
+      "line": 1282,
+      "text": "pub fn prove_ringswitch_with_eval_packed("
+    },
+    {
+      "line": 1298,
+      "text": "pub fn check_ringswitch("
+    },
+    {
+      "line": 1335,
+      "text": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1370,
+      "text": "let ri = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 1401,
+      "text": "fn fast_transpose_matches_reference() {"
+    },
+    {
+      "line": 1444,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 1451,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 1460,
+      "text": "fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {"
+    },
+    {
+      "line": 1464,
+      "text": "fn bits_as_k(bits: &[u8]) -> Vec<K> {"
+    },
+    {
+      "line": 1477,
+      "text": "fn rs_debug_round0() {"
+    },
+    {
+      "line": 1551,
+      "text": "fn ringswitch_streamed_matches_materialized() {"
+    },
+    {
+      "line": 1593,
+      "text": "fn ringswitch_completeness() {"
+    },
+    {
+      "line": 1624,
+      "text": "fn transposition_matches_naive() {"
+    },
+    {
+      "line": 1641,
+      "text": "fn s_u_identity() {"
+    },
+    {
+      "line": 1691,
+      "text": "fn tamper_every_byte_rejected() {"
+    },
+    {
+      "line": 1734,
+      "text": "fn packing_roundtrip_and_convention() {"
+    },
+    {
+      "line": 1779,
+      "text": "fn proofs_are_deterministic() {"
+    },
+    {
+      "line": 1798,
+      "text": "fn pair_selection_identity() {"
+    }
+  ],
+  "crates/mpcs/src/evalarg.rs": [
+    {
+      "line": 50,
+      "text": "fn matrix_cols(params: &LigeritoParams, level: usize) -> usize {"
+    },
+    {
+      "line": 61,
+      "text": "fn query_count(params: &LigeritoParams, level: usize) -> usize {"
+    },
+    {
+      "line": 67,
+      "text": "fn codeword_rows(params: &LigeritoParams, level: usize) -> usize {"
+    },
+    {
+      "line": 72,
+      "text": "fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {"
+    },
+    {
+      "line": 90,
+      "text": "fn round_poly(vt: &[F256], gt: &[F256]) -> [F256; 3] {"
+    },
+    {
+      "line": 113,
+      "text": "fn round_eval(s: &[F256; 3], c: F256) -> F256 {"
+    },
+    {
+      "line": 128,
+      "text": "fn enforced_from_rows(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {"
+    },
+    {
+      "line": 147,
+      "text": "fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {"
+    },
+    {
+      "line": 178,
+      "text": "fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256, basis: PcsBasis) {"
+    },
+    {
+      "line": 241,
+      "text": "pub fn new(params: LigeritoParams, t: Vec<K>) -> Self {"
+    },
+    {
+      "line": 255,
+      "text": "pub fn with_matrix(params: LigeritoParams, t: Vec<K>, matrix: EncodedMatrix) -> Self {"
+    },
+    {
+      "line": 261,
+      "text": "pub fn params(&self) -> &LigeritoParams {"
+    },
+    {
+      "line": 266,
+      "text": "pub fn table(&self) -> &[K] {"
+    },
+    {
+      "line": 270,
+      "text": "pub fn open(&mut self, tr: &mut Transcript, r: &[F256], v: F256) -> LigeritoProof {"
+    },
+    {
+      "line": 374,
+      "text": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 375,
+      "text": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 407,
+      "text": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 450,
+      "text": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 451,
+      "text": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 484,
+      "text": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 511,
+      "text": "pub fn split_table(v: &[F256]) -> Vec<K> {"
+    },
+    {
+      "line": 522,
+      "text": "pub fn verify("
+    },
+    {
+      "line": 577,
+      "text": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 578,
+      "text": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 618,
+      "text": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 655,
+      "text": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 656,
+      "text": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 686,
+      "text": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 710,
+      "text": "pub(crate) fn batch_invert(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 791,
+      "text": "fn fold_slice(t: &mut [F256], point: &[F256]) -> F256 {"
+    },
+    {
+      "line": 816,
+      "text": "fn lag_rational_eq_fold(g_poly: &[K], n_lo: &[K], n_hi: &[K], k: usize, c: &[F256]) -> F256 {"
+    },
+    {
+      "line": 987,
+      "text": "pub(crate) fn invert_slice(vals: &mut [K], scratch: &mut [K]) {"
+    },
+    {
+      "line": 1096,
+      "text": "fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {"
+    },
+    {
+      "line": 1126,
+      "text": "fn lag_level_sum(lvl: &LagLevel, c: &[F256]) -> F256 {"
+    },
+    {
+      "line": 1138,
+      "text": "fn lag_level_sum_lagrange(lvl: &LagLevel, c: &[F256]) -> F256 {"
+    },
+    {
+      "line": 1346,
+      "text": "fn rows_to_bytes(row: &[K]) -> Vec<u8> {"
+    },
+    {
+      "line": 1354,
+      "text": "fn sample_queries_capped(tr: &mut Transcript, n: usize, s: usize) -> Option<Vec<usize>> {"
+    },
+    {
+      "line": 1366,
+      "text": "fn wide_queries_are_distinct_sorted_full_width_and_replayable() {"
+    },
+    {
+      "line": 1378,
+      "text": "assert_eq!(prover.challenge_field256(dom::PCS), verifier.challenge_field256(dom::PCS));"
+    },
+    {
+      "line": 1384,
+      "text": "fn existing_small_query_stream_and_following_challenges_are_unchanged() {"
+    },
+    {
+      "line": 1392,
+      "text": "assert_eq!(old.challenge_field256(dom::PCS), current.challenge_field256(dom::PCS));"
+    },
+    {
+      "line": 1397,
+      "text": "fn malformed_proof_at_every_advertised_shape_returns_false_without_abort() {"
+    },
+    {
+      "line": 1420,
+      "text": "pub fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {"
+    },
+    {
+      "line": 1455,
+      "text": "pub fn from_bytes(bytes: &[u8], params: &LigeritoParams) -> Option<Self> {"
+    },
+    {
+      "line": 1545,
+      "text": "fn batch_invert_exact_on_both_branches() {"
+    },
+    {
+      "line": 1558,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 1565,
+      "text": "pub(crate) fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 1569,
+      "text": "pub(crate) fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 1576,
+      "text": "fn dims_for(n: u32) -> Vec<(u32, u32)> {"
+    },
+    {
+      "line": 1588,
+      "text": "fn stmt_transcript(cm: &[u8; 32], r: &[F256], v: F256) -> Transcript {"
+    },
+    {
+      "line": 1600,
+      "text": "fn run_instance(seed: u64, dims: Vec<(u32, u32)>, queries: usize) -> bool {"
+    },
+    {
+      "line": 1616,
+      "text": "fn roundtrip_all_sizes() {"
+    },
+    {
+      "line": 1630,
+      "text": "fn streaming_open_proof_bytes_identical() {"
+    },
+    {
+      "line": 1701,
+      "text": "fn g_closed_form_matches_materialized() {"
+    },
+    {
+      "line": 1796,
+      "text": "fn invert_slice_chunked_exact() {"
+    },
+    {
+      "line": 1828,
+      "text": "fn lag_tensor_identity_holds_for_rank1_rows() {"
+    },
+    {
+      "line": 1876,
+      "text": "fn lag_obstruction_our_rows_are_not_rank1() {"
+    },
+    {
+      "line": 1916,
+      "text": "fn lag_fused_matches_naive() {"
+    },
+    {
+      "line": 1987,
+      "text": "fn lag_fused_matches_materialized() {"
+    },
+    {
+      "line": 2069,
+      "text": "fn roundtrip_single_level_and_edge_dims() {"
+    },
+    {
+      "line": 2078,
+      "text": "fn honest_accepted_100_instances() {"
+    },
+    {
+      "line": 2101,
+      "text": "fn roundtrip_k_image_points() {"
+    },
+    {
+      "line": 2118,
+      "text": "fn identity_level0_row_fold_and_sum() {"
+    },
+    {
+      "line": 2183,
+      "text": "fn identity_paired_row_fold_levels_ge_1() {"
+    },
+    {
+      "line": 2233,
+      "text": "fn wrong_v_and_wrong_r_rejected() {"
+    },
+    {
+      "line": 2262,
+      "text": "fn determinism_across_runs_and_threads() {"
+    },
+    {
+      "line": 2306,
+      "text": "fn p1_last(bytes: &[u8], params: &LigeritoParams) -> LigeritoProof {"
+    },
+    {
+      "line": 2311,
+      "text": "fn flip_any_byte_rejected() {"
+    },
+    {
+      "line": 2347,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2354,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2358,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2365,
+      "text": "fn stmt(cm: &[u8; 32], r: &[F256], v: F256) -> Transcript {"
+    },
+    {
+      "line": 2378,
+      "text": "fn prover_reuse_two_statements() {"
+    },
+    {
+      "line": 2419,
+      "text": "fn verify_rejects_cross_statement_proof() {"
+    },
+    {
+      "line": 2446,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2453,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2457,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2466,
+      "text": "fn w3_params_schedule_roundtrip() {"
+    },
+    {
+      "line": 2511,
+      "text": "fn mle_eval_bits(table: &[u8], point: &[F256]) -> F256 {"
+    },
+    {
+      "line": 2516,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2523,
+      "text": "fn rand_bits(s: &mut u64, n: usize) -> Vec<u8> {"
+    },
+    {
+      "line": 2527,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2531,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2542,
+      "text": "fn measured_proof_bytes_match_model() {"
+    },
+    {
+      "line": 2562,
+      "text": "fn mosaic_batch_then_single_ligerito_open() {"
+    },
+    {
+      "line": 2665,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2672,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2676,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2684,
+      "text": "fn make_proof("
+    },
+    {
+      "line": 2708,
+      "text": "fn proof_size_matches_design_model() {"
+    },
+    {
+      "line": 2740,
+      "text": "fn truncated_and_extended_serializations_rejected() {"
+    },
+    {
+      "line": 2763,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2770,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2774,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2786,
+      "text": "fn roundtrip_r3_deep_schedule() {"
+    },
+    {
+      "line": 2834,
+      "text": "fn params_schedule_respects_window() {"
+    },
+    {
+      "line": 2854,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 2861,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 2865,
+      "text": "fn rand_f256(s: &mut u64) -> F256 {"
+    },
+    {
+      "line": 2876,
+      "text": "fn flip_any_byte_rejected_multilevel() {"
+    },
+    {
+      "line": 2915,
+      "text": "fn gtable_scaling_evidence() {"
+    }
+  ],
+  "crates/mpcs/src/rs.rs": [
+    {
+      "line": 31,
+      "text": "pub(crate) fn cmul_const(c: K, b: K) -> K {"
+    },
+    {
+      "line": 52,
+      "text": "pub(crate) fn const_kind(c: K) -> ConstKind {"
+    },
+    {
+      "line": 66,
+      "text": "pub(crate) fn cmul_kind(gamma: ConstKind, src: K) -> K {"
+    },
+    {
+      "line": 82,
+      "text": "pub(crate) fn poly_shift(c: &mut [K], s: K) {"
+    },
+    {
+      "line": 95,
+      "text": "pub(crate) fn shift_inplace(c: &mut [K], s: K, tmp: &mut [K]) {"
+    },
+    {
+      "line": 109,
+      "text": "fn shift_inplace_rec(c: &mut [K], s: K, tmp: &mut [K]) {"
+    },
+    {
+      "line": 143,
+      "text": "fn shift_butterfly(c: &mut [K], s: K) {"
+    },
+    {
+      "line": 189,
+      "text": "pub(crate) fn shift3_inplace(c: &mut [K], s: K, tmp: &mut [K]) {"
+    },
+    {
+      "line": 229,
+      "text": "fn gtau_tables() -> &'static Vec<(K, K)> {"
+    },
+    {
+      "line": 250,
+      "text": "pub(crate) fn divide_g_into(c: &[K], a: &mut [K], b: &mut [K]) {"
+    },
+    {
+      "line": 345,
+      "text": "pub(crate) fn eval_subspace(c: &[K], dom: u32) -> Vec<K> {"
+    },
+    {
+      "line": 391,
+      "text": "pub(crate) fn eval_subspace_threads(c_len: usize, dom: u32) -> usize {"
+    },
+    {
+      "line": 406,
+      "text": "pub(crate) fn eval_into(c: &[K], dom: u32, out: &mut [K], scratch: &mut [K]) {"
+    },
+    {
+      "line": 503,
+      "text": "pub(crate) fn eval_positions("
+    },
+    {
+      "line": 627,
+      "text": "pub(crate) fn eval_positions_twisted("
+    },
+    {
+      "line": 653,
+      "text": "fn twist_domain(c: &[K], work: &mut [K], ell: u32, mu: u32, targets: &[usize], vals: &mut [K]) {"
+    },
+    {
+      "line": 675,
+      "text": "fn twist_descend(c: &mut [K], j: u32, targets: &[usize], vals: &mut [K]) {"
+    },
+    {
+      "line": 748,
+      "text": "pub(crate) fn twist_eval_mul_count(mu: u32, dom: u32, targets: &[usize]) -> u64 {"
+    },
+    {
+      "line": 752,
+      "text": "fn domain(ell: u32, mu: u32, ts: &[usize], acc: &mut u64) {"
+    },
+    {
+      "line": 764,
+      "text": "fn coef(j: u32, ts: &[usize], acc: &mut u64) {"
+    },
+    {
+      "line": 799,
+      "text": "pub(crate) fn eval3_into("
+    },
+    {
+      "line": 944,
+      "text": "pub(crate) fn interp_subspace(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 961,
+      "text": "pub(crate) fn interp_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {"
+    },
+    {
+      "line": 1021,
+      "text": "fn pi_cached(k: u32) -> &'static [u32] {"
+    },
+    {
+      "line": 1029,
+      "text": "pub(crate) fn eval_coset(c: &[K], a: K) -> Vec<K> {"
+    },
+    {
+      "line": 1039,
+      "text": "fn tail_tables(dom: u32, d: u32) -> std::sync::Arc<Vec<Vec<K>>> {"
+    },
+    {
+      "line": 1083,
+      "text": "fn eval_deg(c: &[K], a: K, dom: u32) -> Vec<K> {"
+    },
+    {
+      "line": 1157,
+      "text": "pub fn fft_eval(coeffs: &[K], in_deg_bound: u32, out_k: u32) -> Vec<K> {"
+    },
+    {
+      "line": 1177,
+      "text": "fn bench_extend_mu20_e3() {"
+    },
+    {
+      "line": 1247,
+      "text": "pub(crate) fn fft_interp_dc(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 1278,
+      "text": "pub fn fft_interp(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 1289,
+      "text": "pub fn rs_extend_rate(vals: &[K], log_inv_rate: u32) -> Vec<K> {"
+    },
+    {
+      "line": 1299,
+      "text": "pub fn rs_extend_rate_basis(vals: &[K], log_inv_rate: u32, basis: PcsBasis) -> Vec<K> {"
+    },
+    {
+      "line": 1333,
+      "text": "pub(crate) fn rs_extend_rate_into("
+    },
+    {
+      "line": 1376,
+      "text": "pub(crate) fn rs_extend_rate_into_par("
+    },
+    {
+      "line": 1488,
+      "text": "pub fn rs_extend(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 1497,
+      "text": "pub(crate) fn pts_cached(k: u32) -> &'static [K] {"
+    },
+    {
+      "line": 1504,
+      "text": "pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {"
+    },
+    {
+      "line": 1564,
+      "text": "fn default() -> Self {"
+    },
+    {
+      "line": 1573,
+      "text": "pub(crate) fn sks_consts() -> &'static [K] {"
+    },
+    {
+      "line": 1601,
+      "text": "pub(crate) fn gt_chain(l: u32) -> &'static [K] {"
+    },
+    {
+      "line": 1614,
+      "text": "pub(crate) fn gt_w(h0: usize, chain: &[K]) -> K {"
+    },
+    {
+      "line": 1641,
+      "text": "fn tensor_bf_pass(buf: &mut [K], h0: usize, stride: usize, chain: &[K], sks: ConstKind) {"
+    },
+    {
+      "line": 1783,
+      "text": "pub(crate) fn tensor_butterfly_into(vals: &[K], log_inv_rate: u32, out: &mut [K]) {"
+    },
+    {
+      "line": 1807,
+      "text": "pub(crate) fn tensor_butterfly_into_par("
+    },
+    {
+      "line": 1863,
+      "text": "pub(crate) fn tensor_butterfly_mul_count(mu: u32, log_inv_rate: u32) -> u64 {"
+    },
+    {
+      "line": 1896,
+      "text": "pub(crate) fn tensor_basis_into(vals: &[K], out: &mut [K], scratch: &mut [K]) {"
+    },
+    {
+      "line": 1947,
+      "text": "pub fn tensor_row(x: K, mu: u32) -> Vec<K> {"
+    },
+    {
+      "line": 1972,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 1979,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 1987,
+      "text": "fn eval_subspace_parallel_matches_tree() {"
+    },
+    {
+      "line": 2032,
+      "text": "fn naive_eval_poly(c: &[K], x: K) -> K {"
+    },
+    {
+      "line": 2041,
+      "text": "fn naive_interp(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 2091,
+      "text": "fn fft_eval_matches_naive() {"
+    },
+    {
+      "line": 2106,
+      "text": "fn fft_eval_padding_and_bound() {"
+    },
+    {
+      "line": 2120,
+      "text": "fn fft_interp_matches_naive_lagrange() {"
+    },
+    {
+      "line": 2134,
+      "text": "fn gsplit_matches_reference_implementations() {"
+    },
+    {
+      "line": 2154,
+      "text": "fn interp_eval_roundtrip() {"
+    },
+    {
+      "line": 2168,
+      "text": "fn shift_butterfly_matches_rec() {"
+    },
+    {
+      "line": 2197,
+      "text": "fn eval_positions_matches_eval_into() {"
+    },
+    {
+      "line": 2229,
+      "text": "fn eval_positions_twisted_matches_eval_positions() {"
+    },
+    {
+      "line": 2284,
+      "text": "fn eval_positions_twisted_dense_matches_butterfly() {"
+    },
+    {
+      "line": 2312,
+      "text": "fn shift3_matches_single() {"
+    },
+    {
+      "line": 2345,
+      "text": "fn eval3_matches_single() {"
+    },
+    {
+      "line": 2378,
+      "text": "fn rs_extend_matches_naive_lagrange_eval() {"
+    },
+    {
+      "line": 2412,
+      "text": "fn rs_extend_rate_message_block_preserved_and_naive() {"
+    },
+    {
+      "line": 2452,
+      "text": "fn rs_extend_rate_into_par_matches_sequential() {"
+    },
+    {
+      "line": 2510,
+      "text": "fn rs_extend_rate_into_matches_allocating_path_with_dirty_buffers() {"
+    },
+    {
+      "line": 2584,
+      "text": "fn rs_extend_is_linear() {"
+    },
+    {
+      "line": 2605,
+      "text": "fn lagrange_row_matches_naive() {"
+    },
+    {
+      "line": 2645,
+      "text": "fn lagrange_row_codeword_property() {"
+    },
+    {
+      "line": 2675,
+      "text": "fn poly_shift_is_involution_and_correct() {"
+    },
+    {
+      "line": 2700,
+      "text": "fn frobenius_permutation_agrees_with_values() {"
+    },
+    {
+      "line": 2714,
+      "text": "fn naive_tensor_monomials(vals: &[K]) -> Vec<K> {"
+    },
+    {
+      "line": 2746,
+      "text": "fn naive_horner(poly: &[K], x: K) -> K {"
+    },
+    {
+      "line": 2757,
+      "text": "fn tensor_basis_matches_naive_monomial() {"
+    },
+    {
+      "line": 2773,
+      "text": "fn tensor_encode_matches_naive_eval() {"
+    },
+    {
+      "line": 2796,
+      "text": "fn tensor_row_matches_encoder() {"
+    },
+    {
+      "line": 2822,
+      "text": "fn tensor_same_code_as_lagrange() {"
+    },
+    {
+      "line": 2842,
+      "text": "fn tensor_butterfly_matches_old_path() {"
+    },
+    {
+      "line": 2867,
+      "text": "fn gt_w_matches_direct_g_eval() {"
+    },
+    {
+      "line": 2893,
+      "text": "fn tensor_butterfly_mul_model() {"
+    },
+    {
+      "line": 2936,
+      "text": "fn sks_consts_all_single_bit() {"
+    },
+    {
+      "line": 2951,
+      "text": "fn tensor_butterfly_par_matches_sequential() {"
+    },
+    {
+      "line": 2979,
+      "text": "fn tensor_bf_pass_group4_matches_scalar() {"
+    }
+  ],
+  "crates/mpcs/src/tower.rs": [
+    {
+      "line": 15,
+      "text": "pub fn frob1_pub(v: u128) -> u128 {"
+    },
+    {
+      "line": 38,
+      "text": "fn tower() -> &'static TowerData {"
+    },
+    {
+      "line": 52,
+      "text": "fn build_tower() -> TowerData {"
+    },
+    {
+      "line": 78,
+      "text": "fn new() -> Self {"
+    },
+    {
+      "line": 83,
+      "text": "fn reduce(&self, mut v: u128) -> u128 {"
+    },
+    {
+      "line": 93,
+      "text": "fn contains(&self, v: u128) -> bool {"
+    },
+    {
+      "line": 96,
+      "text": "fn insert(&mut self, v: u128) {"
+    },
+    {
+      "line": 106,
+      "text": "pub fn trace(x: K) -> u8 {"
+    },
+    {
+      "line": 112,
+      "text": "pub fn solve_as(e: K) -> Option<K> {"
+    },
+    {
+      "line": 179,
+      "text": "fn build_tower_algo() -> TowerData {"
+    },
+    {
+      "line": 274,
+      "text": "fn build_g_sparse(tau: &[K; 128]) -> Vec<Vec<(u32, K)>> {"
+    },
+    {
+      "line": 310,
+      "text": "fn g_sparse_eval(sp: &[(u32, K)], x: K) -> K {"
+    },
+    {
+      "line": 326,
+      "text": "pub fn g_sparse(k: u32) -> &'static [(u32, K)] {"
+    },
+    {
+      "line": 332,
+      "text": "pub fn g_eval(k: u32, x: K) -> K {"
+    },
+    {
+      "line": 337,
+      "text": "pub fn w_const(k: u32) -> K {"
+    },
+    {
+      "line": 342,
+      "text": "pub fn tau(k: u32) -> K {"
+    },
+    {
+      "line": 347,
+      "text": "pub fn e_const(k: u32) -> K {"
+    },
+    {
+      "line": 351,
+      "text": "fn point_tables() -> &'static Vec<Option<Vec<K>>> {"
+    },
+    {
+      "line": 372,
+      "text": "fn index_maps() -> &'static Vec<Option<HashMap<u128, u32>>> {"
+    },
+    {
+      "line": 389,
+      "text": "pub fn point(k: u32, j: u64) -> K {"
+    },
+    {
+      "line": 408,
+      "text": "pub fn points(k: u32) -> Vec<K> {"
+    },
+    {
+      "line": 419,
+      "text": "pub fn index_of(k: u32, x: K) -> Option<u64> {"
+    },
+    {
+      "line": 430,
+      "text": "pub fn pi(k: u32) -> Vec<u32> {"
+    },
+    {
+      "line": 443,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 453,
+      "text": "fn tower_constants_match_algorithm() {"
+    },
+    {
+      "line": 462,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 467,
+      "text": "fn vk_closed_under_squaring_and_distinct() {"
+    },
+    {
+      "line": 485,
+      "text": "fn tau_not_in_vk() {"
+    },
+    {
+      "line": 500,
+      "text": "fn point_is_bijective_on_small_k() {"
+    },
+    {
+      "line": 513,
+      "text": "fn g_and_w_match_products() {"
+    },
+    {
+      "line": 542,
+      "text": "fn g_is_linearized() {"
+    },
+    {
+      "line": 554,
+      "text": "fn first_fit_matches_literal_brute_force() {"
+    },
+    {
+      "line": 591,
+      "text": "fn trace_functional_matches_definition() {"
+    },
+    {
+      "line": 607,
+      "text": "fn pi_is_permutation_and_squares_correctly() {"
+    },
+    {
+      "line": 628,
+      "text": "fn gen_tower_snapshot() {"
+    }
+  ],
+  "crates/mpcs/src/commit.rs": [
+    {
+      "line": 19,
+      "text": "fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {"
+    },
+    {
+      "line": 27,
+      "text": "fn digest_tree_levels_from(mut cur: Vec<[u8; 32]>) -> Vec<Vec<[u8; 32]>> {"
+    },
+    {
+      "line": 87,
+      "text": "fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {"
+    },
+    {
+      "line": 93,
+      "text": "fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {"
+    },
+    {
+      "line": 120,
+      "text": "pub(crate) fn batch_rmark(label: &str) {"
+    },
+    {
+      "line": 142,
+      "text": "pub(crate) fn batch_round_t0() -> Option<std::time::Instant> {"
+    },
+    {
+      "line": 150,
+      "text": "pub(crate) fn batch_round_mark(t0: &Option<std::time::Instant>, label: &str) {"
+    },
+    {
+      "line": 165,
+      "text": "pub fn set_encode_threads(n: usize) {"
+    },
+    {
+      "line": 176,
+      "text": "fn worker_count(items: usize) -> usize {"
+    },
+    {
+      "line": 184,
+      "text": "pub(crate) fn worker_count_pub(items: usize) -> usize {"
+    },
+    {
+      "line": 195,
+      "text": "pub(crate) fn auto_threads() -> usize {"
+    },
+    {
+      "line": 217,
+      "text": "fn cgroup_cpu_quota() -> Option<usize> {"
+    },
+    {
+      "line": 246,
+      "text": "pub(crate) fn for_each_chunk_parallel<F>(items: usize, f: F)"
+    },
+    {
+      "line": 282,
+      "text": "pub(crate) fn for_each_chunk_mut_parallel<T, F>(buf: &mut [T], f: F)"
+    },
+    {
+      "line": 292,
+      "text": "pub(crate) fn for_each_chunk_mut_parallel_min<T, F>(buf: &mut [T], min_items: usize, f: F)"
+    },
+    {
+      "line": 341,
+      "text": "pub fn new(dims: Vec<(u32, u32)>, queries: usize) -> Self {"
+    },
+    {
+      "line": 352,
+      "text": "pub fn lagrange(mut self) -> Self {"
+    },
+    {
+      "line": 358,
+      "text": "pub fn with_basis(mut self, basis: PcsBasis) -> Self {"
+    },
+    {
+      "line": 363,
+      "text": "pub fn validate(&self) -> Result<(), String> {"
+    },
+    {
+      "line": 394,
+      "text": "pub fn r_levels(&self) -> usize {"
+    },
+    {
+      "line": 402,
+      "text": "pub fn chop(T: &[K], mu: u32, nu: u32) -> Vec<Vec<K>> {"
+    },
+    {
+      "line": 442,
+      "text": "pub fn rows_total(&self) -> usize {"
+    },
+    {
+      "line": 446,
+      "text": "pub fn row_width(&self) -> usize {"
+    },
+    {
+      "line": 451,
+      "text": "pub fn row(&self, q: usize) -> Vec<K> {"
+    },
+    {
+      "line": 459,
+      "text": "pub fn row_bytes(&self, q: usize) -> Vec<u8> {"
+    },
+    {
+      "line": 467,
+      "text": "pub fn root(&self) -> [u8; 32] {"
+    },
+    {
+      "line": 472,
+      "text": "pub fn leaves(&self) -> &[[u8; 32]] {"
+    },
+    {
+      "line": 480,
+      "text": "pub fn shed(&mut self) {"
+    },
+    {
+      "line": 488,
+      "text": "pub fn is_shed(&self) -> bool {"
+    },
+    {
+      "line": 496,
+      "text": "pub fn is_streamed(&self) -> bool {"
+    },
+    {
+      "line": 511,
+      "text": "pub fn open_rows(&self, queries: &[usize], T: &[K]) -> Vec<(Vec<K>, Vec<[u8; 32]>)> {"
+    },
+    {
+      "line": 572,
+      "text": "fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {"
+    },
+    {
+      "line": 674,
+      "text": "pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]) -> bool {"
+    },
+    {
+      "line": 687,
+      "text": "pub fn encode_matrix(T: &[K], mu: u32, nu: u32, log_inv_rate: u32) -> EncodedMatrix {"
+    },
+    {
+      "line": 696,
+      "text": "pub fn encode_matrix_basis("
+    },
+    {
+      "line": 721,
+      "text": "fn stream_cols_max() -> usize {"
+    },
+    {
+      "line": 739,
+      "text": "pub fn set_stream_cols_max_bytes(bytes: usize) {"
+    },
+    {
+      "line": 752,
+      "text": "fn encode_matrix_streaming("
+    },
+    {
+      "line": 980,
+      "text": "fn encode_matrix_materialized("
+    },
+    {
+      "line": 1136,
+      "text": "fn encode_buf_budget() -> usize {"
+    },
+    {
+      "line": 1153,
+      "text": "pub fn set_wave_budget_bytes(bytes: usize) {"
+    },
+    {
+      "line": 1179,
+      "text": "fn enc_wave_budget() -> usize {"
+    },
+    {
+      "line": 1223,
+      "text": "fn cgroup_mem_limit() -> Option<usize> {"
+    },
+    {
+      "line": 1243,
+      "text": "pub fn commit(T: &[K], params: &LigeritoParams) -> ([u8; 32], EncodedMatrix) {"
+    },
+    {
+      "line": 1255,
+      "text": "fn splitmix(s: &mut u64) -> u64 {"
+    },
+    {
+      "line": 1262,
+      "text": "fn rand_k(s: &mut u64) -> K {"
+    },
+    {
+      "line": 1267,
+      "text": "fn chop_layout() {"
+    },
+    {
+      "line": 1283,
+      "text": "fn encode_rows_are_rs_codewords() {"
+    },
+    {
+      "line": 1305,
+      "text": "fn commit_deterministic_same_input() {"
+    },
+    {
+      "line": 1315,
+      "text": "fn commit_deterministic_across_thread_counts() {"
+    },
+    {
+      "line": 1338,
+      "text": "fn row_bytes_of(row: &[K]) -> Vec<u8> {"
+    },
+    {
+      "line": 1347,
+      "text": "fn row_opening_and_verification() {"
+    },
+    {
+      "line": 1373,
+      "text": "fn params_validation() {"
+    },
+    {
+      "line": 1395,
+      "text": "fn streaming_encode_matches_materialized() {"
+    },
+    {
+      "line": 1437,
+      "text": "fn wave_width_byte_identical() {"
+    }
+  ],
+  "crates/mhash/src/transcript.rs": [
+    {
+      "line": 16,
+      "text": "//! challenge_field(dom)"
+    },
+    {
+      "line": 19,
+      "text": "//! challenge_field256(dom)"
+    },
+    {
+      "line": 51,
+      "text": "pub fn new(domain: &str) -> Self {"
+    },
+    {
+      "line": 65,
+      "text": "fn absorb_raw(&mut self, dom: u32, data: &[u8]) {"
+    },
+    {
+      "line": 82,
+      "text": "pub fn absorb_bytes(&mut self, dom: u32, data: &[u8]) {"
+    },
+    {
+      "line": 86,
+      "text": "pub fn absorb_u32(&mut self, dom: u32, v: u32) {"
+    },
+    {
+      "line": 90,
+      "text": "pub fn absorb_field(&mut self, dom: u32, v: K) {"
+    },
+    {
+      "line": 94,
+      "text": "pub fn absorb_fields(&mut self, dom: u32, vs: &[K]) {"
+    },
+    {
+      "line": 104,
+      "text": "pub fn absorb_field256(&mut self, dom: u32, v: F256) {"
+    },
+    {
+      "line": 110,
+      "text": "fn challenge_hash(&mut self, tag: &[u8], dom: u32) -> [u8; 32] {"
+    },
+    {
+      "line": 123,
+      "text": "/// digest that `challenge_field256` returns in full."
+    },
+    {
+      "line": 124,
+      "text": "pub fn challenge_field(&mut self, dom: u32) -> K {"
+    },
+    {
+      "line": 134,
+      "text": "/// (dom, state, counter), `challenge_field256(dom).lo` equals"
+    },
+    {
+      "line": 135,
+      "text": "/// `challenge_field(dom)` \u2014 one hash draw, two views; each call burns"
+    },
+    {
+      "line": 137,
+      "text": "pub fn challenge_field256(&mut self, dom: u32) -> F256 {"
+    },
+    {
+      "line": 146,
+      "text": "pub fn challenge_u32(&mut self, dom: u32, n: u32) -> u32 {"
+    },
+    {
+      "line": 161,
+      "text": "pub fn challenge_u64(&mut self, dom: u32, n: u64) -> u64 {"
+    },
+    {
+      "line": 180,
+      "text": "fn rng_k(rng: &mut Rng) -> K {"
+    },
+    {
+      "line": 187,
+      "text": "fn u64_query_rejection_matches_framed_sha256_and_counter() {"
+    },
+    {
+      "line": 217,
+      "text": "fn transcript_genesis_is_domain_seeded() {"
+    },
+    {
+      "line": 224,
+      "text": "let c1 = Transcript::new(\"magnetar/test\").challenge_field(dom::PROOF_INIT);"
+    },
+    {
+      "line": 225,
+      "text": "let c2 = Transcript::new(\"magnetar/other\").challenge_field(dom::PROOF_INIT);"
+    },
+    {
+      "line": 231,
+      "text": "fn transcript_determinism_100_random_sequences() {"
+    },
+    {
+      "line": 265,
+      "text": "cf.push(t.challenge_field(dom::VSO));"
+    },
+    {
+      "line": 277,
+      "text": "fn transcript_domain_separation() {"
+    },
+    {
+      "line": 281,
+      "text": "let a = t0.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 282,
+      "text": "let b = t1.challenge_field(dom::VSI);"
+    },
+    {
+      "line": 294,
+      "text": "assert_ne!(ta.challenge_field(dom::PCS), tb.challenge_field(dom::PCS));"
+    },
+    {
+      "line": 298,
+      "text": "fn transcript_1024_challenges_pairwise_distinct() {"
+    },
+    {
+      "line": 303,
+      "text": "t.challenge_field(dom::VSO)"
+    },
+    {
+      "line": 318,
+      "text": "fn transcript_all_absorb_kinds_participate() {"
+    },
+    {
+      "line": 322,
+      "text": "let c0 = base.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 326,
+      "text": "assert_ne!(tu.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 330,
+      "text": "assert_ne!(tb.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 334,
+      "text": "assert_ne!(tf.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 338,
+      "text": "assert_ne!(ts.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 343,
+      "text": "assert_ne!(te.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "line": 347,
+      "text": "fn transcript_challenges_do_not_mutate_state() {"
+    },
+    {
+      "line": 355,
+      "text": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 356,
+      "text": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 358,
+      "text": "let a = t1.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 361,
+      "text": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 364,
+      "text": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "line": 365,
+      "text": "let b = t2.challenge_field(dom::VSO);"
+    },
+    {
+      "line": 371,
+      "text": "fn transcript_framing_golden_vectors() {"
+    },
+    {
+      "line": 419,
+      "text": "assert_eq!(t.challenge_field(dom::PCS), want);"
+    },
+    {
+      "line": 442,
+      "text": "fn transcript_challenge_u32_bounds() {"
+    },
+    {
+      "line": 454,
+      "text": "fn rng_f256(rng: &mut Rng) -> F256 {"
+    },
+    {
+      "line": 461,
+      "text": "fn field256_corresponds_to_field_challenge_same_digest() {"
+    },
+    {
+      "line": 464,
+      "text": "// LE bytes, challenge_field256 the full 32. Verified against a bare"
+    },
+    {
+      "line": 470,
+      "text": "let c128 = t128.challenge_field(dom);"
+    },
+    {
+      "line": 471,
+      "text": "let c256 = t256.challenge_field256(dom);"
+    },
+    {
+      "line": 492,
+      "text": "let c128b = t128.challenge_field(dom);"
+    },
+    {
+      "line": 493,
+      "text": "let c256b = t256.challenge_field256(dom);"
+    },
+    {
+      "line": 499,
+      "text": "fn field256_determinism_and_domain_separation() {"
+    },
+    {
+      "line": 513,
+      "text": "out.push(t.challenge_field256(dom::VSO));"
+    },
+    {
+      "line": 524,
+      "text": "t0.challenge_field256(dom::VSO),"
+    },
+    {
+      "line": 525,
+      "text": "t1.challenge_field256(dom::VSI)"
+    },
+    {
+      "line": 530,
+      "text": "fn field256_1024_challenges_pairwise_distinct() {"
+    },
+    {
+      "line": 534,
+      "text": "let c = t.challenge_field256(dom::VSO);"
+    },
+    {
+      "line": 543,
+      "text": "fn absorb_field256_participates_and_framing_golden_vector() {"
+    },
+    {
+      "line": 546,
+      "text": "let c0 = base.challenge_field256(dom::PCS);"
+    },
+    {
+      "line": 549,
+      "text": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 552,
+      "text": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 559,
+      "text": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "line": 583,
+      "text": "assert_eq!(t1.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "line": 584,
+      "text": "assert_eq!(t2.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "line": 592,
+      "text": "assert_ne!(t3.challenge_field256(dom::VSO), want_c);"
+    }
+  ],
+  "crates/mfield/src/tower256.rs": [
+    {
+      "line": 18,
+      "text": "pub const MU: K = K(1u128 << 121);"
+    },
+    {
+      "line": 28,
+      "text": "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {"
+    },
+    {
+      "line": 34,
+      "text": "pub const ZERO: F256 = F256 {"
+    },
+    {
+      "line": 38,
+      "text": "pub const ONE: F256 = F256 {"
+    },
+    {
+      "line": 45,
+      "text": "pub const fn from_k(a: K) -> F256 {"
+    },
+    {
+      "line": 51,
+      "text": "pub const fn to_k(self) -> Option<K> {"
+    },
+    {
+      "line": 60,
+      "text": "pub fn add(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 71,
+      "text": "pub fn mul_x(self) -> F256 {"
+    },
+    {
+      "line": 81,
+      "text": "pub fn mul_small(self, t: u64) -> F256 {"
+    },
+    {
+      "line": 96,
+      "text": "pub fn sub(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 101,
+      "text": "pub fn is_zero(self) -> bool {"
+    },
+    {
+      "line": 110,
+      "text": "pub fn mul(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 124,
+      "text": "pub fn square(self) -> F256 {"
+    },
+    {
+      "line": 134,
+      "text": "pub fn conj(self) -> F256 {"
+    },
+    {
+      "line": 144,
+      "text": "pub fn norm(self) -> K {"
+    },
+    {
+      "line": 153,
+      "text": "pub fn inv(self) -> F256 {"
+    },
+    {
+      "line": 157,
+      "text": "pub fn try_inv(self) -> Option<F256> {"
+    },
+    {
+      "line": 171,
+      "text": "pub fn frob(self, k: u32) -> F256 {"
+    },
+    {
+      "line": 182,
+      "text": "pub fn pow_bits(self, e: (u128, u128)) -> F256 {"
+    },
+    {
+      "line": 200,
+      "text": "pub fn canonical_bytes(self) -> [u8; 32] {"
+    },
+    {
+      "line": 209,
+      "text": "pub fn from_canonical_bytes(b: [u8; 32]) -> F256 {"
+    },
+    {
+      "line": 224,
+      "text": "fn add(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 231,
+      "text": "fn sub(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 238,
+      "text": "fn mul(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 245,
+      "text": "fn bitxor(self, o: F256) -> F256 {"
+    },
+    {
+      "line": 263,
+      "text": "fn new(seed: u128) -> Self {"
+    },
+    {
+      "line": 277,
+      "text": "fn next_u128(&mut self) -> u128 {"
+    },
+    {
+      "line": 292,
+      "text": "fn next_f256(&mut self) -> F256 {"
+    },
+    {
+      "line": 301,
+      "text": "fn y_elem() -> F256 {"
+    },
+    {
+      "line": 309,
+      "text": "fn mu_irreducible_half_trace_trace_test() {"
+    },
+    {
+      "line": 418,
+      "text": "fn field_axioms_random() {"
+    },
+    {
+      "line": 438,
+      "text": "fn basics_and_y_relation() {"
+    },
+    {
+      "line": 451,
+      "text": "fn inv_roundtrip() {"
+    },
+    {
+      "line": 469,
+      "text": "fn mul_square_inv_vs_naive() {"
+    },
+    {
+      "line": 511,
+      "text": "fn embedding_homomorphism() {"
+    },
+    {
+      "line": 530,
+      "text": "fn frobenius_consistency() {"
+    },
+    {
+      "line": 568,
+      "text": "fn pow_bits_matches_naive_and_inv_identity() {"
+    },
+    {
+      "line": 601,
+      "text": "fn serialization_roundtrip() {"
+    }
+  ]
+}

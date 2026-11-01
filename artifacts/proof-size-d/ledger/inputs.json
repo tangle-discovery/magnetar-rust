@@ -1,0 +1,70 @@
+{
+  "schema": "magnetar.security-ledger-d.inputs.v1",
+  "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "inherited_base": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61",
+  "tape_repair": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "source_hashes": {
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "gaps.json": "136dc34e47bceea24c361d55edff8a93474d5e9e6ab87c57776b3c3df5137ae1",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+    "crates/mprove/src/c3.rs": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/memwire256.rs": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+    "crates/mprove/src/memshape256.rs": "ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3",
+    "crates/mprove/src/memwire_stages256.rs": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c",
+    "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/mpcs/src/params.rs": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/evalarg.rs": "9ef1547cdd5ae992207300721b56ef885c9aa3351ddc5507369f394343ca19c1",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/tower.rs": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+  },
+  "geometries": [
+    {
+      "label": "source-audit-4096-row-shape",
+      "log_t": 12,
+      "log_output": 3,
+      "a_rom": 6,
+      "log_words_ram": 7
+    },
+    {
+      "label": "tape-inherited-audit-corner",
+      "log_t": 20,
+      "log_output": 20,
+      "a_rom": 6,
+      "log_words_ram": 7
+    },
+    {
+      "label": "maximum-request-example",
+      "log_t": 24,
+      "log_output": 20,
+      "a_rom": 6,
+      "log_words_ram": 7
+    },
+    {
+      "label": "envelope-PCS-and-ROM-corner",
+      "log_t": 12,
+      "log_output": 20,
+      "a_rom": 30,
+      "log_words_ram": 34
+    }
+  ],
+  "premises": {
+    "sampling": "independent public coins in interactive experiment; SHA-256 transcript distribution is a separate NI premise",
+    "fixed_polynomials": "all residual polynomial tables fixed before the corresponding random point; returned terminal claims soundly discharged",
+    "Boolean_witness": "packed bit tables and canonical field embeddings, same commitments used for repeated claims",
+    "reduction_scope": "local algebraic budgets conditional on source equations; neither a full AoK nor literal paper-construction certificate",
+    "proximity": "each partial level needs near/far tensor proximity and prefix extraction; query formula alone does not establish those premises",
+    "noninteractive": "owned by root; no adversary-query ceiling asserted",
+    "geometry": "synthetic public dimensions, not executed guest performance measurements"
+  }
+}

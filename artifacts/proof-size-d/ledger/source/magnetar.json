@@ -1,0 +1,42 @@
+{
+  "security_bits": 0,
+  "security_bits_target": 120,
+  "parameters": {
+    "queries": 149,
+    "rate": 0.125
+  },
+  "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "preprocess": [
+    "target/release/magnetar-preprocess"
+  ],
+  "prover": [
+    "target/release/magnetar-prove"
+  ],
+  "verifier": [
+    "target/release/magnetar-verify"
+  ],
+  "guests": {
+    "fibonacci": "guests/fibonacci.elf",
+    "hot-cell-increment": "guests/hot-cell-increment.elf",
+    "stream-copy": "guests/stream-copy.elf",
+    "pointer-chase": "guests/pointer-chase.elf",
+    "binary-search": "guests/binary-search.elf",
+    "radix-sort-u64": "guests/radix-sort-u64.elf",
+    "lz4-decode": "guests/lz4-decode.elf",
+    "varint-decode": "guests/varint-decode.elf",
+    "sha256": "guests/sha256.elf",
+    "keccak-f1600": "guests/keccak-f1600.elf",
+    "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+    "erc20-transfer": "guests/erc20-transfer.elf",
+    "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+    "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+    "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+  }
+}

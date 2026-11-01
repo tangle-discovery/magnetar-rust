@@ -1,0 +1,38 @@
+{
+  "ancestry": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "repo",
+        "merge-base",
+        "--is-ancestor",
+        "3d17c0b",
+        "40cb0bb"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "repo",
+        "merge-base",
+        "--is-ancestor",
+        "52c1519",
+        "40cb0bb"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "tape_source_byte_identical_to52c1519": true,
+  "memstages_sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+  "inherited_source": "3d17c0b",
+  "audited_protocol_source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "initial_provenance_commit": "d35df12",
+  "initial_push_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4"
+}
