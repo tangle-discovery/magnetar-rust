@@ -1,0 +1,16 @@
+fibonacci: retired=108..263 within4096=True
+hot-cell-increment: retired=27..27 within4096=True
+stream-copy: retired=49..49 within4096=True
+pointer-chase: retired=139..325 within4096=True
+binary-search: retired=57..60 within4096=True
+radix-sort-u64: retired=67..67 within4096=True
+lz4-decode: retired=414..414 within4096=True
+varint-decode: retired=134..638 within4096=True
+sha256: retired=3807..3807 within4096=True
+keccak-f1600: retired=7038..7038 within4096=False
+sha256-merkle-path: retired=32651..32653 within4096=False
+erc20-transfer: retired=68..105 within4096=True
+erc20-transfer-from: retired=93..144 within4096=True
+erc20-mixed-block: retired=416..584 within4096=True
+evm-erc20-transfer: retired=1000..2500 within4096=True
+PYTHON_REFERENCE_BASELINE cases=75 output_mismatches=0
