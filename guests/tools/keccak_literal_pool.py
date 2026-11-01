@@ -46,6 +46,12 @@ def construct(source):
     body, foot = body.split('"#);', 1)
     lines = body.splitlines()
     prologue_end = lines.index('li x17, 2')
+    # Register values synthesized in the removed prologue must be dead before
+    # the first retained use. The only surviving effects may be its constants
+    # in memory, whose loads are all replaced below.
+    changed = set().union(*(rw(l)[1] for l in lines[:prologue_end]))
+    for reg in changed:
+        no_read_before_write(lines, prologue_end, reg)
     regs = [0]*32
     regs[2] = 0xfffff000
     defs = [None]*32
@@ -63,6 +69,7 @@ def construct(source):
             continue
         rd = int(p[1][1:])
         if op == 'sd':
+            assert i < prologue_end, 'This transformation does not remove runtime state stores'
             off, base = map(int, re.match(r'(-?\d+)\(x(\d+)\)', p[2]).groups())
             assert regs[base] is not None
             mem[regs[base]+off] = regs[rd]
@@ -110,6 +117,8 @@ def construct(source):
         regs[rd] = val
         defs[rd] = i
     assert len(groups) == 21, len(groups)
+    assert {i for i, l in enumerate(lines) if operands(l) and operands(l)[0] == 'ld'} == {
+        g['begin'] for g in groups if operands(lines[g['begin']])[0] == 'ld'}
     lfsr, round_constants = 1, []
     for _ in range(24):
         constant = 0
