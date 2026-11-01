@@ -1,0 +1,192 @@
+{
+  "landlock_abi": 4,
+  "source": "261cdcca397dc91ebef65ef16b6f50e8bd8bd688",
+  "seed": "a0322df48638a9431cf14e814f0e252aa0308c6c67372b5015c18373ea6541e7",
+  "commands": [
+    {
+      "label": "canary-build",
+      "argv": [
+        "/home/agent/.cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/read-canary.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/read-canary"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.26106378899976335
+    },
+    {
+      "label": "read-denial",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/read-canary",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/producer/magnetar-prove",
+        "/home/agent/workspace/repo/crates/mprove/src/c3.rs"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 0,
+      "wall_s": 0.0038070569999035797
+    },
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/producer/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.024681915999735793
+    },
+    {
+      "label": "preprocess-other",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/producer/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/other-vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.012904469000204699
+    },
+    {
+      "label": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/producer/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/producer/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 1.0642246370002795
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 0,
+      "wall_s": 0.05590658099981738
+    },
+    {
+      "label": "byteflip",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "byteflip.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.05419579599993085
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "wrong-output.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.012649477999730152
+    },
+    {
+      "label": "cross-program",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.00836723600014011
+    },
+    {
+      "label": "stale-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "stale-rom-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.0234081800003878
+    },
+    {
+      "label": "stale-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier/magnetar-verify",
+        "--vk",
+        "stale-ram0-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.01287784800024383
+    }
+  ]
+}

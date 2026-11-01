@@ -1,0 +1,15 @@
+
+running 10 tests
+test pcs::params_declaration_tests::derived_union_verdicts_at_envelope_shapes ... ok
+test pcs::params_declaration_tests::magnetar_json_parameters_match_engine ... ok
+test pcs::tests::prepared_pcs_reports_bad_shape_and_short_vs_point ... ok
+test pcs::bit_table_tests::bit_table_opening_short_claims_zero_extend ... ok
+test pcs::bit_table_tests::bit_table_opening_roundtrip_and_tamper ... ok
+test pcs::tests::prepared_pcs_wrapper_bytes_and_determinism ... ok
+test pcs::tests::component_geometry_matches_vs_claims ... ok
+test pcs::tests::prepared_pcs_early_vs_roundtrip_and_rejections ... ok
+test pcs::tests::fibonacci_vs_pcs_roundtrip_and_tamper ... ok
+test pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.86s
+

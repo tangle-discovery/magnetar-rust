@@ -1,0 +1,23 @@
+
+running 3 tests
+test evalarg::total::tests::malformed_geometry_rejects_without_large_allocation ... ok
+test evalarg::total::tests::independent_fold_subcube_and_coefficient_identities ... ok
+test evalarg::total::tests::mixed_bases_sizes_joint_roundtrip_and_rejections ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 126 filtered out; finished in 0.17s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

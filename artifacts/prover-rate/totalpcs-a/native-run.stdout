@@ -1,0 +1,1 @@
+{"observations": "/home/agent/workspace/repo/artifacts/prover-rate/totalpcs-a/native-a/observations.json", "commands": 11, "scope": "C3 unchanged; canonical wrapper regression and kernel-enforced program/binary read denial. Joint C3 integration remains root-owned."}

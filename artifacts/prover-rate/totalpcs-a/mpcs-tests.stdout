@@ -1,0 +1,158 @@
+
+running 130 tests
+test commit::tests::chop_layout ... ok
+test commit::tests::params_validation ... ok
+test evalarg::deep_schedule_tests::params_schedule_respects_window ... ok
+test commit::tests::row_opening_and_verification ... ok
+test commit::tests::encode_rows_are_rs_codewords ... ok
+test commit::tests::commit_deterministic_same_input ... ok
+test commit::tests::commit_deterministic_across_thread_counts ... ok
+test evalarg::more_tests::verify_rejects_cross_statement_proof ... ok
+test evalarg::mosaic_end_to_end::mosaic_batch_then_single_ligerito_open ... ok
+test evalarg::query_index_envelope::existing_small_query_stream_and_following_challenges_are_unchanged ... ok
+test evalarg::query_index_envelope::malformed_proof_at_every_advertised_shape_returns_false_without_abort ... ok
+test evalarg::query_index_envelope::wide_queries_are_distinct_sorted_full_width_and_replayable ... ok
+test evalarg::gtable_scaling::gtable_scaling_evidence ... ok
+test evalarg::more_tests::prover_reuse_two_statements ... ok
+test evalarg::tests::batch_invert_exact_on_both_branches ... ok
+test evalarg::size_and_ser_tests::truncated_and_extended_serializations_rejected ... ok
+test evalarg::size_and_ser_tests::proof_size_matches_design_model ... ok
+test commit::tests::streaming_encode_matches_materialized ... ok
+test evalarg::mosaic_end_to_end::measured_proof_bytes_match_model ... ok
+test evalarg::tests::identity_level0_row_fold_and_sum ... ok
+test commit::tests::wave_width_byte_identical ... ok
+test evalarg::tests::invert_slice_chunked_exact ... ok
+test evalarg::tests::identity_paired_row_fold_levels_ge_1 ... ok
+test evalarg::tests::lag_fused_matches_naive ... ok
+test evalarg::tests::lag_obstruction_our_rows_are_not_rank1 ... ok
+test evalarg::tests::lag_tensor_identity_holds_for_rank1_rows ... ok
+test evalarg::tests::g_closed_form_matches_materialized ... ok
+test evalarg::tests::roundtrip_k_image_points ... ok
+test evalarg::tests::determinism_across_runs_and_threads ... ok
+test evalarg::tests::roundtrip_single_level_and_edge_dims ... ok
+test evalarg::tests::wrong_v_and_wrong_r_rejected ... ok
+test evalarg::total::tests::independent_fold_subcube_and_coefficient_identities ... ok
+test evalarg::tests::roundtrip_all_sizes ... ok
+test evalarg::total::tests::malformed_geometry_rejects_without_large_allocation ... ok
+test evalarg::tests::flip_any_byte_rejected ... ok
+test evalarg::tests::lag_fused_matches_materialized ... ok
+test lagbench::lagbench_constant_weights ... ok
+test lagbench::lagbench_coset_step ... ok
+test lagbench::lagbench_gamma_bit_positions ... ok
+test lagbench::lagbench_gtau_inverse_weights ... ok
+test lagbench::lagbench_square_vs_mul ... ok
+test evalarg::total::tests::mixed_bases_sizes_joint_roundtrip_and_rejections ... ok
+test mosaic::tests::batch_roundtrip_and_tamper ... ok
+test evalarg::w3_schedule_tests::w3_params_schedule_roundtrip ... ok
+test evalarg::tests::streaming_open_proof_bytes_identical ... ok
+test mosaic::tests::batch_and_ringswitch_deterministic_across_threads ... ok
+test mosaic::tests::build_g_matches_registry ... ok
+test mosaic::tests::end_to_end_mosaic_then_ringswitch ... ok
+test mosaic::tests::eqfac_matches_eq_table ... ok
+test mosaic::tests::first_free_matches_brute_force ... ok
+test mosaic::tests::layout_disjoint_canonical ... ok
+test mosaic::tests::lift_exactness ... ok
+test mosaic::tests::overlap_predicate_matches_block_intersection ... ok
+test params::tests::chosen_schedule_minimizes_modeled_bytes ... ok
+test params::tests::envelope_rejects_beyond_max_log_len ... ok
+test params::tests::extended_corner_schedules_and_frozen_below ... ok
+test params::tests::growth_12_to_14_under_1_5x ... ok
+test params::tests::per_level_minimums_by_rate ... ok
+test params::tests::provable_bits_matches_exact_integer_comparison ... ok
+test params::tests::proven_window_at_deployed_s ... ok
+test params::tests::queries_meet_derived_minimum ... ok
+test params::tests::row15_union_at_extended_corner ... ok
+test params::tests::schedule_constraints_hold_for_8_to_36 ... ok
+test params::tests::size_table_matches_doc_comment ... ok
+test params::tests::worst_size_is_single_level ... ok
+test preprocess::tests::packing_matches_field_element_convention ... ok
+test mosaic::tests::blockwise_big_factorized_match_eager ... ok
+test preprocess::tests::ram0_pack_roundtrip ... ok
+test preprocess::tests::ram0_commit_and_open ... ok
+test preprocess::tests::rom_pack_roundtrip ... ok
+test preprocess::tests::rom_shape_math ... ok
+test preprocess::tests::vk_wire_len ... ok
+test ringswitch::tests::fast_transpose_matches_reference ... ok
+test ringswitch::tests::packing_roundtrip_and_convention ... ok
+test evalarg::multilevel_tamper::flip_any_byte_rejected_multilevel ... ok
+test ringswitch::tests::proofs_are_deterministic ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test ringswitch::tests::s_u_identity ... ok
+test mosaic::tests::blockwise_capped_tabs_match_eager ... ok
+test ringswitch::tests::transposition_matches_naive ... ok
+test rs::bench_ext::bench_extend_mu20_e3 ... ok
+test rs::tests::eval3_matches_single ... ok
+test rs::tests::eval_positions_matches_eval_into ... ok
+test rs::tests::eval_positions_twisted_dense_matches_butterfly ... ok
+test preprocess::tests::rom_opening_flow_end_to_end ... ok
+test rs::tests::eval_positions_twisted_matches_eval_positions ... ok
+test ringswitch::tests::pair_selection_identity ... ok
+test rs::tests::fft_eval_matches_naive ... ok
+test rs::tests::fft_eval_padding_and_bound ... ok
+test rs::tests::frobenius_permutation_agrees_with_values ... ok
+test ringswitch::tests::tamper_every_byte_rejected ... ok
+test rs::tests::gt_w_matches_direct_g_eval ... ok
+test rs::tests::interp_eval_roundtrip ... ok
+test rs::tests::lagrange_row_codeword_property ... ok
+test rs::tests::lagrange_row_matches_naive ... ok
+test rs::tests::poly_shift_is_involution_and_correct ... ok
+test rs::tests::rs_extend_is_linear ... ok
+test rs::tests::rs_extend_matches_naive_lagrange_eval ... ok
+test rs::tests::gsplit_matches_reference_implementations ... ok
+test rs::tests::rs_extend_rate_message_block_preserved_and_naive ... ok
+test rs::tests::shift3_matches_single ... ok
+test rs::tests::shift_butterfly_matches_rec ... ok
+test rs::tests::sks_consts_all_single_bit ... ok
+test rs::tests::tensor_basis_matches_naive_monomial ... ok
+test rs::tests::tensor_bf_pass_group4_matches_scalar ... ok
+test rs::tests::tensor_butterfly_matches_old_path ... ok
+test rs::tests::tensor_butterfly_mul_model ... ok
+test rs::tests::fft_interp_matches_naive_lagrange ... ok
+test rs::tests::tensor_encode_matches_naive_eval ... ok
+test rs::tests::tensor_row_matches_encoder ... ok
+test rs::tests::tensor_same_code_as_lagrange ... ok
+test tower::gen_tool::gen_tower_snapshot ... ignored
+test tower::tests::first_fit_matches_literal_brute_force ... ok
+test tower::tests::g_and_w_match_products ... ok
+test tower::tests::g_is_linearized ... ok
+test tower::tests::pi_is_permutation_and_squares_correctly ... ok
+test tower::tests::point_is_bijective_on_small_k ... ok
+test tower::tests::tau_not_in_vk ... ok
+test evalarg::total::tests::joint_terminal_uses_canonical_recursion ... ok
+test tower::tests::trace_functional_matches_definition ... ok
+test tower::tests::vk_closed_under_squaring_and_distinct ... ok
+test rs::tests::rs_extend_rate_into_par_matches_sequential ... ok
+test tower::tests::tower_constants_match_algorithm ... ok
+test mosaic::tests::blockwise_matches_materialized ... ok
+test rs::tests::eval_subspace_parallel_matches_tree ... ok
+test rs::tests::tensor_butterfly_par_matches_sequential ... ok
+test evalarg::tests::honest_accepted_100_instances ... ok
+test evalarg::deep_schedule_tests::roundtrip_r3_deep_schedule ... ok
+
+test result: ok. 129 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.08s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test tampered_component_rejected_end_to_end ... ok
+test full_pipeline_determinism ... ok
+test mosaic_ringswitch_single_argument_e2e ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

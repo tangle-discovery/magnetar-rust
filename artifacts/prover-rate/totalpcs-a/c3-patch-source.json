@@ -1,0 +1,6 @@
+{
+  "target": "crates/mprove/src/c3.rs",
+  "target_sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+  "patch_sha256": "8caee8afac5172360d0364f94854508715a544fcfdce93ee59fb48ac3156b5d6",
+  "scope": "Root-only integration proposal. Context checked, not applied or compiled here."
+}

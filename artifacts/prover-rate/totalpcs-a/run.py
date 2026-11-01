@@ -13,6 +13,7 @@ def cmd(args):
     p = subprocess.run(args, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return dict(argv=args, exit=p.returncode, output=p.stdout.decode(errors='replace'))
 files = subprocess.check_output(['git', 'ls-files', 'crates', 'Cargo.toml', 'Cargo.lock', '.cargo', 'guests/committed/fibonacci.elf'], cwd=root).decode().splitlines()
+files = sorted(set(files) | {str(p.relative_to(root)) for p in (root/'crates').rglob('*.rs')} | {str(p.relative_to(root)) for p in out.glob('*.py')})
 meta = dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), argv=argv,
             cwd=str(root), source=cmd(['git','rev-parse','HEAD']), status=cmd(['git','status','--short']),
             source_sha256={p:digest(root/p) for p in files if (root/p).is_file()},
