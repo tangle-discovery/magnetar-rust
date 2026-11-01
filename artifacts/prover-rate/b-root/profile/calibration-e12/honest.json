@@ -1,0 +1,41 @@
+{
+  "native_verifier_exit": 0,
+  "prover_self_verification": "required by source CLI before file writes",
+  "independent_expected_output": "1b863bc200546cff",
+  "trace": {
+    "records": 4096,
+    "log_t": 12,
+    "active_micro_rows": 3141,
+    "first_halt_index": 3141,
+    "halted_rows": 955,
+    "retired_rv64i": 3141,
+    "active_fraction": 0.766845703125,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "1b863bc200546cff"
+  },
+  "vk_bytes": 155,
+  "files": [
+    {
+      "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/proof.bin",
+      "bytes": 537876,
+      "sha256": "cebd2f88a810663d20842b5c1737770490a5699e60c55eee607ed4fe421f1c6f"
+    },
+    {
+      "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/public.json",
+      "bytes": 187,
+      "sha256": "fbf6155ba07fdb7ab299e7fdcd769b061aff69fdbc4bbd0525c1084619dbad59"
+    },
+    {
+      "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/vk.bin",
+      "bytes": 155,
+      "sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    },
+    {
+      "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/trace.json",
+      "bytes": 252,
+      "sha256": "51f2de1cf690f7df2efaf1cce37a35f8576918497481ec4cb029654952699a84"
+    }
+  ],
+  "scope": "native controls and diagnostic profile, not soundness certificate"
+}

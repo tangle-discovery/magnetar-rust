@@ -1,0 +1,49 @@
+{
+  "source": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 17.529530940999393,
+      "log": "gate-0.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.656274267999834,
+      "log": "gate-1.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/root-b/post-tape-main/current-binding"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 3.451690399000654,
+      "log": "gate-2.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/reference-fips.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/root-b/post-tape-main/fips.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.16461223300029815,
+      "log": "gate-3.log"
+    }
+  ],
+  "receipt_sha256": "8e76aaec782537f6d5af169f00dc4528ae9581f113ba63975b5468e1b032273f"
+}

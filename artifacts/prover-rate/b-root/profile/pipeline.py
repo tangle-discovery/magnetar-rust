@@ -35,7 +35,7 @@ def archive(phase):
         if not path.is_file() or path.suffix == '.tmp':
             continue
         relative = path.relative_to(OUT)
-        if relative.parts[0] == 'bin' or 'verifier-files-only' in relative.parts:
+        if relative.parts[0] == 'bin' or 'verifier-files-only' in relative.parts or '__pycache__' in relative.parts or path.suffix == '.pyc':
             continue
         paths.append(str(path.relative_to(ROOT)))
     subprocess.run(['git', 'add', '--', *paths, 'benches/prover-profile/native-j.py'], cwd=ROOT, check=True)
@@ -57,14 +57,17 @@ def main():
         'no_stage_gain_claim': True,
     })
     archive('registration')
-    run(['cargo', 'build', '--release', '--offline', '--locked'], 'build')
-    run(['cargo', 'test', '--release', '--offline', '--locked', '-p', 'mpcs', '--test', 'noninteractive_extractor_b'], 'extractor-coexistence')
+    if not (OUT / 'freeze-done.json').exists():
+        run(['cargo', 'build', '--release', '--offline', '--locked'], 'build')
+        run(['cargo', 'test', '--release', '--offline', '--locked', '-p', 'mpcs', '--test', 'noninteractive_extractor_b'], 'extractor-coexistence')
     gate = json.loads((MAIN / 'artifacts/root-b/post-tape-main/gates-receipt.json').read_text())
     if not gate.get('development_controls_pass'):
         raise RuntimeError('post-merge native gate did not pass')
     put('post-merge-gate-reference.json', {'source': gate['source_commit'], 'commands': gate['commands'], 'receipt_sha256': hashlib.sha256((MAIN / 'artifacts/root-b/post-tape-main/gates-receipt.json').read_bytes()).hexdigest()})
-    run([sys.executable, str(OUT / 'controller.py'), 'freeze'], 'freeze-driver')
-    run([sys.executable, str(OUT / 'controller.py'), 'calibrate'], 'calibrate-driver')
+    if not (OUT / 'freeze-done.json').exists():
+        run([sys.executable, str(OUT / 'controller.py'), 'freeze'], 'freeze-driver')
+    if not (OUT / 'calibrate-done.json').exists():
+        run([sys.executable, str(OUT / 'controller.py'), 'calibrate'], 'calibrate-driver')
     archive('calibration and frozen binary')
     put('root-state.json', {'phase': 'e20', 'status': 'RUNNING', 'pid': os.getpid(), 'utc': datetime.datetime.now(datetime.timezone.utc).isoformat()})
     archive('before single e20 launch')

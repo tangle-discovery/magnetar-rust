@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/verifier-files-only",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.043397200000981684,
+  "stdout": {
+    "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/verify.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/calibration-e12/verify.stderr.log",
+    "bytes": 2639,
+    "sha256": "9163a450175e860fae31ac4c753d920d2311ff4aa382b9b486d9404db0678c06"
+  }
+}
