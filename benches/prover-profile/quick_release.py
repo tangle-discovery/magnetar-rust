@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+HELPERS = Path(__file__).resolve().parent
 
 
 def sha(path):
@@ -22,7 +23,10 @@ def sha(path):
 
 
 def main():
+    global ROOT
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--source-root', type=Path, default=ROOT,
+                    help='exact production checkout; measurement helpers remain bound to this script')
     ap.add_argument('--program', type=Path, default=ROOT / 'guests/scale/bin/fibonacci-scale.e16.elf')
     ap.add_argument('--input', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
@@ -39,6 +43,7 @@ def main():
                     help='whole-prover comparison rate in cycles/s')
     ap.add_argument('--resume', action='store_true', help='finalize an existing completed native run without reproving')
     args = ap.parse_args()
+    ROOT = args.source_root.resolve()
     out = args.out.resolve()
     if not args.resume:
         out.mkdir(parents=True, exist_ok=False)
@@ -69,7 +74,9 @@ def main():
         'crates_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD:crates'], cwd=ROOT, text=True).strip(),
         'binary_hashes': {p.name: sha(p) for p in frozen.iterdir()},
         'elf_sha256': sha(program), 'input_sha256': sha(seed), 'cycles': args.cycles,
-        'protocol': args.protocol, 'tape_mode': args.tape_mode}
+        'protocol': args.protocol, 'tape_mode': args.tape_mode,
+        'profiler_files': {str(HELPERS / name): sha(HELPERS / name) for name in
+                           ['quick_release.py', 'native-j.py', 'reconcile_j.py', 'core_costs.py']}}
     if args.resume:
         identity = json.loads((out / 'identity.json').read_text())
         assert identity['elf_sha256'] == sha(program) and identity['input_sha256'] == sha(seed)
@@ -94,13 +101,13 @@ def main():
         trace = json.loads(text.splitlines()[0])
         (out / 'trace.json').write_text(json.dumps(trace, indent=2) + '\n')
         run([frozen / 'magnetar-preprocess', '--program', program, '--vk', out / 'vk.bin'], 'preprocess.log')
-        run([sys.executable, ROOT / 'benches/prover-profile/native-j.py', '--out', out / 'native',
+        run([sys.executable, HELPERS / 'native-j.py', '--out', out / 'native',
              '--identity', program, '--identity', seed, '--identity', out / 'identity.json', '--',
              frozen / 'magnetar-prove', '--program', program, '--input', seed, '--cycles', args.cycles,
              '--proof', out / 'proof.bin', '--public', out / 'public.json'], 'prove.log')
     final = json.loads((out / 'native/final.json').read_text())
     assert final['complete'] and final['exit_code'] == 0
-    run([sys.executable, ROOT / 'benches/prover-profile/reconcile_j.py', out / 'native',
+    run([sys.executable, HELPERS / 'reconcile_j.py', out / 'native',
          '--trace', out / 'trace.json', '--source', identity['source'],
          '--log-t', args.cycles.bit_length() - 1, '--protocol', args.protocol], 'stages.json')
     jail = out / 'verify-inputs'
@@ -140,7 +147,7 @@ def main():
     changed = verify.copy()
     changed[changed.index('--vk') + 1] = jail / 'other-vk.bin'
     assert 'magnetar-verify: REJECT' in run(changed, 'changed-key.log', jail, True)
-    run([sys.executable, ROOT / 'benches/prover-profile/core_costs.py', out / 'stages.json',
+    run([sys.executable, HELPERS / 'core_costs.py', out / 'stages.json',
          '--out', out / 'core-costs.json', '--paper-rate', args.paper_rate], 'core-costs.log')
     print('QUICK_RELEASE_PROFILE_PASS', out)
 
