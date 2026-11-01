@@ -1,0 +1,2 @@
+{"checked_cases": 5, "complete_security_bits": 0, "concrete_NI": "UNKNOWN", "degraded_rejected": ["missing_field", "missing_term", "missing_support", "wrong_degree", "missing_repeated_leaf", "omitted_unknown", "invented120", "redesign_transplant309", "missing_execution_binding"], "full_interactive": "UNKNOWN", "proposed": "DESIGN"}
+TAPE_CHECK_PASS; complete=5; degraded_rejected=9; missing=UNKNOWN; complete_bits=0; target=120

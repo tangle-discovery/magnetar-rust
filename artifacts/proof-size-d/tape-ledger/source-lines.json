@@ -1,0 +1,134 @@
+{
+  "tape-shape.rs": {
+    "original_source": "crates/mprove/src/memstages.rs",
+    "source_sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "line_ranges": [
+      [
+        58,
+        110
+      ],
+      [
+        292,
+        482
+      ],
+      [
+        1115,
+        1232
+      ],
+      [
+        1392,
+        1410
+      ]
+    ],
+    "excerpt_sha256": "fc328ac83365389f52ab8d3888eecffa12a16aa5c0702a429be70aad9f8e6049",
+    "bytes": 13054
+  },
+  "tape-prover.rs": {
+    "original_source": "crates/mprove/src/memstages.rs",
+    "source_sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "line_ranges": [
+      [
+        1430,
+        2182
+      ]
+    ],
+    "excerpt_sha256": "fe2701a06590fb9fe8314b9d198bc75ef58b6fd349df95a77a75e3e1c6ea2555",
+    "bytes": 30220
+  },
+  "tape-verifier.rs": {
+    "original_source": "crates/mprove/src/memstages.rs",
+    "source_sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "line_ranges": [
+      [
+        2184,
+        2860
+      ],
+      [
+        3482,
+        3484
+      ]
+    ],
+    "excerpt_sha256": "f847af3c0e465074a32016c391f2b7bfb494d809d049c091117746fdda9d1c2f",
+    "bytes": 23516
+  },
+  "transcript-sumcheck.rs": {
+    "original_source": "crates/mhash/src/transcript.rs",
+    "source_sha256": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "line_ranges": [
+      [
+        123,
+        145
+      ]
+    ],
+    "excerpt_sha256": "559c9d863bd034fcb929b0e54c36aa9b9420fd70587d76d2dfa3b994d097c36a",
+    "bytes": 1107
+  },
+  "sumcheck-verifier.rs": {
+    "original_source": "crates/msumcheck/src/lib.rs",
+    "source_sha256": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "line_ranges": [
+      [
+        470,
+        546
+      ],
+      [
+        616,
+        636
+      ]
+    ],
+    "excerpt_sha256": "2551763ae61cc39dc59671e015e583e32a27b8d77bdea0f83a5522690fca7458",
+    "bytes": 3448
+  },
+  "scan-links.rs": {
+    "original_source": "crates/mprove/src/c3.rs",
+    "source_sha256": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385",
+    "line_ranges": [
+      [
+        205,
+        240
+      ],
+      [
+        1417,
+        1459
+      ],
+      [
+        1550,
+        1577
+      ]
+    ],
+    "excerpt_sha256": "8847da51f4ce1045c65874842cb9a2ae8b61e166f43cd451bda01c3b36a66f12",
+    "bytes": 3521
+  },
+  "scan-verifier.rs": {
+    "original_source": "crates/mprove/src/memwire256.rs",
+    "source_sha256": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+    "line_ranges": [
+      [
+        1889,
+        2110
+      ]
+    ],
+    "excerpt_sha256": "8057c40af4754bfc83b4e9745c9a221e90f6016fe611af68f7585a8b5cfb6c91",
+    "bytes": 8496
+  },
+  "scan-onehot.rs": {
+    "original_source": "crates/mprove/src/memshape256.rs",
+    "source_sha256": "ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3",
+    "line_ranges": [
+      [
+        1,
+        12
+      ],
+      [
+        430,
+        524
+      ],
+      [
+        690,
+        718
+      ]
+    ],
+    "excerpt_sha256": "4344e04773be30245d5d0e2dcc89234a20292a22cc47f54b9a68d9f143e92acc",
+    "bytes": 4151
+  }
+}
