@@ -138,3 +138,7 @@ subprocess.CalledProcessError: Command '['git', 'add', '--', 'artifacts/prover-r
  create mode 100644 artifacts/prover-rate/b-root/profile/trace_receipt.rs
 To https://github.com/tangle-discovery/magnetar-rust.git
    8dc3eb4..b452969  HEAD -> refs/disco/magnetar-rust-sandbox-20261101b/root-profile
+[runs/magnetar-rust-sandbox-20261101b/root-profile 97ad7b7] Preserve root profile calibration and frozen binary
+ 1 file changed, 75 insertions(+)
+To https://github.com/tangle-discovery/magnetar-rust.git
+   b452969..97ad7b7  HEAD -> refs/disco/magnetar-rust-sandbox-20261101b/root-profile
