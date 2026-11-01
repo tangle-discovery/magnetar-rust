@@ -1,0 +1,6 @@
+{
+  "state": "NOT_ATTEMPTED",
+  "reason": "knowledge_record tool not served; no known documented Runtime bridge",
+  "proposal": "knowledge-partial-proposal.json",
+  "utc": "2026-11-01T12:46:42.255418+00:00"
+}
