@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-01T13:19:15.335781+00:00",
+  "kind": "evidence",
+  "status": "partial; no new guest gain",
+  "best_checked_guest_commit": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "best_retired": [
+    17376,
+    17378
+  ],
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "literal_status": "Merkle retired=18278-18280; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "acknowledgements": "prior knowledge_read#1 and records#2-#5 succeeded; work page updated successfully with supplied digest",
+  "current_pending": "knowledge_record#6 local search registration/code; no failure or retry",
+  "synthesis": [
+    {
+      "arm": "sigma0-six",
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "elapsed_s": 30.095963794738054,
+      "samples": 9,
+      "script_sha256": "a2db2902821e114c0c68378ebade4dd3787347bc4c7bbe684eba3f6cb475a52d"
+    },
+    {
+      "arm": "sigma1-six",
+      "status": "UNKNOWN",
+      "reason": "timeout",
+      "elapsed_s": 30.28080704435706,
+      "samples": 9,
+      "script_sha256": "a2db2902821e114c0c68378ebade4dd3787347bc4c7bbe684eba3f6cb475a52d"
+    }
+  ],
+  "finite_local": [
+    {
+      "arm": "local0-two",
+      "status": "FINITE_LOCAL_NULL",
+      "program_instances": 490211,
+      "cells": 317,
+      "hits": 0,
+      "elapsed_s": 3.589642520993948,
+      "script_sha256": "7b2c1f3ad3dde3eb871497ace55d9b92ab7a72d6db66dad4009ac4c686d661cb"
+    },
+    {
+      "arm": "local1-two",
+      "status": "FINITE_LOCAL_NULL",
+      "program_instances": 490211,
+      "cells": 317,
+      "hits": 0,
+      "elapsed_s": 2.992661412805319,
+      "script_sha256": "7b2c1f3ad3dde3eb871497ace55d9b92ab7a72d6db66dad4009ac4c686d661cb"
+    }
+  ],
+  "next": "expand only previously uncovered three/four shift-mutation cells with a native linear-map evaluator; calibrate it against the completed Python cells before crediting coverage",
+  "guest_patch_calibration": {
+    "cases": 10,
+    "elf_sha256": "6ecaa568b24314537e7b847466ed2815d3b5fa0fa6c839f919dbb43462ccb07d",
+    "retired_min": 17376,
+    "retired_max": 17378,
+    "output_scope": "QEMU/native/Python/hashlib all10 prior seeds; strict4096 rejects all; calibration only, not a gain",
+    "scratch_registers": "out,x3,x4; x1 T1 preserved when Sigma0 output is x30"
+  }
+}

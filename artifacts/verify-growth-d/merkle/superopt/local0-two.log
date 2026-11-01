@@ -1,0 +1,9 @@
+LOCAL_LINEAR_CALIBRATION_PASS known7=accepted broken6=rejected random_dags=200
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=0 instances=16706 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=1 instances=54149 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=2 instances=128777 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=3 instances=170542 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=4 instances=282484 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=5 instances=340955 matches=0
+DELETE_COMPLETE sigma=(2, 13, 22) deleted=6 instances=490211 matches=0
+LOCAL_LINEAR_SEARCH status=FINITE_LOCAL_NULL sigma=0 program_instances=490211 matches=0 universal_feasibility=UNKNOWN

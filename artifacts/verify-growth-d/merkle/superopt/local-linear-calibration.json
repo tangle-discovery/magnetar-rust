@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "rotations": [
+        2,
+        13,
+        22
+      ],
+      "known_seven": "accepted",
+      "degraded_six": "rejected",
+      "smt": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.003879055380821228
+      }
+    },
+    {
+      "rotations": [
+        6,
+        11,
+        25
+      ],
+      "known_seven": "accepted",
+      "degraded_six": "rejected",
+      "smt": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.0002852901816368103
+      }
+    }
+  ],
+  "randomized_dag_calibration": 200,
+  "concrete_inputs_per_dag": 41
+}

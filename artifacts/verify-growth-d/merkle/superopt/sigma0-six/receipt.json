@@ -1,0 +1,96 @@
+{
+  "scope": "bounded search of restricted linear RV64I SSA grammar; last op XOR, sign-extended arbitrary u32 input plus zero; no memory/constants/addition/nonlinear ops; no universal lower bound",
+  "ops": [
+    "slli",
+    "srli",
+    "srai",
+    "srliw",
+    "slliw",
+    "sraiw",
+    "xor"
+  ],
+  "shift_immediate_domain": "0..63, word shifts use low5 bits",
+  "length": 6,
+  "rotations": [
+    2,
+    13,
+    22
+  ],
+  "solver_ms": 30000,
+  "wall_s": 120.0,
+  "max_rounds": 100,
+  "z3_version": "4.13.3",
+  "script_sha256": "a2db2902821e114c0c68378ebade4dd3787347bc4c7bbe684eba3f6cb475a52d",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "host": {
+    "system": "Linux",
+    "node": "cab0300c2a97",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "calibration": [
+    {
+      "rotations": [
+        2,
+        13,
+        22
+      ],
+      "known_seven": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.0003002434968948364
+      },
+      "degraded_six": {
+        "verdict": "COUNTEREXAMPLE",
+        "x": 4159767007,
+        "wall_s": 0.005558084696531296
+      },
+      "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+    },
+    {
+      "rotations": [
+        6,
+        11,
+        25
+      ],
+      "known_seven": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.00022320076823234558
+      },
+      "degraded_six": {
+        "verdict": "COUNTEREXAMPLE",
+        "x": 4294689264,
+        "wall_s": 0.005393318831920624
+      },
+      "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+    }
+  ],
+  "result": {
+    "status": "UNKNOWN",
+    "reason": "timeout",
+    "program": null,
+    "attempts": [
+      {
+        "round": 0,
+        "sample_count": 9,
+        "solver_status": "unknown",
+        "solver_wall_s": 30.038278453052044,
+        "reason": "timeout"
+      }
+    ],
+    "samples": [
+      0,
+      1,
+      4294967295,
+      2147483648,
+      2147483647,
+      19088743,
+      2309737967,
+      1431655765,
+      2863311530
+    ],
+    "elapsed_s": 30.095963794738054,
+    "statistics": "(:max-memory              97.06\n :memory                  28.20\n :num-allocs              1474514097\n :rlimit-count            120498714\n :sat-backjumps           23959\n :sat-backtracks          1\n :sat-conflicts           23960\n :sat-decisions           43473\n :sat-del-clause          61071\n :sat-elim-bool-vars-res  8648\n :sat-elim-clauses        6070\n :sat-elim-literals       8978\n :sat-gc-clause           9878\n :sat-minimized-lits      445504\n :sat-mk-clause-2ary      30868\n :sat-mk-clause-3ary      27674\n :sat-mk-clause-nary      336148\n :sat-mk-var              59375\n :sat-probing-assigned    8\n :sat-propagations-2ary   12212288\n :sat-propagations-nary   113547687\n :sat-restarts            1882\n :sat-scc-elim-binary     31\n :sat-scc-elim-vars       256\n :sat-subs-resolution     483\n :sat-subs-resolution-dyn 5896\n :sat-subsumed            336\n :sat-units               16\n :solve-eqs-elim-vars     76\n :solve-eqs-steps         3006\n :time                    30.04)"
+  }
+}

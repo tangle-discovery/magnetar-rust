@@ -1,0 +1,4307 @@
+{
+  "completed_deleted": 6,
+  "completed_replacement": 7,
+  "program_instances": 490211,
+  "cells": [
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "69c25e2a05d63a861a2d7663b23e9d5c3b44b9cea9692ff2f886f68bc553eb13"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "405c16934889090244f978118d729790dc9a9aa983f50348c14ac913a9ca5759"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "dcdb9b29194d6316a0d2734d8a3045619016c5f46e09f1c501bb6d28b1123524"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "90a6adf2dade690b903574f1525da4a5f27fc1b1ed2f39af8b29ab8bdab428a3"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "0a5c7f12f75d7a5159c829b5a02a32b1385d481e4e35c0a285c8f435f4db77e0"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3f920b2ae6245ca9776bb8611d7e63c714cbadef987e94f9521de0f595b83d50"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "e49a24225f54ed9281fa11ebe84725a32a0a0f9b2f93283cda87ed0d3fa83d5c"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "81556282137132579387dd177a73dc300f4f643f3bd61b94b38645e15a8eaa63"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "20e279f45fc30a60fe04a8c29dc347a25315248e942f7ea1083e9d68208a7555"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "522fab4bae10b7c8dc5595c372b5a0f336139b688665c02a4cf97870d8148458"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "06ab44322035687d65ee733113c3ef620ed52351ea95f0e0a64ac1472297895d"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "d29378fef2faf6fc7ea88a8ad72c56e75da84b10f1915243e9b8d61c1e5dbf4d"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "7696831f88d8936a262ec114609837e6e4deabf98e06a0db8c92d5834571a157"
+    },
+    {
+      "deleted_instruction": 0,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "7ca03631b99a04f937b59d813d5987659518dcaf40545bdc7ec5b784d5b6c01d"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "7c62a64f5caabba992e3b01ddb2f4e504e1e557ed42c8ad79d18419808573407"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "f9a315c8c10a3bdeb4ce4a30fd369effabf6f580bb0d7da0a89a17ea9bce0dc5"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "8d472cec37fed05310dffd032d100221bde133dce9857f3ab8807e439044b761"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "29c35790b3f86f356910d3eb2b7a43caafbd8a3640f2d4aa89f2c6b5529081fe"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "255f878e49f3f01db5cedd887edec3636c007dfa24b03340597e3899f3f8f82e"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "9bd649da6b82dc9635c7e3faadd3076f2695d1b3e1152d66170a008c23501918"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b8e00e503d499e3ee01f79b500ba5c5e95d3b03369bfcf86c14a0c0d348e3d6d"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "d927ff9b8f26a1fe9b4604151a565df1be36bc42e35fea166b40fdf2ad9c4ba3"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "8cfb696a5151afb4ebaf9973f11845589d6598b2d7d086f7087c3676174a6e33"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "1fa3b48fb4bfb3c9582544c5f57ad68173733ccad086b440606a7d1a5cf95c26"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3e4c6ac7b9ef68ebb3be596a85a41d6665015c466a1ed17ab22d5c6da85899f0"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "dbb2006df57422666bfa211d04c25f971d39a08f74bb855356c84e5f3335eacc"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "98c09ade7ab6df1e5298e2711b2bb3d57b30a84f75d1c5b576fdbf8b7406e2c4"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "59c1a924f557a0c3e3275568993dedea418108784d9e9904159da482eed3c351"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "ebdf6a788c0f1b83e80a2df577949109c3148306e6d5ce60cbdc33557a97a35f"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "615d4b63189d230cc41ac5eb7b1c647a3b3865ea5135170ab21452c846edfddf"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "f73768ac69ef3cb8fdd347a9ed48f2bc29f04291c98ef0c0c3e4a50b7ed40ebd"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "879c47d57624b17f1c4305444608b082cca193d74c835b8a8f19955a49eb2037"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "4f5868143052fd40f2736d9531adc0b119df026ed26dd5bbe8d2514ddc767f7c"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "009390c4a3379c75cf5b107674b5e1fedd46175822bd086922c1f91dd2ceb3ed"
+    },
+    {
+      "deleted_instruction": 1,
+      "replacement_node": 2,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "0e193faed6dcb7e4a6ae18e97dcbc378fefa43ae546963ec4ba537ef7d544593"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "580da2e506abebe107221c7c2380922dac2df25b6a17be70b98aa1f005398874"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "5dd294e5921dce46ed541edea5f6574912f0dc607a20911d4b06f95587601553"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "2541f2cc705815ef9de04f734838662c61de75ae080f436194fc8cc65b628d14"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3b602f9935ce1f64a635fd6973ab7f73bbe4a3ca9948c3c7c72841981fa261dc"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "e8a9dc8a322c242fb8edf557e2372f4a42f2805828b7192ff2595c57a14f44e0"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "df2228215e2cf524abe9cb61b68842a5b8acf4d1d0f1d65db266f65075233b98"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "03b8e025c0fbb91a8f323f7b57ea4e48868c0f6b73e876cf9729946e8c5aef06"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "dd608bf2e2733a65aebe17f4ca13797c25f0af0237f7c21bcab24ab9c1e2c81f"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "14129aef227a2286ae3404b0cd5f554656315bc3c927a613efa9a9e87778282c"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "033fc64624987a0e61d28d94ae2b19625e8a559f5c4f12641653b9586401db05"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 0,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "69307235701158c7e26982455e17f084864a673b93772625a1b75f5d41968d40"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "25b54bd44afaa8b8bd87c08c015a9ed757523c637976faae601de5a33bbe8239"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "241c953be36028b57507c41d6589b0f3a8c69e236a8b76ade67f241b6a1266b2"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "f23ffc066d2166f43114f66089f935a9cf290e355a3d0fc65de379fdc8d32af8"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "0c4dc75b8c4fe705aed28a1f6536be06380b64d25bfd05e8062b551019003a89"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "b269a642d37b0380c5c8ecd84da5164bd1d1c4897aeb3c64c7fca141a626182f"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "f462553facaf713cce02267be45ed0653409bbcd1be7a8eaca5ae3b890b7a77e"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "259acf656d19e448706b48d21b0598bc506b001e3cad0c4d60172d18a4f1381f"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "a27caff813f0d314f10acf859409a86231a4edc976ef7e5d3e47ea38de24b5a9"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "eff1ad598147abd111ef77f86069762deff9e68891f0f029fc1ef15fa81448c8"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "870e7be0e468194e9897b0478a8232194d061a88e14ccee1f61bb23ad62f9388"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 1,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "9aa0b185cae4c6420c8abe90dc83999056d595ca45827eac29918d4bf0ab033d"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "e0bce9a0940d30fe11d3b7d04f9d8458f84a689e380b93e88a7fda98444c9ec5"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "692e9f647b221cca8da5d475498d8d82589d477b8675310e451453888399e699"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "71d738c8cf7c2e5ed03bdd789c77de9182ecd2024b47b79257c5e864d72098b1"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "83fde06e840c3db1b16d6b55b8a94c6b6f48a87e39409a530ed4109a6ccf99cf"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3bf6b37c7ad7cfaf129718261f0249f232b5eef2ac5cddc905a807a025b940d8"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "ea1d387e79d623590dfa9bc3c537f864ea689b46b4346bb2ca69626a15e24f21"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "a7147a2b4cb7da92256615542f621140cc78915fcc65bb8334d0c1c44dc4b045"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b57f42294c06f23ebec64e3d6d220b8fa22d80bd13e2e657553a2151fb320e21"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "0d29c18f983d8a57fd4a84b0ede17ab075da56c29b81a220895311cc0f14b108"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "4fb3835162927fafc581d72e0e167c1fb8f452bff8419c6b1883101372fe3021"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 2,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "1728961c9fb726028714dc2f24f9f86d36c6e8df36e3a1f7d3a2775df4ef58c7"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "da03248c31fd106a0efe00c656a5cee32b3ac940e2c83f1408bf8b99e465b1dc"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "e001ac67030ce6075c3e4ac83f9dd5a5544acb94577d5e03ca87b71748d0a763"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "4df65d8afad3901efa1a42cb1f7e3de6dbc94db2c40410fcf28a733d337c3738"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        2
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "0118bff2e07a4bd1a697e696b8cc49045ba27ef3a8ae97fc9c3d76621c661700"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "c6bf074611edccac2213b30b284d25080ca530ee0df0e74e39109de08433915e"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "bd7c05ff75ef173cf87d343c9d92c0307aa61c6e8942868442d35da3461009a1"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        2
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "02dc6475bcc70f7ee747ee5df927a62e1304d20f2d3306b5f98585ab35765cc9"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "308c1d918ec054ad8ce132c5f7bd192c396913f3a95411bcc8b77fcbc5cbb635"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        2
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "5783f01efec057f7853b02a54f50e5a27c69810fce6717846f4eb1a6ff82273c"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "ce1caa92649aaca16b963c0c79f359b59ff4f3ea4010a0268f7c113485915e1d"
+    },
+    {
+      "deleted_instruction": 2,
+      "replacement_node": 3,
+      "mutated_positions": [
+        2,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "3babce196a6e4e99f65756cc155f21eb39ddcbd6be8fbf507d8566ca86b87185"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "387f2ace905d93d8b66947727b7815b84b40230a022a4bf6a15e3356a93ab53b"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "82edd769ddbfd29cabed6816991bae2180bef67b14a404af09585c45d0e6b4a0"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "69443372398a1ef6eb39cb5a3be35b44d60c72c3e247772dd80399d40ae7d77d"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "16b64ec05e26f972bae47f29d3016535f58e218b5309315d33789fe27d35c4f3"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "1307356fcaa1d0130829e566934a856543bb89f784a18df1aa106e0c1e45cee7"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "d7b010a2ce649212d5cb579362e5a298d0a0bddfb07dcda32e50d34f9ea62479"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "33126d5c7c93f1bba37399503c81a787f2bf6078efeed55dfac43093aa20de97"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "bbd2a57bc3ce4a37887a10d15e61695bef887eb66877e13f88691955b9e237c0"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "573293914f3cf16afd1a73a5628effcfc4b2e5af6704f9a910d6c06422084d0c"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "01f6fbbe3aa49078e7e16720cf68e44f2308e95749a76dba58cfbf44fa6bce8f"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "208408963ea8c29270c1f86634844832bc143396b244dd6090342f4fa71e7126"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "355c63518678e74fadc603808c5f4a3811b4d7cfcd603c2f5917a1b951c483f9"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "56f5affec390f5815d8a55cefbc4148c03d4216526c219c67180b62a5a33bb5e"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "f6c4f73b21a50d8891781d6369a6d660c9154189ab2a7348f7c0eacca467b9b5"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "bcd375b5f4e6bc358b711a018341382e3e30a94767c269dfd7142fae1fbfc925"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6ebb8ed5cc3113d6a76d72b99a55e37b2a8fc505b86e843a5cd5e244894d5363"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "a62441c72d234fb427e86388e1e155b2a207dee0ab92925a15290f5618965c20"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "ff2d556af368a15ddd786e190ea93c6f6fb870dd9596a88ef0c78a0aadcfac28"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "2a79a5de4b0a883172b3de9a2a698629fcf2d9e94330f074569342891fbee03c"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "3f6fb12a5c96f63c4b0e1f5fa74df0109a77ac29ad8d4eb8461f3bd63036050f"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "ed3e5c1b611bca107446fc88c1f9f5a7e6e3833a33cb36e90c79303f8c17f0f5"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "e7e4ef15494d8aa8d73ea9852fb13709cb8456fa3fb810083224cd6afba96fdf"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6ac0ae877ccc5b66584505b66ac464668baa3ea26dbf9d43bf73c30f075cb4ec"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "e1a162dae3871f8757612af9a3b119e61a446e03578e4b788a56adacfa8549a3"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "0c39714b7efa806ac16d9b48ea16a04f19cab1b3e448652f97263cd58ed8343c"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "30b396f8db816f0f504d70923847cb0880cf6cbf907a36c4144657433f3c2f14"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "ada88ed7f7865f941ec2593e226e141dc8a74e21f9f991a1be668d633d04d652"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "57a00c2fc39a831af626c0c9093c27089a36167a3b84e2d5abaf9cc9c0d822a2"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "667290cf76444bea1e3f6d522741ec4c9cb5134260f63152e0155ec59c7e7b34"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "638c59fdd0bb1b1cccec88eb344843dd20dea07f606d6bdbbee673a18a6f7295"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "43211c28ee171fb54f6862f25c19b909298483756431d06a6e8f505bee4ddc59"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "4c007c3af8c95d9619814137acc70bf033ba7d7a0b8aa1930ca84ff0ad4c91d9"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "a37fdb31d000eee4202c96d7b1abfbe1ddb92afd28d3d3b5cd19c76c07bc207a"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "70dc9717fad9985f6d622f4a737c8bbfb6adcd153568cde38a72369161d9b0f2"
+    },
+    {
+      "deleted_instruction": 3,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "e9f73848fc6887cd2de5e09ce47bd8e5f43d92567fb6945bb3c0388c3939ff57"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "dda93b860aab79f8c09b68c9694ed42affdcff7ecfb803a08b873e54e405e99b"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "bdc36a981e781a8b05ed833a23f8f8ce3c5503df142e957ea503115783f6dab4"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "305df4432a6e09ff5eeb38497c6ff3d3307da39066f04da0ebf732ffd9462f56"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "64bbbad8d4cb2fd8e6d42ccff09cd1717c8ceca92b06266ef144afeced75ab23"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "a2b4263038d7dad4d5b17d874fa82a0e2488e30fd2dc21086ba1f181f89995f4"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "17d1670c581d299e0df31974318424339e1b2131ecd74f2efd1d5847849061f5"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "e14b9a9e2c3c74448dd25c37d28ad281ded2f1b598499fd11f58596327e411e2"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "bc74d494abe9ab8003f6a6bc4f45b928b6ca70436a0a200ab28254674f026d62"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "1ab05e783572f23dc11ee4d5bd5c1c85fe30643003d0bc11d289711ccdb7c830"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "be584fdafe54175b69e3bb4645ccfc1cf57174f6d56f4fbcc7d8822a806b2592"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 0,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "8b329e465cfa1598a493dcf8a00ee9bd41d9be1b235da0d48f0626a4ee07cf88"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "daedc57c48f2a01d6a53bf7d7a5b51aea6a6277bb67818a5641eb18eff755e49"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "af4bcfed776eae52d12723b89abf4b59ae24490432f2fc45f77bd2631f71dede"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "479ffac267fe0aa748a3ba11395a7c77da676b215f48ca9c750489727152214f"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "2b913e49eb363a2b249dc43ca69e0dc48fbb8d33f6a8998897ac8733eb06eb1e"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "85dddc0408dd15b16a58743cf1337d53e2084e67c4788319e13f36e01ddffcae"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "4a53992995e21bd87b469443843777027095d57e572bd228820b3b8452456cba"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "198b3c90e2312fa430be0e41f4861c61bc1993f5aa4c0980899bb2a2259b6dce"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "e2df4a326332c031e723a34d58082081a0352a04c327cddf86982fb249459b65"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "f09479ae3119bca57b17aeeccc6205c8525885a4d54375a3421e9c91ad18fb1f"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "35b69c249d74be773c743a86524d9b2a473dc77918e6fdbb87f661e7a503535f"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 1,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "151370824c7a37e5d21eba91eb5de736a06f329c1ab422d8fe4f12c8b07e4b5a"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "d364520ad04543ec7e5bd5620d51449a84ae36eb2b6344a1108740c931bd1c5a"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "722f3c22a5562358fee4f9651265156fd9fc721667d4f3c65cc2657dead66373"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "b4a4b190f3d4838f7768384b0954e08ee80c2d6ecb2c03b924722ccc5e5c1afd"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "c4fe5ae5ffff57528faec51d81450ddec63c94da6ca7e50eedbe737de43aa7c0"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "954ffa8ee1161b2f2faed8cb81d1124774efe8d6968ff91f7bb87eb167c49bcc"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "bcdacb9865f65d0fb236aad15b9173bcf19f71bf8f8d3c96787a550e0485c047"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "8f9f20373cf269f6758d0917cb1ee50c1a80f02baebbe0807e078e424b7919ae"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "1481bbd919a1913680bd2cda56d57f5aced409d311ada1c87871442d9df0308e"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "f454c123a7aff5c3d7e38ef6c74c623a0bd96be338adb1ee9e588f24e606e20c"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "843934468c5a4e84e81a371fe3bc2dcb07e2d84b52961bcb0177877288cf253b"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 2,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "775b88e0f65f81e13c2f9ee1d5e470ca0efa26ac0499032223f033e56761cde3"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "655a1bf55bb72c87ba7c9a0312fbb12bca2133bb5468f69e421d5104a318489c"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "bf80e9bf60893840683e674ea4c9be6a98f32362773700a9cfc943c3220ef166"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "ab725b94f4cc170c1fdbd44996073a2c6acf56347c93cd9553da079e073863d5"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "ae0c5ae1ef384b7918b953f9792ddcaf6e172a1873e00fb82de44bd5271544df"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "c5bed8eacf8d3f47473e9c81de529f31d01d1140536d4e890414d150e7465bab"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "a288cce149f146ac1d77fe4559a81c785478e10cd8be3dc3fa6fbb9b67b74f88"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "7ee359804d6062a05e8a7b69295d7d4f35bbbae69225524dc21899d846fe5b7b"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "98ca2e252fd487db058ec13734fc4db7bd57aae6924a53527988096bb30bd1d5"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "534d27359524cf10afb77329f17ab5ef98b9fabab9f1f2bc90fb7a27d0a27df5"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "decee7afff0d93e628389f4615e98a4959097ebda17506ee51129b2ad74f1e25"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 3,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "8912c034081da3c8478951abef88820bf1c91f45060387dea121a1c6a1dbf724"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "b12a5a3873ac56ca85baa869d20df377aed0d8141707d1c46e6fc5a9d530dddb"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "baa0687b0cc23dfcce2d6ab7a8b1ec9d563ae83471e9024c5a121c68460785e6"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "63850f59e9366a53925e98f073e65c605490c8e3e08ad7c5ae2408be2b1dcdd0"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "97891f450bfc920a7a0cc04401a3b18e7dbf5df13704fd22b223474f7ebe5f83"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "c6fceaefd7def7b1f9e0dc03592b05bd693e6ccfeee9e7596d35e7e54a82c39e"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "8120016074777216c0ca979c018cff628b15c9e59f2bce503fabf1adc525681a"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "709438d753efbab6e94daf1476ed0ff5d5072c71e00c9d67cb982c28831ba223"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "2e4b945b2f38f746d527b45b4e271912ebb76106771e5e49d549476ba812b8ed"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "bbca0839191c70dad846e02ac5421dbcd09211ff62d80a9003e9bed458e9b595"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "4a2d19a4ca24479ebd2c232af49302eba675346fb8b2b4b6cfb78a6b93a6fa16"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 4,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "941cacf36215dbe5bb64b64ba44c9d79b54e827056420a211b1838f359dfa23f"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "9d5f1db0968b15e07574f5d53667dd313eccd129fc6f8f037a90ca0cc82d24d1"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "fa508d4c9787c1bc1ab9fad341e9df3b7bcb8819a6ce7b0aa94e80625d5df470"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "5483af4e415d10288fe1853425d7e86b1a28bd1da413eedf178c4bc0682931c0"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "5d12c518b58d36f8f49bc29f812f0e10061b27d5b383f6cb0f768fee31299f2b"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        4
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "fbe4b14c0a0b5f6c454fd457138d0cb8b9b5aa8d41c7933c28ca9d55bee79fa6"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3d984e2730ea2af83245fc9581ee5c33c6bef3df99f89f913a81c9956ca42f7b"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "5ec44b836a0c9e368bdf326f591d8530796528438fe7e788e921516d453d7ee7"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "a0b11d59728c9f48891addf3ba6a81d7f83368035c635abb19716f8d8544eadd"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "75ad8a78ca3e05ea7eb0bf33f0f9f2ec4b70f4308770f7a5fc22e897b6fb6b08"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1,
+        4
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "2e1d5b366144dd07cd3d0b601fbc6bb5182ffa8b989b60187b7be09eccc24b46"
+    },
+    {
+      "deleted_instruction": 4,
+      "replacement_node": 5,
+      "mutated_positions": [
+        3,
+        4
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "7a4bed08b15ae486860127898cebe360f9f8b1b4a942620aaae2c927c109f355"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "8385a7cea335e67483b02a1411860c30cb4440c70244b753b07a50701e5a4518"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "4a83565e75190c120850099bc3bb6680d7c1b0cf8b718e78fac386b59881cd4f"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "ceb7ab99c5a6c5c19a8a40df1b8ebb75b174938c5546b056cb84aac2c389c135"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "f2aac29cdeb05377f43f46c2fcbbffbf2cb6b99a033e224dd1d4417627f54fda"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "ea831913ba4a7d559cac0fda19036e80703473871126d06cf0a73a032efe30f9"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b69e5e6d950fe52d032a31ee3fb3dd28aa84f22abb4bf3c049de1c03f279c1a0"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3c9b49de3aca19f174779212373a7d9c68c3fed80aec60ada46dbda36165c905"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "1187e31fff5b445bd28a70a2394ae1b4982af86f7eb7b20be7921a1939b868af"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "7ac44ee49aadd809799b538fe3a7be2160d2feb4d20e39251602793242b42802"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "8e367e4f3cc56bf269880ee08e24739dd049261f63212c18fb4e954e3526da97"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "cf24e6965ca6d7ae350b23cc2071ad5bf39573db052103c6f71a74d961b5f9dc"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "732b78c38985cecdb9bb795bff59bab7b73a0958bf3c9074bc77eae899cc12e2"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "97e8c641c77e24d90cd590e66bdd3f43f5aa40aadb60d406686a4150603cec33"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "1f6625220d311c49d83ba6dc02f4f71a269e38e8aa87b2f1713101a7da27576f"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "7b1761acb927f3bf493fcf99548e3a14f189fe35752066e8c2ca588b283ea3b3"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3f91a8909a25e32f57d38e3bf13e6e87e4fb078330ac5e008acc0f605a0dfbcc"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "94e41e89a01fa11385883ac3ea336d46c17b6974ae00b5a843f51150fc4eda73"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "2c668a7543ef01f6274df1bfef55a4b120c1b1e7c5591e8325b50d3214b7f3dc"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "b3a3a9367330436bec50e6e54061f9fabc98de387cd0e8dc65af4c8b2339772a"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b00ee98c26605eee289eb113657ef5442168d911ecc674b2f92b2b45b27f49c3"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "c3b78b397e9c10f262a6df3b04a3de5a662f5949bf1c19eb4f6aaa4105fab3a1"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "52c1b54f7fa6647d5fde814ceebb9d6586d0cdc9e946035ef6b439bf71858508"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "2acf1eb603eb746635ba142b3ef1246be3867a1ee83cedcb1cdbadd50cf0a8ec"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "ce3ba90b75569629d8e06386cd163f691315e5033902e6ff3407226dc9e0b5f6"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "7eaaf091136a02059101c3712f38fbffdc6a8ee535390e76314b2aef1fe6502d"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "03b2881c5fd9c3ee9cecb6d012c803227c363b2cf48682f87ff7c1dd5fc7f562"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "d3f43127ade8a8ba91bf947d83c2617c2309401348fcd01ca11fefb9dea0550b"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3dec67811e076c688d114c329ea4daaf4d27978e49e6af19dc4e17cda5c0251d"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "ee3fbc565a3281e88bb0d8c409716f035f63ceed7067e69a16347458c2cb3f50"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "342b42f00fb6628691a46c011fffd23254012f8d3e834479d21ab0b14966c9c0"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "b93d8a974c1933930979d23f5c90f18c014dcbd65912dad8d0b2de5d9f8e0a95"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6c21215b58a96085ab98e53a3a56d69e700f0a6a19dc04829d21ec8f5c107638"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "26fa85f4b7cd9b65ce121325cce74a6055775ff27cebfd08141eff3e6e64f9cf"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "ec2ed05cc1892a7b14044a123ea86f144a0e1a3af398d5408596c60681d6d8f7"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "70f76340f8533223e3f1597ef4ec49d4fce81e53ff55580e37673ffc9d6acba1"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "b2f740132c2f59a738b441a2c71c6c5ddc8cec671f5662b2e7e8a2b01e56d4f4"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "bd3a87b727c43cce0ff1193a691ae27438dcb095e11861ebc818659008a0aa9b"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "f23a5873c2242c11a62edebb94fc1eac5c837b08b4abf44f727adf04e7ae7d7e"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "23eacf32ee127b3a878dd89012e754a39266da4acbebc89f035cc4182ce8d113"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "51963eddca061a86f727fb17be08e26f6f682b36b98359af107a1371c39e0b1e"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "c648ff119ef8959031553857a869e7b435524291926f162b883a28621f92c9f2"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "9ce9b4485ef1e64f58782d9fabcba2c4610a42d2d0aa0b2a0800e142d7828efd"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "da327958978597ad487155df5ec78abf0b1baddb6079c60d4651108aca667f48"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "8018ce112588fe4eb83f60a9c5c2349cae98b63abd01f5bb4ed734c058e705d4"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "8b30407545e9d2bf4117983933ea6f6d7e6cb1fe1f958b125eb1cbb38e928595"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "4bd8e83861e3edf512315d0bcf9d4dd045cc404241d2a9f8291b3a8935b4c3ac"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "1438634192753173f4ad9a7b278a26dc9b5fadfb1fe48e105be9df7e26dd40df"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "9c27c54def2d58a796c46fdae8951aa1cedef20fdf8967071bea47a641dd2fd5"
+    },
+    {
+      "deleted_instruction": 5,
+      "replacement_node": 6,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "2bf6cfdf104325705a5b6accfabe223f5815b544b93b9e6e379ae12e596ddc8b"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "b42dd3f437998b15e57a5e21b0293ba5b30f6148cbe1d570277a918b8d3ed61b"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3415bab51dd80abba5bfcd7dedebc58bf292307be43f6acf7c497a8714090923"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "10a1435bf2d2357f3add15da9c67e72ee95197c2a32e55b18901342f184cdc1e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "a82ea6a63e9186023167c0d3e4a3c3025f568367055b82a9c7180674029f43a4"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "7acb6e58fcb49988c020ab6e57bd3ab03b9848b32da92bcfb7dc196d2d56adab"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "8804a872ccd28c1987e8db09114b1387c31640f1558561385bcf1728aede7a5e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "d3c1e82cf4ffa8a408c632f4a7a4cc67a91d80782a40ed85b367a96597b676ab"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "f6c92fca2811cfb59a65fdbb022fd1a68172b41ad0f60e655cb82d96ab53894e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "91e4f902471ddadd008f4cc32d0de4802902fafba6695f262c8caa6a6ec7a0ec"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "af26122145a07a91cf33efa8e7df49713c253108743eede217418eafa940d52a"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 0,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "1eef76187bb98d04df4b63f9a366f498cafaec1a304c08420ef2f5318d648d1a"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "0088ef0b8c8c79dc89021c8865a46c2778de5db6b4cd506109c302ad92057e80"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "10ceeb95e6db2ec927f899f426ad3e19cde473a46184ef075b27412cb50dcdd9"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "a5254c6c0dc5823a12b609378dced85dea957e426e357387c07e11a5e8ac89a0"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "76eae1626a7d4d3f6143a5cf13d40dbad3cf21e312dfd948f935cd4da85709e6"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "f58df7267834f9e69634aec6dcd6fb7e89fa852cf97b5fecefb2fd74bc11981f"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "1d9fd572dce4e39902f51eb69fed501742c5388bf1b87acd2da40e087f600b08"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "28137b18780a11b7dd022603c92f3d0085487d9cb4ca9586cc58ed2c7a0b9729"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b362977262b71fcdff7c49c84aa427ffa2b5e44f3d884496e11a4c682fa9ee64"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "51ec651ea931c9603ea742f07f5eade425685af456ffdcb1b113df9f2ec825f1"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "6d5f4f86c6793fb56457dd16fe56ee8e0eaab875d5bf0c06b145626aa2fa59b3"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 1,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "245df06c7723f05010ef6c97d6355aac61771f4775061b06051d53155ce9fb76"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "7d6748a444bd6ff4fa85c094b6629cbb543ffd027127adc305a4b099e000688c"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "d5245c3d4fa6b16cf75098254622d8cb9932006820b5ee031b70bb9a9f697a3f"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "649459b17498c655549b3d10771d5bc3aa622e13803132a8871b0b950c65a377"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "e59d8d22c0f8b62000f8874716d5a12b8066e0954b4cd4ff3986b646cd900718"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "63decd49d4cf1c1a5b7952cfdc32008c519c32ef08ebdfbae55ce3aaa50d951b"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "dfc37a616cc8c91b298e395325d76989f4617b60b41478f979ddec240f4a74d2"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "235cdba7b8c9354491e7f485a556843465aede9292083fb23d69a789334a452f"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "d63a630128c36b3918e19798360b9afb5981e9ebf44c9d2eeeecda125c732e0e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "542881409864e9f36840108d9fc88979fac6f6a3534b1c20f2e1debb9721c524"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3d3485cff365063e51295b6baddc001458c4dadbd9cb794efe608cb5c8323adf"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 2,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "2b193192aa84bc7d6585b378b192cb21c0a0348252e2ef77a891912bc2f9c07e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "c4037e7734e42a090895b669231a031d2dab4d3e305bbef8c14a3d1786af3bb7"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "c3e22e960f0371a2ef552dff97e12d5d07615f67e6ee6875d47390a1f0125c18"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "0954b45b8d35eea26bc5f35f3da2a8423a73e781f2144ed042c4708a3b8c6397"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "386be1c963a8f9f9699db0d1ee54a75f8db61466494c66a3728053470dd25b34"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6176e312ef971fb9847d135d720240f6372e1818fa776165d694daf3322826b2"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "ab0c35bf0f090250b92fdb2da0b39fd8c0faaadad7b798e5116061456053867c"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "e8944fea0303e74d8df2b7c20487d74e76bd4deeafa24f97b6e830de152489d4"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "8d76c3d76db636c68e88952c2e7dc0f4435cdbce9a7fb1c077fc4e5f99666290"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "f1e715ec273abfd51f4db5aad74483bdffde04d05407af3eb266fba09fd76618"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "c1d29fe798d61f1ea839a427488263a21f53706ec1a83670c421974ca3c98980"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 3,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "4e1f6690d0752bd86c5345b1213dea9c0b6f7634415994f12110a84cbf1566e0"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "3766ed2f5e28d7dcbe5b46969d46542359b117c8a7a812e4899698c28a58202f"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6b7e32cd8d8ee78ec775a38eb95541df7be93e09c7ad763c8547d875c64d1cbf"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "893e5b29d5c1a14b8c2a2973423e79efb2dfb66f94673eca5949936edc4070c7"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6d3adf4e67fff455599817bbaef443d53ede4c8d282dfb339ce8bf2176279a59"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "559541abaccf1440229fea92539db1b2e631a488d7b98221fdf0eee47fc9c3b0"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "4a10f15cfed6352051a507a48fd125f4fedba93bae8774f3ffc5a5abe9996cf6"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "6cf74354938b0728679f6938e5406e3a4e57cfaba54d928ebd4b45eaf8f98c96"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "6248b090c8cc0ad3e348439b3b48c78cae7095da212cce71abebd799a6bdfaf8"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "c387724f0e054c0aaf27e5c0a54ed3cb4ec7dc77e309d7c52a0e47a2dbdc27ee"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "8028a2976ecdd365c110c21bf3293705f1def0df99da35e31a38522e36ec0a86"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 4,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "acba87c1c12d5316ab74e5cc405d73dfe117e8affc2a583d0242e0f5c529fc60"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "a5d017d72bb1d3ea6ef20a50c49511aa92bf47e3bcd82ce75b798674636a5ca0"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "6f003b796f6f04f1d55179fbadb46eb7deb8863f4d2cfb191dcee858b8815233"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "0523cfc83f47a33ef4016e24dc9cfd1ede4bad7a646da53e6dbcd1b123aa0b39"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "bfa45ae2d7d807068e4659a57cf7f22339ea799727e8035e1390eaaa6fbd28ce"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "72bc95e68afc793ebfd879d40003d799901550d35960d3c0fabde9c80c4f158e"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "5af337d47ee814d2529dfb947ca8978e1cb1fa57722da1bba5ed7d5484bc0fe4"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "8109366e71f90d83c7603c4679131a73fa602d9fc6182aa2f121488af6daa9f2"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "1e843da73a15b4c7f9ff6a9c51dc1d68abec682a10929d18ca6ddae0cb1cbb36"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "486242ab358be837e4f2b31d4bda40ff8ccdff6e151e6d00ceae6175a5c97ef7"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "9a1bc9f6d652a047a89e8238c3ce235e01bfee38226d712ffa04ba9ab17394c6"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 5,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "d3fa3ebc7eb09fea3dc43fee8271458076fc5191320277e31497c70079e057c4"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "9fcc03751224c6fc5216fa0b4e2ce3829e1e688f238686a1787a2bff7d521cef"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "0b8142fa2d31697323a584d7b66734f6e3e21e8cae3804d9481f852badade6ec"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "6fc858d1ee2d41dffe45b881df0b8f803d48c60734962a47dab315622cb09dad"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "5860da68f8924bd9a90b315b7972fd74317f53b76ddf59bdc946d4e7e214cec1"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "406e435bd5a657cb70279d1754b5280ce416bcb48b25020b11e1640556d7d405"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "38fa672f982160a74b0d7fdf0c0ebd7b09e5918939e417a00f3f0db664275767"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b7fbc6d11033bb3054e46be3d17831543f374566840e1281c26c67d5167596f9"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "4e5bbc825eb7fe4beeb52fdb101b0cb5496df155e8d06caf9017095e973220ee"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "a99f3917589f33224b47b8da0f01b29fadec31638b23995d5bb3ea0395414aed"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "206a59670ebb1f2474e480e3c90dbfd9f430338ae6b86c66213ddc502b7aac27"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 6,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "b0ae6507818cb156999f4ff6caf466bd909e26375ba9a28ce65027444d78f165"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [],
+      "immediate_domains": [],
+      "program_instances": 1,
+      "matching": 0,
+      "coverage_sha256": "34b6fa75c1c46ce8d431b806a80690e405fbcb0b18e78105704b73b3cf597d14"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        0
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "1dc4cf95794594daee9730fb6ab6baa7d75c0dd21db115f527e4e0971c7c0a60"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        1
+      ],
+      "immediate_domains": [
+        32
+      ],
+      "program_instances": 32,
+      "matching": 0,
+      "coverage_sha256": "0af89256cb3f86d93a4529c1423327283259842e12f49e9b562dce2cd358a73f"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        3
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "638f2ac4d4a5ca1ff99c404fad71f2f19aeb63621c521ab4e6629b7b76392299"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        5
+      ],
+      "immediate_domains": [
+        64
+      ],
+      "program_instances": 64,
+      "matching": 0,
+      "coverage_sha256": "3d7683cbddcd01603c7288c733184d08a3ac32abb8111b4e9e8b8da586da9783"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        0,
+        1
+      ],
+      "immediate_domains": [
+        64,
+        32
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "c3c89f5e57e8f1cbfcbb48dd7598a6dd064996a437615839366aebc3b8c92ff4"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        0,
+        3
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "419f79448494e1caa47802f4ef5e361f8966ec1d208d71ebc0a095f166cf4e80"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        0,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "9f3b458a237b9ad0e2360baa26d644d96eada5aabe7b10cac80d5e3e3a318ed2"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        1,
+        3
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "3a52cc20ddc3cfc90405414b9944b8d7495f3f65cb182fb3e35bb6b9de2226ee"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        1,
+        5
+      ],
+      "immediate_domains": [
+        32,
+        64
+      ],
+      "program_instances": 2048,
+      "matching": 0,
+      "coverage_sha256": "5fec794cd5eb187b3ba1a977a62f47439dfaa3304575a4aa8c7d9dd4fb1632a5"
+    },
+    {
+      "deleted_instruction": 6,
+      "replacement_node": 7,
+      "mutated_positions": [
+        3,
+        5
+      ],
+      "immediate_domains": [
+        64,
+        64
+      ],
+      "program_instances": 4096,
+      "matching": 0,
+      "coverage_sha256": "7f7c00d42545b462e8db283ee7b889942a59330adfc684898fd6e1b6210615ce"
+    }
+  ],
+  "hits": []
+}

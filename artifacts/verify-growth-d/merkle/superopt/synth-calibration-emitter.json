@@ -1,0 +1,121 @@
+{
+  "scope": "compiled-guest kernel injection and three-register scratch allocation, no gain claim",
+  "kernels": {
+    "sigma0": {
+      "program": [
+        {
+          "op": "slli",
+          "a": 0,
+          "b": 1,
+          "shift": 30
+        },
+        {
+          "op": "srliw",
+          "a": 0,
+          "b": 1,
+          "shift": 2
+        },
+        {
+          "op": "xor",
+          "a": 2,
+          "b": 3,
+          "shift": 0
+        },
+        {
+          "op": "srli",
+          "a": 4,
+          "b": 1,
+          "shift": 11
+        },
+        {
+          "op": "xor",
+          "a": 4,
+          "b": 5,
+          "shift": 0
+        },
+        {
+          "op": "srli",
+          "a": 4,
+          "b": 1,
+          "shift": 20
+        },
+        {
+          "op": "xor",
+          "a": 6,
+          "b": 7,
+          "shift": 0
+        }
+      ],
+      "output_node": 8
+    },
+    "sigma1": {
+      "program": [
+        {
+          "op": "slli",
+          "a": 0,
+          "b": 1,
+          "shift": 26
+        },
+        {
+          "op": "srliw",
+          "a": 0,
+          "b": 1,
+          "shift": 6
+        },
+        {
+          "op": "xor",
+          "a": 2,
+          "b": 3,
+          "shift": 0
+        },
+        {
+          "op": "srli",
+          "a": 4,
+          "b": 1,
+          "shift": 5
+        },
+        {
+          "op": "xor",
+          "a": 4,
+          "b": 5,
+          "shift": 0
+        },
+        {
+          "op": "srli",
+          "a": 4,
+          "b": 1,
+          "shift": 19
+        },
+        {
+          "op": "xor",
+          "a": 6,
+          "b": 7,
+          "shift": 0
+        }
+      ],
+      "output_node": 8
+    }
+  },
+  "templates": {
+    "(2, 13, 22)": [
+      "slli OUT, SRC, 30",
+      "srliw x3, SRC, 2",
+      "xor OUT, OUT, x3",
+      "srli x3, OUT, 11",
+      "xor x3, OUT, x3",
+      "srli OUT, OUT, 20",
+      "xor OUT, x3, OUT"
+    ],
+    "(6, 11, 25)": [
+      "slli OUT, SRC, 26",
+      "srliw x3, SRC, 6",
+      "xor OUT, OUT, x3",
+      "srli x3, OUT, 5",
+      "xor x3, OUT, x3",
+      "srli OUT, OUT, 19",
+      "xor OUT, x3, OUT"
+    ]
+  },
+  "base_generator_sha256": "940f0527d659d1f45f8f064a33465f4b4b3a0d96ccc9d75aa0a53bc824147821",
+  "emitter_sha256": "83946b521697292d777253c70d0dab5214933cb3989e1201b71de823469d07f9"
+}

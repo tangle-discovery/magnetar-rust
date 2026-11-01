@@ -1,0 +1,36 @@
+[
+  {
+    "rotations": [
+      2,
+      13,
+      22
+    ],
+    "known_seven": {
+      "verdict": "ALL_U32_EQUIVALENT",
+      "wall_s": 0.0004015713930130005
+    },
+    "degraded_six": {
+      "verdict": "COUNTEREXAMPLE",
+      "x": 4159767007,
+      "wall_s": 0.007327552884817123
+    },
+    "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+  },
+  {
+    "rotations": [
+      6,
+      11,
+      25
+    ],
+    "known_seven": {
+      "verdict": "ALL_U32_EQUIVALENT",
+      "wall_s": 0.0002572089433670044
+    },
+    "degraded_six": {
+      "verdict": "COUNTEREXAMPLE",
+      "x": 4294689264,
+      "wall_s": 0.008115891367197037
+    },
+    "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+  }
+]

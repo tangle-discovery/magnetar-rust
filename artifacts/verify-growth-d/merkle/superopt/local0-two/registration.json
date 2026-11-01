@@ -1,0 +1,15 @@
+{
+  "scope": "finite local neighborhood of known seven-op kernel; all2^32 input equivalence decided per linear candidate by32x32 operator equality, with SMT on any hit; no universal lower bound",
+  "delete_domain": "each of7 instructions",
+  "replacement_domain": "one prior SSA node0..deleted+1, same replacement for all deleted-node uses",
+  "mutations": 2,
+  "shift_domains": "0..63 for64-bit,0..31 for word shifts",
+  "duplicate_policy": "overlapping cells retained; counts are instances",
+  "rotations": [
+    2,
+    13,
+    22
+  ],
+  "script_sha256": "7b2c1f3ad3dde3eb871497ace55d9b92ab7a72d6db66dad4009ac4c686d661cb",
+  "smt_script_sha256": "a2db2902821e114c0c68378ebade4dd3787347bc4c7bbe684eba3f6cb475a52d"
+}

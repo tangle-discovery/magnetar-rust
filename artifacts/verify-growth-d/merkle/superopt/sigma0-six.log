@@ -1,0 +1,2 @@
+CALIBRATION_PASS known_seven=ALL_U32_EQUIVALENT degraded_six=COUNTEREXAMPLE
+SIGMA_SYNTHESIS status=UNKNOWN sigma=0 length=6 samples=9 universal_feasibility=UNKNOWN

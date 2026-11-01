@@ -1,0 +1,73 @@
+{
+  "scope": "bounded search of restricted linear RV64I SSA grammar; last op XOR, sign-extended arbitrary u32 input plus zero; no memory/constants/addition/nonlinear ops; no universal lower bound",
+  "ops": [
+    "slli",
+    "srli",
+    "srai",
+    "srliw",
+    "slliw",
+    "sraiw",
+    "xor"
+  ],
+  "shift_immediate_domain": "0..63, word shifts use low5 bits",
+  "length": 6,
+  "rotations": [
+    2,
+    13,
+    22
+  ],
+  "solver_ms": 30000,
+  "wall_s": 120,
+  "max_rounds": 100,
+  "z3_version": "4.13.3",
+  "script_sha256": "a2db2902821e114c0c68378ebade4dd3787347bc4c7bbe684eba3f6cb475a52d",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "host": {
+    "system": "Linux",
+    "node": "cab0300c2a97",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "calibration": [
+    {
+      "rotations": [
+        2,
+        13,
+        22
+      ],
+      "known_seven": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.0004015713930130005
+      },
+      "degraded_six": {
+        "verdict": "COUNTEREXAMPLE",
+        "x": 4159767007,
+        "wall_s": 0.007327552884817123
+      },
+      "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+    },
+    {
+      "rotations": [
+        6,
+        11,
+        25
+      ],
+      "known_seven": {
+        "verdict": "ALL_U32_EQUIVALENT",
+        "wall_s": 0.0002572089433670044
+      },
+      "degraded_six": {
+        "verdict": "COUNTEREXAMPLE",
+        "x": 4294689264,
+        "wall_s": 0.008115891367197037
+      },
+      "forced_known_grammar_status": "PROPOSAL_ALL_U32_EQUIVALENT"
+    }
+  ],
+  "result": {
+    "status": "CALIBRATION_ONLY",
+    "samples": []
+  }
+}
