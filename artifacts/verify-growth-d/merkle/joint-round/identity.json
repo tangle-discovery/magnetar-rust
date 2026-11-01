@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-01T14:16:05.988561+00:00",
+  "actor": "magnetar-rust-sandbox-20261101d:s3:s8",
+  "resume": "Runtime retained role; new native session; physical continuity UNKNOWN",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-7fb4d9f7ebd8",
+  "native_session": {
+    "id": "retained-session-c41d608333b4f6c81f44d128b05fe4001b041e62d263f78131d5f94501d2ef4e",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T14:12:24.302Z",
+    "lastAccessedAt": "2026-11-01T14:12:24.916Z",
+    "providerSessionId": "01a19774-4ede-7322-864d-60556eb88b96",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/ef5d1e5f314924f8e794d8b8e6ef58cea61e4167cdbce451f2875722e2eef64e"
+  },
+  "new_materialization_receipt": "UNKNOWN; inherited settlement receipt describes sandbox-7eb28a7d190b only",
+  "requested_model": "Codex gpt-6.1-sol/xhigh/subscription",
+  "retained_evidence": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+  "best_guest": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "hardware": {
+    "system": "Linux",
+    "node": "b59c2905ab65",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "files": {
+    ".codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    ".codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    ".codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    ".codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/merkle-representation-settlement.json": "0cc8bd3828038883302f17b97b16670a67863fc54255df02e1052ba6635e7c0c",
+    "/home/agent/inputs/merkle-parent-representation-check.json": "55a36ff90bf00c9bf6e3524b2f3bf7f938a7d4d354363f0daa65184cca075452"
+  }
+}

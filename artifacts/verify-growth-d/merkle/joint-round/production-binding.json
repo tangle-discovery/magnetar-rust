@@ -1,0 +1,27 @@
+{
+  "status": "PRODUCTION_RUST190_BYTE_BINDING_PASS",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "normalized_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "retained_normalized_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "exact_match": true,
+  "inherited_ref": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+  "source_hashes": {
+    "guests/src/sha256-merkle-path/main.rs": "9dcafbabc6f8ae2b380a7a8f37b7c777fec374c760b67c6802a1546712ce5162",
+    "guests/src/sha256-merkle-path/words.rs": "de611d0256f4456cda6d88cee23d446217e4be72fd098e1e9ca93dc7fa2c8e82",
+    "guests/src/sha256-merkle-path/pair.S": "1860ec096c09c0d2657161143657042e3d79920b5f47811daf8a1792846dea59",
+    "guests/src/sha256-merkle-path/link.ld": "6f156c49c9a236a260738d5669540fcbbdc7f2c343bf379ed8ca35f493b38909",
+    "guests/src/sha256-merkle-path/build.sh": "b6e8c4491ab31d1414af09aaba8f79e9b3b30cbe7d0df301fa66680bd78ad443"
+  },
+  "incumbent_hashes": {
+    "guests/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "guests/bin/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+  },
+  "build_argv": [
+    "bash",
+    "guests/src/sha256-merkle-path/build.sh",
+    "artifacts/verify-growth-d/merkle/joint-round/NEW_BINDING"
+  ],
+  "shared_build_seam": "root/integrator owns guests/build.sh: select owned link.ld or invoke owned builder for sha256-merkle-path; not changed here",
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN"
+}
