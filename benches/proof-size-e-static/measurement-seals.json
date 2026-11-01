@@ -1,0 +1,204 @@
+{
+  "e16": {
+    "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+    "crates_tree": "30a117989661f8dc3cea5c4f085f4be4f37ad8a0",
+    "host_descriptor": {
+      "hostname": "e15e33a8a6cf",
+      "uname": [
+        "Linux",
+        "e15e33a8a6cf",
+        "6.8.0-101-generic",
+        "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+        "x86_64",
+        ""
+      ],
+      "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+      "cpu_max": "800000 100000",
+      "memory_max": "17179869184",
+      "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n"
+    },
+    "host_descriptor_sha256": "6c2c2e9eb65a8119cfaf6a075a6889fd8e08b5ef5d75e970e75d133ff71641b3",
+    "native_cli_argv_and_exit_sha256": "a1c3ce746c5e4bb6a5fb107ce9f0f045e0254c6a93622eb7afa2ce153ea85f2e",
+    "native_cli_argv_and_exit": [
+      {
+        "name": "honest",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "65536"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "modified-proof",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "modified-proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "65536"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-output",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "modified-public.json",
+          "--cycles",
+          "65536"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-key",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "modified-key.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "65536"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-request",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "65537"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "identity_sha256": "3d3feea166981c50acbf93fa2ff345d02ef1adcb46bb636a9e3611ab7c5b35d6",
+    "codec_accounting_sha256": "2ba83982483b246a51ca2bdf30a8026db8da50b5a9b4db65204af9a683a195a2",
+    "native_generation": "fresh current source"
+  },
+  "e20": {
+    "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+    "crates_tree": "30a117989661f8dc3cea5c4f085f4be4f37ad8a0",
+    "host_descriptor": {
+      "hostname": "e15e33a8a6cf",
+      "uname": [
+        "Linux",
+        "e15e33a8a6cf",
+        "6.8.0-101-generic",
+        "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+        "x86_64",
+        ""
+      ],
+      "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+      "cpu_max": "800000 100000",
+      "memory_max": "17179869184",
+      "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n"
+    },
+    "host_descriptor_sha256": "6c2c2e9eb65a8119cfaf6a075a6889fd8e08b5ef5d75e970e75d133ff71641b3",
+    "native_cli_argv_and_exit_sha256": "71a1b22b8d424bb5715efd3876ac890b09753dd2b99498566e5d7cea738aa73a",
+    "native_cli_argv_and_exit": [
+      {
+        "name": "honest",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "1048576"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "modified-proof",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "modified-proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "1048576"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-output",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "modified-public.json",
+          "--cycles",
+          "1048576"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-key",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "modified-key.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "1048576"
+        ],
+        "exit_code": 1
+      },
+      {
+        "name": "modified-request",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json",
+          "--cycles",
+          "1048577"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "identity_sha256": "c1f3cd3b30e4ef1c24292d4ad3b76252422c45f4fc96a215efde001d0df852ce",
+    "codec_accounting_sha256": "3d8bd22d907086b58981e5461c0de8d840c8e2e8889dffa817dfceac8f99fd03",
+    "native_generation": "c69deb14923aca9939ab40dc8ee7c7ee179f5029"
+  }
+}

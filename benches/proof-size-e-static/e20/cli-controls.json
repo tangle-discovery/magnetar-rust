@@ -1,0 +1,77 @@
+[
+  {
+    "name": "honest",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "1048576"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "modified-proof",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "1048576"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "modified-output",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "modified-public.json",
+      "--cycles",
+      "1048576"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "modified-key",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "modified-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "1048576"
+    ],
+    "exit_code": 1
+  },
+  {
+    "name": "modified-request",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "1048577"
+    ],
+    "exit_code": 1
+  }
+]

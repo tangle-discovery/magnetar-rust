@@ -19,12 +19,14 @@ pub mod memwire256;
 pub mod memwire_stages;
 pub mod memwire_stages256;
 pub mod pcs;
+pub mod pcs_merkle_codec;
 pub mod preprocess;
 pub mod protocol;
 pub mod protocol3;
 mod public_json;
 pub mod regs;
 pub mod state_continuity;
+pub mod static_opening;
 mod tape_construction;
 pub mod wire;
 
