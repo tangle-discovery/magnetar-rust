@@ -1,0 +1,4 @@
+Contract failure on magnetar-rust-sandbox-20261101b/rc1 (commit 6539be16b64a91327ba5990725fdf6b4fe9eacc9), checked 2026-11-01T05:10:25.859Z.
+NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1
+Required claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.
+No paper-scale metrics measured by this check. Targets unchanged: 7.2–8.7M cycles/s, approximately 613376 proof bytes, 11–13 ms, approximately 6GiB peak RSS on the declared paper hardware/regime.
