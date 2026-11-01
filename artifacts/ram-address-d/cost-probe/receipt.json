@@ -1,0 +1,57 @@
+{
+  "elf_sha256": "dc2c4c7604cce7665c20c1da0d608bb8e8ef8b3db8abd61027903b178214f7b7",
+  "seed_sha256": "4773d12e2371bb935b9a0f5439b4a1c3ad3f2414b86980f8418d1cfabdfadfef",
+  "scope": "one small honest proof per source on one host; cost diagnostic, not a speedup or paper-scale comparison",
+  "rows": [
+    {
+      "label": "before",
+      "source": "bf01850d",
+      "argv": [
+        "/home/agent/workspace/target-root-bf/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/top-word-widths.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/before.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/before.json"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.979327162996924,
+      "user_seconds": 0.9996419999999999,
+      "sys_seconds": 0.630702,
+      "max_rss_kib": 51180,
+      "binary_sha256": "7cf7c9b33de59dfd92d137258307885bc6f722993c4947551c35b4c225722977",
+      "proof_bytes": 478140,
+      "proof_sha256": "5a07f76428a450b0a4c5dec186d4d8c58b0190d121cadf1a9fa255e6b68eb0a5"
+    },
+    {
+      "label": "after",
+      "source": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/top-word-widths.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/after.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/after.json"
+      ],
+      "exit": 0,
+      "wall_seconds": 1.133382635001908,
+      "user_seconds": 1.233493,
+      "sys_seconds": 0.6137619999999999,
+      "max_rss_kib": 61512,
+      "binary_sha256": "7c0ae33fc8cc22436d5706cd781e339dca8f558110db92e02c7c48f96624301f",
+      "proof_bytes": 523164,
+      "proof_sha256": "d11a60ab4147828d8de8d374255426fd30bae67c067158a3ce8b6d1913b2472f"
+    }
+  ]
+}

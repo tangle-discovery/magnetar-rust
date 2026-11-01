@@ -1,0 +1,236 @@
+{
+  "source": "bf01850de806d007c7bc2cdd07e66c94d24aa57e",
+  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner_source": "44411fc37f4a8fe9bc6ad73d8bf500ba6f35353c",
+  "binary_sha256": {
+    "magnetar-preprocess": "6cbc360a0d22a8dbc5cfcf2a06ca647c749746c446d71d4c1cb4fd05b08d13ed",
+    "magnetar-prove": "7cf7c9b33de59dfd92d137258307885bc6f722993c4947551c35b4c225722977",
+    "magnetar-verify": "60356ccf0458194710f573089fbbad1b807eb524b89a3775b8017a95cf81b746"
+  },
+  "seed": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+  "scope": "legitimate honest executions and rejection controls; no security certificate",
+  "cases": [
+    {
+      "case": "distinct-quarters",
+      "elf_sha256": "1a72e937890b5b595abae4d03eb2fd3caeabe3946276736048526d49355d5e13",
+      "expected": "0100000000000000020000000000000003000000000000000400000000000000",
+      "model_cycles": 59,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/distinct-quarters.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/distinct-quarters.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.011432782004703768,
+          "log": "distinct-quarters.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/distinct-quarters.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/distinct-quarters.json"
+          ],
+          "exit": 1,
+          "seconds": 0.013729695005167741,
+          "log": "distinct-quarters.native1.log"
+        }
+      ],
+      "honest": false
+    },
+    {
+      "case": "stack-versus-low",
+      "elf_sha256": "55f2f654c93ca4c7fcef36720492b0bbd855e758e94eb6e5c19aa61ce1a39c2f",
+      "expected": "11000000000000002200000000000000",
+      "model_cycles": 19,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/stack-versus-low.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/stack-versus-low.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.013793712998449337,
+          "log": "stack-versus-low.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/stack-versus-low.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/stack-versus-low.json"
+          ],
+          "exit": 1,
+          "seconds": 0.015021629995317198,
+          "log": "stack-versus-low.native1.log"
+        }
+      ],
+      "honest": false
+    },
+    {
+      "case": "top-word-widths",
+      "elf_sha256": "dc2c4c7604cce7665c20c1da0d608bb8e8ef8b3db8abd61027903b178214f7b7",
+      "expected": "80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffff8080ffffffffff80ff80ffffff80ffffff",
+      "model_cycles": 52,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.013445441996736918,
+          "log": "top-word-widths.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 1.1256032840028638,
+          "log": "top-word-widths.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 0.037560535994998645,
+          "log": "top-word-widths.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 478140,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.0274173569996492,
+          "log": "top-word-widths.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.02288896800018847,
+          "log": "top-word-widths.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.010394431999884546,
+          "log": "top-word-widths.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.004297106999729294,
+          "log": "top-word-widths.reject-key.log"
+        }
+      }
+    },
+    {
+      "case": "sparse-initial-zero-bss-high",
+      "elf_sha256": "6b33749a440538ca5a4391e4ecf711bb19ab6f1aa71496ef7ed6fe2d3997b971",
+      "expected": "810000000000000000110000220000000000000102030405060000000000000000000000000000000a141e28323c46504100000000000000",
+      "model_cycles": 57,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/target-root-bf/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/sparse-initial-zero-bss-high.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/root-bf-scenarios/sparse-initial-zero-bss-high.vk"
+          ],
+          "exit": 1,
+          "seconds": 0.008144719002302736,
+          "log": "sparse-initial-zero-bss-high.native0.log"
+        }
+      ],
+      "honest": false
+    }
+  ]
+}

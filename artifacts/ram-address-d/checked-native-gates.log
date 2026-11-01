@@ -1,0 +1,5 @@
+{"argv": ["cargo", "build", "--release", "--offline", "--locked"], "exit": 0, "elapsed_seconds": 0.08180708900181344, "log": "gate-0.log"}
+{"argv": ["bash", "scripts/selfcheck.sh"], "exit": 0, "elapsed_seconds": 4.933979961999285, "log": "gate-1.log"}
+{"argv": ["python3", "scripts/check-current-binding.py", "--out", "/home/agent/workspace/repo/artifacts/ram-address-d/checked-native-gates/current-binding"], "exit": 0, "elapsed_seconds": 3.906006940000225, "log": "gate-2.log"}
+{"argv": ["python3", "scripts/reference-fips.py", "--out", "/home/agent/workspace/repo/artifacts/ram-address-d/checked-native-gates/fips.json"], "exit": 0, "elapsed_seconds": 0.18976744599785889, "log": "gate-3.log"}
+NATIVE_RELEASE_CONTROLS_PASS

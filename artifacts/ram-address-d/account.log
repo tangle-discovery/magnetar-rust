@@ -1,0 +1,1 @@
+RAM_ADDRESS_CHECKED_PASS tests=585 reference_rows=48 honest_RAM_cases=4 controls=PASS; full_system_established_bits=0 target_bits=120

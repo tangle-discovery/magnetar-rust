@@ -1,0 +1,526 @@
+{
+  "source_commit": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+  "base_commit": "bf01850de806d007c7bc2cdd07e66c94d24aa57e",
+  "established_bits": 0,
+  "target_bits": 120,
+  "binary_sha256": {
+    "magnetar-preprocess": "7b3e5477a9d4a106e758566b3afb54d0f0ec967285f8d0ca128e46b8cca7db2e",
+    "magnetar-prove": "7c0ae33fc8cc22436d5706cd781e339dca8f558110db92e02c7c48f96624301f",
+    "magnetar-verify": "b38f08d2ba9e341366e8e3e1a16efa989d1d4dd963f6d8361b39e4be8c14e6e7"
+  },
+  "source_file_sha256": {
+    "crates/marith/src/boundary.rs": "178f2fd2110fa3a9d7dc6c88dc92caad2913aee8bdbfd550c05bf1f44ad731ca",
+    "crates/marith/src/layout.rs": "a0951560e2d50e838080dcf46bc29db33d697afe71265c6612f215d2a956d317",
+    "crates/marith/src/s2.rs": "40ff95f348eb1507a8bb1fe88bc41f1676f7a701e097cccb4ab0285bebebf36a",
+    "crates/marith/src/trace.rs": "b32166f3c6f603ebe814d6524bfd4c9b4a67194814129447b80dbda9e6cf5bf5",
+    "crates/marith/tests/address32.rs": "14383ee13ee336d19028ef963b5ee63adb7adcd440787fe094cce0889132e3eb",
+    "crates/marith/tests/gate.rs": "0658c065725295cf7aeaf3aa5fe57e4c9dc62dfc98733e02264ecf3b5b22be57",
+    "crates/marith/tests/layout.rs": "c71d08f2554ead47ba15493bb96b086e63c89e0d3a8ff493e11e5ae7a2d96c94",
+    "crates/mprove/examples/geom_probe.rs": "17071f728d970a50b1f2a7e18e3720bc27f92619ff9676f96584c6af16c01dae",
+    "crates/mprove/examples/layout_audit.rs": "bfee82b5ac0291e66f5ff5c832e089eca61e406a8441a54f36497e04b5919c3c",
+    "crates/mprove/examples/ram_geometry_d.rs": "929387ea2be28cf39e978168dbea4c7a2abb4836e3096bef6568d9635853504b",
+    "crates/mprove/examples/ram_layout_d.rs": "62bb50f250b64598fe22c4e3b20acb49210bad84e9fb0a893b6c6a4beed8ad92",
+    "crates/mprove/examples/tape_repro.rs": "4d1f80d2c72347eff43f87e67899a5f0ff8b8bef0a7fc695771e5f656900f8af",
+    "crates/mprove/examples/verify_profile.rs": "216526a998fc8add579bb54b067ee3ebb0f9f222744e0568fbf7d6f16d048008",
+    "crates/mprove/examples/vs_profile.rs": "ccb0cde1bc94e35d45a20ef76d45910134ec71381010417b6856fd63be544688",
+    "crates/mprove/src/bin/magnetar-stage-bench.rs": "f05b86eceaeeff1904e95c54400e82d07eb2253261173d31aad81fc99e2167d4",
+    "crates/mprove/src/bin/witness-check.rs": "eeaf3dc69ca209953ece8e9284feb5f08bbda7cf8cf1afe7899cfd8d733cd950",
+    "crates/mprove/src/c3.rs": "194c7a3d8125b5b6922c9063cf4f9dfa5cb2a73255264718bd4edbcdd9872623",
+    "crates/mprove/src/lib.rs": "62a70156ffdc00eb84a01bbd027ffb1685e5df33c4c27ea29797b97122111062",
+    "crates/mprove/src/memstages.rs": "0886668e30eefd21665519786271e00b54e08922f91870081e482f358983f389",
+    "crates/mprove/src/memwire256.rs": "85779ec9d731b01a1388f6e5e334deefc6213af31b4bbaa114a31ea82d614157",
+    "crates/mprove/src/pcs.rs": "0d41e2fe0ebda9013dd740d1c4795716fcc46745ab54d7a061022848f624bb00",
+    "crates/mprove/src/pcs/total/tests.rs": "7600184545f1f33a53037ea028d8b7c99a58c910ebbffcfee2bb3049cd5ca009",
+    "crates/mprove/src/preprocess.rs": "19b0fa83e2959880c8a4e72760bebca3e2f88c820804cb87292c71c524f3b898",
+    "crates/mprove/src/protocol3.rs": "48d211fc253508f87c67a12ee5102c037ff89cfaaa5e265bcda923b12ac7a0fe",
+    "crates/mprove/src/ram_address.rs": "8ef411da9d8d15ae3c77fb2dfdd053c31ba94a1531d558c4636150b65a8141ab",
+    "crates/mprove/src/ram_bundle.rs": "e5e7c7fb4e31bc89d3d0e62c6f5dc1e6e3c6a7c7d02ef5fa50543802929d5f06",
+    "crates/mprove/src/ram_initial.rs": "4fa3421dceffeb30cee20075288ae757f42201f54b40f94b2c6a50b41d605bb8",
+    "crates/mprove/src/wire.rs": "9f9ccf119ef858b5f543212c515a6dcfcd041c2da5bc8d720cb91dd5da86ff05",
+    "crates/mprove/tests/fresh_witness.rs": "e0aa03832fdba9d14a26ef84b6627fed5f50de852ff2ec8629986752c834ef84",
+    "crates/mprove/tests/memwire256_props.rs": "7330093e11e639cabaf4505b95666c904a9121cab6a81978509eaa0d40ead586",
+    "crates/mprove/tests/memwire_props.rs": "1e87367937c8c447283c260f254f05cbb43b42f685bf02ede7c5b16eb86592a9",
+    "crates/mprove/tests/ram_address_d.rs": "540a7249313ae93a7394ad8d612d235903f5b7ca5b2d4360e96425d6067c1123",
+    "crates/mprove/tests/ram_initial_d.rs": "5b1f0c37e8bb5e1266f702bbfc038c062cf35a5f1ec7d29cc23a61ab79b6da56",
+    "crates/mvm/src/abi.rs": "99d9d59797aca1908272fe163bceeb083efd0390a9f175e452a053697183956e",
+    "crates/mvm/src/elf.rs": "e18fc57ba1fd3062a572cd22fb0178b563fc62e26af4ac1f0baa8f42106fdeec",
+    "crates/mvm/src/interp.rs": "b8598cb82832f0eaf97169e39bfe35c2067aa6dd61a559bbcb3dbec8c3924df8",
+    "crates/mvm/src/micro.rs": "f4c3202ed34df4332297d9ce2768bcc12f4520a2e43d1d3d18b12c7ae45b457f",
+    "crates/mvm/tests/address32.rs": "6b74353a1646ab837250b9b2f4d396ac6a530fc79e796cf9c7455b7a565e021f",
+    "crates/mvm/tests/expansion.rs": "ff46075c5a49cc43327deb7053892a14c41c97197d8e0512f8d437c018fb460b",
+    "crates/mvm/tests/fuzz.rs": "03b8950c03935cc38b3631a992b911f76b92758376b05c33a7f67a6228cdd055",
+    "crates/mvm/tests/refvm.rs": "bed9d4a35abad1947a1c070824fcd73157ca5a6bd66c674fe8e4f237cad884ef",
+    "guests/tools/normalize/src/interp.rs": "32bac0dd65533f5c008dddd6953b5669536861018f1640f4a9a59938be6131bb",
+    "scripts/check-current-binding.rs": "03e61b13b72c982504ef20d83c91bff859d3f81c8c0c8248deeac69d4b6b209e"
+  },
+  "scenarios": [
+    {
+      "bytes": 520780,
+      "sha256": "122da78b70c5b99c7bedf2fde92937edabdbbafc96a174001aea93f414be701e",
+      "log_t": 6,
+      "retired": 59,
+      "sections": {
+        "requested_cycles": 4,
+        "VS": 8092,
+        "registers": 45212,
+        "RAM": 108112,
+        "tape": 26068,
+        "scan": 20864,
+        "state": 2104,
+        "shift": 5196,
+        "store": 3992,
+        "shout": 3908,
+        "mosaic": 297168
+      },
+      "case": "distinct-quarters",
+      "initial_row_log": 7,
+      "vk_bytes": 155,
+      "bundle_blocks": {
+        "twist": 88760,
+        "read_source": 1768,
+        "write_source": 1736,
+        "initial_read": 7912,
+        "initial_write": 7912
+      },
+      "bundle_framing": 24,
+      "before_status": "honest baseline rejects this ABI-valid scenario"
+    },
+    {
+      "bytes": 477392,
+      "sha256": "28b57ee8ac3acaf0b31332e3f1d2b62a19744e81ee16f9a0c9b7fd23407db7f2",
+      "log_t": 5,
+      "retired": 19,
+      "sections": {
+        "requested_cycles": 4,
+        "VS": 7828,
+        "registers": 41544,
+        "RAM": 103672,
+        "tape": 23624,
+        "scan": 19224,
+        "state": 1944,
+        "shift": 5000,
+        "store": 3668,
+        "shout": 3544,
+        "mosaic": 267280
+      },
+      "case": "stack-versus-low",
+      "initial_row_log": 7,
+      "vk_bytes": 155,
+      "bundle_blocks": {
+        "twist": 84576,
+        "read_source": 1640,
+        "write_source": 1608,
+        "initial_read": 7912,
+        "initial_write": 7912
+      },
+      "bundle_framing": 24,
+      "before_status": "honest baseline rejects this ABI-valid scenario"
+    },
+    {
+      "bytes": 523164,
+      "sha256": "d11a60ab4147828d8de8d374255426fd30bae67c067158a3ce8b6d1913b2472f",
+      "log_t": 6,
+      "retired": 52,
+      "sections": {
+        "requested_cycles": 4,
+        "VS": 8092,
+        "registers": 45212,
+        "RAM": 108112,
+        "tape": 28452,
+        "scan": 20864,
+        "state": 2104,
+        "shift": 5196,
+        "store": 3992,
+        "shout": 3908,
+        "mosaic": 297168
+      },
+      "case": "top-word-widths",
+      "initial_row_log": 7,
+      "vk_bytes": 155,
+      "bundle_blocks": {
+        "twist": 88760,
+        "read_source": 1768,
+        "write_source": 1736,
+        "initial_read": 7912,
+        "initial_write": 7912
+      },
+      "bundle_framing": 24,
+      "before": {
+        "bytes": 478140,
+        "sha256": "5a07f76428a450b0a4c5dec186d4d8c58b0190d121cadf1a9fa255e6b68eb0a5",
+        "log_t": 6,
+        "retired": 52,
+        "sections": {
+          "requested_cycles": 4,
+          "VS": 8092,
+          "registers": 45212,
+          "RAM": 71504,
+          "tape": 28452,
+          "scan": 20864,
+          "state": 2104,
+          "shift": 5196,
+          "store": 3992,
+          "shout": 3908,
+          "mosaic": 288752
+        }
+      },
+      "section_delta": {
+        "requested_cycles": 0,
+        "VS": 0,
+        "registers": 0,
+        "RAM": 36608,
+        "tape": 0,
+        "scan": 0,
+        "state": 0,
+        "shift": 0,
+        "store": 0,
+        "shout": 0,
+        "mosaic": 8416
+      },
+      "delta_bytes": 45024
+    },
+    {
+      "bytes": 521972,
+      "sha256": "152db875f1c45e25063d7456102ed225c5b01e5677154de82f4d56a75ad6441f",
+      "log_t": 6,
+      "retired": 57,
+      "sections": {
+        "requested_cycles": 4,
+        "VS": 8092,
+        "registers": 45212,
+        "RAM": 108112,
+        "tape": 27260,
+        "scan": 20864,
+        "state": 2104,
+        "shift": 5196,
+        "store": 3992,
+        "shout": 3908,
+        "mosaic": 297168
+      },
+      "case": "sparse-initial-zero-bss-high",
+      "initial_row_log": 7,
+      "vk_bytes": 155,
+      "bundle_blocks": {
+        "twist": 88760,
+        "read_source": 1768,
+        "write_source": 1736,
+        "initial_read": 7912,
+        "initial_write": 7912
+      },
+      "bundle_framing": 24,
+      "before_status": "honest baseline rejects this ABI-valid scenario"
+    }
+  ],
+  "workspace_tests_passed": 585,
+  "workspace_test_groups": 68,
+  "native_controls_pass": true,
+  "reference_rows": 48,
+  "reference_guests": 16,
+  "native_guest_proofs_passed": 14,
+  "open_guest_gates": [
+    {
+      "guest": "keccak-f1600",
+      "retired": 4759,
+      "status": "OPEN: real workload exceeds4096 retired instructions"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "retired": 32653,
+      "status": "OPEN: real workload exceeds4096 retired instructions"
+    }
+  ],
+  "native_outside32_rejections": 2,
+  "envelope": {
+    "kind": "envelope",
+    "machine_geometries": 15750,
+    "inside_table_envelope": 14112,
+    "outside_existing_table_envelope": 1638,
+    "distinct_g_rom_shapes": 572,
+    "initial_row_logs": [
+      7,
+      29
+    ],
+    "distinct_triples": 13156,
+    "query_budget_rejections": 0,
+    "max_joint_partial_levels": 6,
+    "max_logs": [
+      11,
+      11,
+      29
+    ],
+    "conditional_query_bits": 121.09621228437427,
+    "queries": 149,
+    "log_inv_rate": 3,
+    "old_l_minus_new_l": [
+      0,
+      1
+    ],
+    "terminal_schedules": [
+      "[(0, 6)]",
+      "[(0, 7)]",
+      "[(0, 8)]",
+      "[(1, 8)]",
+      "[(10, 6)]",
+      "[(11, 6)]",
+      "[(12, 6)]",
+      "[(13, 6), (10, 3)]",
+      "[(14, 6), (11, 3)]",
+      "[(15, 6), (11, 4)]",
+      "[(16, 6), (12, 4)]",
+      "[(17, 6), (12, 5)]",
+      "[(18, 6), (13, 5)]",
+      "[(19, 6), (16, 3), (12, 4)]",
+      "[(2, 8)]",
+      "[(20, 6), (16, 4), (12, 4)]",
+      "[(21, 6), (16, 5), (12, 4)]",
+      "[(23, 7), (18, 5), (13, 5)]",
+      "[(24, 7), (19, 5), (14, 5)]",
+      "[(5, 6)]",
+      "[(6, 6)]",
+      "[(7, 6)]",
+      "[(8, 6)]",
+      "[(9, 6)]"
+    ]
+  },
+  "ram_component_error": {
+    "scope": "conditional source-degree union only; excludes shared PCS/VS/field/hash/extraction/Fiat-Shamir obligations",
+    "Q": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "max_log_t": 24,
+    "max_initial_row_log": 29,
+    "main_twist_degree_before": 2238,
+    "main_twist_degree_after": 2992,
+    "before_over_Q": 2384,
+    "before_over_Q_minus_2": 162,
+    "after_over_Q": 5120,
+    "after_over_Q_minus_2": 192,
+    "delta_over_Q": 2736,
+    "delta_over_Q_minus_2": 30,
+    "after_exact_numerator": "300335731459288881879887242366284260994419022726505212977343108520524680003579",
+    "after_exact_denominator": "6546781215792283740026379393655198304433284092086129578966582736192267592809236031554394368054714983261725821470107183049034473478451003309774327513088",
+    "delta_exact_numerator": "10008778713450518641924917016688461035067024299536306254160614917683991143251797",
+    "delta_exact_denominator": "418993997810706159361688281193932691483730181893512293053861295116305125939791106019481239555501758928750452574086859715138206302620864211825556960837632",
+    "conditional_bits": 243.62496056865308,
+    "new_port_degree": 3,
+    "new_initial_degree": 30,
+    "ram0_bit_domain_log": "r+7",
+    "ram0_packed_log": "r",
+    "ram0_ring_switch_rounds": "r-1 (F256 packs256 bits)",
+    "RAM0_batch_plus_ring_switch_degree_sum": "2(r+7)+2(r-1)=4r+12; independent-weight batching count unchanged",
+    "additional_RAM0_batch_plus_ring_switch_degree_vs_dense": "4*(r-log_dense_words+1); joint PCS terminal schedule remains root-reviewed"
+  },
+  "query_error_exact": {
+    "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+    "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+    "bits": 121.0962122843743
+  },
+  "initializer_resources": {
+    "minimum_rows": 128,
+    "minimum_packed_bytes": 2048,
+    "minimum_bit_table_bytes": 16384,
+    "minimum_factor_bytes": 122880,
+    "factor_bytes_per_row": 960,
+    "worst_full_32bit_nonzero_image_factor_GiB": 480.0,
+    "qualification": "Measured high-sparse cases only. Dense/all-nonzero extreme resource use is not validated; no address-span rejection or allocation is used."
+  },
+  "matched_cost_diagnostic": {
+    "elf_sha256": "dc2c4c7604cce7665c20c1da0d608bb8e8ef8b3db8abd61027903b178214f7b7",
+    "seed_sha256": "4773d12e2371bb935b9a0f5439b4a1c3ad3f2414b86980f8418d1cfabdfadfef",
+    "scope": "one small honest proof per source on one host; cost diagnostic, not a speedup or paper-scale comparison",
+    "rows": [
+      {
+        "label": "before",
+        "source": "bf01850d",
+        "argv": [
+          "/home/agent/workspace/target-root-bf/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/top-word-widths.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/before.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/before.json"
+        ],
+        "exit": 0,
+        "wall_seconds": 0.979327162996924,
+        "user_seconds": 0.9996419999999999,
+        "sys_seconds": 0.630702,
+        "max_rss_kib": 51180,
+        "binary_sha256": "7cf7c9b33de59dfd92d137258307885bc6f722993c4947551c35b4c225722977",
+        "proof_bytes": 478140,
+        "proof_sha256": "5a07f76428a450b0a4c5dec186d4d8c58b0190d121cadf1a9fa255e6b68eb0a5"
+      },
+      {
+        "label": "after",
+        "source": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/top-word-widths.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-scenarios/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/after.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/cost-probe/after.json"
+        ],
+        "exit": 0,
+        "wall_seconds": 1.133382635001908,
+        "user_seconds": 1.233493,
+        "sys_seconds": 0.6137619999999999,
+        "max_rss_kib": 61512,
+        "binary_sha256": "7c0ae33fc8cc22436d5706cd781e339dca8f558110db92e02c7c48f96624301f",
+        "proof_bytes": 523164,
+        "proof_sha256": "d11a60ab4147828d8de8d374255426fd30bae67c067158a3ce8b6d1913b2472f"
+      }
+    ]
+  },
+  "receipt_sha256": {
+    "checked-scenarios/receipt.json": "5ec8f0e75e8848fb842439aaecacd05bb498e6f9ce88f98733a3e5a34848cee5",
+    "root-bf-scenarios/receipt.json": "3b88592279b368e71a531e3ed85667e3ec96d90b6c9fb03235f91054baf40297",
+    "checked-reference/receipt.json": "16b6fb5c9478dab26e9040ef5f97a5976d0f114e7f03f80d12ba92df701d0e1b",
+    "checked-native-gates/gates-receipt.json": "04f0a2cae320718ae9e1d7840d75ce123331fbd44dd410e5e9793e75057a1907",
+    "final-workspace-tests.log": "1a53ad64610301ac906627cd4cfebceb4865df1933de8e11e9a4444558eb589c",
+    "checked-layout-native.jsonl": "883a3c21b7185f9d80f0418bcf2f05cd7e428b66b182d67d7ba18b38e138f8ab",
+    "checked-geometry-native.jsonl": "780e33307c1c5cb50cded2d2af3b918d1a599fb677cc155aa7ae7eecbdc7673b"
+  },
+  "clean_checkout_validation": {
+    "source": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+    "clean_worktree": "/home/agent/workspace/checked-clean",
+    "fresh_target": "/home/agent/workspace/target-checked-clean",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "build_log_sha256": "9b5b015b059d4c94431176daf823173fbaaf62e519b65ed2b38b3bed2aa32fd1",
+    "build_exit": 0,
+    "binary_sha256": {
+      "magnetar-preprocess": "204974a4b9b241b10e9b5418b24987742c3637c6703df97418571842972e7cd1",
+      "magnetar-prove": "e9c48cbc46372f9b40840ea6dead03f1448c8153fd7de91b84a7dde6668e95c1",
+      "magnetar-verify": "0732551612c317feaa367eb3371adc7d97390b697c5d13604b864da079abd5b3"
+    },
+    "program_absent_from_working_directory": true,
+    "OS_network_or_file_denial": "not imposed; cargo offline dependency mode and program-free verifier working directory only",
+    "verification": [
+      {
+        "probe": "honest",
+        "argv": [
+          "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "exit": 0,
+        "seconds": 0.06619897200289415,
+        "log_sha256": "cf3d5df8d77d92093198cdc3edfe811c42d8b9c3d9419cf59f1af19bb4cab988"
+      },
+      {
+        "probe": "changed-proof",
+        "argv": [
+          "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "changed.proof",
+          "--public",
+          "public.json"
+        ],
+        "exit": 1,
+        "seconds": 0.02710521900007734,
+        "log_sha256": "0fa7d06518dbb92fcb27f29bef1ecbb5633fa24f119703b4306854b3d5a05df3"
+      },
+      {
+        "probe": "changed-output",
+        "argv": [
+          "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "changed.json"
+        ],
+        "exit": 1,
+        "seconds": 0.021248400000331458,
+        "log_sha256": "d3e0865e36d29ea667d165a64a163d6165e9d917261dffc176d6cfad3e1463b3"
+      },
+      {
+        "probe": "cross-key",
+        "argv": [
+          "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+          "--vk",
+          "other.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "exit": 1,
+        "seconds": 0.001973841994185932,
+        "log_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+      },
+      {
+        "probe": "wrong-request",
+        "argv": [
+          "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "4095",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "exit": 1,
+        "seconds": 0.009370394000143278,
+        "log_sha256": "ba2d9771e5e61a3ee199001c0d9e564a55c180cb23cff4151b5f94d7281ba156"
+      }
+    ]
+  },
+  "hardware": {
+    "host": "758336dc2194",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "cgroup": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-15"
+    }
+  },
+  "provenance": {
+    "sandbox": "sandbox-42b839020e3e",
+    "harness": "codex",
+    "assigned_model": "gpt-6.1-sol",
+    "assigned_effort": "xhigh",
+    "assigned_credential_source": "subscription",
+    "effective_backend_attestation": "unavailable",
+    "own_profile_cli_exit": 0,
+    "children": 0,
+    "canonical_skill_sha256": {
+      "research-director": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    "skill_run_log": "command unavailable"
+  }
+}

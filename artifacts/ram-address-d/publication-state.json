@@ -1,0 +1,10 @@
+{
+  "status": "final checked source and native work complete; Knowledge delivery tracked independently",
+  "pending": [
+    {"receipt": "knowledge_search#1", "scope": "prior s5 patch search", "duplicate": false},
+    {"receipt": "knowledge_record#2", "path": "pages/magnetar-rust-sandbox/work/ram-address-d-continuation-source.md", "scope": "early compact checked source checkpoint8f875e6f", "duplicate": false}
+  ],
+  "bulk_binary_archives": "deferred",
+  "established_bits": 0,
+  "target_bits": 120
+}

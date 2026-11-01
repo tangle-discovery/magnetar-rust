@@ -1,0 +1,108 @@
+{
+  "source": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+  "clean_worktree": "/home/agent/workspace/checked-clean",
+  "fresh_target": "/home/agent/workspace/target-checked-clean",
+  "build": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_log_sha256": "9b5b015b059d4c94431176daf823173fbaaf62e519b65ed2b38b3bed2aa32fd1",
+  "build_exit": 0,
+  "binary_sha256": {
+    "magnetar-preprocess": "204974a4b9b241b10e9b5418b24987742c3637c6703df97418571842972e7cd1",
+    "magnetar-prove": "e9c48cbc46372f9b40840ea6dead03f1448c8153fd7de91b84a7dde6668e95c1",
+    "magnetar-verify": "0732551612c317feaa367eb3371adc7d97390b697c5d13604b864da079abd5b3"
+  },
+  "program_absent_from_working_directory": true,
+  "OS_network_or_file_denial": "not imposed; cargo offline dependency mode and program-free verifier working directory only",
+  "verification": [
+    {
+      "probe": "honest",
+      "argv": [
+        "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 0,
+      "seconds": 0.06619897200289415,
+      "log_sha256": "cf3d5df8d77d92093198cdc3edfe811c42d8b9c3d9419cf59f1af19bb4cab988"
+    },
+    {
+      "probe": "changed-proof",
+      "argv": [
+        "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "changed.proof",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "seconds": 0.02710521900007734,
+      "log_sha256": "0fa7d06518dbb92fcb27f29bef1ecbb5633fa24f119703b4306854b3d5a05df3"
+    },
+    {
+      "probe": "changed-output",
+      "argv": [
+        "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "changed.json"
+      ],
+      "exit": 1,
+      "seconds": 0.021248400000331458,
+      "log_sha256": "d3e0865e36d29ea667d165a64a163d6165e9d917261dffc176d6cfad3e1463b3"
+    },
+    {
+      "probe": "cross-key",
+      "argv": [
+        "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+        "--vk",
+        "other.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "seconds": 0.001973841994185932,
+      "log_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+    },
+    {
+      "probe": "wrong-request",
+      "argv": [
+        "/home/agent/workspace/target-checked-clean/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4095",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "seconds": 0.009370394000143278,
+      "log_sha256": "ba2d9771e5e61a3ee199001c0d9e564a55c180cb23cff4151b5f94d7281ba156"
+    }
+  ]
+}

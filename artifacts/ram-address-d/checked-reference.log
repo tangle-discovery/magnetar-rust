@@ -1,0 +1,50 @@
+{"guest": "fibonacci", "model_cycles": 108, "qemu_match": true}
+{"guest": "fibonacci", "model_cycles": 263, "qemu_match": true}
+{"guest": "fibonacci", "model_cycles": 113, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "hot-cell-increment", "model_cycles": 27, "qemu_match": true}
+{"guest": "hot-cell-increment", "model_cycles": 27, "qemu_match": true}
+{"guest": "hot-cell-increment", "model_cycles": 27, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "stream-copy", "model_cycles": 49, "qemu_match": true}
+{"guest": "stream-copy", "model_cycles": 49, "qemu_match": true}
+{"guest": "stream-copy", "model_cycles": 49, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "pointer-chase", "model_cycles": 139, "qemu_match": true}
+{"guest": "pointer-chase", "model_cycles": 325, "qemu_match": true}
+{"guest": "pointer-chase", "model_cycles": 235, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "binary-search", "model_cycles": 57, "qemu_match": true}
+{"guest": "binary-search", "model_cycles": 57, "qemu_match": true}
+{"guest": "binary-search", "model_cycles": 57, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "radix-sort-u64", "model_cycles": 67, "qemu_match": true}
+{"guest": "radix-sort-u64", "model_cycles": 67, "qemu_match": true}
+{"guest": "radix-sort-u64", "model_cycles": 67, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "lz4-decode", "model_cycles": 414, "qemu_match": true}
+{"guest": "lz4-decode", "model_cycles": 414, "qemu_match": true}
+{"guest": "lz4-decode", "model_cycles": 414, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "varint-decode", "model_cycles": 134, "qemu_match": true}
+{"guest": "varint-decode", "model_cycles": 638, "qemu_match": true}
+{"guest": "varint-decode", "model_cycles": 638, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "sha256", "model_cycles": 3807, "qemu_match": true}
+{"guest": "sha256", "model_cycles": 3807, "qemu_match": true}
+{"guest": "sha256", "model_cycles": 3807, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "keccak-f1600", "model_cycles": 4759, "qemu_match": true}
+{"guest": "keccak-f1600", "model_cycles": 4759, "qemu_match": true}
+{"guest": "keccak-f1600", "model_cycles": 4759, "qemu_match": true, "proof_gate": "OPEN: real workload exceeds4096 retired instructions"}
+{"guest": "sha256-merkle-path", "model_cycles": 32651, "qemu_match": true}
+{"guest": "sha256-merkle-path", "model_cycles": 32653, "qemu_match": true}
+{"guest": "sha256-merkle-path", "model_cycles": 32653, "qemu_match": true, "proof_gate": "OPEN: real workload exceeds4096 retired instructions"}
+{"guest": "erc20-transfer", "model_cycles": 105, "qemu_match": true}
+{"guest": "erc20-transfer", "model_cycles": 71, "qemu_match": true}
+{"guest": "erc20-transfer", "model_cycles": 71, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "erc20-transfer-from", "model_cycles": 144, "qemu_match": true}
+{"guest": "erc20-transfer-from", "model_cycles": 97, "qemu_match": true}
+{"guest": "erc20-transfer-from", "model_cycles": 97, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "erc20-mixed-block", "model_cycles": 584, "qemu_match": true}
+{"guest": "erc20-mixed-block", "model_cycles": 416, "qemu_match": true}
+{"guest": "erc20-mixed-block", "model_cycles": 560, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "evm-erc20-transfer", "model_cycles": 2500, "qemu_match": true}
+{"guest": "evm-erc20-transfer", "model_cycles": 2500, "qemu_match": true}
+{"guest": "evm-erc20-transfer", "model_cycles": 2500, "qemu_match": true, "proof_gate": "PASS"}
+{"guest": "high-code", "model_cycles": 8, "qemu_match": true}
+{"guest": "high-code", "model_cycles": 8, "qemu_match": true}
+{"guest": "high-code", "model_cycles": 8, "qemu_match": true, "proof_gate": "PASS"}
+RAM_REFERENCE_PASS
+REAL_GUEST_PROOF_GATES 14 PASS; 2 OPEN

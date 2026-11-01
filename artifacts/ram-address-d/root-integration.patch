@@ -1,7 +1,20 @@
 diff --git a/crates/mprove/src/c3.rs b/crates/mprove/src/c3.rs
-index 5e49cbba..1357dbd4 100644
+index 5e49cbba..3baf2dfa 100644
 --- a/crates/mprove/src/c3.rs
 +++ b/crates/mprove/src/c3.rs
+@@ -12,9 +12,9 @@
+ //! disclosed regime-3 load-forgery class), the halted/retired telescope
+ //! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
+ //! sub-word store increments to StoreCopy/flags/lowbits. The address
+-//! one-hots' pinning to trace columns is the disclosed B1/B2 gap
+-//! (pages/magnetar-rust/memory/blockers.md): their values are
+-//! transcript-bound here; the R1CS pinning is the vm lead's marith work.
++//! RAM address one-hots are additionally linked to all29 real word bits,
++//! the inactive sentinel and zero padding through ram_bundle's source
++//! reduction. Other disclosed virtual/consumer obligations remain open.
+ 
+ use crate::memstages::{
+     build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
 @@ -46,7 +46,7 @@ type MemField = F256;
  const MEM_ZERO: F256 = F256::ZERO;
  fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
@@ -164,7 +177,15 @@ index 5e49cbba..1357dbd4 100644
      // [scale-memory] the byte-per-bit w_bits copy (t x w_vars bytes = 2 GiB
      // at T=2^18, 8 GiB at 2^20 — 8x the packed WitnessBits it derives from)
      // is GONE: every stage below reads the packed bits in sys.w_rows
-@@ -758,15 +664,13 @@ pub fn prove_c3_with_records(
+@@ -749,6 +655,7 @@ pub fn prove_c3_with_records(
+         n: log_t,
+         p: 2,
+         log_words: 0,
++        sparse_initial: false,
+         regs: true,
+         inc_code: memwire::AUX_INC_REGS,
+         prior_row_low: false,
+@@ -758,15 +665,14 @@ pub fn prove_c3_with_records(
          marith::layout::SegId::Rs2v.code(),
          marith::layout::SegId::Rdv.code(),
      ];
@@ -178,11 +199,20 @@ index 5e49cbba..1357dbd4 100644
          n: log_t,
          p: 1,
 -        log_words,
-+        log_words: 0, // sparse real-address initial image
++        log_words: 0,
++        sparse_initial: true, // sparse real-address initial image
          regs: false,
          inc_code: memwire::AUX_INC_RAM,
          prior_row_low: false,
-@@ -937,7 +841,10 @@ pub fn prove_c3_with_records(
+@@ -816,6 +722,7 @@ pub fn prove_c3_with_records(
+         n: sys.log_t as usize,
+         p: 1,
+         log_words: 0,
++        sparse_initial: false,
+         regs: false,
+         inc_code: memwire::AUX_INC_SCAN,
+         // the wrappers are (u low n, i high 6) — the prior claim cites
+@@ -937,7 +844,10 @@ pub fn prove_c3_with_records(
      tmark("twist_regs");
      rmark("twist_regs");
      // ---- STAGE 3: TwistRam ----
@@ -194,7 +224,7 @@ index 5e49cbba..1357dbd4 100644
      ram.aux.clear();
      tmark("twist_ram");
      rmark("twist_ram");
-@@ -1089,8 +996,6 @@ pub fn prove_c3_with_records(
+@@ -1089,8 +999,6 @@ pub fn prove_c3_with_records(
          entry_pc,
          &regs.claims,
          &ram.claims,
@@ -203,7 +233,7 @@ index 5e49cbba..1357dbd4 100644
          &tape_claims,
          &state.rho,
          &state.cols,
-@@ -1143,11 +1048,9 @@ pub fn prove_c3_with_records(
+@@ -1143,11 +1051,9 @@ pub fn prove_c3_with_records(
      drop(records);
      drop(std::mem::take(&mut sys.w_rows));
      let rom_log = rom_bits.len().trailing_zeros() as u32;
@@ -217,7 +247,7 @@ index 5e49cbba..1357dbd4 100644
      let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
          crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
              params_log_len: rom_log - 7, root: vk.cm_rom },
-@@ -1165,7 +1068,7 @@ pub fn prove_c3_with_records(
+@@ -1165,7 +1071,7 @@ pub fn prove_c3_with_records(
          log_l2,
          vs_section: vs_proof_to_bytes(&vs_proof),
          regs_section: memwire::twist_stage_to_bytes(&regs.proof),
@@ -226,7 +256,7 @@ index 5e49cbba..1357dbd4 100644
          tape_section: tape_stage_to_bytes(&tape_proof),
          scan_section: memwire::twist_stage_to_bytes(&scan.proof),
          state_section: state_section_to_bytes(&state.proof, &continuity),
-@@ -1193,12 +1096,12 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
+@@ -1193,12 +1099,12 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
          }
      }
      out.push((memwire::AUX_INC_REGS, lt + 6));
@@ -241,7 +271,7 @@ index 5e49cbba..1357dbd4 100644
              ));
          }
      }
-@@ -1364,7 +1267,7 @@ fn verify_c3_inner(
+@@ -1364,7 +1270,7 @@ fn verify_c3_inner(
              );
          }
      }
@@ -250,7 +280,15 @@ index 5e49cbba..1357dbd4 100644
      let lt = log_t as usize;
      // TwistRegs.
      let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
-@@ -1387,14 +1290,13 @@ fn verify_c3_inner(
+@@ -1374,6 +1280,7 @@ fn verify_c3_inner(
+         n: lt,
+         p: 2,
+         log_words: 0,
++        sparse_initial: false,
+         regs: true,
+         inc_code: memwire::AUX_INC_REGS,
+         prior_row_low: false,
+@@ -1387,14 +1294,14 @@ fn verify_c3_inner(
          .map_err(|e| format!("TwistRegs: {e}"))?;
      tmark("v_twist_regs");
      // TwistRam.
@@ -262,11 +300,12 @@ index 5e49cbba..1357dbd4 100644
          n: lt,
          p: 1,
 -        log_words,
-+        log_words: 0, // sparse real-address initial image
++        log_words: 0,
++        sparse_initial: true, // sparse real-address initial image
          regs: false,
          inc_code: memwire::AUX_INC_RAM,
          prior_row_low: false,
-@@ -1403,8 +1305,9 @@ fn verify_c3_inner(
+@@ -1403,8 +1310,9 @@ fn verify_c3_inner(
          marith::layout::SegId::RamR.code(),
          marith::layout::SegId::RamWv.code(),
      ];
@@ -278,7 +317,26 @@ index 5e49cbba..1357dbd4 100644
      tmark("v_twist_ram");
      // TwistTape.
      let log_l2 = p.log_l2;
-@@ -1524,8 +1427,6 @@ fn verify_c3_inner(
+@@ -1430,12 +1338,18 @@ fn verify_c3_inner(
+     tmark("v_tape");
+     // ---- tape-scan (STAGE 4b) ----
+     let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
++    // The scan has a public zero initial state, not a RAM0 commitment.
++    // Every initial scalar must equal that verifier-owned constant.
++    if scan_proof.ram0_iota.iter().any(|v| *v != MEM_ZERO) {
++        return Err("tape-scan initial image must be zero".into());
++    }
+     let scan_params = memwire::TwistStageParams {
+         a: 1,
+         d: 1,
+         n: log_t as usize,
+         p: 1,
+         log_words: 0,
++        sparse_initial: false,
+         regs: false,
+         inc_code: memwire::AUX_INC_SCAN,
+         // the wrappers are (u low n, i high 6) — the prior claim cites
+@@ -1524,8 +1438,6 @@ fn verify_c3_inner(
          vk.entry_micro_pc,
          &regs_claims,
          &ram_claims,
@@ -287,7 +345,7 @@ index 5e49cbba..1357dbd4 100644
          &tape_claims,
          &state_rho,
          &state_cols,
-@@ -1577,10 +1478,8 @@ fn verify_c3_inner(
+@@ -1577,10 +1489,8 @@ fn verify_c3_inner(
          .trailing_zeros() as u32;
      let rom_params_log = rom_log - 7;
      let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
@@ -300,7 +358,7 @@ index 5e49cbba..1357dbd4 100644
      let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
          &extra, rom_params_log, ram0_params_log)?;
      crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
-@@ -1616,7 +1515,7 @@ mod tests {
+@@ -1616,7 +1526,7 @@ mod tests {
          let log_t = 3;
          let width = a_rom + 33;
          let initial = 17u128;
@@ -309,7 +367,7 @@ index 5e49cbba..1357dbd4 100644
          let output_words: Vec<u128> = (0..8)
              .map(|i| ((i * 7 + 3) as u128) | ((i as u128) << 20) | (1u128 << 38))
              .collect();
-@@ -1852,7 +1751,7 @@ mod tests {
+@@ -1852,7 +1762,7 @@ mod tests {
          let good_sys = build_vs_with_records(&prog, &records, &input).unwrap();
          let bad_sys = build_vs_with_records(&prog, &forged, &input).unwrap();
          assert_eq!(good_sys.log_t, bad_sys.log_t);
@@ -318,7 +376,38 @@ index 5e49cbba..1357dbd4 100644
          let width = good_sys.a_rom + 33;
          let gi = committed_state_words(
              &good_sys.w_rows,
-@@ -2687,7 +2586,7 @@ mod lz4_rowdiff {
+@@ -1956,6 +1866,7 @@ mod tests {
+                 n,
+                 p,
+                 log_words: 0,
++                sparse_initial: false,
+                 regs,
+                 inc_code,
+                 prior_row_low: inc_code == memwire::AUX_INC_SCAN,
+@@ -2336,9 +2247,19 @@ mod tests {
+         bad = vk.clone();
+         bad.security_bits = 119;
+         assert!(bad.check_c3().is_err());
+-        bad = vk.clone();
+-        bad.flags = 3;
+-        assert!(bad.check_c3().is_err());
++        for flags in [0u8, 1, 2, 4, 0xff] {
++            bad = vk.clone();
++            bad.flags = flags;
++            assert!(bad.check_c3().is_err(), "only sparse PCS flag3 is valid: {flags}");
++        }
++        for row_log in [7, 29] {
++            bad = vk.clone(); bad.log_words_ram = row_log;
++            assert!(bad.check_c3().is_ok(), "valid sparse row-log boundary {row_log}");
++        }
++        for row_log in [6, 30, 34] {
++            bad = vk.clone(); bad.log_words_ram = row_log;
++            assert!(bad.check_c3().is_err(), "invalid sparse row-log boundary {row_log}");
++        }
+         // Byte-level sweep over EVERY vk byte x 6 mutation values: parse
+         // never panics; any parse-Ok key must pass check_c3 un-panicked or
+         // be rejected by it (commitment bytes may legitimately parse).
+@@ -2687,7 +2608,7 @@ mod lz4_rowdiff {
              cells[wa] = v;
          }
          // the Rdv witness column bits from the VS rows
@@ -506,10 +595,10 @@ index 21851ca2..1d12b3ba 100644
          buf.extend_from_slice(&serialize_sparse(&s1_9.mats));
          buf.extend_from_slice(&serialize_sparse(&s2_9.mats));
 diff --git a/crates/mprove/src/wire.rs b/crates/mprove/src/wire.rs
-index 4db9e670..d6a5046b 100644
+index 4db9e670..f9ebf2f9 100644
 --- a/crates/mprove/src/wire.rs
 +++ b/crates/mprove/src/wire.rs
-@@ -69,7 +69,7 @@ impl Vk {
+@@ -69,12 +69,12 @@ impl Vk {
      /// asserts. `from_bytes` stays structural only (the flags=0 audit keys
      /// share it); the C3 path calls this before touching layout/params.
      pub fn check_c3(&self) -> Result<(), String> {
@@ -518,6 +607,12 @@ index 4db9e670..d6a5046b 100644
              return Err(format!("vk flags {:#x} has unknown bits", self.flags));
          }
          if self.security_bits != 120 {
+             return Err(format!(
+-                "vk security_bits {} != 120 (the achieved ledger level)",
++                "vk security_bits {} != 120 (the required target)",
+                 self.security_bits
+             ));
+         }
 @@ -97,12 +97,11 @@ impl Vk {
                  self.entry_micro_pc, self.log_rows_rom
              ));
@@ -535,3 +630,16 @@ index 4db9e670..d6a5046b 100644
                  self.log_words_ram
              ));
          }
+diff --git a/scripts/check-current-binding.rs b/scripts/check-current-binding.rs
+index 1e72d7c7..ae867829 100644
+--- a/scripts/check-current-binding.rs
++++ b/scripts/check-current-binding.rs
+@@ -13,7 +13,7 @@ fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
+ fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Proof) -> F {
+     let extra = c3::stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
+     let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
+-    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram - 1).unwrap();
++    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram).unwrap();
+     let vs = protocol3::vs_proof_from_bytes(&p.vs_section).unwrap();
+     let (dual, _, _) = protocol3::build_dual_relation(vk.log_rows_rom, p.log2_t).unwrap();
+     let s = dual.log_q();

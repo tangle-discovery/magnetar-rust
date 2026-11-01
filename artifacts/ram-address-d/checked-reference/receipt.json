@@ -1,0 +1,2065 @@
+{
+  "source": "2bffde58b6e330266dd2cb6ede39ae9fa2a0bef2",
+  "scope": "native/QEMU/model output regressions, not a soundness certificate",
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "model_cycles": 108,
+      "model_output": "0000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "bb86388b3847942ff26159cc3469884feef1f5096693769413520e40af662946",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/fibonacci.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0031882999974186532,
+        "log": "fibonacci.0.rvrun.log",
+        "log_sha256": "08c3e2ec95935f9a6c233f64a05ea0f223db90b6b52ca7aa1a54d8fdc2af4ed4"
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "model_cycles": 263,
+      "model_output": "c0f572e1feffffff",
+      "qemu_match": true,
+      "qemu_output": "c0f572e1feffffff",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "4a8e41e957503670b9fcf58a65fa8d1f6d2ab0b8bb0aa8174cea068e43be0032",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/fibonacci.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0030233380020945333,
+        "log": "fibonacci.1.rvrun.log",
+        "log_sha256": "4020ac7fff5376d44a033afa0fff29e536ec33d44f99150f8d23f542888b70cd"
+      }
+    },
+    {
+      "guest": "fibonacci",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "model_cycles": 113,
+      "model_output": "1852d961ea72fb83",
+      "qemu_match": true,
+      "qemu_output": "1852d961ea72fb83",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "850305009ed6490a1a866ea171b8a9e40188f443106a6ac4c1a33b31c5969a68",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/fibonacci.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.00330201299948385,
+        "log": "fibonacci.2.rvrun.log",
+        "log_sha256": "b7de6a916b40e007bdcf32efd333077adc4448572d05a857057d979d902e1376"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.015186279000772629,
+          "log": "fibonacci.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.json"
+          ],
+          "exit": 0,
+          "seconds": 1.3117682070005685,
+          "log": "fibonacci.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/fibonacci.json"
+        ],
+        "exit": 0,
+        "seconds": 0.04181112500373274,
+        "log": "fibonacci.verify.log",
+        "log_sha256": "4f7e1720fa692ef1311cab68b4e6613c9c91264afcd449215bec31c036ab6520"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 569804,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "hot-cell-increment",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "model_cycles": 27,
+      "model_output": "1000000000000000",
+      "qemu_match": true,
+      "qemu_output": "1000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "1f3abad37c56f29ff4359b503923d4e0bdb978f07c19b2bb0b78d75618daeb67",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0016562599994358607,
+        "log": "hot-cell-increment.0.rvrun.log",
+        "log_sha256": "1cfd728a4a556fc76d11edbfcfd18bbaa859fff183a4b5f46dbb98576d85696e"
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "model_cycles": 27,
+      "model_output": "2e00000000000000",
+      "qemu_match": true,
+      "qemu_output": "2e00000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "f40a2fd1e5225d4cf7290bbc06e130d6d73f8e8ce88b68b84dcb253ca2c4a849",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0015326110005844384,
+        "log": "hot-cell-increment.1.rvrun.log",
+        "log_sha256": "3678e2a6ff55770df37b036d95801a513c3368a20f113fb9266bfb56f1dfecd6"
+      }
+    },
+    {
+      "guest": "hot-cell-increment",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "model_cycles": 27,
+      "model_output": "1223456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "1223456789abcdef",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "e623cf85b34c5c5fcb158e73dc0e10814af965481452c3ae245c84f4696d3674",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0027706139953806996,
+        "log": "hot-cell-increment.2.rvrun.log",
+        "log_sha256": "4cb84ad690578c8b2f41669ff0c66a3a68485ead0eec2cafd88d27e70b5d4248"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.013374131995078642,
+          "log": "hot-cell-increment.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.json"
+          ],
+          "exit": 0,
+          "seconds": 0.6401964860051521,
+          "log": "hot-cell-increment.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/hot-cell-increment.json"
+        ],
+        "exit": 0,
+        "seconds": 0.038633301002846565,
+        "log": "hot-cell-increment.verify.log",
+        "log_sha256": "58d2b86be6459c3d98688745551e78bcd4d2708270fd6f170c78bf461f7b1926"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 476264,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "stream-copy",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "model_cycles": 49,
+      "model_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "6a55fffc7bbfebca56bc7f7833d9f233795ac5e4faa351fa4d3d9f6208735fb8",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/stream-copy.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0013908850014558993,
+        "log": "stream-copy.0.rvrun.log",
+        "log_sha256": "a64d2f67fcbf6c90998b344314faf8731207eac603e194d5aa05910d51632c7e"
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "model_cycles": 49,
+      "model_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "32de8ef20a2c32956b88fe68651d387e24b552ac66ca02ef75bbf93a4cc345c4",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/stream-copy.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0026699110021581873,
+        "log": "stream-copy.1.rvrun.log",
+        "log_sha256": "5afa181dde8da97135a70cdac97479e174b4f11292d99ce82362ee50b200bbe1"
+      }
+    },
+    {
+      "guest": "stream-copy",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "model_cycles": 49,
+      "model_output": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "9e69637fa176e69bc3cbf0561fa9d81e972ec1eb734f42b3f0f712c1338e9954",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/stream-copy.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0014397699997061864,
+        "log": "stream-copy.2.rvrun.log",
+        "log_sha256": "bd95d0c2bae2353abc742ad88d548698d6a88848b23ba5de720ca5a23ddbe879"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/stream-copy.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.010139751997485291,
+          "log": "stream-copy.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/stream-copy.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.json"
+          ],
+          "exit": 0,
+          "seconds": 0.8508090899995295,
+          "log": "stream-copy.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/stream-copy.json"
+        ],
+        "exit": 0,
+        "seconds": 0.042620186002750415,
+        "log": "stream-copy.verify.log",
+        "log_sha256": "fe6e14f6fcb3f2774b9def85ba994fa2f7ceb8f645b3c446bc117446fd402e8e"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 520780,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "pointer-chase",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "model_cycles": 139,
+      "model_output": "0000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "309b75130c3e64b72794e4869dfb8ca633f36f7f0680d7d68d5632ba7cb85842",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/pointer-chase.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.001494383002864197,
+        "log": "pointer-chase.0.rvrun.log",
+        "log_sha256": "bfb6ca105f0c16c793298e677cf918e93d7abd9e5167c518cb1e942006b2791c"
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "model_cycles": 325,
+      "model_output": "0300000000000000",
+      "qemu_match": true,
+      "qemu_output": "0300000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "3f0f0e92b8475cb920cae4f9529a7bbc5f6e7db896a97179d601a25cbea2a6fb",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/pointer-chase.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0016197439981624484,
+        "log": "pointer-chase.1.rvrun.log",
+        "log_sha256": "e5732772722e1bdc398d0945b12d81d86af0e74daf9bc09807f839ad65e2a971"
+      }
+    },
+    {
+      "guest": "pointer-chase",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "model_cycles": 235,
+      "model_output": "0100000000000000",
+      "qemu_match": true,
+      "qemu_output": "0100000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "6e01fcf0697dd63628ae440bf6ccd6878a02f7f2fe033c80abb032543630b4e2",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/pointer-chase.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.001440821994037833,
+        "log": "pointer-chase.2.rvrun.log",
+        "log_sha256": "e0a3cc622d8f7954e36d3e9f627545aa3f39506ea8f51eba6c6a67349800968c"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/pointer-chase.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.011333889000525232,
+          "log": "pointer-chase.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/pointer-chase.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.json"
+          ],
+          "exit": 0,
+          "seconds": 2.0183213430063915,
+          "log": "pointer-chase.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/pointer-chase.json"
+        ],
+        "exit": 0,
+        "seconds": 0.04457823400298366,
+        "log": "pointer-chase.verify.log",
+        "log_sha256": "0b7c6e27fb2dc9f7d594c5e88da0db0a1b8fd7f933d5bb9fa5815f51f4ec2bb9"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 655804,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "binary-search",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "model_cycles": 57,
+      "model_output": "0000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "debc125a6c4e507dd963b3698edbefd39a7284bccc96fdb144b48541bd1dc49e",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/binary-search.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0017259060041396879,
+        "log": "binary-search.0.rvrun.log",
+        "log_sha256": "20054d61c5769caa8f167a151f1abe2c2acac25502b79cd0900cc23cdff9a7cc"
+      }
+    },
+    {
+      "guest": "binary-search",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "model_cycles": 57,
+      "model_output": "0000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "fb6a98406ed98098d6b5a4ef10aac5771984cef4657ff6c6575628b0d6dfa59e",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/binary-search.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0023197890041046776,
+        "log": "binary-search.1.rvrun.log",
+        "log_sha256": "20054d61c5769caa8f167a151f1abe2c2acac25502b79cd0900cc23cdff9a7cc"
+      }
+    },
+    {
+      "guest": "binary-search",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "model_cycles": 57,
+      "model_output": "0000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000",
+      "qemu_ecalls": 6,
+      "qemu_log_sha256": "e740634a6c2a7f16e9f536ab13b91802d20fd6158e171cc143074ffbf9813889",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/binary-search.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002487092999217566,
+        "log": "binary-search.2.rvrun.log",
+        "log_sha256": "20054d61c5769caa8f167a151f1abe2c2acac25502b79cd0900cc23cdff9a7cc"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/binary-search.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.008477604998915922,
+          "log": "binary-search.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/binary-search.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.json"
+          ],
+          "exit": 0,
+          "seconds": 0.8977499149987125,
+          "log": "binary-search.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/binary-search.json"
+        ],
+        "exit": 0,
+        "seconds": 0.06688266700075474,
+        "log": "binary-search.verify.log",
+        "log_sha256": "d7a183bfc35cfad929991b3636fc5760929e33b1cdd932f5e5e7e9337cea6418"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 535104,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "radix-sort-u64",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "model_cycles": 67,
+      "model_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "bc0aea3b6170084b190894d0e1c3791026968792138b57314a497098ecbfdbe5",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002891107003961224,
+        "log": "radix-sort-u64.0.rvrun.log",
+        "log_sha256": "32a39c7f227fb911d9303d3766485adca081ecaf957461ce65d4c7b2e8d45205"
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "model_cycles": 67,
+      "model_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "0123fc0b2b9fd2da221189bf6737f8b1cd87ed32633ae0f14e244a9c405aeee5",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0018308549988432787,
+        "log": "radix-sort-u64.1.rvrun.log",
+        "log_sha256": "4252bdc4f554995408d85c80368e39c7d8cc2902149a12dcbecb50ade7a09662"
+      }
+    },
+    {
+      "guest": "radix-sort-u64",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "model_cycles": 67,
+      "model_output": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "bff079dd8413c12516f53d1e3e85d5395e87b42e213651c74bf85087c9711fd6",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.001722328997857403,
+        "log": "radix-sort-u64.2.rvrun.log",
+        "log_sha256": "3eed3f7fceb1810615b6230782e7ac4cfdf6d6532c37cd9a9c324639be6afe35"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.01532371599751059,
+          "log": "radix-sort-u64.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.json"
+          ],
+          "exit": 0,
+          "seconds": 1.3333489220021875,
+          "log": "radix-sort-u64.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/radix-sort-u64.json"
+        ],
+        "exit": 0,
+        "seconds": 0.05470381500344956,
+        "log": "radix-sort-u64.verify.log",
+        "log_sha256": "3d87a738fde9af391e29c2f8455291b899e547ab05f8738e514d203defb73ebf"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 589024,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "lz4-decode",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "model_cycles": 414,
+      "model_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "67cc53a7c819a23e84f317e894642a6e337397d31ae752e7a13e23b6f4a60834",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/lz4-decode.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0031416780038853176,
+        "log": "lz4-decode.0.rvrun.log",
+        "log_sha256": "5c3e6be4e80279a334a942a7ce0942ec2dc4363bdb6918353365c4b6b91d52fb"
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "model_cycles": 414,
+      "model_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "54c946d04efea287ca92b84781fea9f5e0fffbbfea9b92f2347e3f7f8c68826d",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/lz4-decode.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002012190001551062,
+        "log": "lz4-decode.1.rvrun.log",
+        "log_sha256": "3fcdb4444b335a53eeb5ab033753d3bda2635d0d73c0b18cfd8c8ced2e4b191c"
+      }
+    },
+    {
+      "guest": "lz4-decode",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "model_cycles": 414,
+      "model_output": "0123456789abcdef0123456789abcdef012345670123456789abcdef01234567",
+      "qemu_match": true,
+      "qemu_output": "0123456789abcdef0123456789abcdef012345670123456789abcdef01234567",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "00bd3ccd58aa54d28076cbf01b0123ee14344fa632d4b77cf15e9bf6c26b1acb",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/lz4-decode.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0015944249971653335,
+        "log": "lz4-decode.2.rvrun.log",
+        "log_sha256": "a9c88ff02151690de611452e9ddaa534e7383295a69062f48c0151ed1e0f61e0"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/lz4-decode.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.021189669001614675,
+          "log": "lz4-decode.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/lz4-decode.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.json"
+          ],
+          "exit": 0,
+          "seconds": 2.5306596500013256,
+          "log": "lz4-decode.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/lz4-decode.json"
+        ],
+        "exit": 0,
+        "seconds": 0.06340759399608942,
+        "log": "lz4-decode.verify.log",
+        "log_sha256": "8594e809c3249e78e7fa5ff838a1f13626cfcc000c30c891f4b6baf3890e24c8"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 782596,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "varint-decode",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "model_cycles": 134,
+      "model_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "25617ed30d7f9e10be064ae663d2e0ca9a471cbb6bd14c545b12d743bcb60143",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/varint-decode.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002848532996722497,
+        "log": "varint-decode.0.rvrun.log",
+        "log_sha256": "450982c46a17de263ad1ce0d2b6113cee559983349c08fe253d85d5af43b4fd4"
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "model_cycles": 638,
+      "model_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "qemu_match": true,
+      "qemu_output": "ffffffffffffff00ffffffffffffff00ffffffffffffff00ffffffffffffff00",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "637c2643b85cb626303a8f8e9930020882edb31b57011751456eab84c0edf88d",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/varint-decode.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.00290427800064208,
+        "log": "varint-decode.1.rvrun.log",
+        "log_sha256": "1a0be9680790c1a27aabf4c9cc6dcbb71d2198c57783f8b19bd7fec3892d6f0f"
+      }
+    },
+    {
+      "guest": "varint-decode",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "model_cycles": 638,
+      "model_output": "0123456789abcd000123456789abcd000123456789abcd000123456789abcd00",
+      "qemu_match": true,
+      "qemu_output": "0123456789abcd000123456789abcd000123456789abcd000123456789abcd00",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "5097a022f34eb22b1f2bf5350a84f4e6f35093873a685a02c50dbcea82f78f07",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/varint-decode.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.00287921899871435,
+        "log": "varint-decode.2.rvrun.log",
+        "log_sha256": "9dab4d83b2fa65de45a0312f12f41fd1125e2eb7974822076746b66dc290b946"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/varint-decode.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.030128164995403495,
+          "log": "varint-decode.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/varint-decode.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.json"
+          ],
+          "exit": 0,
+          "seconds": 3.1878527619992383,
+          "log": "varint-decode.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/varint-decode.json"
+        ],
+        "exit": 0,
+        "seconds": 0.0425791029992979,
+        "log": "varint-decode.verify.log",
+        "log_sha256": "aaa49c712f04340d830f102f30dd1ef0cfbb10d469aa4439fab2f7a252c8e1af"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 805844,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "sha256",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "model_cycles": 3807,
+      "model_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "qemu_match": true,
+      "qemu_output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "957bf515fb10b9b90ae06dbf6b8bcd31a6afed774bdf9ef4b6709609411118c2",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0022956920001888648,
+        "log": "sha256.0.rvrun.log",
+        "log_sha256": "9010225939558c79c3bda0a3b519c563d291b84091331bf29c3be9fb0071e911"
+      }
+    },
+    {
+      "guest": "sha256",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "model_cycles": 3807,
+      "model_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "qemu_match": true,
+      "qemu_output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "46636230e3fe5918523142179c1215bd336e811fbee57a73c1f3e10c52e93e0e",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.003585764003219083,
+        "log": "sha256.1.rvrun.log",
+        "log_sha256": "65793835513e48474c3f2eb644530a32c07d7f1cd04ec05c64b1bfef614f42c4"
+      }
+    },
+    {
+      "guest": "sha256",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "model_cycles": 3807,
+      "model_output": "4884fdaafea47c29fea7159d0daddd9c085d6200e1359e85bb81736af6b7c837",
+      "qemu_match": true,
+      "qemu_output": "4884fdaafea47c29fea7159d0daddd9c085d6200e1359e85bb81736af6b7c837",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "d64834c4a5920305356e1585591fe40b3c5bc0020224e49621ac62d7c8b93284",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0040415279945591465,
+        "log": "sha256.2.rvrun.log",
+        "log_sha256": "dca3a0e0b972819e53f690b6f93c23cec1ef7f5217b565f0a08bac171827ee76"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/sha256.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.05845843499992043,
+          "log": "sha256.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/sha256.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.json"
+          ],
+          "exit": 0,
+          "seconds": 9.633204628997191,
+          "log": "sha256.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256.json"
+        ],
+        "exit": 0,
+        "seconds": 0.04370746899803635,
+        "log": "sha256.verify.log",
+        "log_sha256": "aa4ceca3acd354b7d0b4d24e48237f6c3a7c862021806cdbc2d48d80e251413e"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 1008516,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+      "model_cycles": 4759,
+      "model_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "qemu_match": true,
+      "qemu_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "qemu_ecalls": 30,
+      "qemu_log_sha256": "6b036dad505446af63799a6ac3cd64ca4f434273ecae87415f23cf7c7f19e426",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4760"
+        ],
+        "exit": 0,
+        "seconds": 0.0036197860026732087,
+        "log": "keccak-f1600.0.rvrun.log",
+        "log_sha256": "922a1f1603c0fe6d1c0f49fba256bcc7c461861cea872822f05e48945eac5338"
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+      "model_cycles": 4759,
+      "model_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "qemu_match": true,
+      "qemu_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "qemu_ecalls": 30,
+      "qemu_log_sha256": "5d502997f882e8401f7af094fb60c5b1e6e54229a263dda5f349a09176d4c4c0",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4760"
+        ],
+        "exit": 0,
+        "seconds": 0.0026187540061073378,
+        "log": "keccak-f1600.1.rvrun.log",
+        "log_sha256": "2c5c06c9ab9fd07ca9398d3e7c7b73d31afee56c35200ff08612779ab2e5ebe8"
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+      "model_cycles": 4759,
+      "model_output": "20dfcedeb5aa9efd9c373f4af753b871ea3f27c5ddea47250050711032f4c2117e2d0e4177e742d31a02c1e18d00ff856fca8c11be883574da55ca4691dbad4bf80adc799e0dc7b9dad306f9efa51d51a69c0e58a88dd652c6c6fd08bc62b1b242419197c9bb33fda98f950c05ba5884ec6c528760eb0c49f95de278791317fdb6cfd72b80acef431c81482a0a89dc0ff108df51c31c0df0b0bc6e5a92c199814f96a22dedec3baa3efde52f570b0e73959e41c27adf3965d61ced7e6ca4867db3ecdfaf520ff9c4",
+      "qemu_match": true,
+      "qemu_output": "20dfcedeb5aa9efd9c373f4af753b871ea3f27c5ddea47250050711032f4c2117e2d0e4177e742d31a02c1e18d00ff856fca8c11be883574da55ca4691dbad4bf80adc799e0dc7b9dad306f9efa51d51a69c0e58a88dd652c6c6fd08bc62b1b242419197c9bb33fda98f950c05ba5884ec6c528760eb0c49f95de278791317fdb6cfd72b80acef431c81482a0a89dc0ff108df51c31c0df0b0bc6e5a92c199814f96a22dedec3baa3efde52f570b0e73959e41c27adf3965d61ced7e6ca4867db3ecdfaf520ff9c4",
+      "qemu_ecalls": 30,
+      "qemu_log_sha256": "f3cf26ca925df31ce4a28e65df574507937cef4c83d586f4df3e656229746a79",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4760"
+        ],
+        "exit": 0,
+        "seconds": 0.0023063080006977543,
+        "log": "keccak-f1600.2.rvrun.log",
+        "log_sha256": "c5a89ea6b965821072512e2032d24d8cb32bddd686972b43f618c032a005a338"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/keccak-f1600.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.11874830700253369,
+          "log": "keccak-f1600.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/keccak-f1600.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/keccak-f1600.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/keccak-f1600.json"
+          ],
+          "exit": 1,
+          "seconds": 0.16152286699798424,
+          "log": "keccak-f1600.proof1.log",
+          "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+        }
+      ],
+      "proof_gate": "OPEN: real workload exceeds4096 retired instructions"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "model_cycles": 32651,
+      "model_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_match": true,
+      "qemu_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "c128a6a0397363b52979ed9c2900828784f24be6bdd1379e5c0d0cd896978cba",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "32652"
+        ],
+        "exit": 0,
+        "seconds": 0.0035227679982199334,
+        "log": "sha256-merkle-path.0.rvrun.log",
+        "log_sha256": "f2bef3bc17556c87b1494728c1bb47e124359f669e971944b61dd5ab7898a16e"
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "model_cycles": 32653,
+      "model_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "qemu_match": true,
+      "qemu_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "7346b3da5765aa9ca51ecf436eef06d3850b76488efa4b639853eedbd1377865",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "32654"
+        ],
+        "exit": 0,
+        "seconds": 0.005896038004721049,
+        "log": "sha256-merkle-path.1.rvrun.log",
+        "log_sha256": "d37d094892344ca322a90841ae22f86b05dd819a570095f7bea31444ba6c6af8"
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "model_cycles": 32653,
+      "model_output": "737d5f6974c7067a102cdcb51de7650d8483c5a72d36d4087cb3a5448026da49",
+      "qemu_match": true,
+      "qemu_output": "737d5f6974c7067a102cdcb51de7650d8483c5a72d36d4087cb3a5448026da49",
+      "qemu_ecalls": 9,
+      "qemu_log_sha256": "432aaec4eed2a5c69ee5f91b1ebfc28f250308a90ae884e15fcf588b8a1d65a8",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "32654"
+        ],
+        "exit": 0,
+        "seconds": 0.007383582000329625,
+        "log": "sha256-merkle-path.2.rvrun.log",
+        "log_sha256": "2b2dcace758bd373b31476a7044b8aea97ef3c82142815b6a6824444b5a68fec"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256-merkle-path.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.12593132199981483,
+          "log": "sha256-merkle-path.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256-merkle-path.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256-merkle-path.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/sha256-merkle-path.json"
+          ],
+          "exit": 1,
+          "seconds": 0.10742048699466977,
+          "log": "sha256-merkle-path.proof1.log",
+          "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+        }
+      ],
+      "proof_gate": "OPEN: real workload exceeds4096 retired instructions"
+    },
+    {
+      "guest": "erc20-transfer",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "model_cycles": 105,
+      "model_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "69e3d57450fcced5cddba33847c0d2ce7bad348c5cf50afc0f892776630b5f05",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0014003899996168911,
+        "log": "erc20-transfer.0.rvrun.log",
+        "log_sha256": "95acfc7d3b6af01ee8d949039d9663d5063d06f418b6a11e7b5962a76e44d6db"
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "model_cycles": 71,
+      "model_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "4e0f4162c52729c62beed17ac5694e7cad67c7cbe49acad43cefc3532a2e3cdd",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0015252490047714673,
+        "log": "erc20-transfer.1.rvrun.log",
+        "log_sha256": "2ec23d4c5a998f18d677a95a8889957c678a722e5641bddf5224b224164753b9"
+      }
+    },
+    {
+      "guest": "erc20-transfer",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "model_cycles": 71,
+      "model_output": "00000000000000000123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "00000000000000000123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "c48b0caecf72de8d3cb912e1fffb3e11094fb4c3dfb5e522686a953ab5debce2",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0029187100008130074,
+        "log": "erc20-transfer.2.rvrun.log",
+        "log_sha256": "5c40e5bdb48788ea4a6669126b98ad90c46bb80b93baca102a87c7793e3e9052"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.01639112099655904,
+          "log": "erc20-transfer.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.json"
+          ],
+          "exit": 0,
+          "seconds": 1.6674793790007243,
+          "log": "erc20-transfer.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer.json"
+        ],
+        "exit": 0,
+        "seconds": 0.06592265800281893,
+        "log": "erc20-transfer.verify.log",
+        "log_sha256": "c56899f8fe526d0f0e9acf12dff405a9209a4e7c2c4c0fd5a7f6413bcd834945"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 591536,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "model_cycles": 144,
+      "model_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 18,
+      "qemu_log_sha256": "6b8ee439408e95d9c3755f019ec123bc85d877ce459aaae476fbfd5adefe47b7",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0014030829988769256,
+        "log": "erc20-transfer-from.0.rvrun.log",
+        "log_sha256": "d87e99c184f237647cda44763e007d3f120630f4dbc04517fa0b08fc6c44f7a2"
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "model_cycles": 97,
+      "model_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 18,
+      "qemu_log_sha256": "c53cbb60e54be950e16698b2e8bbf95b4e553be7d3d4d2cdb580f0826819c2f6",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002771796003798954,
+        "log": "erc20-transfer-from.1.rvrun.log",
+        "log_sha256": "dc346a94c07d9af515386c219b6a2c101e31dfc04d1f7d9b30546e4b08c7ab25"
+      }
+    },
+    {
+      "guest": "erc20-transfer-from",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "model_cycles": 97,
+      "model_output": "00000000000000000123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "00000000000000000123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_ecalls": 18,
+      "qemu_log_sha256": "a1f32225731a2a9e3f439d697c5742f8e1aabbcff3c2e1a053b59cd433bda874",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0017328359972452745,
+        "log": "erc20-transfer-from.2.rvrun.log",
+        "log_sha256": "4d27b70420f1c75ad91dcf4dc26736aeca6e5e33f1aebaf2bc783ed227b6d499"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.03356283900211565,
+          "log": "erc20-transfer-from.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.json"
+          ],
+          "exit": 0,
+          "seconds": 1.4483312149968697,
+          "log": "erc20-transfer-from.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-transfer-from.json"
+        ],
+        "exit": 0,
+        "seconds": 0.0419869729958009,
+        "log": "erc20-transfer-from.verify.log",
+        "log_sha256": "0b89b5a500aa56c606d94f6e8062ee0a527919f244b27a65a03cdaf672fdad5e"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 625908,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "model_cycles": 584,
+      "model_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 22,
+      "qemu_log_sha256": "af05fd1bed06ccfdbc48b5ae3b5802f998affe12d45c5958effcdeb6d803a3e2",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002361040998948738,
+        "log": "erc20-mixed-block.0.rvrun.log",
+        "log_sha256": "7158f6bf4bedacc774899b2aad44e3d685a8ad91e10014f4ab4173ccd43f1b7c"
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "model_cycles": 416,
+      "model_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 22,
+      "qemu_log_sha256": "9d82c7d17a0b9e7066020c41c894446742976e15b13011f0084b9cfd12d01063",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0016580919982516207,
+        "log": "erc20-mixed-block.1.rvrun.log",
+        "log_sha256": "703ebd00a77c586adce3e137a69c773d720ed87a0540afad2b9d5620c25e14a6"
+      }
+    },
+    {
+      "guest": "erc20-mixed-block",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "model_cycles": 560,
+      "model_output": "ff00000000000000cd23456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_match": true,
+      "qemu_output": "ff00000000000000cd23456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdefbd22456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "qemu_ecalls": 22,
+      "qemu_log_sha256": "0793af0e889caf1d812751685587cfc77011c0be6809460470201b26a23fb00e",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0029738349985564128,
+        "log": "erc20-mixed-block.2.rvrun.log",
+        "log_sha256": "5863cc6370f935f6008b47fab2f3f0b2506011aa2c0807b791b4caa211e9b5ca"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.016640248999465257,
+          "log": "erc20-mixed-block.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.json"
+          ],
+          "exit": 0,
+          "seconds": 3.6178546759983874,
+          "log": "erc20-mixed-block.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/erc20-mixed-block.json"
+        ],
+        "exit": 0,
+        "seconds": 0.06319910699676257,
+        "log": "erc20-mixed-block.verify.log",
+        "log_sha256": "6803f95a2fca8ec9e139243f8ca8fabd82e039bc6d51849049e79433dbb3bbd7"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 810188,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "model_cycles": 2500,
+      "model_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_match": true,
+      "qemu_output": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "bca239e53583db9a0493d743d206824f1ed2dfff221adc9c7a8092032bda279b",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0035592429994721897,
+        "log": "evm-erc20-transfer.0.rvrun.log",
+        "log_sha256": "7c13e3a2fc05a69e700acbf4a76bafbb9f87b34d0b65a198795c2801bc68539d"
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "model_cycles": 2500,
+      "model_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_match": true,
+      "qemu_output": "01000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "d657c59f42ecd0b4dc3eecd13a55d0d767efc7f39f9ef4987315676c9b411eb7",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002318446000572294,
+        "log": "evm-erc20-transfer.1.rvrun.log",
+        "log_sha256": "0f8b1c55ff6d3efb3fc830f0fc2d3e37adc9d9521ba15bf827d513936e1b3eb1"
+      }
+    },
+    {
+      "guest": "evm-erc20-transfer",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "model_cycles": 2500,
+      "model_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000002468ace12579bdf03468ace12579bdf03468ace12579bdf03468ace12579bdf",
+      "qemu_match": true,
+      "qemu_output": "0100000000000000000000000000000000000000000000000000000000000000000000000000000002468ace12579bdf03468ace12579bdf03468ace12579bdf03468ace12579bdf",
+      "qemu_ecalls": 14,
+      "qemu_log_sha256": "676fd258410697d28ac16b249e92ddb076e103d47219ac5e12391197eb92ca97",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0033286640027654357,
+        "log": "evm-erc20-transfer.2.rvrun.log",
+        "log_sha256": "d98704d904439f102b7d3d8ae61f597ad3608c079a3c6e6e715f7212fa61e5f8"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.05971226200199453,
+          "log": "evm-erc20-transfer.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.json"
+          ],
+          "exit": 0,
+          "seconds": 7.788778718000685,
+          "log": "evm-erc20-transfer.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/evm-erc20-transfer.json"
+        ],
+        "exit": 0,
+        "seconds": 0.0450905129982857,
+        "log": "evm-erc20-transfer.verify.log",
+        "log_sha256": "43bbce33f167c445f5af29f0fdc9a6c5987f8d659778b9406037dca8337df6b3"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 988432,
+      "vk_bytes": 155
+    },
+    {
+      "guest": "high-code",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "98f889e052ec07680f00560aa868377d7e113af1692c3c8de6ef55bebd401130",
+      "model_cycles": 8,
+      "model_output": "4700000000000000",
+      "qemu_match": true,
+      "qemu_output": "4700000000000000",
+      "qemu_ecalls": 2,
+      "qemu_log_sha256": "b0b3eb1f77a3d1394c027cd9b056b01e9bb0629809ace83362a53b11d2b3a91e",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0015701889933552593,
+        "log": "high-code.0.rvrun.log",
+        "log_sha256": "da2f92a72162d738031aa9dcd2a168924be5933b8f565532972b140ebde83382"
+      }
+    },
+    {
+      "guest": "high-code",
+      "seed": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "98f889e052ec07680f00560aa868377d7e113af1692c3c8de6ef55bebd401130",
+      "model_cycles": 8,
+      "model_output": "4700000000000000",
+      "qemu_match": true,
+      "qemu_output": "4700000000000000",
+      "qemu_ecalls": 2,
+      "qemu_log_sha256": "2f489d23a40a57b5372158ca822d733c99cbdfb01a33615692d622f4cebfd947",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.002322743006516248,
+        "log": "high-code.1.rvrun.log",
+        "log_sha256": "da2f92a72162d738031aa9dcd2a168924be5933b8f565532972b140ebde83382"
+      }
+    },
+    {
+      "guest": "high-code",
+      "seed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "elf_sha256": "98f889e052ec07680f00560aa868377d7e113af1692c3c8de6ef55bebd401130",
+      "model_cycles": 8,
+      "model_output": "4700000000000000",
+      "qemu_match": true,
+      "qemu_output": "4700000000000000",
+      "qemu_ecalls": 2,
+      "qemu_log_sha256": "3221b7572d6406d17f982455a6cf5f89af21a06d2147621cf2bac6147dd0b801",
+      "native_model": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.elf",
+          "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 0,
+        "seconds": 0.0028751530044246465,
+        "log": "high-code.2.rvrun.log",
+        "log_sha256": "da2f92a72162d738031aa9dcd2a168924be5933b8f565532972b140ebde83382"
+      },
+      "proof_commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.015462098002899438,
+          "log": "high-code.proof0.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.seed",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.json"
+          ],
+          "exit": 0,
+          "seconds": 0.7573414700018475,
+          "log": "high-code.proof1.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.vk",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/high-code.json"
+        ],
+        "exit": 0,
+        "seconds": 0.043464789996505715,
+        "log": "high-code.verify.log",
+        "log_sha256": "740cf86111455ce20ea79d6b9c5d7c285f18339a33274e77e1dc33301d9d2401"
+      },
+      "proof_gate": "PASS",
+      "proof_bytes": 401012,
+      "vk_bytes": 155
+    }
+  ],
+  "faults": [
+    {
+      "case": "load",
+      "model_fault": "load above 2^32",
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-load.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "seconds": 0.00158356899919454,
+        "log": "outside32-load.native.log",
+        "log_sha256": "d2469bb4b1dc08522e96f556dd314a3f3d431d65d719a101881ac9b561dce81e"
+      },
+      "prover": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-load.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-load.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-load.json"
+        ],
+        "exit": 1,
+        "seconds": 0.016537814000912476,
+        "log": "outside32-load.prover.log",
+        "log_sha256": "eff1fe12d53ac282b71f80ac6eb091d4d38ed4a8955be851213b4628357c7806"
+      }
+    },
+    {
+      "case": "store",
+      "model_fault": "store above 2^32",
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-store.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "seconds": 0.001759757004037965,
+        "log": "outside32-store.native.log",
+        "log_sha256": "d2469bb4b1dc08522e96f556dd314a3f3d431d65d719a101881ac9b561dce81e"
+      },
+      "prover": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-store.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/seed.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-store.proof",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/ram-address-d/checked-reference/outside32-store.json"
+        ],
+        "exit": 1,
+        "seconds": 0.016731277995859273,
+        "log": "outside32-store.prover.log",
+        "log_sha256": "eff1fe12d53ac282b71f80ac6eb091d4d38ed4a8955be851213b4628357c7806"
+      }
+    }
+  ],
+  "requested_cycles": 4096,
+  "binary_sha256": {
+    "magnetar-preprocess": "7b3e5477a9d4a106e758566b3afb54d0f0ec967285f8d0ca128e46b8cca7db2e",
+    "magnetar-prove": "7c0ae33fc8cc22436d5706cd781e339dca8f558110db92e02c7c48f96624301f",
+    "magnetar-verify": "b38f08d2ba9e341366e8e3e1a16efa989d1d4dd963f6d8361b39e4be8c14e6e7",
+    "rvrun": "3d6bbfe07046ead2995800dcdb08e88575a9b1aff7c240f540aad26b35423195"
+  }
+}

@@ -1,0 +1,2568 @@
+diff --git a/crates/marith/src/boundary.rs b/crates/marith/src/boundary.rs
+index 89f83fe8..6e709571 100644
+--- a/crates/marith/src/boundary.rs
++++ b/crates/marith/src/boundary.rs
+@@ -73,7 +73,7 @@ mod tests {
+ 
+     #[test]
+     fn boundary_forms_initial_final() {
+-        let l = Layout::new(12, 30, 10);
++        let l = Layout::new(12, 32, 10);
+         let spec = BoundarySpec {
+             entry_micro_pc: 0x37,
+             final_retired: 42,
+diff --git a/crates/marith/src/layout.rs b/crates/marith/src/layout.rs
+index 27875091..8664a125 100644
+--- a/crates/marith/src/layout.rs
++++ b/crates/marith/src/layout.rs
+@@ -41,7 +41,7 @@
+ //! | rs2v     | 64    | "register read values (64b each)" |
+ //! | rdv      | 64    | "register write value" |
+ //! | ram_r    | 64    | "RAM word read this cycle" |
+-//! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
++//! | ram_wa   | 32    | aligned byte address (full u32 ABI) |
+ //! | ram_wv   | 64    | "RAM write value" |
+ //! | shift_out | 64 | routed shift result (BinaryRouter output) |
+ //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
+@@ -332,7 +332,7 @@ pub struct AuxSpec {
+ pub struct Layout {
+     /// log2 of ROM rows (micro-PC width).
+     pub a_rom: u32,
+-    /// log2 of RAM words; contract fixes a_ram = 30.
++    /// Byte-address width; the execution ABI fixes a_ram = 32.
+     pub a_ram: u32,
+     /// log2 of the trace length T (instances = cycles, C=1).
+     pub log_t: u32,
+@@ -399,10 +399,10 @@ fn largest_subcube_at(c: u64, end: u64) -> u32 {
+ }
+ 
+ impl Layout {
+-    /// Build the registry from the machine shape. a_ram must be 30 per the
++    /// Build the registry from the machine shape. a_ram must be 32 per the
+     /// architecture contract.
+     pub fn new(a_rom: u32, a_ram: u32, log_t: u32) -> Layout {
+-        assert_eq!(a_ram, 30, "contract: a_ram = 30");
++        assert_eq!(a_ram, 32, "contract: 32-bit byte addresses");
+         assert!(a_rom >= 1 && a_rom <= 30, "micro-pc width sanity");
+         let widths: Vec<(SegId, u32)> = SegId::ORDER
+             .iter()
+diff --git a/crates/marith/src/s2.rs b/crates/marith/src/s2.rs
+index 56dd561e..d98d059c 100644
+--- a/crates/marith/src/s2.rs
++++ b/crates/marith/src/s2.rs
+@@ -270,11 +270,22 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
+             .collect(),
+         vec![],
+     );
++    // The ABI has32-bit byte addresses. The proof must reject an RV64
++    // effective sum outside that space, rather than authenticate its low
++    // bits after a host-side cast. Bit witness columns use the independent
++    // packing basis, so zero of this packed form fixes every upper bit.
++    b.row(
++        "memory.addr32",
++        "(class[LOAD]+class[STORE])·Σβ_{32≤i<64} SUM_i = 0",
++        vec![(c.fclass(class::LOAD), 1), (c.fclass(class::STORE), 1)],
++        (32..64).map(|i| (c.a(ab::SUM,i), beta(i))).collect(),
++        vec![],
++    );
+     b.row(
+         "store.wa",
+-        "class[STORE]·(Σβ_{3≤i<30}(ram_wa_i ⊕ SUM_i)) = 0",
++        "class[STORE]·(Σβ_{3≤i<32}(ram_wa_i ⊕ SUM_i)) = 0",
+         vec![(c.fclass(class::STORE), 1)],
+-        (3..30u32)
++        (3..32u32)
+             .flat_map(|i| vec![(c.ram_wa as u32 + i, beta(i)), (c.a(ab::SUM, i), beta(i))])
+             .collect(),
+         vec![],
+diff --git a/crates/marith/src/trace.rs b/crates/marith/src/trace.rs
+index 0333acf8..025e4dab 100644
+--- a/crates/marith/src/trace.rs
++++ b/crates/marith/src/trace.rs
+@@ -43,8 +43,8 @@ impl AuxVectors {
+             oh_rs1: vec![0; t * 6],
+             oh_rs2: vec![0; t * 6],
+             oh_rd: vec![0; t * 6],
+-            oh_ramr: vec![0; t * 30],
+-            oh_ramw: vec![0; t * 30],
++            oh_ramr: vec![0; t * 32],
++            oh_ramw: vec![0; t * 32],
+             inc_regs: vec![0; t * 64],
+             inc_ram: vec![0; t * 64],
+             oh_tape: vec![0; t * 16],
+@@ -525,7 +525,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
+             rec.ram_r
+         };
+         put(&mut r, cols.ram_r as u64, ram_r_seg, 64);
+-        put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 30);
++        put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 32);
+         put(&mut r, cols.ram_wv as u64, rec.ram_wv, 64);
+         put(&mut r, cols.shift_out as u64, rec.shift_out, 64);
+ 
+@@ -816,7 +816,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
+         // decomposition): each oh_* row stores the INDEX/ADDRESS BITS —
+         // component k is the one-hot of bit k over {0,1}, whose 1-slot is
+         // the bit itself (the 0-slot is its complement). oh_rs1/2/rd: 6
+-        // bits of the 64-cell index; oh_ramr/ramw: 30 bits of the word
++        // bits of the 64-cell index; oh_ramr/ramw: 32 bits of the aligned byte
+         // address. inc_*: bitwise XOR increments (64 bits).
+         let putbits = |v: &mut Vec<u8>, base: usize, width: usize, val: u64| {
+             for k in 0..width {
+@@ -844,12 +844,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
+             } else {
+                 rec.ram_wa
+             };
+-            let wa = (wa as u64) & ((1u64 << 30) - 1);
+-            putbits(&mut aux.oh_ramr, cycle * 30, 30, wa);
++            let wa = wa as u64;
++            putbits(&mut aux.oh_ramr, cycle * 32, 32, wa);
+         }
+         if rec.store_en {
+-            let wa = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
+-            putbits(&mut aux.oh_ramw, cycle * 30, 30, wa);
++            let wa = rec.ram_wa as u64;
++            putbits(&mut aux.oh_ramw, cycle * 32, 32, wa);
+             let inc = rec.store_copy.0 ^ rec.ram_wv;
+             for i in 0..64 {
+                 aux.inc_ram[cycle * 64 + i] = ((inc >> i) & 1) as u8;
+diff --git a/crates/marith/tests/address32.rs b/crates/marith/tests/address32.rs
+new file mode 100644
+index 00000000..2aaa29ce
+--- /dev/null
++++ b/crates/marith/tests/address32.rs
+@@ -0,0 +1,39 @@
++//! The fixed byte-address boundary is an arithmetic constraint as well as
++//! an interpreter guard. No dishonest proof is constructed by this test.
++use marith::{
++    cols::Cols,
++    layout::Layout,
++    r1cs::ZCols,
++    visa::{alu_bits, class, MachineConfig},
++};
++#[test]
++fn memory_upper_sum_bits_are_constrained_without_touching_real32_bits() {
++    let layout = Layout::new(6, 32, 0);
++    let c = Cols::new(layout.clone());
++    let zc = ZCols::new(6, layout.total_cols());
++    let s2 = marith::s2::build_s2(&c, &MachineConfig::FULL, &zc);
++    let row = s2
++        .mats
++        .rows
++        .iter()
++        .find(|r| s2.reg.info(r.id).map(|x| x.name) == Some("memory.addr32"))
++        .unwrap();
++    for port in [class::LOAD, class::STORE] {
++        for bit in 0..64 {
++            let mut z = vec![0u128; zc.len as usize];
++            z[c.fclass(port) as usize] = 1;
++            z[c.a(alu_bits::SUM, bit) as usize] = 1;
++            let dot = |terms: &[(u32, u128)]| {
++                terms
++                    .iter()
++                    .filter(|&&(col, _)| z[col as usize] != 0)
++                    .fold(0u128, |a, &(_, k)| a ^ k)
++            };
++            assert_eq!(
++                <u128 as marith::r1cs::Scalar>::mul(dot(&row.a), dot(&row.b)) == dot(&row.c),
++                bit < 32,
++                "port={port} sum bit={bit}"
++            );
++        }
++    }
++}
+diff --git a/crates/marith/tests/gate.rs b/crates/marith/tests/gate.rs
+index 80559de5..99271779 100644
+--- a/crates/marith/tests/gate.rs
++++ b/crates/marith/tests/gate.rs
+@@ -118,7 +118,7 @@ fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
+         }
+         l
+     };
+-    let layout = Layout::new(a_rom, 30, log_t);
++    let layout = Layout::new(a_rom, 32, log_t);
+     let cols = Cols::new(layout.clone());
+     let zc = ZCols::new(a_rom, layout.total_cols());
+     let cfg = MachineConfig::FULL;
+@@ -390,7 +390,7 @@ fn trace_deterministic() {
+     let exp = expand(&prog).unwrap();
+     let mut recs = Vec::new();
+     run_micro_with(&prog, &exp, input32(), 16, &mut |r| recs.push(r.clone())).unwrap();
+-    let l1 = marith::layout::Layout::new(4, 30, 4);
++    let l1 = marith::layout::Layout::new(4, 32, 4);
+     let t1 = build_trace(&recs, &input32(), l1.clone());
+     let t2 = build_trace(&recs, &input32(), l1);
+     assert_eq!(t1.w_bits, t2.w_bits);
+@@ -471,7 +471,7 @@ fn gate_detects_tampering() {
+     let a_rom = 3u32;
+     let mut recs = Vec::new();
+     run_micro_with(&p, &exp, input32(), 8, &mut |r| recs.push(r.clone())).unwrap();
+-    let layout = Layout::new(a_rom, 30, 3);
++    let layout = Layout::new(a_rom, 32, 3);
+     let cols = Cols::new(layout.clone());
+     let zc = ZCols::new(a_rom, layout.total_cols());
+     let s1 = build_s1(&cols, &MachineConfig::FULL, &zc);
+diff --git a/crates/marith/tests/layout.rs b/crates/marith/tests/layout.rs
+index 9f80657b..79da5dc4 100644
+--- a/crates/marith/tests/layout.rs
++++ b/crates/marith/tests/layout.rs
+@@ -95,8 +95,8 @@ fn assert_layout_invariants(l: &Layout) {
+     assert_eq!(l.aux_total_cols().is_power_of_two(), true);
+ 
+     // Contract widths.
+-    assert_eq!(l.a_ram, 30);
+-    assert_eq!(l.width(SegId::RamWa), 30);
++    assert_eq!(l.a_ram, 32);
++    assert_eq!(l.width(SegId::RamWa), 32);
+     for s in [
+         SegId::Rs1v,
+         SegId::Rs2v,
+@@ -111,7 +111,7 @@ fn assert_layout_invariants(l: &Layout) {
+     assert_eq!(l.width(SegId::StoreCopy), 128);
+     assert_eq!(l.width(SegId::LowBits), 5);
+     assert_eq!(l.aux_width(AuxId::OhRs1), 6);
+-    assert_eq!(l.aux_width(AuxId::OhRamR), 30);
++    assert_eq!(l.aux_width(AuxId::OhRamR), 32);
+     assert_eq!(l.aux_width(AuxId::IncRam), 64);
+ }
+ 
+@@ -119,14 +119,14 @@ fn assert_layout_invariants(l: &Layout) {
+ fn invariants_across_shapes() {
+     for a_rom in [8u32, 10, 12, 16, 20, 30] {
+         for log_t in [6u32, 10, 12] {
+-            let l = Layout::new(a_rom, 30, log_t);
++            let l = Layout::new(a_rom, 32, log_t);
+             assert_layout_invariants(&l);
+         }
+     }
+ }
+ 
+ #[test]
+-fn a_ram_is_pinned_to_30() {
++fn a_ram_is_pinned_to_32() {
+     assert!(std::panic::catch_unwind(|| Layout::new(12, 29, 10)).is_err());
+ }
+ 
+@@ -141,7 +141,7 @@ fn documented_total_for_reference_shape() {
+     // 48, inc.state = 45. Pinned segments keep whole pow2 subcubes;
+     // unpinned wide segments (alu, flags, lowbits, store_copy) pack at
+     // exact width with granularity min(alloc, 128).
+-    let l = Layout::new(12, 30, 10);
++    let l = Layout::new(12, 32, 10);
+     for s in &l.segs {
+         eprintln!(
+             "{:10} base={:5} width={:5} alloc={:5} pinned={}",
+@@ -173,9 +173,9 @@ fn documented_total_for_reference_shape() {
+ #[test]
+ fn serialization_round_trip() {
+     for l in [
+-        Layout::new(8, 30, 6),
+-        Layout::new(12, 30, 10),
+-        Layout::new(16, 30, 20),
++        Layout::new(8, 32, 6),
++        Layout::new(12, 32, 10),
++        Layout::new(16, 32, 20),
+     ] {
+         let s = l.to_string();
+         assert!(s.starts_with("{\"version\":2"));
+@@ -217,7 +217,7 @@ fn public_input_poly_layout() {
+ 
+ #[test]
+ fn boundary_forms() {
+-    let l = Layout::new(12, 30, 10);
++    let l = Layout::new(12, 32, 10);
+     let spec = BoundarySpec {
+         entry_micro_pc: 0x123,
+         final_retired: 77,
+@@ -247,7 +247,7 @@ fn s1_s2_registries_dense_and_documented() {
+     use marith::s1::build_s1;
+     use marith::s2::build_s2;
+     use marith::visa::MachineConfig;
+-    let l = Layout::new(12, 30, 10);
++    let l = Layout::new(12, 32, 10);
+     let cols = Cols::new(l);
+     let zc = ZCols::new(12, cols.layout.total_cols());
+     let cfg = MachineConfig::FULL;
+@@ -294,7 +294,7 @@ fn s1_s2_matrices_deterministic() {
+     use marith::visa::MachineConfig;
+     for a_rom in [6u32, 12] {
+         let build = || {
+-            let l = Layout::new(a_rom, 30, 10);
++            let l = Layout::new(a_rom, 32, 10);
+             let cols = Cols::new(l);
+             let zc = ZCols::new(a_rom, cols.layout.total_cols());
+             (
+diff --git a/crates/mprove/examples/geom_probe.rs b/crates/mprove/examples/geom_probe.rs
+index 43d31280..3bfa7c25 100644
+--- a/crates/mprove/examples/geom_probe.rs
++++ b/crates/mprove/examples/geom_probe.rs
+@@ -10,7 +10,7 @@ fn main() {
+     let prog = mvm::elf::load(&bytes).unwrap();
+     let input = [0u8; 32];
+     let sys = build_vs(&prog, &input, budget).unwrap();
+-    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
++    let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
+     let base_l = sys.log_t as usize + layout.log_total_cols() as usize;
+     let scs = layout.seg_subcubes();
+     let comp_lens: Vec<usize> = scs
+diff --git a/crates/mprove/examples/layout_audit.rs b/crates/mprove/examples/layout_audit.rs
+index b641c3ff..83d85299 100644
+--- a/crates/mprove/examples/layout_audit.rs
++++ b/crates/mprove/examples/layout_audit.rs
+@@ -28,7 +28,7 @@ fn main() {
+     // bound later by memory stages / boundary instead — noted below).
+     for a_rom in [6u32, 12, 13] {
+         let log_t = 7u32;
+-        let layout = Layout::new(a_rom, 30, log_t);
++        let layout = Layout::new(a_rom, 32, log_t);
+         let total = layout.total_cols() as usize;
+         let cols = Cols::new(layout.clone());
+         let zc = ZCols::new(a_rom, layout.total_cols());
+diff --git a/crates/mprove/examples/ram_geometry_d.rs b/crates/mprove/examples/ram_geometry_d.rs
+new file mode 100644
+index 00000000..ae34f47d
+--- /dev/null
++++ b/crates/mprove/examples/ram_geometry_d.rs
+@@ -0,0 +1,67 @@
++//! Measured candidate geometry, retaining real verifier degree/codec shapes.
++use mhash::Transcript;
++use mmem::twist::TwistTrace;
++use mprove::memwire256::*;
++
++fn main() {
++    let n = std::env::args()
++        .nth(1)
++        .unwrap_or("3".into())
++        .parse::<usize>()
++        .unwrap();
++    for (a, d) in [(27, 3), (30, 3), (32, 4)] {
++        let t = 1 << n;
++        let addresses = [
++            0,
++            1,
++            (1 << 26) - 1,
++            1 << 26,
++            (1 << 27) - 1,
++            1 << 27,
++            (1 << 28) + 1,
++            (1 << 29) - 1,
++            1 << 29,
++        ];
++        let mask = (1usize << a) - 1;
++        let ra: Vec<_> = (0..t)
++            .map(|j| addresses[j % addresses.len()] & mask)
++            .collect();
++        let wa: Vec<_> = (0..t)
++            .map(|j| addresses[(j + 2) % addresses.len()] & mask)
++            .collect();
++        let trace = TwistTrace {
++            n,
++            a,
++            read_addrs: vec![ra],
++            write_addrs: wa,
++            incs: (0..t).map(|j| (j as u64 + 1) * 0x1234567).collect(),
++            m0: vec![0],
++        };
++        let params = TwistStageParams {
++            a,
++            d,
++            n,
++            p: 1,
++            log_words: 7,
++            sparse_initial: false,
++            regs: false,
++            inc_code: AUX_INC_RAM,
++            prior_row_low: false,
++        };
++        let codes = vec![4, 6];
++        let mut tr = Transcript::new("ram-geometry-d");
++        let out = twist_stage_prove(&mut tr, &trace, &params, &[0; 128], codes.clone());
++        let bytes = twist_stage_to_bytes(&out.proof);
++        let proof = twist_stage_from_bytes(&bytes).expect("canonical codec");
++        let mut tv = Transcript::new("ram-geometry-d");
++        let claims = twist_stage_verify(&mut tv, &params, &codes, &proof).expect("honest geometry");
++        assert_eq!(claims.len(), out.claims.len());
++        for (got, want) in claims.iter().zip(&out.claims) {
++            assert_eq!(got.code, want.code);
++            assert_eq!(got.point, want.point);
++            assert_eq!(got.value, want.value);
++        }
++        println!("{{\"a\":{a},\"d\":{d},\"w\":{},\"n\":{n},\"twist_bytes\":{},\"claims\":{},\"aux_bits\":{},\"honest\":true}}",
++            a/d, bytes.len(), claims.len(), (2*d*(1usize << (n+a/d))) + 64*t);
++    }
++}
+diff --git a/crates/mprove/examples/ram_layout_d.rs b/crates/mprove/examples/ram_layout_d.rs
+new file mode 100644
+index 00000000..320ac49e
+--- /dev/null
++++ b/crates/mprove/examples/ram_layout_d.rs
+@@ -0,0 +1,113 @@
++//! Exact address-component and joint PCS geometry; no table allocations.
++use mfield::tower256::F256;
++use mpcs::evalarg::total::{terminal_params, Statement};
++use mpcs::params::{self, LigeritoParams};
++use std::collections::{BTreeMap, BTreeSet};
++fn main() {
++    let params: Vec<LigeritoParams> = (6..=params::MAX_LOG_LEN)
++        .map(params::params_for_log_len)
++        .collect();
++    let mut shapes = BTreeMap::new();
++    let mut valid = 0usize;
++    let mut outside = 0usize;
++    let mut old_new = BTreeSet::new();
++    for a_rom in 1u32..=30 {
++        for n in 0..=24 {
++            for out_log in 0..=20 {
++                let extras = mprove::c3::stage_extra_lens(n, out_log, a_rom);
++                let (layout, _, l) = mprove::pcs::mosaic_layout_for(a_rom, n, &extras).unwrap();
++                let rom_n = (a_rom
++                    + (mvm::rom::RomRow::width_bits(a_rom) as u32)
++                        .next_power_of_two()
++                        .trailing_zeros())
++                .max(13)
++                    - 7;
++                let g_n = l as u32 - 7;
++                let mut old = extras.clone();
++                old.retain(|&(code, len)| !(code >= 124 && code < 132 && len == n as usize + 8));
++                for code in 124..130 {
++                    old.push((code, n as usize + 9));
++                }
++                let (_, _, old_l) = mprove::pcs::mosaic_layout_for(a_rom, n, &old).unwrap();
++                old_new.insert(old_l as i64 - l as i64);
++                if !(6..=params::MAX_LOG_LEN).contains(&g_n) {
++                    outside += 1;
++                    continue;
++                }
++                valid += 1;
++                shapes
++                    .entry((g_n, rom_n))
++                    .or_insert((a_rom, n, out_log, layout.n_components()));
++            }
++        }
++    }
++    let mut checked = 0usize;
++    let mut max_levels = 0;
++    let mut max_shape = Vec::new();
++    let mut terminals = BTreeSet::new();
++    let mut rejected = 0;
++    for (&(g, rom), _) in &shapes {
++        for ram in 7..=29 {
++            let logs = [g, rom, ram];
++            let ss: Vec<_> = logs
++                .iter()
++                .enumerate()
++                .map(|(i, &n)| {
++                    let mut p = params[(n - 6) as usize].clone();
++                    if i > 0 {
++                        p.basis = mpcs::rs::PcsBasis::Lagrange;
++                    }
++                    Statement {
++                        label: i as u32,
++                        params: p,
++                        root: [0; 32],
++                        point: vec![F256::ZERO; n as usize],
++                        value: F256::ZERO,
++                    }
++                })
++                .collect();
++            let terminal = terminal_params(&ss).unwrap();
++            let levels = params::partial_levels(&terminal)
++                + ss.iter()
++                    .filter(|s| {
++                        let (mu, _) = s.params.dims[0];
++                        (s.params.queries as u64) < 1u64 << (mu + s.params.log_inv_rate)
++                    })
++                    .count();
++            let units = params::rs_proximity_units(levels, terminal.queries, terminal.log_inv_rate);
++            if units > 256. {
++                rejected += 1;
++            }
++            if levels > max_levels {
++                max_levels = levels;
++                max_shape = logs.to_vec();
++            }
++            terminals.insert(format!("{:?}", terminal.dims));
++            checked += 1;
++        }
++    }
++    println!("{{\"kind\":\"envelope\",\"machine_geometries\":{},\"inside_table_envelope\":{valid},\"outside_existing_table_envelope\":{outside},\"distinct_g_rom_shapes\":{},\"initial_row_logs\":[7,29],\"distinct_triples\":{checked},\"query_budget_rejections\":{rejected},\"max_joint_partial_levels\":{max_levels},\"max_logs\":{max_shape:?},\"conditional_query_bits\":{},\"queries\":{},\"log_inv_rate\":{},\"old_l_minus_new_l\":{:?},\"terminal_schedules\":{:?}}}",
++        valid+outside,shapes.len(),params::provable_bits(params::QUERIES,params::LOG_INV_RATE)-(max_levels as f64).log2(),params::QUERIES,params::LOG_INV_RATE,old_new.into_iter().collect::<Vec<_>>(),terminals.into_iter().collect::<Vec<_>>());
++    for a_rom in [1, 6, 12, 20, 30] {
++        let layout = marith::layout::Layout::new(a_rom, 32, 0);
++        let c = marith::cols::Cols::new(layout.clone());
++        let z = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
++        let s1 = marith::s1::build_s1(&c, &marith::visa::MachineConfig::FULL, &z);
++        let s2 = marith::s2::build_s2(&c, &marith::visa::MachineConfig::FULL, &z);
++        println!("{{\"kind\":\"arithmetization\",\"a_rom\":{a_rom},\"total_columns\":{},\"s1_rows\":{},\"s2_rows_after\":{},\"s2_rows_before_address_bound\":{},\"common_row_domain_before\":{},\"common_row_domain_after\":{}}}",layout.total_cols(),s1.mats.rows.len(),s2.mats.rows.len(),s2.mats.rows.len()-1,s1.mats.rows.len().max(s2.mats.rows.len()-1).next_power_of_two(),s1.mats.rows.len().max(s2.mats.rows.len()).next_power_of_two());
++    }
++    for n in [3usize, 12, 20, 24] {
++        let extra = mprove::c3::stage_extra_lens(n as u32, 20, 12);
++        let (ml, codes, l) = mprove::pcs::mosaic_layout_for(12, n as u32, &extra).unwrap();
++        let r = 29usize;
++        let old = 4 * (4 * 27 + 5 * n) + 2 * (4 * 27 + 4 * n) + 6 * 4 * n + 6 * (9 + 2 * n);
++        let new = 4 * (5 * 32 + 6 * n) + 2 * (5 * 32 + 5 * n) + 8 * 4 * n + 8 * (8 + 2 * n);
++        println!("{{\"kind\":\"layout\",\"log_t\":{n},\"a_rom\":12,\"output_log\":20,\"word_real_bits\":29,\"word_padded_bits\":32,\"inactive_word\":536870912,\"chunks\":4,\"chunk_bits\":8,\"ram_address_packed_bytes\":{},\"old_ram_address_packed_bytes\":{},\"address_component_point_fields\":{},\"identity_point_fields\":{},\"initial_point_fields_at_max_rows\":36,\"G_log_bits\":{l},\"G_components\":{},\"twist_degree_sum_before\":{old},\"twist_degree_sum_after\":{new},\"new_port_sumcheck_degree\":3,\"port_cycle_test_numerator_over_Q\":{},\"port_linear_batch_numerator_over_Q\":2,\"port_sumcheck_numerator_over_Q\":{},\"initial_sumcheck_numerator_over_Q\":{},\"initial_reductions\":2,\"initial_residual_claims\":60,\"new_source_residual_claims\":61,\"scalar_claim_increase\":131}}",
++            256usize<<n,384usize<<n,n+8,n+32,ml.n_components(),2*n,6*n,60*r);
++        for (i, code) in codes.iter().enumerate() {
++            println!("{{\"kind\":\"component\",\"log_t\":{n},\"code\":{code},\"point_fields\":{},\"suffix_bits\":{},\"suffix\":{}}}",ml.log_len(i),ml.suffix_len(i),ml.suffix(i));
++        }
++    }
++    println!("RAM_LAYOUT_ENVELOPE_PASS");
++    assert_eq!(rejected, 0);
++}
+diff --git a/crates/mprove/examples/tape_repro.rs b/crates/mprove/examples/tape_repro.rs
+index 237a07e2..4ab4c348 100644
+--- a/crates/mprove/examples/tape_repro.rs
++++ b/crates/mprove/examples/tape_repro.rs
+@@ -27,7 +27,7 @@ fn main() {
+     let (vs_proof, _) = mprove::protocol3::prove_vs(&sys, &input, &mut ts).expect("prove_vs");
+     ts.absorb_bytes(dom::VSO, &out);
+ 
+-    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
++    let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
+     let tape_spec = layout
+         .segs
+         .iter()
+diff --git a/crates/mprove/examples/verify_profile.rs b/crates/mprove/examples/verify_profile.rs
+index 34c4764f..4b9a6589 100644
+--- a/crates/mprove/examples/verify_profile.rs
++++ b/crates/mprove/examples/verify_profile.rs
+@@ -75,7 +75,7 @@ fn main() {
+     let t0 = Instant::now();
+     let l2 = p.output.len().max(1).next_power_of_two();
+     let log_l2 = l2.trailing_zeros();
+-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
++    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
+     let spec_of = |id: marith::layout::SegId| {
+         layout
+             .segs
+diff --git a/crates/mprove/examples/vs_profile.rs b/crates/mprove/examples/vs_profile.rs
+index 9f56a9ab..1ee802f3 100644
+--- a/crates/mprove/examples/vs_profile.rs
++++ b/crates/mprove/examples/vs_profile.rs
+@@ -56,7 +56,7 @@ fn main() {
+     eprintln!("prove_vs total: {:?}", full.elapsed());
+ 
+     // Layout width diagnosis (why is log_m so large?).
+-    let l = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
++    let l = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
+     eprintln!(
+         "layout: total_cols={} (2^{}); VS entries q*m = 2^{} * 2^{} = 2^{}; packed PCS n = log_m+log_t-3 = {}",
+         l.total_cols(),
+diff --git a/crates/mprove/src/bin/magnetar-stage-bench.rs b/crates/mprove/src/bin/magnetar-stage-bench.rs
+index ad8f1c6d..059b9e32 100644
+--- a/crates/mprove/src/bin/magnetar-stage-bench.rs
++++ b/crates/mprove/src/bin/magnetar-stage-bench.rs
+@@ -52,7 +52,7 @@ fn main() {
+             }
+         };
+         let t2 = Instant::now();
+-        let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
++        let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
+         let tape_spec = layout
+             .segs
+             .iter()
+diff --git a/crates/mprove/src/bin/witness-check.rs b/crates/mprove/src/bin/witness-check.rs
+index 5fe4f977..2a78630c 100644
+--- a/crates/mprove/src/bin/witness-check.rs
++++ b/crates/mprove/src/bin/witness-check.rs
+@@ -30,13 +30,13 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
+     let elf = mvm::elf::load(prog).map_err(|e| e.to_string())?;
+     let exp = mvm::virt::expand(&elf).map_err(|e| format!("expand: {e}"))?;
+     let records = mprove::protocol3::run_guest(&elf, &exp, seed, cycles)?;
+-    // RAM model differential: the twist stage's masked-cell forward
++    // RAM model differential: the twist stage's full-address forward
+     // simulation must agree with the engine's per-row RamR/RamWv values.
+     {
+         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
+-        let words = mprove::preprocess::ram0_word_list(&elf)?;
++        let image = mprove::ram_initial::InitialImage::from_program(&elf)?;
+         let mut cells: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
+-        for (k, &wv) in words.iter().enumerate() {
++        for &(k, wv) in &image.entries {
+             if wv != 0 {
+                 cells.insert(k, wv);
+             }
+@@ -47,7 +47,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
+             let c = rec.row.class;
+             let read_cell = |cells: &std::collections::HashMap<usize, u64>, real: u64| -> u64 {
+                 let m = (real & !7) >> 3;
+-                let m = (m as usize) & ((1usize << mprove::memwire::RAM_A) - 1);
++                let m = m as usize;
+                 cells.get(&m).copied().unwrap_or(0)
+             };
+             match c {
+@@ -79,7 +79,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
+                         );
+                         bad += 1;
+                     }
+-                    let m = ((real & !7) >> 3) as usize & ((1usize << mprove::memwire::RAM_A) - 1);
++                    let m = ((real & !7) >> 3) as usize;
+                     cells.insert(m, rec.ram_wv);
+                 }
+                 _ => {}
+@@ -89,7 +89,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
+             return Err(format!("{bad} RAM model/engine row mismatches"));
+         }
+     }
+-    let dual = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 30)?;
++    let dual = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 32)?;
+     // marith z = w | 1 | x(256); x from the public input poly
+     let bits = marith::layout::Layout::public_input_poly(&seed);
+     let total = dual.layout.total_cols() as usize;
+diff --git a/crates/mprove/src/lib.rs b/crates/mprove/src/lib.rs
+index c1ba8956..89ffaf09 100644
+--- a/crates/mprove/src/lib.rs
++++ b/crates/mprove/src/lib.rs
+@@ -22,6 +22,9 @@ pub mod preprocess;
+ pub mod protocol;
+ pub mod protocol3;
+ mod public_json;
++pub mod ram_initial;
++pub mod ram_address;
++pub mod ram_bundle;
+ pub mod regs;
+ pub mod state_continuity;
+ pub mod wire;
+diff --git a/crates/mprove/src/memstages.rs b/crates/mprove/src/memstages.rs
+index ef59e406..027d297b 100644
+--- a/crates/mprove/src/memstages.rs
++++ b/crates/mprove/src/memstages.rs
+@@ -2989,7 +2989,7 @@ mod tape_tests {
+             mvm::micro::MicroEnd::Halted { output, .. } => output,
+             _ => panic!("no halt"),
+         };
+-        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
++        let layout = marith::layout::Layout::new(exp.a_rom, 32, sys.log_t);
+         let tape_base = layout.col_base(marith::layout::SegId::Tape) as usize;
+         (w_bits, tape_base, out, sys.log_t)
+     }
+@@ -2999,7 +2999,7 @@ mod tape_tests {
+         let (w_bits, tape_base, out, log_t) = fib_setup();
+         let tape_code = marith::layout::SegId::Tape.code();
+         let tape_alloc = {
+-            let l = marith::layout::Layout::new(6, 30, log_t);
++            let l = marith::layout::Layout::new(6, 32, log_t);
+             l.segs
+                 .iter()
+                 .find(|s| s.id == marith::layout::SegId::Tape)
+diff --git a/crates/mprove/src/memwire256.rs b/crates/mprove/src/memwire256.rs
+index 56f08ac6..b3ddbd26 100644
+--- a/crates/mprove/src/memwire256.rs
++++ b/crates/mprove/src/memwire256.rs
+@@ -116,7 +116,7 @@ pub const AUX_OH_RS1: u32 = 110;
+ pub const AUX_OH_RS2: u32 = 112;
+ pub const AUX_OH_RD: u32 = 114;
+ pub const AUX_OH_RAMR: u32 = 124;
+-pub const AUX_OH_RAMW: u32 = 127;
++pub const AUX_OH_RAMW: u32 = 128;
+ pub const AUX_INC_REGS: u32 = 122;
+ pub const AUX_INC_RAM: u32 = 123;
+ /// Tape-scan instance: increment-word code (own code — the (6+n) geometry
+@@ -125,8 +125,13 @@ pub const AUX_INC_SCAN: u32 = 150;
+ 
+ pub const REGS_A: usize = 6;
+ pub const REGS_D: usize = 2;
+-pub const RAM_A: usize = 27;
+-pub const RAM_D: usize = 3;
++/// 29 real word bits (32 byte bits minus alignment), plus padding. The
++/// inactive-port sentinel is outside the real word domain, so address zero
++/// remains usable. Four 8-bit chunks avoid dense address-span allocation.
++pub const RAM_A: usize = 32;
++pub const RAM_D: usize = 4;
++pub const RAM_WORD_BITS: usize = 29;
++pub const RAM_INACTIVE: usize = 1 << RAM_WORD_BITS;
+ 
+ const PORT_A7: usize = 17;
+ const PORT_A0: usize = 10;
+@@ -151,7 +156,7 @@ pub struct MemWitness {
+ }
+ 
+ fn ram_word_addr(rec: &StepRecord) -> usize {
+-    ((((rec.ram_wa as u64) & !7u64) >> 3) as usize) & ((1usize << RAM_A) - 1)
++    (rec.ram_wa >> 3) as usize
+ }
+ 
+ /// LOAD-row word address: the load address lives in the ALU sum
+@@ -160,7 +165,7 @@ fn ram_word_addr(rec: &StepRecord) -> usize {
+ /// computation: u32-truncate the sum, align down to 8, index the word cell.
+ fn ram_load_word_addr(rec: &StepRecord) -> usize {
+     let sum = rec.rs1v.wrapping_add(rec.row.imm) as u32;
+-    (((sum & !7u32) as usize) >> 3) & ((1usize << RAM_A) - 1)
++    (sum >> 3) as usize
+ }
+ 
+ fn weff_of(rec: &StepRecord) -> bool {
+@@ -247,8 +252,8 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
+         } else {
+             ram_word_addr(rec)
+         };
+-        ram_ra.push(if mem_row { ra } else { 0 });
+-        ram_wa.push(if store { ram_word_addr(rec) } else { 0 });
++        ram_ra.push(if mem_row { ra } else { RAM_INACTIVE });
++        ram_wa.push(if store { ram_word_addr(rec) } else { RAM_INACTIVE });
+         ram_inc.push(if store {
+             rec.store_copy.0 ^ rec.ram_wv
+         } else {
+@@ -272,8 +277,8 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
+         r1.push(0);
+         rwa.push(0);
+         rinc.push(0);
+-        ram_ra.push(0);
+-        ram_wa.push(0);
++        ram_ra.push(RAM_INACTIVE);
++        ram_wa.push(RAM_INACTIVE);
+         ram_inc.push(0);
+         shifts.push((mmem::router::ShiftKind::None, 0));
+         stores.push((0, 0, 0, [0; 3], false));
+@@ -315,9 +320,9 @@ pub fn attach_ram0(w: &mut MemWitness, words: &[u64], log_words: usize) {
+ enum Iota0 {
+     /// closed form over cells (regs): eq(pt, e_sp)·compress6(sp word).
+     Regs { wts: Vec<K> },
+-    /// committed word table (RAM): Σ_{k<|words|} eq(pt, k)·compress(words[k]).
++    /// Initial words at explicit real indices: Σ_(k,v) eq(pt,k)·compress(v).
+     Words {
+-        words: Vec<u64>,
++        words: Vec<(usize, u64)>,
+         r_o: Vec<K>,
+         wts: Vec<K>,
+     },
+@@ -336,7 +341,7 @@ impl Iota0 {
+             Iota0::Words { words, r_o, wts } => {
+                 let _ = r_o;
+                 let mut acc: K = K::ZERO;
+-                for (k, &word) in words.iter().enumerate() {
++                for &(k, word) in words {
+                     if word == 0 {
+                         continue;
+                     }
+@@ -391,9 +396,8 @@ impl IotaWords {
+             Iota0::Words { words, wts, .. } => Some(IotaWords {
+                 entries: words
+                     .iter()
+-                    .enumerate()
+-                    .filter(|(_, &wv)| wv != 0)
+-                    .map(|(k, &wv)| (k, compress(wts, wv)))
++                    .filter(|(_, wv)| *wv != 0)
++                    .map(|&(k, wv)| (k, compress(wts, wv)))
+                     .collect(),
+             }),
+             Iota0::Regs { .. } => None,
+@@ -1372,6 +1376,9 @@ pub struct TwistStageParams {
+     pub n: usize,
+     pub p: usize,
+     pub log_words: usize,
++    /// Explicit initializer geometry. Dense/zero instances retain their
++    /// original zero-tail rule; real-address RAM uses the full padded cube.
++    pub sparse_initial: bool,
+     pub regs: bool,
+     /// Increment-word aux component code. The increment tables of two
+     /// twist-stage instances share the (6+n) geometry, so a THIRD instance
+@@ -1397,6 +1404,7 @@ pub struct StageClaim {
+ 
+ /// The full stage output: proof + the aux bit tables to commit + claims.
+ pub struct TwistStageOut {
++    pub port_requests: Vec<crate::ram_address::PortRequest>,
+     pub proof: TwistStageProof,
+     /// (code, bit table) aux components for the mosaic.
+     /// [scale-memory DIET#9] packed one bit/entry (the byte-per-bit form
+@@ -1470,6 +1478,21 @@ pub fn twist_stage_prove(
+     params: &TwistStageParams,
+     ram_words: &[u64],
+     prior_codes: Vec<u32>,
++) -> TwistStageOut {
++    let entries: Vec<_> = ram_words.iter().enumerate()
++        .filter(|(_, v)| **v != 0).map(|(a, &v)| (a, v)).collect();
++    twist_stage_prove_initial(tr, trace, params, &entries, prior_codes)
++}
++
++/// RAM driver for explicit initial word addresses. Production RAM passes
++/// sparse_initial=true to use the entire padded domain, without a dense tail.
++/// The caller must authenticate the returned initial-image evaluations.
++pub fn twist_stage_prove_initial(
++    tr: &mut Transcript,
++    trace: &TwistTrace,
++    params: &TwistStageParams,
++    ram_words: &[(usize, u64)],
++    prior_codes: Vec<u32>,
+ ) -> TwistStageOut {
+     crate::rayon_pool_init();
+     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
+@@ -1496,7 +1519,7 @@ pub fn twist_stage_prove(
+     if params.regs {
+         cells.insert(twist::REG_SP_INDEX, twist::REG_SP_WORD);
+     } else {
+-        for (k, &wv) in ram_words.iter().enumerate() {
++        for &(k, wv) in ram_words {
+             if wv != 0 {
+                 cells.insert(k, wv);
+             }
+@@ -1590,14 +1613,17 @@ pub fn twist_stage_prove(
+             }
+             mul(e, compress(&wts, twist::REG_SP_WORD))
+         } else {
+-            let lw = params.log_words.min(a);
++            let lw = if params.sparse_initial {
++                a
++            } else {
++                params.log_words.min(a)
++            };
+             let pt = r_k[..lw].to_vec();
+             let mut iota: K = K::ZERO;
+-            for (kw, &word) in ram_words.iter().enumerate() {
+-                if word == 0 {
+-                    continue;
++            for &(kw, word) in ram_words {
++                if word != 0 {
++                    iota = add(iota, mul(eqv(&pt, kw), compress(&wts, word)));
+                 }
+-                iota = add(iota, mul(eqv(&pt, kw), compress(&wts, word)));
+             }
+             absorb_fld(tr, dom::TWIST, iota);
+             ram0_iota.push(iota);
+@@ -1681,6 +1707,7 @@ pub fn twist_stage_prove(
+     let mut onehot = Vec::with_capacity(p + 1);
+     let mut nonempty = Vec::with_capacity(p + 1);
+     let mut bitbind = Vec::with_capacity(p + 1);
++    let mut port_requests = Vec::with_capacity(p + 1);
+     for s in 0..=p {
+         // [scale-memory] ∆⋆/nonempty run on the ADDRESS SEQUENCE (sparse
+         // drivers): the d × 2^(w+n) × 16 B materialized components — 6 GiB
+@@ -1712,6 +1739,7 @@ pub fn twist_stage_prove(
+                 eval_mle(&col, &rho)
+             })
+             .collect();
++        port_requests.push(crate::ram_address::PortRequest { cycle: rho.clone(), bits: bits.clone() });
+         absorb_flds(tr, dom::TWIST, &bits);
+         let gamma = challenge_vec(tr, dom::TWIST, a);
+         let claim: K = bits
+@@ -1881,6 +1909,7 @@ pub fn twist_stage_prove(
+     aux.extend(comp_reg);
+     aux.push((inc_code, inc_table));
+     TwistStageOut {
++        port_requests,
+         proof,
+         aux,
+         claims,
+@@ -1905,10 +1934,24 @@ pub fn twist_stage_verify(
+     proof: &TwistStageProof,
+ ) -> Result<Vec<StageClaim>, String> {
+     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
++    Ok(twist_stage_verify_with_ports(tr, params, prior_codes, proof)?.0)
++}
++
++pub fn twist_stage_verify_with_ports(
++    tr: &mut Transcript,
++    params: &TwistStageParams,
++    prior_codes: &[u32],
++    proof: &TwistStageProof,
++) -> Result<(Vec<StageClaim>,Vec<crate::ram_address::PortRequest>), String> {
+     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
+-    if d == 0 || a == 0 || a % d != 0 || a > 27 || n > 24 || p > 2 {
++    if d == 0 || a == 0 || a % d != 0 || a > 32 || n > 24 || p > 2 {
+         return Err("unsupported Twist geometry".into());
+     }
++    if params.sparse_initial
++        && (params.regs || a != RAM_A || d != RAM_D || p != 1 || params.log_words != 0)
++    {
++        return Err("unsupported sparse initial geometry".into());
++    }
+     validate_shape(proof, a, d, n, p)?;
+     let w = a / d;
+     if proof.prior.len() != p + 1 || proof.i2.len() != p || proof.i1.len() != p + 1 {
+@@ -1984,7 +2027,11 @@ pub fn twist_stage_verify(
+             let iota = proof.ram0_iota[iota_seen];
+             iota_seen += 1;
+             absorb_fld(tr, dom::TWIST, iota);
+-            let lw = params.log_words.min(a);
++            let lw = if params.sparse_initial {
++                a
++            } else {
++                params.log_words.min(a)
++            };
+             let mut tail: K = K::ONE;
+             for i in lw..a {
+                 tail = mul(tail, add(1, r_k[i]));
+@@ -2062,6 +2109,7 @@ pub fn twist_stage_verify(
+     {
+         return Err("sequence count mismatch".into());
+     }
++    let mut port_requests=Vec::with_capacity(p+1);
+     for si in 0..=p {
+         if proof.onehot[si].len() != d || proof.nonempty[si].len() != d {
+             return Err("∆⋆/nonempty component count".into());
+@@ -2074,6 +2122,7 @@ pub fn twist_stage_verify(
+         }
+         let bb = &proof.bitbind[si];
+         let rho = challenge_vec(tr, dom::TWIST, n);
++        port_requests.push(crate::ram_address::PortRequest { cycle: rho.clone(), bits: bb.bits.clone() });
+         absorb_flds(tr, dom::TWIST, &bb.bits);
+         let gamma = challenge_vec(tr, dom::TWIST, a);
+         if gamma != bb.gamma {
+@@ -2213,7 +2262,7 @@ pub fn twist_stage_verify(
+             params.a, params.d, params.n, params.p, params.regs
+         );
+     }
+-    Ok(claims)
++    Ok((claims,port_requests))
+ }
+ 
+ fn fld256(b: &mut Vec<u8>, v: K) {
+@@ -2390,7 +2439,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
+         .gamma
+         .len();
+     let d = proof.onehot.first().ok_or("missing one-hot proof")?.len();
+-    if d == 0 || a == 0 || a % d != 0 || a > 27 || proof.r_j.len() > 24 || p > 2 {
++    if d == 0 || a == 0 || a % d != 0 || a > 32 || proof.r_j.len() > 24 || p > 2 {
+         return Err("unsupported Twist geometry".into());
+     }
+     validate_shape(&proof, a, d, proof.r_j.len(), p)?;
+diff --git a/crates/mprove/src/preprocess.rs b/crates/mprove/src/preprocess.rs
+index 311cdefc..b7602206 100644
+--- a/crates/mprove/src/preprocess.rs
++++ b/crates/mprove/src/preprocess.rs
+@@ -2,16 +2,12 @@
+ //! into the binding 155-byte Vk layout. Replaces the audit-era Merkle vk.
+ //!
+ //! Committed tables (binding choices, mirrored in docs/SOUNDNESS.md):
+-//! - cm_ROM: column-major ROM bit table, row index in the low a_rom bits,
+-//!   padded bit-column count next_pow2(width_bits) and minimum 2^13 bits.
+-//!   Packing uses 128 consecutive row bits per K, with the canonical
+-//!   subspace-Lagrange encoder; log_rows_rom=a_rom and cols_rom=logical width.
+-//! - cm_RAM0: the initial DMEM bit table indexed bit + 64*word, two u64
+-//!   words per K, minimum 128 words, using the same Lagrange encoder.
+-//!   log_words_ram is the logical word count, not the packed K table length.
+-//! - Returned tables are EXACTLY those committed above. The standalone
+-//!   rom_table/ram0_table helpers retain their historical logical views.
+-//! Addresses beyond RAM0 use the existing zero-tail identity at proof time.
++//! - cm_ROM: column-major ROM bits, padded columns and minimum2^13 bits;
++//!   canonical Lagrange packing. Returned table equals the committed table.
++//! - cm_RAM0: compact128-bit rows, real29 word-address bits and64 value bits.
++//!   log_words_ram is log2(rows), independent of the address span. Returned
++//!   table equals the committed table; every sparse reduction terminal is
++//!   authenticated against this key's root. Padding rows/columns are zero.
+ 
+ use crate::wire::Vk;
+ use mfield::K;
+@@ -22,7 +18,7 @@ pub struct Preprocessed {
+     pub vk: Vk,
+     /// Canonical packed column-major ROM bit table committed by cm_ROM.
+     pub rom_table: Vec<K>,
+-    /// Canonical packed RAM0 bit table (two words per K), committed by cm_RAM0.
++    /// Compact128-bit initial-image rows, exactly committed by cm_RAM0.
+     pub ram_table: Vec<K>,
+ }
+ 
+@@ -54,83 +50,10 @@ pub fn rom_table(rom: &Rom) -> Vec<K> {
+         .collect()
+ }
+ 
+-/// Initial RAM word table from the program's data segments.
+-/// The committable initial-image window. Initial dseg data must fit in a
+-/// dense word table (next_pow2 of the span); beyond this the commitment
+-/// itself becomes impractical and the ELF is rejected CLEANLY instead of
+-/// the old behavior — a flat span-sized allocation (wide-fuzz: a PT_LOAD
+-/// at 0xFFFF0000 ending at 2^32 used to allocate a 4 GiB image and get the
+-/// prover OOM-killed). Runtime accesses above 2^30 (the stack at
+-/// SP_INIT = 0xFFFFF000) are unaffected: they alias consistently inside
+-/// the 2^27-word RAM model and their initial value there is zero, which is
+-/// exactly what the model claims.
+-pub const RAM0_MAX_WORDS: usize = 1 << 25;
+-
+-/// Sparse nonzero initial-image words by REAL word index (addr >> 3), plus
+-/// the largest index. Shared by [`ram0_table`] and [`ram0_word_list`].
+-fn ram0_sparse(prog: &Program) -> Result<(Vec<(usize, u64)>, usize), String> {
+-    let mut words: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
+-    let mut max_idx = 0usize;
+-    for &(base, ref bytes) in prog.dsegs.iter() {
+-        for (i, &b) in bytes.iter().enumerate() {
+-            if b == 0 {
+-                continue;
+-            }
+-            let addr = base as usize + i;
+-            let wi = addr >> 3;
+-            if wi >= RAM0_MAX_WORDS {
+-                return Err(format!(
+-                    "data segment byte {addr:#x} lies above the committable initial-image \
+-                     window (2^{} words); the RAM0 table cannot represent it",
+-                    RAM0_MAX_WORDS.trailing_zeros()
+-                ));
+-            }
+-            *words.entry(wi).or_insert(0) |= (b as u64) << (8 * (addr & 7));
+-            max_idx = max_idx.max(wi);
+-        }
+-    }
+-    let mut list: Vec<(usize, u64)> = words.into_iter().collect();
+-    list.sort_unstable();
+-    Ok((list, max_idx))
+-}
+-
++/// Compact initial RAM rows: low29 address bits, high64 value bits.
++/// The number of rows depends only on nonzero words, not the address span.
+ pub fn ram0_table(prog: &Program) -> Result<Vec<K>, String> {
+-    let (sparse, max_idx) = ram0_sparse(prog)?;
+-    // Dense committed table over [0, next_pow2(max_idx+1)) — same target as
+-    // `ram0_word_list` (128-word floor AND a power-of-two length).
+-    let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);
+-    let mut t = vec![K::ZERO; target];
+-    for (wi, w) in sparse {
+-        t[wi] = K::from_u64(w);
+-    }
+-    Ok(t)
+-}
+-
+-/// Initial RAM word list (u64 view of the dseg image, zero-padded to the mpcs
+-/// minimum word count 2^6 — the committed bit table's word axis).
+-pub fn ram0_word_list(prog: &Program) -> Result<Vec<u64>, String> {
+-    let (sparse, max_idx) = ram0_sparse(prog)?;
+-    let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);
+-    let mut t = vec![0u64; target];
+-    for (wi, w) in sparse {
+-        t[wi] = w;
+-    }
+-    Ok(t)
+-}
+-
+-/// RAM0 bit table: index = bit c + 64·k (c low 6 vars, k high) — the
+-/// Î-claim geometry of the TwistRam stage and the RAM0 opening.
+-/// Minimum committed word count (the bit table is words x 64 >= 2^13).
+-pub const RAM0_MIN_WORDS: usize = 128;
+-
+-pub fn ram0_bit_table(words: &[u64]) -> Vec<u8> {
+-    let mut bits = vec![0u8; words.len() * 64];
+-    for (k, &w) in words.iter().enumerate() {
+-        for c in 0..64 {
+-            bits[(k << 6) | c] = ((w >> c) & 1) as u8;
+-        }
+-    }
+-    bits
++    Ok(crate::ram_initial::InitialImage::from_program(prog)?.packed_table())
+ }
+ 
+ /// Full preprocess: expand, build ROM, commit both tables, emit the Vk.
+@@ -139,9 +62,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+     let rom = Rom::build(&exp);
+     rom.selfcheck().map_err(|e| format!("rom selfcheck: {e}"))?;
+     let entry_micro_pc = exp.entry_micro_pc;
+-    // Return the exact tables used by the VK commitments. The historical
+-    // row-major ROM / one-word-per-K RAM views are different polynomials;
+-    // supplying them to the PCS would violate the VK identity obligation.
++    // Preserve the joint PCS preprocessor's exact-table identity.
+     let rom_bits = crate::memstages::rom_bit_table(&rom);
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
+     let rtable = mpcs::ringswitch::pack_bits(&rom_bits);
+@@ -152,8 +73,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+         // vk bytes must not move across the tensor landing.
+         &mpcs::params::params_for_log_len_lagrange(rom_log - 7),
+     );
+-    let ram0_words = ram0_word_list(prog)?;
+-    let ram0_bits = ram0_bit_table(&ram0_words);
++    let ram0_bits = crate::ram_initial::InitialImage::from_program(prog)?.bit_table();
+     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+     let atable = mpcs::ringswitch::pack_bits(&ram0_bits);
+     let (cm_ram0, _mat) = mpcs::commit::commit(
+@@ -164,13 +84,13 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+     Ok(Preprocessed {
+         vk: Vk {
+             security_bits: 120,
+-            flags: 1, // flags bit 0: mpcs-backed commitments (audit fallback = 0)
++            flags: 3, // PCS-backed commitments and sparse real29 RAM0 rows
+             program_sha256: prog.sha256,
+             cm_rom,
+             log_rows_rom: rom.a_rom,
+             cols_rom: width_bits as u32,
+             cm_ram0,
+-            log_words_ram: ram0_words.len().trailing_zeros(),
++            log_words_ram: ram0_log - 7,
+             entry_micro_pc,
+             machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
+         },
+@@ -229,17 +149,10 @@ mod tests {
+             ximgs: vec![],
+         };
+         let t = ram0_table(&prog).expect("ram0 table");
+-        assert!(t.len() >= 64);
+-        // Word at byte 0x2000 (= word index 0x400) is little-endian 1..8.
+-        assert_eq!(
+-            t[0x400],
+-            K::from_u64(u64::from_le_bytes([1, 2, 3, 4, 5, 6, 7, 8]))
+-        );
+-        // Byte 9 spills into the next word's low byte.
+-        assert_eq!(t[0x401], K::from_u64(9));
+-        // Everything else zero.
+-        assert_eq!(t[0], K::ZERO);
+-        assert_eq!(t[63], K::ZERO);
++        assert_eq!(t.len(), 128);
++        assert_eq!(t[0], K(0x400 | ((u64::from_le_bytes([1,2,3,4,5,6,7,8]) as u128) << 64)));
++        assert_eq!(t[1], K(0x401 | (9u128 << 64)));
++        assert!(t[2..].iter().all(|x| *x == K::ZERO));
+     }
+ 
+     #[test]
+diff --git a/crates/mprove/src/ram_address.rs b/crates/mprove/src/ram_address.rs
+new file mode 100644
+index 00000000..a3134b47
+--- /dev/null
++++ b/crates/mprove/src/ram_address.rs
+@@ -0,0 +1,270 @@
++//! Bind full32 padded RAM port addresses to authenticated execution columns.
++//!
++//! At Boolean cycle j, real word bits0..28 are gate(j)*SUM[j,3..32],
++//! bit29 is 1+gate(j) (inactive sentinel), and bits30/31 are zero.
++//! gate is class[LOAD]+class[STORE] for reads and store_en for writes.
++//! The address MLE claims come from the existing one-hot bitbind reduction.
++//! A random linear combination of all32 bits reduces to a degree3 cycle
++//! sumcheck; its source terminals MUST be authenticated by the caller's PCS.
++use crate::memwire256::{absorb_flds, challenge_vec, StageClaim};
++use crate::wire::{put_field256, put_u32, SectionReader};
++use marith::{
++    cols::Cols,
++    layout::Layout,
++    visa::{alu_bits, class},
++};
++use mfield::tower256::F256 as F;
++use mhash::{dom, Transcript};
++
++#[derive(Clone, Debug)]
++pub struct PortRequest {
++    /// Verifier-derived cycle point of the existing one-hot bitbind.
++    pub cycle: Vec<F>,
++    /// Its absorbed32 address-bit evaluations, including padding/sentinel.
++    pub bits: Vec<F>,
++}
++#[derive(Clone, Debug)]
++pub struct PortProof {
++    pub rounds: Vec<[F; 4]>,
++    /// SUM bits3..31 followed by gate source column(s).
++    pub source: Vec<F>,
++}
++fn columns(layout: &Layout, write: bool) -> Vec<u32> {
++    let c = Cols::new(layout.clone());
++    let mut out: Vec<_> = (3..32).map(|b| c.a(alu_bits::SUM, b)).collect();
++    if write {
++        out.push(c.flags + crate::memwire256::FLAGS_STORE_EN);
++    } else {
++        out.extend([c.fclass(class::LOAD), c.fclass(class::STORE)]);
++    }
++    out
++}
++fn prefix(
++    tr: &mut Transcript,
++    layout: &Layout,
++    request: &PortRequest,
++    write: bool,
++) -> Result<(Vec<F>, F), String> {
++    if layout.a_ram != 32
++        || request.bits.len() != 32
++        || request.cycle.len() != layout.log_t as usize
++        || layout.log_t > 24
++    {
++        return Err("RAM address source geometry".into());
++    }
++    tr.absorb_bytes(
++        dom::TWIST,
++        b"Magnetar/RAM-address-real29-sentinel29/padded32/v1",
++    );
++    tr.absorb_u32(dom::TWIST, write as u32);
++    tr.absorb_u32(dom::TWIST, layout.log_t);
++    absorb_flds(tr, dom::TWIST, &request.cycle);
++    absorb_flds(tr, dom::TWIST, &request.bits);
++    let gamma = challenge_vec(tr, dom::TWIST, 32);
++    let claim = gamma
++        .iter()
++        .zip(&request.bits)
++        .fold(F::ZERO, |a, (&g, &b)| a.add(g.mul(b)));
++    Ok((gamma, claim))
++}
++fn eval(cs: &[F], x: F) -> F {
++    cs.iter().rev().fold(F::ZERO, |a, &b| a.mul(x).add(b))
++}
++fn source_claims(
++    layout: &Layout,
++    cols: &[u32],
++    point: &[F],
++    values: &[F],
++) -> Result<Vec<StageClaim>, String> {
++    if cols.len() != values.len() {
++        return Err("RAM address source width".into());
++    }
++    cols.iter()
++        .zip(values)
++        .map(|(&col, &value)| {
++            for sc in layout.seg_subcubes() {
++                if let Some(id) = sc.id {
++                    if (col as u64) >= sc.start && (col as u64) < sc.start + (1u64 << sc.log_len) {
++                        let offset = col as u64 - sc.start;
++                        let mut p: Vec<_> = (0..sc.log_len)
++                            .map(|b| {
++                                if (offset >> b) & 1 == 1 {
++                                    F::ONE
++                                } else {
++                                    F::ZERO
++                                }
++                            })
++                            .collect();
++                        p.extend_from_slice(point);
++                        return Ok(StageClaim {
++                            code: id.code(),
++                            point: p,
++                            value,
++                        });
++                    }
++                }
++            }
++            Err("RAM source column outside committed layout".into())
++        })
++        .collect()
++}
++/// Returns a reduction and residuals. It never treats a residual as discharged.
++pub fn prove(
++    tr: &mut Transcript,
++    layout: &Layout,
++    request: &PortRequest,
++    write: bool,
++    bit: impl Fn(usize, usize) -> u8,
++) -> Result<(PortProof, Vec<StageClaim>), String> {
++    let (gamma, claim) = prefix(tr, layout, request, write)?;
++    let cols = columns(layout, write);
++    let t = 1usize << layout.log_t;
++    let mut factors = vec![
++        mpoly::eq_table256(&request.cycle),
++        vec![F::ZERO; t],
++        vec![F::ZERO; t],
++    ];
++    for j in 0..t {
++        factors[1][j] = cols[29..].iter().fold(F::ZERO, |a, &c| {
++            a.add(if bit(j, c as usize) & 1 == 1 {
++                F::ONE
++            } else {
++                F::ZERO
++            })
++        });
++        factors[2][j] = (0..29)
++            .filter(|&b| bit(j, cols[b] as usize) & 1 == 1)
++            .fold(F::ZERO, |a, b| a.add(gamma[b]));
++    }
++    let initial = (0..t).fold(F::ZERO, |a, j| {
++        a.add(
++            factors[0][j].mul(
++                factors[1][j]
++                    .mul(factors[2][j])
++                    .add(gamma[29].mul(F::ONE.add(factors[1][j]))),
++            ),
++        )
++    });
++    if initial != claim {
++        return Err("RAM port address differs from execution source".into());
++    }
++    let mut rounds = Vec::with_capacity(layout.log_t as usize);
++    let mut point = Vec::new();
++    for _ in 0..layout.log_t {
++        let mut msg = [F::ZERO; 4];
++        for j in 0..factors[0].len() / 2 {
++            let e = [
++                factors[0][2 * j],
++                factors[0][2 * j].add(factors[0][2 * j + 1]),
++            ];
++            let g = [
++                factors[1][2 * j],
++                factors[1][2 * j].add(factors[1][2 * j + 1]),
++            ];
++            let v = [
++                factors[2][2 * j],
++                factors[2][2 * j].add(factors[2][2 * j + 1]),
++            ];
++            for a in 0..2 {
++                for b in 0..2 {
++                    for c in 0..2 {
++                        msg[a + b + c] = msg[a + b + c].add(e[a].mul(g[b]).mul(v[c]));
++                    }
++                    msg[a + b] = msg[a + b].add(e[a].mul(g[b]).mul(gamma[29]));
++                }
++                msg[a] = msg[a].add(e[a].mul(gamma[29]));
++            }
++        }
++        absorb_flds(tr, dom::TWIST, &msg);
++        let r = challenge_vec(tr, dom::TWIST, 1)[0];
++        point.push(r);
++        rounds.push(msg);
++        for f in &mut factors {
++            mpoly::mle_bind256(f, r);
++        }
++    }
++    let weights = mpoly::eq_table256(&point);
++    let source: Vec<F> = cols
++        .iter()
++        .map(|&c| {
++            (0..t)
++                .filter(|&j| bit(j, c as usize) & 1 == 1)
++                .fold(F::ZERO, |a, j| a.add(weights[j]))
++        })
++        .collect();
++    absorb_flds(tr, dom::TWIST, &source);
++    let claims = source_claims(layout, &cols, &point, &source)?;
++    Ok((PortProof { rounds, source }, claims))
++}
++pub fn verify(
++    tr: &mut Transcript,
++    layout: &Layout,
++    request: &PortRequest,
++    write: bool,
++    proof: &PortProof,
++) -> Result<Vec<StageClaim>, String> {
++    let (gamma, mut expected) = prefix(tr, layout, request, write)?;
++    let cols = columns(layout, write);
++    if proof.rounds.len() != layout.log_t as usize || proof.source.len() != cols.len() {
++        return Err("RAM port proof dimensions".into());
++    }
++    let mut point = Vec::new();
++    for msg in &proof.rounds {
++        absorb_flds(tr, dom::TWIST, msg);
++        if msg[0].add(eval(msg, F::ONE)) != expected {
++            return Err("RAM port source sumcheck".into());
++        }
++        let r = challenge_vec(tr, dom::TWIST, 1)[0];
++        point.push(r);
++        expected = eval(msg, r);
++    }
++    absorb_flds(tr, dom::TWIST, &proof.source);
++    let gate = proof.source[29..].iter().fold(F::ZERO, |a, &b| a.add(b));
++    let value = proof.source[..29]
++        .iter()
++        .zip(&gamma)
++        .fold(F::ZERO, |a, (&b, &g)| a.add(b.mul(g)));
++    let final_value = mpoly::eq_points256(&request.cycle, &point)
++        .mul(gate.mul(value).add(gamma[29].mul(F::ONE.add(gate))));
++    if final_value != expected {
++        return Err("RAM port source terminal".into());
++    }
++    source_claims(layout, &cols, &point, &proof.source)
++}
++pub fn to_bytes(proof: &PortProof) -> Vec<u8> {
++    let mut b = Vec::new();
++    put_u32(&mut b, proof.rounds.len() as u32);
++    put_u32(&mut b, proof.source.len() as u32);
++    for msg in &proof.rounds {
++        for &v in msg {
++            put_field256(&mut b, v);
++        }
++    }
++    for &v in &proof.source {
++        put_field256(&mut b, v);
++    }
++    b
++}
++pub fn from_bytes(b: &[u8], log_t: usize, write: bool) -> Result<PortProof, String> {
++    let width = if write { 30 } else { 31 };
++    if log_t > 24 || b.len() != 8 + 32 * (4 * log_t + width) {
++        return Err("RAM port codec size".into());
++    }
++    let mut sr = SectionReader::new(b);
++    if sr.u32().map_err(|e| e.to_string())? as usize != log_t
++        || sr.u32().map_err(|e| e.to_string())? as usize != width
++    {
++        return Err("RAM port codec dimensions".into());
++    }
++    let mut rounds = Vec::new();
++    for _ in 0..log_t {
++        rounds.push(
++            sr.fields256(4)
++                .map_err(|e| e.to_string())?
++                .try_into()
++                .unwrap(),
++        );
++    }
++    let source = sr.fields256(width).map_err(|e| e.to_string())?;
++    Ok(PortProof { rounds, source })
++}
+diff --git a/crates/mprove/src/ram_bundle.rs b/crates/mprove/src/ram_bundle.rs
+new file mode 100644
+index 00000000..eb0c740a
+--- /dev/null
++++ b/crates/mprove/src/ram_bundle.rs
+@@ -0,0 +1,123 @@
++//! Full32 RAM reduction bundle. All scalar residuals remain obligations:
++//! trace claims are opened against early cm_G; initial claims against the
++//! trusted sparse cm_RAM0 from the key. The verifier never receives a program.
++use crate::wire::{put_bytes, put_u32, SectionReader};
++use crate::{memwire256 as mw, ram_address, ram_initial};
++use marith::layout::Layout;
++use mfield::tower256::F256;
++use mhash::Transcript;
++use mmem::twist::TwistTrace;
++
++pub type InitialClaims = Vec<(Vec<F256>, F256)>;
++fn initial_point(proof: &mw::TwistStageProof, k: usize) -> &[F256] {
++    let rho = if k == 0 {
++        &proof.i2[0].rho
++    } else {
++        &proof.i3.rho
++    };
++    &rho[..mw::RAM_A]
++}
++fn shape(params: &mw::TwistStageParams, layout: &Layout) -> Result<(), String> {
++    if params.a != 32
++        || params.d != 4
++        || params.p != 1
++        || params.regs
++        || !params.sparse_initial
++        || params.log_words != 0
++        || params.n != layout.log_t as usize
++        || layout.a_ram != 32
++    {
++        return Err("full32 RAM bundle geometry".into());
++    }
++    Ok(())
++}
++pub fn prove(
++    tr: &mut Transcript,
++    trace: &TwistTrace,
++    params: &mw::TwistStageParams,
++    image: &ram_initial::InitialImage,
++    layout: &Layout,
++    bit: impl Fn(usize, usize) -> u8,
++    prior_codes: Vec<u32>,
++) -> Result<(mw::TwistStageOut, InitialClaims, Vec<u8>), String> {
++    shape(params, layout)?;
++    let mut stage = mw::twist_stage_prove_initial(tr, trace, params, &image.entries, prior_codes);
++    let mut blocks = vec![mw::twist_stage_to_bytes(&stage.proof)];
++    for write in [false, true] {
++        let (proof, claims) = ram_address::prove(
++            tr,
++            layout,
++            &stage.port_requests[write as usize],
++            write,
++            &bit,
++        )?;
++        blocks.push(ram_address::to_bytes(&proof));
++        stage.claims.extend(claims);
++    }
++    let mut initial = Vec::new();
++    for k in 0..2 {
++        let (proof, claims) = ram_initial::prove(
++            tr,
++            image,
++            &stage.proof.q,
++            initial_point(&stage.proof, k),
++            stage.proof.ram0_iota[k],
++        )?;
++        blocks.push(ram_initial::to_bytes(&proof));
++        initial.extend(claims.into_iter().map(|c| (c.point, c.value)));
++    }
++    let mut bytes = Vec::new();
++    put_u32(&mut bytes, 1);
++    for block in blocks {
++        put_bytes(&mut bytes, &block);
++    }
++    Ok((stage, initial, bytes))
++}
++pub fn verify(
++    tr: &mut Transcript,
++    params: &mw::TwistStageParams,
++    log_rows: usize,
++    layout: &Layout,
++    prior_codes: &[u32],
++    bytes: &[u8],
++) -> Result<(Vec<mw::StageClaim>, InitialClaims, mw::TwistStageProof), String> {
++    shape(params, layout)?;
++    let mut sr = SectionReader::new(bytes);
++    if sr.u32().map_err(|e| e.to_string())? != 1 {
++        return Err("RAM bundle version".into());
++    }
++    let proof = mw::twist_stage_from_bytes(sr.byte_blob().map_err(|e| e.to_string())?)?;
++    let (mut claims, requests) =
++        mw::twist_stage_verify_with_ports(tr, params, prior_codes, &proof)?;
++    for write in [false, true] {
++        let p =
++            ram_address::from_bytes(sr.byte_blob().map_err(|e| e.to_string())?, params.n, write)?;
++        claims.extend(ram_address::verify(
++            tr,
++            layout,
++            &requests[write as usize],
++            write,
++            &p,
++        )?);
++    }
++    let mut initial = Vec::new();
++    for k in 0..2 {
++        let p = ram_initial::from_bytes(sr.byte_blob().map_err(|e| e.to_string())?, log_rows)?;
++        initial.extend(
++            ram_initial::verify(
++                tr,
++                log_rows,
++                &proof.q,
++                initial_point(&proof, k),
++                proof.ram0_iota[k],
++                &p,
++            )?
++            .into_iter()
++            .map(|c| (c.point, c.value)),
++        );
++    }
++    if !sr.done() {
++        return Err("RAM bundle trailing bytes".into());
++    }
++    Ok((claims, initial, proof))
++}
+diff --git a/crates/mprove/src/ram_initial.rs b/crates/mprove/src/ram_initial.rs
+new file mode 100644
+index 00000000..54c34841
+--- /dev/null
++++ b/crates/mprove/src/ram_initial.rs
+@@ -0,0 +1,271 @@
++//! Compact initial RAM image and F256 evaluation reduction.
++//!
++//! A committed row has the real29 word address at columns0..29 and its
++//! value at columns64..128. Remaining bits and unused rows are zero.
++//! Storage depends on nonzero contents, never the highest address.
++//! For a padded32 word point r and value-bit point q, prove
++//! M0(q,r) = prod_{29..32}(1+r_i) * sum_j value_q(j) *
++//!           prod_{0..29}(1+r_i+address_i(j)).
++//! The row sumcheck has degree30. All29 address claims and the compressed
++//! value claim MUST be opened against trusted cm_RAM0 by the caller.
++use crate::memwire256::{absorb_fld, absorb_flds, challenge_fld, col_weights, StageClaim};
++use crate::wire::{put_field256, put_u32, SectionReader};
++use mfield::{tower256::F256, K};
++use mhash::{dom, Transcript};
++use mvm::elf::Program;
++use std::collections::BTreeMap;
++
++pub const WORD_BITS: usize = 29;
++pub const PADDED_WORD_BITS: usize = 32;
++pub const ROW_BITS: usize = 128;
++pub const MIN_ROWS: usize = 128;
++pub const DEGREE: usize = WORD_BITS + 1;
++pub const INITIAL_COMPONENT: u32 = 0;
++
++#[derive(Clone, Debug)]
++pub struct InitialImage {
++    /// Nonzero words, strictly sorted by REAL address; no dummy entry.
++    pub entries: Vec<(usize, u64)>,
++    pub log_rows: usize,
++}
++impl InitialImage {
++    pub fn from_program(prog: &Program) -> Result<Self, String> {
++        let mut words = BTreeMap::<usize, u64>::new();
++        for (base, bytes) in &prog.dsegs {
++            let end = (*base as u64)
++                .checked_add(bytes.len() as u64)
++                .ok_or("initial image range overflow")?;
++            if end > (1u64 << 32) {
++                return Err("initial image outside the 32-bit byte ABI".into());
++            }
++            for (offset, &byte) in bytes.iter().enumerate() {
++                if byte == 0 {
++                    continue;
++                }
++                let address = *base as usize + offset;
++                *words.entry(address >> 3).or_default() |= (byte as u64) << (8 * (address & 7));
++            }
++        }
++        let entries: Vec<_> = words.into_iter().collect();
++        let rows = entries.len().max(MIN_ROWS).next_power_of_two();
++        Ok(Self {
++            entries,
++            log_rows: rows.trailing_zeros() as usize,
++        })
++    }
++    pub fn packed_table(&self) -> Vec<K> {
++        let mut out = vec![K::ZERO; 1usize << self.log_rows];
++        for (row, &(address, value)) in self.entries.iter().enumerate() {
++            out[row] = K(address as u128 | ((value as u128) << 64));
++        }
++        out
++    }
++    pub fn bit_table(&self) -> Vec<u8> {
++        let mut out = vec![0; ROW_BITS << self.log_rows];
++        for (row, &(address, value)) in self.entries.iter().enumerate() {
++            for bit in 0..WORD_BITS {
++                out[(row << 7) | bit] = ((address >> bit) & 1) as u8;
++            }
++            for bit in 0..64 {
++                out[(row << 7) | 64 | bit] = ((value >> bit) & 1) as u8;
++            }
++        }
++        out
++    }
++}
++
++#[derive(Clone, Debug)]
++pub struct InitialProof {
++    pub rounds: Vec<Vec<F256>>,
++    /// Address bits0..29, then the q-compressed word.
++    pub terminal: Vec<F256>,
++}
++fn prefix(
++    tr: &mut Transcript,
++    log_rows: usize,
++    q: &[F256],
++    r: &[F256],
++    value: F256,
++) -> Result<F256, String> {
++    if !(7..=29).contains(&log_rows) || q.len() != 6 || r.len() != PADDED_WORD_BITS {
++        return Err("sparse RAM0 evaluation geometry".into());
++    }
++    tr.absorb_bytes(dom::TWIST, b"Magnetar/RAM0/sparse-real29/padded32/v1");
++    tr.absorb_u32(dom::TWIST, log_rows as u32);
++    absorb_flds(tr, dom::TWIST, q);
++    absorb_flds(tr, dom::TWIST, r);
++    absorb_fld(tr, dom::TWIST, value);
++    Ok(r[WORD_BITS..]
++        .iter()
++        .fold(F256::ONE, |a, &x| a.mul(F256::ONE.add(x))))
++}
++fn poly(cs: &[F256], x: F256) -> F256 {
++    cs.iter().rev().fold(F256::ZERO, |v, &c| v.mul(x).add(c))
++}
++fn terminal_claims(point: &[F256], q: &[F256], terminal: &[F256]) -> Vec<StageClaim> {
++    let mut claims = Vec::with_capacity(DEGREE);
++    for bit in 0..WORD_BITS {
++        let mut p: Vec<_> = (0..7)
++            .map(|i| {
++                if (bit >> i) & 1 == 1 {
++                    F256::ONE
++                } else {
++                    F256::ZERO
++                }
++            })
++            .collect();
++        p.extend_from_slice(point);
++        claims.push(StageClaim {
++            code: INITIAL_COMPONENT,
++            point: p,
++            value: terminal[bit],
++        });
++    }
++    let mut p = q.to_vec();
++    p.push(F256::ONE);
++    p.extend_from_slice(point);
++    claims.push(StageClaim {
++        code: INITIAL_COMPONENT,
++        point: p,
++        value: terminal[WORD_BITS],
++    });
++    claims
++}
++/// Returns a reduction proof and residual claims awaiting trusted PCS openings.
++pub fn prove(
++    tr: &mut Transcript,
++    image: &InitialImage,
++    q: &[F256],
++    r: &[F256],
++    value: F256,
++) -> Result<(InitialProof, Vec<StageClaim>), String> {
++    let tail = prefix(tr, image.log_rows, q, r, value)?;
++    let rows = 1 << image.log_rows;
++    let weights = col_weights(q);
++    let mut factors = vec![vec![F256::ZERO; rows]; DEGREE];
++    for bit in 0..WORD_BITS {
++        factors[bit].fill(F256::ONE.add(r[bit]));
++    }
++    for (j, &(address, word)) in image.entries.iter().enumerate() {
++        for bit in 0..WORD_BITS {
++            if (address >> bit) & 1 == 1 {
++                factors[bit][j] = factors[bit][j].add(F256::ONE);
++            }
++        }
++        factors[WORD_BITS][j] = (0..64)
++            .filter(|bit| (word >> bit) & 1 == 1)
++            .fold(F256::ZERO, |acc, bit| acc.add(weights[bit]));
++    }
++    let honest = (0..rows).fold(F256::ZERO, |sum, j| {
++        sum.add(factors.iter().fold(tail, |acc, col| acc.mul(col[j])))
++    });
++    if honest != value {
++        return Err("sparse RAM0 supplied value differs from initial image".into());
++    }
++    let mut rounds = Vec::with_capacity(image.log_rows);
++    let mut point = Vec::with_capacity(image.log_rows);
++    for _ in 0..image.log_rows {
++        let mut message = vec![F256::ZERO; DEGREE + 1];
++        for j in 0..factors[0].len() / 2 {
++            let mut product = vec![tail];
++            for col in &factors {
++                let lo = col[2 * j];
++                let delta = lo.add(col[2 * j + 1]);
++                let mut next = vec![F256::ZERO; product.len() + 1];
++                for (k, &c) in product.iter().enumerate() {
++                    next[k] = next[k].add(c.mul(lo));
++                    next[k + 1] = next[k + 1].add(c.mul(delta));
++                }
++                product = next;
++            }
++            for (got, x) in message.iter_mut().zip(product) {
++                *got = got.add(x);
++            }
++        }
++        absorb_flds(tr, dom::TWIST, &message);
++        let challenge = challenge_fld(tr, dom::TWIST);
++        point.push(challenge);
++        rounds.push(message);
++        for col in &mut factors {
++            mpoly::mle_bind256(col, challenge);
++        }
++    }
++    let mut terminal: Vec<_> = (0..WORD_BITS)
++        .map(|bit| factors[bit][0].add(F256::ONE).add(r[bit]))
++        .collect();
++    terminal.push(factors[WORD_BITS][0]);
++    absorb_flds(tr, dom::TWIST, &terminal);
++    let claims = terminal_claims(&point, q, &terminal);
++    Ok((InitialProof { rounds, terminal }, claims))
++}
++/// Checks the reduction only. Every returned claim still requires cm_RAM0 PCS.
++pub fn verify(
++    tr: &mut Transcript,
++    log_rows: usize,
++    q: &[F256],
++    r: &[F256],
++    value: F256,
++    proof: &InitialProof,
++) -> Result<Vec<StageClaim>, String> {
++    let tail = prefix(tr, log_rows, q, r, value)?;
++    if proof.rounds.len() != log_rows || proof.terminal.len() != DEGREE {
++        return Err("sparse RAM0 proof dimensions".into());
++    }
++    let mut expected = value;
++    let mut point = Vec::with_capacity(log_rows);
++    for message in &proof.rounds {
++        if message.len() != DEGREE + 1 {
++            return Err("sparse RAM0 round degree".into());
++        }
++        absorb_flds(tr, dom::TWIST, message);
++        if message[0].add(poly(message, F256::ONE)) != expected {
++            return Err("sparse RAM0 sumcheck does not telescope".into());
++        }
++        let challenge = challenge_fld(tr, dom::TWIST);
++        point.push(challenge);
++        expected = poly(message, challenge);
++    }
++    absorb_flds(tr, dom::TWIST, &proof.terminal);
++    let mut final_value = tail.mul(proof.terminal[WORD_BITS]);
++    for bit in 0..WORD_BITS {
++        final_value = final_value.mul(F256::ONE.add(r[bit]).add(proof.terminal[bit]));
++    }
++    if final_value != expected {
++        return Err("sparse RAM0 terminal identity".into());
++    }
++    Ok(terminal_claims(&point, q, &proof.terminal))
++}
++pub fn to_bytes(proof: &InitialProof) -> Vec<u8> {
++    let mut bytes = Vec::new();
++    put_u32(&mut bytes, 1);
++    put_u32(&mut bytes, proof.rounds.len() as u32);
++    for message in &proof.rounds {
++        for &field in message {
++            put_field256(&mut bytes, field);
++        }
++    }
++    for &field in &proof.terminal {
++        put_field256(&mut bytes, field);
++    }
++    bytes
++}
++pub fn from_bytes(bytes: &[u8], log_rows: usize) -> Result<InitialProof, String> {
++    if !(7..=29).contains(&log_rows) || bytes.len() != 8 + 32 * ((DEGREE + 1) * log_rows + DEGREE) {
++        return Err("sparse RAM0 codec length/geometry".into());
++    }
++    let mut sr = SectionReader::new(bytes);
++    if sr.u32().map_err(|e| e.to_string())? != 1
++        || sr.u32().map_err(|e| e.to_string())? as usize != log_rows
++    {
++        return Err("sparse RAM0 codec version/round count".into());
++    }
++    let mut rounds = Vec::with_capacity(log_rows);
++    for _ in 0..log_rows {
++        rounds.push(sr.fields256(DEGREE + 1).map_err(|e| e.to_string())?);
++    }
++    let terminal = sr.fields256(DEGREE).map_err(|e| e.to_string())?;
++    if !sr.done() {
++        return Err("sparse RAM0 trailing bytes".into());
++    }
++    Ok(InitialProof { rounds, terminal })
++}
+diff --git a/crates/mprove/tests/fresh_witness.rs b/crates/mprove/tests/fresh_witness.rs
+index 8f695820..8c1df803 100644
+--- a/crates/mprove/tests/fresh_witness.rs
++++ b/crates/mprove/tests/fresh_witness.rs
+@@ -36,7 +36,7 @@ fn assert_relations_satisfied(words: &[u32]) {
+     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code)]);
+     let prog = load(&elf).unwrap();
+     let input = [0u8; 32];
+-    let dual = mprove::protocol3::build_dual(&prog, input, 64, 30).unwrap();
++    let dual = mprove::protocol3::build_dual(&prog, input, 64, 32).unwrap();
+     let x_bits = marith::layout::Layout::public_input_poly(&input);
+     check_all("s1", &dual.s1.mats, &dual.w_bits, &x_bits);
+     check_all("s2", &dual.s2.mats, &dual.w_bits, &x_bits);
+diff --git a/crates/mprove/tests/memwire256_props.rs b/crates/mprove/tests/memwire256_props.rs
+index cb8d3b7d..4fddf0c4 100644
+--- a/crates/mprove/tests/memwire256_props.rs
++++ b/crates/mprove/tests/memwire256_props.rs
+@@ -61,6 +61,7 @@ fn sparse_stage_claims_match_verifier() {
+         n,
+         p,
+         log_words: 0,
++        sparse_initial: false,
+         regs: true,
+         inc_code: AUX_INC_REGS,
+         prior_row_low: false,
+@@ -97,6 +98,7 @@ fn regs_roundtrip_and_full_tamper() {
+         n,
+         p,
+         log_words: 0,
++        sparse_initial: false,
+         regs: true,
+         inc_code: AUX_INC_REGS,
+         prior_row_low: false,
+@@ -121,7 +123,7 @@ fn regs_roundtrip_and_full_tamper() {
+ 
+ #[test]
+ fn ram_roundtrip_and_full_tamper() {
+-    // a = 27: the wired RAM width — only the sparse driver can run here.
++    // Historical27-bit geometry: retain sparse-driver/codec coverage.
+     let (a, d, n, p) = (27usize, 3usize, 3usize, 1usize);
+     let log_words = 6usize;
+     let words = synth_ram_words(log_words, 777);
+@@ -134,6 +136,7 @@ fn ram_roundtrip_and_full_tamper() {
+         n,
+         p,
+         log_words,
++        sparse_initial: false,
+         regs: false,
+         inc_code: AUX_INC_RAM,
+         prior_row_low: false,
+@@ -178,6 +181,7 @@ fn all_twist_geometries_use_high_limbs_and_bind_auxiliary_claims() {
+             n,
+             p,
+             log_words: 1,
++            sparse_initial: false,
+             regs,
+             inc_code,
+             prior_row_low: row_low,
+diff --git a/crates/mprove/tests/memwire_props.rs b/crates/mprove/tests/memwire_props.rs
+index 4472b337..b5762ac0 100644
+--- a/crates/mprove/tests/memwire_props.rs
++++ b/crates/mprove/tests/memwire_props.rs
+@@ -183,7 +183,7 @@ fn fibonacci_witness_roundtrip() {
+     let first_halt = records.iter().position(|r| r.halted).unwrap();
+     let log_t = (first_halt + 1).next_power_of_two().trailing_zeros();
+     let mut w = build_mem_witness(&records, log_t);
+-    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
++    let words = legacy_ram_words(&prog).expect("ram0 words");
+     let log_words = words.len().trailing_zeros() as usize;
+     attach_ram0(&mut w, &words, log_words);
+     // regs
+@@ -243,7 +243,7 @@ fn fibonacci_witness_roundtrip() {
+     // the twist's simulated reads must return exactly the segment values).
+     {
+         let a_rom = exp.a_rom;
+-        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
++        let layout = marith::layout::Layout::new(a_rom, 32, log_t);
+         let trace = marith::trace::build_trace(&records, &input, layout.clone());
+         let wts = col_weights(&sp.proof.q);
+         let r_j = &sp.proof.r_j;
+@@ -319,9 +319,9 @@ fn ram0_opening_binds_iota_claims() {
+     )
+     .expect("elf");
+     let prog = mvm::elf::load(&bytes).expect("load");
+-    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
++    let words = legacy_ram_words(&prog).expect("ram0 words");
+     let log_words = words.len().trailing_zeros() as usize;
+-    let bits = mprove::preprocess::ram0_bit_table(&words);
++    let bits = legacy_ram_bits(&words);
+     let log_len = bits.len().trailing_zeros() as u32;
+     // Î claims at random points, opened against a fresh commitment.
+     let mut s = 0xABCDu64;
+@@ -1032,3 +1032,18 @@ fn onehot_nonempty_sparse_matches_materialized() {
+         // equality was already asserted above via the claims-tuple compare.
+     }
+ }
++
++// Local fixture only for the historical F128 driver. Production RAM0 is
++// sparse; these low-address equivalence tests intentionally retain its old
++// dense polynomial to compare against the independent dense driver.
++fn legacy_ram_words(prog: &mvm::elf::Program) -> Result<Vec<u64>, String> {
++    let image = mprove::ram_initial::InitialImage::from_program(prog)?;
++    let count = (image.entries.last().map(|x| x.0 + 1).unwrap_or(0)).max(128).next_power_of_two();
++    assert!(count <= 1 << 20, "legacy fixture only");
++    let mut words = vec![0; count];
++    for (a, v) in image.entries { words[a] = v; }
++    Ok(words)
++}
++fn legacy_ram_bits(words: &[u64]) -> Vec<u8> {
++    words.iter().flat_map(|v| (0..64).map(move |b| ((v >> b) & 1) as u8)).collect()
++}
+diff --git a/crates/mprove/tests/ram_address_d.rs b/crates/mprove/tests/ram_address_d.rs
+new file mode 100644
+index 00000000..d40c2287
+--- /dev/null
++++ b/crates/mprove/tests/ram_address_d.rs
+@@ -0,0 +1,116 @@
++//! Honest address-port reductions and source-residual checks. These tests
++//! do not construct a false execution proof or assume PCS authentication.
++use marith::{
++    cols::Cols,
++    layout::Layout,
++    visa::{alu_bits, class},
++};
++use mfield::tower256::F256 as F;
++use mhash::Transcript;
++use mprove::ram_address::*;
++
++#[test]
++fn full_address_and_inactive_ports_match_source_mles() {
++    let layout = Layout::new(6, 32, 3);
++    let cols = Cols::new(layout.clone());
++    let words = [
++        0u32,
++        1,
++        (1 << 27) - 1,
++        1 << 27,
++        1 << 28,
++        (1 << 29) - 1,
++        0,
++        0,
++    ];
++    let mut rows = vec![vec![0u8; layout.total_cols() as usize]; 8];
++    for j in 0..8 {
++        if j < 6 {
++            rows[j][cols.fclass(if j & 1 == 0 {
++                class::LOAD
++            } else {
++                class::STORE
++            }) as usize] = 1;
++        }
++        rows[j][(cols.flags + mprove::memwire256::FLAGS_STORE_EN) as usize] =
++            if j < 6 && j & 1 == 1 { 1 } else { 0 };
++        for b in 0..29 {
++            rows[j][cols.a(alu_bits::SUM, b + 3) as usize] = ((words[j] >> b) & 1) as u8;
++        }
++    }
++    for write in [false, true] {
++        let rho: Vec<_> = [2u128, 3, 4]
++            .into_iter()
++            .map(|v| F::from_k(mfield::K(v)))
++            .collect();
++        let weights = mpoly::eq_table256(&rho);
++        let bits = (0..32)
++            .map(|b| {
++                (0..8)
++                    .filter(|&j| {
++                        let active = j < 6 && (!write || j & 1 == 1);
++                        let word = if active { words[j] as usize } else { 1 << 29 };
++                        (word >> b) & 1 == 1
++                    })
++                    .fold(F::ZERO, |a, j| a.add(weights[j]))
++            })
++            .collect();
++        let request = PortRequest { cycle: rho, bits };
++        let mut tp = Transcript::new("ram-address-test-d");
++        let (proof, claims) = prove(&mut tp, &layout, &request, write, |j, c| rows[j][c]).unwrap();
++        let bytes = to_bytes(&proof);
++        let proof = from_bytes(&bytes, 3, write).unwrap();
++        let mut tv = Transcript::new("ram-address-test-d");
++        let got = verify(&mut tv, &layout, &request, write, &proof).unwrap();
++        assert_eq!(claims.len(), if write { 30 } else { 31 });
++        let mut expected_columns: Vec<_> = (3..32).map(|b| cols.a(alu_bits::SUM, b)).collect();
++        if write {
++            expected_columns.push(cols.flags + mprove::memwire256::FLAGS_STORE_EN);
++        } else {
++            expected_columns.extend([cols.fclass(class::LOAD), cols.fclass(class::STORE)]);
++        }
++        for ((g, w), &column) in got.iter().zip(&claims).zip(&expected_columns) {
++            assert_eq!(g.code, w.code);
++            assert_eq!(g.point, w.point);
++            assert_eq!(g.value, w.value);
++            let alloc = g.point.len() - 3;
++            let weights = mpoly::eq_table256(&g.point[alloc..]);
++            let v = (0..8)
++                .filter(|&j| rows[j][column as usize] == 1)
++                .fold(F::ZERO, |a, j| a.add(weights[j]));
++            assert_eq!(v, g.value);
++        }
++        let mut changed = proof.clone();
++        changed.rounds[0][0] = changed.rounds[0][0].add(F::ONE);
++        assert!(verify(
++            &mut Transcript::new("ram-address-test-d"),
++            &layout,
++            &request,
++            write,
++            &changed
++        )
++        .is_err());
++        let mut changed = request.clone();
++        changed.bits[31] = changed.bits[31].add(F::ONE);
++        assert!(verify(
++            &mut Transcript::new("ram-address-test-d"),
++            &layout,
++            &changed,
++            write,
++            &proof
++        )
++        .is_err());
++        assert!(prove(
++            &mut Transcript::new("ram-address-test-d"),
++            &layout,
++            &changed,
++            write,
++            |j, c| rows[j][c]
++        )
++        .is_err());
++        assert!(from_bytes(&bytes, 4, write).is_err());
++        let mut tail = bytes;
++        tail.push(0);
++        assert!(from_bytes(&tail, 3, write).is_err());
++    }
++}
+diff --git a/crates/mprove/tests/ram_initial_d.rs b/crates/mprove/tests/ram_initial_d.rs
+new file mode 100644
+index 00000000..2a9e4b73
+--- /dev/null
++++ b/crates/mprove/tests/ram_initial_d.rs
+@@ -0,0 +1,131 @@
++//! Legitimate sparse-image evaluation and authenticated-opening regressions.
++use mfield::{tower256::F256, K};
++use mhash::Transcript;
++use mprove::ram_initial::*;
++
++fn image() -> InitialImage {
++    let program = mvm::elf::Program {
++        entry: 0x1000,
++        sha256: [1; 32],
++        ximgs: vec![],
++        xsegs: vec![],
++        dsegs: vec![
++            (0, vec![0x81]),
++            (0x40000000, vec![2, 3]),
++            (0x80000003, vec![4, 5, 6, 7, 8, 9]),
++            (0xfffffff8, vec![10; 8]),
++        ],
++    };
++    InitialImage::from_program(&program).unwrap()
++}
++fn value(image: &InitialImage, q: &[F256], r: &[F256]) -> F256 {
++    let weights = mpoly::eq_table256(q);
++    image.entries.iter().fold(F256::ZERO, |sum, &(a, v)| {
++        let e = r.iter().enumerate().fold(F256::ONE, |acc, (i, &x)| {
++            acc.mul(F256::ONE.add(x).add(if (a >> i) & 1 == 1 {
++                F256::ONE
++            } else {
++                F256::ZERO
++            }))
++        });
++        let w = (0..64)
++            .filter(|i| (v >> i) & 1 == 1)
++            .fold(F256::ZERO, |acc, i| acc.add(weights[i]));
++        sum.add(e.mul(w))
++    })
++}
++
++#[test]
++fn compact_high_image_matches_committed_polynomial_and_rejects_changes() {
++    let image = image();
++    assert_eq!(image.entries.len(), 5);
++    assert_eq!(image.log_rows, 7);
++    assert_eq!(image.entries.last().unwrap().0, (1usize << 29) - 1);
++    let packed = image.packed_table();
++    let bits = image.bit_table();
++    assert_eq!(packed.len(), 128);
++    assert_eq!(mpcs::ringswitch::pack_bits(&bits), packed);
++    let q: Vec<_> = (0..6).map(|i| F256::from_k(K((i + 2) as u128))).collect();
++    let r: Vec<_> = (0..32).map(|i| F256::from_k(K((i + 12) as u128))).collect();
++    let v = value(&image, &q, &r);
++    let mut tp = Transcript::new("sparse-initial-d");
++    let (proof, claims) = prove(&mut tp, &image, &q, &r, v).unwrap();
++    assert_eq!(to_bytes(&proof).len(), 7912);
++    let proof = from_bytes(&to_bytes(&proof), image.log_rows).unwrap();
++    let mut tv = Transcript::new("sparse-initial-d");
++    let got = verify(&mut tv, image.log_rows, &q, &r, v, &proof).unwrap();
++    assert_eq!(got.len(), 30);
++    let fields: Vec<_> = bits.iter().map(|&b| F256::from_k(K(b as u128))).collect();
++    for (got, want) in got.iter().zip(&claims) {
++        assert_eq!(got.point, want.point);
++        assert_eq!(got.value, want.value);
++        assert_eq!(mpoly::fold_table256(&fields, &got.point), got.value);
++    }
++    for j in 0..proof.rounds.len() {
++        let mut changed = proof.clone();
++        changed.rounds[j][0] = changed.rounds[j][0].add(F256::ONE);
++        let mut tv = Transcript::new("sparse-initial-d");
++        assert!(verify(&mut tv, image.log_rows, &q, &r, v, &changed).is_err());
++    }
++    let mut tv = Transcript::new("sparse-initial-d");
++    assert!(verify(&mut tv, image.log_rows, &q, &r, v.add(F256::ONE), &proof).is_err());
++    assert!(from_bytes(&to_bytes(&proof), 8).is_err());
++    let mut extra = to_bytes(&proof);
++    extra.push(0);
++    assert!(from_bytes(&extra, 7).is_err());
++    // Real commitment and opening: change any returned value, retain the
++    // honest opening, and the authenticated-opening verifier must reject.
++    let triples: Vec<_> = claims.iter().map(|c| (c.point.clone(), c.value)).collect();
++    let mut tp = Transcript::new("initial-pcs-d");
++    let (opening, cm) =
++        mprove::pcs::open_bit_table_claims(&bits, &triples, image.log_rows as u32, &mut tp)
++            .unwrap();
++    let mut tv = Transcript::new("initial-pcs-d");
++    mprove::pcs::verify_bit_table_claims(&triples, &cm, &opening, image.log_rows as u32, &mut tv)
++        .unwrap();
++    let mut bad = triples;
++    bad[0].1 = bad[0].1.add(F256::ONE);
++    let mut tv = Transcript::new("initial-pcs-d");
++    assert!(mprove::pcs::verify_bit_table_claims(
++        &bad,
++        &cm,
++        &opening,
++        image.log_rows as u32,
++        &mut tv
++    )
++    .is_err());
++}
++
++#[test]
++fn sentinel_and_zero_tail_have_exact_initial_values() {
++    let image = image();
++    let q = vec![F256::ZERO; 6];
++    for address in [
++        0usize,
++        1,
++        1 << 27,
++        1 << 28,
++        (1 << 29) - 1,
++        1 << 29,
++        1 << 30,
++        1 << 31,
++    ] {
++        let r: Vec<_> = (0..32)
++            .map(|i| {
++                if (address >> i) & 1 == 1 {
++                    F256::ONE
++                } else {
++                    F256::ZERO
++                }
++            })
++            .collect();
++        let v = value(&image, &q, &r);
++        if address >= 1 << 29 {
++            assert_eq!(v, F256::ZERO);
++        }
++        let mut tp = Transcript::new("sparse-tail-d");
++        let (proof, _) = prove(&mut tp, &image, &q, &r, v).unwrap();
++        let mut tv = Transcript::new("sparse-tail-d");
++        verify(&mut tv, image.log_rows, &q, &r, v, &proof).unwrap();
++    }
++}
+diff --git a/crates/mvm/src/abi.rs b/crates/mvm/src/abi.rs
+index 8c188e13..d01bdd94 100644
+--- a/crates/mvm/src/abi.rs
++++ b/crates/mvm/src/abi.rs
+@@ -50,6 +50,8 @@ pub enum Fault {
+     FetchOutsideImem { pc: u32 },
+     /// The fetched word is not a valid uncompressed RV64I encoding.
+     DecodeInvalid { pc: u32, word: u32 },
++    /// The RV64 effective address lies outside the fixed32-bit guest space.
++    DataAddressOutside { addr: u64 },
+     /// Load effective address not naturally aligned (`addr % width != 0`).
+     LoadMisaligned { addr: u32, width: u8 },
+     /// Store effective address not naturally aligned.
+@@ -84,6 +86,9 @@ impl core::fmt::Display for Fault {
+                 f,
+                 "FAULT decode invalid: word 0x{word:08x} at pc=0x{pc:08x} is not uncompressed RV64I base (no M/A/F/D/C, no CSR/privileged)"
+             ),
++            Fault::DataAddressOutside { addr } => write!(
++                f, "FAULT data address outside the 32-bit ABI: addr=0x{addr:016x}"
++            ),
+             Fault::LoadMisaligned { addr, width } => write!(
+                 f,
+                 "FAULT load misaligned: addr=0x{addr:08x} width={width} (ABI: naturally aligned loads)"
+diff --git a/crates/mvm/src/elf.rs b/crates/mvm/src/elf.rs
+index 5352e3cb..ac4a585a 100644
+--- a/crates/mvm/src/elf.rs
++++ b/crates/mvm/src/elf.rs
+@@ -77,15 +77,11 @@ impl Program {
+             return None;
+         }
+         for &(base, ref bytes) in &self.ximgs {
+-            let off = pc.wrapping_sub(base);
+-            if off + 4 <= bytes.len() as u32 {
++            if let Some(off) = pc.checked_sub(base) {
+                 let i = off as usize;
+-                return Some(u32::from_le_bytes([
+-                    bytes[i],
+-                    bytes[i + 1],
+-                    bytes[i + 2],
+-                    bytes[i + 3],
+-                ]));
++                if let Some(word) = bytes.get(i..i + 4) {
++                    return Some(u32::from_le_bytes(word.try_into().unwrap()));
++                }
+             }
+         }
+         None
+@@ -96,7 +92,7 @@ impl Program {
+     pub fn in_xseg(&self, pc: u32) -> bool {
+         self.xsegs
+             .iter()
+-            .any(|&(b, l)| pc >= b && pc < b.wrapping_add(l))
++            .any(|&(b, l)| pc >= b && (pc as u64) < b as u64 + l as u64)
+     }
+ 
+     /// Does the byte range `[addr, addr+width)` intersect any X range?
+diff --git a/crates/mvm/src/interp.rs b/crates/mvm/src/interp.rs
+index d4d2927d..7bc0ad32 100644
+--- a/crates/mvm/src/interp.rs
++++ b/crates/mvm/src/interp.rs
+@@ -378,13 +378,13 @@ impl Machine {
+                 }
+             }
+             Inst::Lb { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 let v = self.load_raw(addr, 1);
+                 wr!(rd, (v as u8 as i8) as i64 as u64);
+                 self.pc = next4(pc)?;
+             }
+             Inst::Lh { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 if addr % 2 != 0 {
+                     return Err(Fault::LoadMisaligned { addr, width: 2 });
+                 }
+@@ -393,7 +393,7 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Lw { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 if addr % 4 != 0 {
+                     return Err(Fault::LoadMisaligned { addr, width: 4 });
+                 }
+@@ -402,7 +402,7 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Ld { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 if addr % 8 != 0 {
+                     return Err(Fault::LoadMisaligned { addr, width: 8 });
+                 }
+@@ -411,13 +411,13 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Lbu { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 let v = self.load_raw(addr, 1);
+                 wr!(rd, v & 0xff);
+                 self.pc = next4(pc)?;
+             }
+             Inst::Lhu { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 if addr % 2 != 0 {
+                     return Err(Fault::LoadMisaligned { addr, width: 2 });
+                 }
+@@ -426,7 +426,7 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Lwu { rd, rs1, imm } => {
+-                let addr = ea(self.x[rs1 as usize], imm);
++                let addr = ea(self.x[rs1 as usize], imm)?;
+                 if addr % 4 != 0 {
+                     return Err(Fault::LoadMisaligned { addr, width: 4 });
+                 }
+@@ -435,12 +435,12 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Sb { rs1, rs2, imm } => {
+-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
++                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
+                 self.store(addr, 1, val)?;
+                 self.pc = next4(pc)?;
+             }
+             Inst::Sh { rs1, rs2, imm } => {
+-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
++                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
+                 if addr % 2 != 0 {
+                     return Err(Fault::StoreMisaligned { addr, width: 2 });
+                 }
+@@ -448,7 +448,7 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Sw { rs1, rs2, imm } => {
+-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
++                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
+                 if addr % 4 != 0 {
+                     return Err(Fault::StoreMisaligned { addr, width: 4 });
+                 }
+@@ -456,7 +456,7 @@ impl Machine {
+                 self.pc = next4(pc)?;
+             }
+             Inst::Sd { rs1, rs2, imm } => {
+-                let (addr, val) = (ea(self.x[rs1 as usize], imm), self.x[rs2 as usize]);
++                let (addr, val) = (ea(self.x[rs1 as usize], imm)?, self.x[rs2 as usize]);
+                 if addr % 8 != 0 {
+                     return Err(Fault::StoreMisaligned { addr, width: 8 });
+                 }
+@@ -649,10 +649,11 @@ impl Machine {
+     }
+ }
+ 
+-/// Effective address: (rs1 + imm) mod 2^32.
++/// RV64 effective address, required to lie in the fixed32-bit byte ABI.
+ #[inline]
+-fn ea(rs1v: u64, imm: i64) -> u32 {
+-    rs1v.wrapping_add(imm as u64) as u32
++fn ea(rs1v: u64, imm: i64) -> Result<u32, Fault> {
++    let addr = rs1v.wrapping_add(imm as u64);
++    u32::try_from(addr).map_err(|_| Fault::DataAddressOutside { addr })
+ }
+ 
+ /// Sign-extend a u32 to u64.
+diff --git a/crates/mvm/src/micro.rs b/crates/mvm/src/micro.rs
+index 9a11beaa..20feef03 100644
+--- a/crates/mvm/src/micro.rs
++++ b/crates/mvm/src/micro.rs
+@@ -292,7 +292,8 @@ impl<'a> Cpu<'a> {
+                 self.write(rd, v);
+             }
+             VInst::Load { kind, rd, rs1, imm } => {
+-                let addr = self.read(rs1).wrapping_add(imm as u64) as u32;
++                let effective = self.read(rs1).wrapping_add(imm as u64);
++                let addr = u32::try_from(effective).map_err(|_| Fault::DataAddressOutside { addr: effective })?;
+                 let (width, signed, _w) = match kind {
+                     ldk::LB => (1u32, true, 1),
+                     ldk::LH => (2, true, 2),
+@@ -333,7 +334,8 @@ impl<'a> Cpu<'a> {
+                 rs2,
+                 imm,
+             } => {
+-                let addr = self.read(rs1).wrapping_add(imm as u64) as u32;
++                let effective = self.read(rs1).wrapping_add(imm as u64);
++                let addr = u32::try_from(effective).map_err(|_| Fault::DataAddressOutside { addr: effective })?;
+                 let w = 1u32 << width;
+                 if addr % w != 0 {
+                     return Err(Fault::StoreMisaligned {
+diff --git a/crates/mvm/tests/address32.rs b/crates/mvm/tests/address32.rs
+new file mode 100644
+index 00000000..95722988
+--- /dev/null
++++ b/crates/mvm/tests/address32.rs
+@@ -0,0 +1,96 @@
++//! Boundary programs under the unchanged below2^32 byte-address ABI.
++use mvm::{
++    abi::Fault,
++    elf::{
++        load,
++        testutil::{build_test_elf, enc as e},
++        PF_R, PF_W, PF_X,
++    },
++    interp, micro, virt,
++};
++fn program(body: &[u32], data: Option<(u32, Vec<u8>)>) -> mvm::elf::Program {
++    let mut words = body.to_vec();
++    words.extend([
++        e::i_type(0, 0, 0, 10, e::OP_IMM),
++        e::i_type(93, 0, 0, 17, e::OP_IMM),
++        e::ECALL,
++    ]);
++    let mut segs = vec![(
++        0x1000,
++        PF_R | PF_X,
++        words.into_iter().flat_map(u32::to_le_bytes).collect(),
++    )];
++    if let Some((base, bits)) = data {
++        segs.push((base, PF_R | PF_W, bits));
++    }
++    load(&build_test_elf(0x1000, &segs)).unwrap()
++}
++#[test]
++fn outside32_data_addresses_fault_in_both_native_engines() {
++    for op in [
++        e::i_type(0, 5, 3, 10, e::LOAD),
++        e::s_type(0, 0, 5, 3, e::STORE),
++    ] {
++        let p = program(
++            &[
++                e::i_type(1, 0, 0, 5, e::OP_IMM),
++                e::i_type(32, 5, 1, 5, e::OP_IMM),
++                op,
++            ],
++            None,
++        );
++        let expected = Fault::DataAddressOutside { addr: 1u64 << 32 };
++        assert_eq!(interp::run(&p, [0; 32], 32), Err(expected));
++        assert_eq!(
++            micro::run_micro(&p, &virt::expand(&p).unwrap(), [0; 32], 64).unwrap_err(),
++            expected
++        );
++    }
++}
++#[test]
++fn top_word_and_last_byte_remain_usable() {
++    let p = program(
++        &[
++            e::i_type(-1, 0, 0, 5, e::OP_IMM),
++            e::i_type(32, 5, 5, 5, e::OP_IMM),
++            e::i_type(-7, 5, 3, 6, e::LOAD),
++            e::i_type(0, 5, 4, 6, e::LOAD),
++            e::s_type(0, 6, 5, 0, e::STORE),
++        ],
++        Some((0xfffffff8, vec![0x81; 8])),
++    );
++    assert!(matches!(
++        interp::run(&p, [0; 32], 32).unwrap(),
++        interp::RunEnd::Halted { .. }
++    ));
++    assert!(matches!(
++        micro::run_micro(&p, &virt::expand(&p).unwrap(), [0; 32], 64).unwrap(),
++        micro::MicroEnd::Halted { .. }
++    ));
++}
++#[test]
++fn executable_range_ending_at_two32_does_not_wrap() {
++    let p = mvm::elf::Program {
++        entry: 0xfffffff8,
++        sha256: [0; 32],
++        ximgs: vec![],
++        xsegs: vec![(0xfffffff8, 8)],
++        dsegs: vec![],
++    };
++    assert!(p.in_xseg(0xfffffff8));
++    assert!(p.in_xseg(0xffffffff));
++    assert!(!p.in_xseg(0));
++}
++
++#[test]
++fn instruction_fetch_below_a_segment_cannot_wrap_into_it() {
++    let p = mvm::elf::Program {
++        entry: 4,
++        sha256: [0; 32],
++        ximgs: vec![(4, vec![0x73, 0, 0, 0])],
++        xsegs: vec![(4, 4)],
++        dsegs: vec![],
++    };
++    assert_eq!(p.instruction_word(0), None);
++    assert_eq!(p.instruction_word(4), Some(0x73));
++}
+diff --git a/crates/mvm/tests/expansion.rs b/crates/mvm/tests/expansion.rs
+index 38288e34..451e5409 100644
+--- a/crates/mvm/tests/expansion.rs
++++ b/crates/mvm/tests/expansion.rs
+@@ -487,7 +487,9 @@ impl<'a> RefVm<'a> {
+                 }
+             }
+             0x03 => {
+-                let addr = self.rd(rs1).wrapping_add(iimm as u64) as u32;
++                let effective = self.rd(rs1).wrapping_add(iimm as u64);
++                if effective >= 0x1_0000_0000 { return Err(Fault::DataAddressOutside { addr: effective }); }
++                let addr = effective as u32;
+                 let (width, signed) = match f3 {
+                     0 => (1u32, true),
+                     1 => (2, true),
+@@ -521,7 +523,9 @@ impl<'a> RefVm<'a> {
+                 self.wr(rd, v);
+             }
+             0x23 => {
+-                let addr = self.rd(rs1).wrapping_add(simm as u64) as u32;
++                let effective = self.rd(rs1).wrapping_add(simm as u64);
++                if effective >= 0x1_0000_0000 { return Err(Fault::DataAddressOutside { addr: effective }); }
++                let addr = effective as u32;
+                 let width = 1u32 << f3;
+                 if addr % width != 0 {
+                     return Err(Fault::StoreMisaligned {
+@@ -1937,8 +1941,9 @@ fn gate_large_program_expansion() {
+ fn gate_edge_top_of_memory_store() {
+     // SD/LD at 0xffff_fff8 (the last aligned word below 2^32).
+     let mut a = asm::Asm::new(0x1000);
+-    a.lui(T0, 0xfffff); // 0xffff_f000
+-    a.addi(T0, T0, -8); // 0xffff_fff8
++    a.addi(T0, ZERO, -8);
++    a.slli(T0, T0, 32);
++    a.srli(T0, T0, 32); // zero-extended0xffff_fff8, within the ABI
+     a.li(T1, 0x77);
+     a.sd(T1, T0, 0);
+     a.ld(T2, T0, 0);
+@@ -1951,8 +1956,8 @@ fn gate_edge_top_of_memory_store() {
+         input: [0x0a; 32],
+     };
+     let (i, v) = cross_check(&w, 10_000);
+-    assert_eq!(i, 12);
+-    assert_eq!(v, 12);
++    assert_eq!(i, 13);
++    assert_eq!(v, 13);
+ }
+ 
+ #[test]
+diff --git a/crates/mvm/tests/fuzz.rs b/crates/mvm/tests/fuzz.rs
+index 77f51c9f..734e261c 100644
+--- a/crates/mvm/tests/fuzz.rs
++++ b/crates/mvm/tests/fuzz.rs
+@@ -164,6 +164,7 @@ fn fuzz_loader_never_panics() {
+                         Fault::FetchMisaligned { .. }
+                         | Fault::FetchOutsideImem { .. }
+                         | Fault::DecodeInvalid { .. }
++                        | Fault::DataAddressOutside { .. }
+                         | Fault::LoadMisaligned { .. }
+                         | Fault::StoreMisaligned { .. }
+                         | Fault::StoreToImem { .. }
+diff --git a/crates/mvm/tests/refvm.rs b/crates/mvm/tests/refvm.rs
+index ea6c8e6a..c4d2634a 100644
+--- a/crates/mvm/tests/refvm.rs
++++ b/crates/mvm/tests/refvm.rs
+@@ -141,7 +141,7 @@ impl RefVM {
+                 return Ok(());
+             }
+             (0x03, k, _) if k <= 6 => {
+-                let addr = self.addr(v1, imm_i(w));
++                let addr = self.addr(v1, imm_i(w))?;
+                 let v = match k {
+                     0 => sx(self.load(addr, 1)?, 8),
+                     1 => sx(self.load(addr, 2)?, 16),
+@@ -154,7 +154,7 @@ impl RefVM {
+                 w64!(v);
+             }
+             (0x23, k, _) if k <= 3 => {
+-                let addr = self.addr(v1, imm_s(w));
++                let addr = self.addr(v1, imm_s(w))?;
+                 self.store(addr, 1u32 << k, v2)?;
+             }
+             (0x13, 0, _) => w64!(v1.wrapping_add(imm_i(w) as u64)),
+@@ -264,8 +264,10 @@ impl RefVM {
+         Ok(())
+     }
+ 
+-    fn addr(&self, base: u64, imm: i64) -> u32 {
+-        base.wrapping_add(imm as u64) as u32
++    fn addr(&self, base: u64, imm: i64) -> Result<u32, Fault> {
++        let sum = base.wrapping_add(imm as u64);
++        if sum >= 0x1_0000_0000 { return Err(Fault::DataAddressOutside { addr: sum }); }
++        Ok(sum as u32)
+     }
+ 
+     fn fetch_word(&self) -> Result<u32, Fault> {
+diff --git a/guests/tools/normalize/src/interp.rs b/guests/tools/normalize/src/interp.rs
+index c37a2e2f..6a3a341b 100644
+--- a/guests/tools/normalize/src/interp.rs
++++ b/guests/tools/normalize/src/interp.rs
+@@ -150,8 +150,9 @@ impl Machine {
+     }
+ 
+     fn load(&self, addr: u64, n: u64, signed: bool, cycle: u64) -> Result<u64, Fault> {
+-        // effective address is taken modulo 2^32 (the machine's address space)
+-        let addr = addr & 0xffff_ffff;
++        if addr >= 1 << 32 {
++            return Err(self.fault(cycle, format!("data address {addr:#x} outside the 32-bit ABI")));
++        }
+         if addr % n != 0 {
+             return Err(self.fault(cycle, format!("misaligned {n}-byte load at {addr:#x}")));
+         }
+@@ -163,7 +164,9 @@ impl Machine {
+     }
+ 
+     fn store(&mut self, addr: u64, n: u64, v: u64, cycle: u64) -> Result<(), Fault> {
+-        let addr = addr & 0xffff_ffff;
++        if addr >= 1 << 32 {
++            return Err(self.fault(cycle, format!("data address {addr:#x} outside the 32-bit ABI")));
++        }
+         if addr % n != 0 {
+             return Err(self.fault(cycle, format!("misaligned {n}-byte store at {addr:#x}")));
+         }
