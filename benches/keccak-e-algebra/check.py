@@ -107,6 +107,16 @@ def main():
     image,entry,segs=elf(program)
     vector=json.loads((ROOT/'docs/sources/reference-vectors/fips.json').read_text())['keccak_f1600_zero']
     assert b''.join(v.to_bytes(8,'little') for v in reference([0]*25)).hex()==vector['output_hex']
+    # Calibrate the output ruler against an altered first-round iota bit. The
+    # delivered code gets only the seed, and the checker computes the verdict.
+    bad_source=out/'canary.rs'
+    good_text=src.read_text()
+    bad_text=good_text.replace('xori x26, x26, 1','xori x26, x26, 0',1)
+    assert bad_text!=good_text, 'canary mutation did not apply'
+    bad_source.write_text(bad_text)
+    canary_commands=build(bad_source,out/'canary.elf')
+    canary_native=run([ROOT/'target/release/rvrun',out/'canary.elf',bytes(32).hex(),'--cycles','20000'])
+    assert canary_native['exit']==0 and canary_native['stdout'].strip()!=vector['output_hex']
     qver=run([engine_path(),'--version'],engine_env()) if args.qemu else None
     rows=[]
     for i,seed in enumerate(seeds()):
@@ -131,6 +141,8 @@ def main():
                  affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
                  memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),
                  commands=commands,qemu_version=qver,rows=rows,retired=counts[0],
+                 canary=dict(mutation='first-round iota low bit flipped',rejected_by_output_comparison=True,
+                             commands=canary_commands,native=canary_native),
                  strict4096fit=counts[0]<=4096,source_rebuild_identity=True)
     if args.proof:receipt['proof_controls']=proof_controls(program,seeds()[-1],counts[0],out)
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
