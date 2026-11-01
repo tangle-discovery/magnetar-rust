@@ -171,3 +171,89 @@ fn shout_e_sparse_codec_lossless_and_canonical() {
     assert!(shout_stage_from_bytes(&trailing).is_err());
     println!("SHOUT_SPARSE_LOSSLESS_CANONICAL_PASS bytes={} dictionary={nd}", bytes.len());
 }
+
+fn compare_materialized(spec: &ShoutSpec) {
+    let (sparse, _) = sc_prove(&spec.sc, None, &mut Transcript::new("shout-e-driver-diff"));
+    // Independent dense oracle also removes implicit sparse drivers from
+    // the real factors; it visits every pair, including mixed-zero pairs.
+    // Full-cube replication inflates apparent degrees, adding only zero
+    // high coefficients. Compare coefficients with exact zero padding.
+    // Replay the sparse challenges with the independent dense SumcheckBuilder.
+    let mut transcript = Transcript::new("shout-e-driver-diff");
+    let tables = spec.sc.products.iter().map(|p| p.iter()
+        .map(|f| materialize256(&f.cf, spec.sc.num_vars)).collect()).collect();
+    let mut builder = msumcheck::SumcheckBuilder::try_new256(tables).unwrap().with_threads(1);
+    for (round, got) in sparse.rounds.iter().enumerate() {
+        let mut want = builder.round_polynomial();
+        want.resize(got.len().max(want.len()), F256::ZERO);
+        let mut padded = got.clone(); padded.resize(want.len(), F256::ZERO);
+        assert_eq!(padded, want, "round {round}");
+        msumcheck::absorb_round(&mut TsBridge(&mut transcript), dom::SHOUT,
+            sparse.rounds.len(), round, got.len() - 1, got);
+        builder.bind(transcript.challenge_field256(dom::SHOUT));
+    }
+    assert_eq!(sparse.finals, builder.finish().into_iter().flatten().collect::<Vec<_>>());
+}
+
+#[test]
+fn shout_e_exact_sparse_drivers_match_dense_all_messages() {
+    let (st, sup, rom, claims) = case();
+    let fetch = vec![1u8; 1 << (st.lt + st.lw)];
+    let pc = fetch.clone();
+    let mut ts = Transcript::new("shout-e-driver-inputs");
+    let alpha0 = shout_nonzero(&mut ts);
+    let alpha = shout_point(st.la, &mut ts);
+    let gamma = shout_point(1 << st.lw, &mut ts);
+    let rho = shout_point(st.lt, &mut ts);
+    // The drivers must be exact even for invalid witnesses; they cannot
+    // assume exactly one entry per cycle while helping prove that property.
+    for support in [sup, vec![], (0..32).collect(), vec![0, 1, 5, 12, 17, 27]] {
+        compare_materialized(&lookup_spec(&st, 2, st.lw, 6, 5, alpha0,
+            &alpha, &gamma, rho.clone(), Some((&fetch, &pc, &support, &rom))));
+        compare_materialized(&virtual_lookup_spec(&st, 2, &claims, alpha0,
+            &alpha, &gamma[..3], rho.clone(), Some((&support, &rom))));
+    }
+    println!("SHOUT_EXACT_SPARSE_DRIVERS_DENSE_MESSAGES_PASS");
+}
+
+#[test]
+#[ignore = "isolated 2^16 Shout lookup construction profile"]
+fn shout_e_sparse_driver_profile() {
+    let st = ShoutStage::new(16, 8, 128);
+    let t = 1usize << st.lt;
+    let rom: Vec<u8> = (0..1usize << (st.la + st.lw))
+        .map(|i| (((i * 17) ^ (i >> 3) ^ (i >> 9)) & 1) as u8).collect();
+    let mut fetch = vec![0u8; t << st.lw];
+    let mut pc = vec![0u8; t << 3];
+    let mut support = Vec::with_capacity(t);
+    for u in 0..t {
+        let m = ((u * 31) ^ (u >> 4)) & 255;
+        support.push((u + (m << st.lt)) as u64);
+        for b in 0..8 { pc[u + (b << st.lt)] = ((m >> b) & 1) as u8; }
+        for b in 0..128 { fetch[u + (b << st.lt)] = rom[m + (b << st.la)]; }
+    }
+    support.sort_unstable();
+    let mut input = Transcript::new("shout-e-profile-inputs-v1");
+    let alpha0 = shout_nonzero(&mut input);
+    let alpha = shout_point(st.la, &mut input);
+    let gamma = shout_point(1 << st.lw, &mut input);
+    let rho = shout_point(st.lt, &mut input);
+    let mut prior = None;
+    for hinted in [false, true] {
+        let mut spec = lookup_spec(&st, 3, st.lw, 6, 5, alpha0, &alpha, &gamma,
+            rho.clone(), Some((&fetch, &pc, &support, &rom)));
+        if !hinted { spec.sc.drivers.clear(); }
+        let start = std::time::Instant::now();
+        let (proof, claims) = sc_prove(&spec.sc, None,
+            &mut Transcript::new("shout-e-profile-proof-v1"));
+        let elapsed = start.elapsed().as_secs_f64();
+        let bytes = sc_to_bytes(&proof);
+        let terminal = spec.verify(&proof, &mut Transcript::new("shout-e-profile-proof-v1")).unwrap();
+        assert_eq!(terminal, claims);
+        if let Some(control) = prior.as_ref() { assert_eq!(control, &bytes); }
+        else { prior = Some(bytes.clone()); }
+        println!("SHOUT_LOOKUP_PROFILE hinted={hinted} rows={t} address_bits=8 width=128 threads={} wall_s={elapsed:.6} logical_B={} sha256={:02x?}",
+            msumcheck::engine_threads(), bytes.len(), mhash::sha256(&bytes));
+    }
+    println!("SHOUT_LOOKUP_PROFILE_BYTE_IDENTICAL_PASS");
+}
