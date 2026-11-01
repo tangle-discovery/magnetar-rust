@@ -1,0 +1,145 @@
+{
+  "kind": "inherited evidence only; three terminal-v4 evaluation arguments, not current joint codec",
+  "source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "terminal_ledger_path": "artifacts/prover-rate/d/profile/repaired-442edfa/terminal-ledger.json",
+  "receipt_path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/receipt.json",
+  "native_files_available_here": false,
+  "before_bytes": 1111412,
+  "after_bytes": 1111412,
+  "files": {
+    "proof.bin": {
+      "bytes": 1111412,
+      "sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114"
+    },
+    "public.json": {
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6"
+    }
+  },
+  "outer": {
+    "total_bytes": 1111412,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "request",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 11788
+      },
+      {
+        "name": "registers",
+        "offset": 11820,
+        "bytes": 96564
+      },
+      {
+        "name": "RAM",
+        "offset": 108388,
+        "bytes": 118208
+      },
+      {
+        "name": "tape",
+        "offset": 226600,
+        "bytes": 40316
+      },
+      {
+        "name": "scan",
+        "offset": 266920,
+        "bytes": 43824
+      },
+      {
+        "name": "state",
+        "offset": 310748,
+        "bytes": 4344
+      },
+      {
+        "name": "shift",
+        "offset": 315096,
+        "bytes": 7940
+      },
+      {
+        "name": "store",
+        "offset": 323040,
+        "bytes": 8528
+      },
+      {
+        "name": "Shout",
+        "offset": 331572,
+        "bytes": 7604
+      },
+      {
+        "name": "Mosaic",
+        "offset": 339180,
+        "bytes": 772232
+      }
+    ],
+    "proof_sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114"
+  },
+  "openings": [
+    {
+      "name": "G",
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "roots": 64,
+      "codeword_rows": 305152,
+      "paths": 271776,
+      "rounds": 1920,
+      "terminal_bottom": 131072,
+      "terminal_w": 32,
+      "total": 710016
+    },
+    {
+      "name": "ROM",
+      "dims": [
+        [
+          0,
+          7
+        ]
+      ],
+      "roots": 0,
+      "codeword_rows": 16384,
+      "paths": 768,
+      "rounds": 0,
+      "terminal_bottom": 32,
+      "terminal_w": 32,
+      "total": 17216
+    },
+    {
+      "name": "RAM0",
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "roots": 0,
+      "codeword_rows": 8192,
+      "paths": 768,
+      "rounds": 0,
+      "terminal_bottom": 32,
+      "terminal_w": 32,
+      "total": 9024
+    }
+  ],
+  "mosaic_other_reductions_and_metadata": 35976,
+  "assumptions": "inherited required gaps retained; established bits0; no codec result or speed comparison at2^20"
+}
