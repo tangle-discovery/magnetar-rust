@@ -1,0 +1,21 @@
+{
+  "kind": "process",
+  "at": "2026-11-01T12:42:01.834323+00:00",
+  "checked_source_artifact_commit": "83bac0e3e9f2fe2323bd5e02e6306493e1073b9b",
+  "exact_payload_commit": "52c392db18ab96e81293ee64a74e2672a6285fd2",
+  "worker_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "knowledge_record_arguments_file": "artifacts/proof-size-d/ledger/current-442/knowledge-proposal.json",
+  "payload_sha256": "9d2799867ceb85b55aa98592588c41504a94edab0dd8d96f50bfc145b7272413",
+  "file_blocks": 106,
+  "canonical_page": "pages/magnetar-rust-sandbox/work/proof-size-d-ledger.md",
+  "call_result": "tool call error: tool call failed for agent-runtime-coordination/knowledge_record; timed out awaiting tools/call after300s",
+  "actual_server_completion": "UNKNOWN; transport timeout may leave request queued",
+  "canonical_CAS_digest": "sha256:fe953610ef2e3f8be3c0d0381f22d5332493e291bc94fa9c8a32625d27b18090",
+  "last_confirmed_read": "knowledge_read#7 succeeded in own journal; initial-state page and CAS digest confirmed",
+  "pending_read_receipt": "knowledge_read#8",
+  "next_eligible_route": "Wait for read#8. If final result page and all file references exist, submit it. If initial page remains, establish whether timed-out write is still active before any repeat. Root alone can inspect foreign writer. Preserve this exact payload and canonical profile on resume.",
+  "established_bits": 0,
+  "target_bits": 120,
+  "open_dispute": "c309bb08b9af",
+  "protocol_edits": false
+}
