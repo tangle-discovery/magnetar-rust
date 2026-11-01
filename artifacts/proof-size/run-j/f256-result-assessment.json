@@ -1,0 +1,145 @@
+{
+  "worker": "magnetar-rust-sandbox-20261031j:s1:s4",
+  "sandbox": "sandbox-99ed376214a6",
+  "outRef": "sha256:a0371e0a9e432bc46b1659f1f2b99f28cedab8fd57dc2551a97730809fe29ef9",
+  "runtime": {
+    "status": "done",
+    "valid": true,
+    "score": 1,
+    "model": "gpt-6.1-sol",
+    "backend": "tangle-sandbox"
+  },
+  "worker_result": {
+    "outcome": "CHECKED_F256_PART_HANDOFF; whole-system acceptance UNESTABLISHED",
+    "handoff_page": "pages/magnetar-rust-sandbox/artifacts/proof-size/f256-current-j/handoff.md",
+    "updated_handoff_page": "pages/magnetar-rust-sandbox/artifacts/proof-size/f256-current-j/handoff-current.md (compact update awaiting result)",
+    "state_page": "pages/magnetar-rust-sandbox/work/proof-size/f256-current-j.md",
+    "actor": "magnetar-rust-sandbox-20261031j:s1:s4",
+    "sandbox": "sandbox-99ed376214a6",
+    "hostname": "b1f9e4812ce6",
+    "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-99ed376214a6",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261031j/sandbox-99ed376214a6",
+    "head": "8b49e37",
+    "first_state_checkin": "2026-10-31 23:51 UTC, acknowledged within fifteen minutes",
+    "root_base": "464ca04",
+    "isolated_rebase": [
+      [
+        "c520cbb",
+        "99234bf",
+        "coupled register/RAM/scan"
+      ],
+      [
+        "0c2ad8e",
+        "67edaea",
+        "final-state and shift/store"
+      ],
+      [
+        "49e9505",
+        "62d53a9",
+        "isolated C3 activation for root"
+      ],
+      [
+        "ac105ac",
+        "42e5afc",
+        "Twist geometry guards"
+      ],
+      [
+        "02cbbd6",
+        "02eb8e9",
+        "store degree8/nine coefficients"
+      ]
+    ],
+    "further_commits": {
+      "transcript_and_degree_controls": "25f49c1",
+      "ledger_native_evidence": "61b1987",
+      "portable_exact_archive": "ab271dd",
+      "independent_lead_scale_account": "1f55048",
+      "delivery_diagnosis": "b46ce83",
+      "receipt_acknowledgement": "8b49e37"
+    },
+    "controls": {
+      "release_offline_locked": "PASS",
+      "mprove_distinct_tests": 81,
+      "shared_tests": "115 pass; one pre-existing ignored",
+      "selfcheck": "14 pass,zero fail,zero skip",
+      "strict_budget": "PASS,including serialized request plus matching flag mutation rejection",
+      "native_high_half_controls": "319 reject",
+      "transcript": "Independent full-field replay of all Twist draws in register/RAM/scan; terminal high half binds next-stage challenge",
+      "codec": "v2 checks PASS; store nine coefficients accepted,ten rejected",
+      "degree_ledger": "52 instances,35 challenge-source sites including wrappers; over-degree store canary rejects"
+    },
+    "measurement": {
+      "before_source": "464ca04",
+      "before_bytes": 462820,
+      "after_source": "02eb8e9",
+      "after_bytes": 462844,
+      "delta": 24,
+      "cause": "six four-byte v2 markers",
+      "input": "bytes00..1f",
+      "guest": "fibonacci",
+      "requested": 4096,
+      "actual_rows": 128,
+      "retired": 108
+    },
+    "ledger": {
+      "per_path_degree_sums": {
+        "registers": "180+69n",
+        "ram": "702+64n",
+        "scan": "14+28n",
+        "state": "n",
+        "shift": "42+4n",
+        "store": "24+8n"
+      },
+      "sumcheck_only": "(962+174n)/2^256 conditional on sound terminal discharge",
+      "field": "Ordinary repaired draws fullF256; Delta r restricted away from roots, r-prime/C and equality weights derived and correlated"
+    },
+    "lead_scale_event_consumed": {
+      "evidence_commit": "3d52ff3",
+      "source_claimed": "9a12003",
+      "independently_decoded_bytes": 905316,
+      "sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+      "actual_rows": 1048576,
+      "retired": 732652,
+      "sumcheck_instances": 52,
+      "charged_sumcheck_degrees": 4442,
+      "scope": "Existing evidence fetched and decoded; no duplicate prove/native verification. Detached source object unavailable here, so source attribution remains to lead receipt."
+    },
+    "knowledge": {
+      "source_report_pages": "15 acknowledged written",
+      "independent_lead_account": "acknowledged written",
+      "evidence_pages": "All14 confirmed written by delivered knowledge_record#1; never retried",
+      "archive_body": "Original batch timeout300s; one report_blocked recovery HTTP502. No retry. Exact85 files and archive preserved in Git.",
+      "compact_state_update": "Separate small batch in flight; compare-and-swap uses last confirmed state digest, no archive retransmission",
+      "pending_reads": "knowledge_read#2 handoff and#3 state; not retried"
+    },
+    "remaining": [
+      "Tape outer weighting points and D4 remainF128 in declared root gap.",
+      "Shout45a8a1b/416b854 remain separately owned and excluded from this branch's current-source controls.",
+      "Common-commitment and virtual-consumer discharge,Boolean/exact-one,ROM/initial-memory,batching/ring-switching/PCS,counter-range and exact noninteractive theorem remain obligations.",
+      "Target120/manifest0 preserved. Canonical source pages untouched. Root alone integrates C3."
+    ]
+  },
+  "lead_assessment": {
+    "source": "Production module blobs are identical across coherent rebases. Six of seven patch IDs match; isolated C3 activation has identical edited lines with root strict-budget context differences, separately diagnosed in rebase-review.json.",
+    "execution": "Original composed-source84 tests+14selfchecks and honest14negative controls passed. Lead additionally ran transcript replay and three updated router tests on composed production source, all pass. Worker319 high-half rejections and local degree ledger reviewed with bounded scope.",
+    "accepted_scope": "checked six-path implementation/accounting repair; whole-system theorem UNESTABLISHED"
+  },
+  "remaining": {
+    "Tape": "F128 weighting and D4; separately assigned new role",
+    "Shout": "generic noninteractive terminal-order premise; separately assigned isolated framing repair",
+    "whole_system": "consumer/commitment/Boolean/ROM/PCS/batching/noninteractive/counter assumptions remain"
+  },
+  "active_roles": {
+    "s1:s6": "evidence and bounded publication audit",
+    "s1:s7": "isolated Shout terminal framing",
+    "s1:s8": "isolated Tape field repair"
+  },
+  "new_box_ids": "UNKNOWN pending actual check-ins, requested knowledge_read17/18/19",
+  "measured_proof": {
+    "source": "9a12003a149c16b07badc60b36f7f4911c13152e",
+    "bytes": 905316
+  },
+  "new_repair_deltas": "UNKNOWN until measured",
+  "target_bits": 120,
+  "manifest_security_bits": 0
+}
