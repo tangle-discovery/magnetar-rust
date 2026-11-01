@@ -6,6 +6,7 @@ still requires rebuilding the frozen source and running the genuine ladder.
 """
 import base64
 import hashlib
+import gzip
 import json
 import math
 from pathlib import Path
@@ -85,6 +86,22 @@ def audit(data):
 def main():
     data=read_json(sys.argv[1])
     result=audit(data)
+    if '--proof-dir' in sys.argv:
+        directory=Path(sys.argv[sys.argv.index('--proof-dir')+1])
+        for row in data['rows']:
+            e=row['exponent']
+            if e == 12:
+                names=[f'e{e}-proof.bin.b64.md']
+            elif e == 20:
+                names=[f'e{e}-proof.bin.gz.part{i}.b64.md' for i in range(2)]
+            else:
+                names=[f'e{e}-proof.bin.gz.b64.md']
+            encoded=''.join((directory/name).read_text().split('```base64\n',1)[1].rsplit('\n```',1)[0].strip() for name in names)
+            blob=base64.b64decode(encoded,validate=True)
+            if e != 12: blob=gzip.decompress(blob)
+            assert len(blob) == row['proof_bytes']
+            assert hashlib.sha256(blob).hexdigest() == row['proof_sha256']
+        print('RECORDED_PROOF_BYTES_MATCH 5')
     if '--calibrate' in sys.argv:
         for mutation in ['missing-rung','nonfinite','padded','stale','failed-control']:
             bad=json.loads(json.dumps(data))
