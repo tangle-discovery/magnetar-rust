@@ -1,0 +1,300 @@
+{
+  "tree": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"tree\":{\"root\":\"magnetar-rust-sandbox-20261101a:s6\",\"inFlight\":3,\"nodes\":[{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s0\",\"parent\":\"magnetar-rust-sandbox-20261101a:s6\",\"label\":\"Keccak new measured RV64I route\",\"status\":\"running\",\"runtime\":\"driver\"},{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s1\",\"parent\":\"magnetar-rust-sandbox-20261101a:s6\",\"label\":\"SHA256 Merkle real shared-work route\",\"status\":\"running\",\"runtime\":\"tangle-sandbox\"},{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"parent\":\"magnetar-rust-sandbox-20261101a:s6\",\"label\":\"True-trace growth evidence recovery\",\"status\":\"running\",\"runtime\":\"driver\"}]}}"
+        }
+      ],
+      "structuredContent": {
+        "tree": {
+          "root": "magnetar-rust-sandbox-20261101a:s6",
+          "inFlight": 3,
+          "nodes": [
+            {
+              "id": "magnetar-rust-sandbox-20261101a:s6:s0",
+              "parent": "magnetar-rust-sandbox-20261101a:s6",
+              "label": "Keccak new measured RV64I route",
+              "status": "running",
+              "runtime": "driver"
+            },
+            {
+              "id": "magnetar-rust-sandbox-20261101a:s6:s1",
+              "parent": "magnetar-rust-sandbox-20261101a:s6",
+              "label": "SHA256 Merkle real shared-work route",
+              "status": "running",
+              "runtime": "tangle-sandbox"
+            },
+            {
+              "id": "magnetar-rust-sandbox-20261101a:s6:s2",
+              "parent": "magnetar-rust-sandbox-20261101a:s6",
+              "label": "True-trace growth evidence recovery",
+              "status": "running",
+              "runtime": "driver"
+            }
+          ]
+        }
+      },
+      "isError": false
+    }
+  },
+  "workers": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s0\",\"status\":\"running\",\"assignmentId\":\"key:verify-recovery-a-keccak-route\",\"identity\":{\"profileDigest\":\"sha256:b32498584da2dbe96383372ba01aada4da5f20323b0376df756854cc8d3a1ba5\",\"taskDigest\":\"sha256:dbe194b7e9bd0a522a76ad6bed8495cd70fabe67e3b24b216b16d3b403f08685\"},\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"events\":{\"status\":\"unavailable\",\"reason\":\"not-captured\"},\"outRef\":null,\"output\":null,\"progress\":{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s0\",\"status\":\"running\",\"live\":true,\"steerable\":true,\"startedAt\":1793502950224,\"lastActivityAt\":1793503109338,\"idleMs\":46682,\"stalled\":false,\"stallAfterMs\":180000,\"turns\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[{\"at\":1793503047832,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793503069343,\"kind\":\"turn\",\"label\":\"model output\"},{\"at\":1793503070022,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793503070924,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793503070925,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793503079463,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793503102291,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793503102292,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793503102292,\"kind\":\"tool\",\"label\":\"bash\"},{\"at\":1793503102295,\"kind\":\"tool\",\"label\":\"bash\",\"status\":\"ok\"},{\"at\":1793503102297,\"kind\":\"tool\",\"label\":\"mcp__agent-runtime-coordination__knowledge_record\"},{\"at\":1793503109338,\"kind\":\"tool\",\"label\":\"mcp__agent-runtime-coordination__knowledge_record\",\"status\":\"ok\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "id": "magnetar-rust-sandbox-20261101a:s6:s0",
+          "status": "running",
+          "assignmentId": "key:verify-recovery-a-keccak-route",
+          "identity": {
+            "profileDigest": "sha256:b32498584da2dbe96383372ba01aada4da5f20323b0376df756854cc8d3a1ba5",
+            "taskDigest": "sha256:dbe194b7e9bd0a522a76ad6bed8495cd70fabe67e3b24b216b16d3b403f08685"
+          },
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101a:s6:s0",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793502950224,
+            "lastActivityAt": 1793503109338,
+            "idleMs": 46682,
+            "stalled": false,
+            "stallAfterMs": 180000,
+            "turns": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": [
+              {
+                "at": 1793503047832,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793503069343,
+                "kind": "turn",
+                "label": "model output"
+              },
+              {
+                "at": 1793503070022,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793503070924,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793503070925,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793503079463,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793503102291,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793503102292,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793503102292,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793503102295,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793503102297,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record"
+              },
+              {
+                "at": 1793503109338,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record",
+                "status": "ok"
+              }
+            ]
+          }
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s1\",\"status\":\"running\",\"assignmentId\":\"key:verify-recovery-a-merkle-route\",\"identity\":{\"profileDigest\":\"sha256:af2b3eb4543fa8751bf3955396a369d171aa7cd1bcaeeb4898c8e08a221e01e9\",\"taskDigest\":\"sha256:92cc400e7ff193e998e32596cd1146cb50582455b95eb062974c4e5feb13deee\"},\"materialization\":{\"status\":\"unknown\",\"authoredProfileDigest\":\"sha256:af2b3eb4543fa8751bf3955396a369d171aa7cd1bcaeeb4898c8e08a221e01e9\",\"runtime\":\"tangle-sandbox\",\"reason\":\"executor-failed-before-receipt\"},\"executionBindings\":[{\"status\":\"unknown\",\"attemptId\":\"magnetar-rust-sandbox-20261101a:s6:s1:attempt:2503d925-f220-413a-b16f-371067483e5c\",\"materializationReceiptDigest\":\"sha256:4f079d431f19e336e949aba4a7a596c8004e7bbcea7c71ce295b1d0d655bb291\",\"reason\":\"executor-failed-before-receipt\",\"execution\":{\"kind\":\"environment\",\"id\":\"magnetar-rust-sandbox-20261101a:s6:s1:input:1\"}}],\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"events\":{\"status\":\"unavailable\",\"reason\":\"not-captured\"},\"outRef\":null,\"output\":null,\"progress\":{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s1\",\"status\":\"running\",\"live\":true,\"steerable\":true,\"startedAt\":1793502980828,\"lastActivityAt\":1793502990400,\"idleMs\":165985,\"stalled\":false,\"stallAfterMs\":180000,\"turns\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[]},\"settlementPending\":{\"kind\":\"down\"},\"hint\":\"this worker has finished (down); its settlement is queued for your next wake — end your turn to receive it, observing again will not change this\"}"
+          }
+        ],
+        "structuredContent": {
+          "id": "magnetar-rust-sandbox-20261101a:s6:s1",
+          "status": "running",
+          "assignmentId": "key:verify-recovery-a-merkle-route",
+          "identity": {
+            "profileDigest": "sha256:af2b3eb4543fa8751bf3955396a369d171aa7cd1bcaeeb4898c8e08a221e01e9",
+            "taskDigest": "sha256:92cc400e7ff193e998e32596cd1146cb50582455b95eb062974c4e5feb13deee"
+          },
+          "materialization": {
+            "status": "unknown",
+            "authoredProfileDigest": "sha256:af2b3eb4543fa8751bf3955396a369d171aa7cd1bcaeeb4898c8e08a221e01e9",
+            "runtime": "tangle-sandbox",
+            "reason": "executor-failed-before-receipt"
+          },
+          "executionBindings": [
+            {
+              "status": "unknown",
+              "attemptId": "magnetar-rust-sandbox-20261101a:s6:s1:attempt:2503d925-f220-413a-b16f-371067483e5c",
+              "materializationReceiptDigest": "sha256:4f079d431f19e336e949aba4a7a596c8004e7bbcea7c71ce295b1d0d655bb291",
+              "reason": "executor-failed-before-receipt",
+              "execution": {
+                "kind": "environment",
+                "id": "magnetar-rust-sandbox-20261101a:s6:s1:input:1"
+              }
+            }
+          ],
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101a:s6:s1",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793502980828,
+            "lastActivityAt": 1793502990400,
+            "idleMs": 165985,
+            "stalled": false,
+            "stallAfterMs": 180000,
+            "turns": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": []
+          },
+          "settlementPending": {
+            "kind": "down"
+          },
+          "hint": "this worker has finished (down); its settlement is queued for your next wake — end your turn to receive it, observing again will not change this"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"status\":\"running\",\"assignmentId\":\"key:verify-recovery-a-growth\",\"identity\":{\"profileDigest\":\"sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3\",\"taskDigest\":\"sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14\"},\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"events\":{\"status\":\"unavailable\",\"reason\":\"not-captured\"},\"outRef\":null,\"output\":null,\"progress\":{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"status\":\"running\",\"live\":true,\"steerable\":true,\"startedAt\":1793503125955,\"lastActivityAt\":1793503125955,\"idleMs\":30742,\"stalled\":false,\"stallAfterMs\":180000,\"turns\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[]}}"
+          }
+        ],
+        "structuredContent": {
+          "id": "magnetar-rust-sandbox-20261101a:s6:s2",
+          "status": "running",
+          "assignmentId": "key:verify-recovery-a-growth",
+          "identity": {
+            "profileDigest": "sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3",
+            "taskDigest": "sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14"
+          },
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101a:s6:s2",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793503125955,
+            "lastActivityAt": 1793503125955,
+            "idleMs": 30742,
+            "stalled": false,
+            "stallAfterMs": 180000,
+            "turns": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": []
+          }
+        },
+        "isError": false
+      }
+    }
+  ],
+  "interpretation": "Three admissions; Merkle pending down before materialization; two other live nodes, only Keccak has observed tool activity. Actual three-way native concurrency NOT established."
+}

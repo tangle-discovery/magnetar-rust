@@ -1,0 +1,68 @@
+[
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/guest-committed-receipt.json",
+    "source_commit": "e664b94c159ef9c061569f673c0fc976d21a15f6",
+    "source_path": "artifacts/verify-growth/guests-a/committed/receipt.json",
+    "sha256": "5a14ae505ad66f5cdad6c74f782fc6e0dfb61a74c745a75d319cc844dbeee386"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/guest-native-scenarios.json",
+    "source_commit": "e664b94c159ef9c061569f673c0fc976d21a15f6",
+    "source_path": "artifacts/verify-growth/guests-a/native-scenarios.json",
+    "sha256": "a1ae83a3cc1b330f5060aeb2ec875069aa16ef78925bc750b5da528ec3519091"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/guest-cli-budget-receipt.json",
+    "source_commit": "e664b94c159ef9c061569f673c0fc976d21a15f6",
+    "source_path": "artifacts/verify-growth/guests-a/cli-budget/receipt.json",
+    "sha256": "3361ebce95848a80830113ce6e1771a352f9b743435d1e114718b509258596bf"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/guest-evidence-manifest.json",
+    "source_commit": "e664b94c159ef9c061569f673c0fc976d21a15f6",
+    "source_path": "artifacts/verify-growth/guests-a/evidence-manifest.json",
+    "sha256": "621e61dc4652611b7db830605b1a222878fffdf8796fecdb1d13f80cd943e011"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/lead-repair-provenance.json",
+    "source_commit": "336a670ca481834af8b2912c8aafe31ce3a82c69",
+    "source_path": "artifacts/verify-growth/lead-a/repair-provenance.json",
+    "sha256": "8d39eead1c4feed7d688b25c505867645a840bd6661c34263fc81000a7d905a8"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/lead-native-before.json",
+    "source_commit": "336a670ca481834af8b2912c8aafe31ce3a82c69",
+    "source_path": "artifacts/verify-growth/lead-a/native-before-receipt.json",
+    "sha256": "c63eaaacfabdb7726f1d95fe1126c80cad677143c168b81a0a84dbb1f30cb6f2"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/lead-native-after.json",
+    "source_commit": "336a670ca481834af8b2912c8aafe31ce3a82c69",
+    "source_path": "artifacts/verify-growth/lead-a/native-receipt.json",
+    "sha256": "bfebe07314e99548c51baf495e78040cafbdd05809d3e9be7a370c34383c8020"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/growth-proofs-receipt.json",
+    "source_commit": "329b086d380b93a781236fe3f72b5fc399106ad0",
+    "source_path": "artifacts/verify-growth/growth-a/paired/proofs-receipt.json",
+    "sha256": "1af2dffdf437d3dc7a02b90e334f31af2ebdb5212cc8a38e82df09a197fb5fac"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/growth-partial-assessment.json",
+    "source_commit": "329b086d380b93a781236fe3f72b5fc399106ad0",
+    "source_path": "artifacts/verify-growth/growth-a/partial-assessment.json",
+    "sha256": "6a8a69e0e252600019be4710d8b7c2f2f7e41145628581a6cbd3c2046825ad58"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/keccak-da8358f.rs",
+    "source_commit": "da8358f50f449ea9436e8987d30bc8712126dbec",
+    "source_path": "guests/src/keccak-f1600/main.rs",
+    "sha256": "3ff35d4344cbbdfbfc21b738619d9949f664486cbca670fe546b5d81e1eaf6ea"
+  },
+  {
+    "path": "artifacts/verify-growth/recovery-a/inherited/merkle-da8358f.rs",
+    "source_commit": "da8358f50f449ea9436e8987d30bc8712126dbec",
+    "source_path": "guests/src/sha256-merkle-path/main.rs",
+    "sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3"
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-5792c3a723e6",
+  "sandbox": "sandbox-5792c3a723e6",
+  "source_path": "guests/tools/normalize/src/bin/rvrun.rs",
+  "source_before_sha256": "5197af597f8b1ccdd46795762fa74ee6f38f5e2cb1e9d31bdf3273ad59d34418",
+  "source_after_sha256": "4997bb8ac4613f868c9f876490df1690f4564e85a36f1fe9fc3780c7ab78a7fc",
+  "binary_before_sha256": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+  "binary_after_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "before_mismatches": 10,
+  "after_mismatches": 0,
+  "cases": 150,
+  "scope": "rvrun CLI now rejects unhalted RunOutcome, no proof-engine/security conclusion",
+  "commands": [
+    [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "python3",
+      "artifacts/verify-growth/lead-a/reference-baseline.py",
+      "--out",
+      "artifacts/verify-growth/lead-a/reference"
+    ],
+    [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "artifacts/verify-growth/lead-a/current-binding",
+      "--seed",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "python3",
+      "artifacts/verify-growth/lead-a/native-baseline.py"
+    ]
+  ],
+  "build_environment": {
+    "PATH_prefix": "/opt/cache/cargo/bin",
+    "RUSTC_WRAPPER": "",
+    "GUEST_ELF": "/home/agent/workspace/repo/guests/fibonacci.elf"
+  },
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+  "host": {
+    "system": "Linux",
+    "node": "c186cf3ce455",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "sha256": {
+    "target/release/magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "target/release/magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+    "target/release/magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "target/release/rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+    "artifacts/verify-growth/lead-a/toolchain-install.log": "09ea248bed86c0919a9c3465d171110f9e1db135b45351096652f263a36e73d2",
+    "artifacts/verify-growth/lead-a/build.log": "755e221050ec1fda18526e1c4ee341d0d4820f6594ddf3a2d9099442534f58c5",
+    "artifacts/verify-growth/lead-a/build-wrapper-failure.log": "a63555ef68d20078b0f953e36b2cb9bc6fcaed9200625ca49212891b3ace3ce3",
+    "artifacts/verify-growth/lead-a/reference-baseline.py": "aa0d0844383185e987f5b255065bc65395cd20d42c250715ed225af2667fe588",
+    "artifacts/verify-growth/lead-a/reference.log": "77bd7795a50e2546edc5c9fdb5969f76c64e63ce4b259ad0e9fb286a07cbc18d",
+    "artifacts/verify-growth/lead-a/current-binding.log": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+    "artifacts/verify-growth/lead-a/selfcheck.log": "2f0b521282247a6340e65de37e88566564e812bd2b18dbc0ea7058b71714878e",
+    "artifacts/verify-growth/lead-a/native-baseline.py": "6fad6e1a0ba745448d1ef809ceef23e4c594f9827ab7b8cbd3ea6f8fc8b104d8",
+    "artifacts/verify-growth/lead-a/native.log": "9005da0feec264b9661842b916727d20aa16423e47fb098d724926fd96b2aefe",
+    "artifacts/verify-growth/lead-a/native-receipt.json": "bfebe07314e99548c51baf495e78040cafbdd05809d3e9be7a370c34383c8020",
+    "artifacts/verify-growth/lead-a/native-before-receipt.json": "c63eaaacfabdb7726f1d95fe1126c80cad677143c168b81a0a84dbb1f30cb6f2",
+    "artifacts/verify-growth/lead-a/native-before.log": "ee564d6496da231b187e23550cab2b1ba018af5bc61301cd2563abbab0dd5145",
+    "artifacts/verify-growth/lead-a/rvrun-build.log": "2f940c5bb41eed91a040ae979769759bb659d219c1b9cbdc8ce98da9b6c6b0a8",
+    "artifacts/verify-growth/lead-a/build-after.log": "2637f937b20f647f411a8dd756b09569959fd61f27caf85d718646430d606185",
+    "artifacts/verify-growth/lead-a/reference/seeds.json": "208f73843545d6e473e05102a0bf3f9f5873b87907d74ced9a65615da2d035c6",
+    "artifacts/verify-growth/lead-a/reference/receipt.json": "6a97f2bc84328a1efa5ab0a58172585d4c8a84fbb83277d689a6728868291bd3",
+    "artifacts/verify-growth/lead-a/current-binding/input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "artifacts/verify-growth/lead-a/current-binding/command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/verify-growth/lead-a/current-binding/check-binding": "7b9d540a90d8b1f96b495bd1037c84b03ee4770c7c0ee31ed7b1cf6c9100eac1",
+    "artifacts/verify-growth/lead-a/current-binding/command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/verify-growth/lead-a/current-binding/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "artifacts/verify-growth/lead-a/current-binding/command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/verify-growth/lead-a/current-binding/proof.bin": "91c21d4ecd0c89855042d4035ebb6898bd5cc0c876e71a61cd432540b4437f60",
+    "artifacts/verify-growth/lead-a/current-binding/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "artifacts/verify-growth/lead-a/current-binding/command-3.log": "da7e582b2df8e2819394a3ec6b6123c166f5642e37a336b90ead86d893aaf8ee",
+    "artifacts/verify-growth/lead-a/current-binding/command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "artifacts/verify-growth/lead-a/current-binding/modified.bin": "a63e0e1247b334eb6f2a8fb7d3345de713ceae6db5ea487bee1d4714c1e169a5",
+    "artifacts/verify-growth/lead-a/current-binding/command-5.log": "fb077da3630e9043ef2381769234725f1963c619a79596ad2429707f1ab32160",
+    "artifacts/verify-growth/lead-a/current-binding/receipt.json": "ff3dbc18e162474e9d254be26cc2f59e1c1dd71d3105e67861b54c7bc82ecfce",
+    "artifacts/verify-growth/lead-a/current-binding/artifact-capsule.json": "5872026c8d47be6746468144130bbf4b04f11829d93b8f02802aca625475d34c",
+    "artifacts/verify-growth/lead-a/profiles/growth.json": "d5dbd041e862fa2c116c94488dd166f3df749eb79a31c7575b65da5fcac00f6f",
+    "artifacts/verify-growth/lead-a/profiles/guest.json": "797464d41a68982811f8b01618b29aa7ce05cfdde399d45db84acf273774e32b",
+    "artifacts/verify-growth/lead-a/profiles/binding.json": "65abe26dbe4e6208c7983963b8c742b17de408ae77c979f41da828b0b9f2822b"
+  },
+  "builds": {
+    "before": "build.log",
+    "after": "build-after.log",
+    "rvrun": "rvrun-build.log"
+  },
+  "missing_cargo_observation": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 127,
+    "stderr": "/bin/bash: line 1: cargo: command not found"
+  },
+  "report_blocked": {
+    "tool": "exec_command",
+    "result": {
+      "blocked": false,
+      "error": "unknown-tool"
+    },
+    "assessment": "Runtime cannot probe native harness exec_command; preserved failure and repaired installation independently"
+  },
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "cpuset": "0-15",
+  "rustup_installer": {
+    "url": "https://sh.rustup.rs",
+    "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+    "cache_path": "/home/agent/.cache/magnetar-verify-growth/rustup-init.sh"
+  },
+  "profile_admission": {
+    "failed_attempts": [
+      "absolute resource paths refused",
+      "worker-mounts resource paths missing in Runtime manager-relative namespace"
+    ],
+    "repair": "canonical manager-relative skills/ and inputs/ paths succeeded",
+    "effective_profiles": "UNKNOWN pending root materialization observations",
+    "workers": {
+      "growth": "magnetar-rust-sandbox-20261101a:s3:s0",
+      "guest": "magnetar-rust-sandbox-20261101a:s3:s1",
+      "binding": "magnetar-rust-sandbox-20261101a:s3:s2"
+    }
+  }
+}
