@@ -15,6 +15,7 @@ PREFIX='pages/magnetar-rust-sandbox/'
 
 
 def page(path):
+    path=path.resolve()
     data=path.read_bytes()
     rel=path.relative_to(ROOT).as_posix()
     try:

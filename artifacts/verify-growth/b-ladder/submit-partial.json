@@ -1,0 +1,28 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"accepted\":false,\"stop\":false,\"error\":\"open-work\",\"reason\":\"2 events are waiting for you. End your turn to wait: you will be woken with each result. Read each settled worker's output, and then call submit_result again. Nothing was checked.\",\"running\":[],\"waiting\":[{\"type\":\"lead-message\"},{\"type\":\"lead-message\"}]}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "accepted": false,
+      "stop": false,
+      "error": "open-work",
+      "reason": "2 events are waiting for you. End your turn to wait: you will be woken with each result. Read each settled worker's output, and then call submit_result again. Nothing was checked.",
+      "running": [],
+      "waiting": [
+        {
+          "type": "lead-message"
+        },
+        {
+          "type": "lead-message"
+        }
+      ]
+    }
+  }
+}
