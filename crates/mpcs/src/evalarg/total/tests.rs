@@ -49,6 +49,80 @@ fn transcript() -> Transcript {
 }
 
 #[test]
+fn one_total_verifier_records_actual_source_and_terminal_oracles() {
+    use crate::proximity::recovery::oracle::{CoverageError, FoldOrigin, OracleScope};
+    let mut inp=inputs();
+    // One genuinely partial native source: 149 queries among 512 rows.
+    // Its missing rows must not be silently promoted to a full oracle.
+    let p = LigeritoParams { dims: vec![(6,2)], queries:149,
+        log_inv_rate:3, basis:PcsBasis::Tensor };
+    let table:Vec<_>=(0..256).map(|j|K(13+j*0x1000000000000000000000031)).collect();
+    let point:Vec<_>=(0..8).map(|j|F256 { lo:K(19+j),hi:K(37+3*j) }).collect();
+    let (root,matrix)=crate::commit::commit(&table,&p);
+    inp[0]=ProverInput { statement:Statement { label:0,params:p,root,
+        value:mpoly::mle_eval256(&table,&point),point },table,matrix };
+    let statements:Vec<_>=inp.iter().map(|i|i.statement.clone()).collect();
+    let source_tables:Vec<_>=inp.iter().map(|i|i.table.clone()).collect();
+    let (layout, terminal_params)=geometry(&statements).unwrap();
+    let mut h=vec![F256::ZERO;1<<layout.l()];
+    for (i,input) in inp.iter().enumerate() {
+        let nu=input.statement.params.dims[0].1 as usize;
+        let values:Vec<_>=input.table.chunks_exact(1<<nu)
+            .map(|row|mpoly::mle_eval256(row,&input.statement.point[..nu])).collect();
+        h[layout.block_start(i)..layout.block_start(i)+values.len()].copy_from_slice(&values);
+    }
+    let joint_table=split_table(&h);
+    let proof=open(inp,&mut transcript()).unwrap();
+    let mut plain=transcript();let mut recorded=transcript();
+    assert!(verify(&statements,&proof,&mut plain));
+    let log=verify_and_record(&statements,&proof,&mut recorded).unwrap();
+    assert_eq!(plain.challenge_field256(dom::PCS),recorded.challenge_field256(dom::PCS));
+    assert_eq!(log.observations().len(),statements.len()+terminal_params.dims.len());
+    let mut incomplete=0;
+    for (i,observation) in log.observations().iter().enumerate() {
+        let (table,params)=if i<statements.len() {
+            assert_eq!(observation.scope(),&OracleScope::JointSource(statements[i].label));
+            assert_eq!(observation.root(),statements[i].root);
+            assert_eq!(observation.level(),0);
+            (&source_tables[i],&statements[i].params)
+        } else {
+            assert_eq!(observation.scope(),&OracleScope::JointTerminal);
+            assert_eq!(observation.root(),proof.folded_root);
+            assert_eq!(observation.level(),0);
+            // Supplied terminal point includes the fixed pair selector. The
+            // log does not label that coordinate fresh or uniform.
+            assert_ne!(observation.fold_point()[0].hi,K::ZERO);
+            (&joint_table,&terminal_params)
+        };
+        assert_eq!(observation.fold_origin(),FoldOrigin::SuppliedEvaluationPoint);
+        let coverage=observation.coverage().unwrap();
+        if coverage.missing_rows()!=0 {
+            assert!(matches!(coverage.finish(),Err(CoverageError::Incomplete{..})));
+            incomplete+=1;
+        }
+        let (mu,nu)=params.dims[0];
+        let matrix=crate::commit::encode_matrix_basis(table,mu,nu,params.log_inv_rate,params.basis);
+        assert_eq!(matrix.root(),observation.root());
+        let qs:Vec<_>=(0..matrix.rows_total()).collect();
+        let mut coverage=observation.coverage().unwrap();
+        for (&q,(row,path)) in qs.iter().zip(matrix.open_rows(&qs,table)) {
+            coverage.observe(q,&row,&path).unwrap();
+        }
+        let full=coverage.finish().unwrap();
+        assert_eq!(full.recover(0).unwrap().table(),table);
+    }
+    assert!(incomplete > 0, "partial native source must remain visibly incomplete");
+    let mut bad=proof.clone();bad.terminal_value=bad.terminal_value.add(F256::ONE);
+    assert!(verify_and_record(&statements,&bad,&mut transcript()).is_none());
+    let mut bad=proof.clone();bad.top[0].rows[0][0]=bad.top[0].rows[0][0].add(K::ONE);
+    assert!(verify_and_record(&statements,&bad,&mut transcript()).is_none());
+    let mut bad=statements.clone();bad[1].value=bad[1].value.add(F256::ONE);
+    assert!(verify_and_record(&bad,&proof,&mut transcript()).is_none());
+    println!("ONE_TOTAL_ACCEPTED_ORACLE_LOG sources={} terminal_arguments=1 native_oracles={} incomplete_from_proof={incomplete}",
+        statements.len(),log.observations().len());
+}
+
+#[test]
 fn local_conditional_budget_uses_actual_clamped_source_queries() {
     let inputs = inputs();
     let statements: Vec<_> = inputs.iter().map(|x| x.statement.clone()).collect();

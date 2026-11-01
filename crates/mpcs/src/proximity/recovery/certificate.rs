@@ -21,7 +21,7 @@ pub struct RecoveredOracle<'a> {
     basis: PcsBasis,
 }
 
-fn root(rows: &[Vec<K>]) -> [u8; 32] {
+pub(super) fn root(rows: &[Vec<K>]) -> [u8; 32] {
     let mut leaves: Vec<_> = rows
         .iter()
         .enumerate()

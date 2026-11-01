@@ -36,6 +36,8 @@
 
 pub mod total;
 
+use crate::proximity::recovery::oracle::{OracleScope, VerifiedOracleLog};
+
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::{dom, Transcript};
@@ -544,6 +546,34 @@ pub fn verify(
     proof: &LigeritoProof,
     tr: &mut Transcript,
 ) -> bool {
+    verify_core(params, cm, r, v, proof, tr, None, OracleScope::Standalone)
+}
+
+/// Audit the native authenticated openings from this SAME verification core.
+/// Returns no log for a rejected proof. A finite log is not a full row oracle
+/// unless its coverage is complete; it does not establish prefix knowledge.
+pub fn verify_and_record(
+    params: &LigeritoParams,
+    cm: &[u8; 32],
+    r: &[F256],
+    v: F256,
+    proof: &LigeritoProof,
+    tr: &mut Transcript,
+) -> Option<VerifiedOracleLog> {
+    let mut log = VerifiedOracleLog::new();
+    verify_core(params, cm, r, v, proof, tr, Some(&mut log), OracleScope::Standalone).then_some(log)
+}
+
+pub(crate) fn verify_core(
+    params: &LigeritoParams,
+    cm: &[u8; 32],
+    r: &[F256],
+    v: F256,
+    proof: &LigeritoProof,
+    tr: &mut Transcript,
+    mut log: Option<&mut VerifiedOracleLog>,
+    scope: OracleScope,
+) -> bool {
     if params.validate().is_err() {
         return false;
     }
@@ -589,6 +619,10 @@ pub fn verify(
         if !verify_row(cm, q, &rb, &proof.paths[0][t]) {
             return false;
         }
+    }
+    if let Some(log) = log.as_deref_mut() {
+        if !log.record(scope.clone(), params, 0, *cm, &r[..nu0 as usize],
+            &q0, &proof.rows[0], &proof.paths[0]) { return false; }
     }
     crate::prof::mark("lig0:absorb+merkle");
     let alpha0 = tr.challenge_field256(dom::PCS);
@@ -665,6 +699,12 @@ pub fn verify(
             let rb = rows_to_bytes(&proof.rows[i][t]);
             tr.absorb_bytes(dom::PCS, &rb);
             if !verify_row(root, q, &rb, &proof.paths[i][t]) {
+                return false;
+            }
+        }
+        if let Some(log) = log.as_deref_mut() {
+            if !log.record(scope.clone(), params, i, *root,
+                &challenges[challenges.len() - nui as usize..], &qi, &proof.rows[i], &proof.paths[i]) {
                 return false;
             }
         }

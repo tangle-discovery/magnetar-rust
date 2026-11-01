@@ -356,6 +356,21 @@ pub fn open(mut inputs: Vec<ProverInput>, tr: &mut Transcript) -> Result<TotalPr
 /// It evaluates the joint coefficient polynomial without materializing H/h or
 /// accessing a program, witness, ROM or RAM0 table.
 pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript) -> bool {
+    verify_core(statements, proof, tr, None)
+}
+
+/// Same verifier/terminal, with an accepted-execution authenticated-row log.
+/// Source identities come from the verifier's ordered statement list.
+pub fn verify_and_record(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
+    -> Option<VerifiedOracleLog>
+{
+    let mut log = VerifiedOracleLog::new();
+    verify_core(statements, proof, tr, Some(&mut log)).then_some(log)
+}
+
+fn verify_core(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript,
+    mut log: Option<&mut VerifiedOracleLog>) -> bool
+{
     let Ok((ml, params)) = geometry(statements) else {
         return false;
     };
@@ -376,6 +391,11 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
             if !verify_row(&s.root, q, &rb, path) {
                 return false;
             }
+        }
+        if let Some(log) = log.as_deref_mut() {
+            let nu = s.params.dims[0].1 as usize;
+            if !log.record(OracleScope::JointSource(s.label), &s.params, 0, s.root,
+                &s.point[..nu], &qs, &t.rows, &t.paths) { return false; }
         }
         queries.push(qs);
     }
@@ -419,13 +439,15 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
     }
     tr.absorb_field256(dom::PCS, proof.terminal_value);
     let (r_eval, v_eval) = crate::ringswitch::pair_fold_claim(&r, proof.terminal_value);
-    super::verify(
+    super::verify_core(
         &params,
         &proof.folded_root,
         &r_eval,
         v_eval,
         &proof.terminal,
         tr,
+        log,
+        OracleScope::JointTerminal,
     )
 }
 
