@@ -1,0 +1,25 @@
+{
+  "status": "SAVED_VS_PAIR_DATA_CONSISTENT",
+  "source_parent": "86f390bf07225840b4fa70e6985431fddb2fab26",
+  "trace": {
+    "requested_cycles": 65536,
+    "retired": 46057,
+    "padded_rows": 65536,
+    "nonhalted_virtual_rows": 46057,
+    "log_t": 16,
+    "witness_columns": 4096,
+    "a_rom": 6,
+    "vs_bytes": 10732,
+    "claim_count": 28
+  },
+  "pairs": 3,
+  "warmups": 2,
+  "median_vs_seconds": {
+    "baseline": 5.521743275,
+    "candidate": 4.77772573
+  },
+  "local_vs_wall_ratio": 1.155726298880702,
+  "proof_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+  "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7",
+  "scope": "Saved source/data consistency only. Native checks are recorded, not rerun here. Executable hashes and physical host are declared receipt metadata. VS stage only; no whole-prover, paper-rate or established-security claim."
+}

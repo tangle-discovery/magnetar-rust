@@ -1,0 +1,45 @@
+{
+  "status": "PAIR_RULER_CALIBRATION_PASS",
+  "controls": [
+    {
+      "control": "wrong-regime",
+      "rejected": true,
+      "reason": "wrong regime"
+    },
+    {
+      "control": "wrong-source-parent",
+      "rejected": true,
+      "reason": "source parent mismatch"
+    },
+    {
+      "control": "missing-pair",
+      "rejected": true,
+      "reason": "fewer than three measured pairs"
+    },
+    {
+      "control": "wrong-median",
+      "rejected": true,
+      "reason": "incorrect declared median"
+    },
+    {
+      "control": "wrong-ratio",
+      "rejected": true,
+      "reason": "incorrect ratio"
+    },
+    {
+      "control": "wrong-proof-hash",
+      "rejected": true,
+      "reason": "VS wire hash"
+    },
+    {
+      "control": "nonfinite-counter",
+      "rejected": true,
+      "reason": "nonfinite process counter: process_user_seconds"
+    },
+    {
+      "control": "truncated-full-F256-claim",
+      "rejected": true,
+      "reason": "truncated full-F256 claim"
+    }
+  ]
+}
