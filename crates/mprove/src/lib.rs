@@ -27,6 +27,9 @@ pub mod ram_init;
 mod public_json;
 pub mod regs;
 pub mod state_continuity;
+pub mod virtual_batch;
+pub mod virtual_consumer;
+pub mod virtual_state;
 mod tape_construction;
 pub mod wire;
 
