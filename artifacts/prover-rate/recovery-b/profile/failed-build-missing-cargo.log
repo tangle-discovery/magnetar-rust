@@ -1,0 +1,4 @@
+cwd=/home/agent/workspace/frozen-78ae09d
+argv=["cargo","build","--release","--offline","--locked"]
+exit=127
+/bin/bash: line 1: cargo: command not found

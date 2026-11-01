@@ -1,0 +1,79 @@
+{
+  "baseline_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "harness_commit_at_freeze": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "baseline_crates_tree": "5d2d91df2d477e4d01d315a6305221d5fec6fdd4",
+  "actual_crates_tree": "5d2d91df2d477e4d01d315a6305221d5fec6fdd4",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_cwd": "/home/agent/workspace/repo",
+  "release": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 4,
+    "panic": "abort"
+  },
+  "build_env": {
+    "CARGO_HOME": "/opt/cache/cargo",
+    "RUSTUP_HOME": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_TARGET_DIR": null
+  },
+  "measurement_env": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1",
+    "MAGNETAR_RSS": "1"
+  },
+  "binaries": [
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-preprocess",
+      "bytes": 1364376,
+      "sha256": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-prove",
+      "bytes": 3860440,
+      "sha256": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-verify",
+      "bytes": 1946648,
+      "sha256": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/trace-receipt",
+      "bytes": 4127920,
+      "sha256": "ba8fc9bb3951926d3ee6af92a7d06bcd3b84e0656509e68507c41ba733018c17"
+    }
+  ],
+  "seed": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/input.bin",
+    "bytes": 32,
+    "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+  },
+  "elf_e12": {
+    "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "bytes": 4224,
+    "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+  },
+  "elf_e20": {
+    "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "bytes": 4228,
+    "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  },
+  "rustc_Vv": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cargo_V": "cargo 1.90.0 (840b83a10 2025-07-30)\n",
+  "source_manifest": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/source-sha256.json",
+    "bytes": 347324,
+    "sha256": "85fdb7929f3a4340a7847ba4fc95bdeac4b34f1c7a030ed461bb6cc0139c8cde"
+  },
+  "scope": "exact baseline protocol tree07ebbc0; artifacts-only commits may change harness HEAD; established security0"
+}

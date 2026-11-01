@@ -1,0 +1,38 @@
+[
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/frozen-78ae09d",
+    "exit": 127,
+    "error": "cargo: command not found",
+    "report_blocked_reply": "unknown-tool: no exec_command served",
+    "next": "Rust1.90.0 installed into ambient CARGO_HOME /opt/cache/cargo"
+  },
+  {
+    "argv": [
+      "python3",
+      "-"
+    ],
+    "cwd": "/home/agent/workspace/frozen-78ae09d",
+    "error": "FileNotFoundError writing repo/artifacts/prover-rate/recovery-b/profile/failed-build-missing-cargo.log; relative path corrected from workspace",
+    "effect": "no evidence file written by failed attempt; build launch succeeded"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "commit",
+      "-m",
+      "Recover current-release profile identity and original measurement instruments"
+    ],
+    "exit": 128,
+    "error": "Author identity unknown",
+    "next": "set local repository Codex Worker identity"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "requested_seed_sha256": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+  "historical_v6_seed_bytes_hex": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+  "historical_v6_seed_actual_sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+  "selected_native_binding": "/home/agent/workspace/frozen-78ae09d/artifacts/root-j/release-profile/input.bin",
+  "selected_seed_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+  "selected_seed_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "authority": "User permits native bound artifact prescription; reuse original committed root-j release-profile/input.bin and profile-a9061287 frozen input, both hash5839d513. Not claiming supplied c760 value is a hash of these bytes."
+}

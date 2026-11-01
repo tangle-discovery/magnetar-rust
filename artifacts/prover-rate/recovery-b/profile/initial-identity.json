@@ -1,0 +1,26 @@
+{
+  "sandbox_id_from_branch": "sandbox-33d3a096dec7",
+  "hostname": "7b9468f77fc5",
+  "native_continuity": false,
+  "harness": "codex",
+  "provider": "openai",
+  "model": "gpt-6.1-sol (profile instruction; effective model receipt unavailable)",
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7",
+  "skills": {
+    ".codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    ".codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    ".codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "utc": "2026-11-01T03:57:27Z",
+  "available_tools": [
+    "exec_command",
+    "knowledge_read",
+    "knowledge_record",
+    "report_blocked",
+    "submit_result"
+  ],
+  "calibration": "not yet run; cargo absent from PATH",
+  "old_process": "07ebbc0/controller52081 finalstate UNKNOWN; not accessed",
+  "status": "2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; reason=run pending"
+}
