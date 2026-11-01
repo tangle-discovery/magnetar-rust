@@ -1,0 +1,91 @@
+TRACE padded_rows=1048576 active_micro_rows=732652 halted_rows=315924 retired_rv64i=732652 log_t=20 a_rom=6 output_hex=675a5699197c6c8f
+SEGMENTS committed_subcubes=28 uncommitted_virtual_subcubes=0 witness_columns=4096
+SEGMENT code=0 start=0 log_columns=3 committed=true
+SEGMENT code=1 start=256 log_columns=8 committed=true
+SEGMENT code=2 start=512 log_columns=6 committed=true
+SEGMENT code=3 start=576 log_columns=6 committed=true
+SEGMENT code=4 start=640 log_columns=6 committed=true
+SEGMENT code=5 start=704 log_columns=6 committed=true
+SEGMENT code=6 start=768 log_columns=5 committed=true
+SEGMENT code=7 start=832 log_columns=6 committed=true
+SEGMENT code=8 start=896 log_columns=6 committed=true
+SEGMENT code=9 start=960 log_columns=6 committed=true
+SEGMENT code=10 start=1024 log_columns=6 committed=true
+SEGMENT code=11 start=1152 log_columns=7 committed=true
+SEGMENT code=11 start=1280 log_columns=8 committed=true
+SEGMENT code=11 start=1536 log_columns=9 committed=true
+SEGMENT code=11 start=2048 log_columns=9 committed=true
+SEGMENT code=11 start=2560 log_columns=8 committed=true
+SEGMENT code=11 start=2816 log_columns=6 committed=true
+SEGMENT code=11 start=2880 log_columns=3 committed=true
+SEGMENT code=11 start=2888 log_columns=2 committed=true
+SEGMENT code=11 start=2892 log_columns=1 committed=true
+SEGMENT code=11 start=2894 log_columns=0 committed=true
+SEGMENT code=12 start=2944 log_columns=5 committed=true
+SEGMENT code=12 start=2976 log_columns=4 committed=true
+SEGMENT code=13 start=3072 log_columns=7 committed=true
+SEGMENT code=14 start=3200 log_columns=2 committed=true
+SEGMENT code=14 start=3204 log_columns=0 committed=true
+SEGMENT code=15 start=3328 log_columns=7 committed=true
+SEGMENT code=16 start=3456 log_columns=6 committed=true
+MOSAIC log_bits=33 total_bits=8589934592 packed_F128=67108864 components=59 component_bits=7281311808 direct_subcubes=28 auxiliaries=31 params=LigeritoParams { dims: [(20, 6), (15, 5)], queries: 149, log_inv_rate: 3, basis: Tensor }
+COMPONENT index=0 code=0 log_bits=23 suffix_len=10 suffix=858
+COMPONENT index=1 code=1 log_bits=28 suffix_len=5 suffix=16
+COMPONENT index=2 code=2 log_bits=26 suffix_len=7 suffix=86
+COMPONENT index=3 code=3 log_bits=26 suffix_len=7 suffix=87
+COMPONENT index=4 code=4 log_bits=26 suffix_len=7 suffix=88
+COMPONENT index=5 code=5 log_bits=26 suffix_len=7 suffix=89
+COMPONENT index=6 code=6 log_bits=25 suffix_len=8 suffix=206
+COMPONENT index=7 code=7 log_bits=26 suffix_len=7 suffix=90
+COMPONENT index=8 code=8 log_bits=26 suffix_len=7 suffix=91
+COMPONENT index=9 code=9 log_bits=26 suffix_len=7 suffix=92
+COMPONENT index=10 code=10 log_bits=26 suffix_len=7 suffix=93
+COMPONENT index=11 code=11 log_bits=27 suffix_len=6 suffix=40
+COMPONENT index=12 code=11 log_bits=28 suffix_len=5 suffix=17
+COMPONENT index=13 code=11 log_bits=29 suffix_len=4 suffix=0
+COMPONENT index=14 code=11 log_bits=29 suffix_len=4 suffix=1
+COMPONENT index=15 code=11 log_bits=28 suffix_len=5 suffix=18
+COMPONENT index=16 code=11 log_bits=26 suffix_len=7 suffix=94
+COMPONENT index=17 code=11 log_bits=23 suffix_len=10 suffix=859
+COMPONENT index=18 code=11 log_bits=22 suffix_len=11 suffix=1732
+COMPONENT index=19 code=11 log_bits=21 suffix_len=12 suffix=3468
+COMPONENT index=20 code=11 log_bits=20 suffix_len=13 suffix=6942
+COMPONENT index=21 code=12 log_bits=25 suffix_len=8 suffix=207
+COMPONENT index=22 code=12 log_bits=24 suffix_len=9 suffix=424
+COMPONENT index=23 code=13 log_bits=27 suffix_len=6 suffix=41
+COMPONENT index=24 code=14 log_bits=22 suffix_len=11 suffix=1733
+COMPONENT index=25 code=14 log_bits=20 suffix_len=13 suffix=6943
+COMPONENT index=26 code=15 log_bits=27 suffix_len=6 suffix=42
+COMPONENT index=27 code=16 log_bits=26 suffix_len=7 suffix=95
+COMPONENT index=28 code=101 log_bits=25 suffix_len=8 suffix=208
+COMPONENT index=29 code=102 log_bits=25 suffix_len=8 suffix=209
+COMPONENT index=30 code=110 log_bits=25 suffix_len=8 suffix=210
+COMPONENT index=31 code=111 log_bits=25 suffix_len=8 suffix=211
+COMPONENT index=32 code=105 log_bits=26 suffix_len=7 suffix=96
+COMPONENT index=33 code=106 log_bits=6 suffix_len=27 suffix=113770496
+COMPONENT index=34 code=108 log_bits=24 suffix_len=9 suffix=425
+COMPONENT index=35 code=112 log_bits=28 suffix_len=5 suffix=19
+COMPONENT index=36 code=113 log_bits=26 suffix_len=7 suffix=97
+COMPONENT index=37 code=114 log_bits=26 suffix_len=7 suffix=98
+COMPONENT index=38 code=120 log_bits=24 suffix_len=9 suffix=426
+COMPONENT index=39 code=121 log_bits=24 suffix_len=9 suffix=427
+COMPONENT index=40 code=122 log_bits=24 suffix_len=9 suffix=428
+COMPONENT index=41 code=109 log_bits=26 suffix_len=7 suffix=99
+COMPONENT index=42 code=110 log_bits=23 suffix_len=10 suffix=860
+COMPONENT index=43 code=111 log_bits=23 suffix_len=10 suffix=861
+COMPONENT index=44 code=112 log_bits=23 suffix_len=10 suffix=862
+COMPONENT index=45 code=113 log_bits=23 suffix_len=10 suffix=863
+COMPONENT index=46 code=114 log_bits=23 suffix_len=10 suffix=864
+COMPONENT index=47 code=115 log_bits=23 suffix_len=10 suffix=865
+COMPONENT index=48 code=122 log_bits=26 suffix_len=7 suffix=100
+COMPONENT index=49 code=124 log_bits=29 suffix_len=4 suffix=2
+COMPONENT index=50 code=125 log_bits=29 suffix_len=4 suffix=3
+COMPONENT index=51 code=126 log_bits=29 suffix_len=4 suffix=4
+COMPONENT index=52 code=127 log_bits=29 suffix_len=4 suffix=5
+COMPONENT index=53 code=128 log_bits=29 suffix_len=4 suffix=6
+COMPONENT index=54 code=129 log_bits=29 suffix_len=4 suffix=7
+COMPONENT index=55 code=123 log_bits=26 suffix_len=7 suffix=101
+COMPONENT index=56 code=124 log_bits=21 suffix_len=12 suffix=3469
+COMPONENT index=57 code=125 log_bits=21 suffix_len=12 suffix=3470
+COMPONENT index=58 code=150 log_bits=26 suffix_len=7 suffix=102
+GEOMETRY_TRUE_BUCKET_OK

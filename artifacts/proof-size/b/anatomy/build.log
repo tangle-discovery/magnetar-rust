@@ -1105,3 +1105,5 @@ warning: unused variable: `log_t`
    |
    = note: `#[warn(unused_variables)]` on by default
 
+warning: `mprove` (bin "witness-check") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 32.72s

@@ -1,0 +1,110 @@
+[
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-e12/vk.bin"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.013761656000497169,
+    "log": "small-preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-e12/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-e12/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-e12/public.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 5.3988032230008685,
+    "log": "small-prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/examples/anatomy_b",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-e12/input.bin",
+      "4096"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.003856475000247883,
+    "log": "trace-f1b9fcf-e12.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/inherited07/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/inherited07/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/inherited07/public.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.04434606100039673,
+    "log": "old07-current-honest.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--test",
+      "memwire256_props",
+      "--test",
+      "memwire_stages256_props"
+    ],
+    "exit": 0,
+    "wall_seconds": 17.38930140100001,
+    "log": "codec-invariant-tests.log"
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "exit": 0,
+    "wall_seconds": 4.150438468000175,
+    "log": "selfcheck.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/current-binding",
+      "--seed",
+      "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e"
+    ],
+    "exit": 0,
+    "wall_seconds": 3.475972936999824,
+    "log": "current-binding-driver.log"
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/reference-fips.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/fips.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.14739081900006568,
+    "log": "fips-driver.log"
+  }
+]

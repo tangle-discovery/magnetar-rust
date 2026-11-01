@@ -1,0 +1,63 @@
+{
+  "source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "files": [
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mprove/src/lib.rs",
+      "sha256": "bc32adbee2e98f9a8caa647307b2b2f97327982f64e7a4b9f30399bbfed8c46c",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mprove/src/wire.rs",
+      "sha256": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "sha256": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mprove/src/memwire_stages256.rs",
+      "sha256": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c",
+      "matches_working_source": true
+    },
+    {
+      "path": "crates/mpcs/src/params.rs",
+      "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+      "matches_working_source": true
+    },
+    {
+      "path": "scripts/selfcheck.sh",
+      "sha256": "d07b1d864666adde441be368154cfd16070bdba3bddc906a88a39319a44b1c57",
+      "matches_working_source": true
+    },
+    {
+      "path": "scripts/check-current-binding.py",
+      "sha256": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+      "matches_working_source": true
+    },
+    {
+      "path": "scripts/check-current-binding.rs",
+      "sha256": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726",
+      "matches_working_source": true
+    },
+    {
+      "path": "scripts/reference-fips.py",
+      "sha256": "b885619675dfa2338cfc7436f2c172207b47bc53a2018c36ba92dd41495d4699",
+      "matches_working_source": true
+    }
+  ],
+  "codec_decoder_origin": "cdf39b7e42f06819c571f10281d85aff9b4f20c3:scripts/proof-size/anatomy-a.py",
+  "codec_wire_authority": "c3.rs outer sections/VS/tape/Shout; memwire256.rs Twist; memwire_stages256.rs state/router; pcs.rs Mosaic; params.rs Ligerito schedule",
+  "old25b_original_generator": "UNKNOWN; legacy parser only reconstructs retained codec layout; 32-byte slots must not imply F256 challenge support"
+}

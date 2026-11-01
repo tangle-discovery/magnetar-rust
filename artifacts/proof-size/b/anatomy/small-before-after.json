@@ -1,0 +1,12 @@
+{
+  "before_production_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "before_artifact_source": "cdf39b7e42f06819c571f10281d85aff9b4f20c3",
+  "after_production_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "before_proof_bytes": 537860,
+  "after_proof_bytes": 537860,
+  "before_sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+  "after_sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+  "identical_bytes": true,
+  "size_delta_bytes": 0,
+  "scope": "Matched ELF/seed/cycle ceiling and deterministic proof bytes. No performance or security gain; no production candidate or parameter change in anatomy-b."
+}
