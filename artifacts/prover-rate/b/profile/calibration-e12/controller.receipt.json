@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/native",
+    "--identity",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--identity",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/input.bin",
+    "--",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit_code": 0,
+  "elapsed_s_controller": 6.408640956000454,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/controller.stdout.log",
+    "bytes": 882,
+    "sha256": "c37d8bc657345c93c6f1573e45d30a45ae3232e895e2246d85facbebad463ff7"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/controller.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

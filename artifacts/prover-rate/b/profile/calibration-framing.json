@@ -1,0 +1,20 @@
+{
+  "status": "FRAMING_CALIBRATION_PASS",
+  "cases": [
+    {
+      "case": "truncated_jsonl",
+      "status": "REJECTED",
+      "reason": "empty or incomplete JSONL file"
+    },
+    {
+      "case": "blank_jsonl",
+      "status": "REJECTED",
+      "reason": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "case": "nan_jsonl",
+      "status": "REJECTED",
+      "reason": "NaN"
+    }
+  ]
+}

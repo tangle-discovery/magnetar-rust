@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/trace-receipt",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/input.bin",
+    "4096"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.013619828000628331,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/trace.stdout.log",
+    "bytes": 2912,
+    "sha256": "c0d1bf6fc18e0d2e102750beeded6d936613534ec27e57c910e53a1344f0c38e"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/trace.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

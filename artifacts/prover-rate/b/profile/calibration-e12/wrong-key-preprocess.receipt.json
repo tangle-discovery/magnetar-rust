@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/verifier-files-only/wrong-key.bin"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.017111359999944398,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/wrong-key-preprocess.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/wrong-key-preprocess.stderr.log",
+    "bytes": 280,
+    "sha256": "7dfbf873673d3404ef5210625ea260c952f43a8e80fa57cc6b651bd9a19b29cd"
+  }
+}

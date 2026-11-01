@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "artifacts/prover-rate/b/profile/ruler/independent-profile-calibration.py",
+    "artifacts/prover-rate/b/profile/calibration-independent-packet.json",
+    "--source",
+    "bb189f30f086e00a92838b1b8ebcd07471eb0798",
+    "--prover-hash",
+    "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243"
+  ],
+  "exit_code": 0,
+  "packet_sha256": "a06ad7c8b5fad197de48508ae1a77f80e2886425d65cfb96a6d3490b3705e739"
+}

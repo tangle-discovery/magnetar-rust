@@ -1,12 +1,12 @@
 {
-  "pid": 2656,
-  "session_id": 2653,
-  "phase": "freeze",
+  "pid": 2832,
+  "session_id": 2832,
+  "phase": "calibrate",
   "status": "running",
-  "utc": "2026-11-01T04:59:27Z",
+  "utc": "2026-11-01T04:59:39Z",
   "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
   "controller_argv": [
-    "artifacts/prover-rate/b/profile/controller.py",
-    "freeze"
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/controller.py",
+    "calibrate"
   ]
 }
