@@ -49,3 +49,20 @@ These source facts give a route to the previously missing far-oracle branch for 
 The inherited Ligerito text has 50,083 NUL bytes and no readable theorem statements. The new readable extraction is separately dated May 2025 and pinned to the author PDF hash above; it is not silently treated as the later ePrint revision. Rendered author pages 5 and 14 print a minus sign in the query base, while page 17 uses (1+rho)/2 for its schedule. That inconsistency is retained; the commission's regime and the independent distance argument above use (1+rho)/2. Native access to the CiC PDF returned 403 while the web tool retrieved its full thirteen-page text; its byte hash is unknown.
 
 The repair adds exactly 32*2^mu_R bytes per PCS opening before schedule changes. The byte model now includes that vector and clamps query counts to the number of rows. The optimizer chooses among the same query/level envelope with that full cost included. [Independent before/after schedule accounting](../artifacts/root-d/terminal-model.json.md). Actual full-proof byte accounting and release gates are required before promotion. Speed and size targets remain unchanged.
+
+## Independent continuation on the isolated joint candidate
+
+The noninteractive worker reviewed terminal-v4 and isolated e928eeb (c040dc1
+production code). The [conditional PCS argument](../artifacts/noninteractive-d/pcs-argument.md)
+now spells out distance preservation *to the code* under the pair map, the
+near/far successor cases, power-weight degrees, glue losses and recovery through
+the disclosed bottom vector. The [joint recovery artifact](../artifacts/noninteractive-d/joint-extractor.rs)
+checks native roots, recovers whole near oracles and verifies the exact shared
+subcube relation. It supplies no Merkle or quantum extraction interface.
+
+The [independent review](../artifacts/noninteractive-d/review.md) retains a narrow
+nested-codec hardening proposal and its before/after controls. The complete
+noninteractive theorem remains open: the [compiler map](../artifacts/noninteractive-d/fiat-shamir-map.md)
+names the actual same-state challenge expansion, unaffiliated path bytes,
+preprocessing/adaptive-instance obligations and unavailable full-version
+constants. No adversary query cap is assumed and established bits remains zero.

@@ -37,3 +37,14 @@ Ownership: proof-size audits remaining tape fields and Shout composition with ex
 Historical diagnostics remain separately attributed. Run d completed and root independently checked the inherited-source 2^20 profile: source2df1439, production identical to root baselinefcb98c5, 569.852846s elapsed,1965.432099s CPU,6846388KiB kernel lifetime peakRSS,905332Bproof and155Bkey. It has732652retired instructions in1048576rows and predates terminal repair442edfa. The [independent account](prover-profile-d-independent.md) links every stage, work geometry, paper cost model, source/input/binary/hardware and measurement caveat. The prior464ca04 profile447.895218s/914816B remains an older separate diagnostic. Repaired-release2^20/2^22 performance and matched growth remain UNKNOWN. The inherited1.92xper-doubling statement and dispute c309bb08b9af remain unresolved.
 
 The outside rc3 check of856fa6c (unchanged442edfa production code) at2026-11-01T10:34:12.193Z reports NOT SOLVED: Keccak did not halt within4096retired instructions. It reports no rate/size/verify/RSS numbers. See the [verbatim feedback](../artifacts/communicator-d/outside-feedback-rc3.txt.md). The instruction ceiling and all required claims remain unchanged.
+
+Isolated joint candidate e928eeb (c040dc1 code) has an [independent source
+review](../artifacts/noninteractive-d/review.md), a conditional full-oracle PCS
+knowledge argument and native reconstruction controls. The compiled geometry
+inventory finds at most six partial query levels across all29,791 canonical
+triples; its query union and PCS field terms conditionally clear120bits. These
+are scoped improvements in the argument, not a current full-system or
+noninteractive certificate. A nested serializer boundary check is proposed on
+the worker branch. Root integration and release gates remain separate, and
+every global extraction, virtual-consumer, compiler and fixed-budget guest gap
+above is retained. Established bits stays0,target120.

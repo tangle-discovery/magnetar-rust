@@ -1,0 +1,30 @@
+[
+  {
+    "name": "cdhz-eprint",
+    "url": "https://eprint.iacr.org/2025/2166.pdf",
+    "utc": "2026-11-01T11:22:16.072048+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "cms-eprint",
+    "url": "https://eprint.iacr.org/2019/834.pdf",
+    "utc": "2026-11-01T11:22:16.201005+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "cdhz-publisher",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-25336-1_14.pdf",
+    "utc": "2026-11-01T11:22:16.240470+00:00",
+    "status": 200,
+    "final_url": "https://link.springer.com/chapter/10.1007/978-3-032-25336-1_14?error=cookies_not_supported&code=e2daba7f-2d49-4b2b-b078-9595524de9f9",
+    "content_type": "text/html; charset=utf-8",
+    "length": 347551,
+    "sha256": "3bf8c76578db0cb68cb66272c8859ec3b9f57bb3f22819325289ba92700f50be"
+  },
+  {
+    "name": "dg-cic",
+    "url": "https://cic.iacr.org/p/1/4/8/pdf",
+    "utc": "2026-11-01T11:22:19.146899+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

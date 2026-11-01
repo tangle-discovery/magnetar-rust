@@ -1,0 +1,2 @@
+CONDITIONAL_PCS_LEDGER_PASS levels=6 geometries=29791 bits=121.096212284374 canaries=7 exact_query_cases=54
+FULL_CERTIFICATE_OPEN established_bits=0 target_bits=120 adversary_query_cap=UNSPECIFIED

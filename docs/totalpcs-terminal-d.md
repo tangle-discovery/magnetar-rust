@@ -24,3 +24,16 @@ The root integration reuses the canonical terminal byte model. The worker's earl
 Conditional field accounting for k original tables adds at most `sum_i(q_i-1)/2^256` for alpha isolation, `k/2^256` for lambda isolation, `1/2^256` for gamma mixing, and `2*log2(|H|)/2^256` for the joint degree-two sumcheck. This is a conservative public-coin decomposition under fixed committed oracles and the existing reduction premises. It excludes original per-table batching/ring switching, proximity and folding/extraction premises, Merkle binding, and the noninteractive compiler. Those obligations remain open. The component split and suffix lifts are exact identities.
 
 Native checks must retain honest verification, changed source roots and evaluation claims, altered top rows/paths, missing tables, transcript-prefix changes, joint round and terminal changes, truncated or extended codecs, full C3 binding and the strict instruction ceiling. The matched full-proof ledger and release gates must use the source with this terminal repair, rather than importing results from the worker's older protocol. No speed, proof-size gain or 120-bit certification is claimed here.
+
+The independent noninteractive review supplies a [conditional full-oracle
+argument](../artifacts/noninteractive-d/pcs-argument.md) for the extension, with
+the deterministic first coordinate treated as an exact pair embedding. Its
+native inventory covers all29,791 canonical triples with each original packed
+table log length6..36. The actual shared schedules have at most six partial
+query levels. The coarse query union plus the audited PCS field terms is
+conditionally121.096212284374bits; this excludes earlier reductions, Merkle
+extraction and the noninteractive compiler. The maximum PCS field numerator is
+78,270,563,309 over2^256 under those explicit oracle/challenge premises. The
+[exact arithmetic receipt](../artifacts/noninteractive-d/pcs-ledger.json) keeps
+the manifest at zero established full-system bits and names every missing
+premise. This stronger conditional count does not replace the full certificate.

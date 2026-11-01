@@ -1,0 +1,71 @@
+{
+  "scope": "Conditional public-coin classical full-oracle PCS only; no full-system or NI certificate",
+  "baseline_candidate": "e928eeb78f175168a0f96ca89fbf824ccdee9c03",
+  "native": {
+    "triples": 29791,
+    "min_n": 6,
+    "max_n": 36,
+    "queries": 149,
+    "log_inv_rate": 3,
+    "max_partial_levels": 6,
+    "arg_levels": [
+      11,
+      11,
+      29
+    ],
+    "max_field_numerator": 78270563309,
+    "arg_field": [
+      36,
+      36,
+      36
+    ],
+    "scope": "conditional classical full-oracle PCS only"
+  },
+  "query_term": {
+    "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+    "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+  },
+  "field_term": {
+    "numerator": "78270563309",
+    "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+  },
+  "conditional_total": {
+    "numerator": "45630493019529458663775342460783758363473879061944333683261236238645511921246971908358310552851512028368447993442786312415381850732325408520059",
+    "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+    "display_bits": 121.0962122843743
+  },
+  "at_most_2_to_minus_120": true,
+  "negative_controls_rejected": 7,
+  "exact_query_cases": 54,
+  "full_system_established_bits": 0,
+  "target_bits": 120,
+  "open_premises": [
+    "immutable classical full row-oracle extraction from the actual Merkle/hash interface",
+    "fresh post-commitment E low-fold coordinates from the preceding reductions",
+    "global C3 reduction prefix relations, virtual consumers and witness reconstruction",
+    "strong/relaxed RBR mapping for the actual counter-expanded rejection sampler",
+    "complete instantiated ROM/QROM compiler with all adversarial resource dependence"
+  ],
+  "hashes": {
+    "crates/mfield/src/lib.rs": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mpcs/src/evalarg.rs": "2d248412e9664043f22244e995779e66cdb569b0e7e82b15b4ef73fd2bfafdef",
+    "crates/mpcs/src/evalarg/total.rs": "2a85dd7eadc1d9f649d262b7380ff75239f61a1ac36855588c6c87852160e2b1",
+    "crates/mpcs/src/params.rs": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/tower.rs": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mprove/src/pcs.rs": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+    "crates/mprove/src/pcs/total.rs": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+    "crates/mprove/src/c3.rs": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+    "crates/mprove/src/preprocess.rs": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb",
+    "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
+    "artifacts/noninteractive-d/joint-extractor.rs": "61d7067d85984134efc728993d3968ca36d1d403b7a6cc88a09ce6f47c6adc8e",
+    "crates/mpcs/tests/noninteractive_joint_d.rs": "aa1b0108cad93d2f12baf534bf8610efcc096d0ee1f61df846265c721711b9f3"
+  },
+  "native_log_sha256": "30d6eb0eda7e04dd33b65f9700bdf17544bbc1edb13ff79b81bfb32d6fc67f43"
+}

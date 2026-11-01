@@ -1,0 +1,39 @@
+diff --git a/crates/mpcs/src/evalarg/total.rs b/crates/mpcs/src/evalarg/total.rs
+index 1cde595..039e354 100644
+--- a/crates/mpcs/src/evalarg/total.rs
++++ b/crates/mpcs/src/evalarg/total.rs
+@@ -227,6 +227,25 @@ fn shape_ok(statements: &[Statement], ml: &MosaicLayout, proof: &TotalProof) ->
+     })
+ }
+ 
++// A total byte count cannot validate a nested terminal shape: an extra root
++// can be offset by a missing field element. Check every canonical boundary
++// before serializing, so typed proof -> bytes -> typed proof preserves shape.
++fn terminal_shape_ok(params: &LigeritoParams, proof: &LigeritoProof) -> bool {
++    let rr = params.r_levels();
++    proof.roots.len() == rr
++        && proof.rows.len() == rr + 1
++        && proof.paths.len() == rr + 1
++        && proof.rounds.len() == params.dims[0].0 as usize
++        && proof.terminal.len() == 1usize << params.dims[rr].0
++        && params.dims.iter().enumerate().all(|(i, &(mu, _))| {
++            let count = query_count(params, i);
++            proof.rows[i].len() == count
++                && proof.paths[i].len() == count
++                && proof.rows[i].iter().all(|r| r.len() == matrix_cols(params, i))
++                && proof.paths[i].iter().all(|p| p.len() == (mu + params.log_inv_rate) as usize)
++        })
++}
++
+ /// One joint proof, consuming all prepared tables. No challenge is drawn until
+ /// the complete statement and the joint folded commitment have been absorbed.
+ /// Callers must also bind all original roots in their early protocol prefix.
+@@ -406,7 +425,7 @@ impl TotalProof {
+     /// and the exact input oracle list come from the verifier's statement.
+     pub fn to_bytes(&self, statements: &[Statement]) -> Option<Vec<u8>> {
+         let (ml, params) = geometry(statements).ok()?;
+-        if !shape_ok(statements, &ml, self) {
++        if !shape_ok(statements, &ml, self) || !terminal_shape_ok(&params, &self.terminal) {
+             return None;
+         }
+         let mut out = VERSION.to_vec();
