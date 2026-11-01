@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/bin/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/frozen-78ae09d/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/vk.bin"
+  ],
+  "cwd": "/home/agent/workspace/frozen-78ae09d",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.023398224999709782,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/preprocess.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/preprocess.stderr.log",
+    "bytes": 283,
+    "sha256": "18ca232fb496033ce41226c6008c0523c8af3625408b8726be60400bd69f357f"
+  }
+}
