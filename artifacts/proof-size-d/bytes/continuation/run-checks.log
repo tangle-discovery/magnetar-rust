@@ -1,0 +1,14 @@
+inherited-source-diff 0 EXPECTED 0
+account-e20 0 EXPECTED 0
+inherited-e20-honest 0 EXPECTED 0
+inherited-e20-modified-proof 1 EXPECTED 1
+inherited-e20-wrong-output 1 EXPECTED 1
+inherited-e20-wrong-budget 1 EXPECTED 1
+inherited-e20-wrong-key 1 EXPECTED 1
+build 0 EXPECTED 0
+selfcheck 0 EXPECTED 0
+current-binding-help 0 EXPECTED 0
+current-binding 0 EXPECTED 0
+known-failure-keccak-f1600 1 EXPECTED 1
+known-failure-sha256-merkle-path 1 EXPECTED 1
+CONTINUATION_NATIVE_GATES_PASS

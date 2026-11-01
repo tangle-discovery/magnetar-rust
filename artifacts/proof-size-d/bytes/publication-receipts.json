@@ -1,0 +1,68 @@
+[
+  {
+    "start": 135,
+    "end": 136,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#11",
+      "tool": "knowledge_record",
+      "elapsedMs": 45481,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#11 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "start": 136,
+    "end": 137,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#12",
+      "tool": "knowledge_record",
+      "elapsedMs": 45443,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#12 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "start": 137,
+    "end": 153,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#13",
+      "tool": "knowledge_record",
+      "elapsedMs": 45363,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#13 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "start": 153,
+    "end": 154,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#14",
+      "tool": "knowledge_record",
+      "elapsedMs": 45396,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#14 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "start": 154,
+    "end": 160,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#15",
+      "tool": "knowledge_record",
+      "elapsedMs": 45015,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#15 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  },
+  {
+    "start": 160,
+    "end": 170,
+    "response": {
+      "running": true,
+      "receipt": "knowledge_record#16",
+      "tool": "knowledge_record",
+      "elapsedMs": 46124,
+      "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#16 when you are next woken. Continue other work, or end your turn to wait."
+    }
+  }
+]

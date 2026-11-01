@@ -1,0 +1,6 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-b9e7c48ba4d1 91b1827] Preserve durable byte accounting packet and publication recovery state
+ 5 files changed, 93 insertions(+)
+ create mode 100644 artifacts/proof-size-d/bytes/check_packet.py
+ create mode 100644 artifacts/proof-size-d/bytes/durable-partial.json
+ create mode 100644 artifacts/proof-size-d/bytes/prepare_pages.py
+ create mode 100644 artifacts/proof-size-d/bytes/publication-errors.json

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "3d17c0b",
+    "HEAD",
+    "--",
+    "crates",
+    "guests",
+    "vendor",
+    "Cargo.toml",
+    "Cargo.lock",
+    ".cargo",
+    "scripts"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "build_environment": {
+    "RUSTFLAGS": "UNSET",
+    "CARGO_ENCODED_RUSTFLAGS": "UNSET",
+    "RUSTC_WRAPPER": "sccache",
+    "RAYON_NUM_THREADS": "UNSET",
+    "MAGNETAR_THREADS": "UNSET",
+    "CARGO_TARGET_DIR": "UNSET"
+  },
+  "native_elf": "/home/agent/workspace/repo/target/release/magnetar-preprocess: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100/lib/ld-linux-x86-64.so.2, for GNU/Linux 3.10.0, not stripped\n/home/agent/workspace/repo/target/release/magnetar-prove:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100/lib/ld-linux-x86-64.so.2, for GNU/Linux 3.10.0, not stripped\n/home/agent/workspace/repo/target/release/magnetar-verify:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100/lib/ld-linux-x86-64.so.2, for GNU/Linux 3.10.0, not stripped\n"
+}

@@ -1,0 +1,203 @@
+{
+  "trace": {
+    "requested_cycles": 16384,
+    "retired_rv64i": 11727,
+    "padded_micro_rows": 16384,
+    "first_halted_index": 11727,
+    "halted_rows": 4657,
+    "a_rom": 6,
+    "mosaic_log_bits": 27,
+    "output": "6d0a5a22b81a7282"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/native_receipt",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-seed32.bin",
+        "16384"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 0.0034077080017596018,
+      "child_cpu_seconds": 0.0027519999999983114,
+      "child_lifetime_peak_rss_KiB": 308692,
+      "log": "command-0.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 0.026151165999181103,
+      "child_cpu_seconds": 0.03410800000000136,
+      "child_lifetime_peak_rss_KiB": 308692,
+      "log": "command-1.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-seed32.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 15.062813927001116,
+      "child_cpu_seconds": 37.606975999999996,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-2.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 0.037626045999786584,
+      "child_cpu_seconds": 0.03704100000000299,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-3.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/flipped.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 1,
+      "wall_seconds": 0.02634698400288471,
+      "child_cpu_seconds": 0.025714999999998156,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-4.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/wrong-output.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 1,
+      "wall_seconds": 0.008598210999480216,
+      "child_cpu_seconds": 0.008133000000001722,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-5.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin",
+        "--cycles",
+        "16385",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 1,
+      "wall_seconds": 0.004048391998367151,
+      "child_cpu_seconds": 0.0036320000000058528,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-6.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/cross-vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 0.007727371998043964,
+      "child_cpu_seconds": 0.010268999999994755,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-7.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/cross-vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 1,
+      "wall_seconds": 0.0020607470032700803,
+      "child_cpu_seconds": 0.0016799999999985715,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-8.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/proof.bin",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/vk.bin",
+        "--params",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/params.jsonl",
+        "--mosaic-log-bits",
+        "27",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384/anatomy.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-16384",
+      "exit": 0,
+      "wall_seconds": 0.06124619600086589,
+      "child_cpu_seconds": 0.05912200000000034,
+      "child_lifetime_peak_rss_KiB": 1101520,
+      "log": "command-9.log"
+    }
+  ],
+  "elf_sha256": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+  "elf": "guests/scale/bin/fibonacci-scale.e14.elf",
+  "seed32_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "proof_sha256": "6b38694673c53596336c61a7b4ad8dfe5a0e0ff4486f93511f536f3416f046b8",
+  "vk_sha256": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+  "gates": "honest accepts; flipped proof, wrong output, wrong request and cross-program key reject",
+  "scope": "program-free working directory; not OS read-denial jail; no full-system soundness claim"
+}

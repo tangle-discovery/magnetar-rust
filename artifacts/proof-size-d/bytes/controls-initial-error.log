@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/run_controls.py", line 30, in <module>
+    rustc_sha256=digest(Path(subprocess.check_output(['rustup','which','rustc'],text=True).strip())),
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'rustup'

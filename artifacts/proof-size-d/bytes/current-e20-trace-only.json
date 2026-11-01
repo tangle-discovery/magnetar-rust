@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/native_receipt",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/occupied-seed32.bin",
+    "1048576"
+  ],
+  "exit": 0,
+  "stdout": "{\"requested_cycles\":1048576,\"retired_rv64i\":732652,\"padded_micro_rows\":1048576,\"first_halted_index\":732652,\"halted_rows\":315924,\"a_rom\":6,\"mosaic_log_bits\":33,\"output\":\"7f511615282440b6\"}\n",
+  "stderr": "",
+  "scope": "current-source trace occupancy and geometry only; no duplicated prove",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "seed32_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "diagnostic_binary_sha256": "ad7284f324bc974b7fe149cb2f943974d0c69a52a0754fedf410776a70371d34",
+  "diagnostic_source_sha256": "9dd9c0d9b7ff89ee7a7b12ae6fcb64bd73ab182dc22f632dc3762fa060969397",
+  "source_commit": "91b1827871b56c909b9f436fdb4bfa2eb37ee355",
+  "crates_tree": "5d8a9daad3a4860177f9655170b4601b4c5e56e9",
+  "proof_bytes": "UNKNOWN; owned by prover-rate/d/profile"
+}

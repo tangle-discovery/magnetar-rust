@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    "crates",
+    "Cargo.toml",
+    "Cargo.lock",
+    ".cargo",
+    "vendor",
+    "guests",
+    "scripts"
+  ],
+  "exit_code": 0,
+  "source_at_entry": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "scope": "no production/check/guest changes by byte-accounting continuation"
+}

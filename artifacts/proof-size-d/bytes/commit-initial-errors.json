@@ -1,0 +1,23 @@
+{
+  "commit_argv": [
+    "git",
+    "-C",
+    "repo",
+    "commit",
+    "-m",
+    "Bind archived 25b proof and calibrate current native byte partitions"
+  ],
+  "commit_exit": 128,
+  "error": "Author identity unknown; unable to auto-detect email address",
+  "repair": "Set repository-local author to inherited HEAD author, no global config change",
+  "diff_check_argv": [
+    "git",
+    "-C",
+    "repo",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "diff_check_exit": 2,
+  "diff_check_scope": "Exact source snapshots and raw logs preserve original whitespace. Production serializer unchanged; no check lines edited."
+}

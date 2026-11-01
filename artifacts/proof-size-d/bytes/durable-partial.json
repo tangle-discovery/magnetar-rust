@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-01T10:34:10.805015+00:00",
+  "checkpoint_sha": "096ab7a481aec03a4003a78f18db672ceb99e4b0",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b9e7c48ba4d1",
+  "checked_partitions": 5,
+  "degraded_refusals": 35,
+  "published_pages": 135,
+  "remaining_pages": 35,
+  "current_e20": "UNKNOWN; prover-profile-owned; no duplicate",
+  "next": "finish evidence publication and final result; consume completed current e20 receipt if supplied",
+  "commands": [
+    "python3 artifacts/proof-size-d/bytes/calibrate.py",
+    "python3 artifacts/proof-size-d/bytes/prepare_pages.py"
+  ],
+  "publication_error": "HTTP502 on oversized bulk; bounded writes succeeded; most recent knowledge_read gave no structured page; retrying without assertion",
+  "publication_correction": "135/170 pages submitted. The first25 writes were explicitly confirmed; later bulk results may be running receipts and need Runtime completion notices. knowledge_read#10 is pending, not failed; do not reissue that read."
+}

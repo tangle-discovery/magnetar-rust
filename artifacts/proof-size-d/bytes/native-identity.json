@@ -1,0 +1,10 @@
+{
+  "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+  "status": "running",
+  "resources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  },
+  "source": "authenticated GET /v1/sandboxes/self/identity followed by exact bound sandbox get"
+}

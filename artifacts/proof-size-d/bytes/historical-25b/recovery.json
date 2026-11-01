@@ -1,0 +1,65 @@
+[
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/README.txt",
+    "exit": 0,
+    "bytes": 307,
+    "sha256": "1a28134c9cf0f443b80fe7f5b701438b5df8f6c6a94a4d39e3a7541cb929ca78"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/summary.csv",
+    "exit": 0,
+    "bytes": 338,
+    "sha256": "53a8fe67b849dff375706beb757925a128bfc88681d766c31df8558f574fbc37"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/logs/fibonacci-scale.20.prove.log",
+    "exit": 0,
+    "bytes": 8136,
+    "sha256": "797cf962d74c4289fe01aae309763be73678b99badeffcce3d4bd4dcd70a462b"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/runner.sh",
+    "exit": 0,
+    "bytes": 2417,
+    "sha256": "a7a9dab2b39858f0042220c5d3929a778279788811a9fba89cd68ddd79241681"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/proof.bin",
+    "exit": 0,
+    "bytes": 956804,
+    "sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/public.json",
+    "exit": 0,
+    "bytes": 187,
+    "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/seed.bin",
+    "exit": 0,
+    "bytes": 32,
+    "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/vk.bin",
+    "exit": 0,
+    "bytes": 155,
+    "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517"
+  },
+  {
+    "commit": "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+    "path": "benches/scale/diet6-rebase/run/fibonacci-scale.20/verify0.log",
+    "exit": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

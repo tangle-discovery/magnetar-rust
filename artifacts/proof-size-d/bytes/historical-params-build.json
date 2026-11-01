@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/deps",
+    "--extern",
+    "mpcs=/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/deps/libmpcs-df176a547d940d38.rlib",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical_params.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical_params"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}

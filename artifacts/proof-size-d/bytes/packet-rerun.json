@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "from pathlib import Path; p=Path(\"pages/magnetar-rust-sandbox/artifacts/proof-size-d/bytes/check_packet.py.md\"); exec(compile(p.read_text().split(\"```python\\n\",1)[1].rsplit(\"```\",1)[0],str(p),\"exec\"))"
+  ],
+  "cwd": "Knowledge store root",
+  "executed_at": "2026-11-01T10:43:01.652852+00:00",
+  "exit": 0,
+  "stdout": "KNOWLEDGE_BYTE_ACCOUNTING_PASS [{\"Mosaic\": 261576, \"bytes\": 457236, \"case\": \"current-4096\"}, {\"Mosaic\": 261576, \"bytes\": 457236, \"case\": \"current-16384\"}, {\"Mosaic\": 287016, \"bytes\": 537876, \"case\": \"occupied-4096\"}, {\"Mosaic\": 402120, \"bytes\": 675060, \"case\": \"occupied-16384\"}, {\"Mosaic\": 595112, \"bytes\": 956804, \"case\": \"historical-25b\"}]\n35 degraded controls refused; native gate receipts retained separately; established security 0, target 120\n",
+  "stderr": ""
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "label": "inherited-source-diff",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code",
+      "3d17c0b",
+      "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+      "--",
+      "crates",
+      "guests",
+      "Cargo.toml",
+      "Cargo.lock",
+      ".cargo",
+      "vendor",
+      "scripts/check-current-binding.py"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.008259608002845198,
+    "log": "inherited-source-diff.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matched": true
+  },
+  {
+    "label": "account-e20",
+    "argv": [
+      "python3",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/proof.bin",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--params",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/params.jsonl",
+      "--mosaic-log-bits",
+      "33",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/anatomy.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.10408220500175958,
+    "log": "account-e20.log",
+    "log_sha256": "87e5e5c270788496691753f45f72c710731c25e3b1d2b8ba6d44bd99c89a4720",
+    "matched": true
+  },
+  {
+    "label": "inherited-e20-honest",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.039324141001998214,
+    "log": "inherited-e20-honest.log",
+    "log_sha256": "b0ac1f67128373ba61a34cd20cd4fc8a087a57c19eb2aa2810bb655d76e6e19b",
+    "matched": true
+  },
+  {
+    "label": "inherited-e20-modified-proof",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.028031372999976156,
+    "log": "inherited-e20-modified-proof.log",
+    "log_sha256": "97a3d9df5f8eece4ee75e393f1c4c840b73b12f5c706107c3d54ad939f28b58a",
+    "matched": true
+  },
+  {
+    "label": "inherited-e20-wrong-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/wrong-output.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.008635266000055708,
+    "log": "inherited-e20-wrong-output.log",
+    "log_sha256": "6aa300779a4f029e6e0a0da2bff892449ee1072bcd442f831cae98cf9b40dfb5",
+    "matched": true
+  },
+  {
+    "label": "inherited-e20-wrong-budget",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "1048575",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.011062599998695077,
+    "log": "inherited-e20-wrong-budget.log",
+    "log_sha256": "21a6500c1450d897528d197124426e85de38c59537a0032324a6e63a8c93c114",
+    "matched": true
+  },
+  {
+    "label": "inherited-e20-wrong-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/wrong-program-vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.002048681999440305,
+    "log": "inherited-e20-wrong-key.log",
+    "log_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "matched": true
+  },
+  {
+    "label": "build",
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.06603589299993473,
+    "log": "build.log",
+    "log_sha256": "f2f3439350bfd0ed3a40d45116793c2a1ed17d30209f6ae49fc2b7d5191fa4db",
+    "matched": true
+  },
+  {
+    "label": "selfcheck",
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 4.116151310001442,
+    "log": "selfcheck.log",
+    "log_sha256": "35e0dc75526d67c25ed3e6a0aee743a775deffd307fa72cf7841216c675ff18d",
+    "matched": true
+  },
+  {
+    "label": "current-binding-help",
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--help"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.07061365399931674,
+    "log": "current-binding-help.log",
+    "log_sha256": "e7e7f7701ea60fb152c0ab9b5041ef90a020997116884433b417e8de7e799d8c",
+    "matched": true
+  },
+  {
+    "label": "current-binding",
+    "argv": [
+      "python3",
+      "scripts/check-current-binding.py",
+      "--out",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-binding",
+      "--seed",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 2.8565552799991565,
+    "log": "current-binding.log",
+    "log_sha256": "e629455fa2a2a666e592929ef9ea3a0cc7c8e57ef2134e8c5284ba313cc18fef",
+    "matched": true
+  },
+  {
+    "label": "known-failure-keccak-f1600",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/seed32.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/keccak-f1600.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/keccak-f1600.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.09470764499928919,
+    "log": "known-failure-keccak-f1600.log",
+    "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd",
+    "matched": true
+  },
+  {
+    "label": "known-failure-sha256-merkle-path",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/seed32.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/sha256-merkle-path.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/sha256-merkle-path.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.1146818359993631,
+    "log": "known-failure-sha256-merkle-path.log",
+    "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd",
+    "matched": true
+  }
+]

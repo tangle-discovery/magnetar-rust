@@ -1,0 +1,13 @@
+{
+  "knowledge_record_first_bulk": {
+    "error": "HTTP502 unexpected server response",
+    "payload_bytes": 1220421,
+    "write_status": "account.py page missing immediately afterward; smaller write succeeded"
+  },
+  "shell_output_limit": {
+    "chars_returned": 1048606,
+    "error": "JSON parse bad control character at position524288 after output cap",
+    "repair": "bounded parallel reads of300000chars"
+  },
+  "current_e20": "UNKNOWN; owned by prover-rate/d/profile, requested via Knowledge; no duplicated prove"
+}

@@ -1,0 +1,86 @@
+{
+  "source": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "crates_tree": "5d8a9daad3a4860177f9655170b4601b4c5e56e9",
+  "checks": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "evidence": "build.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "evidence": "selfcheck.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--help"
+      ],
+      "exit": 0,
+      "evidence": "binding-help.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "artifacts/proof-size-d/bytes/current-binding",
+        "--seed",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "exit": 0,
+      "evidence": "current-binding/receipt.json"
+    }
+  ],
+  "selfcheck_result": "PASS=14 FAIL=0 SKIP=0",
+  "known_guest_failures": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/seed32.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-keccak-f1600/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-keccak-f1600/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/seed32.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-sha256-merkle-path/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-sha256-merkle-path/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n"
+    }
+  ],
+  "scope": "selfcheck default guest is not full-workload acceptance; required guest failures retained; established security0 target120"
+}

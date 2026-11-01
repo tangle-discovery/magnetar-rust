@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "scripts/check-current-binding.py",
+    "--help"
+  ],
+  "exit": 0,
+  "stdout": "usage: check-current-binding.py [-h] --out OUT [--seed SEED]\n\noptions:\n  -h, --help   show this help message and exit\n  --out OUT\n  --seed SEED  optional exact 32-byte hex input\n",
+  "stderr": ""
+}

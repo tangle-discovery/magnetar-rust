@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "pages/magnetar-rust-sandbox/artifacts/proof-size-d/bytes/continuation/check_packet.py.md", line 80, in <module>
+    rows.append({'case':name,'bytes':len(b),'Mosaic':result['sections'][-1]['bytes']})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pages/magnetar-rust-sandbox/artifacts/proof-size-d/bytes/continuation/check_packet.py.md", line 23, in binary
+    BASE=Path('pages/magnetar-rust-sandbox/artifacts/proof-size-d/bytes')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding
