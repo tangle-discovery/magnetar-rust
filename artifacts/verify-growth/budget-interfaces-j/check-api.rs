@@ -37,8 +37,9 @@ fn main() {
     let end = mvm::micro::run_micro_with_retired_budget_from(&prog,&exp,input,1<<24,7,exp.entry_micro_pc,
         &mut |r| observed.push(r.clone())).unwrap();
     assert!(matches!(end,mvm::micro::MicroEnd::Halted {retired:7,..}));
-    assert_eq!(observed.len(),7);
-    assert!(observed.iter().all(|r| !r.halted));
+    assert_eq!(observed.len(),8);
+    assert_eq!(observed.iter().filter(|r| !r.halted).count(),7);
+    assert!(observed.last().unwrap().halted);
     for n in [6,7,9] {
         let expected = if n < 7 {Some("did not halt within requested --cycles 6")} else {None};
         for (api,res) in [
