@@ -1,0 +1,81 @@
+{
+  "scope": "independent parent native q-round construction review only; no integrated proof, time or proof-size qualification",
+  "copied_exact_source_commit": "eeab4e3454f45019fcc68b04259174fda73e0e9b",
+  "oracle_commit": "4dd28480c426bc68d8fe98699cb6b2304a2ac3ed",
+  "parent_source_before_review": "4dd28480c426bc68d8fe98699cb6b2304a2ac3ed",
+  "nativeSandboxID": "sandbox-842a85c41f5b",
+  "compiler": "rustc 1.93.1 (01f6ddf75 2026-02-11)\nbinary: rustc\ncommit-hash: 01f6ddf7588f42ae2d7eb0a2f21d44e8e96674cf\ncommit-date: 2026-02-11\nhost: x86_64-unknown-linux-gnu\nrelease: 1.93.1\nLLVM version: 21.1.8\n",
+  "compile_argv": [
+    "/opt/cache/cargo/bin/rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "benches/tape-publicio-qfold.rs",
+    "--extern",
+    "mfield=target/release/libmfield.rlib",
+    "-L",
+    "dependency=target/release/deps",
+    "-o",
+    "artifacts/proof-size-d/tape-qfold/parent-native"
+  ],
+  "rerun_argv": [
+    "artifacts/proof-size-d/tape-qfold/parent-native",
+    "--self-check",
+    "--seed",
+    "6d61676e65746172"
+  ],
+  "observed_exit": 0,
+  "observed_result": {
+    "gate": "qfold dense differential PASS",
+    "seed": "6d61676e65746172",
+    "cases": 384,
+    "rounds": 960,
+    "independent_oracle_commit": "4dd28480c426bc68d8fe98699cb6b2304a2ac3ed",
+    "independent_cases": 421,
+    "independent_rounds": 1051,
+    "peer_fixture_cases": 37,
+    "degraded_rejected": 3265,
+    "kernel_f256_muls": 20952,
+    "kernel_f256_adds": 35619,
+    "mixed_zero_coefficients": [
+      0,
+      1,
+      1
+    ]
+  },
+  "source_and_build_sha256": {
+    "benches/tape-publicio-qfold.rs": "83b9ee0349f3bf843e0f2c5936c3e4f9d0f58eeca47a00ec74891b96b488657f",
+    "artifacts/proof-size-d/tape-qfold/oracle-4dd28480.rs": "eb1d81514f54800e7e282a97b95911b7efd3e043603f9b1a074d609732be29a6",
+    "benches/tape-publicio-pair-reference.rs": "eb1d81514f54800e7e282a97b95911b7efd3e043603f9b1a074d609732be29a6",
+    "target/release/libmfield.rlib": "c1e67341c3b077fb2db32dd8ddc7c0ee303630742a5715c2bed5e596db5e4f2f",
+    "artifacts/proof-size-d/tape-qfold/parent-native": "3a63a246db4f42764e50342f681fc9ddbcbe2aeb44a4a9571502e9f58ee25efc"
+  },
+  "whole_system_established_bits": 0,
+  "target_bits": 120,
+  "unknown": [
+    "integrated publicIO CPU/mask/address/ECIN authentication",
+    "ECOUT full a1 authenticated read and range 1..8",
+    "full Tape69/alloc128 consumer",
+    "complete PCS/interactive knowledge/NI composition"
+  ],
+  "required_open_claims": [
+    "correctness-keccak-f1600",
+    "correctness-sha256-merkle-path",
+    "correctness-stream-copy",
+    "fiat-shamir-standard-hash",
+    "ligerito-evaluation",
+    "mosaic-pcs",
+    "reference-rv64i",
+    "router-shifts",
+    "router-subword-stores",
+    "security-bits",
+    "shout-bytecode",
+    "twist-ram",
+    "twist-registers",
+    "virtual-spartan"
+  ],
+  "open_dispute": "c309bb08b9af",
+  "rc5_failure": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1"
+}
