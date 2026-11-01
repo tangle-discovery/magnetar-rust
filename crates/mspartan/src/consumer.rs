@@ -48,18 +48,30 @@ pub struct PrefixProof {
     pub increment_value: F256,
 }
 
-/// Sealed evidence of a checked reduction, NOT evidence that the increment
-/// output claim has already been opened. Only verify() constructs this type.
+/// Sealed evidence of a checked reduction. Every output still needs
+/// authentication; only consumer verification constructs this type.
 #[derive(Clone, Debug)]
 pub struct ReductionReceipt {
-    spec: PrefixState,
-    input: VirtualClaim,
-    output: VirtualClaim,
+    pub(crate) spec: CheckedSpec,
+    pub(crate) input: VirtualClaim,
+    pub(crate) outputs: Vec<VirtualClaim>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum CheckedSpec {
+    Prefix(PrefixState),
+    Store(crate::store_consumer::StoreRouter),
 }
 
 impl ReductionReceipt {
+    /// Legacy one-leaf accessor. A multi-leaf reduction must use outputs()
+    /// so an integration cannot silently discard six of a store's leaves.
     pub fn output(&self) -> &VirtualClaim {
-        &self.output
+        assert_eq!(self.outputs.len(), 1, "authenticate every consumer output");
+        &self.outputs[0]
+    }
+    pub fn outputs(&self) -> &[VirtualClaim] {
+        &self.outputs
     }
 }
 
@@ -67,7 +79,7 @@ fn same_claim(a: &VirtualClaim, b: &VirtualClaim) -> bool {
     a.poly == b.poly && a.point == b.point && a.value == b.value
 }
 
-fn poly_words(id: PolyId) -> [u64; 2] {
+pub(crate) fn poly_words(id: PolyId) -> [u64; 2] {
     match id {
         PolyId::Segment(i) => [0, i as u64],
         PolyId::Aux(i) => [1, i as u64],
@@ -256,13 +268,13 @@ impl PrefixState {
         let mut point = rho[self.log_width..].to_vec();
         point.extend_from_slice(&rho[..self.log_width]);
         Ok(ReductionReceipt {
-            spec: self.clone(),
+            spec: CheckedSpec::Prefix(self.clone()),
             input: input.clone(),
-            output: VirtualClaim {
+            outputs: vec![VirtualClaim {
                 poly: self.increment,
                 point,
                 value: proof.increment_value,
-            },
+            }],
         })
     }
 
@@ -305,6 +317,7 @@ impl PrefixState {
 pub enum SegmentRoute {
     Direct,
     PrefixState(PrefixState),
+    Store(crate::store_consumer::StoreRouter),
     Pending(String),
 }
 
@@ -345,7 +358,17 @@ impl ConsumerPlan {
             return Err(ConsumerError::Shape);
         }
         for (segment, route) in layout.segments.iter().filter(|s| !s.padding).zip(&routes) {
+            if let SegmentRoute::Store(spec) = route {
+                spec.check_layout(layout, log_cycles, segment, &routes)?;
+            }
             if let SegmentRoute::PrefixState(spec) = route {
+                let leaves: Vec<_> = layout
+                    .segments
+                    .iter()
+                    .filter(|s| !s.padding)
+                    .zip(&routes)
+                    .filter(|(s, _)| s.id == spec.increment)
+                    .collect();
                 if spec.output != segment.id
                     || spec.log_width != segment.log_len
                     || spec.log_cycles != log_cycles
@@ -353,6 +376,9 @@ impl ConsumerPlan {
                     // decomposed segment needs a subcube-aware consumer;
                     // matching a repeated code and dimension is insufficient.
                     || layout.segments.iter().filter(|s| !s.padding && s.id == segment.id).count() != 1
+                    || leaves.len() != 1
+                    || leaves[0].0.log_len != spec.log_width
+                    || !matches!(leaves[0].1, SegmentRoute::Direct)
                 {
                     return Err(ConsumerError::Shape);
                 }
@@ -393,7 +419,7 @@ impl ConsumerPlan {
             match route {
                 SegmentRoute::Direct => result.direct.push(input.clone()),
                 SegmentRoute::Pending(_) => return Err(ConsumerError::MissingConsumer(slot)),
-                SegmentRoute::PrefixState(spec) => {
+                SegmentRoute::PrefixState(_) | SegmentRoute::Store(_) => {
                     let matches: Vec<_> = receipts
                         .iter()
                         .enumerate()
@@ -403,11 +429,18 @@ impl ConsumerPlan {
                         return Err(ConsumerError::MissingConsumer(slot));
                     }
                     let (index, (_, receipt)) = matches[0];
-                    if &receipt.spec != spec || !same_claim(&receipt.input, input) {
+                    let correct_spec = match (route, &receipt.spec) {
+                        (SegmentRoute::PrefixState(a), CheckedSpec::Prefix(b)) => a == b,
+                        (SegmentRoute::Store(a), CheckedSpec::Store(b)) => a == b,
+                        _ => false,
+                    };
+                    if !correct_spec || !same_claim(&receipt.input, input) {
                         return Err(ConsumerError::ReceiptIdentity(slot));
                     }
                     used[index] = true;
-                    result.consumer_outputs.push(receipt.output.clone());
+                    result
+                        .consumer_outputs
+                        .extend(receipt.outputs.iter().cloned());
                 }
             }
         }

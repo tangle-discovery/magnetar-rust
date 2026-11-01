@@ -6,3 +6,7 @@ checked-binding/native-prefix
 latest-binding/check-binding
 latest-binding/native-prefix
 latest-source/immutable-bins/
+continuation/**/immutable-bins/
+continuation/**/native-store
+continuation/**/check-binding
+continuation/**/native-prefix

@@ -1,0 +1,159 @@
+//! Native C3domainv4 exact-VS replay plus a lower VS -> consumers -> PCS
+//! scenario whose committed witness contains ZERO StateIn/Out/RamWv values.
+//! Every other virtual segment remains committed; no full C3 activation.
+use marith::layout::{Layout, SegId};
+use mfield::{tower256::F256, K};
+use mhash::{dom, Transcript};
+use mpoly::{PolyId, VirtualClaim};
+use mprove::{c3, pcs, protocol3, Vk};
+use mspartan::consumer::{ConsumerPlan, PrefixState, SegmentRoute};
+use mspartan::store_consumer::StoreInputs;
+use mspartan::WitnessBits;
+use msumcheck::BitTab;
+use std::sync::Arc;
+include!("root-c3-registry.rs");
+
+fn direct_table(sys: &protocol3::VsSystem, base: usize, width: usize) -> Arc<BitTab> {
+    let rows=1usize << sys.log_t;
+    let mut out=BitTab::zeroed(width*rows);
+    for j in 0..rows { for b in 0..width {
+        if sys.w_rows.bit(j,base+b)==1 { out.set_bit(b+j*width); }
+    }}
+    Arc::new(out)
+}
+fn store_data(sys: &protocol3::VsSystem, layout: &Layout) -> StoreInputs {
+    StoreInputs {
+        source: direct_table(sys,layout.col_base(SegId::StoreCopy) as usize,128),
+        low:std::array::from_fn(|b| direct_table(sys,layout.col_base(SegId::LowBits) as usize+b,1)),
+        enable:direct_table(sys,layout.col_base(SegId::Flags) as usize+14,1),
+    }
+}
+fn check_leaves(sys: &protocol3::VsSystem, layout: &Layout, leaves: &[VirtualClaim]) {
+    let n=sys.log_t as usize;
+    for leaf in leaves {
+        let code=match leaf.poly { PolyId::Segment(c)=>c,_=>panic!("nonsegment leaf") };
+        let cubes:Vec<_>=layout.seg_subcubes().into_iter().filter(|c| c.id.unwrap().code()==code && c.log_len as usize+n==leaf.point.len()).collect();
+        assert_eq!(cubes.len(),1,"ambiguous residual subcube");
+        let cube=cubes[0]; let width=1usize << cube.log_len;
+        let data=direct_table(sys,cube.start as usize,width);
+        let table:Vec<_>=data.to_bytes().iter().map(|b| K(*b as u128)).collect();
+        let pt:Vec<_>=leaf.point[n..].iter().chain(&leaf.point[..n]).copied().collect();
+        assert_eq!(leaf.value,mpoly::mle_eval256(&table,&pt));
+    }
+}
+enum SavedConsumer {
+    Store(mspartan::store_consumer::StoreProof),
+    Prefix(PrefixState,mspartan::consumer::PrefixProof),
+}
+fn main() {
+    let args:Vec<_>=std::env::args().collect(); assert_eq!(args.len(),6);
+    let prog=mvm::elf::load(&std::fs::read(&args[1]).unwrap()).unwrap();
+    let seed:[u8;32]=std::fs::read(&args[2]).unwrap().try_into().unwrap();
+    let vk=Vk::from_bytes(&std::fs::read(&args[3]).unwrap()).unwrap();
+    let bytes=std::fs::read(&args[4]).unwrap(); let mut native=c3::c3_from_bytes(&bytes).unwrap();
+    let public=mprove::PublicJson::from_json(&std::fs::read_to_string(&args[5]).unwrap()).unwrap();
+    native.output=(0..public.output_hex.len()).step_by(2).map(|i|u8::from_str_radix(&public.output_hex[i..i+2],16).unwrap()).collect();
+    c3::verify_c3_for_cycles(&vk,&seed,&native.output,&bytes,native.requested_cycles as u64).unwrap();
+    let sys=protocol3::build_vs(&prog,&seed,native.requested_cycles as u64).unwrap();
+    let layout=Layout::new(sys.a_rom,30,sys.log_t); let n=sys.log_t as usize;
+    let store=virtual_store_spec(&layout).unwrap(); let data=store_data(&sys,&layout);
+    let replay=|| {
+        let mut ts=Transcript::new(c3::C3_TRANSCRIPT);
+        c3::bind_c3_statement(&mut ts,&vk,&seed,&native.output,sys.log_t,native.retired,
+            native.requested_cycles,native.mosaic_section[..32].try_into().unwrap()).unwrap();
+        let vs=protocol3::vs_proof_from_bytes(&native.vs_section).unwrap();
+        let claims=protocol3::verify_vs(sys.a_rom,sys.log_t,&seed,&vs,&mut ts).unwrap();
+        (ts,claims)
+    };
+    let (mut tp,claims)=replay(); let (mut tv,verifier_claims)=replay();
+    let slot=claims.iter().position(|c|c.poly==PolyId::Segment(SegId::RamWv.code())).unwrap();
+    let proof=store.prove(&claims[slot],&data,&mut tp).unwrap();
+    let payload=store.encode(&proof).unwrap();
+    let proof=store.decode(&payload).unwrap();
+    let checked=store.verify(&verifier_claims[slot],&proof,&mut tv).unwrap();
+    check_leaves(&sys,&layout,checked.outputs());
+    assert_eq!(tp.challenge_field256(dom::PCS),tv.challenge_field256(dom::PCS));
+    let mut bad=claims[slot].clone(); bad.value=bad.value+F256::ONE;
+    let (mut tv,_)=replay(); assert!(store.verify(&bad,&proof,&mut tv).is_err());
+    println!("C3_V4_EXACT_STORE_REPLAY_PASS log_t={} payload_bytes={} leaves={}",n,payload.len(),checked.outputs().len());
+    std::fs::write(format!("{}.store-consumer",args[4]),payload).unwrap();
+
+    // Eliminate all three covered virtual VALUE tables from the committed
+    // witness before any challenges. Their allocated slots contain zeros.
+    let covered=[SegId::RamWv,SegId::StateIn,SegId::StateOut];
+    let mut rows=vec![vec![0u8;sys.w_rows.w_vars()];sys.w_rows.rows()];
+    let mut erased_ones=0;
+    for j in 0..rows.len() { for c in 0..rows[j].len() {
+        let erased=covered.iter().any(|&s| c>=layout.col_base(s) as usize && c<(layout.col_base(s)+layout.alloc_width(s) as u64) as usize);
+        let bit=sys.w_rows.bit(j,c);
+        if erased { erased_ones+=bit as usize; } else { rows[j][c]=bit; }
+    }}
+    assert!(erased_ones>0);
+    let projected=WitnessBits::from_bits(&rows,sys.w_rows.w_vars()); drop(rows);
+    let prepared=pcs::prepare_pcs(&projected,sys.a_rom,sys.log_t,vec![]).unwrap();
+    let cm=prepared.cm_g;
+    let start=|| {
+        let mut ts=Transcript::new("Magnetar/partial-virtual-store-native/v1");
+        c3::bind_c3_statement(&mut ts,&vk,&seed,&native.output,sys.log_t,native.retired,native.requested_cycles,&cm).unwrap();
+        ts
+    };
+    let mut tp=start();
+    let (vs,_)=protocol3::prove_vs(&sys,&seed,&mut tp).unwrap();
+    let mut tv=start(); let claims=protocol3::verify_vs(sys.a_rom,sys.log_t,&seed,&vs,&mut tv).unwrap();
+    let mut routes=vec![]; let mut receipts=vec![]; let mut saved=vec![];
+    for (slot,c) in claims.iter().enumerate() {
+        match c.poly {
+            PolyId::Segment(code) if code==SegId::RamWv.code() => {
+                let proof=store.prove(c,&data,&mut tp).unwrap();
+                let bytes=store.encode(&proof).unwrap();
+                let receipt=store.verify(c,&store.decode(&bytes).unwrap(),&mut tv).unwrap();
+                check_leaves(&sys,&layout,receipt.outputs());
+                saved.push((slot,SavedConsumer::Store(proof)));
+                receipts.push((slot,receipt)); routes.push(SegmentRoute::Store(store.clone()));
+            },
+            PolyId::Segment(code) if code==SegId::StateIn.code() || code==SegId::StateOut.code() => {
+                let width=layout.alloc_width(SegId::IncState) as usize;
+                let initial=(0..width).map(|b|if b<sys.a_rom as usize {((vk.entry_micro_pc >> b)&1) as u8} else {0}).collect();
+                let spec=PrefixState::new(c.poly,PolyId::Segment(SegId::IncState.code()),n,width.trailing_zeros() as usize,
+                    initial,code==SegId::StateOut.code()).unwrap();
+                let proof=spec.prove(c,direct_table(&sys,layout.col_base(SegId::IncState) as usize,width),&mut tp).unwrap();
+                let receipt=spec.verify(c,&proof,&mut tv).unwrap();
+                check_leaves(&sys,&layout,receipt.outputs());
+                saved.push((slot,SavedConsumer::Prefix(spec.clone(),proof)));
+                receipts.push((slot,receipt)); routes.push(SegmentRoute::PrefixState(spec));
+            },
+            _=>routes.push(SegmentRoute::Direct),
+        }
+    }
+    let plan=ConsumerPlan::new(&sys.seg,n,routes).unwrap();
+    let pending=plan.resolve(&claims,&receipts).unwrap();
+    assert_eq!(pending.consumer_outputs.len(),9);
+    // Only residual committed claims reach PCS. No erased virtual claim is
+    // passed to this PCS; its zero slots cannot authenticate the VS values.
+    let mut residuals=vec![];
+    for (_,r) in &receipts { residuals.extend(virtual_store_residuals(r,sys.log_t).unwrap()); }
+    let checkpoint=|| {
+        let mut ts=start();
+        let exact=protocol3::verify_vs(sys.a_rom,sys.log_t,&seed,&vs,&mut ts).unwrap();
+        for (slot,p) in &saved {
+            match p {
+                SavedConsumer::Store(p) => { store.verify(&exact[*slot],p,&mut ts).unwrap(); },
+                SavedConsumer::Prefix(s,p) => { s.verify(&exact[*slot],p,&mut ts).unwrap(); },
+            }
+        }
+        ts
+    };
+    let pcs=pcs::open_prepared_pcs(prepared,&pending.direct,&residuals,&mut tp).unwrap();
+    pcs::verify_pcs_after_commit(sys.a_rom,sys.log_t,&[],&pending.direct,&residuals,&pcs,&mut tv).unwrap();
+    assert_eq!(tp.challenge_field256(dom::PCS),tv.challenge_field256(dom::PCS));
+    for i in 0..residuals.len() {
+        let mut bad=residuals.clone(); bad[i].2=bad[i].2+F256::ONE;
+        assert!(pcs::verify_pcs_after_commit(sys.a_rom,sys.log_t,&[],&pending.direct,&bad,&pcs,&mut checkpoint()).is_err());
+    }
+    let mut badroot=start(); badroot.absorb_bytes(dom::PCS,b"changed verifier-owned root");
+    assert!(protocol3::verify_vs(sys.a_rom,sys.log_t,&seed,&vs,&mut badroot).is_err());
+    let full=virtual_consumer_plan(&vk,&layout).unwrap();
+    assert!(matches!(full.resolve(&claims,&receipts),Err(mspartan::consumer::ConsumerError::MissingConsumer(0))));
+    println!("PARTIAL_UNCOMMITTED_PCS_PASS covered=RamWv,StateIn,StateOut erased_ones={} leaves=9 all_leaf_changes_reject=9",erased_ones);
+    println!("FULL_VIRTUAL_COVERAGE=MissingConsumer(0); all other virtual commitments retained; established_bits=0");
+}
