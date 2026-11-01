@@ -1,0 +1,59 @@
+{
+  "kind": "evidence",
+  "baseline": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "bdade7782c35444f5bbc919847c0b8cd3cb03a1f69e62960f5fac2e03600047f",
+    "crates/msumcheck/src/compact.rs": "0a1db69e716c7f341179ec7508b703c4195e9868107608c1d0d2a5022e694627",
+    "crates/mprove/examples/factor_diff.rs": "f143170159c157584f8e11b20400302e6a06d25000ffcb30d941c605602bd043",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mpoly/src/lib.rs": "ef8b646232b66dd99f7a2fad151e293531d321bec49540c87f5e9517a053d820",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mprove/src/wire.rs": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "prerequisite": {
+    "original": "a7f02bc",
+    "recovered": "8bd9993",
+    "method": "mle_eval_bits256 via existing mpoly::eq_table256"
+  },
+  "field_step": "0072713",
+  "canonical_apis": [
+    "mfield::tower256::F256",
+    "F256::{from_k,canonical_bytes,from_canonical_bytes}",
+    "mpoly::{eq_table256,eq_eval256,mle_eval256,fold_table256}",
+    "mhash::Transcript::{challenge_field256,absorb_field256,absorb_bytes}",
+    "wire::{put_field256,put_fields256,SectionReader::field256}",
+    "msumcheck::{CFactor::Eq,CFactor::eq256,SumcheckBuilder::try_new256}"
+  ],
+  "modified_production": [
+    "crates/msumcheck/src/compact.rs",
+    "crates/mprove/src/memstages.rs"
+  ],
+  "root_owned_untouched": [
+    "crates/mprove/src/c3.rs",
+    "crates/mprove/src/pcs.rs"
+  ],
+  "pcs_boundary": "prove_tape/verify_tape keep the existing (u32, Vec<F256>, F256) claim type; canonicalpcsmod must retain both limbs. No PCS patch or replacement primitive is supplied.",
+  "root_c3_patch": "artifacts/proof-size/tape-a/integration/root-c3-tape256.patch; one transcript-domain constant only, git apply --check passes on current unchanged c3.rs",
+  "joint_pcs_31042d0": "NOT integrated/tested by this leaf; root owns merge and joint gate",
+  "root_gate_needed": [
+    "audit/rebind source-specific security ledger rather than relaxing old check",
+    "apply/resolve protocol transcript domain version",
+    "re-run joint PCS integration and outside certificate"
+  ],
+  "preserved": {
+    "S": 149,
+    "rho": "1/8",
+    "security_bits": 0
+  },
+  "bytes": {
+    "before": 443476,
+    "field_step": 443492,
+    "absorption_step": 443492,
+    "tape_before": 26052,
+    "tape_after": 26068,
+    "mosaic_before_after": 256488,
+    "true_2pow20_repaired": "UNKNOWN"
+  }
+}

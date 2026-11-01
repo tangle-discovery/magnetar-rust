@@ -89,6 +89,11 @@ def field_premises(source, compact):
     assert 'ts.absorb_field256(dom::TWIST, v)' in p
     assert 'ts.absorb_field256(dom::TWIST, proof.d4)' in v
     assert p.count('mle_eval_bits256(') == 3
+    sp, sv = (inventory.body(source, n) for n in ['sc_prove', 'sc_verify'])
+    assert 'put_fields256(&mut final_bytes, &flat)' in sp
+    assert 'rec.ts.absorb_bytes(spec.domv, &final_bytes)' in sp
+    assert 'put_fields256(&mut final_bytes, &proof.finals)' in sv
+    assert 'ts.absorb_bytes(domv, &final_bytes)' in sv
 
 
 def native_codec(proof_path, rows):

@@ -1,0 +1,279 @@
+{
+  "kind": "evidence",
+  "source_commit": "00727138b469da932b74ad91f4e9d16079776099",
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "bdade7782c35444f5bbc919847c0b8cd3cb03a1f69e62960f5fac2e03600047f",
+    "crates/msumcheck/src/compact.rs": "0a1db69e716c7f341179ec7508b703c4195e9868107608c1d0d2a5022e694627",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258"
+  },
+  "field_bits": 256,
+  "geometries": [
+    {
+      "log_t": 6,
+      "log_output": 5,
+      "sumcheck_rounds": 145,
+      "sumcheck_degrees": [
+        22,
+        53,
+        48,
+        72,
+        101,
+        35,
+        62,
+        36,
+        24
+      ],
+      "sumcheck_degree_union": 453,
+      "fresh_point_calls": 15,
+      "weighting_events": 13,
+      "weighting_rows": [
+        {
+          "event": "S1v",
+          "point_dimensions": [
+            6
+          ],
+          "degree": 6
+        },
+        {
+          "event": "S1c",
+          "point_dimensions": [
+            16
+          ],
+          "degree": 16
+        },
+        {
+          "event": "S1t",
+          "point_dimensions": [
+            18
+          ],
+          "degree": 18
+        },
+        {
+          "event": "S2n",
+          "point_dimensions": [
+            5
+          ],
+          "degree": 5
+        },
+        {
+          "event": "S3n",
+          "point_dimensions": [
+            9,
+            5,
+            3
+          ],
+          "degree": 17
+        },
+        {
+          "event": "S4b",
+          "point_dimensions": [
+            15
+          ],
+          "degree": 15
+        },
+        {
+          "event": "S4c",
+          "point_dimensions": [
+            19
+          ],
+          "degree": 19
+        },
+        {
+          "event": "S6",
+          "point_dimensions": [
+            6
+          ],
+          "degree": 6
+        },
+        {
+          "event": "S7",
+          "point_dimensions": [
+            6
+          ],
+          "degree": 6
+        },
+        {
+          "event": "D1",
+          "point_dimensions": [
+            8
+          ],
+          "degree": 8
+        },
+        {
+          "event": "D2",
+          "point_dimensions": [
+            5
+          ],
+          "degree": 5
+        },
+        {
+          "event": "D3",
+          "point_dimensions": [
+            5
+          ],
+          "degree": 5
+        },
+        {
+          "event": "D4",
+          "point_dimensions": [
+            12
+          ],
+          "degree": 12
+        }
+      ],
+      "fresh_weight_degree_union": 138,
+      "conditional_weighting_error": {
+        "numerator": "69",
+        "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      },
+      "conditional_sumcheck_error": {
+        "numerator": "453",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "conditional_combined_error": {
+        "numerator": "591",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      }
+    },
+    {
+      "log_t": 20,
+      "log_output": 20,
+      "sumcheck_rounds": 301,
+      "sumcheck_degrees": [
+        50,
+        95,
+        76,
+        531,
+        603,
+        63,
+        104,
+        78,
+        52
+      ],
+      "sumcheck_degree_union": 1652,
+      "fresh_point_calls": 15,
+      "weighting_events": 13,
+      "weighting_rows": [
+        {
+          "event": "S1v",
+          "point_dimensions": [
+            20
+          ],
+          "degree": 20
+        },
+        {
+          "event": "S1c",
+          "point_dimensions": [
+            30
+          ],
+          "degree": 30
+        },
+        {
+          "event": "S1t",
+          "point_dimensions": [
+            32
+          ],
+          "degree": 32
+        },
+        {
+          "event": "S2n",
+          "point_dimensions": [
+            20
+          ],
+          "degree": 20
+        },
+        {
+          "event": "S3n",
+          "point_dimensions": [
+            23,
+            20,
+            3
+          ],
+          "degree": 46
+        },
+        {
+          "event": "S4b",
+          "point_dimensions": [
+            29
+          ],
+          "degree": 29
+        },
+        {
+          "event": "S4c",
+          "point_dimensions": [
+            33
+          ],
+          "degree": 33
+        },
+        {
+          "event": "S6",
+          "point_dimensions": [
+            20
+          ],
+          "degree": 20
+        },
+        {
+          "event": "S7",
+          "point_dimensions": [
+            20
+          ],
+          "degree": 20
+        },
+        {
+          "event": "D1",
+          "point_dimensions": [
+            23
+          ],
+          "degree": 23
+        },
+        {
+          "event": "D2",
+          "point_dimensions": [
+            5
+          ],
+          "degree": 5
+        },
+        {
+          "event": "D3",
+          "point_dimensions": [
+            5
+          ],
+          "degree": 5
+        },
+        {
+          "event": "D4",
+          "point_dimensions": [
+            26
+          ],
+          "degree": 26
+        }
+      ],
+      "fresh_weight_degree_union": 309,
+      "conditional_weighting_error": {
+        "numerator": "309",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "conditional_sumcheck_error": {
+        "numerator": "413",
+        "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+      },
+      "conditional_combined_error": {
+        "numerator": "1961",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      }
+    }
+  ],
+  "calibration_controls": 2,
+  "scope": "Conditional on committed nonzero identities and terminal claims. Excludes other reductions, PCS, Fiat-Shamir, and relation adequacy.",
+  "security_bits": 0,
+  "whole_system_certificate": "UNKNOWN",
+  "native_codec": {
+    "total_bytes": 443492,
+    "tape_bytes": 26068,
+    "mosaic_bytes": 256488,
+    "coefficient_fields": 598,
+    "final_fields": 194,
+    "d4_bytes": 32
+  }
+}

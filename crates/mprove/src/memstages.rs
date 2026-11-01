@@ -969,6 +969,11 @@ pub fn sc_prove(
             fi += 1;
         }
     }
+    // Factor finals are prover messages, including values forwarded as
+    // PCS claims. Bind every canonical limb before the next reduction.
+    let mut final_bytes = Vec::new();
+    put_fields256(&mut final_bytes, &flat);
+    rec.ts.absorb_bytes(spec.domv, &final_bytes);
     (
         ScProof {
             rounds,
@@ -1300,6 +1305,9 @@ pub fn sc_verify(
             (code, pt, proof.finals[idx])
         })
         .collect();
+    let mut final_bytes = Vec::new();
+    put_fields256(&mut final_bytes, &proof.finals);
+    ts.absorb_bytes(domv, &final_bytes);
     Ok((rho, claims))
 }
 
