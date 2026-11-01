@@ -479,12 +479,53 @@ pub fn shift_stage_prove(
     lanes: &[(u16, u16)],
     n: usize,
 ) -> ShiftStageOut {
+    shift_stage_prove_inner(tr, src_words, shift_outs, lanes, n, None)
+}
+
+/// BinaryRouter at an incoming output point. The composer must compare
+/// `proof.y_claim` with the incoming value and discharge every source/selector
+/// claim returned by verification. This function makes no commitment.
+pub fn shift_stage_prove_at(
+    tr: &mut Transcript,
+    src_words: &[u64],
+    shift_outs: &[u64],
+    lanes: &[(u16, u16)],
+    n: usize,
+    r_o: &[K],
+    r_j: &[K],
+) -> Result<ShiftStageOut, String> {
+    if r_o.len() != 6 || r_j.len() != n || n > 24 {
+        return Err("incoming RouterShift point/geometry".into());
+    }
+    Ok(shift_stage_prove_inner(tr, src_words, shift_outs, lanes, n, Some((r_o, r_j))))
+}
+
+fn shift_point(tr: &mut Transcript, n: usize, incoming: Option<(&[K], &[K])>) -> (Vec<K>, Vec<K>) {
     tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/F256/v2");
+    match incoming {
+        None => (challenge_vec(tr, dom::ROUTER, 6), challenge_vec(tr, dom::ROUTER, n)),
+        Some((r_o, r_j)) => {
+            tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/incoming-point/v1");
+            tr.absorb_u32(dom::ROUTER, n as u32);
+            absorb_flds(tr, dom::ROUTER, r_o);
+            absorb_flds(tr, dom::ROUTER, r_j);
+            (r_o.to_vec(), r_j.to_vec())
+        }
+    }
+}
+
+fn shift_stage_prove_inner(
+    tr: &mut Transcript,
+    src_words: &[u64],
+    shift_outs: &[u64],
+    lanes: &[(u16, u16)],
+    n: usize,
+    incoming: Option<(&[K], &[K])>,
+) -> ShiftStageOut {
     let nc = 1usize << n;
     assert_eq!(src_words.len(), nc);
     assert_eq!(shift_outs.len(), nc);
-    let r_o = challenge_vec(tr, dom::ROUTER, 6);
-    let r_j = challenge_vec(tr, dom::ROUTER, n);
+    let (r_o, r_j) = shift_point(tr, n, incoming);
     let eqj = eq_table(&r_j);
     let eqo: Vec<K> = (0..64).map(|o| eqv(&r_o, o)).collect();
     // routing per cycle; None on non-shift rows (hlo == 0).
@@ -1012,9 +1053,29 @@ pub fn shift_stage_verify(
     n: usize,
     proof: &ShiftStageProof,
 ) -> Result<ShiftChecks, String> {
-    tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/F256/v2");
-    let r_o = challenge_vec(tr, dom::ROUTER, 6);
-    let r_j = challenge_vec(tr, dom::ROUTER, n);
+    shift_stage_verify_inner(tr, n, proof, None)
+}
+
+pub fn shift_stage_verify_at(
+    tr: &mut Transcript,
+    n: usize,
+    proof: &ShiftStageProof,
+    r_o: &[K],
+    r_j: &[K],
+) -> Result<ShiftChecks, String> {
+    if r_o.len() != 6 || r_j.len() != n || n > 24 {
+        return Err("incoming RouterShift point/geometry".into());
+    }
+    shift_stage_verify_inner(tr, n, proof, Some((r_o, r_j)))
+}
+
+fn shift_stage_verify_inner(
+    tr: &mut Transcript,
+    n: usize,
+    proof: &ShiftStageProof,
+    incoming: Option<(&[K], &[K])>,
+) -> Result<ShiftChecks, String> {
+    let (r_o, r_j) = shift_point(tr, n, incoming);
     absorb_fld(tr, dom::ROUTER, proof.y_claim);
     let jj = 21;
     let inst = SumcheckInstance {

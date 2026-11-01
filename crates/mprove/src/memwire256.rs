@@ -1471,6 +1471,66 @@ pub fn twist_stage_prove(
     ram_words: &[u64],
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
+    twist_stage_prove_inner(tr, trace, params, ram_words, prior_codes, None)
+}
+
+/// Run the existing Twist identities at a caller-owned evaluation point.
+/// The point comes from an earlier reduction, never from proof echoes. This
+/// proves the same p read values and one write value as the fresh-point API.
+/// A composer must match those values to its incoming claims and retain all
+/// auxiliary, initial-memory and address-binding obligations.
+pub fn twist_stage_prove_at(
+    tr: &mut Transcript,
+    trace: &TwistTrace,
+    params: &TwistStageParams,
+    ram_words: &[u64],
+    prior_codes: Vec<u32>,
+    q: &[K],
+    r_j: &[K],
+) -> Result<TwistStageOut, String> {
+    check_incoming_twist_point(params, q, r_j)?;
+    if prior_codes.len() != params.p + 1 {
+        return Err("prior code count".into());
+    }
+    Ok(twist_stage_prove_inner(tr, trace, params, ram_words, prior_codes, Some((q, r_j))))
+}
+
+fn check_incoming_twist_point(params: &TwistStageParams, q: &[K], r_j: &[K]) -> Result<(), String> {
+    if q.len() != 6 || r_j.len() != params.n || params.n > 24
+        || params.d == 0 || params.a == 0 || params.a % params.d != 0
+        || params.a > 27 || params.p > 2
+    {
+        return Err("incoming Twist point/geometry".into());
+    }
+    Ok(())
+}
+
+fn twist_point(
+    tr: &mut Transcript,
+    n: usize,
+    incoming: Option<(&[K], &[K])>,
+) -> (Vec<K>, Vec<K>) {
+    tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/F256/v2");
+    match incoming {
+        None => (challenge_vec(tr, dom::TWIST, 6), challenge_vec(tr, dom::TWIST, n)),
+        Some((q, r_j)) => {
+            tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/incoming-point/v1");
+            tr.absorb_u32(dom::TWIST, n as u32);
+            absorb_flds(tr, dom::TWIST, q);
+            absorb_flds(tr, dom::TWIST, r_j);
+            (q.to_vec(), r_j.to_vec())
+        }
+    }
+}
+
+fn twist_stage_prove_inner(
+    tr: &mut Transcript,
+    trace: &TwistTrace,
+    params: &TwistStageParams,
+    ram_words: &[u64],
+    prior_codes: Vec<u32>,
+    incoming: Option<(&[K], &[K])>,
+) -> TwistStageOut {
     crate::rayon_pool_init();
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
@@ -1482,11 +1542,9 @@ pub fn twist_stage_prove(
         .map(|s| s.clone())
         .chain(std::iter::once(trace.write_addrs.clone()))
         .collect();
-    tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/F256/v2");
-    let q = challenge_vec(tr, dom::TWIST, 6);
+    let (q, r_j) = twist_point(tr, n, incoming);
     crate::c3::tmark("ram:presims");
     crate::c3::rmark_lite("ram:presims");
-    let r_j = challenge_vec(tr, dom::TWIST, n);
     let wts = col_weights(&q);
 
     // priors: eq6-compressed value columns at (q, r_j) — one mosaic claim
@@ -1904,6 +1962,39 @@ pub fn twist_stage_verify(
     prior_codes: &[u32],
     proof: &TwistStageProof,
 ) -> Result<Vec<StageClaim>, String> {
+    twist_stage_verify_inner(tr, params, prior_codes, proof, None).map(|checked| checked.claims)
+}
+
+/// Verified terminal claims and the fresh cycle points used by address-bit
+/// binding. These points precede the bit-binding sumcheck; its terminal rho
+/// is a different point and must never be used for the original bit values.
+pub struct TwistStageChecks {
+    pub claims: Vec<StageClaim>,
+    pub address_points: Vec<Vec<K>>,
+}
+
+/// Verify at the earlier reduction's exact point, without drawing a fresh
+/// prior. Returned priors are still obligations until the composer compares
+/// them with the incoming values; address-bit and RAM0 obligations also stay.
+pub fn twist_stage_verify_at(
+    tr: &mut Transcript,
+    params: &TwistStageParams,
+    prior_codes: &[u32],
+    proof: &TwistStageProof,
+    q: &[K],
+    r_j: &[K],
+) -> Result<TwistStageChecks, String> {
+    check_incoming_twist_point(params, q, r_j)?;
+    twist_stage_verify_inner(tr, params, prior_codes, proof, Some((q, r_j)))
+}
+
+fn twist_stage_verify_inner(
+    tr: &mut Transcript,
+    params: &TwistStageParams,
+    prior_codes: &[u32],
+    proof: &TwistStageProof,
+    incoming: Option<(&[K], &[K])>,
+) -> Result<TwistStageChecks, String> {
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     if d == 0 || a == 0 || a % d != 0 || a > 27 || n > 24 || p > 2 {
@@ -1917,9 +2008,7 @@ pub fn twist_stage_verify(
     if prior_codes.len() != p + 1 {
         return Err("prior code count".into());
     }
-    tr.absorb_bytes(dom::TWIST, b"Magnetar/Twist/F256/v2");
-    let q = challenge_vec(tr, dom::TWIST, 6);
-    let r_j = challenge_vec(tr, dom::TWIST, n);
+    let (q, r_j) = twist_point(tr, n, incoming);
     // The codec serializes the prover's q/r_j as echoes; the verifier
     // REDRAWS them — a mismatching echo (malleable encoding: a byte flip
     // the verifier would otherwise ignore) must reject loudly.
@@ -2062,6 +2151,7 @@ pub fn twist_stage_verify(
     {
         return Err("sequence count mismatch".into());
     }
+    let mut address_points = Vec::with_capacity(p + 1);
     for si in 0..=p {
         if proof.onehot[si].len() != d || proof.nonempty[si].len() != d {
             return Err("∆⋆/nonempty component count".into());
@@ -2074,6 +2164,7 @@ pub fn twist_stage_verify(
         }
         let bb = &proof.bitbind[si];
         let rho = challenge_vec(tr, dom::TWIST, n);
+        address_points.push(rho.clone());
         absorb_flds(tr, dom::TWIST, &bb.bits);
         let gamma = challenge_vec(tr, dom::TWIST, a);
         if gamma != bb.gamma {
@@ -2213,7 +2304,7 @@ pub fn twist_stage_verify(
             params.a, params.d, params.n, params.p, params.regs
         );
     }
-    Ok(claims)
+    Ok(TwistStageChecks { claims, address_points })
 }
 
 fn fld256(b: &mut Vec<u8>, v: K) {

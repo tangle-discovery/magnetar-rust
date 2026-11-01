@@ -12,3 +12,12 @@ PASS declared parameters reach 120 provable bits (123.681175)
 === 3. jail-verify (verifier sees only vk+proof+public)
 PASS jail-verify accepts
 === 4. rejection probes
+PASS all 17 single-byte flips rejected
+PASS tampered output rejected
+PASS cross-key rejected
+=== 5. scaling probes
+PASS prove 2^14
+PASS proof growth 2^12->2^14 = 1.0x (<=2x)
+PASS verify time 39ms -> 43ms (<=8x)
+=== RESULT
+PASS=14 FAIL=0 SKIP=0

@@ -1,0 +1,1 @@
+{"cases": 29, "honest": 3, "rejected": 26, "scope": "unintegrated native consumer APIs, exact residual checks; no C3/security closure", "scorer_canaries_rejected": 7}
