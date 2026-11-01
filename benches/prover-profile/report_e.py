@@ -31,6 +31,8 @@ def main():
     ap.add_argument('--report', type=Path)
     ap.add_argument('--source-root', type=Path,
                     help='optionally check every frozen source blob against this Git object store')
+    ap.add_argument('--accounting-only', action='store_true',
+                    help='reconcile archived measurements without executing native binaries')
     args = ap.parse_args()
     root = args.packet.resolve()
     manifest = json.loads((root / 'manifest.json').read_text())
@@ -55,8 +57,11 @@ def main():
     assert meta['inputs'][0]['sha256'] == identity['elf_sha256']
     assert meta['inputs'][1]['sha256'] == identity['input_sha256']
     for name, expected in freeze['frozen_binaries'].items():
-        assert sha(root / 'bin' / name) == expected == identity['binary_hashes'][name]
-    assert sha(root / 'bin/trace-receipt') == freeze['probe']['binary_sha256']
+        assert expected == identity['binary_hashes'][name]
+        if not args.accounting_only:
+            assert sha(root / 'bin' / name) == expected
+    if not args.accounting_only:
+        assert sha(root / 'bin/trace-receipt') == freeze['probe']['binary_sha256']
     events = [json.loads(x) for x in (root / 'run/native/events.jsonl').read_text().splitlines()]
     samples = [json.loads(x) for x in (root / 'run/native/samples.jsonl').read_text().splitlines()]
     stages = module(root / 'helpers/reconcile_j.py').reconcile(
@@ -66,10 +71,12 @@ def main():
     assert costs == json.loads((root / 'run/core-costs.json').read_text())
     # Replay the execution-only probe and the native verifier from the packet.
     # This checks binding again; it deliberately does not rerun the prover timer.
-    p = subprocess.run([root / 'bin/trace-receipt', root / 'program.elf', root / 'input.bin',
-                        '65536'], text=True, capture_output=True)
-    assert p.returncode == 0 and json.loads(p.stdout.splitlines()[0]) == trace
-    assert p.stdout == (root / 'run/trace-work.txt').read_text()
+    assert json.loads((root / 'run/trace-work.txt').read_text().splitlines()[0]) == trace
+    if not args.accounting_only:
+        p = subprocess.run([root / 'bin/trace-receipt', root / 'program.elf', root / 'input.bin',
+                            '65536'], text=True, capture_output=True)
+        assert p.returncode == 0 and json.loads(p.stdout.splitlines()[0]) == trace
+        assert p.stdout == (root / 'run/trace-work.txt').read_text()
     jail = root / 'run/verify-inputs'
     base = [str(root / 'bin/magnetar-verify'), '--vk', str(jail / 'vk.bin'),
             '--cycles', '65536', '--proof', str(jail / 'proof.bin'),
@@ -78,7 +85,7 @@ def main():
               ('output', '--public', str(jail / 'changed-public.json')),
               ('key', '--vk', str(jail / 'other-vk.bin')),
               ('request', '--cycles', '65535')]
-    for label, flag, value in probes:
+    for label, flag, value in ([] if args.accounting_only else probes):
         cmd = base.copy()
         if flag:
             cmd[cmd.index(flag) + 1] = value
@@ -100,7 +107,10 @@ def main():
             text.append(f"|{r['stage']}|{r['wall_s']:.6f}|{r['cpu_s']:.6f}|{r['core_us_per_trace_cycle']:.6f}|{r['ratio_to_paper_whole_cycle_core_budget']:.3f}|{r['rss_kib_sampled_peak']/1024:.3f}|{r['observed_cpu_parallelism']:.3f}|{work[r['stage']]}|")
         text += ['', 'Stage CPU and RSS are asynchronous samples; lifetime CPU and peak RSS are kernel wait4 observations. Nested markers are not added to top-level intervals. Work geometry is source/probe data, not measured arithmetic operation counts. No cross-host speedup or whole-system security follows.']
         args.report.write_text('\n'.join(text) + '\n')
-    print('E_PROFILE_RECHECK_PASS; honest=ACCEPT; proof/output/key/request=REJECT')
+    if args.accounting_only:
+        print('E_PROFILE_ACCOUNTING_RECHECK_PASS; native replay=NOT_RUN')
+    else:
+        print('E_PROFILE_RECHECK_PASS; honest=ACCEPT; proof/output/key/request=REJECT')
     return 0
 
 
