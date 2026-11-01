@@ -1,0 +1,9 @@
+{
+  "as_of_utc": "2026-11-01T00:20:35.724877+00:00",
+  "bounded_audit": "complete; 74 executed cases, 27 native commands; certificate passes and 4 degraded receipts reject",
+  "code_and_evidence_commit": "176ef990190fb4acb6aa156391a23d699515ad6f",
+  "initial_partial_page": "published; digest sha256:026f79db9547a05455690958bf8adf702b3af5ae75283ce9eae1e0b3ae12283f",
+  "complete_publication": "one 87-page proposal; original tool timed out after 300 seconds without definitive receipt",
+  "recovery": "single report_blocked recovery in flight; no manual resubmission",
+  "completion_boundary": "Knowledge publication confirmation remains pending; no full scientific acceptance claimed"
+}
