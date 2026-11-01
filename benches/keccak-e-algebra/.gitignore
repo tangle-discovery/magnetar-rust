@@ -3,3 +3,8 @@ baseline/
 candidate/
 *.json
 *.raw.elf
+*.log
+*.bin
+*.elf.base64
+peer-check/
+winner-ruler-control/
