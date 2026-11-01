@@ -1,0 +1,119 @@
+{
+  "status": "SOURCE_SUPPORT_PASS",
+  "established_bits": 0,
+  "target_bits": 120,
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "crates/msumcheck/src/compact.rs": "44517d51f8bcbb00c52bb55ae41447c3e71d7a163a90b7301b9a237d8e70c6c9",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mprove/src/wire.rs": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+    "crates/mprove/src/tape_f256_tests.rs": "57d81c48b0350358ef496cb8d4d17779d30f2b73a1164bf51f945464044c923d",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "fresh_weight_and_direct_point_field": "canonical F256, no K projection",
+  "canonical_field_width_bits": 256,
+  "rows": [
+    {
+      "identity": "S1v",
+      "dimensions": [
+        20
+      ],
+      "degree_budget": 20
+    },
+    {
+      "identity": "S1c",
+      "dimensions": [
+        30
+      ],
+      "degree_budget": 30
+    },
+    {
+      "identity": "S1t",
+      "dimensions": [
+        32
+      ],
+      "degree_budget": 32
+    },
+    {
+      "identity": "S2n",
+      "dimensions": [
+        20
+      ],
+      "degree_budget": 20
+    },
+    {
+      "identity": "S3n",
+      "dimensions": [
+        23,
+        20,
+        3
+      ],
+      "degree_budget": 46
+    },
+    {
+      "identity": "S4b",
+      "dimensions": [
+        29
+      ],
+      "degree_budget": 29
+    },
+    {
+      "identity": "S4c",
+      "dimensions": [
+        33
+      ],
+      "degree_budget": 33
+    },
+    {
+      "identity": "S6",
+      "dimensions": [
+        20
+      ],
+      "degree_budget": 20
+    },
+    {
+      "identity": "S7",
+      "dimensions": [
+        20
+      ],
+      "degree_budget": 20
+    },
+    {
+      "identity": "D1",
+      "dimensions": [
+        23
+      ],
+      "degree_budget": 23
+    },
+    {
+      "identity": "D2",
+      "dimensions": [
+        5
+      ],
+      "degree_budget": 5
+    },
+    {
+      "identity": "D3",
+      "dimensions": [
+        5
+      ],
+      "degree_budget": 5
+    },
+    {
+      "identity": "D4",
+      "dimensions": [
+        26
+      ],
+      "degree_budget": 26
+    }
+  ],
+  "degree_union": 309,
+  "conditional_weight_and_direct_error": {
+    "numerator": 309,
+    "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+  },
+  "scope": "Conditional multilinear weighting/direct-check budget only. Does not certify relations, PCS composition, extraction or Fiat-Shamir losses. Root integration domain patch pending.",
+  "witness_tables": "F128/bit-valued source tables embed homomorphically into F256; commitments and packing are unchanged."
+}

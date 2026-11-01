@@ -1,0 +1,6 @@
+TAPE_F256_HONEST_ACCEPTS
+TAPE_F256_REJECT d4-high-limb: mosaic batch: mosaic batch: round 0 sum check failed
+TAPE_F256_REJECT round-high-limb: tape sc0 (13 vars): sumcheck: RoundSumMismatch
+TAPE_F256_REJECT wrong-output: vs verify: RoundSumMismatch
+TAPE_F256_REJECT cross-key: vs verify: RoundSumMismatch
+NATIVE_TAPE_F256_CONTROLS_PASS
