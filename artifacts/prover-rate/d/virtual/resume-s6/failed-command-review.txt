@@ -1,1 +1,5 @@
 A combined recovery write/commit command was rejected before execution because it contained rm -f work-retained-lib.rs. That scratch copy is now preserved instead. No approval requested. The supported file writes and git commands are rerun without it.
+Initial cargo check of the inner property failed because points inferred an unsized slice; all eight compiler diagnostics are retained in inner-check.log. Explicit [Vec<F256>;2] repairs inference.
+rustfmt --edition 2021 crates/mspartan/src/inner_columns.rs failed: rustfmt is not installed for Rust1.90 minimal. No formatting-only dependency was installed.
+First selfcheck used a relative target and inherited an unavailable sccache wrapper: PASS12/FAIL2. Absolute-target retry retained wrapper: PASS13/FAIL1. Next command uses env -u RUSTC_WRAPPER and absolute target; no check was relaxed.
+First state-page write used workspace cwd instead of repo cwd and failed FileNotFoundError; rerun with correct cwd succeeds.

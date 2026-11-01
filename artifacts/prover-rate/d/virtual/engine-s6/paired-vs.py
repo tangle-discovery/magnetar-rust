@@ -29,6 +29,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--pairs', type=int, default=3)
+    parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--candidate', type=Path)
     args = parser.parse_args()
     assert args.pairs > 0
     repo = Path(__file__).resolve().parents[5]
@@ -36,6 +38,10 @@ def main():
     assert out.is_relative_to(repo / 'artifacts/prover-rate/d/virtual')
     out.mkdir(parents=True, exist_ok=False)
     base = repo / 'artifacts/prover-rate/d/virtual/engine-s6'
+    binaries = {
+        'baseline': (args.baseline or base / 'bench-baseline').resolve(),
+        'candidate': (args.candidate or base / 'bench-candidate').resolve(),
+    }
     program = repo / 'guests/scale/bin/fibonacci-scale.e16.elf'
     seed = base / 'input.bin'
     env = os.environ.copy()
@@ -47,7 +53,7 @@ def main():
 
     def run(name, kind):
         prefix = str(out / name)
-        argv = [str(base / ('bench-' + kind)), str(program), str(seed), '65536', prefix]
+        argv = [str(binaries[kind]), str(program), str(seed), '65536', prefix]
         started = time.monotonic()
         with (out / (name + '.log')).open('w') as log:
             proc = subprocess.Popen(argv, cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -86,7 +92,7 @@ def main():
     report = {'native_hostname': platform.node(), 'cpu_max': Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
               'memory_max': Path('/sys/fs/cgroup/memory.max').read_text().strip(), 'threads': 8,
               'program': str(program), 'program_sha256': sha(program), 'input_sha256': sha(seed),
-              'binary_sha256': {k: sha(base / ('bench-' + k)) for k in ['baseline', 'candidate']},
+              'binary_sha256': {k: sha(binaries[k]) for k in ['baseline', 'candidate']},
               'source_sha256': {str(p.relative_to(repo)): sha(p) for p in sorted((repo / 'crates/mspartan/src').glob('*.rs'))},
               'source_parent': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
               'source_diff_sha256': hashlib.sha256(subprocess.check_output(['git', 'diff', 'HEAD'], cwd=repo)).hexdigest(),

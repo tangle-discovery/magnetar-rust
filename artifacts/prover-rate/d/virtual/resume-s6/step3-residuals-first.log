@@ -1,0 +1,177 @@
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:525:14
+    |
+525 | ) -> Result<(total::WitnessReduction, mpcs::evalarg::total::ProverInput), String> {
+    |              ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:669:5
+    |
+669 |     total::trace_claims(total::WITNESS, &ml, &codes, &claims);
+    |     ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:669:25
+    |
+669 |     total::trace_claims(total::WITNESS, &ml, &codes, &claims);
+    |                         ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:744:16
+    |
+744 |         label: total::WITNESS,
+    |                ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:751:9
+    |
+751 |         total::WitnessReduction { cm_g, batch, rs },
+    |         ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:925:16
+    |
+925 |         label: total::WITNESS,
+    |                ^^^^^ use of unresolved module or unlinked crate `total`
+    |
+    = help: you might be missing a crate named `total`
+help: consider importing this module
+    |
+ 20 + use mprove::pcs::total;
+    |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1424:52
+     |
+1424 |     let (reduced, input) = reduce_bit_table_claims(total::ROM, bits, claims, params_log_len, ts)?;
+     |                                                    ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1444:14
+     |
+1444 | ) -> Result<(total::BitTableReduction, mpcs::evalarg::total::ProverInput), String> {
+     |              ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1491:5
+     |
+1491 |     total::trace_claims(label, &layout, &[label], &mclaims);
+     |     ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1502:9
+     |
+1502 |         total::BitTableReduction { batch, rs },
+     |         ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1518:19
+     |
+1518 |     let reduced = total::BitTableReduction {
+     |                   ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1526:40
+     |
+1526 |     let s = verify_bit_table_reduction(total::ROM, claims, cm, &reduced, params_log_len, ts)?;
+     |                                        ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `total`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1538:15
+     |
+1538 |     opening: &total::BitTableReduction,
+     |               ^^^^^ use of unresolved module or unlinked crate `total`
+     |
+     = help: you might be missing a crate named `total`
+help: consider importing this module
+     |
+  20 + use mprove::pcs::total;
+     |
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:167:9
+    |
+167 |     let mut set = |g: &mut [K], i: usize| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:964:9
+    |
+964 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+error: aborting due to 13 previous errors; 2 warnings emitted
+
+For more information about this error, try `rustc --explain E0433`.

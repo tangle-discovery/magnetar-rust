@@ -206,7 +206,6 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     let s = dual.log_q();
     let log_m = dual.log_m();
     let n = s + log_m;
-    let m = 1usize << log_m;
     if layout.log_cols() != log_m - 1 {
         return Err(SpartanError::BadLayout);
     }
@@ -347,54 +346,11 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     if let Eng::Sparse(e) = &mut engines[1] {
         let _ = e.take_folded_z(); // symmetric engine state (same value)
     }
-    let mut m_batch = vec![F256::ZERO; m];
-    {
-        // the six folded matrices, then the alpha combination parallel over
-        // columns (disjoint writes; pure function of the tables per i)
-        let tables: Vec<Vec<F256>> = [Rel::Bin, Rel::Fld]
-            .iter()
-            .flat_map(|t| {
-                let rel = dual.rel(*t);
-                let rr = &rrow[*t as usize];
-                MATS.iter()
-                    .map(move |&which| rel.base.eval_row_fold(which, rr))
-                    .collect::<Vec<_>>()
-            })
-            .collect();
-        let alphas: [F256; 6] = {
-            let mut a = [F256::ZERO; 6];
-            for t in 0..2 {
-                for mi in 0..3 {
-                    a[t * 3 + mi] = alpha[t][mi];
-                }
-            }
-            a
-        };
-        let threads = crate::engine_threads().min(m.max(1));
-        let clen = m.div_ceil(threads).max(1);
-        let blocks: Vec<&mut [F256]> = m_batch.chunks_mut(clen).collect();
-        let tables = &tables;
-        std::thread::scope(|s| {
-            let mut handles = Vec::new();
-            for (bi, blk) in blocks.into_iter().enumerate() {
-                let alphas = &alphas;
-                handles.push(s.spawn(move || {
-                    let base = bi * clen;
-                    for (k2, slot) in blk.iter_mut().enumerate() {
-                        let i = base + k2;
-                        let mut acc = F256::ZERO;
-                        for (f, &a) in tables.iter().zip(alphas.iter()) {
-                            acc = acc + a * f[i];
-                        }
-                        *slot = acc;
-                    }
-                }));
-            }
-            for h in handles {
-                let _ = h.join();
-            }
-        });
-    }
+    // Alpha-weight the public sparse rows before accumulating columns.
+    // This visits every matrix entry while sharing each row kernel and
+    // avoiding six separate F256 column tables. The verifier below keeps
+    // its independent sparse matrix evaluation equations.
+    let m_batch = crate::inner_columns::batched_columns(dual, &rrow, &alpha, threads);
     // w part of z_fold (the eq(rinst)-fold of the witness bits) — take it
     // before z_fold moves into the inner engine (it is the vW claim input).
     let w_fold: Vec<F256> = (0..dual.bin.base.w_vars).map(|j| z_fold[2 * j]).collect();

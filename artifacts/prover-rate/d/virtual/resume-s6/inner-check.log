@@ -1,0 +1,221 @@
+    Checking typenum v1.20.1
+    Checking mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+    Checking cfg-if v1.0.5
+    Checking cpufeatures v0.3.0
+    Checking mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
+    Checking hybrid-array v0.4.15
+    Checking crypto-common v0.2.1
+    Checking block-buffer v0.12.0
+    Checking digest v0.11.3
+    Checking sha2 v0.11.1
+    Checking mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
+    Checking msumcheck v0.1.0 (/home/agent/workspace/repo/crates/msumcheck)
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1492:24
+     |
+1492 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: `msumcheck` (lib) generated 1 warning
+    Checking mspartan v0.1.0 (/home/agent/workspace/repo/crates/mspartan)
+warning: unused import: `Mat`
+    --> crates/mspartan/src/sparse_outer.rs:1898:23
+     |
+1898 |     use crate::r1cs::{Mat, SparseMat};
+     |                       ^^^
+     |
+     = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `eq_table256`
+  --> crates/mspartan/src/virtual.rs:11:40
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
+   |                                        ^^^^^^^^^^^
+
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:11:68
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+error[E0277]: a slice of type `[mfield::tower256::F256]` cannot be built since `[mfield::tower256::F256]` has no definite size
+   --> crates/mspartan/src/inner_columns.rs:113:90
+    |
+113 |                 let points = std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
+    |                                                                                          ^^^^^^^ try explicitly collecting into a `Vec<mfield::tower256::F256>`
+    |
+    = help: the trait `FromIterator<mfield::tower256::F256>` is not implemented for `[mfield::tower256::F256]`
+note: the method call chain might not have had the expected associated types
+   --> crates/mspartan/src/inner_columns.rs:113:65
+    |
+113 |                 let points = std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
+    |                                                      ---------- ^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` is `F256` here
+    |                                                      |
+    |                                                      this expression has type `Range<{integer}>`
+note: required by a bound in `collect`
+   --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/iter/traits/iterator.rs:2014:5
+
+error[E0277]: the size for values of type `[mfield::tower256::F256]` cannot be known at compilation time
+   --> crates/mspartan/src/inner_columns.rs:120:97
+    |
+120 |                         for (out, value) in expected.iter_mut().zip(base.eval_row_fold(*which, &points[t])) {
+    |                                                                                                 ^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[mfield::tower256::F256]`
+    = note: required for `[[mfield::tower256::F256]; _]` to implement `Index<usize>`
+
+error[E0277]: the size for values of type `[mfield::tower256::F256]` cannot be known at compilation time
+   --> crates/mspartan/src/inner_columns.rs:113:30
+    |
+113 |                 let points = std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[mfield::tower256::F256]`
+note: required by an implicit `Sized` bound in `std::array::from_fn`
+   --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/array/mod.rs:108:1
+
+error[E0277]: the size for values of type `[mfield::tower256::F256]` cannot be known at compilation time
+   --> crates/mspartan/src/inner_columns.rs:113:54
+    |
+113 |                 let points = std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
+    |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[mfield::tower256::F256]`
+    = note: the return type of a function must have a statically known size
+
+error[E0277]: the size for values of type `[mfield::tower256::F256]` cannot be known at compilation time
+   --> crates/mspartan/src/inner_columns.rs:113:90
+    |
+113 |                 let points = std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
+    |                                                                                          ^^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[mfield::tower256::F256]`
+note: required by an implicit `Sized` bound in `collect`
+   --> /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/iter/traits/iterator.rs:2014:5
+
+error[E0308]: mismatched types
+   --> crates/mspartan/src/inner_columns.rs:125:53
+    |
+125 |                 let actual = batched_columns(&dual, &points, &alpha, 2);
+    |                              ---------------        ^^^^^^^ expected `&[Vec<F256>; 2]`, found `&[[F256]; _]`
+    |                              |
+    |                              arguments to this function are incorrect
+    |
+    = note: expected reference `&[Vec<mfield::tower256::F256>; 2]`
+               found reference `&[[mfield::tower256::F256]; _]`
+note: function defined here
+   --> crates/mspartan/src/inner_columns.rs:43:15
+    |
+ 43 | pub(crate) fn batched_columns(
+    |               ^^^^^^^^^^^^^^^
+ 44 |     dual: &DualRelations,
+ 45 |     points: &[Vec<F256>; 2],
+    |     -----------------------
+
+error[E0308]: mismatched types
+   --> crates/mspartan/src/inner_columns.rs:127:51
+    |
+127 |                 assert_eq!(batched_columns(&dual, &points, &alpha, 1), expected);
+    |                            ---------------        ^^^^^^^ expected `&[Vec<F256>; 2]`, found `&[[F256]; _]`
+    |                            |
+    |                            arguments to this function are incorrect
+    |
+    = note: expected reference `&[Vec<mfield::tower256::F256>; 2]`
+               found reference `&[[mfield::tower256::F256]; _]`
+note: function defined here
+   --> crates/mspartan/src/inner_columns.rs:43:15
+    |
+ 43 | pub(crate) fn batched_columns(
+    |               ^^^^^^^^^^^^^^^
+ 44 |     dual: &DualRelations,
+ 45 |     points: &[Vec<F256>; 2],
+    |     -----------------------
+
+error[E0277]: the size for values of type `[mfield::tower256::F256]` cannot be known at compilation time
+   --> crates/mspartan/src/inner_columns.rs:132:69
+    |
+132 | ...                   v + alpha[t][mi] * base.eval_m(*which, &points[t], &column_point))
+    |                                                               ^^^^^^ doesn't have a size known at compile-time
+    |
+    = help: the trait `Sized` is not implemented for `[mfield::tower256::F256]`
+    = note: required for `[[mfield::tower256::F256]; _]` to implement `Index<_>`
+
+warning: variable does not need to be mutable
+    --> crates/mspartan/src/sparse_outer.rs:1560:29
+     |
+1560 |                         let mut accum = |block: usize, row: &mut [F256]| {
+     |                             ----^^^^^
+     |                             |
+     |                             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` on by default
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:237:19
+    |
+202 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+237 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+337 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+warning: `mspartan` (lib test) generated 3 warnings
+error: could not compile `mspartan` (lib test) due to 8 previous errors; 3 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+warning: `mspartan` (lib) generated 5 warnings (2 duplicates) (run `cargo fix --lib -p mspartan` to apply 1 suggestion)

@@ -23,6 +23,7 @@ use mfield::tower256::F256;
 use mfield::K;
 
 pub mod consumer;
+mod inner_columns;
 pub mod r1cs;
 mod packed_linear;
 pub mod projection_consumer;

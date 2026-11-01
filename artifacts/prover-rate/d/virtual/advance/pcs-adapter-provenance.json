@@ -1,0 +1,13 @@
+{
+  "original_sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+  "patched_sha256": "2da2dc6d1a52468008677bae97c30640bdb14939ec7e78e9a9f9000bb85d8fef",
+  "diagnostic_sha256": "f858477a93a370e5ebc98a026ac9a5b9ea4aa288ab7d9924433715ed6d672af5",
+  "production_modified": false,
+  "total_module_sha256": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+  "allowed_additional_changes": [
+    "mprove::wire import",
+    "remove inaccessible timing/RSS hooks",
+    "reference SAME root-owned total module by absolute source path"
+  ],
+  "scope": "exact subcube identity adapter; does not implement totalPCS or change terminal"
+}
