@@ -1,0 +1,261 @@
+diff --git a/crates/mspartan/src/sparse_outer.rs b/crates/mspartan/src/sparse_outer.rs
+index 7fcc8f84..f7035731 100644
+--- a/crates/mspartan/src/sparse_outer.rs
++++ b/crates/mspartan/src/sparse_outer.rs
+@@ -519,6 +519,10 @@ pub struct SparseOuter<'a> {
+     /// the lazy instance rounds iterate exactly these rows (all others
+     /// contribute exact zeros to every round message).
+     union_rows: Vec<u32>,
++    // Only instance-phase summands proven identically zero on the whole
++    // binary instance cube may be absent here. Matrices and row rounds
++    // retain every original constraint.
++    instance_rows: Vec<u32>,
+     early_forms: Option<PackedLinearRows>,
+ }
+ 
+@@ -609,7 +613,9 @@ impl<'a> SparseOuter<'a> {
+                 eprintln!("[vsr] packed-K plan rows={rows} scalar_coefficients={coefficients} dynamic_field_forms={dynamic}");
+             }
+         }
++        let instance_rows = union_rows.clone();
+         SparseOuter {
++            instance_rows,
+             early_forms,
+             base: base.clone(),
+             src,
+@@ -666,27 +672,30 @@ impl<'a> SparseOuter<'a> {
+     /// Accumulate rho weights into each selected pair BEFORE its instance
+     /// weighting, so no new per-row F256 multiplication is introduced.
+     /// Invalid assignments are handled identically: h0,h1,h2 are computed,
+-    /// never assumed zero. Scratch is O(witness_columns+128), independent T.
+-    fn instance_round_packed128(&self) -> [F256; 4] {
+-        let view = match &self.src {
++    /// never assumed zero. Scratch is O(witness_columns+matrix_rows+128), independent T.
++    fn instance_round_packed128(&mut self) -> [F256; 4] {
++        let engine: &Self = &*self;
++        let view = match &engine.src {
+             Src::Lazy(v) => v,
+             _ => unreachable!(),
+         };
+         let q = view.blocks();
+         let uk = q.trailing_zeros() as usize;
+-        let erho = self.eq_rho_table(uk, self.base.m());
+-        let eu = mpoly::eq_table256(&self.tau[..uk]);
++        let erho = engine.eq_rho_table(uk, engine.base.m());
++        let eu = mpoly::eq_table256(&engine.tau[..uk]);
+         let blocks = q.div_ceil(128);
+-        let threads = self.threads.min(blocks.max(1));
++        let threads = engine.threads.min(blocks.max(1));
+         let chunk = blocks.div_ceil(threads);
+         let mats = [
+-            &self.base.a.entries,
+-            &self.base.b.entries,
+-            &self.base.c.entries,
++            &engine.base.a.entries,
++            &engine.base.b.entries,
++            &engine.base.c.entries,
+         ];
+-        let mut partials = vec![[F256::ZERO; 4]; threads];
++        let mut partials: Vec<_> = (0..threads)
++            .map(|_| ([F256::ZERO; 4], vec![31u8; engine.base.m()]))
++            .collect();
+         std::thread::scope(|scope| {
+-            for (worker, result) in partials.iter_mut().enumerate() {
++            for (worker, (result, flags)) in partials.iter_mut().enumerate() {
+                 let erho = &erho;
+                 let eu = &eu;
+                 let mats = &mats;
+@@ -700,12 +709,12 @@ impl<'a> SparseOuter<'a> {
+                             (1u128 << count) - 1
+                         };
+                         let mut sums = [[F256::ZERO; 3]; 64];
+-                        for &rho in &self.union_rows {
++                        for &rho in &engine.union_rows {
+                             let row = rho as usize;
+                             let mut images = [0u128; 3];
+                             for mi in 0..3 {
+-                                for &(_, col, value) in &mats[mi][self.row_start[mi][row] as usize
+-                                    ..self.row_start[mi][row + 1] as usize]
++                                for &(_, col, value) in &mats[mi][engine.row_start[mi][row] as usize
++                                    ..engine.row_start[mi][row + 1] as usize]
+                                 {
+                                     if value == K::ONE {
+                                         images[mi] ^= if col & 1 == 0 {
+@@ -720,6 +729,16 @@ impl<'a> SparseOuter<'a> {
+                             }
+                             const EVEN: u128 = 0x55555555555555555555555555555555;
+                             let [a, b, c] = images;
++                            // Exact full-subcube audit, including every lane of
++                            // every block. A constant factor plus zero residual
++                            // makes this summand identically zero for ALL F256
++                            // instance points, not merely the current challenge.
++                            let state = u8::from(a == 0)
++                                | (u8::from(a == active) << 1)
++                                | (u8::from(b == 0) << 2)
++                                | (u8::from(b == active) << 3)
++                                | (u8::from(((a & b) ^ c) == 0) << 4);
++                            flags[row] &= state;
+                             let (a0, a1) = (a & EVEN, (a >> 1) & EVEN);
+                             let (b0, b1) = (b & EVEN, (b >> 1) & EVEN);
+                             let (c0, c1) = (c & EVEN, (c >> 1) & EVEN);
+@@ -753,10 +772,28 @@ impl<'a> SparseOuter<'a> {
+             }
+         });
+         let mut result = [F256::ZERO; 4];
+-        for partial in partials {
++        let mut checked = vec![31u8; engine.base.m()];
++        for (partial, flags) in partials {
+             for i in 0..4 {
+                 result[i] = result[i].add(partial[i]);
+             }
++            for (state, block_state) in checked.iter_mut().zip(flags) {
++                *state &= block_state;
++            }
++        }
++        let active_rows = engine
++            .union_rows
++            .iter()
++            .copied()
++            .filter(|&row| {
++                let state = checked[row as usize];
++                !(state & 16 != 0 && state & 15 != 0)
++            })
++            .collect();
++        let total = engine.union_rows.len();
++        self.instance_rows = active_rows;
++        if vsr_enabled() {
++            eprintln!("[vsr] exact binary instance summands active={} total={total} all_original_instances={q}",self.instance_rows.len());
+         }
+         result
+     }
+@@ -943,7 +980,7 @@ impl<'a> SparseOuter<'a> {
+                 &self.base.c.entries,
+             ],
+             row_start: &self.row_start,
+-            union: &self.union_rows,
++            union: &self.instance_rows,
+             bool_mats: &self.bool_mats,
+             erho: &erho_a,
+             eu: &eu_a,
+@@ -955,7 +992,7 @@ impl<'a> SparseOuter<'a> {
+                 &other.base.c.entries,
+             ],
+             row_start: &other.row_start,
+-            union: &other.union_rows,
++            union: &other.instance_rows,
+             bool_mats: &other.bool_mats,
+             erho: &erho_b,
+             eu: &eu_b,
+@@ -1358,7 +1395,7 @@ impl<'a> SparseOuter<'a> {
+             &self.base.c.entries,
+         ];
+         let row_start = &self.row_start;
+-        let union = &self.union_rows;
++        let union = &self.instance_rows;
+         let bm = &self.bool_mats;
+         let all_bool = bm[0] && bm[1] && bm[2];
+         let clen = pairs.div_ceil(threads).max(1);
+@@ -2234,7 +2271,7 @@ mod tests {
+             let scalar = packed.instance_round_lazy(q, m);
+             let wide = packed.instance_round_packed128();
+             assert_eq!(wide, scalar, "q={q}");
+-            let single = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
++            let mut single = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
+                 .with_threads(1);
+             assert_eq!(single.instance_round_packed128(), wide);
+             let flat: Vec<_> = (0..q)
+@@ -2388,4 +2425,94 @@ mod tests {
+             }
+         }
+     }
++    #[test]
++    fn full_cube_zero_audit_retains_booleanity_and_last_block_faults() {
++        let (log_q, log_m) = (8usize, 5usize);
++        let (q, m) = (1usize << log_q, 1usize << log_m);
++        let width = m / 2;
++        let a = vec![
++            (0, 0, K::ONE),
++            (0, 2, K::ONE),
++            (2, 0, K::ONE),
++            (3, 4, K::ONE),
++            (5, 10, K::ONE),
++            (6, 12, K::ONE),
++        ];
++        let b = vec![
++            (0, 1, K::ONE),
++            (1, 0, K::ONE),
++            (2, 0, K::ONE),
++            (3, 4, K::ONE),
++            (4, 0, K::ONE),
++            (5, 0, K::ONE),
++            (6, 0, K::ONE),
++        ];
++        let c = vec![
++            (0, 0, K::ONE),
++            (0, 2, K::ONE),
++            (2, 0, K::ONE),
++            (3, 4, K::ONE),
++            (4, 8, K::ONE),
++            (5, 0, K::ONE),
++        ];
++        let base = R1cs::new(
++            SparseMat::from_entries(m, m, a),
++            SparseMat::from_entries(m, m, b),
++            SparseMat::from_entries(m, m, c),
++            width,
++            width - 1,
++        )
++        .unwrap();
++        let rows: Vec<Vec<K>> = (0..q)
++            .map(|u| {
++                let mut r = vec![K::ZERO; width];
++                r[0] = K((u & 1) as u128);
++                r[1] = K(((u >> 1) & 1) as u128);
++                r[2] = K((u < 128) as u128);
++                r[4] = K((u == q - 1) as u128);
++                r[5] = K::ONE;
++                r
++            })
++            .collect();
++        let witness = WitnessBits::from_k_rows(&rows, width);
++        let mut suffix = vec![K::ZERO; width];
++        suffix[0] = K::ONE;
++        let mut seed = 0x70c0be1u64;
++        let tau: Vec<_> = (0..log_q + log_m).map(|_| rand_f256(&mut seed)).collect();
++        let flat: Vec<_> = (0..q)
++            .flat_map(|u| {
++                (0..m).map({
++                    let rows = &rows;
++                    let suffix = &suffix;
++                    move |col| {
++                        if col % 2 == 0 {
++                            rows[u][col / 2]
++                        } else {
++                            suffix[col / 2]
++                        }
++                    }
++                })
++            })
++            .collect();
++        let mut reference = SparseOuter::new(flat, &base, log_q, tau.clone());
++        let mut packed = SparseOuter::new_lazy(&witness, suffix.clone(), &base, log_q, tau.clone())
++            .with_threads(3);
++        let mut single = SparseOuter::new_lazy(&witness, suffix, &base, log_q, tau).with_threads(1);
++        for round in 0..log_q + log_m {
++            let expected = reference.round_polynomial();
++            assert_eq!(packed.round_polynomial(), expected);
++            assert_eq!(single.round_polynomial(), expected);
++            if round == 0 {
++                assert_eq!(packed.instance_rows, vec![2, 3, 4]);
++                assert_eq!(single.instance_rows, vec![2, 3, 4]);
++                assert_eq!(packed.union_rows.len(), 7);
++            }
++            let challenge = rand_f256(&mut seed);
++            reference.bind(challenge);
++            packed.bind(challenge);
++            single.bind(challenge);
++        }
++        assert_eq!(reference.finish(), packed.finish());
++        assert_eq!(reference.finish(), single.finish());
++    }
+ }

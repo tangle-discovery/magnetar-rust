@@ -1,0 +1,1 @@
+A combined recovery write/commit command was rejected before execution because it contained rm -f work-retained-lib.rs. That scratch copy is now preserved instead. No approval requested. The supported file writes and git commands are rerun without it.

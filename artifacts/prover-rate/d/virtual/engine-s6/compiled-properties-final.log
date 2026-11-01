@@ -1,0 +1,212 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1492:24
+     |
+1492 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `msumcheck` (lib) generated 1 warning (run `cargo fix --lib -p msumcheck` to apply 1 suggestion)
+   Compiling mspartan v0.1.0 (/home/agent/workspace/repo/crates/mspartan)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:11:68
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `eq_table256`
+  --> crates/mspartan/src/virtual.rs:11:40
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
+   |                                        ^^^^^^^^^^^
+
+warning: unused import: `Mat`
+    --> crates/mspartan/src/sparse_outer.rs:1861:23
+     |
+1861 |     use crate::r1cs::{Mat, SparseMat};
+     |                       ^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/mspartan/src/sparse_outer.rs:1523:29
+     |
+1523 |                         let mut accum = |block: usize, row: &mut [F256]| {
+     |                             ----^^^^^
+     |                             |
+     |                             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:237:19
+    |
+202 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+237 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+337 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: `mspartan` (lib) generated 5 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
+warning: `mspartan` (lib test) generated 4 warnings (3 duplicates) (run `cargo fix --lib -p mspartan --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 18.81s
+     Running unittests src/lib.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/mspartan-cf60817354614c10)
+
+running 38 tests
+test r1cs::tests::shape_validation ... ok
+test r1cs::tests::matrix_eval_matches_dense_tables ... ok
+test r1cs::tests::toy_rejects_unsat ... ok
+test packed_linear::tests::compiled_words_and_constants_equal_original_linear_form_at_full_field_points ... ok
+test simd::tests::shared_structure_identity ... ok
+test r1cs::tests::toy_tamper ... ok
+test r1cs::tests::toy_roundtrip ... ok
+test r1cs::prop_tests::random_tampering_always_rejects ... ok
+test r1cs::tests::brute_force_round_one_and_terminals ... ok
+test r1cs::tests::random_instances_roundtrip_and_tamper ... ok
+test simd::tests::simd_rejects_wrong_instances ... ok
+test simd::tests::simd_brute_force_round_one ... ok
+test simd::tests::simd_roundtrip_random_identical_instances ... ok
+test simd::tests::simd_tamper ... ok
+test simd::tests::simd_roundtrip_bit_structure ... ok
+test tests::eq_and_mle_helpers ... ok
+test tests::layout_partition ... ok
+test tests::layout_rejects_bad ... ok
+test sparse_outer::tests::packed128_first_round_matches_scalar_and_dense_across_blocks ... ok
+test virtual_spartan::prop_tests::segment_identity_random_points ... ok
+test sparse_outer::tests::fused_reuse_requires_same_witness_suffix_and_full_field_point ... ok
+test virtual_spartan::tests::layout_log_cols_check ... ok
+test sparse_outer::tests::compiled_early_images_match_dense_for_structured_k_rows_every_round ... ok
+test sparse_outer::tests::sparse_outer_lazy_bool_matches_flat ... ok
+test zbits::tests::binary_word_windows_match_bits_for_cross_word_and_128_bit_slices ... ok
+test zbits::tests::fold_segment_matches_naive ... ok
+test zbits::tests::from_packed_matches_from_bits ... ok
+test zbits::tests::full_field_instance_fold_restriction_equals_every_segment_refold ... ok
+test zbits::tests::packed128_columns_match_logical_bits_with_poisoned_tail ... ok
+test zbits::tests::witness_bits_packing_and_surface ... ok
+test zbits::tests::zlazy_fold_matches_materialized_chain ... ok
+test virtual_spartan::tests::dual_relations_sat_and_roundtrip ... ok
+test sparse_outer::tests::sparse_outer_lazy_matches_flat ... ok
+test sparse_outer::tests::sparse_outer_fused_matches_separate ... ok
+test virtual_spartan::tests::virtual_tamper ... ok
+test virtual_spartan::tests::virtual_rejects_unsat ... ok
+test virtual_spartan::prop_tests::random_virtual_tampering_always_rejects ... ok
+test sparse_outer::tests::sparse_outer_matches_dense ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.91s
+
+     Running tests/commit_stub.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/commit_stub-71f1906b6b75450e)
+
+running 1 test
+test stub_commitment_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/fs_binding.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/fs_binding-9b2d6fb7d4784110)
+
+running 3 tests
+test base_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test simd_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/integration.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/integration-24d82161d93f0774)
+
+running 4 tests
+test mhash_transcript_roundtrip ... ok
+test public_api_r1cs_roundtrip_and_tamper ... ok
+test simd_public_roundtrip_with_random_structure ... ok
+test virtual_public_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/projection_consumers.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/projection_consumers-c6942ac68b7953e9)
+
+running 6 tests
+test projection_definitions_refuse_bad_columns_and_shapes ... ok
+test registry_seals_whole_subcube_exact_spec_claim_and_dependency ... ok
+test equal_width_source_splits_keep_distinct_sealed_residual_identities ... ok
+test changed_exact_claim_round_terminal_and_codec_reject ... ok
+test register_write_values_match_full_word_direct_out_and_enable ... ok
+test projected_prefix_and_gated_columns_match_exact_cube_and_direct_leaves ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/store_consumer.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/store_consumer-e3b244a1dbc700b5)
+
+running 3 tests
+test registry_checks_subcube_identity_and_requires_direct_dependencies ... ok
+test modified_input_round_terminal_and_claim_identity_reject ... ok
+test exact_store_matches_bytes_and_all_direct_leaves ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/virtual_consumers.rs (work/prover-rate-d/virtual/engine-s6/candidate-target/release/deps/virtual_consumers-b25842c2f9d7d273)
+
+running 5 tests
+test repeated_segment_codes_use_subcube_slots ... ok
+test comparator_matches_independent_boolean_cube ... ok
+test degraded_proof_input_spec_and_increment_controls_reject ... ok
+test complete_plan_rejects_missing_duplicate_swapped_or_relabelled_receipts ... ok
+test prefixes_reduce_to_real_increment_at_full_field_points ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests mspartan
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
