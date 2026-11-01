@@ -101,6 +101,11 @@ fn main() {
     let (baseline_cm, baseline_matrix) = mpcs::commit::commit(&g, &params);
     assert_eq!(cm, baseline_cm);
     let bridge = TapeBridge::new(sys.a_rom, sys.log_t, &extra_lens, &ml, &codes, cm).unwrap();
+    // A metadata-only admission check above 2^24: no large witness or prove.
+    // The bridge uses the existing PCS envelope, not an invented cycle cap.
+    let wide_extra = memstages::tape_component_lens(25, tt.log_l2);
+    let (wide_ml, wide_codes, _) = pcs::mosaic_layout_for(sys.a_rom, 25, &wide_extra).unwrap();
+    assert!(TapeBridge::new(sys.a_rom, 25, &wide_extra, &wide_ml, &wide_codes, cm).is_ok());
     let tape_index = codes
         .iter()
         .position(|c| *c == marith::layout::SegId::Tape.code())

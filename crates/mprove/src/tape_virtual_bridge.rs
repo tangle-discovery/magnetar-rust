@@ -110,8 +110,8 @@ impl TapeBridge {
         codes: &[u32],
         cm_g: [u8; 32],
     ) -> Result<Self, String> {
-        if a_rom > 30 || n > 24 {
-            return Err("bridge geometry outside native envelope".into());
+        if a_rom >= 63 || n >= 63 {
+            return Err("bridge coordinates exceed native G representation".into());
         }
         if (tape_bits::BYTES, tape_bits::LEN, tape_bits::VALID) != (0, 64, 68) {
             return Err("Tape schema changed: rederive consumer".into());
@@ -126,6 +126,12 @@ impl TapeBridge {
             return Err("Tape69/alloc128 required".into());
         }
         let (expected, expected_codes, _) = crate::pcs::mosaic_layout_for(a_rom, n, extra)?;
+        // Use the actual PCS admission rule. There is no new log_t<=24
+        // restriction or change to the machine's input/retirement ABI.
+        let packed = expected.l().checked_sub(7).ok_or("G packing width")?;
+        if packed < 6 || packed > mpcs::params::MAX_LOG_LEN as usize {
+            return Err("physical G lies outside the existing PCS envelope".into());
+        }
         if expected_codes != codes
             || expected.l() != layout.l()
             || expected.n_components() != layout.n_components()

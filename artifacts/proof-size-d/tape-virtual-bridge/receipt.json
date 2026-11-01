@@ -7,12 +7,12 @@
   "source_blobs_checked": 1102,
   "consumer_source": {
     "benches/tape-virtual-consumer-bridge.rs": {
-      "bytes": 20267,
-      "sha256": "2dae6902c442d5577b2eb5caf8932def84474231e31d30736e0c994037d41543"
+      "bytes": 20679,
+      "sha256": "3b29e3a27eb3fb7b3a027ed033aaf4d387cbf14b1103281a405f985d20168de3"
     },
     "crates/mprove/src/tape_virtual_bridge.rs": {
-      "bytes": 15893,
-      "sha256": "3b7d49d6beb8cf5e613bdf372babd3a8888e35e3a7d7e7efdd4fabebb1acdfcf"
+      "bytes": 16290,
+      "sha256": "a8192f5f0155ac88d2899571c7fd7d91b186140e5f5e7ba2b5ff2356d6430357"
     }
   },
   "runner": {
@@ -20,8 +20,8 @@
     "sha256": "144d37e93c222dee66040982dfb07ad2b904eb4381eead452693e18cb54c7a92"
   },
   "binary": {
-    "bytes": 6380720,
-    "sha256": "acabd65784516889f0d9c80dc46c0450e11f8e077cb641d70f530d1c571fb7b1"
+    "bytes": 6381672,
+    "sha256": "ffce7c0a28c52d32a668cb82e8b55a7f6ab483200efd39f53cebb12d85c29558"
   },
   "compile_argv": [
     "/home/agent/.cargo/bin/rustc",

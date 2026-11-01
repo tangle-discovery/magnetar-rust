@@ -89,5 +89,6 @@
       "error": "Author identity unknown; fatal: unable to auto-detect email address",
       "resolved": "set repository-local Codex identity matching retained code; no global git configuration changed"
     }
-  ]
+  ],
+  "geometry_admission": "uses the native PCS MAX_LOG_LEN envelope; accepts log_t=25 in a metadata-only check, with no large trace allocation or prove"
 }

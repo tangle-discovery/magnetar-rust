@@ -11,7 +11,7 @@
     ],
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/tape-virtual-bridge/.source",
     "exit": 0,
-    "wall_s_diagnostic_only": 22.15334866500052,
+    "wall_s_diagnostic_only": 0.10396909800329013,
     "log": "build.log"
   },
   {
@@ -48,7 +48,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s_diagnostic_only": 3.849834489999921,
+    "wall_s_diagnostic_only": 3.835082252000575,
     "log": "compile.log"
   },
   {
@@ -59,7 +59,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s_diagnostic_only": 1.2130526039982215,
+    "wall_s_diagnostic_only": 1.2233907800036832,
     "log": "native.log"
   },
   {
@@ -68,7 +68,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s_diagnostic_only": 0.01334258900169516,
+    "wall_s_diagnostic_only": 0.028742521993990522,
     "log": "hardware.log"
   },
   {
@@ -78,7 +78,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s_diagnostic_only": 0.035649930003273766,
+    "wall_s_diagnostic_only": 0.029962549000629224,
     "log": "rustc.log"
   }
 ]
