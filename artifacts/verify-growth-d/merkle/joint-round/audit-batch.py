@@ -3,6 +3,7 @@
 from pathlib import Path
 from collections import Counter
 import hashlib
+import argparse
 import json
 import subprocess
 import sys
@@ -12,9 +13,7 @@ sys.path.insert(0, str(HERE.parent / 'representation'))
 from measure import VM, expected, command, ROOT
 from qemu_abi import elf
 
-def audit(seed):
-    path = HERE / 'batch-inline/candidate.elf'
-    raw = HERE / 'batch-inline/candidate.raw.elf'
+def audit(seed, path, raw, corrupt):
     symbol = next(line.split() for line in subprocess.check_output(['nm','-n','-S','--defined-only',str(raw)],text=True).splitlines() if line.endswith(' merkle_seed_registers'))
     start, size = int(symbol[0],16), int(symbol[1],16)
     _, entry, segs = elf(path)
@@ -45,13 +44,19 @@ def audit(seed):
     assert vm.out.hex() == expected(seed)
     assert len(stores) == 96 and all(stores[i] == 1 for i in range(96))
     native = command([ROOT/'target/release/rvrun', path, seed.hex(), '--cycles', '32768'])
-    bad = command([ROOT/'target/release/rvrun', HERE/'corrupt-batch/candidate.elf', seed.hex(), '--cycles', '32768'])
+    bad = command([ROOT/'target/release/rvrun', corrupt, seed.hex(), '--cycles', '32768'])
     assert native['exit'] == bad['exit'] == 0
     assert native['stdout'].strip() == expected(seed) != bad['stdout'].strip()
     return {'seed_hex':seed.hex(),'retired':vm.cycles,'written_bytes':len(stores),'writes_per_byte':1,'read_before_write':False,'output_reads_inside_batch':reads,'native':native,'corrupted_length_rejected':True,'corrupt':bad}
 
 if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--elf', type=Path, default=HERE/'batch-inline/candidate.elf')
+    ap.add_argument('--raw', type=Path, default=HERE/'batch-inline/candidate.raw.elf')
+    ap.add_argument('--corrupt', type=Path, default=HERE/'corrupt-batch/candidate.elf')
+    ap.add_argument('--out', type=Path, default=HERE/'batch-audit.json')
+    args = ap.parse_args()
     seed = hashlib.sha256(b'merkle-joint-batch-heldout').digest()
-    report = {'status':'MERKLE_BATCH_AUDIT_PASS','scope':'four finite output/storage checks; separate control-taint audit handles input-dependent paths under its transfer rules','rows':[audit(bytes([(seed[0]&252)|d])+seed[1:]) for d in range(4)]}
-    (HERE/'batch-audit.json').write_text(json.dumps(report,indent=2)+'\n')
+    report = {'status':'MERKLE_BATCH_AUDIT_PASS','scope':'four finite output/storage checks; separate control-taint audit handles input-dependent paths under its transfer rules','rows':[audit(bytes([(seed[0]&252)|d])+seed[1:], args.elf, args.raw, args.corrupt) for d in range(4)]}
+    args.out.write_text(json.dumps(report,indent=2)+'\n')
     print(report['status'])
