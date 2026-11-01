@@ -1,0 +1,8 @@
+{
+  "nodes": 701,
+  "emitted": 486,
+  "seed_schedule_outputs": 144,
+  "route": "shared-pair",
+  "pair_schedule": true,
+  "scope": "symbolic DAG statistics; not instruction estimates"
+}

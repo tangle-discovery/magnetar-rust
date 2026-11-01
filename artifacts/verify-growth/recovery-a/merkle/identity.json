@@ -1,0 +1,39 @@
+{
+  "actor": "magnetar-rust-sandbox-20261101a:s6:s3",
+  "sandbox": "sandbox-cc23d2c0684c",
+  "start_commit": "22dd98cfcb1db3796d7f39ffed8423ebef5e6c61",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-cc23d2c0684c",
+  "hostname": "f8eaa8ffe670",
+  "container_id": "f8eaa8ffe670feee3da570eb7b4c926d6dd8f4960d19bb1fe244ddb5011144ea",
+  "harness": "codex",
+  "provider": "openai",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh (assignment; effective materialization unavailable)",
+  "credential_source": "subscription (assignment; credentials not inspected)",
+  "retained_session": {
+    "id": "retained-session-420878229b24fcc50b96e1dc23b5b78ddeca52eb28a09df6823810ab2c1e2ee4",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T03:27:46.075Z",
+    "lastAccessedAt": "2026-11-01T03:27:46.856Z",
+    "providerSessionId": "01a19526-2147-7d93-b81d-f1614c467cae",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/a645e17b9cd8e78ea32a6e95f4c9224243b6734bc8d9503a376710fdbafcac73"
+  },
+  "failed_attempt": {
+    "actor": "s6:s1",
+    "operator_receipt_verbatim": "Previous attempt s6:s1 failed before native execution: cpx62 HTTP409 no room8000m/16384MiB, nothing to reconcile.",
+    "raw_provider_receipt": "not handed to retry; unknown",
+    "native_execution": false
+  },
+  "first_native_action": {
+    "tool": "exec_command",
+    "argv_shell": "pwd && rg --files -g 'AGENTS.md' -g '*profile*' -g '*merkle*' -g '*recovery*' -g '*run-a*' -g '*guests-a*' -g 'SKILL.md' .codex repo 2>/dev/null",
+    "chunk_id": "6e9658",
+    "exit_code": 0,
+    "first_stdout": "/home/agent/workspace"
+  },
+  "skills": {
+    ".codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    ".codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    ".codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  }
+}

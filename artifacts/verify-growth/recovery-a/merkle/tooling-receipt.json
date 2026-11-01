@@ -1,0 +1,35 @@
+{
+  "skill_log": {
+    "cmd": "skill-run-log /be-ambitious --target 'real shared-work RV64I SHA256 Merkle recovery' --verdict PARTIAL --next /stop",
+    "error": "/bin/bash: line 1: skill-run-log: command not found",
+    "exit_code": 127,
+    "chunk_id": "7ac2ac"
+  },
+  "source_discovery_errors": [
+    {
+      "cmd": "cat repo/artifacts/verify-growth/guests-a/gen-merkle.py ...",
+      "error": "cat: repo/artifacts/verify-growth/guests-a/gen-merkle.py: No such file or directory",
+      "resolution": "source is on worker commit da8358f, copied by git show"
+    },
+    {
+      "cmd": "rg --files .codex /home/agent/.sidecar",
+      "error": "rg: /home/agent/.sidecar: Permission denied (os error 13)",
+      "resolution": "used readable retained-session identity under workspace/.codex/sessions; no privilege escalation"
+    },
+    {
+      "cmd": "rg -n ... artifacts/reference-rv64i/...",
+      "error": "/bin/bash: line 1: rg: command not found",
+      "resolution": "ripgrep unavailable on later shell PATH; Python used"
+    }
+  ],
+  "report_blocked_replay": {
+    "blocked": false,
+    "error": "unknown-tool",
+    "reason": "no tool named \"exec_command\" is served to you, so there is nothing to probe; call the tools you were given"
+  },
+  "git_identity_error": {
+    "error": "fatal: unable to auto-detect email address (got agent@f8eaa8ffe670.(none))",
+    "exit_code": 128,
+    "resolution": "set local repository author to Merkle recovery worker <magnetar-merkle-recovery@local.invalid>; no global config change"
+  }
+}

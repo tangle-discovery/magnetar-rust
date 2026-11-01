@@ -1,0 +1,56 @@
+{
+  "gen-merkle.py": {
+    "commit": "da8358f",
+    "source": "artifacts/verify-growth/guests-a/gen-merkle.py",
+    "sha256": "0c2868996008aaed1819a2ec24a3ee73930ce60eb107e3cb981f334d28deadd3",
+    "bytes": 4848
+  },
+  "main.rs": {
+    "commit": "da8358f",
+    "source": "guests/src/sha256-merkle-path/main.rs",
+    "sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
+    "bytes": 53505
+  },
+  "sha256-merkle-path.elf": {
+    "commit": "da8358f",
+    "source": "guests/sha256-merkle-path.elf",
+    "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+    "bytes": 45464
+  },
+  "native-run.rs": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/native-run.rs",
+    "sha256": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7",
+    "bytes": 708
+  },
+  "seeds.json": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/seeds.json",
+    "sha256": "ffcff6d8c12a52383300679b9f03f0e7abbb905ed82729bfba6793d5ee4635cb",
+    "bytes": 582
+  },
+  "native-scenarios.json": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/native-scenarios.json",
+    "sha256": "a1ae83a3cc1b330f5060aeb2ec875069aa16ef78925bc750b5da528ec3519091",
+    "bytes": 92122
+  },
+  "committed-receipt.json": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/committed/receipt.json",
+    "sha256": "5a14ae505ad66f5cdad6c74f782fc6e0dfb61a74c745a75d319cc844dbeee386",
+    "bytes": 27084
+  },
+  "measure.py": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/measure.py",
+    "sha256": "4a608584e2f5ba4e189d673710edd6f8b8b521fd0a074e86e803dacf63fbe9d2",
+    "bytes": 5435
+  },
+  "rustup-init.sh": {
+    "commit": "e664b94",
+    "source": "artifacts/verify-growth/guests-a/rustup-init.sh",
+    "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+    "bytes": 29915
+  }
+}
