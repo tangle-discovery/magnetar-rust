@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/XKCP/XKCP",
+  "commit": "5585d0213203c0c5b2dfdf3b34f5da9275abc3e7",
+  "files": [
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.c",
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/5585d0213203c0c5b2dfdf3b34f5da9275abc3e7/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-reference.c",
+      "sha256": "28706a841528afd45af0a2dbebf7d0fc12e48e7e147a267c60ae35b3570db709",
+      "bytes": 10622
+    },
+    {
+      "path": "lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-SnP.h",
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/5585d0213203c0c5b2dfdf3b34f5da9275abc3e7/lib/low/KeccakP-1600/ref-64bits/KeccakP-1600-SnP.h",
+      "sha256": "32cb5a65da0dd6394eede6edd6d793e745dca2313e8c1da6f85b71fdc0050554",
+      "bytes": 2636
+    },
+    {
+      "path": "lib/common/brg_endian.h",
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/5585d0213203c0c5b2dfdf3b34f5da9275abc3e7/lib/common/brg_endian.h",
+      "sha256": "891b4be7eb5902c05a7fce83b705c1046a1638677558bd3733946eb77009d636",
+      "bytes": 6186
+    },
+    {
+      "path": "lib/common/SnP-common.h",
+      "url": "https://raw.githubusercontent.com/XKCP/XKCP/5585d0213203c0c5b2dfdf3b34f5da9275abc3e7/lib/common/SnP-common.h",
+      "sha256": "872992df359b698382fffaa232d7646e5adf32ee7b38a151d95aae568379b976",
+      "bytes": 801
+    }
+  ]
+}
