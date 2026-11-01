@@ -1,0 +1,169 @@
+{
+  "kind": "process",
+  "observed_utc": "2026-11-01T05:06:17.346889+00:00",
+  "source_ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-e3694fcbdad7",
+  "ref_commit": "d9b1c2da27981f02695e9c9203371f27660f2082",
+  "initial": {
+    "created_utc": "2026-11-01T04:56:20Z",
+    "runtime_actor": "magnetar-rust-sandbox-20261101b:s0:s0",
+    "sandbox_branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-e3694fcbdad7",
+    "native": {
+      "CONTAINER_ID": "06292a300179cf3941c76a9d3d1ccaf51ce0e7d51d6c610a1c514441b6412f44",
+      "HOSTNAME": "06292a300179",
+      "CODEX_MODEL_NAME": "gpt-6.1-sol",
+      "CODEX_SESSION_ID": "01a19575-fecf-70e2-94e6-1a83502666dd",
+      "CODEX_THREAD_ID": "01a19575-fecf-70e2-94e6-1a83502666dd",
+      "CODEX_AUTH_MODE": "oauth",
+      "AGENT_BACKEND": "codex",
+      "CODEX_TOOL_CALL_ID": "exec-c35946b8-7a47-4c45-99d8-9214738efb26"
+    },
+    "canonical_mounts": {
+      "skills/research-director/SKILL.md": {
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+        "bytes": 17314
+      },
+      "skills/be-ambitious/SKILL.md": {
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+        "bytes": 3085
+      },
+      "skills/profile-authoring/SKILL.md": {
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+        "bytes": 17241
+      },
+      "inputs/commission.md": {
+        "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b",
+        "bytes": 37640
+      },
+      "inputs/previous.md": {
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+        "bytes": 3303
+      },
+      "inputs/claims.json": {
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+        "bytes": 17720
+      },
+      "review/plan.md": {
+        "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000",
+        "bytes": 18568
+      },
+      "inputs/profile-examples/codex.json": {
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+        "bytes": 1593
+      }
+    },
+    "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+    "source_tree": "fd855a39e48d768e466425ad7112dd8ca08f3add",
+    "registration_commit": "50fa9a1f16d86900b4b6c229712d7a327e18efaa",
+    "controller_pid": 636,
+    "controller_session": "preflight synchronous exec; durable controller not yet launched",
+    "phase": "preflight",
+    "launch_intent": "true e12 calibration; missing/NaN/blank/truncated/short-padded rejection; exactly one exact-f1b9fcf e20 prove after all prerequisites pass",
+    "e20_launch_count": 0,
+    "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+    "status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending.",
+    "security_bits": 0,
+    "independence": "no descendants; no fleet observations; inherited specified profiler refs only"
+  },
+  "running": {
+    "utc": "2026-11-01T05:02:25Z",
+    "status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending.",
+    "phase": "e20 native proof running",
+    "controller_pid": 8537,
+    "controller_session_id": 8537,
+    "native_pid": 8624,
+    "source_release": "f1b9fcf3122136e84f94ad21f80607b042316412",
+    "source_tree": "fd855a39e48d768e466425ad7112dd8ca08f3add",
+    "native_meta_git_head": "b5bcb8e10975aa1cb71a9c66918c9e1c50e0e41e",
+    "frozen_prover": {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/magnetar-prove",
+      "bytes": 3831760,
+      "sha256": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243"
+    },
+    "trace": {
+      "records": 1048576,
+      "log_t": 20,
+      "active_micro_rows": 732652,
+      "first_halt_index": 732652,
+      "halted_rows": 315924,
+      "retired_rv64i": 732652,
+      "active_fraction": 0.6987113952636719,
+      "a_rom": 6,
+      "step_record_bytes": 144,
+      "output": "675a5699197c6c8f"
+    },
+    "e20_launch_count": 1,
+    "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+    "native_receipts": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/e20/native",
+    "known_completed": [
+      "offline locked release build",
+      "true e12 honest native accepts",
+      "50 degraded calibration cases rejected",
+      "independent accounting reproduction plus 9 altered packets rejected",
+      "3 truncated/blank/NaN framing cases rejected",
+      "native proof/output/key/request rejection controls"
+    ],
+    "pending": [
+      "e20 native completion and stage accounting",
+      "scripts/selfcheck.sh",
+      "scripts/check-current-binding.py"
+    ],
+    "keep_alive": "Do not kill or relaunch PID 8537/controller or PID 8624/native. Read final.json and continue postprocessing when present.",
+    "security_bits": 0,
+    "timing_claims": "e12 6.360586258999319 s wall;16.469842 s CPU;308840 KiB wait4 lifetime peak; these do not substitute for e20."
+  },
+  "calibration_e12": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 6.360586258999319,
+    "cpu_user_s": 13.725370999999999,
+    "cpu_system_s": 2.744471,
+    "cpu_s": 16.469842,
+    "average_parallelism": 2.5893591139806538,
+    "rss_kib_lifetime_peak": 308840,
+    "samples": 595,
+    "sampled_peak_rss_kib": 309800,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 6.359760503999496,
+      "cpu_s": 16.46,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 1,
+      "state": "Z"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.009841999999999018,
+    "minor_faults": 334909,
+    "major_faults": 0,
+    "voluntary_switches": 18257,
+    "involuntary_switches": 2503,
+    "sampler_cpu_s": 0.419298989,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 238213165\nuser_usec 194977289\nsystem_usec 43235876\ncore_sched.force_idle_usec 0\nnr_periods 2898\nnr_throttled 139\nthrottled_usec 1560369\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "queue_reason": {
+    "direct_receipt": "one running, two queued; initial freeSlots=11; no queued native action",
+    "assessment": "Conserved-budget admission is indicated by documented queued semantics and free slots; no numeric pool ledger or explicit queueReason is exposed. Provisioning/slot cause not demonstrated.",
+    "repair": "same-key virtual reservation reduction to100000 tokens requested via maintained spawn_worker; deferred receipt spawn_worker#5; awaiting outcome before any retry"
+  },
+  "root_baseline": "Root reports 50fa9a1 passes locked offline release,selfcheck14,current-binding,FIPS34; independent root assertion, not rerun by this lead",
+  "known_tool_failures": [
+    {
+      "tool": "functions.wait",
+      "args": {
+        "cell_id": "18"
+      },
+      "error": "exec cell18 not found after end-turn"
+    },
+    {
+      "tool": "knowledge_read",
+      "receipt": "knowledge_read#1",
+      "error": "120s stable mutation epoch timeout behind profiler knowledge_record; coordinator replay knowledge_read#4 pending"
+    },
+    {
+      "tool": "read_journal",
+      "error": "TypeError tool not a function at turn start; rediscovery restored capability"
+    }
+  ]
+}
