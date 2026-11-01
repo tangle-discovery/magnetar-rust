@@ -53,6 +53,17 @@ The integrated tape-field repair changed the matched small proof from [473,348 t
 | [2^20 rows](review/plan.md) | **UNKNOWN**; exact-source stage profile remains required. |
 | [2^22 rows](review/plan.md) | **UNKNOWN**; no completed current measurement is reported. |
 
+The frozen implementation before the terminal repair has a newly completed, independently checked diagnostic at [2^20 rows: 569.852846 seconds elapsed, 1,965.432099 CPU seconds, 6.5292 GiB kernel peak RSS, 905,332 proof bytes and a 155-byte key](docs/prover-profile-d-independent.md). It ran on [AMD EPYC-Genoa with an 8-CPU quota and 16 GiB limit, executing 732,652 instructions in 1,048,576 rows](docs/prover-profile-d-independent.md). The source and binary match the frozen inherited build. This is one run with overlapping development controls; timing was reconciled against its original samples rather than independently remeasured. The repaired protocol’s costs remain unknown.
+
+| Dominant interval in that inherited-source run | Elapsed time |
+|---|---:|
+| Virtual Spartan | [141.014 seconds](docs/prover-profile-d-independent.md) |
+| Public output tape | [91.511 seconds](docs/prover-profile-d-independent.md) |
+| BinaryShout | [68.719 seconds](docs/prover-profile-d-independent.md) |
+| RAM BinaryTwist | [65.063 seconds](docs/prover-profile-d-independent.md) |
+
+Those intervals account for [64.28% of elapsed time](docs/prover-profile-d-independent.md). Use the [full stage table](artifacts/prover-rate/d/profile/profile-report.md) and [paper cost model](artifacts/prover-rate/d/profile/paper-model.md) to choose construction work. Stage CPU/RSS are sampled; stage RSS is a lower bound. No paper per-stage timing or cross-machine speedup is inferred. The [independent account](docs/prover-profile-d-independent.md) retains source/binary/input bindings, native controls, occupancy and timer limits.
+
 The older, separately bound profile measured [447.895 seconds, 1,579.820 CPU seconds, 6.529 GiB peak memory and 914,816 proof bytes at 2^20 rows](work/prover-rate/current-release-j.md), on an [AMD EPYC-Genoa sandbox with an 8-CPU quota and 16 GiB limit](work/prover-rate/current-release-j.md), before later field/lookup repairs. Its dominant stages were Virtual Spartan, tape, PCS evaluation and RAM. Exact source, guest, input, active/halted rows and timer scope remain in that linked receipt.
 
 The paper comparison is [7.2–8.7 million cycles/s, about 599 KiB, 11–13 ms verification and about 6 GiB at 2^22 on 12 M4 Max performance cores](review/plan.md). Cross-machine ratios supply no measured speedup. The inherited [1.92×-per-doubling observation and roughly 1,000× diagnosis](work/prover-rate/current-release-j.md) retain their attribution; the [scale-interval dispute remains open](review/plan.md). Raising the request on a short halted program supplies padding, not a genuinely longer execution.
