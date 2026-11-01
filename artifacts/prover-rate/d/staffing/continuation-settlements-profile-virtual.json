@@ -1,0 +1,381 @@
+{
+  "recorded_utc": "2026-11-01 11:47:26 UTC",
+  "profile": {
+    "id": "magnetar-rust-sandbox-20261101d:s0:s3",
+    "status": "done",
+    "assignmentId": "ordinal:0",
+    "identity": {
+      "profileDigest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f",
+      "taskDigest": "sha256:818ffe47b608dcd7e6f6d5e18eb0de463118a0c56ef1072a1c72e76d0c5d57c6"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f",
+      "effectiveProfileDigest": "sha256:74a8d52eec606f0f8548630d2a1bf68cc4a05ba4b4a30745074d3d4aa33861e7",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-ad267f829855"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s0:s3:attempt:cd3093f6-188a-45f4-8011-c094f29804dd",
+        "materializationReceiptDigest": "sha256:cc8d7a778984a93f0a90944abbe42b8a168de988bf2a481c7eb0386d5f7ffb04",
+        "bindingDigest": "sha256:faf3ffacfc011de25f6a742f95db5ae67284fe63db06850e7a5780778b9f9d13",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793533247876,
+    "outRef": "sha256:4c99eec676e4d7c75e69b258ecdc113b968cc02099ba729bf8b5650c21a903bb",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": {
+      "validity": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+      "delivery": "PARTIAL: final Knowledge publication unconfirmed after one 300s timeout; no duplicate mutation submitted",
+      "state_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/profile.md",
+      "artifact_prefix": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/profile/repaired-442edfa/",
+      "source_commit": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+      "production_repair": "442edfac066b3a0321770fbd220f60770e9b51fd",
+      "completion_commit": "2069041a",
+      "evidence_commit": "6828f11c4cf8039813bff9b8538c14ca970046f2",
+      "final_worker_commit": "7094e71f553194754c1783adeaabaefa8466b56a",
+      "worker_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-ad267f829855",
+      "native": {
+        "session": 79826,
+        "pid": 18906,
+        "complete": true,
+        "wall_s": 521.6213527790023,
+        "cpu_s": 2074.361523,
+        "maxrss_kib": 6842108,
+        "proof_bytes": 1111412,
+        "vk_bytes": 155,
+        "retired": 732652,
+        "halted_rows": 315924
+      },
+      "checks": "offline locked release build PASS; selfcheck14/0/0; fresh current-binding PASS; small gate PASS; honest and four statement plus three terminal rejections PASS; 19 degraded accounting controls PASS; exact wire ledger and archive restore PASS",
+      "byte_delta": 206080,
+      "physical_host_comparability": "UNKNOWN: current a7dfd162253e/sandbox-ad267f829855 differs from baseline f2169e384587/sandbox-785827e1fc42; same quota only",
+      "publication_error": "agent-runtime-coordination/knowledge_record: timed out awaiting tools/call after 300s; 35-page final batch outcome UNKNOWN; initial16-page partial batch confirmed",
+      "recovery": "restricted git contains bundle.tar.xz.b64, manifest, archive_repaired.py and publication-status.json; restore with python3 artifacts/prover-rate/d/profile/repaired-442edfa/archive_repaired.py restore",
+      "security_bits_established": 0,
+      "required_gaps": "OPEN_UNCHANGED",
+      "dispute": "c309bb08b9af OPEN",
+      "promotion": "NONE"
+    },
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101d:s0:s3",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793531067489,
+      "lastActivityAt": 1793533117900,
+      "idleMs": 500092,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793532428848,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429000,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532429000,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429002,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532429002,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429003,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532429004,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429005,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532429006,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429007,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532429007,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532429008,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "virtual": {
+    "id": "magnetar-rust-sandbox-20261101d:s0:s4",
+    "status": "done",
+    "assignmentId": "ordinal:1",
+    "identity": {
+      "profileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+      "taskDigest": "sha256:b1f2b85e0c9a39198f4a4a9b1564d2dacff1e463e7540acfa4b22fe9ec62e9bc"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+      "effectiveProfileDigest": "sha256:5b43177f4bf137f41a0aa8a6261ecd4859070f3ea02fc397914eefb3c410ef5e",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-1d74053eba75"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s0:s4:attempt:2fc84baa-a192-4972-b3e8-9ee2eb5dbe0d",
+        "materializationReceiptDigest": "sha256:86912cded1f5950aa9eb55114b8ab37f581636e53318b9500bc8badae2b21258",
+        "bindingDigest": "sha256:b6b313f24b3493229bbc66e648503bf9c7d60cb8225b771aace63f0525ec58ff",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793533497703,
+    "outRef": "sha256:9e3e6e9687e630a216de7edb1c7febb52da145c348c7611dc7f0a7193438b587",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": {
+      "status": "PARTIAL",
+      "validity": {
+        "exact_store_consumer": "CHECKED",
+        "lower_authenticated_coverage": [
+          "RamWv",
+          "StateIn",
+          "StateOut"
+        ],
+        "full_virtual_coverage": "MissingConsumer(0)",
+        "production_c3_virtual_values": "STILL_COMMITTED",
+        "established_full_system_bits": 0,
+        "profile_2e20": "UNKNOWN",
+        "required_gap_closure": false,
+        "promotion": false
+      },
+      "source_sha": "9903f702ef1fd3a6e082c514410eea46785c9e7f",
+      "program_free_driver_sha": "5a0185693fc2f8eb1a84f7089f8780fc4b5c6d5a",
+      "checked_archive_sha": "7ea4d3412269b267bffbf66177d883be1398abd4",
+      "final_pushed_sha": "2fb063100c134f0c0fd480241f4058ceb6a433e7",
+      "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1d74053eba75",
+      "checks": [
+        "locked offline release build PASS",
+        "selfcheck 14/14 PASS",
+        "fresh current-binding PASS",
+        "47 mspartan tests PASS",
+        "native C3v4 exact store replay on hot-cell and all-width store guest PASS",
+        "immutable native honest accepts; four proof/two public/one key/two request changes reject per workload",
+        "zeroed-three-virtual-value lower PCS PASS; all nine residual-value changes reject",
+        "separate program-free lower verification PASS",
+        "root integration patch applies and compiles via native driver"
+      ],
+      "state_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/virtual.md",
+      "artifact_pages": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/continuation-20261101t1106/",
+      "knowledge_status": "UNCONFIRMED: read#1 pending without duplicate; consolidated 22-page write HTTP502; report_blocked HTTP502. Exact pages packaged on restricted ref in artifacts/prover-rate/d/virtual/continuation/publication-pages.tar.xz.",
+      "remaining": [
+        "Root owns C3/PCS/terminal/parameters activation and independent integration.",
+        "Pc/Fetch, register/RAM exact consumers, RamWa and ShiftOut remain pending.",
+        "Lower proof retains other virtual commitments and allocated zero slots; no measured proof-size/rate gain.",
+        "All inherited required gaps and c309bb08b9af stay open; historical labels unvalidated.",
+        "Old native/provider/Sandbox continuity unverified; current observed hostname64f9dce60943, providerSession01a196ca-32a5-7830-bfa1-56460f5f3f26; admission/model-turn/effective-profile receipts UNKNOWN."
+      ],
+      "payload_bytes": {
+        "store_n5": 2816,
+        "store_n9": 3968,
+        "three_consumer_payloads_n9": 6912,
+        "three_consumer_framed_n9": 6924
+      },
+      "conditional_store_sumcheck_error": "(24+8*n)/2^256 excluding PCS, other reductions and Fiat-Shamir",
+      "canonical_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription; canonical inputs and skills mounted/read/applied; no descendants spawned"
+    },
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101d:s0:s4",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793531144372,
+      "lastActivityAt": 1793533132960,
+      "idleMs": 485930,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793532664026,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664026,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664027,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664027,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664027,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532664028,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532664028,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532664028,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532664029,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664029,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532664029,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532664029,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "monitoring": "Root alone monitors; these are consumed settlements, not a fleet poll.",
+  "publication": "Knowledge#16 remains pending; do not overwrite its main-page mutation."
+}
