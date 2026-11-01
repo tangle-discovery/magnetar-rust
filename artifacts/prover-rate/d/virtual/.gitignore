@@ -1,3 +1,8 @@
 native-binding/check-binding
 native-binding/native-prefix
 exact-source/immutable-bins/
+checked-binding/check-binding
+checked-binding/native-prefix
+latest-binding/check-binding
+latest-binding/native-prefix
+latest-source/immutable-bins/
