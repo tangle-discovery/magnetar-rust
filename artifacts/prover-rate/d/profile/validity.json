@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+  "profile_complete": true,
+  "native_exit": 0,
+  "honest_verify_exit": 0,
+  "matched_rejection_controls": "4/4 reject",
+  "accounting": "complete; wall/CPU conserved",
+  "security_bits_established": 0,
+  "security_target": 120,
+  "soundness": "REQUIRED_GAPS_OPEN",
+  "paper_target_cycles_per_s": 7200000,
+  "current_2e22": "UNKNOWN",
+  "promotion": "UNASSESSED_ROOT_ONLY",
+  "inherited": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61",
+  "profile_source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+  "crates_tree": "5d8a9daad3a4860177f9655170b4601b4c5e56e9",
+  "required_gaps_preserved": [
+    "external-reference-evidence",
+    "cycle-budget-binding",
+    "active-field-ledger-mismatch",
+    "virtual-segment-discharge",
+    "shout-one-hotness-refinement",
+    "noninteractive-soundness-loss",
+    "single-evaluation-argument"
+  ],
+  "historical": {
+    "rc3_opt3": "source setting confirmed; bound workload not rerun",
+    "1.92x": "historical, current bound-workload validation pending",
+    "1000x": "historical, current bound-workload validation pending",
+    "c309bb08b9af": "OPEN"
+  },
+  "termination": "assigned route assessed; no native diagnostic sessions remain running; no descendants spawned"
+}

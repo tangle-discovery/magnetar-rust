@@ -1,0 +1,133 @@
+{
+  "status": "NATIVE_HONEST_DIAGNOSTIC_COMPLETE",
+  "label": "gate",
+  "source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/frozen-bin/trace-receipt",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/input.bin",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/trace-work.txt"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/frozen-bin/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/preprocess.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/native",
+        "--identity",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/input.bin",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/freeze.json",
+        "--",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/frozen-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/controller.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/verify-inputs",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/gate/verify.log"
+    }
+  ],
+  "trace": {
+    "records": 4096,
+    "log_t": 12,
+    "active_micro_rows": 3141,
+    "first_halt_index": 3141,
+    "halted_rows": 955,
+    "retired_rv64i": 3141,
+    "active_fraction": 0.766845703125,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "1b18980793231835"
+  },
+  "native": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 5.971826716002397,
+    "cpu_user_s": 11.592526,
+    "cpu_system_s": 2.266264,
+    "cpu_s": 13.858789999999999,
+    "average_parallelism": 2.3206952678086443,
+    "rss_kib_lifetime_peak": 308600,
+    "samples": 628,
+    "sampled_peak_rss_kib": 309612,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 5.968754007000825,
+      "cpu_s": 13.85,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 2,
+      "state": "Z"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.00878999999999941,
+    "minor_faults": 339695,
+    "major_faults": 0,
+    "voluntary_switches": 15284,
+    "involuntary_switches": 36961,
+    "sampler_cpu_s": 0.357090535,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 208679511\nuser_usec 175438411\nsystem_usec 33241099\ncore_sched.force_idle_usec 0\nnr_periods 2470\nnr_throttled 7\nthrottled_usec 202051\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "files": {
+    "proof.bin": {
+      "bytes": 537876,
+      "sha256": "c916bdcb665d0a4105ca9f7d931c1cb592425166a756e75d848f8d95de4e011e"
+    },
+    "public.json": {
+      "bytes": 187,
+      "sha256": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    }
+  },
+  "scope": "required gaps open; established security 0 bits; no promotion or normalized comparison"
+}
