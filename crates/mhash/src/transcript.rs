@@ -29,7 +29,7 @@
 //! challenge_u64(dom, n) uses the separate b"MAGNETAR-U64" tag and the
 //!     first 8 digest bytes as a u64 BE, with the same rejection rule.
 //! Challenges never modify `state`; every challenge (and retry) burns one
-//! counter tick so challenge streams never collide.
+//! counter tick. Exhaustion fails closed before a counter value can be reused.
 //! ```
 
 use mfield::tower256::F256;
@@ -113,7 +113,8 @@ impl Transcript {
         self.scratch.extend_from_slice(&dom.to_be_bytes());
         self.scratch.extend_from_slice(&self.state);
         self.scratch.extend_from_slice(&self.counter.to_be_bytes());
-        self.counter = self.counter.wrapping_add(1);
+        self.counter = self.counter.checked_add(1)
+            .expect("Fiat-Shamir challenge counter exhausted");
         sha256(&self.scratch)
     }
 
@@ -176,6 +177,32 @@ mod tests {
     use super::*;
     use crate::dom;
     use crate::sha2::tests::Rng;
+
+    #[test]
+    fn challenge_counter_exhaustion_cannot_repeat_an_oracle_input() {
+        // Exercise the boundary directly: billions of hash calls would add no
+        // coverage. All challenge APIs share this counter, including retries.
+        for kind in 0..4 {
+            let mut tr = Transcript::new("counter-boundary");
+            tr.counter = u32::MAX - 1;
+            let mut frame = b"MAGNETAR-CHAL".to_vec();
+            frame.extend_from_slice(&dom::PCS.to_be_bytes());
+            frame.extend_from_slice(&tr.state);
+            frame.extend_from_slice(&(u32::MAX - 1).to_be_bytes());
+            assert_eq!(tr.challenge_field256(dom::PCS).canonical_bytes(), sha256(&frame));
+            assert_eq!(tr.counter, u32::MAX);
+            let exhausted = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                match kind {
+                    0 => { tr.challenge_field(dom::PCS); }
+                    1 => { tr.challenge_field256(dom::PCS); }
+                    2 => { tr.challenge_u32(dom::PCS, 8); }
+                    _ => { tr.challenge_u64(dom::PCS, 1u64 << 32); }
+                }
+            }));
+            assert!(exhausted.is_err(), "challenge API {kind} reused a counter");
+            assert_eq!(tr.counter, u32::MAX);
+        }
+    }
 
     fn rng_k(rng: &mut Rng) -> K {
         let mut b = [0u8; 16];
