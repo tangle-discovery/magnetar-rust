@@ -1,0 +1,107 @@
+{
+  "settlements": [
+    {
+      "id": "magnetar-rust-sandbox-20261101d:s3:s0",
+      "identity": {
+        "profileDigest": "sha256:addeea6f68c5e8e4f21fc0cdc66ba44d9e812fbc0f330f3d33eb21cd35b37bd5",
+        "taskDigest": "sha256:e6f9e4af2201cb230c7e8dddc91446d196c7618f7374b556183740156ca52e29"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:addeea6f68c5e8e4f21fc0cdc66ba44d9e812fbc0f330f3d33eb21cd35b37bd5",
+        "effectiveProfileDigest": "sha256:ea4998f7fe086c786af6b90b5a0cc69a6213b2025f6671b3b496797c0c295cda",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-b73b9e6ed736"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s3:s0:attempt:17a6e5eb-9188-4e5f-8c96-17a60fbaca43",
+          "materializationReceiptDigest": "sha256:0f39b7e81714b29c188be6e50507d1976a58fda93bc802e316ed4c0aefb9717a",
+          "bindingDigest": "sha256:2c15d7954d8c97d670be57496c5121c42521729d356f7de745ef4f2d5c83493b",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "budgetStop": "deadline 2,202 s of 1,800 s",
+      "assessment": "unassessed",
+      "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101d:s3:s1",
+      "identity": {
+        "profileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+        "taskDigest": "sha256:86d2bdffb7bc002a8048a339c8bf21cded2f59df517c5304b944c71e528aa0b4"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+        "effectiveProfileDigest": "sha256:cd1b50bde1f9994a360749abb94283effe3d2eb940437a0dfb4735b8640d5fdb",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-de99e9a70764"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s3:s1:attempt:f5bd2808-2767-4613-8112-46e3caa056dc",
+          "materializationReceiptDigest": "sha256:08929bf73c987b31d3fe213cb14fc02eee1dda20eeeadef45220d274e31dc234",
+          "bindingDigest": "sha256:3a505385f3c5f18e06c9c2523962119d73e5ae330b285b07be22d02ffd1f8afc",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "budgetStop": "deadline 2,752 s of 1,800 s",
+      "assessment": "unassessed",
+      "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    }
+  ],
+  "pendingExplicitResumes": [
+    {
+      "receipt": "spawn_worker#12",
+      "continuity": "resume",
+      "successorOf": "magnetar-rust-sandbox-20261101d:s3:s0",
+      "key": "omitted",
+      "deadlineMs": 7200000
+    },
+    {
+      "receipt": "spawn_worker#13",
+      "continuity": "resume",
+      "successorOf": "magnetar-rust-sandbox-20261101d:s3:s1",
+      "key": "omitted",
+      "deadlineMs": 7200000
+    }
+  ],
+  "failedKeyedRecovery": "Exact original profile/task and larger budget returned resumed:completed/status:done with original budgetStop; explicit resume path requested instead. No fresh replacement or duplicate e20 launch.",
+  "knowledgeFailure": "knowledge_record#6 failed after900s behind1reader(s) of sameprocess,19writersqueued; Knowledge batch not delivered. knowledge_record#10 remains pending until outcome.",
+  "activeRoles": "Merkle Runtime live per latest event; ladder/Keccak not counted live until resume receipts arrive"
+}
