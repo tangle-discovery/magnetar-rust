@@ -1,0 +1,8 @@
+{
+  "kind": "native fixture geometry clarification",
+  "requested_cycles": 8192,
+  "proof_header_log_t": 8,
+  "proof_sha256": "0e61f0d2fcc1e712f351fb99551fb5598951b30c7eb968b482d3846f393cf925",
+  "clarification": "The native e13 fixture label in native-fixture.json refers to the requested instruction ceiling. Its actual virtual trace is 2^8 rows. It is not a true e13 trace or a frozen e20 fixture.",
+  "scope": "Honest and modified native scenarios only; no true-trace scaling evidence."
+}
