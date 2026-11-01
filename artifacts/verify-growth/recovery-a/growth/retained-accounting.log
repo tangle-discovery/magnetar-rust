@@ -1,0 +1,52 @@
+{
+  "growth": "UNKNOWN pending paired true traces",
+  "live_process_state": "UNKNOWN: receipt is not a liveness observation",
+  "proofs": {
+    "e12": {
+      "valid_retained_artifact": true,
+      "retired": 4096,
+      "header_u32": [
+        1346847053,
+        1,
+        13,
+        4096,
+        4,
+        4096
+      ],
+      "proof_bytes": 644256,
+      "vk_bytes": 155,
+      "proof_sha256": "a1a77be3b65319f48f89a2d95ce8330def16742ceadaa2fc5e3fdf589a52d51f"
+    },
+    "e20": {
+      "valid_retained_artifact": false
+    }
+  },
+  "errors": [
+    "e20: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e20/proof.bin'"
+  ],
+  "native_acceptance": "UNASSESSED",
+  "receipt_source_commit": "1e867c946518860d3660dcec5f79022cb3756ef1",
+  "receipt_binary_hashes": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b"
+  },
+  "recorded_running_commands": [
+    [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/fib-exact-e20.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/seed.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/e20/public.json"
+    ]
+  ],
+  "ready_for_native_verify": false
+}
+RETAINED_PAIR_INCOMPLETE

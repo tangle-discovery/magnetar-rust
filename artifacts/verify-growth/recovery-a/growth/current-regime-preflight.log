@@ -1,0 +1,16 @@
+{
+  "growth": "UNKNOWN pending paired true traces",
+  "live_process_state": "UNKNOWN: receipt is not a liveness observation",
+  "proofs": {},
+  "errors": [
+    "metadata: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'"
+  ],
+  "native_acceptance": "UNASSESSED",
+  "ready_for_native_verify": false,
+  "preflight_errors": [
+    "metadata: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'",
+    "provenance: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'"
+  ],
+  "ready_for_original_driver": false
+}
+RETAINED_VERIFY_BLOCKED; no child launched
