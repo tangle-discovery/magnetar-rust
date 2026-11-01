@@ -14,8 +14,33 @@ use mpcs::{
 
 const MAGIC: &[u8; 8] = b"MSTCD001";
 
+#[path = "static_consumer.rs"]
+pub mod consumer;
+
 pub struct DirectStaticOpening {
     codeword: Vec<u8>,
+}
+
+/// Validated immutable static data. Construction checks the entire codeword and
+/// key root once; all later claims use this table without another commitment.
+pub struct PreparedDirectOracle {
+    packed_log: u32,
+    bits: Vec<K>,
+}
+
+impl PreparedDirectOracle {
+    pub fn verify_claims(&self, claims: &[(Vec<F256>, F256)]) -> bool {
+        let log_bits = self.packed_log as usize + 7;
+        !claims.is_empty()
+            && claims.iter().all(|(point, value)| {
+                if point.len() > log_bits {
+                    return false;
+                }
+                let mut full = point.clone();
+                full.resize(log_bits, F256::ZERO);
+                mpoly::mle_eval256(&self.bits, &full) == *value
+            })
+    }
 }
 
 fn geometry(packed_log: u32) -> Option<(LigeritoParams, usize, usize)> {
@@ -73,21 +98,16 @@ impl DirectStaticOpening {
 /// Verify full-codeword membership and every requested consumer bit evaluation.
 /// Public claim points shorter than the committed bit cube use the inherited
 /// high-coordinate zero extension. No batches, random checks, or sumchecks.
-pub fn verify(
+pub fn prepare(
     root: &[u8; 32],
     packed_log: u32,
-    claims: &[(Vec<F256>, F256)],
     proof: &DirectStaticOpening,
-) -> bool {
+) -> Option<PreparedDirectOracle> {
     let Some((params, rows, width)) = geometry(packed_log) else {
-        return false;
+        return None;
     };
-    let log_bits = packed_log as usize + 7;
-    if claims.is_empty()
-        || claims.iter().any(|(p, _)| p.len() > log_bits)
-        || proof.codeword.len() != rows * width
-    {
-        return false;
+    if proof.codeword.len() != rows * width {
+        return None;
     }
     // Subspace-Lagrange encoding is systematic at its first 2^mu rows.
     // Re-encoding and checking every byte makes that convention executable.
@@ -98,25 +118,29 @@ pub fn verify(
         .collect();
     let (expected_root, matrix) = commit(&table, &params);
     if &expected_root != root {
-        return false;
+        return None;
     }
     for q in 0..rows {
         if matrix.row_bytes(q) != proof.codeword[q * width..(q + 1) * width] {
-            return false;
+            return None;
         }
     }
     let bits: Vec<K> = mpcs::ringswitch::unpack_bits(&table)
         .into_iter()
         .map(|b| K(b as u128))
         .collect();
-    for (point, value) in claims {
-        let mut full = point.clone();
-        full.resize(log_bits, F256::ZERO);
-        if mpoly::mle_eval256(&bits, &full) != *value {
-            return false;
-        }
-    }
-    true
+    Some(PreparedDirectOracle { packed_log, bits })
+}
+
+/// Compatibility consumer: new C3 seams should retain `prepare`'s result and
+/// call verify_claims only after the complete later inventory is known.
+pub fn verify(
+    root: &[u8; 32],
+    packed_log: u32,
+    claims: &[(Vec<F256>, F256)],
+    proof: &DirectStaticOpening,
+) -> bool {
+    prepare(root, packed_log, proof).is_some_and(|p| p.verify_claims(claims))
 }
 
 #[cfg(test)]
