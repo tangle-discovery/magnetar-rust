@@ -1,2 +1,5 @@
 /rehearsal/
 /full-replay.tar.xz.part*.base64
+/mixed-native/
+/mixed-replay.tar.xz.part*.base64
+__pycache__/

@@ -29,7 +29,7 @@ def params(n):
         return sum(min(149,1<<(m+3))*((16<<(v+(i>0)))+32*(m+3)) for i,(m,v) in enumerate(s))+96*s[0][0]+32*(len(s)-1)+32+(32<<s[-1][0])
     return min((s for s in schedules if len(s)<=(4 if n>=34 else 3)),key=lambda s:(cost(s),s))
 
-def check(d,wire,key,public,joint):
+def check(d,wire,key,public,joint,expected_g_log=None):
     def count(v):
         assert type(v) is int and v>=0
         return v
@@ -40,8 +40,8 @@ def check(d,wire,key,public,joint):
     assert wire[:4]==b"MAGP" and struct.unpack_from("<I",wire,4)[0]==1
     log_t,retired=struct.unpack_from("<II",wire,8)
     assert (1<<log_t)==d["trace_rows"] and retired==d["retired"]
-    # These two actual workloads retain current C3 layout n_G=log_t+6.
-    assert d["packed_g_log"]==log_t+6
+    # The mixed fixture additionally pins its larger verifier-derived G cube.
+    assert d["packed_g_log"]==(log_t+6 if expected_g_log is None else expected_g_log)
     pos=16; sections=[]
     for _ in range(11):
         size,=struct.unpack_from("<I",wire,pos);pos+=4
@@ -56,8 +56,12 @@ def check(d,wire,key,public,joint):
     mosaic=sections[-1]
     prepared=d["prepared"]; assert type(prepared) is bool
     assert mosaic[32:40]==(b"MPC3S001" if prepared else b"MPC3T001")
-    # Both program tables for these ELFs have packed logs7 and6.
-    static=[7,6]; source=[params(log_t+6)]+([] if prepared else [params(n) for n in static])
+    assert len(key)==155 and key[:4]==b"MAGV"
+    rom_rows,rom_cols=struct.unpack_from("<II",key,75)
+    ram_words,=struct.unpack_from("<I",key,115)
+    static=[max(rom_rows+(rom_cols-1).bit_length(),13)-7,ram_words-1]
+    direct=[149 >= 1<<(params(n)[0][0]+3) for n in static]
+    source=[params(d["packed_g_log"])]+[params(n) for n,full in zip(static,direct) if not prepared or not full]
     assert d["source_dims"]==[[list(x) for x in s] for s in source]
     joint_log=(sum(1<<s[0][0] for s in source)-1).bit_length()
     joint_log=max(joint_log,5)
@@ -68,8 +72,10 @@ def check(d,wire,key,public,joint):
     assert d["source_rows"]==source_rows and d["source_paths"]==source_paths
     reductions=[7488+224*(sum(s[0])+7) for s in source]
     assert d["reduction_bytes"]==reductions
-    expected=dict(cm_G_and_version=40,disclosure_codewords=24576 if prepared else 0,
-        disclosure_metadata=44 if prepared else 0,reductions=sum(reductions),joint_framing=40,
+    codewords=sum((128<<n) for n,full in zip(static,direct) if full) if prepared else 0
+    metadata=12+16*sum(direct) if prepared else 0
+    expected=dict(cm_G_and_version=40,disclosure_codewords=codewords,
+        disclosure_metadata=metadata,reductions=sum(reductions),joint_framing=40,
         source_codeword_rows=sum(source_rows),source_authentication_paths=sum(source_paths),
         joint_rounds=96*joint_log,joint_value=32,terminal_roots=32*(len(terminal)-1),
         terminal_codeword_rows=sum(min(149,1<<(m+3))*(16<<(v+(i>0))) for i,(m,v) in enumerate(terminal)),
@@ -78,13 +84,15 @@ def check(d,wire,key,public,joint):
     assert d["mosaic"]==expected
     assert all(count(v)>=0 for v in d["mosaic"].values())
     assert sum(expected.values())==len(mosaic)
-    disclosure=24620 if prepared else 0
+    disclosure=codewords+metadata
     assert mosaic[40+disclosure+sum(reductions):]==joint
     assert joint[:8]==b"MTPCSv01"
     if prepared:
-        assert mosaic[40:48]==b"MSTCS001" and struct.unpack_from("<I",mosaic,48)[0]==3
+        assert mosaic[40:48]==b"MSTCS001" and struct.unpack_from("<I",mosaic,48)[0]==sum(int(full)<<i for i,full in enumerate(direct))
         pos=52
-        for label,n,size in [(1,7,16384),(2,6,8192)]:
+        for label,(n,full) in enumerate(zip(static,direct),1):
+            if not full:continue
+            size=128<<n
             assert struct.unpack_from("<II",mosaic,pos)==(label,n)
             assert mosaic[pos+8:pos+16]==b"MSTCD001"
             pos+=16+size
