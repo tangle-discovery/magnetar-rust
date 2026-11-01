@@ -1,9 +1,51 @@
 ---
 kind: check
 ---
-# Exact-build prover baseline — run e
+# Exact current release profile — run e
 
-The current production source completes a genuine2^16-row diagnostic, with honest verification and changed-proof/output/key/request rejection. It remains an uncertified research implementation: established end-to-end security0,target120. The unchanged success check is not SOLVED.
+The full-width ECALL repair is active in the exact frozen build fd909ff (production integration 95603f8). It completes honest verification and changed-proof/output/key/request rejection on 65,536 rows, with 46,057 retired/active instructions and 19,479 halted rows. Established end-to-end security remains 0, target 120. The fixed outside check remains NOT SOLVED. [Component construction and byte table](ecall-authentication-e.md).
+
+Same root Sandbox sandbox-75873d473fb4, Intel Core i7-8700 at 3.20 GHz, eight-CPU quota, 16 GiB limit, Rust 1.90.0. Same ELF and seed as the baseline below. Lifetime: 63.212516591 s elapsed, 153.268296 CPU s, 1,594,112 KiB kernel wait4 peak RSS; average observed parallelism 2.424651. The separately measured sampler used 1.509363 CPU s. Proof 960,668 bytes, key 155 bytes; proof SHA256 5230411226b50addabe03fae7d5541b1b173411ce8bf09ad6fa93647feb63d61.
+
+Paper whole-prover cost model: 12 cores / 7.2 million cycles/s = 1.666667 core microseconds/cycle. This run spends 2,338.688599 core microseconds per trace cycle. Twelve stages individually exceed the whole budget. All remain construction-rebuild assignments. A single serial observation per version cannot attribute the changed elapsed time to this repair. No speed gain or paper parity is claimed.
+
+| Stage | CPU s | Core us/cycle | Elapsed s | Sampled peak RSS KiB | CPU parallelism |
+|---|---:|---:|---:|---:|---:|
+| guest_exec | 0.020000 | 0.305 | 0.095873 | 3812 | 0.209 |
+| build_vs | 1.320000 | 20.142 | 1.397247 | 50700 | 0.945 |
+| prepare_pcs | 11.730000 | 178.986 | 5.908883 | 788896 | 1.985 |
+| prove_vs | 54.910000 | 837.860 | 17.622299 | 713756 | 3.116 |
+| twist_regs | 7.850000 | 119.781 | 6.497901 | 746076 | 1.208 |
+| twist_ram | 18.240000 | 278.320 | 11.085695 | 745828 | 1.645 |
+| tape | 0.720000 | 10.986 | 0.793992 | 709016 | 0.907 |
+| scan | 3.000000 | 45.776 | 1.874479 | 735420 | 1.600 |
+| state | 0.300000 | 4.578 | 0.299323 | 715584 | 1.002 |
+| shift | 6.590000 | 100.555 | 2.039179 | 721060 | 3.232 |
+| store | 3.220000 | 49.133 | 3.214410 | 980076 | 1.002 |
+| shout | 23.690000 | 361.481 | 4.402803 | 1033536 | 5.381 |
+| assemble | 0.010000 | 0.153 | 0.010456 | 711456 | 0.956 |
+| pcs_total | 21.600000 | 329.590 | 7.909328 | 1595312 | 2.731 |
+| serialize | 0.000000 | 0.000 | 0.004488 | 70648 | 0.000 |
+| cli_tail_selfverify_io | 0.068296 | 1.042 | 0.056158 | 71104 | 1.216 |
+
+Work units from a newly compiled source-matched native trace/relation probe: binary relation 65,536 instances, 8,192 constraint capacity, 4,096 witness bits per row; A/B/C nonzero entries 7,523/7,397/811. Before the repair these were 7,454/7,336/811. The field relation remains 68/3,138/192 entries at the same dimensions. Witness geometry is 268,435,456 bits. The prepared Mosaic has 59 components, 455,082,048 component bits, padded to 536,870,912 bits and 4,194,304 packed F128 elements. Its source inventory is archived. These are geometry counts, not measured arithmetic-operation counts; field-operation counts remain UNKNOWN. Parallelism and observed thread maxima remain in the raw report.
+
+The cached-probe path now requires every production dependency to match its source receipt, rather than just mvm. A known stale pre-repair probe is refused before any freeze directory is written. The new probe is compiled from the gated production libraries, and its source/binary/build-command hashes are retained.
+
+Stage CPU and elapsed boundaries use asynchronous process samples/pipe arrivals reconciled to wait4 lifetime CPU. Stage RSS is a sampled lower bound, not an exact peak; the largest sample is 1,595,312 KiB, 1,200 KiB above the kernel lifetime value from a different counter. Scheduling and pipe delay affect attribution. Short-stage zero sampled CPU is below resolution. There was no concurrent root build or native test during profiling.
+
+The main release controls pass after integration; source-equivalent isolated workspace testing passed 592 tests with 0 failures and 2 ignored, including three new source/range scenarios. [Raw verified archive](../bench-results/e/a1-evidence/manifest.json.md) retains the freeze, gate commands, raw profiles, complete current proof, key, workload/seed, all rejections and byte accounting. Reconstruct with:
+
+```sh
+cat bench-results/e/a1-evidence/part-*.b64 | base64 -d | tar -xJ
+```
+
+Current 2^20 and 2^22 measurements for this exact root A1 build remain UNKNOWN. The proof-size lead has separately completed a pre-A1 c69-source 2^20 diagnostic: 1,189,212-byte proof, 155-byte key, 732,652 retired instructions/1,048,576 rows, 633.661728 s elapsed, 2,211.919253 CPU s and 6,842,396 KiB peak RSS. That separate build is byte evidence, not this release’s stage profile or a paper-rate comparison.
+
+The earlier root baseline remains below with its original source and full evidence.
+# Earlier exact-build baseline — run e
+
+The pre-A1 production source completes a genuine2^16-row diagnostic, with honest verification and changed-proof/output/key/request rejection. It remains an uncertified research implementation: established end-to-end security0,target120. The unchanged success check is not SOLVED.
 
 Measured source8447f9c (production crates identical to c69deb1), Rust1.90.0,opt-level3/thinLTO/4codegenunits. Actual root Sandbox sandbox-75873d473fb4 on IntelCorei7-8700@3.20GHz,8CPUquota,16GiB. Native command, binaries, compiler,ELF,input and production files are pinned in the [archived native receipt](../bench-results/e/root-e16-evidence/manifest.json.md). This is a separate build/host from the AMD inherited profile and the lead's Rust1.93 experiment; no timing gain across them is credited.
 
