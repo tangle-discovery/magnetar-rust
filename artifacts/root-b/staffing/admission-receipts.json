@@ -1,0 +1,638 @@
+{
+  "communicator": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s1",
+    "assignmentId": "key:communicator-b",
+    "identity": {
+      "profileDigest": "sha256:4b811517055757ab43761ff4ac1eae82beed0868ab4f4bea9945785223bf8c7a",
+      "taskDigest": "sha256:8c09bd0f350eab0a849874729190afeb29ddcf335775a3e25ffb487163d49b85"
+    },
+    "continuity": "fresh",
+    "status": "acquiring",
+    "live": 2,
+    "queued": 0,
+    "freeSlots": 13,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/reader-standard.json",
+        "byteLength": 381,
+        "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "e3655dc657b247b2f082cea220e3fc6e0b33246d230eb3b2b0fe249cc425c73f"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/directors/communicator.json",
+        "byteLength": 4148,
+        "sha256": "daf26476a9e2133207de7be5905d1a1217bac8988a270ef49952d272918d5408"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[12].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[13].resource",
+        "path": "skills/reader-quality/audit.mjs",
+        "byteLength": 72820,
+        "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f"
+      },
+      {
+        "at": "files[14].resource",
+        "path": "skills/reader-quality/coldread.mjs",
+        "byteLength": 5529,
+        "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529"
+      },
+      {
+        "at": "files[15].resource",
+        "path": "skills/reader-quality/prose.mjs",
+        "byteLength": 30459,
+        "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca"
+      },
+      {
+        "at": "files[16].resource",
+        "path": "skills/profile-authoring/references/acceptance-examples.md",
+        "byteLength": 5597,
+        "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a"
+      },
+      {
+        "at": "files[17].resource",
+        "path": "skills/profile-authoring/references/execution-and-credentials.md",
+        "byteLength": 4853,
+        "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d"
+      },
+      {
+        "at": "files[18].resource",
+        "path": "skills/profile-authoring/references/research-directors.md",
+        "byteLength": 10202,
+        "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681"
+      },
+      {
+        "at": "files[19].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 18568,
+        "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+      }
+    ]
+  },
+  "proof_size": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s2",
+    "assignmentId": "key:proof-size-b",
+    "identity": {
+      "profileDigest": "sha256:34ce77a30728ad8590a464cd41b68b357dd68a307a80aa96f46e185c422c0d06",
+      "taskDigest": "sha256:5633368769dbecb74d0775e6809e7e6153fdbd08a88013b7caef36b472272595"
+    },
+    "continuity": "fresh",
+    "status": "acquiring",
+    "live": 3,
+    "queued": 0,
+    "freeSlots": 12,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/reader-standard.json",
+        "byteLength": 381,
+        "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "e3655dc657b247b2f082cea220e3fc6e0b33246d230eb3b2b0fe249cc425c73f"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/directors/communicator.json",
+        "byteLength": 4148,
+        "sha256": "daf26476a9e2133207de7be5905d1a1217bac8988a270ef49952d272918d5408"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[12].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[13].resource",
+        "path": "skills/reader-quality/audit.mjs",
+        "byteLength": 72820,
+        "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f"
+      },
+      {
+        "at": "files[14].resource",
+        "path": "skills/reader-quality/coldread.mjs",
+        "byteLength": 5529,
+        "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529"
+      },
+      {
+        "at": "files[15].resource",
+        "path": "skills/reader-quality/prose.mjs",
+        "byteLength": 30459,
+        "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca"
+      },
+      {
+        "at": "files[16].resource",
+        "path": "skills/profile-authoring/references/acceptance-examples.md",
+        "byteLength": 5597,
+        "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a"
+      },
+      {
+        "at": "files[17].resource",
+        "path": "skills/profile-authoring/references/execution-and-credentials.md",
+        "byteLength": 4853,
+        "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d"
+      },
+      {
+        "at": "files[18].resource",
+        "path": "skills/profile-authoring/references/research-directors.md",
+        "byteLength": 10202,
+        "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681"
+      },
+      {
+        "at": "files[19].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 18568,
+        "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+      }
+    ]
+  },
+  "verify": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s3",
+    "assignmentId": "key:verify-growth-b",
+    "identity": {
+      "profileDigest": "sha256:a183247bd46010eedfa66667eadc6e14770f7f1e8b0b1d8ba7b9eecee9cc7a2e",
+      "taskDigest": "sha256:43bb1515aaa86538e55d17a4595c37549d77f26bbe6142d476136df80c02005e"
+    },
+    "continuity": "fresh",
+    "status": "acquiring",
+    "live": 4,
+    "queued": 0,
+    "freeSlots": 11,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/reader-standard.json",
+        "byteLength": 381,
+        "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "e3655dc657b247b2f082cea220e3fc6e0b33246d230eb3b2b0fe249cc425c73f"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/directors/communicator.json",
+        "byteLength": 4148,
+        "sha256": "daf26476a9e2133207de7be5905d1a1217bac8988a270ef49952d272918d5408"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[12].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[13].resource",
+        "path": "skills/reader-quality/audit.mjs",
+        "byteLength": 72820,
+        "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f"
+      },
+      {
+        "at": "files[14].resource",
+        "path": "skills/reader-quality/coldread.mjs",
+        "byteLength": 5529,
+        "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529"
+      },
+      {
+        "at": "files[15].resource",
+        "path": "skills/reader-quality/prose.mjs",
+        "byteLength": 30459,
+        "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca"
+      },
+      {
+        "at": "files[16].resource",
+        "path": "skills/profile-authoring/references/acceptance-examples.md",
+        "byteLength": 5597,
+        "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a"
+      },
+      {
+        "at": "files[17].resource",
+        "path": "skills/profile-authoring/references/execution-and-credentials.md",
+        "byteLength": 4853,
+        "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d"
+      },
+      {
+        "at": "files[18].resource",
+        "path": "skills/profile-authoring/references/research-directors.md",
+        "byteLength": 10202,
+        "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681"
+      },
+      {
+        "at": "files[19].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 18568,
+        "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+      }
+    ]
+  },
+  "security": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s4",
+    "assignmentId": "key:noninteractive-security-b",
+    "identity": {
+      "profileDigest": "sha256:b97dafbcb5bf816522d52d19a0d4cabd1458c1b6d736ec21780b7aa3c91cc164",
+      "taskDigest": "sha256:12463937725b755cab88f65e9ef4b13cedcba3e7c4f88bfb17ea9724a662a719"
+    },
+    "continuity": "fresh",
+    "status": "acquiring",
+    "live": 5,
+    "queued": 0,
+    "freeSlots": 10,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/reader-standard.json",
+        "byteLength": 381,
+        "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "e3655dc657b247b2f082cea220e3fc6e0b33246d230eb3b2b0fe249cc425c73f"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/directors/communicator.json",
+        "byteLength": 4148,
+        "sha256": "daf26476a9e2133207de7be5905d1a1217bac8988a270ef49952d272918d5408"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[12].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[13].resource",
+        "path": "skills/reader-quality/audit.mjs",
+        "byteLength": 72820,
+        "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f"
+      },
+      {
+        "at": "files[14].resource",
+        "path": "skills/reader-quality/coldread.mjs",
+        "byteLength": 5529,
+        "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529"
+      },
+      {
+        "at": "files[15].resource",
+        "path": "skills/reader-quality/prose.mjs",
+        "byteLength": 30459,
+        "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca"
+      },
+      {
+        "at": "files[16].resource",
+        "path": "skills/profile-authoring/references/acceptance-examples.md",
+        "byteLength": 5597,
+        "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a"
+      },
+      {
+        "at": "files[17].resource",
+        "path": "skills/profile-authoring/references/execution-and-credentials.md",
+        "byteLength": 4853,
+        "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d"
+      },
+      {
+        "at": "files[18].resource",
+        "path": "skills/profile-authoring/references/research-directors.md",
+        "byteLength": 10202,
+        "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681"
+      },
+      {
+        "at": "files[19].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 18568,
+        "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-01T04:58:36.592128+00:00",
+  "incumbent": "f1b9fcf",
+  "registration_commit": "50fa9a1f16d86900b4b6c229712d7a327e18efaa",
+  "root_host": "46f2ff678d79",
+  "actor": "magnetar-rust-sandbox-20261101b",
+  "root_public_sandbox": "sandbox-cf13d8377289",
+  "native_model": "gpt-6.1-sol",
+  "reasoning": "xhigh",
+  "credential_source": "subscription",
+  "note": "Root native command explicitly uses model and xhigh. Credentials are never archived. Root sandbox identity from branch created by mounted environment; descendant physical identities remain pending receipts.",
+  "skills": {
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "research-director": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "reader-quality": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+  },
+  "known_native_controls": "artifacts/root-b/baseline/gates-receipt.json",
+  "full_security": "UNKNOWN",
+  "old_dispute": "c309bb08b9af remains open",
+  "exact_current_e20_profile": "UNKNOWN; assigned prover-rate-b profiler",
+  "skill_run_log": "command absent; skill applied, run PARTIAL, next research-director"
+}

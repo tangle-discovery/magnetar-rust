@@ -1,0 +1,71 @@
+{
+  "tree": {
+    "root": "magnetar-rust-sandbox-20261101b",
+    "inFlight": 9,
+    "nodes": [
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s0",
+        "parent": "magnetar-rust-sandbox-20261101b",
+        "label": "Exact release profile and prover construction",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s1",
+        "parent": "magnetar-rust-sandbox-20261101b",
+        "label": "Reader page and cold-reader standard",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s2",
+        "parent": "magnetar-rust-sandbox-20261101b",
+        "label": "Proof anatomy and full-field composition",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s3",
+        "parent": "magnetar-rust-sandbox-20261101b",
+        "label": "Verifier scaling and exact guest budgets",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s4",
+        "parent": "magnetar-rust-sandbox-20261101b",
+        "label": "Constructive knowledge theorem and concrete security",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s0:s0",
+        "parent": "magnetar-rust-sandbox-20261101b:s0",
+        "label": "Reproduce and attribute exact f1b9fcf release at 2^20",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s0:s1",
+        "parent": "magnetar-rust-sandbox-20261101b:s0",
+        "label": "Complete faithful uncommitted virtual segment consumers",
+        "status": "queued",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s0:s2",
+        "parent": "magnetar-rust-sandbox-20261101b:s0",
+        "label": "Complete and review canonical single PCS evaluation construction",
+        "status": "queued",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101b:s2:s0",
+        "parent": "magnetar-rust-sandbox-20261101b:s2",
+        "label": "proof-size b exact byte ledger",
+        "status": "running",
+        "runtime": "driver"
+      }
+    ]
+  }
+}
