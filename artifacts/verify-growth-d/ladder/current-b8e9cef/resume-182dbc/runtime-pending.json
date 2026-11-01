@@ -1,0 +1,51 @@
+{
+  "kind": "process",
+  "status": "NATIVE_WORK_CONTINUES_KNOWLEDGE_RECEIPTS_PENDING",
+  "native_prove_started": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/guest.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/input.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/public.json"
+    ],
+    "launcher_pid": 850,
+    "unix_time": 1793534168.4802456,
+    "identity_sha256": "8b771b0385cef45c9c79927cda52a57c0def9f65f5f81a9970f8f62a26b84396",
+    "ownership_receipt_sha256": "409082d99f8b79fb526620e702084bfcbd89be234bd0c94d87b8de638ba54763"
+  },
+  "current_knowledge_pending": [
+    {
+      "receipt": "knowledge_record#1",
+      "tool": "knowledge_record",
+      "scope": "new identity page",
+      "arguments_file": "resume-182dbc/identity-record-args.json"
+    },
+    {
+      "receipt": "knowledge_read#2",
+      "tool": "knowledge_read",
+      "scope": "canonical ladder page digest",
+      "arguments_file": "resume-182dbc/page-read-args.json"
+    },
+    {
+      "receipt": "knowledge_resolve#3",
+      "tool": "knowledge_resolve",
+      "scope": "prior pending artifact paths and new identity",
+      "arguments_file": "resume-182dbc/resolve-args.json"
+    },
+    {
+      "receipt": "knowledge_record#4",
+      "tool": "knowledge_record",
+      "scope": "new early checkpoint page",
+      "arguments_file": "resume-182dbc/early-record-args.json"
+    }
+  ],
+  "rule": "All calls admitted as running, not failed; do not repeat writes or pending reads. Receipt waiter not served. Own journal so far empty. Consume runtime-delivered terminal outcomes when available.",
+  "prior_publication": "Preserved settlement and original encoded packet; never regenerate/overwrite old pending encoded paths."
+}

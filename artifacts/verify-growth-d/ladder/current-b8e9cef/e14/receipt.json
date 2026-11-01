@@ -18,7 +18,7 @@
     "a_rom": 6,
     "output": "d35c7559245398e6"
   },
-  "status": "NATIVE_HONEST_AND_REJECTION_COMPLETE",
+  "status": "REMEASUREMENT_PENDING",
   "hardware_identity": "identity.json and cpuinfo.txt",
   "quota": {
     "cpu.max": "800000 100000",
@@ -589,5 +589,11 @@
     "guest.elf": "bf41134406f625fee4e6e4d485803b70203193776522274ff9b9f509564b1656",
     "trace.json": "e1090aa86896828cc2d063d0a51b4c43c256960e3656a253226b4bd3fdb19034"
   },
-  "security_bits_established": 0
+  "security_bits_established": 0,
+  "proof_generation_identity": {
+    "native_provider_session": "01a196c3-7d7f-7573-83ff-508460f59712",
+    "native_hostname": "6997659215a4",
+    "prior_handoff": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
+    "timing_scope": "retained proving only; verifier remeasured separately"
+  }
 }

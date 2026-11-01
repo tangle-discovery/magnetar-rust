@@ -1,0 +1,6 @@
+usage: check-current-binding.py [-h] --out OUT [--seed SEED]
+
+options:
+  -h, --help   show this help message and exit
+  --out OUT
+  --seed SEED  optional exact 32-byte hex input

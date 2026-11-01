@@ -30,6 +30,11 @@ def validate(row, folder, freeze):
     require(row['seed_hex'] == freeze['seed_hex'], 'seed mismatch')
     require(row['frozen_binary_hashes'] == freeze['binary_hashes'], 'binary mismatch')
     require(row['quota'] == freeze['quota'], 'quota mismatch')
+    if 'rematerialization' in freeze:
+        require(row['verification_identity_sha256'] == freeze['rematerialization']['identity_sha256'],
+                'mixed physical verification environments')
+        identity = json.loads((folder.parent / 'identity.json').read_text())
+        require(row['verification_native_session'] == identity['native_provider_session'], 'mixed native sessions')
     trace = json.loads((folder / 'trace.json').read_text())
     require(trace == row['trace'], 'trace receipt mismatch')
     require(trace['requested_cycles'] == trace['T'] == 1 << k, 'requested/T mismatch')
@@ -64,6 +69,17 @@ def validate(row, folder, freeze):
     for label in CONTROLS:
         neg = row['rejection'][label]
         require(neg['exit'] == 1 and neg['landlock'] and 'magnetar-verify: REJECT' in neg['reason'], 'rejection missing ' + label)
+        if 'rematerialization' in freeze:
+            require(len(neg['trials']) == 3, 'rejection not median3 ' + label)
+            for trial in [neg['warmup']] + neg['trials']:
+                require(trial['exit'] == 1 and trial['landlock'] and 'magnetar-verify: REJECT' in trial['reason'],
+                        'rejection did not reject in jail ' + label)
+                require(trial['quota'] == freeze['quota'], 'rejection quota mismatch')
+                for key in ['wall_s', 'cpu_s', 'rss_kib']:
+                    require(isinstance(trial[key], (int, float)) and math.isfinite(trial[key]) and trial[key] > 0,
+                            'rejection missing/nonfinite measurement ' + key)
+            for key in ['wall_s', 'cpu_s', 'rss_kib']:
+                require(neg['medians'][key] == statistics.median(t[key] for t in neg['trials']), 'wrong rejection median')
     return row
 
 
@@ -117,6 +133,12 @@ def calibrate(base):
                  lambda r: r.update(source='stale-source'),
                  lambda r: r['hashes'].update(**{'proof.bin': '00' * 32}),
                  lambda r: r.update(status='INCOMPLETE')]
+    if 'rematerialization' in freeze:
+        mutations += [lambda r: r.update(verification_identity_sha256='00' * 32),
+                      lambda r: r.update(verification_native_session='stale-session'),
+                      lambda r: r['rejection']['different-key']['trials'].pop(),
+                      lambda r: r['rejection']['different-key']['trials'][0].update(wall_s=float('nan')),
+                      lambda r: r['rejection']['different-request']['warmup'].update(exit=0)]
     for mutate in mutations:
         bad = copy.deepcopy(good)
         mutate(bad)

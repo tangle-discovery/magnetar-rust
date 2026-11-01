@@ -27,5 +27,14 @@
     "error": "could not execute sccache rustc -vV: No such file or directory",
     "next_test": "unset RUSTC_WRAPPER; cargo build --release --offline --locked (running)"
   },
-  "scope": "diagnostics; no production tuning; full-system established bits0"
+  "scope": "diagnostics; no production tuning; full-system established bits0",
+  "checked_step_sha": "6848b98a932f9b68d5848494b0a19d7b1e15a6d0",
+  "checks": {
+    "release_build": "PASS after removing absent sccache wrapper; exact binary hashes reproduced",
+    "selfcheck": "PASS14 FAIL0 SKIP0",
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "fips": "FIPS_GUESTS_PASS cases34 failed0",
+    "independent_qemu": "e20 current receipt PASS; lower rungs retained pending fresh verifier epoch",
+    "receipt_checker": "strengthened same physical identity/native session and warmup+median3 rejection controls; calibration pending remeasurement"
+  }
 }

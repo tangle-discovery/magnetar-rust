@@ -285,10 +285,16 @@ def verify(k, bins, r):
         argv = list(base)
         for index, value in changes.items():
             argv[index] = value
-        obs = measure(argv, dest / label, cwd=jail, allowed=allowed)
-        text = (dest / (label + '.log')).read_text()
-        assert obs['exit'] == 1 and 'magnetar-verify: REJECT' in text, (label, obs, text)
-        obs['reason'] = text.strip()
+        warm = measure(argv, dest / (label + '-warmup'), cwd=jail, allowed=allowed)
+        trials = [measure(argv, dest / (label + f'-trial-{i}'), cwd=jail, allowed=allowed)
+                  for i in range(1, 4)]
+        for measurement, suffix in [(warm, '-warmup')] + list(zip(trials, [f'-trial-{i}' for i in range(1, 4)])):
+            text = (dest / (label + suffix + '.log')).read_text()
+            assert measurement['exit'] == 1 and 'magnetar-verify: REJECT' in text, (label, measurement, text)
+            measurement['reason'] = text.strip()
+        obs = dict(trials[-1])
+        obs.update(warmup=warm, trials=trials, medians={
+            key: statistics.median(t[key] for t in trials) for key in ['wall_s', 'cpu_s', 'rss_kib']})
         negatives[label] = obs
     r['rejection'] = negatives
     r['proof_bytes'] = len(p)
