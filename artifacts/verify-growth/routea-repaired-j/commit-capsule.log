@@ -1,0 +1,14 @@
+[runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0 332dcc2] Preserve portable repaired-pair evidence and exact Knowledge rerun
+ 15 files changed, 1063 insertions(+), 13 deletions(-)
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/commit-final-pair.log
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/exact-knowledge-rerun.log
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/exports/final-evidence-index.json
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/exports/final-evidence.tar.xz
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/final-assessment.json
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/final-capsule-build.log
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/final-capsule-replay.log
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/final-state.json
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/knowledge-capsule-replay.log
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/reader-prose-final.json
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/reconstruct.py
+ create mode 100644 artifacts/verify-growth/routea-repaired-j/rerun-command.json
