@@ -24,13 +24,16 @@ def main():
     meta = json.loads((cohort/"cohort.json").read_text())
     rows = json.loads((cohort/"rows.json").read_text())
     routea.assessment(rows, meta["source_commit"])
+    uname=routea.shell(["uname","-a"])
+    if uname!=meta["uname"] or Path("/sys/fs/cgroup/cpu.max").read_text()!=meta["cpu_max"]:
+        raise RuntimeError("host or CPU quota differs from the frozen cohort")
     for name, value in meta["binary_hashes"].items():
         if routea.sha(cohort/"bin"/name) != value:
             raise RuntimeError(f"frozen binary changed: {name}")
     env = {k:v for k,v in os.environ.items() if not k.startswith("MAGNETAR_")}
     env["MAGNETAR_THREADS"] = "8"
     report = {"source_commit":meta["source_commit"], "instrument_commit":routea.shell(["git","rev-parse","HEAD"],cwd=routea.ROOT),
-              "cpu":routea.shell(["lscpu"]), "cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text(),
+              "cpu":routea.shell(["lscpu"]), "uname":uname, "cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text(),
               "memory_max":Path("/sys/fs/cgroup/memory.max").read_text(), "cpu_stat_before":Path("/sys/fs/cgroup/cpu.stat").read_text(),
               "cpu_pressure_before":Path("/proc/pressure/cpu").read_text(), "rows":[]}
     for row in rows:
