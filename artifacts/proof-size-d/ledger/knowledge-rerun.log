@@ -1,0 +1,13 @@
+Complete established security remains 0 bits; target 120 bits.
+source=fcb98c5541c7782a44e5a4944f538a75579559dd
+per_level_bits=123.681174785095 ten_level_union_bits=120.359246690208
+geometry={'log_t': 6, 'log_output': 3, 'a_rom': 6, 'log_m': 13, 'mosaic_l': 19, 'component_count': 59} tape_weights=132 partial_levels=1 conditional_algebraic_bits=244.139300967388
+geometry={'log_t': 12, 'log_output': 3, 'a_rom': 6, 'log_m': 13, 'mosaic_l': 25, 'component_count': 59} tape_weights=186 partial_levels=1 conditional_algebraic_bits=243.603127681489
+geometry={'log_t': 20, 'log_output': 3, 'a_rom': 6, 'log_m': 13, 'mosaic_l': 33, 'component_count': 59} tape_weights=258 partial_levels=2 conditional_algebraic_bits=243.075558607661
+geometry={'log_t': 20, 'log_output': 20, 'a_rom': 6, 'log_m': 13, 'mosaic_l': 33, 'component_count': 76} tape_weights=309 partial_levels=2 conditional_algebraic_bits=242.914527540819
+geometry={'log_t': 20, 'log_output': 20, 'a_rom': 16, 'log_m': 13, 'mosaic_l': 37, 'component_count': 76} tape_weights=309 partial_levels=5 conditional_algebraic_bits=242.816519688666
+geometry={'log_t': 24, 'log_output': 20, 'a_rom': 16, 'log_m': 13, 'mosaic_l': 41, 'component_count': 76} tape_weights=345 partial_levels=6 conditional_algebraic_bits=242.614137599359
+geometry={'log_t': 20, 'log_output': 0, 'a_rom': 6, 'log_m': 13, 'mosaic_l': 33, 'component_count': 56} tape_weights=249 partial_levels=2 conditional_algebraic_bits=243.106129695215
+geometry={'log_t': 12, 'log_output': 7, 'a_rom': 15, 'log_m': 13, 'mosaic_l': 28, 'component_count': 63} tape_weights=198 partial_levels=5 conditional_algebraic_bits=243.376118509987
+controls=complete:3/16 degraded:UNKNOWN missing-field:UNKNOWN negatives=9
+LEDGER_D_CHECKED; TAPE309_F256; COMPLETE_INTERACTIVE=UNKNOWN; NI=UNKNOWN; ESTABLISHED_BITS=0

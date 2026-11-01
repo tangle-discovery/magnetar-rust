@@ -35,6 +35,7 @@ all_paths=set(extra)|{x['path'] for x in excerpts.values()}|{
  'Cargo.lock','Cargo.toml','.cargo/config.toml','magnetar.json','gaps.json',
  'review/open-blockers.json','scripts/security-ledger-a.py',
  'crates/mfield/src/tower256.rs','crates/mfield/src/lib.rs',
+ 'crates/mspartan/src/lib.rs','crates/mhash/src/dom.rs','crates/mprove/src/wire.rs',
  'crates/marith/src/layout.rs','crates/mprove/src/protocol3.rs','crates/mprove/src/preprocess.rs',
  'crates/msumcheck/src/lib.rs','crates/msumcheck/src/compact.rs',
  'crates/mpcs/src/commit.rs','crates/mpcs/src/rs.rs','crates/mpcs/src/tower.rs',
@@ -61,7 +62,8 @@ assert constants=={'QUERIES':149,'LOG_INV_RATE':3,'MAX_PARTIAL_LEVELS':10,'MAX_L
 cpu=Path('/proc/cpuinfo').read_text()
 metadata={
  'nativeSandboxID':'sandbox-00f2243fea8c','branch':cmd(['git','branch','--show-current']),
- 'source_commit':cmd(['git','rev-parse','HEAD']),
+ 'source_commit':json.loads((HERE/'materialization.json').read_text())['base'],
+ 'recording_head':cmd(['git','rev-parse','HEAD']),
  'compiler':cmd([str(Path.home()/'.cargo/bin/rustc'),'-Vv']),
  'python':platform.python_version(),'machine':platform.machine(),
  'cpu_model':next(l.split(':',1)[1].strip() for l in cpu.splitlines() if l.startswith('model name')),
@@ -77,6 +79,9 @@ metadata={
  'build_argv':['env','RUSTC_WRAPPER=',str(Path.home()/'.cargo/bin/cargo'),'build','--release','--offline','--locked'],
  'probe_compiler_argv':json.loads((HERE/'probe-compile-argv.json').read_text()),
 }
+for p,digest in digests.items():
+ baseline=subprocess.check_output(['git','show',metadata['source_commit']+':'+p],cwd=ROOT)
+ assert hashlib.sha256(baseline).hexdigest()==digest, 'protocol source changed since materialized base: '+p
 unknown=['current_source_RoK_and_virtual_discharge','PCS_proximity_and_extraction',
          'Merkle_binding_in_declared_oracle_model','NI_compiler_and_knowledge_extractor']
 data={'schema':'magnetar.interactive-ledger.d.v1','source_commit':metadata['source_commit'],

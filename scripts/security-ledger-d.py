@@ -341,6 +341,12 @@ def audit(data, repo=None):
     s,e=149,3
     per=F(9,16)**s
     results=[]
+    expected={(6,3,6,7),(12,3,6,7),(20,3,6,7),(20,20,6,7),
+              (20,20,16,16),(24,20,16,16),(20,0,6,7),(12,7,15,20)}
+    observed=[tuple(r["dimensions"][k] for k in ["log_t","log_output","a_rom","log_words_ram"])
+              for r in data["native_shapes"]]
+    if len(observed)!=len(expected) or set(observed)!=expected:
+        raise ValueError("missing or duplicated native geometry case")
     for native in data["native_shapes"]:
         d=native["dimensions"]
         check_native(d,s,e)

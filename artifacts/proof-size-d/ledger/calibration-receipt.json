@@ -1,0 +1,60 @@
+{
+  "real_input_controls": [
+    {
+      "control": "complete_current_input",
+      "result": "CHECKED_CONDITIONAL",
+      "cases": 8,
+      "full": "UNKNOWN"
+    },
+    {
+      "control": "missing_field",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "'support_bits'"
+    },
+    {
+      "control": "embedded_field_substitution",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "active field/support drift"
+    },
+    {
+      "control": "missing_required_term",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "missing unresolved-term inventory"
+    },
+    {
+      "control": "missing_case",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "missing or duplicated native geometry case"
+    },
+    {
+      "control": "degraded_store_degree",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "independent native geometry mismatch: store at (6, 3, 6)"
+    },
+    {
+      "control": "source_excerpt_drift",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "source excerpt drift: crates/mprove/src/memstages.rs::pubtab_positions"
+    },
+    {
+      "control": "degraded_queries",
+      "result": "REJECTED_UNKNOWN",
+      "reason": "source parameter drift"
+    }
+  ],
+  "tiny_exact_controls": {
+    "complete": "3/16",
+    "unknown_controls": [
+      "degraded_missing_term",
+      "missing_field",
+      "missing_premise",
+      "reported_verdict_is_not_data",
+      "malformed_number_None",
+      "malformed_number_''",
+      "malformed_number_nan",
+      "malformed_number_True",
+      "malformed_number_-1"
+    ],
+    "negative_count": 9
+  }
+}
