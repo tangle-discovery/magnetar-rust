@@ -1,0 +1,96 @@
+{
+  "kind": "process",
+  "profile_status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending",
+  "continuation": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s0:s4",
+    "status": "queued",
+    "continuity": "resume",
+    "successorOf": "magnetar-rust-sandbox-20261101b:s0:s0",
+    "sequence": 2,
+    "nativeContinuity": "UNVERIFIED",
+    "reservationTokens": 100000
+  },
+  "query_review": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s0:s3",
+    "status": "queued",
+    "reservationTokens": 100000
+  },
+  "original_pcs_cancellation": {
+    "tool": "cancel_worker via maintained report_blocked coordinator",
+    "workerId": "magnetar-rust-sandbox-20261101b:s0:s2",
+    "returned": {
+      "cancelled": true
+    },
+    "confirmation": {
+      "id": "magnetar-rust-sandbox-20261101b:s0:s2",
+      "status": "queued",
+      "assignmentId": "key:prover-b-joint-pcs",
+      "identity": {
+        "profileDigest": "sha256:8f60dc2f00bcda1f8e2c809aebea4a39dd4c80e6712fbea7c0d65f964f8ffbe7",
+        "taskDigest": "sha256:9b75d1209cb21fd21377686a3f98780d8dfd92305719e9bdffceb225d278e8e8"
+      },
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "events": {
+        "status": "unavailable",
+        "reason": "not-captured"
+      },
+      "outRef": null,
+      "output": null,
+      "progress": {
+        "id": "magnetar-rust-sandbox-20261101b:s0:s2",
+        "status": "queued",
+        "live": true,
+        "steerable": true,
+        "startedAt": 1793508942536,
+        "lastActivityAt": 1793508942536,
+        "idleMs": 1670492,
+        "stalled": false,
+        "stallAfterMs": 180000,
+        "turns": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "pendingMessages": 0,
+        "recentActivity": []
+      },
+      "settlementPending": {
+        "kind": "down"
+      },
+      "hint": "this worker has finished (down); its settlement is queued for your next wake — end your turn to receive it, observing again will not change this"
+    },
+    "next": "End turn to drain terminal settlement, then admit checked150000-token source-owner replacement"
+  },
+  "virtual": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s0:s1",
+    "status": "running",
+    "sandbox": "sandbox-92d5fe0215eb",
+    "session": "01a1957f-c0c8-7fb1-b1f6-589952e549de",
+    "declaredModel": "gpt-6.1-sol/xhigh/subscription",
+    "actualModelRoute": "UNKNOWN beyond configured profile",
+    "sourceRef": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-92d5fe0215eb",
+    "latestCheckedCommit": "0aac4a76",
+    "consumerCases": 87,
+    "honest": 14,
+    "rejected": 73,
+    "scorerCanaries": 7,
+    "queueSteps": 462,
+    "addressLinks": 16,
+    "terminalObligations": 1422,
+    "serializedBytes": 1434428,
+    "scope": "partial unintegrated consumers/queue; C3 authentication pending; sizecost,no gain"
+  },
+  "queueCause": "UNKNOWN; conserved-budget inference unproven; freeSlots8 with100k leaves stillqueued",
+  "rootGate": "rc1/6539be1 NOT SOLVED:keccak4096 nonhalt; no cryptographic source change",
+  "publication6": "written confirmed; lockWait321725ms/hold254048ms; avoid duplicate publication",
+  "publication11": "pending; not repeated"
+}
