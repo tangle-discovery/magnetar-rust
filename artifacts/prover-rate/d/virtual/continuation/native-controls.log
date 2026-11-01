@@ -1,0 +1,2 @@
+NATIVE_VIRTUAL_CONTROLS_PASS honest=1 proof_flips=4 public_changes=2 cross_key=1 request_changes=2
+TRACE requested=8192 retired=27 virtual_rows=32

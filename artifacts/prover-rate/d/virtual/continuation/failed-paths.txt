@@ -1,0 +1,8 @@
+Initial rustc --version: exit127 rustc: command not found. Existing /nix/profile/bin/rustc 1.99.1 and cargo 1.99.1 used; no install.
+Initial git cherry-pick a740562 a16192e bdc650b: exit128 Committer identity unknown. Repository-local git identity set, then --continue succeeded.
+Two initial cargo log redirections used workspace cwd: exit1 No such file or directory. Reissued from repo.
+cargo test --manifest-path repo/Cargo.toml from workspace: exit101 no matching package named sha2 in kellnr replacing crates-io. Repo .cargo vendoring applied by running from repo; no dependency change.
+Store properties first run: two failed fixture controls (overlapping synthetic padding; set_bit on an already-one bit). Fixed fixture partition and used XOR mutation; final3/3 pass.
+Native store first compile: exit1 Transcript has no clone. Saved typed consumer proofs and reconstruct checkpoint by honest verification replay. Final native store passes exact-C3-v4 and zeroed-virtual-value PCS.
+One failed evidence write used repo/ twice: FileNotFoundError. Corrected cwd-relative path in this file.
+Knowledge read knowledge_read#1 returned pending at45001ms; not retried. Owned page digest awaited for consolidated conditional publication.
