@@ -1,0 +1,91 @@
+{
+  "status": "INCOMPLETE",
+  "source_commit": "07bc8ce73fc5304c58bf431abf6af5552c89d06b",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-de99e9a70764",
+  "retired_before": 5135,
+  "retired_current": 4781,
+  "strict4096fit": "FAIL",
+  "remaining": 685,
+  "independentoutput": "PASS on nine QEMU seeds, FIPS zero vector and332 additional native/model inputs",
+  "universal_impossibility": "UNKNOWN; no CHECK-DISPUTE",
+  "proof_bytes_before": 861720,
+  "proof_bytes_after": 861720,
+  "proof_requested_cycles": 8192,
+  "true_vs_halted_rows": {
+    "before": [
+      5135,
+      3057
+    ],
+    "after": [
+      4781,
+      3411
+    ]
+  },
+  "no_RAM_variant": {
+    "retired": 4827,
+    "proof_bytes": 861720,
+    "result": "Correct diagnostic; count regression and no proof-byte gain; not integrated"
+  },
+  "gates": {
+    "locked_offline_release": "PASS",
+    "workload_suites": "4/4 PASS",
+    "FIPS": "34/34 PASS",
+    "selfcheck": "14/14 PASS no skips; Fibonacci4096, not Keccak",
+    "current_binding": "PASS",
+    "source_rebuild_and_QEMU": "PASS on nine seeds"
+  },
+  "source_binding": {
+    "source_base": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+    "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "hashes": {
+      "guests/src/keccak-f1600/main.rs": "c3f789d95444c7ef9829445558167476f78ba51e5fe2fc27d26ada37628af4ab",
+      "guests/keccak-f1600.elf": "c11c1e88f9104f592648c0593850c369dd90c773b3993a768d01496ff100cd39",
+      "guests/bin/keccak-f1600.elf": "c11c1e88f9104f592648c0593850c369dd90c773b3993a768d01496ff100cd39",
+      "artifacts/verify-growth-d/keccak/gen-keccak-d.py": "1550ee150afde45bdadd9238296c30cc2ffd0392e04df794f8d100b919baf7a6",
+      "artifacts/verify-growth-d/keccak/measure.py": "50761d5915dbcdc25ae9ac3b85b55eaebeebcadcf82d6d37f7ee7076832c8546",
+      "artifacts/verify-growth-d/keccak/proof-compare.py": "348c8ae795391b309d53b6e76c64f713cf4aac584d39b4eefa08e3655e7b865b",
+      "artifacts/verify-growth-d/keccak/seeds.json": "2c5163c8991c6d8d7295cf10cffe7255e53e398096b2fc28d4ddd3fc83b6c5c2",
+      "artifacts/verify-growth-d/keccak/candidate-proof/proof.bin": "642342c5ac028365ccd08a419c203b03e9aaa7914740ff707036b66a2d9fbc81",
+      "artifacts/verify-growth-d/keccak/before-proof/proof.bin": "7f715817908cc180ff4a52d5ce89ad525dbb4d459b2275ac70b8677ad928c0b6",
+      "target/release/rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+      "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+      "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+      "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b"
+    },
+    "bytes": {
+      "guests/keccak-f1600.elf": 23220,
+      "artifacts/verify-growth-d/keccak/candidate-proof/proof.bin": 861720,
+      "artifacts/verify-growth-d/keccak/before-proof/proof.bin": 861720
+    },
+    "measured_count": 4781,
+    "strict4096fit": false,
+    "established_impossibility": "UNKNOWN",
+    "materialization_receipt": "UNKNOWN; identity.json contains native session and per-file receipts"
+  },
+  "own_identity": {
+    "actor": "magnetar-rust-sandbox-20261101d:s3:s1",
+    "sandbox_id_from_branch": "sandbox-de99e9a70764",
+    "hostname": "909835fbef30",
+    "native_session": {
+      "id": "retained-session-1d77b021aa11aa5ad22159e7c016542b8a0e19dfa2ac43e5070469f3aa6b1e11",
+      "workspaceRoot": "/home/agent/workspace",
+      "createdAt": "2026-11-01T10:02:14.991Z",
+      "lastAccessedAt": "2026-11-01T10:02:15.757Z",
+      "providerSessionId": "01a1968f-4996-7ac3-9986-38bc54cbeb62",
+      "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/66dd52d9204987c9df75fac2467271e9379bc436f442ba9f6ed7a3067c8552f3"
+    },
+    "admission": "No spawn admission receipt mounted; UNKNOWN",
+    "sandbox_creation": "Distinct sandbox branch and host/session observed; creation receipt UNKNOWN",
+    "model_execution": "This live Codex session executed source edits, native commands and checks. Exact effective model/subscription materialization receipt UNKNOWN; requested profile is Codex gpt-6.1-sol/xhigh/subscription.",
+    "workload_execution": "Executed rvrun, QEMU, release prover/verifier; receipts committed",
+    "materialization": "Per-file mount receipts in identity.json; full profile/materialization receipt UNKNOWN"
+  },
+  "active_command": "No workload process pending. Finishing handoff publication after check-in; no new search route started.",
+  "publication_blocker": "knowledge_read#1 failed stable mutation epoch after120s behind shared writer, knowledge_record#2 and read#3 still queued at last observation. Initial work page exists with UNKNOWN counts. Exact current result is in this handoff.",
+  "next_test": "If resumed, build an explicit cross-round symbolic DAG for chi/theta fusion or a changed state representation; ordinary separated-phase accounting is not a universal lower bound.",
+  "rerun": [
+    "bash",
+    "artifacts/verify-growth-d/keccak/rerun.sh",
+    "artifacts/verify-growth-d/keccak/new-rerun"
+  ]
+}
