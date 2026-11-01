@@ -1,0 +1,40 @@
+[
+  {
+    "name": "preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 0.032341761999987284,
+    "cpu_s": 0.039023,
+    "peak_rss_kib": null
+  },
+  {
+    "name": "prove",
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/lead-a/native",
+    "exit": 0,
+    "expected_exit": 0,
+    "wall_s": 0.9710067490000256,
+    "cpu_s": 1.4283140000000003,
+    "peak_rss_kib": null
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "kind": "evidence",
+  "source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_worktree_protocol_modified": false,
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-9895aa8d21db",
+  "published_ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-9895aa8d21db",
+  "build": {
+    "command": [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "PATH=/opt/cache/cargo/bin:$PATH",
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 0,
+    "profile": {
+      "opt_level": 3,
+      "lto": "thin",
+      "codegen_units": 4,
+      "panic": "abort"
+    },
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n"
+  },
+  "selfcheck": {
+    "command": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "threads": 8,
+    "result": "PASS=14 FAIL=0 SKIP=0",
+    "log": "selfcheck.log"
+  },
+  "native_legacy_probe": {
+    "command": [
+      "python3",
+      "artifacts/prover-rate/algebra/repair_probe.py",
+      "--repo",
+      ".",
+      "--guest",
+      "guests/fibonacci.elf",
+      "--out",
+      "artifacts/prover-rate/lead-a/native"
+    ],
+    "exit": 1,
+    "reason": "legacy probe expects10C3sections; actual11",
+    "sections": [
+      4,
+      8356,
+      48880,
+      74840,
+      24856,
+      22504,
+      2264,
+      5392,
+      4316,
+      4172,
+      261576
+    ],
+    "native_preprocess_exit": 0,
+    "native_prove_exit": 0,
+    "rejection_probe_outcome": "UNASSESSED: parser precondition failed before rejection scenarios"
+  },
+  "host": {
+    "uname": {
+      "system": "Linux",
+      "node": "6f6a96f6be7d",
+      "release": "6.8.0-147-generic",
+      "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "files": {
+    "target/release/magnetar-preprocess": {
+      "sha256": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+      "bytes": 1364376
+    },
+    "target/release/magnetar-prove": {
+      "sha256": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+      "bytes": 3860440
+    },
+    "target/release/magnetar-verify": {
+      "sha256": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+      "bytes": 1946648
+    },
+    "guests/fibonacci.elf": {
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "bytes": 4232
+    },
+    "artifacts/prover-rate/lead-a/native/seed.bin": {
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "bytes": 32
+    },
+    "artifacts/prover-rate/lead-a/native/proof.bin": {
+      "sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "bytes": 457220
+    },
+    "artifacts/prover-rate/lead-a/native/public.json": {
+      "sha256": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+      "bytes": 187
+    },
+    "artifacts/prover-rate/lead-a/native/vk.bin": {
+      "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+      "bytes": 155
+    },
+    "artifacts/prover-rate/lead-a/selfcheck.log": {
+      "sha256": "f0cc761f48131ddc3827d83234ebff6675a0c1c107cac868c66aa84746f54c0a",
+      "bytes": 795
+    },
+    "artifacts/prover-rate/lead-a/native.log": {
+      "sha256": "f6008256cabb9be6f353e4cdc2426c9b0167fd5b09029eb9cecc67b01c2d2052",
+      "bytes": 558
+    }
+  },
+  "true_e20": {
+    "wall_s": null,
+    "reason": "delegated exact-release profile pending"
+  }
+}
