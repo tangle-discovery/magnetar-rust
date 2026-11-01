@@ -1,0 +1,23 @@
+{
+  "source_commit": "87ec71fa428fa4cea252a3c3eac61c6e1c6ae50b",
+  "argv": [
+    "env",
+    "-u",
+    "RUSTC_WRAPPER",
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mpcs",
+    "--test",
+    "noninteractive_extractor_b"
+  ],
+  "exit": 0,
+  "stdout_summary": "test result: ok. 6 passed; 0 failed",
+  "summary_present": true,
+  "log_sha256": "0de4976fc060eb82dc43673574e6b4363bcfe1c6ab956dfac4378e3ce0e16aad",
+  "scope": "Conditional unique-radius whole-row-oracle recovery only; no full PCS or QROM certificate",
+  "prior_attempt": "extractor-test.log failed before execution because inherited RUSTC_WRAPPER=sccache was unavailable"
+}

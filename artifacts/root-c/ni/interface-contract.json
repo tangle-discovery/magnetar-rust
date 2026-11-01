@@ -1,0 +1,60 @@
+{
+  "scope": "NI theorem/interface evidence; no full-system certificate",
+  "source_commit": "87ec71fa428fa4cea252a3c3eac61c6e1c6ae50b",
+  "code_baseline": "35bdc49",
+  "files": {
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/tests/noninteractive_extractor_b.rs": "873ae48d084ec16be2e68b4aa0a6bc306c9a5b2eea19ba39973b68d544dcd315",
+    "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
+    "crates/mprove/src/c3.rs": "3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9"
+  },
+  "primary": {
+    "url": "https://zihanhu.cn/assets/pdf/pq-bcs.pdf",
+    "sha256": "1be128e0e36877a25bab90093b73b5c72b6ca14d1c10d748f1e97cf354aca120",
+    "pages": [
+      88,
+      94
+    ],
+    "version": "Author presentation retrieved2026-11-01; underlying ePrint lastrevision2026-03-02; fullversion notretrieved",
+    "formula": "O((Q+k)^2 * kappa_relaxed_RBR + Q^3 * 2^(-lambda))",
+    "constant_status": "UNKNOWN; big-O only; no finite120bit certificate imported"
+  },
+  "source_regime": {
+    "paper_claim": "every round soundness error<=2^-120",
+    "paper_knowledge_definition": "expected polynomial-time adversary/extractor; extraction probability at least output probability minus negligible",
+    "full_system_established_bits": 0,
+    "target_bits": 120,
+    "separate_stricter_question": "Concrete QROM advantage under a numeric adversary budget; not silently substituted for the paper per-round claim"
+  },
+  "obligations": [
+    {
+      "id": "rbr-witness-recovery",
+      "status": "OPEN",
+      "needed": "source-compatible prefix relations and extraction map for composed IOP, including actual virtual consumers and totalPCS terminal"
+    },
+    {
+      "id": "row-proximity",
+      "status": "CONDITIONAL",
+      "needed": "unique-radius full-oracle recovery lemma is implemented/tested; actual Ligerito folded-oracle proximity and query theorem remain to prove"
+    },
+    {
+      "id": "hash-prefix",
+      "status": "OPEN",
+      "needed": "map framed absorption SHA256 chain and challenge-without-state-update, counter and rejection sampler to theorem oracle interface"
+    },
+    {
+      "id": "vector-commitment",
+      "status": "OPEN",
+      "needed": "Merkle quantum extraction assumptions and translation for actual framed leaves/nodes; public key/preprocessing and adaptive instance regime"
+    },
+    {
+      "id": "concrete-constants",
+      "status": "UNKNOWN",
+      "needed": "full theorem constants if reporting a numeric concrete QROM advantage; no adversary budget is specified by the commission and honest challenge counts are not one"
+    }
+  ]
+}
