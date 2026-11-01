@@ -1,0 +1,7 @@
+REJECT canonical-PCS-collision-OHF
+REJECT canonical-PCS-lookup-OHF
+REJECT canonical-PCS-Pc
+REJECT canonical-PCS-Fetch
+REJECT canonical-PCS-OHF-coordinate-order
+REJECT canonical-PCS-ROM-metadata
+SHOUT_CANONICAL_COMPOSITION_PASS raw_component_claims=8 raw_ROM_claims=1 fixture_evalargs=2 Shout_bytes=3116

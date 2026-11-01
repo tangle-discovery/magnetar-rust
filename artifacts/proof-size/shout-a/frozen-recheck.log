@@ -1,0 +1,2 @@
+FROZEN_RECEIPTS_PASS native=2 honest+10rejections focused=5->6 selfcheck=14/0/0 twice canonicalPCS=honest+6rejections ruler_canaries=3rejected bytes=457220->457220 PCS=3->3
+CONDITIONAL_ONLY; ROOT_COMPOSITION_AND_NONINTERACTIVE_CERTIFICATE_OPEN

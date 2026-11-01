@@ -1,0 +1,139 @@
+{
+  "geometry": {
+    "n": 7,
+    "a": 6,
+    "lw": 8,
+    "evalargs": 3,
+    "online_witness_roots": 1,
+    "key_table_roots": 2,
+    "a_ROM": 6,
+    "width_vars": 8,
+    "l_G": 20,
+    "l_ROM": 14,
+    "l_RAM0": 13,
+    "G_bytes": 212972,
+    "ROM_bytes": 29196,
+    "RAM0_bytes": 19404,
+    "opening_length_prefix": 4
+  },
+  "source_sha256": {
+    "crates/mprove/src/shout_stage.rs": "6c1f44fa0a62b488e9bb839524cf6e2c096dab6b7de134fbce8483f789f48b3f",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+  },
+  "collision": {
+    "address_test": {
+      "numerator": "9",
+      "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819967"
+    },
+    "cycle_weight": {
+      "numerator": "7",
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    "sumcheck": {
+      "numerator": "7",
+      "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+    }
+  },
+  "lookup": {
+    "linear_batch": {
+      "numerator": "1",
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    "cycle_weight": {
+      "numerator": "7",
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    "sumcheck": {
+      "numerator": "21",
+      "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    }
+  },
+  "Shout_total": {
+    "numerator": "5963292595721784064313905727947427254443404210280489048032065576407526176456619",
+    "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112"
+  },
+  "independent_opening_events": {
+    "G": {
+      "mosaic_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "mosaic_sumcheck": {
+        "numerator": "5",
+        "denominator": "14474011154664524427946373126085988481658748083205070504932198000989141204992"
+      },
+      "transpose_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "ringswitch_sumcheck": {
+        "numerator": "3",
+        "denominator": "14474011154664524427946373126085988481658748083205070504932198000989141204992"
+      }
+    },
+    "ROM": {
+      "mosaic_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "mosaic_sumcheck": {
+        "numerator": "7",
+        "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+      },
+      "transpose_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "ringswitch_sumcheck": {
+        "numerator": "3",
+        "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984"
+      }
+    },
+    "RAM0": {
+      "mosaic_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "mosaic_sumcheck": {
+        "numerator": "13",
+        "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      },
+      "transpose_batch": {
+        "numerator": "1",
+        "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      "ringswitch_sumcheck": {
+        "numerator": "5",
+        "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+      }
+    }
+  },
+  "Shout_plus_G_ROM_statistical": {
+    "numerator": "12216065414536858617186738918416574278519983382225079506162775112834835177013055",
+    "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112"
+  },
+  "Shout_plus_G_ROM_RAM0_statistical": {
+    "numerator": "14416115110045866330234587633581644527732113090872250222912469208985184640171801",
+    "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112"
+  },
+  "virtual_path_symbolic": {
+    "one_address_exact_one": "3*a/(q-2) + (a+8*n)/q",
+    "one_Pc_pullback": "2*(n+a)/q",
+    "one_Fetch_pullback": "2*(n+a+lw)/q",
+    "integrated_request_counts": "UNKNOWN; root owns the complete proof queue",
+    "joint_PCS_extension_error": "UNKNOWN; independent root certificate required"
+  },
+  "excluded": [
+    "Ligerito proximity/evaluation knowledge errors",
+    "commitment/hash extraction/binding",
+    "other reductions and virtual-consumer/request linkage",
+    "Fiat-Shamir ROM/QROM losses"
+  ],
+  "established_bits": 0,
+  "true_2_20": "UNKNOWN",
+  "status": "conditional arithmetic only; no whole-system security certificate"
+}

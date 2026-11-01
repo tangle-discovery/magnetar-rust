@@ -1,0 +1,165 @@
+{
+  "source_commit": "9ae353e8533750b25b90aa8f8f9d8060de1a8ebc",
+  "protocol_source_sha256": {
+    "crates/mprove/src/shout_stage.rs": "6c1f44fa0a62b488e9bb839524cf6e2c096dab6b7de134fbce8483f789f48b3f",
+    "crates/mprove/src/shout_j_tests.rs": "30a14360a87c450d5a0d74c573ea1fc1c39dfb00854dc5afcfa23448e9ba9dfa",
+    "crates/mprove/examples/shout_composition_a.rs": "9bcc72ad323ebb3175c14f9daf2591f92e49ce0ec75927092eb214bae2731782",
+    "artifacts/proof-size/shout-a/native_receipt.py": "1fbefe246589b27ca88bcb6f4aed3282336ae5e528845ba1661a9e92cafb399a",
+    "artifacts/proof-size/shout-a/conditional_ledger.py": "abfb1f1b129d6bfdc4d41013ed44386b07dbd0f331feeeeece70f882f989cad6"
+  },
+  "before_after": {
+    "total": [
+      457220,
+      457220
+    ],
+    "delta": 0,
+    "sections_identical": true,
+    "section_bytes": {
+      "budget": [
+        4,
+        4
+      ],
+      "VS": [
+        8356,
+        8356
+      ],
+      "registers": [
+        48880,
+        48880
+      ],
+      "RAM": [
+        74840,
+        74840
+      ],
+      "tape": [
+        24856,
+        24856
+      ],
+      "scan": [
+        22504,
+        22504
+      ],
+      "state": [
+        2264,
+        2264
+      ],
+      "shift": [
+        5392,
+        5392
+      ],
+      "store": [
+        4316,
+        4316
+      ],
+      "Shout": [
+        4172,
+        4172
+      ],
+      "Mosaic": [
+        261576,
+        261576
+      ]
+    },
+    "Shout_codec": [
+      {
+        "index": 0,
+        "bytes": 1380,
+        "rounds": 7,
+        "coeffs": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "degree_sum": 28,
+        "finals": 7,
+        "field_bytes": 1344,
+        "framing_bytes": 36
+      },
+      {
+        "index": 1,
+        "bytes": 2780,
+        "rounds": 21,
+        "coeffs": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "degree_sum": 42,
+        "finals": 21,
+        "field_bytes": 2688,
+        "framing_bytes": 92
+      }
+    ],
+    "Mosaic_codec": {
+      "G": [
+        212972,
+        212972
+      ],
+      "ROM": [
+        29196,
+        29196
+      ],
+      "RAM0": [
+        19404,
+        19404
+      ],
+      "ROM_length_prefix": [
+        4,
+        4
+      ]
+    },
+    "PCS_evaluation_arguments": [
+      3,
+      3
+    ],
+    "native_hashes": {
+      "before": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "after": "a14990e029da0df66bea192dd87b7122528e54a072886204a2189a9d46813b43"
+    },
+    "framing_bytes": [
+      60,
+      60
+    ]
+  },
+  "production_source_differences": [
+    "crates/mprove/src/shout_j_tests.rs",
+    "crates/mprove/src/shout_stage.rs"
+  ],
+  "true_2_20": "UNKNOWN; no duplicate large run",
+  "discarded_attempt": {
+    "patch": "failed-repeat-check.patch",
+    "native_before_bytes": 457220,
+    "native_after_bytes": "UNKNOWN; no CLI proof made",
+    "soundness": "Rejected honest proofs by comparing incomplete OHF points; removed before final gate"
+  },
+  "source_preservation": {
+    "c3_rs_edited": false,
+    "pcs_or_field_edited": false,
+    "S": 149,
+    "rate": "1/8",
+    "established_security_bits": 0
+  },
+  "skill_run_log": "not available in mounted PATH; skill applied and process record retained"
+}

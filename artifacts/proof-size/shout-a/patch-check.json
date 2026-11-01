@@ -1,0 +1,29 @@
+{
+  "base": "375e97bb4c891cfa367f7de75d0212d9d2f76e89",
+  "patch_sha256": "2c6069bc85aaf94eaa6ad07b394ac5c1db6a4ffd82e23e2dc1f086049c8de071",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "read-tree",
+        "375e97b"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--cached",
+        "--check",
+        "artifacts/proof-size/shout-a/root-integration.patch"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "result": "APPLIES_TO_UNMODIFIED_ROOT_BASE"
+}

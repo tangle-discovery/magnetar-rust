@@ -1,0 +1,82 @@
+{
+  "source_scope": "Magnetar revised2026-10-15 definitions5/6, sections4.3/4.4/5.2/5.3/5.5, theorem1",
+  "primitive_owner": "canonical mfield/mhash/mpoly/msumcheck/mpcs; no alternate implementation",
+  "repair_commit": "9ae353e8533750b25b90aa8f8f9d8060de1a8ebc",
+  "root_patch": "root-integration.patch",
+  "integration_owner": "root; c3.rs and PCS unchanged here",
+  "edges": [
+    {
+      "from": "common early packed G",
+      "to": "one Boolean bit table",
+      "reason": "K canonical basis is an F2-vector-space bijection; conditional on PCS extraction/binding to one packed vector",
+      "error": "0 for bit decomposition"
+    },
+    {
+      "from": "AUX_OHF support",
+      "to": "collision A(r,u), A(rprime,u)",
+      "point": "[cycle SC rho, address r/rprime]",
+      "raw_count": 4,
+      "distinct_count": 2,
+      "canonical_target": "same AUX_OHF G component"
+    },
+    {
+      "from": "collision terminal finals",
+      "to": "lookup alpha0/alpha/gamma",
+      "binding": "NEW versioned F256 terminal frame before every next challenge",
+      "error": "0 additional statistical error"
+    },
+    {
+      "from": "lookup OHF",
+      "to": "common G",
+      "point": "[cycle, address]",
+      "raw_count": 2,
+      "distinct_count": 1
+    },
+    {
+      "from": "lookup Pc/Fetch",
+      "to": "common G incumbent only",
+      "point": "[column, cycle]",
+      "raw_count": 2,
+      "distinct_count": 2,
+      "source_construction_gap": "virtual PC/Fetch are still committed"
+    },
+    {
+      "from": "lookup ROM",
+      "to": "vk.cm_rom canonical bit-table opening",
+      "point": "[ROM row, ROM bit column] plus high zero padding",
+      "raw_count": 1,
+      "distinct_count": 1
+    },
+    {
+      "from": "VS/Twist/Router virtual requests",
+      "to": "existing virtual_pullback claim-taking consumers",
+      "owner": "virtual-a/root",
+      "pending": "drain every exact fullF256 point/value; exclude virtual bytes in early G; bind outgoing terminals"
+    },
+    {
+      "from": "located direct residual",
+      "to": "one total PCS",
+      "owner": "totalpcs-a/root",
+      "pending": "resolve public subcube identity, preserve all ROM/RAM0 obligations, price joint extension; do not use first matching code/point length"
+    }
+  ],
+  "shout_raw_claim_inventory": {
+    "OHF": 6,
+    "Pc": 1,
+    "Fetch": 1,
+    "ROM": 1
+  },
+  "shout_distinct_inventory": {
+    "OHF": 3,
+    "Pc": 1,
+    "Fetch": 1,
+    "ROM": 1
+  },
+  "root_acceptance": [
+    "apply minimal code commit or patch to root branch",
+    "run offline locked release, 6 focused Shout tests, canonical composition, native honest/rejections and selfcheck on merged source",
+    "retain manifest0/S149/rho1/8",
+    "independently measure total/section/codec/PCS counts after all root integrations",
+    "include exact request multiplicities and complete FS/PCS extraction losses before closure"
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "source": "c5974e9c6e86efa60cd2fe3d1670fa6c6a958fc2",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-e4040fff52d2",
+  "dirty_files": [],
+  "hardware": {
+    "machine": "x86_64",
+    "hostname": "21e43c2b4bb8",
+    "cpu": "AMD EPYC-Genoa Processor",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "hashes": {
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "artifacts/proof-size/shout-a/before/seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "artifacts/proof-size/shout-a/before/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "artifacts/proof-size/shout-a/before/proof.bin": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+    "artifacts/proof-size/shout-a/before/public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "target/release/magnetar-preprocess": "a8070c0e6e31509bbffad037238148fd9f7d8a71bd38b8a29cc3dba01eb0e57e",
+    "target/release/magnetar-prove": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243",
+    "target/release/magnetar-verify": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d"
+  },
+  "production_hashes": {
+    "crates/marith/src/boundary.rs": "a908526b796b954b7d2445a64d20b512419e72a8388e54ae1bf1fa4e56ac86f7",
+    "crates/marith/src/cols.rs": "8282b11b054ac6459e361980a07ee41f0bcf4933ed4bddc9c6712c8755df6f43",
+    "crates/marith/src/constraints.rs": "ef23ed194266616d3426b8209a4ac258386704e11dfa807b1ef60444dccb2689",
+    "crates/marith/src/kfield.rs": "ed58ba5b9060ba3724e11c2b709f71ab35bc5ae52e6fb6f4a77c71a4d24812c1",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+    "crates/marith/src/lib.rs": "480b7a5f068506d62b7e6f13ecb22733808917133faa09d925b4826cde6beda8",
+    "crates/marith/src/r1cs.rs": "5637fed7658f96c853f3da6459ac63090a01018de523686f59c02ec88c9eef10",
+    "crates/marith/src/s1.rs": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+    "crates/marith/src/s2.rs": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
+    "crates/marith/src/trace.rs": "2719ae41afebb9d24305c05f0ffdfa2a3426a451888f00816f45a20616bbd738",
+    "crates/marith/src/visa.rs": "3d7f64e5267baa091563f37f84b810f9a2ee17d1640f4811713f0de5e1947450",
+    "crates/mfield/src/frobenius.rs": "9aef5809e6de1ea80ba736c732a30fe27d940fd8bbcc0cf5caf6b11040246e7d",
+    "crates/mfield/src/intrinsics/pmull_aarch64.rs": "5b2fcb156eb7b89c74be4ea227ea96ebfd68fbda95c48aae068f0273f2b63456",
+    "crates/mfield/src/intrinsics.rs": "735ddd44ad4f9ff3e2ee5931becf5ae5f78a46544fef33340ef8e6dc1fbcfe97",
+    "crates/mfield/src/lib.rs": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854",
+    "crates/mfield/src/naive.rs": "30cdf84e1a325b68d883aadd2301a0ce2d73ddb4326fb017950e497f429f7c55",
+    "crates/mfield/src/naive256.rs": "b277c64662f0d1f151ba4e4eaf2afc44e7014589c3725f9b724eecdb63ca43fe",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mhash/src/dom.rs": "370e0242022a584f028d410dca1bb9db269fc81b1ebd322fcb47ad1a65300e55",
+    "crates/mhash/src/keccak.rs": "3650c5f47cb619bf0df07d97b04b91578758698bcf9580c0235bec0c452d2c07",
+    "crates/mhash/src/lib.rs": "b9043450a5b67a5250300fb7acb8896f8449249bd9013b013bf2f1f5b9cbd309",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mhash/src/sha2.rs": "768420beee65da6fafc5b7f8492b6967212fb4e2e5c1814004fb93a2423d72d3",
+    "crates/mhash/src/shani.rs": "29792eaf6563b3ba0f5fd6bd64204187e5320b777280c769db59ac4898431e5d",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mmem/src/addr.rs": "67de1c5f6e8b29be9624d891b91aefb13a64e79f3617f5d80fd75e18fd1e7cb0",
+    "crates/mmem/src/claims.rs": "482b02d9858ca78580f447bfdc9402b2496bcca4230a3abb6cf3ed50b5406883",
+    "crates/mmem/src/dep/field.rs": "9c4c289f3d8db180379975c3368b608dfab49e9bb958722c930332db2ed4444a",
+    "crates/mmem/src/dep/mle.rs": "8203b976af9fe0fe66fdcc03f9f12d7f0696a7daf7eacc7e283fc755c87c441e",
+    "crates/mmem/src/dep/mod.rs": "ee6485e3d50d5a47b4ed18e2482e9095c4d3480f0035c138b922c1d5182afe26",
+    "crates/mmem/src/dep/sumcheck.rs": "6b3200d23b40a7be3263c91c8a529fce01cbe62a8b84465bd61cfe43f4bd15f9",
+    "crates/mmem/src/dep/transcript.rs": "51a4336a5aad2b64120a97ecc2ba23db9d5672702a0a0a787ef18e394674ade4",
+    "crates/mmem/src/lib.rs": "c0963c1c1962e8bb0549f4cf9d2bfd342be9cac83288a2ab9dcea7e26232d574",
+    "crates/mmem/src/onehot.rs": "352ae3884a9e9c2b41f69574cac4c74786b81fa35913fadf081444037c32a8c4",
+    "crates/mmem/src/router.rs": "37bbc37ea86552d1e5d358089547f0d64684fe4ac39c95cef27ebf5054d818f5",
+    "crates/mmem/src/shout.rs": "26c2572b6ee1c6b4023bbb52e24804a058f10cd800a0dddb9898387678a742e5",
+    "crates/mmem/src/tape.rs": "bae46e39481f6cbfb5e888436b6a076dd76b1cabfb86a660e5f283d902f26e5d",
+    "crates/mmem/src/twist.rs": "1e1bda8ed30e8b841396f52f846ab2a971996ae845d80479cc186a5ffe191cd0",
+    "crates/mpcs/src/bench.rs": "56d85e8538f05aca7d0f240275ffb89a1d33a0d25f826635f5e28e39f21aee60",
+    "crates/mpcs/src/bin/commit-bench.rs": "5c567aa51f5b06209523ff22ede514562d2c7fd7ddf646d53acd86785011d2be",
+    "crates/mpcs/src/bin/ligbench.rs": "dffb96aac092d8b2cad3a380da48be69e53544066c9a78a1a3f14c2721264102",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/commitbench.rs": "f4cf600285b100b9df8ccf0d81c87cfeb6ea448647e87a6efcdd0ce08a859f3a",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/lagbench.rs": "694c90469b8403de7fccf099db49483b6cfa458a1f09d7e85e7b9c625e5d7a5c",
+    "crates/mpcs/src/lib.rs": "6f142dede446dc441e8f9b28cb2b5e3576dad6926daf4cbc8840c43c28048d66",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/preprocess.rs": "7ed6d227447bde0248d0746f31fe7d88919213590d2fe5e08f8f2e793521677d",
+    "crates/mpcs/src/prof.rs": "8ef6c44076559015c92273c1fe4f3873534dcfe05d391cfdc302606257a02615",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/tower.rs": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
+    "crates/mpcs/src/tower_consts.rs": "645927541099c179daff09da1255d513ef8cba43474f2b56eb874380c914d43d",
+    "crates/mpoly/src/lib.rs": "ef8b646232b66dd99f7a2fad151e293531d321bec49540c87f5e9517a053d820",
+    "crates/mprove/src/audit.rs": "00f1bf6aa77a69c6fa83875fb54745a1767b5e6d8172957a33ffccafaceccf0b",
+    "crates/mprove/src/bin/magnetar-preprocess.rs": "0478d1f4ffe0bb394ed5a17bfad93707dd0419a733789dc02bf981e665a7e4a4",
+    "crates/mprove/src/bin/magnetar-prove.rs": "616519f8bcbd38dadb9fb185b83924c32acc07348ece5c2ba7c8369b63f59ade",
+    "crates/mprove/src/bin/magnetar-stage-bench.rs": "9dbbbeb9dbf72432b4f3686fa663a0cfd9f233dbd2f30623e330717e2bc7a3f4",
+    "crates/mprove/src/bin/magnetar-verify.rs": "4513477f4c04023aab6234c5582564dea5e7b5a453ce0b63a7c6055310844c22",
+    "crates/mprove/src/bin/witness-check.rs": "029a1e12ebe75d234f1d8695ece93000e72981661ed6ccff20a2c77af5cecfb3",
+    "crates/mprove/src/budget.rs": "9d15aa51bac9e751937e5ed63fcbf8e394cd04ee8afef78dbf27473347ceac8c",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/engine.rs": "4925a0f0bff83ccb21f8e26f1d20a4dbc09bfaa6b706bdf2609e6a8f72642b6d",
+    "crates/mprove/src/ledger.rs": "1abbe6e165d36a6474efcb2a7637a33ceecdb739310cc9db20789f00f9d72acd",
+    "crates/mprove/src/lib.rs": "bc32adbee2e98f9a8caa647307b2b2f97327982f64e7a4b9f30399bbfed8c46c",
+    "crates/mprove/src/memshape256.rs": "ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3",
+    "crates/mprove/src/memstages.rs": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+    "crates/mprove/src/memwire.rs": "4c88e91f2788b6921d488c07030a5bc92f69ea022d445cb961a5500f111456f2",
+    "crates/mprove/src/memwire256.rs": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+    "crates/mprove/src/memwire_stages.rs": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9",
+    "crates/mprove/src/memwire_stages256.rs": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/preprocess.rs": "840761e6889a1227bae0cc79f3fc79048435ce57468edef23a5465826934be61",
+    "crates/mprove/src/protocol.rs": "6357b0635044c0f6e0bc1223bd394e2a53cb5062f5c45c836c8c9194a4ecffe1",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mprove/src/public_json.rs": "f3cd541906863bb37a57ea792100a1a7158bd950d9fe45352cbf3fa737d57372",
+    "crates/mprove/src/regs.rs": "e346b4c0628185e244d2cacd133289121009ab24b999dd15723efd972d0f9f65",
+    "crates/mprove/src/shout_j_tests.rs": "68157694573dcc614de2b3d4b3b83bcee4b470d83dd56c46bf122baf936d0322",
+    "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mprove/src/wire.rs": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+    "crates/mspartan/src/lib.rs": "49698f76a0a4a7ae37fd20d8d9009162d1dc5a89d3b81306a4b0d3f7b56b008b",
+    "crates/mspartan/src/r1cs.rs": "1d581064248c3060e6f26d383b0a3c6b5e0ae8321666143d5d66656798d92f9c",
+    "crates/mspartan/src/simd.rs": "d99689974c29fb0865d1939244c435b8099451acc14db7026dd5ed731272a495",
+    "crates/mspartan/src/sparse_outer.rs": "5dcdfe2766a424156842b5fb179d4c12c76ac5b2631072381b79ae18ff37fe84",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/mspartan/src/zbits.rs": "e3f3779ef465987d54f40b510ee894c019cafa79d67c4db3f8a337767c39c091",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/msumcheck/src/parallel.rs": "33ba8d20ce553f0c122c64beee33ec6fd6750ba68b077e99a4c5671149d88d4e",
+    "crates/mvm/src/abi.rs": "0e85e79ab67f0e7abbc0c0d1e6ef129d04fca7504b96c2d802919c28057206c5",
+    "crates/mvm/src/bin/mkguest.rs": "8ac3d92e3e8110711c9dc11a02f3d73696657384e46eafb842d6e78ee7a397d4",
+    "crates/mvm/src/bin/mvmbench.rs": "376fa50b386634c052450a19a1d3cb001bf23c54d22639480b18f861ff11dee6",
+    "crates/mvm/src/decode.rs": "58aef3c2490fe6767e3336b2bdac70b6819558d0d4c9abbfd8df638f4012e95f",
+    "crates/mvm/src/elf.rs": "6babe82be734ee823b6d208931de4f225b8b47c5d40a9010cbe5f7493335d764",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+    "crates/mvm/src/lib.rs": "fed39a91a1f75fd75973f34bafd6100eb0364fb68919cfe86d58dc1162246cb6",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mvm/src/rom.rs": "9d57ca96697eb00e4e7cc15f5b76cb95df1eb0d874ab7369ac706b92140c6f82",
+    "crates/mvm/src/sha256.rs": "e69b00446856e405f59099dd091bda2be1f5deb11d5738084e6f8df34bd59186",
+    "crates/mvm/src/virt.rs": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8"
+  },
+  "log_t": 7,
+  "retired": 108,
+  "requested_cycles": 4096,
+  "proof_bytes": 457220,
+  "vk_bytes": 155,
+  "sections": [
+    {
+      "name": "budget",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 8356
+    },
+    {
+      "name": "registers",
+      "offset": 8388,
+      "bytes": 48880
+    },
+    {
+      "name": "RAM",
+      "offset": 57272,
+      "bytes": 74840
+    },
+    {
+      "name": "tape",
+      "offset": 132116,
+      "bytes": 24856
+    },
+    {
+      "name": "scan",
+      "offset": 156976,
+      "bytes": 22504
+    },
+    {
+      "name": "state",
+      "offset": 179484,
+      "bytes": 2264
+    },
+    {
+      "name": "shift",
+      "offset": 181752,
+      "bytes": 5392
+    },
+    {
+      "name": "store",
+      "offset": 187148,
+      "bytes": 4316
+    },
+    {
+      "name": "Shout",
+      "offset": 191468,
+      "bytes": 4172
+    },
+    {
+      "name": "Mosaic",
+      "offset": 195644,
+      "bytes": 261576
+    }
+  ],
+  "shout_sumchecks": [
+    {
+      "index": 0,
+      "bytes": 1380,
+      "rounds": 7,
+      "coeffs": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "degree_sum": 28,
+      "finals": 7,
+      "field_bytes": 1344,
+      "framing_bytes": 36
+    },
+    {
+      "index": 1,
+      "bytes": 2780,
+      "rounds": 21,
+      "coeffs": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "degree_sum": 42,
+      "finals": 21,
+      "field_bytes": 2688,
+      "framing_bytes": 92
+    }
+  ],
+  "framing_bytes": 60,
+  "total_field_codec": "F256 values are 32 bytes lo||hi",
+  "raw_shout_claims": {
+    "OHF": 6,
+    "Pc": 1,
+    "Fetch": 1,
+    "ROM": 1
+  },
+  "unique_shout_claims": {
+    "OHF": 3,
+    "Pc": 1,
+    "Fetch": 1,
+    "ROM": 1
+  },
+  "pcs_implementation": "canonical mprove::pcs -> mpcs mosaic/ringswitch/evalarg",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.031749315999832106,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 1.097581653999896,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 0,
+      "wall_s": 0.050825239999994665,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "303d70ae6c5d7fc5a7f56af42a17eb551d057a91a2ad17597915f7bdcc736b91"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/shout-controls-0w6s_e0j/shout-high-limb.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.025825647000147,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c5e1e2a093da4ebb3606d5815521f9a930188ef2d6baa8f08a4217a2f7dbf206"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/shout-controls-0w6s_e0j/truncated.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.010506861000067147,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ea2560de0ec6aa1f4c586375d6ba915a0422327ce45cff297e4bc49ebc123349"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/shout-controls-0w6s_e0j/wrong-output.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.011697001999891654,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "bc4ba21ff19a3cc8c61ac820bf03b18ae792df47823a9860ad220f4a62589e21"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/shout-controls-0w6s_e0j/other-vk.bin"
+      ],
+      "exit": 0,
+      "wall_s": 0.010305267000148888,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/shout-controls-0w6s_e0j/other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.0027895100001842366,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/vk.bin",
+        "--cycles",
+        "4097",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/shout-a/before/public.json"
+      ],
+      "exit": 1,
+      "wall_s": 0.008360979999906704,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c4e3a8fc7d654f5c9b66bbc5aa5c4934a209d7c48494632d0b84dfe2fdf6fe2a"
+    }
+  ],
+  "rejections": [
+    {
+      "name": "shout-high-limb",
+      "recipe": {
+        "xor_byte": 191500,
+        "mask": 1
+      },
+      "sha256": "7439c9e561eeb3dad68db19d60f1204ebb0bb8d3e661a65e8abc48ba52e7e772",
+      "bytes": 457220
+    },
+    {
+      "name": "truncated",
+      "recipe": {
+        "truncate": 1
+      },
+      "sha256": "391c2008b3d440998e625e89c30bb4ac7a00c3b65dbfa585d3f73f60ae3e1e2f",
+      "bytes": 457219
+    },
+    {
+      "name": "wrong-output",
+      "json": {
+        "program": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+        "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "output": "104d91d4175b9ee1"
+      },
+      "sha256": "b3f3fb80f18c511b4d23e182f6835998ee3152048aa3ecf6d187b247c1f1594d"
+    },
+    {
+      "name": "cross-key",
+      "other_key_hex": "4d414756010000007800015f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebbb9b43b1c0cbb89841476117eba030e26097dc2d669377620238e0548919c521e05000000e000000001982d5f98ba4cd3ac29b6bb22cbdd8fea9faf6aed4872be6342e5828145723c0700000000000000ac48d52c35d13037fc8447a6ece58efe494921f583bee756b4bf6ec97257b6fb"
+    },
+    {
+      "name": "wrong-budget",
+      "cycles": 4097
+    }
+  ],
+  "security_bits": 0,
+  "parameters": {
+    "queries": 149,
+    "rate": 0.125
+  },
+  "true_2_20": "UNKNOWN; anatomy owner has independent source-bound evidence",
+  "scope": "short halted Fibonacci; verifier cwd has no ELF, no OS read-denial claim; no benchmark or security certificate"
+}

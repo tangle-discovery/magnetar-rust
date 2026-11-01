@@ -1,0 +1,47 @@
+diff --git a/crates/mprove/src/shout_stage.rs b/crates/mprove/src/shout_stage.rs
+index b47129b..4db2f44 100644
+--- a/crates/mprove/src/shout_stage.rs
++++ b/crates/mprove/src/shout_stage.rs
+@@ -251,9 +251,26 @@ impl ShoutSpec {
+                 return Err("shout public F256 factor mismatch".into());
+             }
+         }
++        // Repeated factors name one evaluation of one committed polynomial.
++        // Enforce that exact identity locally as well as in the common PCS.
++        for (i, (code, point, value)) in claims.iter().enumerate() {
++            if claims[..i].iter().any(|(c, r, v)| c == code && r == point && v != value) {
++                return Err("shout repeated committed evaluation mismatch".into());
++            }
++        }
++        shout_bind_terminal(p, ts);
+         Ok(claims)
+     }
+ }
++// The compact engine binds round messages. Its caller must bind the prover's
++// terminal messages before any subsequent reduction/batching challenge. Reuse
++// the common F256 wire codec and transcript; no additional proof bytes.
++fn shout_bind_terminal(p: &ScProof, ts: &mut Transcript) {
++    let mut frame = b"Magnetar/Shout/sumcheck-terminal/v1".to_vec();
++    put_u32(&mut frame, p.finals.len() as u32);
++    put_fields256(&mut frame, &p.finals);
++    ts.absorb_bytes(dom::SHOUT, &frame);
++}
+ fn shout_point(n: usize, ts: &mut Transcript) -> Vec<F256> {
+     (0..n).map(|_| ts.challenge_field256(dom::SHOUT)).collect()
+ }
+@@ -464,6 +481,7 @@ pub fn prove_shout(
+     }
+     let spec = collision_spec(st, a, ap, rho, c);
+     let (collision, cls) = sc_prove(&spec.sc, None, ts);
++    shout_bind_terminal(&collision, ts);
+     let mut claims = collision_claims(cls, &r, &rp);
+     let alpha0 = shout_nonzero(ts);
+     let alpha = shout_point(st.la, ts);
+@@ -482,6 +500,7 @@ pub fn prove_shout(
+         Some((fetch, pc, support, &rom[..1usize << (st.la + st.lw)])),
+     );
+     let (lookup, cls) = sc_prove(&spec.sc, None, ts);
++    shout_bind_terminal(&lookup, ts);
+     let mut rom_claims = vec![];
+     for (code, pt, v) in cls {
+         if code == 999 {
