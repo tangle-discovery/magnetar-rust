@@ -160,15 +160,13 @@ def attribute(path):
     last = {}
     last_read = max(i for i, r in enumerate(traces[0])
                     if r['op'] == 'ecall' and r['before'][-1] == 2)
-    final_output = next(i for i, r in enumerate(traces[0])
-                        if r['op'] == 'ecall' and r['before'][-1] == 3)
     for i, row in enumerate(traces[0]):
         parents.append([last[r] for r in row['reads'] if r in last and r != 0])
         if row['rd'] is not None and row['rd'] != 0:
             last[row['rd']] = i
         if row['op'] in ('load', 'store'):
             tags[i] = (-1, 'constant_memory')
-        if i <= last_read or row['op'] == 'ecall' or i >= final_output - 4:
+        if i <= last_read or row['op'] in ('ecall', 'addi'):
             tags[i] = (-1, 'abi_or_setup')
             continue
         vals = tuple(tr[i]['value'] for tr in traces)
