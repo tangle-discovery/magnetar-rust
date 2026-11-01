@@ -22,6 +22,8 @@ FILES = {
     'instrument': 'crates/mpcs/examples/prefix_recovery_d.rs',
     'params': 'crates/mpcs/src/params.rs',
     'erasure': 'crates/mpcs/examples/prefix_recovery_d/erasure.rs',
+    'merkle': 'crates/mpcs/examples/prefix_recovery_d/merkle_prefix.rs',
+    'merkle_source': 'crates/mhash/src/merkle.rs',
 }
 
 
@@ -107,7 +109,19 @@ def bits(p):
     return None if not p else math.log2(p.denominator)-math.log2(p.numerator)
 
 
+def classical_prefix_bound(qpre, qafter, qverifier, qsimulation, roots, width):
+    check(all(isinstance(n, int) and n >= 0 for n in [qpre, qafter, qverifier, qsimulation, roots]), 'invalid classical resources')
+    check(width > 0, 'digest width')
+    numerator = qpre*(qpre-1)//2 + (2*qpre+roots)*(qafter+qverifier+qsimulation)
+    return min(Fraction(1), Fraction(numerator, 1 << width))
+
+
 def controls(schedules, groups, raw):
+    # Exact small-range calibration: one prefix-fixed target, one fresh
+    # classical query. The root target is independent of the unqueried oracle.
+    check(sum(v == 3 for v in range(16)) == 1, 'target-hitting calibration')
+    check(classical_prefix_bound(0, 1, 0, 0, 1, 4) == Fraction(1,16), 'classical prefix known answer')
+    check(classical_prefix_bound(2, 3, 0, 0, 1, 4) == 1, 'classical prefix saturation')
     rejected = 0
     for degraded in [raw.replace('SCHEDULE n=36 ', 'SCHEDULE n=35 ', 1),
                      '\n'.join(l for l in raw.splitlines() if not l.startswith('JOINT n=36 ')),
@@ -196,6 +210,13 @@ def main():
               'all_local_bounds_le_2_pow_minus_120': all(r['local_bound_le_2_pow_minus_120'] for r in rows),
               'noninteractive_bound': None, 'adversary_queries': 'symbolic; no numeric cap',
               'compiler_finite_constants': None, 'full_certificate': False, 'established_bits': 0,
+              'classical_prefix_opening_consistency': {
+                  'bound': 'min(1, (choose(Q_pre,2) + (2*Q_pre+r)*(Q_after+Q_V+Q_sim))/2^256)',
+                  'scope': 'complete classical oracle-query log, including setup; roots fixed at prefix',
+                  'r': 'number of target roots; symbolic',
+                  'adversarial_query_caps': None,
+                  'quantum_lift': None,
+                  'prefix_extractor_fresh_hash_queries': 0},
               'punctured_prefix_recovery': {
                   'unique_recovery_condition': 'm >= k+2e; equivalently 2e+u <= N-k',
                   'full_proximity_sufficient_condition': 'observed_bad_rows + u <= floor((N-k)/2)',

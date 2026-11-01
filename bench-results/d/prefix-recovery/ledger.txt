@@ -9,6 +9,14 @@
     "query_term": "6*((1+2^-3)/2)^149",
     "terminal_log_len_at_most": 32
   },
+  "classical_prefix_opening_consistency": {
+    "adversarial_query_caps": null,
+    "bound": "min(1, (choose(Q_pre,2) + (2*Q_pre+r)*(Q_after+Q_V+Q_sim))/2^256)",
+    "prefix_extractor_fresh_hash_queries": 0,
+    "quantum_lift": null,
+    "r": "number of target roots; symbolic",
+    "scope": "complete classical oracle-query log, including setup; roots fixed at prefix"
+  },
   "compiler_finite_constants": null,
   "established_bits": 0,
   "full_certificate": false,

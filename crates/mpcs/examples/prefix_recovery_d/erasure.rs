@@ -9,7 +9,7 @@ use mfield::K;
 use mhash::{merkle_leaf, merkle_node};
 use mpcs::{
     commit::{verify_row, LigeritoParams},
-    rs::{tensor_row, PcsBasis},
+    rs::{lagrange_row, tensor_row, PcsBasis},
     tower,
 };
 use std::collections::BTreeMap;
@@ -84,6 +84,49 @@ fn message(poly: &[K], mu: u32, basis: PcsBasis) -> R<Vec<K>> {
             .collect(),
     )
 }
+fn encoded_row(table: &[K], p: &LigeritoParams, index: usize) -> Vec<K> {
+    let (mu, nu) = p.dims[0];
+    let width = 1usize << nu;
+    let x = tower::point(mu + p.log_inv_rate, index as u64);
+    let weights = match p.basis {
+        PcsBasis::Lagrange => lagrange_row(x, mu),
+        PcsBasis::Tensor => tensor_row(x, mu),
+    };
+    (0..width)
+        .map(|c| {
+            weights
+                .iter()
+                .enumerate()
+                .fold(K::ZERO, |s, (i, &w)| s + w * table[i * width + c])
+        })
+        .collect()
+}
+// This sealed snapshot's row values and paths were reconstructed from a
+// simulator-owned classical hash database. No fresh hash call is needed by
+// this recovery path. Arbitrary external row openings use authenticated().
+pub(super) fn recover_snapshot(
+    p: &LigeritoParams,
+    fixed: &super::merkle_prefix::FixedRows,
+    errors: usize,
+) -> R<(Vec<K>, usize, bool)> {
+    p.validate()?;
+    ensure(p.dims.len() == 1, "one snapshot geometry")?;
+    let (mu, nu) = p.dims[0];
+    let (height, width) = fixed.geometry();
+    ensure(
+        height == mu + p.log_inv_rate && width == 1usize << nu,
+        "snapshot geometry mismatch",
+    )?;
+    let prefix = PrefixRows {
+        p: p.clone(),
+        rows: fixed.rows().clone(),
+        n: 1usize << height,
+        k: 1usize << mu,
+        width,
+    };
+    let w = prefix.recover(errors)?;
+    Ok((w.table, w.erased, w.full_near_guaranteed))
+}
 impl PrefixRows {
     fn authenticated(p: &LigeritoParams, root: &[u8; 32], openings: Vec<Opening>) -> R<Self> {
         p.validate()?;
@@ -123,10 +166,9 @@ impl PrefixRows {
         if table.len() != self.k * self.width {
             return false;
         }
-        let encoded = Oracle::encoded(table, &self.p, 0);
         self.rows
             .iter()
-            .filter(|(&i, r)| **r != encoded.rows[i])
+            .filter(|(&i, r)| **r != encoded_row(table, &self.p, i))
             .count()
             <= errors
     }
@@ -152,11 +194,10 @@ impl PrefixRows {
         let table: Vec<_> = (0..self.k * self.width)
             .map(|i| columns[i % self.width][i / self.width])
             .collect();
-        let encoded = Oracle::encoded(&table, &self.p, 0);
         let bad = self
             .rows
             .iter()
-            .filter(|(&i, r)| **r != encoded.rows[i])
+            .filter(|(&i, r)| **r != encoded_row(&table, &self.p, i))
             .count();
         ensure(
             bad <= errors,
