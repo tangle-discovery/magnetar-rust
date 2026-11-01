@@ -1,0 +1,229 @@
+{
+  "cycles": 32768,
+  "proof_bytes": 1354764,
+  "vk_bytes": 155,
+  "proof_sha256": "382c87998ed274b64a5cc5c015747e163edddebcf244e6eac1dc59c666b897e6",
+  "rows": [
+    {
+      "label": "honest-program-absent-cwd",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 67.80 ms ACCEPT\n",
+      "elapsed_s": 0.07051223103189841,
+      "expected_accept": true,
+      "pass_": true
+    },
+    {
+      "label": "proof-byte-0",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "bad-proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 4.15 ms REJECT\nmagnetar-verify: REJECT \u2014 bad magic\n",
+      "elapsed_s": 0.006512162042781711,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "proof-byte-677382",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "bad-proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 43.73 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n",
+      "elapsed_s": 0.046012034988962114,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "proof-byte-1354763",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "bad-proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 103.23 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n",
+      "elapsed_s": 0.10650181298842654,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-output",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 17.99 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "elapsed_s": 0.020651497005019337,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-input",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 10.84 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "elapsed_s": 0.013032809016294777,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-program",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "elapsed_s": 0.0016930190031416714,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "cross-key",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "other-vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32768"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "elapsed_s": 0.001832921989262104,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-request-minus-one",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32767"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.65 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+      "elapsed_s": 0.008986559987533838,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-request-plus-one",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "32769"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.78 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32769\n",
+      "elapsed_s": 0.009296721953433007,
+      "expected_accept": false,
+      "pass_": true
+    },
+    {
+      "label": "wrong-request-strict4096",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "4096"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.46 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 4096\n",
+      "elapsed_s": 0.008867952972650528,
+      "expected_accept": false,
+      "pass_": true
+    }
+  ],
+  "scope": "Native proof controls at explicitly requested cycles; no strict4096 fit claim"
+}

@@ -55,5 +55,22 @@
     "shared_seed_prefix": "all three seed-derived hashes share rounds0..7; siblings share more schedule terms",
     "packed_siblings": "independent 32bit lanes in RV64 with explicit carry isolation, no RVV/crypto extension",
     "general_algorithm_lower_bound": "not established; direct FIPS word count cannot establish it"
+  },
+  "wide_word_model": {
+    "scope": "Structural expression count after prefix and fixed-padding construction, not an RV64I universal lower bound",
+    "executed_rounds": 432,
+    "dynamic_expanded_words": 240,
+    "big_sigma_ops": 8,
+    "small_sigma_ops": 8,
+    "round_ops": 30,
+    "schedule_word_ops": 19,
+    "core_expression_ops": 17520,
+    "observed_retired_range": [
+      19642,
+      19644
+    ],
+    "remaining_ratio_vs_4096": 4.7958984375,
+    "identity": "D=x|(x<<32), ROTR_n(x)=low32(D>>n), 0<n<32",
+    "validation": "linear over F2; zero and32 basis vectors, complements, boundary words and1million extra words all agree"
   }
 }

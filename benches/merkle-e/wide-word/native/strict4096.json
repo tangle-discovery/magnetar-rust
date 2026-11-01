@@ -1,0 +1,19 @@
+{
+  "command": [
+    "target/release/magnetar-prove",
+    "--program",
+    "guests/sha256-merkle-path.elf",
+    "--input",
+    "benches/merkle-e/wide-word/native/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "benches/merkle-e/wide-word/native/strict-proof.bin",
+    "--public",
+    "benches/merkle-e/wide-word/native/strict-public.json"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+  "proof_exists": false
+}
