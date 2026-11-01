@@ -1,0 +1,431 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s7",
+  "status": "done",
+  "assignmentId": "ordinal:4",
+  "identity": {
+    "profileDigest": "sha256:5042fa65d02acce5ca1429a50b7cde3fa58b2b02b20489b345d65c9dda12a9d8",
+    "taskDigest": "sha256:64761eb35d56d59ad7a21131b52038eccdbdd07eec55d0dd7e7e4c51376e8c7a"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:5042fa65d02acce5ca1429a50b7cde3fa58b2b02b20489b345d65c9dda12a9d8",
+    "effectiveProfileDigest": "sha256:3a80357d0aaae0b753c9cca2507b3cdb0fc90436d23e53ad2f5697ee77d8717b",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-182dbc04412a"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s7:attempt:2262d2ad-69e5-4cc8-9b61-f0e1086ae841",
+      "materializationReceiptDigest": "sha256:1567582358d354bf71698b6897b90d288f16a5f854e7bffb1385058b76a7dcbf",
+      "bindingDigest": "sha256:bd1526b59b023d46b7d489855a156920f6cb50ee371af0075c4d1a8e0dc32821",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s7:attempt:da4ac3ed-e860-4279-8795-c032424ea841",
+      "materializationReceiptDigest": "sha256:1567582358d354bf71698b6897b90d288f16a5f854e7bffb1385058b76a7dcbf",
+      "bindingDigest": "sha256:2ff57325841ab53198164b0b58f808c8e68daf233a74ec4841fb890a10309315",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793535954296,
+  "outRef": "sha256:39de10f62e47609a9bec2b907d747ea42e58ffa0ef39a52ff17899737086756b",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "NATIVE_LADDER_COMPLETE_PUBLICATION_UNCONFIRMED",
+    "literal": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+    "literal_condition": "now met by complete native receipts; canonical Knowledge page is not yet updated",
+    "page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc.md",
+    "publication_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc-publication.md",
+    "canonical_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d.md",
+    "canonical_update": "UNCONFIRMED: absent digest after repeated read lock failures. Native result remains complete; publication settlement is external.",
+    "evidence_prefix": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a",
+    "commit": "1dc3be4180a789766c34284ded2738703703e6f7",
+    "native_evidence_commit": "c4ccd6d372863e0fadaff206558af0b60fd3fe3b",
+    "protocol_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+    "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+    "own_identity": {
+      "configured_sandbox_branch_suffix": "sandbox-182dbc04412a",
+      "native_hostname": "8495f221cd96",
+      "native_provider_session": "01a196f4-fdb9-7572-b49c-93836e98373f",
+      "effective_materialization_receipt": "UNKNOWN",
+      "quota": "cpu.max800000/100000;memory.max17179869184;affinity0-11",
+      "cpu": "AMD EPYC-Genoa"
+    },
+    "e20": {
+      "prove_launch_count": 1,
+      "proof_sha256": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf",
+      "proof_bytes": 1111412,
+      "vk_bytes": 155,
+      "T": 1048576,
+      "retired": 1048572,
+      "halted_rows": 4,
+      "wall_s": 513.031299883,
+      "cpu_s": 1838.276175,
+      "rss_kib": 6841836,
+      "subsequent_collection": "--verify-only"
+    },
+    "assessment": {
+      "status": "COMPLETE",
+      "pending_rungs": [],
+      "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+      "completed": 5,
+      "security_bits_established": 0,
+      "proof_growth": [
+        {
+          "from": 12,
+          "to": 14,
+          "trace_ratio": 4,
+          "proof_byte_ratio": 1.1073159625903937,
+          "pass": true
+        },
+        {
+          "from": 14,
+          "to": 16,
+          "trace_ratio": 4,
+          "proof_byte_ratio": 1.19032469254035,
+          "pass": true
+        },
+        {
+          "from": 16,
+          "to": 18,
+          "trace_ratio": 4,
+          "proof_byte_ratio": 1.2777128779028806,
+          "pass": true
+        },
+        {
+          "from": 18,
+          "to": 20,
+          "trace_ratio": 4,
+          "proof_byte_ratio": 0.9884735656882242,
+          "pass": true
+        }
+      ],
+      "rows": [
+        {
+          "k": 12,
+          "trace": {
+            "requested_cycles": 4096,
+            "T": 4096,
+            "retired": 4091,
+            "active_micro_rows": 4091,
+            "halted_rows": 5,
+            "occupancy": 0.998779296875,
+            "a_rom": 6,
+            "output": "73b6bcb27291f042"
+          },
+          "proof_bytes": 667636,
+          "vk_bytes": 155,
+          "verify_median": {
+            "wall_s": 0.038995466,
+            "cpu_s": 0.038607,
+            "rss_kib": 15360
+          },
+          "internal_wall_ms": {
+            "warmup": 60.52,
+            "trials": [
+              15.85,
+              15.59,
+              17.01
+            ],
+            "median": 15.85,
+            "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+          }
+        },
+        {
+          "k": 14,
+          "trace": {
+            "requested_cycles": 16384,
+            "T": 16384,
+            "retired": 16382,
+            "active_micro_rows": 16382,
+            "halted_rows": 2,
+            "occupancy": 0.9998779296875,
+            "a_rom": 6,
+            "output": "d35c7559245398e6"
+          },
+          "proof_bytes": 739284,
+          "vk_bytes": 155,
+          "verify_median": {
+            "wall_s": 0.056859757,
+            "cpu_s": 0.05637,
+            "rss_kib": 15464
+          },
+          "internal_wall_ms": {
+            "warmup": 37.07,
+            "trials": [
+              16.68,
+              16.86,
+              16.18
+            ],
+            "median": 16.68,
+            "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+          }
+        },
+        {
+          "k": 16,
+          "trace": {
+            "requested_cycles": 65536,
+            "T": 65536,
+            "retired": 65532,
+            "active_micro_rows": 65532,
+            "halted_rows": 4,
+            "occupancy": 0.99993896484375,
+            "a_rom": 6,
+            "output": "73168cae5694daf1"
+          },
+          "proof_bytes": 879988,
+          "vk_bytes": 155,
+          "verify_median": {
+            "wall_s": 0.062384823,
+            "cpu_s": 0.062044999999999996,
+            "rss_kib": 15952
+          },
+          "internal_wall_ms": {
+            "warmup": 59.5,
+            "trials": [
+              17.61,
+              16.71,
+              18.19
+            ],
+            "median": 17.61,
+            "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+          }
+        },
+        {
+          "k": 18,
+          "trace": {
+            "requested_cycles": 262144,
+            "T": 262144,
+            "retired": 262142,
+            "active_micro_rows": 262142,
+            "halted_rows": 2,
+            "occupancy": 0.9999923706054688,
+            "a_rom": 6,
+            "output": "d3dcc7951f4a9a36"
+          },
+          "proof_bytes": 1124372,
+          "vk_bytes": 155,
+          "verify_median": {
+            "wall_s": 0.060678412,
+            "cpu_s": 0.060374000000000004,
+            "rss_kib": 16896
+          },
+          "internal_wall_ms": {
+            "warmup": 37.93,
+            "trials": [
+              18.7,
+              17.76,
+              18.27
+            ],
+            "median": 18.27,
+            "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+          }
+        },
+        {
+          "k": 20,
+          "trace": {
+            "requested_cycles": 1048576,
+            "T": 1048576,
+            "retired": 1048572,
+            "active_micro_rows": 1048572,
+            "halted_rows": 4,
+            "occupancy": 0.9999961853027344,
+            "a_rom": 6,
+            "output": "7316824b2a5a3330"
+          },
+          "proof_bytes": 1111412,
+          "vk_bytes": 155,
+          "verify_median": {
+            "wall_s": 0.066187184,
+            "cpu_s": 0.066075,
+            "rss_kib": 16716
+          },
+          "internal_wall_ms": {
+            "warmup": 38.78,
+            "trials": [
+              19.33,
+              18.34,
+              18.45
+            ],
+            "median": 18.45,
+            "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+          }
+        }
+      ],
+      "verifier_wall_growth": 1.6973046045917235,
+      "verifier_cpu_growth": 1.711477193255109,
+      "committed_trace_growth": 256,
+      "retired_growth": 256.3119041799071,
+      "target_pass": true
+    },
+    "checks": "Exact frozen hashes reproduced by offline locked release build; selfcheck14/14; native current-binding PASS; FIPS34/34; independent QEMU rv64i every5ELFs; 5honest and20rejection cases each warmup+median3;105native wait4/LandlockABI4 denial logs; receipt calibration15degraded reject; independent raw-log replay and missing-log degradation PASS. Old hardware timings retained separately, no timing splice or normalization.",
+    "failed_current_receipts": [
+      "knowledge_record#1",
+      "knowledge_read#2",
+      "knowledge_resolve#3",
+      "knowledge_record#4"
+    ],
+    "pending_current_receipts": [
+      "knowledge_resolve#5",
+      "knowledge_record#6",
+      "knowledge_record#7",
+      "knowledge_record#8",
+      "knowledge_record#9",
+      "knowledge_record#10",
+      "knowledge_record#11",
+      "knowledge_record#12",
+      "knowledge_record#13"
+    ],
+    "prior_epoch_pending": "Prior original-lineage knowledge_record#7/#9/#11 remain separately unresolved per mounted settlement. They are not the current native session #7/#9/#11.",
+    "publication": "All new evidence, scripts and e20 bytes admitted as bounded requests#6/#7/#9/#10/#11/#12; no terminal write acknowledgement. Original pending writes not repeated. report_blocked invoked for repeated stable-epoch failure and terminal900s writer-lock failure; coordinator retries#5/#8 are pending.",
+    "next": "Drain exact receipts; repair external Knowledge lock; read canonical digest and CAS update; finish only verified-unsubmitted inherited base packet chunks. Do not re-prove e20.",
+    "security_bits_established": 0,
+    "production_changes": "none; required regimes still gate tuning; no scientific full-system completion or rigorous impossibility claimed",
+    "termination_cause": "Completed native honest/rejection ladder, with concrete repeated external publication failures; not a30min check-in termination.",
+    "ownership_relay_acknowledged": {
+      "message_id": "3ed65359-3a66-4c75-a122-f6a9f96966f7",
+      "canonical_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+      "canonical_receipt_sha256": "810bb6f8bcbaa0933dfc2d9ba25bd7c43122cc305c7f9bc4f99b4e1031e17a77",
+      "field_mapping": {
+        "owner": "owner",
+        "decision": "decision",
+        "source": "source",
+        "seed_hex": "seed_hex",
+        "elf_sha256": "elf_sha256",
+        "proverSha256": "prover_sha256",
+        "verifierSha256": "verifier_sha256",
+        "retired": "retired",
+        "haltedRows": "halted_rows",
+        "scaleIters": "iterations",
+        "outputHex": "output_hex"
+      },
+      "comparison": "PASS; applied to already complete once-launched e20, no additional prove"
+    },
+    "reentry": "Consumed five delivered events; canonical receipt SHA and11mapped fields match; existing e20 proof hash unchanged. New receipt-drain Knowledge page pending#13. Failed#1/#2/#3/#4 separated from pending#5..#13; old-epoch pending writes preserved."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s7",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793533847158,
+    "lastActivityAt": 1793535935119,
+    "idleMs": 490136,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 2,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793535750098,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793535788103,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793535788104,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793535823523,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793535823523,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793535839937,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793535860671,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793535876499,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793535877384,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793535903695,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793535909709,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793535921981,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

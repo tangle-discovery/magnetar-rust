@@ -1,0 +1,8 @@
+{
+  "observed_root_head": "017746a9ffdcb19e0018a2963940618de987879d",
+  "observed_root_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "frozen_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "frozen_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "crates_match": true,
+  "scope": "Read-only root source snapshot; any later root edit is outside this comparison. No cross-source performance normalization."
+}

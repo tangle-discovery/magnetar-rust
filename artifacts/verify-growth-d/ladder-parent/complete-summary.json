@@ -1,0 +1,216 @@
+{
+  "scope": "Complete native measurement cohort, not a full-system security certificate or guest4096 fit. All timing ratios use one child host; fresh parent verifier checks are untimed correctness diagnostics.",
+  "child_commit": "1dc3be4180a789766c34284ded2738703703e6f7",
+  "protocol_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "binary_hashes": {
+    "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+    "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+    "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b"
+  },
+  "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "hardware": {
+    "configured_sandbox_branch_suffix": "sandbox-182dbc04412a",
+    "native_hostname": "8495f221cd96",
+    "native_provider_session": "01a196f4-fdb9-7572-b49c-93836e98373f",
+    "effective_materialization_receipt": "UNKNOWN",
+    "quota": "cpu.max800000/100000;memory.max17179869184;affinity0-11",
+    "cpu": "AMD EPYC-Genoa"
+  },
+  "same_quota_each_rung": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "e20_prove": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/guest.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/input.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "verifier_argv": null,
+    "wall_s": 513.031299883,
+    "user_s": 1776.501315,
+    "system_s": 61.77486,
+    "cpu_s": 1838.276175,
+    "rss_kib": 6841836,
+    "quota": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-11"
+    },
+    "environment": {
+      "RAYON_NUM_THREADS": "8",
+      "MAGNETAR_VERIFY_REPEAT": "1",
+      "MAGNETAR_TIMING": null
+    },
+    "landlock": false
+  },
+  "measurement_target_pass": true,
+  "wall_growth": 1.6973046045917235,
+  "cpu_growth": 1.711477193255109,
+  "trace_growth": 256.0,
+  "retired_growth": 256.3119041799071,
+  "proof_ratios": [
+    1.1073159625903937,
+    1.19032469254035,
+    1.2777128779028806,
+    0.9884735656882242
+  ],
+  "rungs": [
+    {
+      "k": 12,
+      "trace": {
+        "requested_cycles": 4096,
+        "T": 4096,
+        "retired": 4091,
+        "active_micro_rows": 4091,
+        "halted_rows": 5,
+        "occupancy": 0.998779296875,
+        "a_rom": 6,
+        "output": "73b6bcb27291f042"
+      },
+      "proof_bytes": 667636,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "5414a42634355a324e26f998cdaf4225c8e4655713effc6c4db45ed18ea9d720",
+        "public.json": "87df8041b227902e583c590a870c7cc354a95de237b0eb4782fadfba754ed702",
+        "vk.bin": "d093bda3dd565c98d4519e182018dffbb1fa8eb1d3542cd33192f9bbab127982",
+        "guest.elf": "b9f92916b8551b3de8c3b20d29c6afac547be7db72f426ced713cbfb4a924971",
+        "trace.json": "ec4906ca78bea4e0414f3018b8da60e4e9d1c2294b72d4f075107c1f7d1babb2"
+      },
+      "median": {
+        "k": 12,
+        "wall_s": 0.038995466,
+        "cpu_s": 0.038607,
+        "rss_kib": 15360
+      }
+    },
+    {
+      "k": 14,
+      "trace": {
+        "requested_cycles": 16384,
+        "T": 16384,
+        "retired": 16382,
+        "active_micro_rows": 16382,
+        "halted_rows": 2,
+        "occupancy": 0.9998779296875,
+        "a_rom": 6,
+        "output": "d35c7559245398e6"
+      },
+      "proof_bytes": 739284,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "c48cb0d16b4959fdaaa594eb04fed91dca792b77dc616cf4fbacbd7ffe286db7",
+        "public.json": "d12688c819ead95b8e72f12e00587bcf4295db2a29ccf15747c00fca51197b5d",
+        "vk.bin": "aca4afdd9dbdf228af4119516f6922929217788baad04ba7525cacff5d01c7ac",
+        "guest.elf": "bf41134406f625fee4e6e4d485803b70203193776522274ff9b9f509564b1656",
+        "trace.json": "e1090aa86896828cc2d063d0a51b4c43c256960e3656a253226b4bd3fdb19034"
+      },
+      "median": {
+        "k": 14,
+        "wall_s": 0.056859757,
+        "cpu_s": 0.05637,
+        "rss_kib": 15464
+      }
+    },
+    {
+      "k": 16,
+      "trace": {
+        "requested_cycles": 65536,
+        "T": 65536,
+        "retired": 65532,
+        "active_micro_rows": 65532,
+        "halted_rows": 4,
+        "occupancy": 0.99993896484375,
+        "a_rom": 6,
+        "output": "73168cae5694daf1"
+      },
+      "proof_bytes": 879988,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "3f11154ce06a12fcfba8fe5ae7a1b7c70d1d259bee7fd2d63aa841399a9d38ea",
+        "public.json": "1d57100aaf8ddb7237be4f37d151d154dd7f1760d601c7285ff4da0e2f22b01c",
+        "vk.bin": "364c602edc76074296f0bcf654fe0cee91bd4922d6604372646d62232f8127b9",
+        "guest.elf": "349ce1214d6739d1ff7339721396ca501483c2e7f76016efde3abbb6e210093d",
+        "trace.json": "a44a1e97be57d3dc9698c6f71d7b3becca201b60850d9376686581eebc00dded"
+      },
+      "median": {
+        "k": 16,
+        "wall_s": 0.062384823,
+        "cpu_s": 0.062044999999999996,
+        "rss_kib": 15952
+      }
+    },
+    {
+      "k": 18,
+      "trace": {
+        "requested_cycles": 262144,
+        "T": 262144,
+        "retired": 262142,
+        "active_micro_rows": 262142,
+        "halted_rows": 2,
+        "occupancy": 0.9999923706054688,
+        "a_rom": 6,
+        "output": "d3dcc7951f4a9a36"
+      },
+      "proof_bytes": 1124372,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "74c213f6457b42da4a91b90c1f4985cec2a118eea659cc1508dcfc970a2e9642",
+        "public.json": "f00eca649a4bef0ceda632bb8f9bd6f36ec207715ff41c70c064e40727873aa8",
+        "vk.bin": "51886630c47bfcc1da3ded55cc03d3b8220271ae95dca06d3477da917e231a17",
+        "guest.elf": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+        "trace.json": "8ab6771371e286b9eed5a60abb707508f3abfd8d22a34e85346fd0d290bab288"
+      },
+      "median": {
+        "k": 18,
+        "wall_s": 0.060678412,
+        "cpu_s": 0.060374000000000004,
+        "rss_kib": 16896
+      }
+    },
+    {
+      "k": 20,
+      "trace": {
+        "requested_cycles": 1048576,
+        "T": 1048576,
+        "retired": 1048572,
+        "active_micro_rows": 1048572,
+        "halted_rows": 4,
+        "occupancy": 0.9999961853027344,
+        "a_rom": 6,
+        "output": "7316824b2a5a3330"
+      },
+      "proof_bytes": 1111412,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf",
+        "public.json": "4a23dd76faecc8f151c4a24d3546f5561a1f92d401746bdab64cec3d0d15bc54",
+        "vk.bin": "de482dd44bdda294acf4f541cd4b2fdcefc8adcd5ca29a97f944fe6e524f2a42",
+        "guest.elf": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+        "trace.json": "52c784995dd7f248e75e3ba649df37141e9e2a7df2ce13e1566c6ac4e8ed1c9e"
+      },
+      "median": {
+        "k": 20,
+        "wall_s": 0.066187184,
+        "cpu_s": 0.066075,
+        "rss_kib": 16716
+      }
+    }
+  ],
+  "parent_native_honest": 5,
+  "parent_native_rejection": 20,
+  "child_native_logs_reconciled": 105,
+  "full_system_established_bits": 0
+}
