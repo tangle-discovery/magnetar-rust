@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-round8/after/vk.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-round8/after/changed-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-round8/after/public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 32.27 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+  "wall_s": 0.034321047365665436,
+  "user_s": 0.031049999999999998,
+  "system_s": 0.0030039999999999997,
+  "peak_rss_kib": 23696
+}

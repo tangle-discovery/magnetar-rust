@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fused.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-round8/before/vk.bin"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 0.12793152779340744,
+  "user_s": 0.157,
+  "system_s": 0.014358999999999999,
+  "peak_rss_kib": 23184
+}
