@@ -1,0 +1,17 @@
+{
+  "suites": 64,
+  "passed": 589,
+  "failed": 0,
+  "ignored": 2,
+  "source_production": "c69deb14923aca9939ab40dc8ee7c7ee179f5029",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--workspace",
+    "--no-fail-fast"
+  ],
+  "scope": "native workspace scenarios; no end-to-end security theorem"
+}
