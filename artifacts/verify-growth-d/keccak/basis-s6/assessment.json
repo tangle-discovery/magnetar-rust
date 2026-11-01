@@ -1,0 +1,131 @@
+{
+  "utc": "2026-11-01T12:25:08.512992+00:00",
+  "checkin": "Durable30-minute partial; continuing weighted rotation-aware circuit synthesis. This is not completion.",
+  "checked_commit": "7c4ec706a2d188d44f09cbaa1b803696af154895",
+  "retired": 4759,
+  "strict4096fit": false,
+  "remaining": 663,
+  "universal_feasibility": "UNKNOWN",
+  "rigorous_universal_lower_bound": "ABSENT; no check dispute is warranted",
+  "preserved_source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "preserved_elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+  "native_arms": {
+    "incumbent": 4759,
+    "column_parity_replacement": 5173,
+    "same_column_shear": 4759
+  },
+  "matched_proof_bytes": {
+    "incumbent": 935480,
+    "shear": 935480
+  },
+  "old861720B_arm": "not comparable; not merged into these numbers",
+  "initialized_data_bytes": 0,
+  "new_session_qemu_seeds": 18,
+  "fips_cases": 34,
+  "full_output_bytes": 200,
+  "selfcheck": "14PASS,0FAIL,0SKIP",
+  "current_binding": "PASS",
+  "all_seed_shear_symbolic": "PASS, source-level only",
+  "approaches": [
+    {
+      "name": "column-parity state basis",
+      "status": "checked failed native5173; wrong inverse rejected in round1"
+    },
+    {
+      "name": "elementary and sampled multi-shear linear bases",
+      "status": "4696 circuit cells; best50XOR including encoding ties incumbent; native tying arm4759"
+    },
+    {
+      "name": "joint quadratic-coordinate chi-to-theta boundary",
+      "status": "1224 cells; best120ops excluding rho ties incumbent; exact5-bit factor controls"
+    },
+    {
+      "name": "rotation-aware full linear basis",
+      "status": "1112 cells; best modeled137ops is known incumbent; greedy identity143 is a6-op search gap, not a lower bound"
+    },
+    {
+      "name": "weighted rotation-aware pair extraction",
+      "status": "NEXT; count rotation references rather than pair frequency; concrete target native below4759 after register allocation"
+    }
+  ],
+  "publication": {
+    "identity": "pending knowledge_record#4",
+    "checkpoint": "pending knowledge_record#6",
+    "canonical_work_page_digest": "pending knowledge_read#5",
+    "code_pages": "two184880/191417byte packets submitted; receipts pending"
+  },
+  "acquisition": "local Rust1.90.0 and pinned QEMU10.0.13 succeeded",
+  "regime": "all24rounds,25lanes from4runtimewords pluszeros,200outputbytes,strictRV64I, every retired instruction includingECALL costs1,4096unchanged; above4096proofs diagnostic only",
+  "status": "CHECKED PARTIAL, UNFINISHED; no4096-fit implementation and no universal impossibility proof",
+  "post30min_work": [
+    {
+      "route": "weighted rotation-aware basis extraction",
+      "cells": 65,
+      "identity_ops": 143,
+      "known_conventional_ops": 137,
+      "best_model_ops": 137,
+      "outcome": "no gain; optimizer still misses known137 without explicitly supplied incumbent"
+    },
+    {
+      "route": "exact post-parity theta XOR synthesis",
+      "known30": "SAT",
+      "degraded30": "UNSAT",
+      "search29": "UNKNOWN timeout180022ms",
+      "version": "z3-solver5.3.3.0"
+    },
+    {
+      "route": "small post-parity XOR slices",
+      "single_column5gates": "UNSAT",
+      "two_columns11gates": "UNKNOWN timeout30000ms",
+      "scope": "restricted XOR circuit controls only; no direct-sum or universal lower bound"
+    }
+  ],
+  "next_viable_route": "Use the explicit137-operation circuit as a fixed calibrated seed, then search joint nonlinear-coordinate and rotation-aware XOR graphs with bounded live registers. Native register allocation must be scored inside the search; avoid treating current heuristic failures as any lower bound. The six-operation identity search gap remains unresolved.",
+  "checked_rerun": "bash artifacts/verify-growth-d/keccak/basis-s6/rerun-s6.sh <new-output-directory>; exact stdout KECCAK_S6_DIAGNOSTIC_PASS incumbent4759 shear4759 parity5173 strict4096fit=FAIL universal_feasibility=UNKNOWN",
+  "solver_rerun": "/home/agent/.venv/bin/python artifacts/verify-growth-d/keccak/basis-s6/synth-theta-smt.py --timeout-ms 180000",
+  "current_runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "matched_proof_arms": {
+    "before": {
+      "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+      "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+      "seed": "d5c6ff72e1c4bd8e205dab5e2d923f365a0b908e7f4a36b09331e19eb2bbe1bc",
+      "requested_cycles": 8192,
+      "binary_sha256": {
+        "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+        "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+        "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4"
+      },
+      "file_bytes": {
+        "seed.bin": 32,
+        "vk.bin": 155,
+        "proof.bin": 935480,
+        "public.json": 571,
+        "wrong-input.json": 570,
+        "wrong-output.json": 570,
+        "modified.bin": 935480,
+        "other.vk": 155
+      }
+    },
+    "shear": {
+      "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+      "elf_sha256": "dc504908b439da09d1c654945d86b0d4bb5994a2bc735cf94ec66e34fda55b2f",
+      "seed": "d5c6ff72e1c4bd8e205dab5e2d923f365a0b908e7f4a36b09331e19eb2bbe1bc",
+      "requested_cycles": 8192,
+      "binary_sha256": {
+        "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+        "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+        "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4"
+      },
+      "file_bytes": {
+        "seed.bin": 32,
+        "vk.bin": 155,
+        "proof.bin": 935480,
+        "public.json": 571,
+        "wrong-input.json": 570,
+        "wrong-output.json": 570,
+        "modified.bin": 935480,
+        "other.vk": 155
+      }
+    }
+  }
+}

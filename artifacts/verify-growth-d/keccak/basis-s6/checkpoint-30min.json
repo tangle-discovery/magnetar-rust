@@ -1,0 +1,58 @@
+{
+  "utc": "2026-11-01T12:14:35.391286+00:00",
+  "checkin": "Durable30-minute partial; continuing weighted rotation-aware circuit synthesis. This is not completion.",
+  "checked_commit": "7c4ec706a2d188d44f09cbaa1b803696af154895",
+  "retired": 4759,
+  "strict4096fit": false,
+  "remaining": 663,
+  "universal_feasibility": "UNKNOWN",
+  "rigorous_universal_lower_bound": "ABSENT; no check dispute is warranted",
+  "preserved_source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "preserved_elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+  "native_arms": {
+    "incumbent": 4759,
+    "column_parity_replacement": 5173,
+    "same_column_shear": 4759
+  },
+  "matched_proof_bytes": {
+    "incumbent": 935480,
+    "shear": 935480
+  },
+  "old861720B_arm": "not comparable; not merged into these numbers",
+  "initialized_data_bytes": 0,
+  "new_session_qemu_seeds": 18,
+  "fips_cases": 34,
+  "full_output_bytes": 200,
+  "selfcheck": "14PASS,0FAIL,0SKIP",
+  "current_binding": "PASS",
+  "all_seed_shear_symbolic": "PASS, source-level only",
+  "approaches": [
+    {
+      "name": "column-parity state basis",
+      "status": "checked failed native5173; wrong inverse rejected in round1"
+    },
+    {
+      "name": "elementary and sampled multi-shear linear bases",
+      "status": "4696 circuit cells; best50XOR including encoding ties incumbent; native tying arm4759"
+    },
+    {
+      "name": "joint quadratic-coordinate chi-to-theta boundary",
+      "status": "1224 cells; best120ops excluding rho ties incumbent; exact5-bit factor controls"
+    },
+    {
+      "name": "rotation-aware full linear basis",
+      "status": "1112 cells; best modeled137ops is known incumbent; greedy identity143 is a6-op search gap, not a lower bound"
+    },
+    {
+      "name": "weighted rotation-aware pair extraction",
+      "status": "NEXT; count rotation references rather than pair frequency; concrete target native below4759 after register allocation"
+    }
+  ],
+  "publication": {
+    "knowledge_record_identity": "running receipt knowledge_record#4, no completion received",
+    "work_page_read": "running receipt knowledge_read#5, no digest received",
+    "error": "none returned; do not duplicate pending calls"
+  },
+  "acquisition": "local Rust1.90.0 and pinned QEMU10.0.13 succeeded",
+  "regime": "all24rounds,25lanes from4runtimewords pluszeros,200outputbytes,strictRV64I, every retired instruction includingECALL costs1,4096unchanged; above4096proofs diagnostic only"
+}

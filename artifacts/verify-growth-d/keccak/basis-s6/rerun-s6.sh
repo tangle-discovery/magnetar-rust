@@ -34,6 +34,7 @@ python3 artifacts/verify-growth-d/keccak/continuation/check-symbolic.py --before
 python3 "$D/synth-linear.py" --out "$DEST/linear-search.json"
 python3 "$D/joint-boundary.py" --out "$DEST/joint-search.json"
 python3 "$D/rotated-basis.py" --out "$DEST/rotated-search.json"
+python3 "$D/weighted-rotated.py" --out "$DEST/weighted-search.json"
 python3 scripts/reference-fips.py --out "$DEST/fips.json"
 python3 artifacts/verify-growth-d/keccak/continuation/proof-compare.py "$PWD/$DEST/before" guests/keccak-f1600.elf
 python3 artifacts/verify-growth-d/keccak/continuation/proof-compare.py "$PWD/$DEST/shear" "$DEST/shear.elf"

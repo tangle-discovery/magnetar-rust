@@ -1130,3 +1130,5 @@ KECCAK_JOINT_BASIS_SEARCH cells=1224 baseline_ops=120 best_ops=120 universal_fea
 KECCAK_ROTATED_BASIS_SEARCH cells=1112 known_linear=137 heuristic_identity=143 best_total=137 universal_feasibility=UNKNOWN
 FIPS_GUESTS_PASS cases=34 failed=0
 KECCAK_DIAGNOSTIC_PROOF_PASS arm=/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/replay/before bytes=935480 vk=155 strict4096=REJECT
+KECCAK_DIAGNOSTIC_PROOF_PASS arm=/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/replay/shear bytes=935480 vk=155 strict4096=REJECT
+KECCAK_S6_DIAGNOSTIC_PASS incumbent4759 shear4759 parity5173 strict4096fit=FAIL universal_feasibility=UNKNOWN

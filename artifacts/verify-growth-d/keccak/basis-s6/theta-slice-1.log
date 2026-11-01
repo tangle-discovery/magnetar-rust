@@ -1,0 +1,1 @@
+KECCAK_THETA_SLICE groups=1 good=sat wrong=unsat gates=5 result=unsat universal_feasibility=UNKNOWN

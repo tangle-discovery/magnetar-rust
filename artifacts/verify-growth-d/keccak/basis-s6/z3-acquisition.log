@@ -1,0 +1,6 @@
+Collecting z3-solver
+  Downloading z3_solver-5.3.3.0-py3-none-manylinux_2_27_x86_64.whl.metadata (777 bytes)
+Downloading z3_solver-5.3.3.0-py3-none-manylinux_2_27_x86_64.whl (37.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.9/37.9 MB 75.1 MB/s eta 0:00:00
+Installing collected packages: z3-solver
+Successfully installed z3-solver-5.3.3.0

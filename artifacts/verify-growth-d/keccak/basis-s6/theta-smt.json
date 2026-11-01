@@ -1,0 +1,16 @@
+{
+  "scope": "Fixed-word XOR circuit class after conventional parities, before fixed rho and chi. Not a general RV64I search or universal lower bound.",
+  "script_sha256": "16cb79adeb77f505d2cbf6dd5cbe155f462a6810f9b7a2d1da23668b0ad3cecc",
+  "z3_version": "5.3.3",
+  "known30_calibration": "sat",
+  "wrong_pinned_circuit": "unsat",
+  "candidate_gates": 29,
+  "timeout_ms": 180000,
+  "result": "unknown",
+  "reason_unknown": "timeout",
+  "elapsed_seconds": 180.02201865799725,
+  "statistics": "(:added-eqs                   96063827\n :arith-eq-adapter            2784\n :arith-assert-redundant      43350265\n :arith-bound-propagations-lp 7863253\n :arith-bp-bound-candidates   2489993\n :arith-bp-bounds-interesting 299591\n :arith-bp-rows-analyzed      1888246\n :arith-conflicts             14163\n :arith-diseq                 50509744\n :arith-fixed-eqs             120063\n :arith-lower                 1544296\n :arith-make-feasible         1843755\n :arith-max-columns           151\n :arith-max-rows              29\n :arith-pivots                70010\n :arith-upper                 7636763\n :binary-propagations         95085889\n :bv-bit2core                 13801802\n :bv-dynamic-diseqs           3967859\n :bv-dynamic-eqs              62\n :bv->core-eq                 28581\n :conflicts                   702843\n :decisions                   6968916\n :del-clause                  21673536\n :max-memory                  87.19\n :memory                      28.21\n :minimized-lits              7019708\n :mk-bool-var                 7909391\n :mk-clause                   21776308\n :mk-clause-binary            32513\n :num-allocs                  80236289738.00\n :num-checks                  1\n :propagations                283441484\n :random-seed                 3200\n :restarts                    995\n :rlimit-count                753734154\n :solve-eqs-elim-vars         29\n :solve-eqs-steps             11194\n :time                        180.02)",
+  "model_gates": null,
+  "smt2_sha256": "ac3cb60d651265090c6c9266b6c76a5693149aff9fe3dc7752dfbc8ed62d51e5",
+  "universal_feasibility": "UNKNOWN"
+}

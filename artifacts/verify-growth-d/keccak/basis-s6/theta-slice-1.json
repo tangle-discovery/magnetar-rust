@@ -1,0 +1,14 @@
+{
+  "scope": "One/two-column post-parity XOR circuit only; no direct-sum or universal RV64I lower bound inferred.",
+  "groups": 1,
+  "good_pinned": "sat",
+  "wrong_pinned": "unsat",
+  "searched_gates": 5,
+  "result": "unsat",
+  "reason_unknown": null,
+  "elapsed_seconds": 0.77161775600689,
+  "gates": null,
+  "z3_version": "5.3.3",
+  "script_sha256": "c0705283689f2b5589877438f6b3526b69aa83746d36c86cc317fc3a48f3be32",
+  "universal_feasibility": "UNKNOWN"
+}
