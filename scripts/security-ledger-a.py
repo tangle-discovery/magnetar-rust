@@ -13,7 +13,6 @@ import json
 import math
 from pathlib import Path
 import re
-import subprocess
 import sys
 import tempfile
 from fractions import Fraction as F
@@ -85,6 +84,13 @@ def cms_database(interactive_rbr_error, total_oracle_queries, digest_bits):
     integer(digest_bits, "digest_bits", 1, 4096)
     t = total_oracle_queries
     return 6 * t * t * interactive_rbr_error + F(24 * t ** 3, 1 << digest_bits)
+
+
+def minimum_hash_bits(total_oracle_queries):
+    """Smallest width for the CMS hash summand ALONE to be <= 2^-120."""
+    integer(total_oracle_queries, "total_oracle_queries", 1, 1 << 256)
+    numerator = 24 * total_oracle_queries ** 3 * (1 << TARGET)
+    return (numerator - 1).bit_length()
 
 
 def safe_sum(expression, names):
@@ -238,6 +244,13 @@ def calibrations(root, bindings, manifest, params_src, tape_src):
         raise ValueError("positive DFM calibration failed")
     if cms_database(F(1, 16), 2, 8) != F(9, 4):
         raise ValueError("positive CMS database calibration failed")
+    if minimum_hash_bits(1) != 125 or minimum_hash_bits(1 << 64) != 317:
+        raise ValueError("positive hash-width calibration failed")
+    for lt in [6, 12, 20, 24]:
+        for lq in [0, 6, 7, 20]:
+            # Independently collected symbolic row sum, derived in proofs.md.
+            if tape_weighting(tape_src, lt, lq, 7)["degree_union"] != 9 * lt + 3 * lq + 69:
+                raise ValueError("positive tape-weight calibration failed")
     if min_queries(3, 10) != parse_parameters(manifest, params_src)[0]:
         raise ValueError("incumbent minimal-query boundary changed")
     for label, changed in (("too_few_queries", {"queries": 148, "rate": 0.125}),
@@ -250,6 +263,9 @@ def calibrations(root, bindings, manifest, params_src, tape_src):
     bad_source = params_src.replace("QUERIES: usize = 149", "QUERIES: usize = 148")
     bad_manifest = dict(manifest, parameters={"queries": 148, "rate": 0.125})
     reject("coordinated_source_manifest_downgrade", lambda: parse_parameters(bad_manifest, bad_source))
+    bad_source = params_src.replace("LOG_INV_RATE: u32 = 3", "LOG_INV_RATE: u32 = 2")
+    bad_manifest = dict(manifest, parameters={"queries": 149, "rate": 0.25})
+    reject("coordinated_rate_downgrade", lambda: parse_parameters(bad_manifest, bad_source))
     for label, value in (("unsupported_claim120", 120), ("nan_declaration", float("nan")),
                          ("blank_declaration", "")):
         reject(label, lambda v=value: parse_parameters(dict(manifest, security_bits=v), params_src))
@@ -271,7 +287,8 @@ def calibrations(root, bindings, manifest, params_src, tape_src):
         "ts.challenge_field(dom::TWIST)", "ts.challenge_field256(dom::TWIST)")))
     reject("nan_query_count", lambda: proximity(float("nan"), 3, 10))
     reject("invalid_theorem_rounds", lambda: dfm_cor13(F(1, 16), 1, 0, 256))
-    return {"positive_formula_controls": 4, "rejected": passed, "negative_count": len(passed)}
+    return {"positive_formula_controls": 6, "tape_geometry_controls": 16,
+            "rejected": passed, "negative_count": len(passed)}
 
 
 def audit(root):
@@ -292,7 +309,9 @@ def audit(root):
         scenarios.append({"total_query_budget": str(t), "log2_total_query_budget": log_queries,
                           "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
                           "bound": exact(cms_database(proximity(q, e, levels), t, 256)),
-                          "hash_term": exact(hash_term), "minimum_S_for_this_intermediate_budget": need})
+                          "hash_term": exact(hash_term),
+                          "minimum_hash_bits_for_hash_term_alone": minimum_hash_bits(t),
+                          "minimum_S_for_this_intermediate_budget": need})
     dfm = []
     for n in [1, 2, 32]:
         factor, bound = dfm_cor13(proximity(q, e, levels), 1 << 32, n, 256)

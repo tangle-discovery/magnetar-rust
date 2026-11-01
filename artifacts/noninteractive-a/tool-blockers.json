@@ -1,0 +1,34 @@
+{
+  "scope": "access and environment receipts, not security result",
+  "attempts": [
+    {
+      "tool": "web.run",
+      "result": {
+        "blocked": false,
+        "error": "unknown-tool"
+      }
+    },
+    {
+      "tool": "web__run",
+      "result": {
+        "blocked": false,
+        "error": "unknown-tool"
+      }
+    },
+    {
+      "tool": "exec_command",
+      "result": {
+        "blocked": false,
+        "error": "unknown-tool"
+      }
+    }
+  ],
+  "native_resolution": "User-local rustup1.90.0 installed; cargo found at /opt/cache/cargo/bin; removed absent inherited RUSTC_WRAPPER=sccache; native checks then ran",
+  "paper_resolution": "DFM from arXiv; CMS published version from Springer; latest CDHZ full paper remains unavailable",
+  "download_receipts": [
+    "downloads.json",
+    "downloads2.json",
+    "downloads3.json",
+    "downloads4.json"
+  ]
+}

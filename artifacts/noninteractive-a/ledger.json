@@ -31,7 +31,7 @@
     "docs/sources/ligerito-2025-1187.txt": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
     "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
   },
-  "script_sha256": "fc75c30f7ccbc04ebdbc3d60fcbeaab678b5aa66e170e1a50f0b5bac9e8a3557",
+  "script_sha256": "aaabbb71771a43e5cfdca5972cffb8b90cc946c1a10c9157ac724a5453d1c845",
   "parameters": {
     "queries": 149,
     "rate": "1/8",
@@ -214,6 +214,7 @@
         "bits": 251.41503749927884,
         "at_least_120_bits": true
       },
+      "minimum_hash_bits_for_hash_term_alone": 125,
       "minimum_S_for_this_intermediate_budget": 152
     },
     {
@@ -232,6 +233,7 @@
         "bits": 203.41503749927884,
         "at_least_120_bits": true
       },
+      "minimum_hash_bits_for_hash_term_alone": 173,
       "minimum_S_for_this_intermediate_budget": 191
     },
     {
@@ -250,6 +252,7 @@
         "bits": 155.41503749927884,
         "at_least_120_bits": true
       },
+      "minimum_hash_bits_for_hash_term_alone": 221,
       "minimum_S_for_this_intermediate_budget": 229
     },
     {
@@ -268,6 +271,7 @@
         "bits": 131.41503749927884,
         "at_least_120_bits": true
       },
+      "minimum_hash_bits_for_hash_term_alone": 245,
       "minimum_S_for_this_intermediate_budget": 249
     },
     {
@@ -286,6 +290,7 @@
         "bits": 59.415037499278846,
         "at_least_120_bits": false
       },
+      "minimum_hash_bits_for_hash_term_alone": 317,
       "minimum_S_for_this_intermediate_budget": null
     }
   ],
@@ -343,7 +348,8 @@
     }
   ],
   "calibration": {
-    "positive_formula_controls": 4,
+    "positive_formula_controls": 6,
+    "tape_geometry_controls": 16,
     "rejected": [
       "too_few_queries",
       "degraded_rate",
@@ -351,6 +357,7 @@
       "nan_rate",
       "boolean_queries",
       "coordinated_source_manifest_downgrade",
+      "coordinated_rate_downgrade",
       "unsupported_claim120",
       "nan_declaration",
       "blank_declaration",
@@ -364,7 +371,7 @@
       "nan_query_count",
       "invalid_theorem_rounds"
     ],
-    "negative_count": 18
+    "negative_count": 19
   },
   "manifest_security_bits": 0,
   "whole_system_bits": "UNKNOWN",

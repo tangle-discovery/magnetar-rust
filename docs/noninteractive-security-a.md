@@ -1,5 +1,6 @@
 ---
 kind: evidence
+review_pdf_sources: [{"url":"https://arxiv.org/pdf/2003.05207","page":12,"sha256":"73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa"},{"url":"https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf","page":15,"sha256":"01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"},{"url":"https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf","page":25,"sha256":"01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"},{"url":"https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf","page":34,"sha256":"5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b"},{"url":"https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf","page":35,"sha256":"5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b"}]
 ---
 # Noninteractive security: theorem applicability at 07ebbc0
 
@@ -87,7 +88,7 @@ analysis is impossible. The scheduled sumcheck challenges themselves use F256.
 | First commitment and statement | `c3::bind_c3_statement` binds full VK, actual PCS geometry, input, output, requested cycles, header, and cmG before reductions | Reuse existing binding repairs; no claim that sensitivity tests prove extraction |
 | VS, continuity, register/RAM, router, Shout | F256 challenge/claim interfaces in `virtual.rs`, `state_continuity.rs`, `memwire256.rs`, `memwire_stages256.rs`, `shout_stage.rs` | Exact reduction errors and composed witness reconstruction still required |
 | Tape weighting | `memstages::fresh_point` calls the F128 `challenge_field`; direct claims embed those points into F256 | Embedding preserves only 128 bits of sampling entropy; coordinate with tape owner |
-| Ligerito scalar algebra | F256 challenges, folded tables split into two F128 components; RS arithmetic remains F128 | Prove soundness and extraction for that extension/split construction, not just the base PCS |
+| Ligerito scalar algebra | F256 challenges, folded tables split into two F128 components; RS arithmetic remains F128 | Prove soundness and extraction for that extension/split construction, including the base PCS and both adaptations |
 | Code basis | Witness commitments use the tensor basis; ROM/RAM0 use Lagrange | Both span degree-<2^μ polynomials on the same distinct tower domain; source tests compare against independent naive evaluation |
 | Query draw | Distinct sorted rows, U32/U64 rejection sampling and duplicate retries | Account for the actual random-message interface and every adversarial and verifier hash call; expected retries are not a worst-case cap |
 | Transcript | SHA-256 absorption chain; challenges hash state/domain/counter and leave state unchanged; counter uses wrapping u32 | Prove correspondence to the selected theorem's hash chain, rejection streams, framing, and counter range |
@@ -192,14 +193,19 @@ standard-model theorem about SHA-256.
 ## Verification and handoff
 
 The executable audit computes exact parameter and tape-weight terms and rejects
-18 degraded controls, including a coordinated S148 source/manifest change, NaN
+19 degraded controls, including a coordinated S148 source/manifest change, NaN
 and missing inputs, invented additive QROM theorem, missing premises, source
 drift, and a falsely lifted tape field. Its small known-answer arithmetic controls
 exercise the formulas independently of the target rows. The retained default
 receipt is an assessed **partial audit**, not a full soundness result.
 
-Native source checks and literature access outcomes are recorded alongside the
-ledger. No shared primitive repair is justified by the present theorem evidence.
+Native support checks pass on the bound protocol source: 6 tape checks, 13
+transcript checks, and 9 tensor-code checks. The tape suite includes honest
+round-trips and tamper/short-output rejection. Run `python3
+artifacts/noninteractive-a/check-native-a.py`; the [native receipt](../artifacts/noninteractive-a/native-receipt.json)
+binds commands, toolchain, and log hashes. These finite checks support the source
+audit and leave the theorem premises open. Literature access outcomes are in
+[literature.json](../artifacts/noninteractive-a/literature.json). No shared primitive repair is justified by the present theorem evidence.
 The immediate dependency for root is a concrete composed IOP knowledge theorem
 and source interface mapping, followed by explicit adversary/query limits. Keep
 the existing required gaps open while the three implementation teams finish
