@@ -16,7 +16,7 @@ Handoff and glossary accepted in Knowledge using fresh CAS reads of both pages, 
 | Checkpoint | Words | About itself | Negations | Listed jargon / unglossed | Slop | Debris | Numbers traced | Render | Reader stuck counts |
 |---|---:|---:|---:|---|---:|---:|---|---|---|
 | Inherited handoff, previously measured | 1261 | 0 | 3 | 0 / 0 | 0 | 1 | 24/24 | UNKNOWN | PENDING / PENDING / PENDING |
-| d early first-screen draft | 1039 | 0 | 5 | 1 / 0 | 1 | 1 | 31/31 | UNKNOWN | PENDING / PENDING / PENDING |
+| d early first-screen draft | 1040 | 0 | 5 | 1 / 0 | 1 | 1 | 31/31 | UNKNOWN | PENDING / PENDING / PENDING |
 
 [Prose output](../../artifacts/communicator-d/prose-handoff.json). Exact command: node /home/agent/skills/reader-quality/prose.mjs repo/handoff.md --standard /home/agent/inputs/reader-standard.json --glossary repo/glossary.md --json. The initial directory-wide command also ran; it scanned the entire repo, so its total is not the reader-page measure. Retained raw output: prose-initial.json. The page-level invocation above corrects the scope without changing the standard. Slop match is the explicitly required “end-to-end” sentence; debris is the paper's actual M4 Max hardware label. Retain both for accuracy. Five negations preserve necessary limits; no contrasts reported. Largest meaningful next hill is the readers' quoted obstacles.
 
@@ -46,3 +46,5 @@ First-screen reader prompt is unchanged by the subsequent technical wording corr
 Additional question for measurement owners / review/plan.md: where is the current per-workload matrix of rate/proof bytes/key bytes/verify time/RSS at the strict check length and largest genuinely executed trace? The handoff links the retained small matched key/proof measurement and older stage profile; missing current rows remain UNKNOWN.
 
 Concrete completion blockers: handoff readers 1/2/3 replies pending; expert readers 1/2/3 replies pending; render audit unavailable; current native release/source-bound measurement and theorem receipts await their owners. No COLD READER PASSED line exists.
+
+Runtime reports completed settlements queued for the expert and handoff readers; ending this manager turn is required to drain the actual replies. Counts remain UNKNOWN until that wake. This checkpoint is not the completed reader round. Latest pushed step ac57254; no pass asserted.
