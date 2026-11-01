@@ -38,17 +38,17 @@
       {
         "kind": "inline",
         "name": "be-ambitious",
-        "path": "/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md"
+        "path": ".codex/skills/be-ambitious/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "research-director",
-        "path": "/home/agent/workspace/.codex/skills/research-director/SKILL.md"
+        "path": ".codex/skills/research-director/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "profile-authoring",
-        "path": "/home/agent/workspace/.codex/skills/profile-authoring/SKILL.md"
+        "path": ".codex/skills/profile-authoring/SKILL.md"
       }
     ],
     "files": [
@@ -57,7 +57,7 @@
         "resource": {
           "kind": "inline",
           "name": "canonical-codex-profile",
-          "path": "/home/agent/workspace/repo/artifacts/prover-rate/pcs/repair-mounts/inputs/profile-examples/codex.json"
+          "path": "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/profile-examples/codex.json"
         }
       },
       {
@@ -65,7 +65,7 @@
         "resource": {
           "kind": "inline",
           "name": "commission",
-          "path": "/home/agent/workspace/repo/artifacts/prover-rate/pcs/repair-mounts/inputs/commission.md"
+          "path": "repo/artifacts/prover-rate/pcs/repair-mounts/inputs/commission.md"
         }
       },
       {
@@ -73,7 +73,7 @@
         "resource": {
           "kind": "inline",
           "name": "recovery-a.md",
-          "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/recovery-a.md"
+          "path": "repo/artifacts/verify-growth/recovery-b/inherited/recovery-a.md"
         }
       },
       {
@@ -81,7 +81,7 @@
         "resource": {
           "kind": "inline",
           "name": "keccak.md",
-          "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/keccak.md"
+          "path": "repo/artifacts/verify-growth/recovery-b/inherited/keccak.md"
         }
       },
       {
@@ -89,7 +89,7 @@
         "resource": {
           "kind": "inline",
           "name": "growth.md",
-          "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/growth.md"
+          "path": "repo/artifacts/verify-growth/recovery-b/inherited/growth.md"
         }
       },
       {
@@ -97,7 +97,7 @@
         "resource": {
           "kind": "inline",
           "name": "merkle-ledger.json",
-          "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json"
+          "path": "repo/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json"
         }
       }
     ]

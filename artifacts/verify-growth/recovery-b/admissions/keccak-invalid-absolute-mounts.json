@@ -1,0 +1,149 @@
+{
+  "arguments": {
+    "profile": {
+      "name": "verify-growth-recovery-b-keccak",
+      "description": "Find and check the next real algorithmic reduction below the5081instruction candidate while retaining full24round200B semantics.",
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "prompt": {
+        "instructions": [
+          "You are the RV64I Keccak algorithm researcher: Find and check the next real algorithmic reduction below the5081instruction candidate while retaining full24round200B semantics.",
+          "Do the work your spawn task names.",
+          "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+          "Read and apply mounted research-director, be-ambitious and profile-authoring; carry exact skills and mounted Codex subscription gpt-6.1-sol/xhigh profile to every depth. You own one independent Runtime worker sandbox. Root alone monitors Runtime; consume your own tool outputs and end turns for re-entry. Persist useful source, commands, sampler partials and real failures in git DURING native jobs. Every deliverable goes to Knowledge under pages/magnetar-rust-sandbox/ as full fenced file pages and to your configured disco ref via git -C repo push; never public heads or tags. Preserve all fixed checks and report UNKNOWN when unmeasured. Shared fields/hash/transcript/PCS canonical; root owns c3.rs integration. All required security claims remain open; manifest0 and diagnostic S149/rho1/8 stay frozen. Correctness repairs and exact-source diagnostic measurements are authorized; no prover microtuning before regime/parameter/gap gates. Operator controls deadline;40min check-in is not run-stop. Fresh source/state recovery only; no claim of native session resumption. Read inherited reports before experiments; do not repeat old unowned child successorOf or foreign sandbox403 requests."
+        ]
+      },
+      "tools": {
+        "web_search": true,
+        "agent_runtime_coordination_knowledge_read": true,
+        "agent_runtime_coordination_knowledge_search": true,
+        "agent_runtime_coordination_knowledge_resolve": true,
+        "agent_runtime_coordination_knowledge_record": true,
+        "agent_runtime_coordination_submit_result": true,
+        "agent_runtime_coordination_report_blocked": true,
+        "agent_runtime_coordination_spawn_worker": true,
+        "agent_runtime_coordination_observe_agent": true,
+        "agent_runtime_coordination_steer_agent": true,
+        "agent_runtime_coordination_read_journal": true,
+        "agent_runtime_coordination_run_graph": true
+      },
+      "resources": {
+        "failOnError": true,
+        "skills": [
+          {
+            "kind": "inline",
+            "name": "be-ambitious",
+            "path": "/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "research-director",
+            "path": "/home/agent/workspace/.codex/skills/research-director/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "profile-authoring",
+            "path": "/home/agent/workspace/.codex/skills/profile-authoring/SKILL.md"
+          }
+        ],
+        "files": [
+          {
+            "path": "inputs/profile-examples/codex.json",
+            "resource": {
+              "kind": "inline",
+              "name": "canonical-codex-profile",
+              "path": "/home/agent/workspace/repo/artifacts/prover-rate/pcs/repair-mounts/inputs/profile-examples/codex.json"
+            }
+          },
+          {
+            "path": "inputs/commission.md",
+            "resource": {
+              "kind": "inline",
+              "name": "commission",
+              "path": "/home/agent/workspace/repo/artifacts/prover-rate/pcs/repair-mounts/inputs/commission.md"
+            }
+          },
+          {
+            "path": "inputs/recovery-b/recovery-a.md",
+            "resource": {
+              "kind": "inline",
+              "name": "recovery-a.md",
+              "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/recovery-a.md"
+            }
+          },
+          {
+            "path": "inputs/recovery-b/keccak.md",
+            "resource": {
+              "kind": "inline",
+              "name": "keccak.md",
+              "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/keccak.md"
+            }
+          },
+          {
+            "path": "inputs/recovery-b/growth.md",
+            "resource": {
+              "kind": "inline",
+              "name": "growth.md",
+              "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/growth.md"
+            }
+          },
+          {
+            "path": "inputs/recovery-b/merkle-ledger.json",
+            "resource": {
+              "kind": "inline",
+              "name": "merkle-ledger.json",
+              "path": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "example": true
+      },
+      "seats": [
+        {
+          "harness": "codex",
+          "provider": "openai",
+          "model": "gpt-6.1-sol",
+          "selector": {
+            "kind": "all-eligible"
+          }
+        }
+      ]
+    },
+    "task": "Start fresh at exact root78ae09dd3286bb623dd6389ac119350f58335773. Fetch authorized git refs with git -C repo fetch origin '+refs/disco/magnetar-rust-sandbox-20261101a/*:refs/disco/magnetar-rust-sandbox-20261101a/*'. Knowledge currently has120s mutation-lock waits; use the committed exact source now, drain publication replies before retrying, and publish every deliverable once. Read inputs/commission.md and inputs/recovery-b/recovery-a.md plus the route report before changing source. You have500000tokens/100iterations requested,40min checkpoint; preserve partials on every working step. Immediately record native sandbox/session, branch, first real command, mount hashes and actual capabilities. Model cost UNKNOWN unless measured. Check in first native algorithm/reference/growth result, not setup prose. Work page pages/magnetar-rust-sandbox/work/verify-growth/recovery-b-keccak.md; distinct evidence pages pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/. Literal status example: 'Keccak budget pass=False; counted instructions=5081; true-trace growth=UNKNOWN'. Own work stays in repo/work/verify-growth/recovery-b-keccak.md and repo/artifacts/verify-growth/recovery-b/keccak/. If any tool fails, preserve exact tool/args/error, report_blocked then execute next authorized independent repair. Commit/push every working step only configured disco ref. No public head, tag, release or candidate submission from this worker. Root integrates checked code. Require full offline locked release, relevant native correctness/rejection tests, FIPS and selfcheck before proposing integration. End turn to return control/checkpoint, consume tool outputs on re-entry; continue until check passes, then climb paper speed/size bar while keeping check. All required security/virtual/tape/PCS/ISA claims remain open.\n\nRead inputs/recovery-b/keccak.md and exact fc40b042adda6422714b62203b9837d33a95c95f/1302ef9 on sandbox-1eb949bf80b9 disco ref; lead imported in d8297f1/sandbox-2289ee8084c2. Root has already independently checked7038original/5535intermediate/5081candidate on8fresh/boundaryseeds using same native helper; full200B mandatoryreference agrees. Candidate8QEMU and161source/CLI/proof/rejection checks,FIPS34,selfcheck14/workloadtests passed; strict4096rejects/no proof. Do not duplicate complement-only5150, mapped5104, sharedbase5081. Claim next independent theta/rotation representation fusion, per-round complement masks or another high-leverage algorithm; run decisive implementation immediately. Preserve all24rounds/full200Boutput/runtime32Bseed/plainRV64I/Harvard/allsteps, no host/precomputedanswer/ceilingbypass. Deliver exact generator/source/normalized ELF, source-matched native count and N/N-1/4096controls on fresh/boundaryseeds, officialrv64iQEMU full-output reference/FIPS, proof acceptance at diagnostic sufficient budget plus wronginput/output/key/proof/request rejects. Goal<=4096actualretired; no optimality/impossibility claim from implementation cost. Base source may include exact candidate guest; keep shared crypto unchanged. Check commands from inherited Keccak report are available in git: python3 artifacts/verify-growth/recovery-a/keccak/measure.py NEWSTAGE incumbent based-mapped-complement; python3 artifacts/verify-growth/recovery-a/keccak/reference-check.py NEWQEMUSTAGE; python3 scripts/reference-fips.py --out YOURPATH/fips.json; env -u RUSTC_WRAPPER cargo test --release --offline --locked -p mvm --test workloads -p normalize --test interp_workloads. Adapt only route names to your own measured arm and retain commands.\n",
+    "key": "verify-recovery-b-keccak-78ae-fresh",
+    "continuity": "fresh",
+    "budget": {
+      "maxTokens": 500000,
+      "maxIterations": 100,
+      "deadlineMs": 2400000
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":\"invalid-profile\",\"reason\":\"resources.skills[0]: path must be relative to the manager's workspace, not absolute (/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md)\",\"issues\":[{\"path\":\"resources.skills[0]\",\"message\":\"path must be relative to the manager's workspace, not absolute (/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md)\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "error": "invalid-profile",
+      "reason": "resources.skills[0]: path must be relative to the manager's workspace, not absolute (/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md)",
+      "issues": [
+        {
+          "path": "resources.skills[0]",
+          "message": "path must be relative to the manager's workspace, not absolute (/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md)"
+        }
+      ]
+    },
+    "isError": false
+  }
+}
