@@ -22,9 +22,21 @@ def h256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def reference_seeds():
+    seeds = [bytes(32), bytes([255]) * 32, bytes(range(32)), bytes(reversed(range(32)))]
+    seeds += [i.to_bytes(8, 'little') * 4 for i in [1, 2, 2**63, 2**64 - 1]]
+    seeds += [hashlib.sha256(b'magnetar-reference-evm-j:' + i.to_bytes(4, 'little')).digest()
+              for i in range(64)]
+    return seeds
+
+
 def validate(rows):
-    if not rows:
-        raise ValueError('no executed reference cases')
+    expected = [seed.hex() for seed in reference_seeds()]
+    # Some named boundary patterns intentionally coincide. Check their exact
+    # multiplicities, rather than silently replacing the matrix with a set.
+    from collections import Counter
+    if len(rows) != len(expected) or Counter(row['seed_hex'] for row in rows) != Counter(expected):
+        raise ValueError('missing, duplicated or substituted reference cases')
     for row in rows:
         if row['reference_exit'] != 0 or row['guest_exit'] != 0:
             raise ValueError('reference or guest process failed')
@@ -51,10 +63,7 @@ def main():
     runner = root / 'target/release/rvrun'
     guest = root / 'guests/evm-erc20-transfer.elf'
     version = subprocess.check_output([str(evm), '--version'], text=True).strip()
-    seeds = [bytes(32), bytes([255]) * 32, bytes(range(32)), bytes(reversed(range(32)))]
-    seeds += [i.to_bytes(8, 'little') * 4 for i in [1, 2, 2**63, 2**64 - 1]]
-    seeds += [hashlib.sha256(b'magnetar-reference-evm-j:' + i.to_bytes(4, 'little')).digest()
-              for i in range(64)]
+    seeds = reference_seeds()
     rows = []
     for i, seed in enumerate(seeds):
         from_value = int.from_bytes(seed, 'little')
@@ -96,7 +105,8 @@ def main():
                      'guest_output': got.stdout.strip()})
     validate(rows)
     canaries = []
-    for name in ['changed-output', 'missing-output', 'failed-reference', 'empty-report', 'bad-seed']:
+    for name in ['changed-output', 'missing-output', 'failed-reference', 'empty-report', 'bad-seed',
+                 'missing-case', 'duplicate-case']:
         degraded = json.loads(json.dumps(rows))
         if name == 'changed-output':
             degraded[0]['guest_output'] = 'ff' + degraded[0]['guest_output'][2:]
@@ -106,6 +116,10 @@ def main():
             degraded[0]['reference_exit'] = 1
         elif name == 'empty-report':
             degraded = []
+        elif name == 'missing-case':
+            degraded.pop()
+        elif name == 'duplicate-case':
+            degraded[-1] = degraded[0]
         else:
             degraded[0]['seed_hex'] = 'NaN'
         try:
