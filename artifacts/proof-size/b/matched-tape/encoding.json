@@ -64,8 +64,8 @@
   },
   {
     "file": "before/changed.bin",
-    "encoded_file": "before/changed.bin.gz.base64",
-    "encoding": "gzip+base64",
+    "encoded_file": "before/changed.bin.delta.json",
+    "encoding": "xor-delta",
     "bytes": 473348,
     "sha256": "ed30d2af7e8624e7edca217b86d77b21acaae098f12bd75de7d3588ce40006b9"
   }

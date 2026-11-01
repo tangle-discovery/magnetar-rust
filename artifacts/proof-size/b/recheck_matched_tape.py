@@ -72,7 +72,18 @@ def main():
         index=json.loads(unfence(a.store/PREFIX/'matched-tape/encoding.json.md'))
         for row in index:
             encoded=unfence(a.store/PREFIX/'matched-tape'/(row['encoded_file']+'.md'))
-            raw=gzip.decompress(base64.b64decode(encoded))
+            if row['encoding']=='gzip+base64':
+                raw=gzip.decompress(base64.b64decode(encoded))
+            elif row['encoding']=='xor-delta':
+                delta=json.loads(encoded)
+                raw=bytearray((data/delta['base']).read_bytes())
+                assert hashlib.sha256(raw).hexdigest()==delta['base_sha256']
+                for offset,mask in delta['xor']:
+                    assert type(offset) is int and 0<=offset<len(raw) and 0<=mask<=255
+                    raw[offset]^=mask
+                raw=bytes(raw)
+            else:
+                raise ValueError('unsupported lossless encoding')
             assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
             dest=data/row['file']; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(raw)
         check(data,decoder)

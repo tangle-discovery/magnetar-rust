@@ -411,5 +411,10 @@
     "memory_max": "17179869184"
   },
   "after_hardware_receipt": "artifacts/proof-size/b/tape/receipt.json at e87e637",
-  "scope": "Serialization cost on matched small statement only. Reused decoder plus explicit source-selected D4 width; no performance or security gain."
+  "scope": "Serialization cost on matched small statement only. Reused decoder plus explicit source-selected D4 width; no performance or security gain.",
+  "publication_route": {
+    "first_relay_error": "code-mode host exited with status exit status: 0; no publication receipt",
+    "page_read_after_failure": "missing",
+    "repair": "bounded source reads and lossless one-byte delta for changed proof; complete raw control reconstructs and hash-checks"
+  }
 }

@@ -1,0 +1,11 @@
+{
+  "base": "before/proof.bin",
+  "base_sha256": "1bac00d3f047e4ccbcda8078ea5bffb28583cb62d83a5b0dbfe9f6fc1d2df9ba",
+  "xor": [
+    [
+      473347,
+      1
+    ]
+  ],
+  "result_sha256": "ed30d2af7e8624e7edca217b86d77b21acaae098f12bd75de7d3588ce40006b9"
+}
