@@ -1,0 +1,27 @@
+{
+  "baseline_source": "e27d918fae675e5794d26de878e31abd314c167a",
+  "c3_prover_opening_calls": {
+    "open_prepared_pcs": 1,
+    "open_bit_table_claims": 2
+  },
+  "total_terminal_calls": 3,
+  "vk_bytes": 155,
+  "S": 149,
+  "rho": 0.125,
+  "conditional_bits_per_partial_level": 123.68117478509545,
+  "ten_level_union_bits": 120.35924669020808,
+  "established_full_system_bits": 0,
+  "dispute": "c309bb08b9af UNRESOLVED",
+  "source_sha256": {
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/preprocess.rs": "840761e6889a1227bae0cc79f3fc79048435ce57468edef23a5465826934be61",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "docs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "docs/sources/ligerito-2025-1187.txt": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
+    "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
+  }
+}
