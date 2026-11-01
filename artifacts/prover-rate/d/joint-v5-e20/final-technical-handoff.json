@@ -1,0 +1,48 @@
+{
+  "status": "CHECKED_NATIVE_JOINT_V5_E20_COMPLETE_AND_PACKED_VS_COUNTS_COMPLETE",
+  "native": {
+    "status": "JOINT_V5_EXACT_E20_HONEST_DIAGNOSTIC_COMPLETE",
+    "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+    "crates_tree": "36f3fe2b8932ceaf181920702fc5c860c89d2282",
+    "prover_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+    "root_prover_same_bytes": false,
+    "wall_s": 473.06978218600125,
+    "cpu_s": 2027.4225270000002,
+    "kernel_peak_RSS_KiB": 6842068,
+    "proof_bytes": 1189212,
+    "proof_sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+    "VK_bytes": 155,
+    "trace": {
+      "records": 1048576,
+      "log_t": 20,
+      "active_micro_rows": 732652,
+      "first_halt_index": 732652,
+      "halted_rows": 315924,
+      "retired_rv64i": 732652,
+      "active_fraction": 0.6987113952636719,
+      "a_rom": 6,
+      "step_record_bytes": 144,
+      "output": "7f511615282440b6"
+    },
+    "protocol": "totalpcs-v5",
+    "selfcheck": "14PASS/0FAIL/0SKIP",
+    "native_controls": "honest; proof/request/output/sourceG/sourceROM/sourceRAM0/shared-terminal reject",
+    "scope": "single diagnostic; sampled stage CPU/RSS/arrival caveats;0 established bits target120; no hardware-normalized speedup"
+  },
+  "source_code_and_native_commit": "2be6b99a",
+  "stages": "e20/stages.json",
+  "conditional_paper_budgets": "core-costs.json",
+  "field_own_e928_adapter": "../field-accounting/e928-core-costs-with-counts.json",
+  "packed_comparison": "../packed-vs-counts/comparison.json",
+  "replay": [
+    "python3",
+    "source/joint_e20_verify.py",
+    "--artifacts",
+    "."
+  ],
+  "cold_replay": "pages-cold-replay-v2.json",
+  "verification": "honest plus nine statement/source/terminal rejection controls; stage/lifetime and byte accounting conserve",
+  "publication": "early checkpoint written; final result/source/packed counts queued as knowledge_record#6; bounded transfer helper queued#7; read#5 pending before replacing original active page; archive part0HTTP502 with exact truncated body preserved; bounded full proposals saved but no blind retries",
+  "active_native_jobs": [],
+  "resume_rule": "Never call joint_e20.py run again; genuineE20 completed. Recheck saved proof only. No need to repeat counters or clean timing."
+}
