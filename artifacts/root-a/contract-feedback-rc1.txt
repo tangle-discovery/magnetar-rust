@@ -1,0 +1,4 @@
+Checked2026-11-01T02:38:50.302Z, commit2489351239714839fc836e9508fff048d7ce1e3e.
+NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1
+Required claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.
+Bar metrics not measured.
