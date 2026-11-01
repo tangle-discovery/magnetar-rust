@@ -1,0 +1,9 @@
+# Keccak guest: 4,712-instruction root integration
+
+The faithful all24-round Keccak-f[1600] guest fromc38a91d9 retires4,712 RV64I instructions, improving on4,759. All200 output bytes remain public. Root rebuilt the Rust global assembly with the same Rust1.90.0 target/options and normalizer used for the preceding guest; the normalized ELF is byte identical to both delivered copies. SHA256:1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849. It has30ECALLs, no branches/jumps, zero ELF flags and no initialized data.
+
+Root native execution agrees with18 retained worker QEMU/model cases and measures4,712 retired instructions in each. That receipt namesQEMU10.2.4; root did not rerun QEMU locally. The separate34-case hash battery passes (one Keccak zero-state vector and33SHA/Merkle cases). These finite checks are not a universal ISA or proof-system certificate. Static straight-line count and the worker’s algebraic prefix equivalence evidence retain their distinct scopes.
+
+The new guest remains616 instructions over the unchanged4,096 ceiling. The target is not relaxed and no universal lower-bound or impossibility result is claimed. Native proof/binding controls on the integrated release are recorded separately after building. Rerun `python3 benches/guest_proof_gate.py --program guests/keccak-f1600.elf --out bench-results/keccak4712-fresh`.
+
+The independent soundness review also supplies the narrow transcript counter fix36364dca: checked increment rejects exhaustion before an oracle challenge input can repeat. All unexhausted streams are unchanged. Its boundary test covers all four challenge APIs; the mhash package tests pass. This guard does not bound an adversary’s hash-query resources or establish a global security theorem. Established security remains0,target120.

@@ -1,0 +1,10 @@
+{
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "instructions": 4712,
+  "ecalls": 30,
+  "branches_or_jumps": 0,
+  "source_rebuild_byte_identical": true,
+  "strict4096fit": false,
+  "remaining_instructions": 616
+}

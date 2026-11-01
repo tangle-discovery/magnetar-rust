@@ -1,0 +1,119 @@
+{
+  "source": "36364dcaf7e5cf86c16ee3a1a12f767863bc2fab",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "ed5ec913e998927558804670db017dc96d009011fca0ea9f4af81ca0ad6a0a4f"
+    },
+    {
+      "label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "retired": 4712,
+      "output_sha256": "964ddf46ccca6473e97fff7a5dab9270f1f06e29a134d56f58dad5b0d8b04231"
+    },
+    {
+      "label": "alt",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "retired": 4712,
+      "output_sha256": "82503387634f6eb6ca5e632e9b76c2f2ee294814fd36571e24aa8714affa45a8"
+    },
+    {
+      "label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "retired": 4712,
+      "output_sha256": "fb44c21d367c12b1fe04dc756e035336ea0cfb4f2fdb99fff434e97819e28600"
+    },
+    {
+      "label": "w0-bit0",
+      "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "16a14a24afeeae61174eba0e3b082c6516c87b4f51eeb4166f18b0fc561579b0"
+    },
+    {
+      "label": "w0-bit63",
+      "seed_hex": "0000000000000080000000000000000000000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "13f2102bbaf4bb09fba233e251ec5030b603bdcd6a4f04cfebd55381e65d5ac6"
+    },
+    {
+      "label": "w1-bit0",
+      "seed_hex": "0000000000000000010000000000000000000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "6d4e3d28fd6da37bdd8b4cfa79031c99ea33d6bf60f3dc0e568c2d01ca7b422d"
+    },
+    {
+      "label": "w1-bit63",
+      "seed_hex": "0000000000000000000000000000008000000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "f128b22ebb152d1ef8abe37de52ab81cdef8e993213d64dbfd3a3dbeea7900f2"
+    },
+    {
+      "label": "w2-bit0",
+      "seed_hex": "0000000000000000000000000000000001000000000000000000000000000000",
+      "retired": 4712,
+      "output_sha256": "94fbf072ca32b28b9d614470d63eb3cdf79f4073a33d75ab39ebb2b5b5b273ff"
+    },
+    {
+      "label": "w2-bit63",
+      "seed_hex": "0000000000000000000000000000000000000000000000800000000000000000",
+      "retired": 4712,
+      "output_sha256": "8b39b20a49ef4b9d6c695bee34501100a785cae7b7d9e5f0b34c4671950b577c"
+    },
+    {
+      "label": "w3-bit0",
+      "seed_hex": "0000000000000000000000000000000000000000000000000100000000000000",
+      "retired": 4712,
+      "output_sha256": "d5e908d4b2cf53ea3803b306f00ad962481aa9fcea1f4cdfaebb1b6828f582ae"
+    },
+    {
+      "label": "w3-bit63",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000080",
+      "retired": 4712,
+      "output_sha256": "1c6ebd0311de49eacacf353ed906b70362390b08f92431c9fe33813168df94eb"
+    },
+    {
+      "label": "fresh-0",
+      "seed_hex": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+      "retired": 4712,
+      "output_sha256": "0f769ae3aa90247536aaced215fe3f8a7cb56508af6356b401b3358609f4cc07"
+    },
+    {
+      "label": "fresh-1",
+      "seed_hex": "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+      "retired": 4712,
+      "output_sha256": "47121b4843ce67992f66602df921282c73f1780e2bef67a1848fea0080c70656"
+    },
+    {
+      "label": "fresh-2",
+      "seed_hex": "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+      "retired": 4712,
+      "output_sha256": "5b94ee0e8d2d4698b52891529234819d36431fe5f487a92099757df4a8c26699"
+    },
+    {
+      "label": "fresh-3",
+      "seed_hex": "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+      "retired": 4712,
+      "output_sha256": "0c119cd72715ee4a8eb70c92982ddf632733b69cbf054586822d423f2a407c5b"
+    },
+    {
+      "label": "fresh-4",
+      "seed_hex": "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+      "retired": 4712,
+      "output_sha256": "df6f7b2f10e2055c3647396ff0485242d016d4b7dee39786793a2406e0bea583"
+    },
+    {
+      "label": "fresh-5",
+      "seed_hex": "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+      "retired": 4712,
+      "output_sha256": "14fb703a7ae0e6afc03ee30d5bfd22861a2636c8a7035ae6a2f888f50a1563b3"
+    }
+  ],
+  "reference_commit": "c38a91d9",
+  "reference_receipt_sha256": "263a94e93e1a592a1b5a544a2380b0d4cfd4323bf3af10db6c4f86bb23e7f273",
+  "reference_engine": "QEMU emulator version 10.2.4",
+  "scope": "Root native execution agrees with18 worker-retained QEMU/model outputs. QEMU was not independently rerun on root. Native proof/budget controls are separate."
+}
