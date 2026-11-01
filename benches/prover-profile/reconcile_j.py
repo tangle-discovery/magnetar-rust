@@ -16,6 +16,10 @@ import sys
 SOURCE = "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed"
 STAGES = ("guest_exec build_vs prepare_pcs prove_vs twist_regs twist_ram tape "
           "scan state shift store shout assemble pcs rom_open ram0_open serialize").split()
+PROTOCOL_STAGES = {
+    'terminal-v4': STAGES,
+    'totalpcs-v5': STAGES[:13] + ['pcs_total', 'serialize'],
+}
 MARK = re.compile(r"^\[c3-timing\]\s+(\S+)\s+")
 
 
@@ -31,7 +35,11 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
-def reconcile(meta, final, events, samples, trace, expected_source=SOURCE, expected_log_t=20):
+def reconcile(meta, final, events, samples, trace, expected_source=SOURCE, expected_log_t=20,
+              protocol='terminal-v4'):
+    if protocol not in PROTOCOL_STAGES:
+        raise ValueError('unsupported protocol stage sequence')
+    stages = PROTOCOL_STAGES[protocol]
     if meta["source"] != expected_source:
         raise ValueError("source differs from requested baseline")
     for item in [meta["binary"], meta["runner"], *meta["inputs"]]:
@@ -62,10 +70,10 @@ def reconcile(meta, final, events, samples, trace, expected_source=SOURCE, expec
             raise ValueError("event clock outside lifetime or out of order")
         previous = wall
         match = MARK.match(event["line"])
-        if match and match[1] in STAGES:
+        if match and match[1] in stages:
             snapshot = event["snapshot"]
             boundaries.append((match[1], wall, number(snapshot["cpu_s"])))
-    if [x[0] for x in boundaries] != STAGES:
+    if [x[0] for x in boundaries] != stages:
         raise ValueError("missing, repeated, or out-of-order top-level stage")
     all_samples = samples + [x["snapshot"] for x in events if x.get("snapshot")]
     for sample in all_samples:
@@ -91,6 +99,7 @@ def reconcile(meta, final, events, samples, trace, expected_source=SOURCE, expec
     return {"status": "ACCOUNTING_COMPLETE", "schema": "profile-arrival-accounting-v2",
             "scope": "unsafe-baseline diagnostics only",
             "full_system_security": "UNESTABLISHED", "source": meta["source"],
+            "protocol": protocol,
             "binary_sha256": meta["binary"]["sha256"], "trace": trace,
             "wall_s_lifetime": elapsed, "cpu_s_wait4": cpu,
             "rss_kib_lifetime_peak_wait4": lifetime_peak,
@@ -109,6 +118,7 @@ def main():
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--trace", required=True, type=Path)
     parser.add_argument("--source", default=SOURCE)
+    parser.add_argument("--protocol", choices=PROTOCOL_STAGES, default='terminal-v4')
     parser.add_argument("--log-t", type=int, choices=[16, 20], default=20,
                         help="explicit diagnostic bucket; paper-scale default remains20")
     args = parser.parse_args()
@@ -117,7 +127,7 @@ def main():
                            read_json(args.receipt / "final.json"),
                            [json.loads(x) for x in (args.receipt / "events.jsonl").read_text().splitlines()],
                            [json.loads(x) for x in (args.receipt / "samples.jsonl").read_text().splitlines()],
-                           read_json(args.trace), args.source, args.log_t)
+                           read_json(args.trace), args.source, args.log_t, args.protocol)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"status": "UNKNOWN", "reason": str(error)}))
         return 2
