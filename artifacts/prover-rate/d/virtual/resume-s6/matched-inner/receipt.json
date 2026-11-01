@@ -1,0 +1,331 @@
+{
+  "native_hostname": "8e3693a10edb",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "threads": 8,
+  "program": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+  "program_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+  "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+  "binary_sha256": {
+    "baseline": "b9bf8ab1854cb61c2e2fb72643c475b7f5963b992bcce6f8021de9b3dd9c4f1d",
+    "candidate": "81efea9203887869333322ff3b03211bb2dccda492e1287d8e1e0282e4226c70"
+  },
+  "source_sha256": {
+    "crates/mspartan/src/consumer.rs": "d859743e5baaa7e5ed7cebc4179d7bbcb933688558d18195d5630a14aa2a682f",
+    "crates/mspartan/src/inner_columns.rs": "53bdb2ec1bd550c9eb187d2d21181b78be9d9a4161f5b6a7830587eb9854c6b6",
+    "crates/mspartan/src/lib.rs": "877ce530420f5698851270f846bab9fbdc3f247fdb4087fc162d893d6c6cf525",
+    "crates/mspartan/src/packed_linear.rs": "883c2f8ea1600bac65d837d7f35c270421ab874cf16837f2cf78f09733561c1f",
+    "crates/mspartan/src/projection_consumer.rs": "ac804a923fc2ba02f9f761cbca5610efd9085f2cbc876495e71468967be8d0dc",
+    "crates/mspartan/src/r1cs.rs": "1d581064248c3060e6f26d383b0a3c6b5e0ae8321666143d5d66656798d92f9c",
+    "crates/mspartan/src/simd.rs": "d99689974c29fb0865d1939244c435b8099451acc14db7026dd5ed731272a495",
+    "crates/mspartan/src/sparse_outer.rs": "3bef5908eccbe144f46cfa2ca269bf7116ac3fbb34862b9bd2c5864bbf8f4713",
+    "crates/mspartan/src/store_consumer.rs": "1c3f002aaae2701742fd28071ff4ca6f55447cebd538ccea0c3db82f9ce9a0c4",
+    "crates/mspartan/src/virtual.rs": "e9ab7129d7cb723344ef7a3eabd30637e1193a3dcdcf615f619c0a86fd5a5606",
+    "crates/mspartan/src/zbits.rs": "0a7f3ee613ddd88c39481b14d7953140e2e2ca07870b602b26d68be09319bf8b"
+  },
+  "source_parent": "e86d150105f2cbd3eb058d992ec1a09c84e35794",
+  "source_diff_sha256": "06164b86163cc6d811fc417af8c07c3ff4035baa2eafdcf239a2b33716166808",
+  "warmups": [
+    {
+      "name": "warm-baseline",
+      "kind": "baseline",
+      "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/warm-baseline",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-step3-frozen",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+        "65536",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/warm-baseline"
+      ],
+      "exit": 0,
+      "process_wall_seconds": 5.294361727021169,
+      "process_user_seconds": 16.880751,
+      "process_system_seconds": 0.10061099999999999,
+      "process_peak_rss_kib": 49792,
+      "data": {
+        "requested_cycles": 65536,
+        "retired": 46057,
+        "nonhalted_virtual_rows": 46057,
+        "padded_rows": 65536,
+        "log_t": 16,
+        "witness_columns": 4096,
+        "a_rom": 6,
+        "build_seconds": 1.909046847,
+        "prove_vs_seconds": 3.359297147,
+        "verify_vs_seconds": 0.00481785,
+        "vs_bytes": 10732,
+        "claim_count": 28,
+        "rejection_controls": 4,
+        "established_bits": 0,
+        "scope": "VS stage only; other protocols and PCS excluded"
+      },
+      "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+      "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+    },
+    {
+      "name": "warm-candidate",
+      "kind": "candidate",
+      "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/warm-candidate",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-inner",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+        "65536",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/warm-candidate"
+      ],
+      "exit": 0,
+      "process_wall_seconds": 4.521941738028545,
+      "process_user_seconds": 16.027006,
+      "process_system_seconds": 0.08936899999999999,
+      "process_peak_rss_kib": 49784,
+      "data": {
+        "requested_cycles": 65536,
+        "retired": 46057,
+        "nonhalted_virtual_rows": 46057,
+        "padded_rows": 65536,
+        "log_t": 16,
+        "witness_columns": 4096,
+        "a_rom": 6,
+        "build_seconds": 0.872658071,
+        "prove_vs_seconds": 3.611405434,
+        "verify_vs_seconds": 0.007418525,
+        "vs_bytes": 10732,
+        "claim_count": 28,
+        "rejection_controls": 4,
+        "established_bits": 0,
+        "scope": "VS stage only; other protocols and PCS excluded"
+      },
+      "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+      "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+    }
+  ],
+  "pairs": [
+    {
+      "baseline": {
+        "name": "0-baseline",
+        "kind": "baseline",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/0-baseline",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-step3-frozen",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/0-baseline"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 5.479945548984688,
+        "process_user_seconds": 16.8191,
+        "process_system_seconds": 0.093694,
+        "process_peak_rss_kib": 49660,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.7250568450000001,
+          "prove_vs_seconds": 3.712300842,
+          "verify_vs_seconds": 0.007649435,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      },
+      "candidate": {
+        "name": "0-candidate",
+        "kind": "candidate",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/0-candidate",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-inner",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/0-candidate"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 5.785810710978694,
+        "process_user_seconds": 16.667039,
+        "process_system_seconds": 0.08867499999999999,
+        "process_peak_rss_kib": 49788,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.4479125609999999,
+          "prove_vs_seconds": 4.285203475,
+          "verify_vs_seconds": 0.010295499,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      }
+    },
+    {
+      "candidate": {
+        "name": "1-candidate",
+        "kind": "candidate",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/1-candidate",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-inner",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/1-candidate"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 6.21932570298668,
+        "process_user_seconds": 16.793024,
+        "process_system_seconds": 0.078,
+        "process_peak_rss_kib": 49796,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.5720008079999999,
+          "prove_vs_seconds": 4.58562897,
+          "verify_vs_seconds": 0.021365176,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      },
+      "baseline": {
+        "name": "1-baseline",
+        "kind": "baseline",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/1-baseline",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-step3-frozen",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/1-baseline"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 6.77156990201911,
+        "process_user_seconds": 17.078254,
+        "process_system_seconds": 0.083741,
+        "process_peak_rss_kib": 49620,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.9300451330000001,
+          "prove_vs_seconds": 4.7754906980000005,
+          "verify_vs_seconds": 0.020393417,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      }
+    },
+    {
+      "baseline": {
+        "name": "2-baseline",
+        "kind": "baseline",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/2-baseline",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-step3-frozen",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/2-baseline"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 7.118885490985122,
+        "process_user_seconds": 17.031165,
+        "process_system_seconds": 0.093731,
+        "process_peak_rss_kib": 49776,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.833961554,
+          "prove_vs_seconds": 5.214658723,
+          "verify_vs_seconds": 0.01847085,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      },
+      "candidate": {
+        "name": "2-candidate",
+        "kind": "candidate",
+        "prefix": "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/2-candidate",
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/bench-inner",
+          "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/input.bin",
+          "65536",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/resume-s6/matched-inner/2-candidate"
+        ],
+        "exit": 0,
+        "process_wall_seconds": 6.5663895109901205,
+        "process_user_seconds": 16.729794,
+        "process_system_seconds": 0.092943,
+        "process_peak_rss_kib": 49508,
+        "data": {
+          "requested_cycles": 65536,
+          "retired": 46057,
+          "nonhalted_virtual_rows": 46057,
+          "padded_rows": 65536,
+          "log_t": 16,
+          "witness_columns": 4096,
+          "a_rom": 6,
+          "build_seconds": 1.618153591,
+          "prove_vs_seconds": 4.88671389,
+          "verify_vs_seconds": 0.016064138,
+          "vs_bytes": 10732,
+          "claim_count": 28,
+          "rejection_controls": 4,
+          "established_bits": 0,
+          "scope": "VS stage only; other protocols and PCS excluded"
+        },
+        "vs_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+        "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7"
+      }
+    }
+  ],
+  "baseline_median_vs_seconds": 4.7754906980000005,
+  "candidate_median_vs_seconds": 4.58562897,
+  "local_vs_ratio": 1.0414036393354347,
+  "geometry_canary_rejected": true,
+  "scope": "same-host uninstrumented native VS wall only; process CPU/RSS includes build and rejection checks; no full-prover/paper-rate/independent speedup claim; fullbits0"
+}

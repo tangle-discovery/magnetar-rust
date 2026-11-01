@@ -1,0 +1,263 @@
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:168:9
+    |
+168 |     let mut set = |g: &mut [K], i: usize| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:588:13
+    |
+588 |         let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:965:9
+    |
+965 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variants `Bytes`, `Packed`, and `Ohf` are never constructed
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:103:5
+    |
+102 | pub enum ExtraTab {
+    |          -------- variants in this enum
+103 |     Bytes(Vec<u8>),
+    |     ^^^^^
+...
+107 |     Packed(msumcheck::BitTab),
+    |     ^^^^^^
+...
+110 |     Ohf {
+    |     ^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `g_components` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:232:8
+    |
+232 | pub fn g_components(
+    |        ^^^^^^^^^^^^
+
+warning: function `pack_bits` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:309:4
+    |
+309 | fn pack_bits(bits: &[u8]) -> Vec<K> {
+    |    ^^^^^^^^^
+
+warning: function `prove_pcs` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:486:8
+    |
+486 | pub fn prove_pcs(
+    |        ^^^^^^^^^
+
+warning: function `check_derived_proof_union` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:793:8
+    |
+793 | pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_pcs` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:820:8
+    |
+820 | pub fn verify_pcs(
+    |        ^^^^^^^^^^
+
+warning: function `packed_witness` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1006:8
+     |
+1006 | pub fn packed_witness(w_bits: &[Vec<u8>], a_rom: u32, log_t: u32) -> Result<Vec<K>, String> {
+     |        ^^^^^^^^^^^^^^
+
+warning: struct `BitTableOpening` is never constructed
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1413:12
+     |
+1413 | pub struct BitTableOpening {
+     |            ^^^^^^^^^^^^^^^
+
+warning: function `open_bit_table_claims` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1419:8
+     |
+1419 | pub fn open_bit_table_claims(
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reduce_bit_table_claims` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1439:4
+     |
+1439 | fn reduce_bit_table_claims(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_bit_table_claims` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1512:8
+     |
+1512 | pub fn verify_bit_table_claims(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_bit_table_reduction` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1535:4
+     |
+1535 | fn verify_bit_table_reduction(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bit_table_opening_to_bytes` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1714:8
+     |
+1714 | pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bit_table_opening_from_bytes` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1732:8
+     |
+1732 | pub fn bit_table_opening_from_bytes(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pcs_wire_len` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1788:8
+     |
+1788 | pub fn pcs_wire_len(bytes: &[u8], n_rounds: usize, _rom_table_log: usize) -> Result<usize, String> {
+     |        ^^^^^^^^^^^^
+
+warning: constant `ROM` is never used
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:25:11
+   |
+25 | pub const ROM: u32 = 1;
+   |           ^^^
+
+warning: constant `RAM0` is never used
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:26:11
+   |
+26 | pub const RAM0: u32 = 2;
+   |           ^^^^
+
+warning: struct `BitTableReduction` is never constructed
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:33:12
+   |
+33 | pub struct BitTableReduction {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: struct `TotalPcsProof` is never constructed
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:37:12
+   |
+37 | pub struct TotalPcsProof {
+   |            ^^^^^^^^^^^^^
+
+warning: struct `ProgramTable` is never constructed
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:46:12
+   |
+46 | pub struct ProgramTable<'a> {
+   |            ^^^^^^^^^^^^
+
+warning: struct `ProgramClaims` is never constructed
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:52:12
+   |
+52 | pub struct ProgramClaims<'a> {
+   |            ^^^^^^^^^^^^^
+
+warning: function `open` is never used
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:58:8
+   |
+58 | pub fn open(
+   |        ^^^^
+
+warning: function `terminal_parameters` is never used
+  --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:87:8
+   |
+87 | pub fn terminal_parameters(
+   |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `check_query_budget` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:100:8
+    |
+100 | pub fn check_query_budget(
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `verify` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:128:8
+    |
+128 | pub fn verify(
+    |        ^^^^^^
+
+warning: function `reduce_witness` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:177:8
+    |
+177 | pub fn reduce_witness(
+    |        ^^^^^^^^^^^^^^
+
+warning: function `reduce_program_table` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:186:8
+    |
+186 | pub fn reduce_program_table(
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_program_table` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:202:8
+    |
+202 | pub fn verify_program_table(
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `SECTION_VERSION` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:221:7
+    |
+221 | const SECTION_VERSION: &[u8; 8] = b"MPC3T001";
+    |       ^^^^^^^^^^^^^^^
+
+warning: function `shapes` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:223:4
+    |
+223 | fn shapes(
+    |    ^^^^^^
+
+warning: function `write_reduction` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:259:4
+    |
+259 | fn write_reduction(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `read_reduction` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:281:4
+    |
+281 | fn read_reduction(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `to_bytes` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:314:8
+    |
+314 | pub fn to_bytes(
+    |        ^^^^^^^^
+
+warning: function `from_bytes` is never used
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:346:8
+    |
+346 | pub fn from_bytes(
+    |        ^^^^^^^^^^
+
+warning: variable `r_G` should have a snake case name
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:285:9
+    |
+285 |     let r_G = sr.fields256(log_bits).map_err(|e| e.to_string())?;
+    |         ^^^ help: convert the identifier to snake case: `r_g`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: variable `v_G` should have a snake case name
+   --> /home/agent/workspace/repo/crates/mprove/src/pcs/total.rs:286:9
+    |
+286 |     let v_G = sr.field256().map_err(|e| e.to_string())?;
+    |         ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: 39 warnings emitted
+
+C3_V4_EXACT_STORE_REPLAY_PASS log_t=9 payload_bytes=3968 leaves=7
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=pc payload_bytes=1472 leaves=1
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=ram_wa payload_bytes=1984 leaves=2
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=rdv payload_bytes=1984 leaves=2
+EXACT_RESIDUAL_COMPONENT_AND_POINT_CHANGES_REJECT count=5
+PARTIAL_UNCOMMITTED_PCS_PASS covered=Pc,RamWa,Rdv,RamWv,StateIn,StateOut erased_ones=17058 leaves=14 all_leaf_changes_reject=14
+FULL_VIRTUAL_COVERAGE=MissingConsumer(1); all other virtual commitments retained; established_bits=0

@@ -1,0 +1,1 @@
+{"requested_cycles":65536,"retired":46057,"nonhalted_virtual_rows":46057,"padded_rows":65536,"log_t":16,"witness_columns":4096,"a_rom":6,"build_seconds":1.909046847,"prove_vs_seconds":3.359297147,"verify_vs_seconds":0.00481785,"vs_bytes":10732,"claim_count":28,"rejection_controls":4,"established_bits":0,"scope":"VS stage only; other protocols and PCS excluded"}

@@ -3,3 +3,6 @@ Initial cargo check of the inner property failed because points inferred an unsi
 rustfmt --edition 2021 crates/mspartan/src/inner_columns.rs failed: rustfmt is not installed for Rust1.90 minimal. No formatting-only dependency was installed.
 First selfcheck used a relative target and inherited an unavailable sccache wrapper: PASS12/FAIL2. Absolute-target retry retained wrapper: PASS13/FAIL1. Next command uses env -u RUSTC_WRAPPER and absolute target; no check was relaxed.
 First state-page write used workspace cwd instead of repo cwd and failed FileNotFoundError; rerun with correct cwd succeeds.
+The first diagnostic PCS adapter compile failed with13 unresolved-total errors after the RC5 split; preserved step3-residuals-first.log. Fixed generator references the SAME production total.rs by path, with its SHA256, rather than copying or forking that primitive. Fresh residual and program-free checks pass.
+Later installed the Rust1.90 rustfmt component and formatted the new inner source before freezing/checkpointing it. Earlier note that no formatting component was installed applied only at that earlier attempt.
+git diff --no-index returns1 when it emits the intended new-file patch; that exit is expected, not a failed source check. skill-run-log is unavailable (exit127), saved skill-run-log.log.

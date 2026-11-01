@@ -1,0 +1,579 @@
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/final-review.md---
+---
+kind: check
+---
+# s6 checked source for root review
+
+Apply the recovered STEP3 and new sparse-row inner constructor for independent review. This is a checked source partial, with no paper or whole-prover gain credited. Physical continuation Sandbox is sandbox-0156dbefd241, native8e3693a10edb (eight CPU quota,16GiB). No worker, E20 proof/profile/count or CPU/register primitive was duplicated.
+
+STEP3 source remains2b79912c400c5a4d83748e50524da87cc0300420 at retained restricted ref sandbox-51acfdecd100/tip76bf1934. Its one-file patch is work/prover-rate-d/virtual/engine-s6/step3-only.patch, sha256529f912ea07e7b9d5a1ced1959694cce927fd10ebaa16f265fade9e8e8e45444; sparse_outer.rs sha2563bef5908eccbe144f46cfa2ca269bf7116ac3fbb34862b9bd2c5864bbf8f4713. Every original instance is audited; rows, nonconstant-factor Booleanity, invalid last-lane cases, later row rounds, terminals and inner matrices remain authenticated. Retained full835768B proof SHA256631d1a057a4fe999dc50542ca2e9230f9757b05d512db2f2ca9c8eb7637b6135 still matches exactly. Historical localVS3.781221ratio remains only its original measurement.
+
+New inner source commit84ce12f0eba22756d43dfd255f09579f21a8a392 is on refs/disco/magnetar-rust-sandbox-20261101d/sandbox-0156dbefd241. It distributes alpha into sparse row weights, sharing row kernels and constructing2relation column tables instead of6matrix tables plus a combined one. It visits every source coefficient, keeps both F256 halves, and leaves verifier equations/transcript/codec unchanged. The root-inner-only.patch applies cleanly to RC5b8dc4a93 and contains only3mspartan files. All six actual consumers and14authenticated leaves are preserved on the worker branch; no production C3/PCS primitive changed.
+
+Final checks:62mspartan properties; full workspace604passed/0failed/2existing ignored; offline build; selfcheck14/0; current-binding; native honest/4proof flips/2public changes/cross-key/2request changes; FIPS34/0; six-consumer replay with14changed residual values and5explicit label/point mutations rejected; program-free lower verification. Current-root native full proof1002400B SHA25637413ae7c1a86d24b22bf086c28fc8e68459f1096fdc82eca8bf9dafbd603aef,155B VK and251B public JSON all remain byte identical before/after inner repair.
+
+Every warm-up and3serial truee16 pairs match10732B VS proof SHA25605f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9 and20192B complete point/value claims SHA25693b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7. Full-F256 high halves are present; four modified high-half controls per run reject. Requested65536/retired46057/nonhalted46057/padded65536. New-host VS medians4.775490698->4.585628970s vary materially across3pairs; no speed gain credited. Own-box builds/tests/counts were finished first.
+
+Rerun from the checked worker checkout: python3 artifacts/prover-rate/d/virtual/resume-s6/check-identity.py prints RETAINED_AND_CURRENT_FULL_F256_BYTE_IDENTITY_PASS. For fresh native evidence, run bash artifacts/prover-rate/d/virtual/resume-s6/rerun.sh with a fresh output path. Root must apply its jointPCS integration gates and independently measure before crediting a gain. Root retains C3/field/hash/transcript/PCS/codec/parameter authority; s8 retains E20/count ownership; proof-size retains a1/register11 repair.
+
+All14required claims listed in final-checks.json and disputec309bb08b9af remain OPEN; fullbits0/target120. Full virtual coverage still MissingConsumer(1). PublicIO remains DESIGN: full64a1, lengths1..8, masked ECIN, fullTape128+4len+valid+padding, exact A/M points, successor/no-wrap/boundary roots remain obligations. Literal Keccak4096 failure is not relaxed. This is source construction progress for root review, not acceptance or promotion.
+
+The retained Knowledge#4 and this continuation's disjoint identity/code requests remain unconfirmed. None was repeated. Exact proposals and receipts are preserved in Git; submitted is not confirmed published.
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/final-checks.json.md---
+---
+kind: evidence
+---
+# final-checks.json
+
+```json
+{
+  "source_base": "3ac1dafba90ce798bb7052affa1ee3ffcfe28aac",
+  "source_files": {
+    "crates/mspartan/src/inner_columns.rs": "53bdb2ec1bd550c9eb187d2d21181b78be9d9a4161f5b6a7830587eb9854c6b6",
+    "crates/mspartan/src/virtual.rs": "e9ab7129d7cb723344ef7a3eabd30637e1193a3dcdcf615f619c0a86fd5a5606",
+    "crates/mspartan/src/lib.rs": "877ce530420f5698851270f846bab9fbdc3f247fdb4087fc162d893d6c6cf525",
+    "crates/mspartan/src/sparse_outer.rs": "3bef5908eccbe144f46cfa2ca269bf7116ac3fbb34862b9bd2c5864bbf8f4713"
+  },
+  "mspartan_properties": [
+    62,
+    0,
+    0
+  ],
+  "workspace": {
+    "passed": 604,
+    "failed": 0,
+    "ignored": 2
+  },
+  "native_identity": {
+    "proof.bin": {
+      "bytes": 1002400,
+      "sha256": "37413ae7c1a86d24b22bf086c28fc8e68459f1096fdc82eca8bf9dafbd603aef",
+      "identical_to_before_inner": true
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "caa9bc144083655b06ac906d16fffb7330673fd1f3e014e2e1f73a61aa9a0c0a",
+      "identical_to_before_inner": true
+    },
+    "public.json": {
+      "bytes": 251,
+      "sha256": "c425cfff2a0179e7f63eae22e58c3e9b0a6c62ec738308706b8cae9ff94be1a7",
+      "identical_to_before_inner": true
+    }
+  },
+  "partial_consumers": {
+    "covered": [
+      "Pc",
+      "RamWa",
+      "Rdv",
+      "RamWv",
+      "StateIn",
+      "StateOut"
+    ],
+    "residual_leaves": 14,
+    "changed_values_rejected": 14,
+    "changed_explicit_labels_and_points_rejected": 5,
+    "program_free": "PASS",
+    "full_coverage": "MissingConsumer(1)"
+  },
+  "established_bits": 0,
+  "target_bits": 120,
+  "timing_claim": "NONE",
+  "fips": "34 PASS, guest output only; not a 4096 halt or proof security claim",
+  "utc": "2026-11-01T14:52:46.828588+00:00",
+  "source_commit": "84ce12f0eba22756d43dfd255f09579f21a8a392",
+  "all_checks_complete": true,
+  "required_open_claims": [
+    "correctness-keccak-f1600",
+    "correctness-sha256-merkle-path",
+    "correctness-stream-copy",
+    "fiat-shamir-standard-hash",
+    "ligerito-evaluation",
+    "mosaic-pcs",
+    "reference-rv64i",
+    "router-shifts",
+    "router-subword-stores",
+    "security-bits",
+    "shout-bytecode",
+    "twist-ram",
+    "twist-registers",
+    "virtual-spartan"
+  ],
+  "matched_inner": {
+    "native_hostname": "8e3693a10edb",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "threads": 8,
+    "program_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+    "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "binary_sha256": {
+      "baseline": "b9bf8ab1854cb61c2e2fb72643c475b7f5963b992bcce6f8021de9b3dd9c4f1d",
+      "candidate": "81efea9203887869333322ff3b03211bb2dccda492e1287d8e1e0282e4226c70"
+    },
+    "baseline_median_vs_seconds": 4.7754906980000005,
+    "candidate_median_vs_seconds": 4.58562897,
+    "local_vs_ratio": 1.0414036393354347,
+    "geometry_canary_rejected": true,
+    "interpretation": "No speed gain credited; three VS-stage pairs varied materially; no whole-prover/paper or independent performance result."
+  },
+  "checks": {
+    "mspartan": 62,
+    "selfcheck": [
+      14,
+      0,
+      0
+    ],
+    "current_binding": "PASS",
+    "FIPS": [
+      34,
+      0
+    ],
+    "native": "honest +4flips +2public +cross-key +2request PASS",
+    "residual_values": 14,
+    "explicit_label_point_changes": 5,
+    "program_free": "6 consumers/14 leaves PASS",
+    "retained_full_F256_byte_identity": "835768B historical proof,10732B VS,20192B claims PASS",
+    "current_full_F256_byte_identity": "1002400B native proof,10732B VS,20192B claims PASS"
+  },
+  "root_inner_patch_sha256": "109e3f3f718289cbcf99a9c3f3180d6eea558127c80191583dd88092fffe3061",
+  "next_decision": "Root review independently apply STEP3 and inner-only scoped patches, preserve all six consumers; do not promote timing. E20/counts still s8; shared/CPU primitives retain named owners."
+}
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/root-inner-only.patch.md---
+---
+kind: evidence
+---
+# root-inner-only.patch
+
+```diff
+diff --git a/crates/mspartan/src/lib.rs b/crates/mspartan/src/lib.rs
+--- a/crates/mspartan/src/lib.rs
++++ b/crates/mspartan/src/lib.rs
+@@ -23,6 +23,7 @@
+ use mfield::K;
+ 
+ pub mod r1cs;
++mod inner_columns;
+ mod packed_linear;
+ pub mod simd;
+ pub mod sparse_outer;
+diff --git a/crates/mspartan/src/virtual.rs b/crates/mspartan/src/virtual.rs
+--- a/crates/mspartan/src/virtual.rs
++++ b/crates/mspartan/src/virtual.rs
+@@ -206,7 +206,6 @@
+     let s = dual.log_q();
+     let log_m = dual.log_m();
+     let n = s + log_m;
+-    let m = 1usize << log_m;
+     if layout.log_cols() != log_m - 1 {
+         return Err(SpartanError::BadLayout);
+     }
+@@ -347,54 +346,11 @@
+     if let Eng::Sparse(e) = &mut engines[1] {
+         let _ = e.take_folded_z(); // symmetric engine state (same value)
+     }
+-    let mut m_batch = vec![F256::ZERO; m];
+-    {
+-        // the six folded matrices, then the alpha combination parallel over
+-        // columns (disjoint writes; pure function of the tables per i)
+-        let tables: Vec<Vec<F256>> = [Rel::Bin, Rel::Fld]
+-            .iter()
+-            .flat_map(|t| {
+-                let rel = dual.rel(*t);
+-                let rr = &rrow[*t as usize];
+-                MATS.iter()
+-                    .map(move |&which| rel.base.eval_row_fold(which, rr))
+-                    .collect::<Vec<_>>()
+-            })
+-            .collect();
+-        let alphas: [F256; 6] = {
+-            let mut a = [F256::ZERO; 6];
+-            for t in 0..2 {
+-                for mi in 0..3 {
+-                    a[t * 3 + mi] = alpha[t][mi];
+-                }
+-            }
+-            a
+-        };
+-        let threads = crate::engine_threads().min(m.max(1));
+-        let clen = m.div_ceil(threads).max(1);
+-        let blocks: Vec<&mut [F256]> = m_batch.chunks_mut(clen).collect();
+-        let tables = &tables;
+-        std::thread::scope(|s| {
+-            let mut handles = Vec::new();
+-            for (bi, blk) in blocks.into_iter().enumerate() {
+-                let alphas = &alphas;
+-                handles.push(s.spawn(move || {
+-                    let base = bi * clen;
+-                    for (k2, slot) in blk.iter_mut().enumerate() {
+-                        let i = base + k2;
+-                        let mut acc = F256::ZERO;
+-                        for (f, &a) in tables.iter().zip(alphas.iter()) {
+-                            acc = acc + a * f[i];
+-                        }
+-                        *slot = acc;
+-                    }
+-                }));
+-            }
+-            for h in handles {
+-                let _ = h.join();
+-            }
+-        });
+-    }
++    // Alpha-weight the public sparse rows before accumulating columns.
++    // This visits every matrix entry while sharing each row kernel and
++    // avoiding six separate F256 column tables. The verifier below keeps
++    // its independent sparse matrix evaluation equations.
++    let m_batch = crate::inner_columns::batched_columns(dual, &rrow, &alpha, threads);
+     // w part of z_fold (the eq(rinst)-fold of the witness bits) — take it
+     // before z_fold moves into the inner engine (it is the vW claim input).
+     let w_fold: Vec<F256> = (0..dual.bin.base.w_vars).map(|j| z_fold[2 * j]).collect();
+diff --git a/crates/mspartan/src/inner_columns.rs b/crates/mspartan/src/inner_columns.rs
+new file mode 100644
+index 00000000..c5793602
+--- /dev/null
++++ b/crates/mspartan/src/inner_columns.rs
+@@ -0,0 +1,153 @@
++//! Build the Virtual Spartan inner matrix from its public sparse rows.
++//!
++//! Distribute alpha into the row weights before visiting matrix entries.
++//! This constructs one column table per relation instead of six matrix
++//! tables. Every source entry participates, independently of the witness.
++
++use crate::r1cs::{R1cs, MATS};
++use crate::virtual_spartan::DualRelations;
++use mfield::{tower256::F256, K};
++
++fn relation_columns(base: &R1cs, point: &[F256], alpha: &[F256; 3]) -> Vec<F256> {
++    let eq = mpoly::eq_table256(point);
++    let mut out = vec![F256::ZERO; base.m()];
++    for (which, &alpha) in MATS.iter().zip(alpha) {
++        let entries = &base.mat(*which).entries;
++        let mut first = 0;
++        while first < entries.len() {
++            let row = entries[first].0;
++            let weight = eq[row as usize] * alpha;
++            let mut end = first + 1;
++            while end < entries.len() && entries[end].0 == row {
++                end += 1;
++            }
++            for &(_, column, coefficient) in &entries[first..end] {
++                // Multiplication by an embedded K coefficient preserves BOTH
++                // F256 halves; neither row points nor alpha are truncated.
++                let value = if coefficient == K::ONE {
++                    weight
++                } else {
++                    F256 {
++                        lo: weight.lo * coefficient,
++                        hi: weight.hi * coefficient,
++                    }
++                };
++                out[column as usize] = out[column as usize] + value;
++            }
++            first = end;
++        }
++    }
++    out
++}
++
++pub(crate) fn batched_columns(
++    dual: &DualRelations,
++    points: &[Vec<F256>; 2],
++    alpha: &[[F256; 3]; 2],
++    threads: usize,
++) -> Vec<F256> {
++    let (mut bin, fld) = if threads > 1 {
++        std::thread::scope(|scope| {
++            let bin = scope.spawn(|| relation_columns(&dual.bin.base, &points[0], &alpha[0]));
++            let fld = relation_columns(&dual.fld.base, &points[1], &alpha[1]);
++            (bin.join().expect("inner binary row worker panicked"), fld)
++        })
++    } else {
++        (
++            relation_columns(&dual.bin.base, &points[0], &alpha[0]),
++            relation_columns(&dual.fld.base, &points[1], &alpha[1]),
++        )
++    };
++    for (out, value) in bin.iter_mut().zip(fld) {
++        *out = *out + value;
++    }
++    bin
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::r1cs::SparseMat;
++    use crate::simd::SimdR1cs;
++
++    fn next(seed: &mut u64) -> F256 {
++        let mut word = || {
++            *seed ^= *seed << 13;
++            *seed ^= *seed >> 7;
++            *seed ^= *seed << 17;
++            *seed
++        };
++        F256 {
++            lo: K(word() as u128 | (word() as u128) << 64),
++            hi: K(word() as u128 | (word() as u128) << 64),
++        }
++    }
++
++    #[test]
++    fn source_row_batch_matches_independent_six_tables_and_matrix_evaluations() {
++        let mut seed = 0x95f051e5u64;
++        for log_m in 1..=7 {
++            let m = 1usize << log_m;
++            for case in 0..8 {
++                let mut build = || {
++                    let matrices: [SparseMat; 3] = std::array::from_fn(|mi| {
++                        let mut entries = Vec::new();
++                        for row in 0..m {
++                            for j in 0..=mi {
++                                let value = next(&mut seed).lo;
++                                if (row + j + case) % 5 != 0 {
++                                    entries.push((
++                                        row as u32,
++                                        ((row * 7 + j * 3) % m) as u32,
++                                        if case % 2 == 0 { K::ONE } else { value },
++                                    ));
++                                }
++                            }
++                        }
++                        SparseMat::from_entries(m, m, entries)
++                    });
++                    let [a, b, c] = matrices;
++                    R1cs::new(a, b, c, m / 2, m / 2 - 1).unwrap()
++                };
++                let dual = DualRelations::new(
++                    SimdR1cs::new(build(), 1).unwrap(),
++                    SimdR1cs::new(build(), 1).unwrap(),
++                )
++                .unwrap();
++                let points: [Vec<F256>; 2] =
++                    std::array::from_fn(|_| (0..log_m).map(|_| next(&mut seed)).collect());
++                let mut alpha = std::array::from_fn(|_| std::array::from_fn(|_| next(&mut seed)));
++                if case == 0 {
++                    alpha[0] = [F256::ZERO; 3];
++                }
++                if case == 1 {
++                    alpha[1][1] = F256::ONE;
++                }
++                let mut expected = vec![F256::ZERO; m];
++                for (t, base) in [&dual.bin.base, &dual.fld.base].iter().enumerate() {
++                    for (mi, which) in MATS.iter().enumerate() {
++                        for (out, value) in expected
++                            .iter_mut()
++                            .zip(base.eval_row_fold(*which, &points[t]))
++                        {
++                            *out = *out + alpha[t][mi] * value;
++                        }
++                    }
++                }
++                let actual = batched_columns(&dual, &points, &alpha, 2);
++                assert_eq!(actual, expected, "log_m={log_m} case={case}");
++                assert_eq!(batched_columns(&dual, &points, &alpha, 1), expected);
++                let column_point: Vec<_> = (0..log_m).map(|_| next(&mut seed)).collect();
++                let direct = [&dual.bin.base, &dual.fld.base].iter().enumerate().fold(
++                    F256::ZERO,
++                    |acc, (t, base)| {
++                        MATS.iter().enumerate().fold(acc, |v, (mi, which)| {
++                            v + alpha[t][mi] * base.eval_m(*which, &points[t], &column_point)
++                        })
++                    },
++                );
++                assert_eq!(mpoly::fold_table256(&actual, &column_point), direct);
++            }
++        }
++    }
++}
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/check-identity.py.md---
+---
+kind: evidence
+---
+# check-identity.py
+
+```python
+#!/usr/bin/env python3
+"""Compare actual retained/current outputs. This checks byte identity only."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+ROOT = Path(__file__).resolve().parents[5]
+HERE = Path(__file__).resolve().parent
+OLD = ROOT / 'artifacts/prover-rate/d/virtual/engine-s6'
+
+
+def equal(a, b):
+    a, b = Path(a).read_bytes(), Path(b).read_bytes()
+    assert a == b
+    return {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()}
+
+
+def claims(path):
+    data = Path(path).read_bytes()
+    offset, count, high = 0, 0, 0
+    while offset < len(data):
+        code, width = struct.unpack_from('<II', data, offset)
+        offset += 8
+        assert width > 0
+        values = data[offset:offset + 32 * (width + 1)]
+        assert len(values) == 32 * (width + 1)
+        high += sum(any(values[j + 16:j + 32]) for j in range(0, len(values), 32))
+        offset += len(values)
+        count += 1
+    assert count == 28 and high > 0
+    return {'claims': count, 'full_F256_values_with_nonzero_high_half': high}
+
+
+out = {'retained_step3': {}, 'current_inner': {}}
+for name in ['proof.bin', 'vk.bin', 'public.json']:
+    out['retained_step3'][name] = equal(OLD / 'native-wide' / name, OLD / 'native-v3' / name)
+    out['current_inner'][name] = equal(HERE / 'step3-native' / name, HERE / 'inner-native' / name)
+for directory in [OLD / 'matched-v3', HERE / 'matched-inner']:
+    for pair in ['warm', 0, 1, 2]:
+        for suffix in ['vs.bin', 'claims.bin']:
+            equal(directory / f'{pair}-baseline.{suffix}', directory / f'{pair}-candidate.{suffix}')
+        out[str(directory.name) + '_' + str(pair)] = claims(directory / f'{pair}-candidate.claims.bin')
+report = json.loads((HERE / 'matched-inner/receipt.json').read_text())
+assert report['geometry_canary_rejected']
+statements = json.loads((HERE / 'inner-native/proof.bin.residual-statements.json').read_text())['statements']
+assert len(statements) == 14
+for statement in statements:
+    assert len(statement['root']) == 64
+    assert all(len(x) == 64 for x in statement['point'])
+    assert {'segment_code', 'component_index', 'column_log_width', 'column_suffix'} <= statement['label'].keys()
+log = (HERE / 'inner-workspace.log').read_text()
+rows = [tuple(map(int, m)) for m in re.findall(r'test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored', log)]
+assert len(rows) == 67
+counts = tuple(sum(row[i] for row in rows) for i in range(3))
+assert counts == (604, 0, 2), counts
+out['workspace'] = counts
+out['authenticated_residual_statement_count'] = len(statements)
+print(json.dumps(out, indent=2))
+print('RETAINED_AND_CURRENT_FULL_F256_BYTE_IDENTITY_PASS')
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/rerun.sh.md---
+---
+kind: evidence
+---
+# rerun.sh
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# Execute from the repository root on this worker ref. No e20 operation.
+export PATH="${CARGO_HOME:-/opt/cache/cargo}/bin:$PATH"
+unset RUSTC_WRAPPER
+export CARGO_TARGET_DIR="$PWD/target/virtual-s6-recheck"
+out=${1:?fresh output directory}
+mkdir -p "$out"
+cargo build --release --offline --locked
+cargo test --release --offline --locked --workspace
+bash scripts/selfcheck.sh
+python3 scripts/check-current-binding.py --out "$out/binding"
+python3 artifacts/prover-rate/d/virtual/check-store-native.py --target "$CARGO_TARGET_DIR" --out "$out/native" --program guests/wide/w-store-parity.elf
+bash artifacts/prover-rate/d/virtual/advance/run-native-projection.sh "$out/native" guests/wide/w-store-parity.elf
+"$out/native/native-projection" --verify-lower "$out/native/input.bin" "$out/native/vk.bin" "$out/native/proof.bin" "$out/native/public.json"
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/identity-check.log.md---
+---
+kind: evidence
+---
+# identity-check.log
+
+```text
+{
+  "retained_step3": {
+    "proof.bin": {
+      "bytes": 835768,
+      "sha256": "631d1a057a4fe999dc50542ca2e9230f9757b05d512db2f2ca9c8eb7637b6135"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "caa9bc144083655b06ac906d16fffb7330673fd1f3e014e2e1f73a61aa9a0c0a"
+    },
+    "public.json": {
+      "bytes": 251,
+      "sha256": "c425cfff2a0179e7f63eae22e58c3e9b0a6c62ec738308706b8cae9ff94be1a7"
+    }
+  },
+  "current_inner": {
+    "proof.bin": {
+      "bytes": 1002400,
+      "sha256": "37413ae7c1a86d24b22bf086c28fc8e68459f1096fdc82eca8bf9dafbd603aef"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "caa9bc144083655b06ac906d16fffb7330673fd1f3e014e2e1f73a61aa9a0c0a"
+    },
+    "public.json": {
+      "bytes": 251,
+      "sha256": "c425cfff2a0179e7f63eae22e58c3e9b0a6c62ec738308706b8cae9ff94be1a7"
+    }
+  },
+  "matched-v3_warm": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-v3_0": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-v3_1": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-v3_2": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-inner_warm": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-inner_0": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-inner_1": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "matched-inner_2": {
+    "claims": 28,
+    "full_F256_values_with_nonzero_high_half": 614
+  },
+  "workspace": [
+    604,
+    0,
+    2
+  ],
+  "authenticated_residual_statement_count": 14
+}
+RETAINED_AND_CURRENT_FULL_F256_BYTE_IDENTITY_PASS
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/resume-s6-0156/inner-identity.md---
+---
+kind: evidence
+---
+# Exact inner construction identity
+
+For each public column c, the old table is B[c] = sum_(t,M) alpha[t,M] sum_r eq(rrow[t],r) M[t,M][r,c]. The new constructor distributes alpha into eq(rrow[t],r), then visits every sparse entry in that row. Associativity/distributivity over F256 gives exactly the same B[c]. Embedded K coefficient multiplication acts separately on both F256 halves. No restriction to a subfield or public/witness satisfaction premise is used.
+
+The constructor does not inspect the witness, satisfiability, segment labels or zero-summand certification. It retains every stored matrix coefficient, including invalid-relation cases, and all source matrices/row geometry. Equal-weight rows are not sampled. Empty rows contribute zero by their actual absence of coefficients. Repeated row blocks would be accumulated independently even without sorted storage. The two relation contributions may execute in parallel because the output reductions use exact characteristic-two arithmetic.
+
+The six-table reference and direct sparse matrix MLE implementation remain independent in the differential property. The production verifier keeps its existing sparse matrix equations. Alpha is drawn in exactly the old position after the outer terminal frame; inner messages, terminal identities, vW, every segment point/value and every consumer receipt are unchanged. Native proof/key/public identity and e16 proof/claim comparisons, rather than the algebraic explanation alone, gate review.
+
+Structural allocation: the old assembly retains six full F256 matrix column tables plus its combined table. The new assembly retains two relation column tables, reusing the binary result for the final combination. Row eq tables are shared within each relation, rather than recomputed separately for A/B/C. This is a source construction statement, not a measured RSS saving or whole-prover speedup. No source regime, parameter, verifier, codec, shared primitive or security gap is changed.
+---END FILE---

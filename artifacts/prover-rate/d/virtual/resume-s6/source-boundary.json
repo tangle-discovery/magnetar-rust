@@ -1,0 +1,18 @@
+{
+  "source_commit": "84ce12f0eba22756d43dfd255f09579f21a8a392",
+  "scope": "inner allocation/construction repair; no standalone E20/profile/count; not a full-system security claim",
+  "code": {
+    "crates/mspartan/src/inner_columns.rs": "53bdb2ec1bd550c9eb187d2d21181b78be9d9a4161f5b6a7830587eb9854c6b6",
+    "crates/mspartan/src/virtual.rs": "e9ab7129d7cb723344ef7a3eabd30637e1193a3dcdcf615f619c0a86fd5a5606",
+    "crates/mspartan/src/lib.rs": "877ce530420f5698851270f846bab9fbdc3f247fdb4087fc162d893d6c6cf525"
+  },
+  "old_step3": {
+    "source": "2b79912c400c5a4d83748e50524da87cc0300420",
+    "sparse_outer_sha256": "3bef5908eccbe144f46cfa2ca269bf7116ac3fbb34862b9bd2c5864bbf8f4713",
+    "scoped_patch_sha256": "529f912ea07e7b9d5a1ced1959694cce927fd10ebaa16f265fade9e8e8e45444"
+  },
+  "binaries": {
+    "bench-step3-frozen": "b9bf8ab1854cb61c2e2fb72643c475b7f5963b992bcce6f8021de9b3dd9c4f1d",
+    "bench-inner": "81efea9203887869333322ff3b03211bb2dccda492e1287d8e1e0282e4226c70"
+  }
+}
