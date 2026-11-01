@@ -1,0 +1,71 @@
+test packed_linear::tests::compiled_words_and_constants_equal_original_linear_form_at_full_field_points ... ok
+test r1cs::tests::matrix_eval_matches_dense_tables ... ok
+test r1cs::tests::shape_validation ... ok
+test r1cs::tests::toy_rejects_unsat ... ok
+test simd::tests::shared_structure_identity ... ok
+test inner_columns::tests::source_row_batch_matches_independent_six_tables_and_matrix_evaluations ... ok
+test r1cs::tests::toy_tamper ... ok
+test r1cs::tests::brute_force_round_one_and_terminals ... ok
+test r1cs::tests::toy_roundtrip ... ok
+test simd::tests::simd_rejects_wrong_instances ... ok
+test simd::tests::simd_roundtrip_random_identical_instances ... ok
+test simd::tests::simd_brute_force_round_one ... ok
+test simd::tests::simd_tamper ... ok
+test r1cs::prop_tests::random_tampering_always_rejects ... ok
+test r1cs::tests::random_instances_roundtrip_and_tamper ... ok
+test simd::tests::simd_roundtrip_bit_structure ... ok
+test sparse_outer::tests::full_cube_zero_audit_retains_booleanity_and_last_block_faults ... ok
+test tests::eq_and_mle_helpers ... ok
+test tests::layout_partition ... ok
+test tests::layout_rejects_bad ... ok
+test sparse_outer::tests::fused_reuse_requires_same_witness_suffix_and_full_field_point ... ok
+test virtual_spartan::prop_tests::segment_identity_random_points ... ok
+test virtual_spartan::tests::dual_relations_sat_and_roundtrip ... ok
+test virtual_spartan::tests::layout_log_cols_check ... ok
+test sparse_outer::tests::packed128_first_round_matches_scalar_and_dense_across_blocks ... ok
+test sparse_outer::tests::sparse_outer_lazy_bool_matches_flat ... ok
+test zbits::tests::binary_word_windows_match_bits_for_cross_word_and_128_bit_slices ... ok
+test zbits::tests::fold_segment_matches_naive ... ok
+test virtual_spartan::tests::virtual_rejects_unsat ... ok
+test zbits::tests::from_packed_matches_from_bits ... ok
+test zbits::tests::full_field_instance_fold_restriction_equals_every_segment_refold ... ok
+test zbits::tests::witness_bits_packing_and_surface ... ok
+test zbits::tests::packed128_columns_match_logical_bits_with_poisoned_tail ... ok
+test zbits::tests::zlazy_fold_matches_materialized_chain ... ok
+test virtual_spartan::tests::virtual_tamper ... ok
+test virtual_spartan::prop_tests::random_virtual_tampering_always_rejects ... ok
+test sparse_outer::tests::compiled_early_images_match_dense_for_structured_k_rows_every_round ... ok
+test sparse_outer::tests::sparse_outer_fused_matches_separate ... ok
+test sparse_outer::tests::sparse_outer_lazy_matches_flat ... ok
+test sparse_outer::tests::sparse_outer_matches_dense has been running for over 60 seconds
+test sparse_outer::tests::sparse_outer_matches_dense ... ok
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 94.68s
+test stub_commitment_end_to_end ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test base_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test simd_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test public_api_r1cs_roundtrip_and_tamper ... ok
+test mhash_transcript_roundtrip ... ok
+test simd_public_roundtrip_with_random_structure ... ok
+test virtual_public_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+test projection_definitions_refuse_bad_columns_and_shapes ... ok
+test registry_seals_whole_subcube_exact_spec_claim_and_dependency ... ok
+test equal_width_source_splits_keep_distinct_sealed_residual_identities ... ok
+test changed_exact_claim_round_terminal_and_codec_reject ... ok
+test register_write_values_match_full_word_direct_out_and_enable ... ok
+test projected_prefix_and_gated_columns_match_exact_cube_and_direct_leaves ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+test registry_checks_subcube_identity_and_requires_direct_dependencies ... ok
+test modified_input_round_terminal_and_claim_identity_reject ... ok
+test exact_store_matches_bytes_and_all_direct_leaves ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.51s
+test repeated_segment_codes_use_subcube_slots ... ok
+test comparator_matches_independent_boolean_cube ... ok
+test degraded_proof_input_spec_and_increment_controls_reject ... ok
+test complete_plan_rejects_missing_duplicate_swapped_or_relabelled_receipts ... ok
+test prefixes_reduce_to_real_increment_at_full_field_points ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

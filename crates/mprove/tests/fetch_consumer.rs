@@ -78,7 +78,7 @@ fn bne_back(rs: u32) -> u32 {
         | (1 << 12)
         | 0x63
 }
-fn generated(variant: i32) -> (FetchSpec, Arc<BitTab>, Arc<BitTab>, BitTab) {
+fn generated_program(variant: i32) -> mvm::elf::Program {
     let words = [
         addi(5, 0, 3 + variant),
         addi(5, 5, -1),
@@ -92,7 +92,10 @@ fn generated(variant: i32) -> (FetchSpec, Arc<BitTab>, Arc<BitTab>, BitTab) {
         0x1000,
         &[(0x1000, mvm::elf::PF_R | mvm::elf::PF_X, code)],
     );
-    let prog = mvm::elf::load(&elf).unwrap();
+    mvm::elf::load(&elf).unwrap()
+}
+fn generated(variant: i32) -> (FetchSpec, Arc<BitTab>, Arc<BitTab>, BitTab) {
+    let prog = generated_program(variant);
     let pp = mprove::preprocess::preprocess(&prog).unwrap();
     let dual = mprove::protocol3::build_dual(&prog, [0; 32], 32, 30).unwrap();
     let spec = FetchSpec::new(&pp.vk, dual.log_t as usize).unwrap();
@@ -147,6 +150,156 @@ fn generated(variant: i32) -> (FetchSpec, Arc<BitTab>, Arc<BitTab>, BitTab) {
     );
     assert!(spec.rom_identity().logical_columns < 1usize << lw);
     (spec, Arc::new(pc), rom, fetch)
+}
+
+#[test]
+fn real_vs_fetch_point_and_original_roots_share_one_total_argument() {
+    // Compatibility gate for CURRENT producer endpoints. Current production
+    // still commits Pc/Fetch; this test does not activate zero-slot coverage.
+    // Root must replace Pc openings by its computing consumer recursively.
+    use mprove::pcs::{
+        self,
+        total::{self, ProgramClaims, ProgramTable},
+    };
+    use mprove::protocol3::{build_vs, prove_vs, verify_vs};
+    let program = generated_program(0);
+    let seed = [0u8; 32];
+    let pp = mprove::preprocess::preprocess(&program).unwrap();
+    let sys = build_vs(&program, &seed, 32).unwrap();
+    let spec = FetchSpec::new(&pp.vk, sys.log_t as usize).unwrap();
+    let prepared = pcs::prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, Vec::new()).unwrap();
+    let cm = prepared.cm_g;
+    let prefix = || {
+        let mut ts = Transcript::new("fetch-current-producer-total-v1");
+        ts.absorb_bytes(mhash::dom::PROOF_INIT, &pp.vk.to_bytes());
+        ts.absorb_bytes(mhash::dom::PROOF_INIT, &seed);
+        ts.absorb_bytes(mhash::dom::PCS, &cm);
+        ts
+    };
+    let mut tp = prefix();
+    let mut tv = prefix();
+    let (vsp, _) = prove_vs(&sys, &seed, &mut tp).unwrap();
+    let vs = verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut tv).unwrap();
+    let input = vs.iter().find(|c| c.poly == spec.fetch_cube().id).unwrap();
+    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let (n, lp) = (spec.log_cycles(), spec.pc_cube().log_len);
+    let mut pc = BitTab::zeroed(1usize << (n + lp));
+    for u in 0..1usize << n {
+        for c in 0..1usize << lp {
+            if sys.w_rows.bit(u, layout.col_base(SegId::Pc) as usize + c) != 0 {
+                pc.set_bit(c + (u << lp));
+            }
+        }
+    }
+    let rom = mprove::preprocess::build_rom(&program).unwrap();
+    let rom_bits = mprove::memstages::rom_bit_table(&rom);
+    let ram_bits =
+        mprove::preprocess::ram0_bit_table(&mprove::preprocess::ram0_word_list(&program).unwrap());
+    let fp = spec
+        .prove(
+            input,
+            Arc::new(pc),
+            Arc::new(BitTab::from_bytes(&rom_bits)),
+            &mut tp,
+        )
+        .unwrap();
+    let pending = spec.verify(input, &fp, &mut tv).unwrap();
+    assert_eq!(pending.input().point, input.point);
+    let mut stage = vec![];
+    let mut rc = vec![];
+    for parent in pending.parents() {
+        match parent {
+            FetchParent::Pc { cube, claim } => {
+                assert_eq!(*cube, spec.pc_cube());
+                let point = claim.point[n..]
+                    .iter()
+                    .chain(&claim.point[..n])
+                    .copied()
+                    .collect();
+                stage.push((SegId::Pc.code(), point, claim.value));
+            }
+            FetchParent::Rom {
+                table,
+                point,
+                value,
+            } => {
+                assert_eq!(table, spec.rom_identity());
+                rc.push((point.clone(), *value));
+            }
+        }
+    }
+    let an = ram_bits.len().trailing_zeros() - 7;
+    let rn = rom_bits.len().trailing_zeros() - 7;
+    let ar = vec![F256::ZERO; ram_bits.len().trailing_zeros() as usize];
+    let ac = vec![(ar.clone(), direct(&BitTab::from_bytes(&ram_bits), &ar))];
+    let proof = total::open(
+        prepared,
+        &vs,
+        &stage,
+        ProgramTable {
+            bits: &rom_bits,
+            claims: &rc,
+            params_log_len: rn,
+            root: pp.vk.cm_rom,
+        },
+        ProgramTable {
+            bits: &ram_bits,
+            claims: &ac,
+            params_log_len: an,
+            root: pp.vk.cm_ram0,
+        },
+        &mut tp,
+    )
+    .unwrap();
+    let wire = total::to_bytes(&proof, sys.a_rom, sys.log_t, &[], rn, an).unwrap();
+    let proof = total::from_bytes(&wire, sys.a_rom, sys.log_t, &[], rn, an).unwrap();
+    let check =
+        |root, st: &[(u32, Vec<F256>, F256)], rs: &[(Vec<F256>, F256)], ts: &mut Transcript| {
+            total::verify(
+                sys.a_rom,
+                sys.log_t,
+                &[],
+                &vs,
+                st,
+                ProgramClaims {
+                    claims: rs,
+                    params_log_len: rn,
+                    root,
+                },
+                ProgramClaims {
+                    claims: &ac,
+                    params_log_len: an,
+                    root: pp.vk.cm_ram0,
+                },
+                &proof,
+                ts,
+            )
+        };
+    check(pp.vk.cm_rom, &stage, &rc, &mut tv).unwrap();
+    assert_eq!(
+        tp.challenge_field256(mhash::dom::PCS),
+        tv.challenge_field256(mhash::dom::PCS)
+    );
+    let replay = || {
+        let mut t = prefix();
+        verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut t).unwrap();
+        spec.verify(input, &fp, &mut t).unwrap();
+        t
+    };
+    let mut wrongroot = pp.vk.cm_rom;
+    wrongroot[0] ^= 1;
+    assert!(check(wrongroot, &stage, &rc, &mut replay()).is_err());
+    assert!(check(pp.vk.cm_rom, &stage, &[], &mut replay()).is_err());
+    let mut wrong = stage.clone();
+    wrong[0].1[0].hi = wrong[0].1[0].hi + K::ONE;
+    assert!(check(pp.vk.cm_rom, &wrong, &rc, &mut replay()).is_err());
+    let mut wrong = stage.clone();
+    wrong[0].0 = SegId::Fetch.code();
+    assert!(check(pp.vk.cm_rom, &wrong, &rc, &mut replay()).is_err());
+    let mut wrong = rc.clone();
+    wrong[0].0[0].hi = wrong[0].0[0].hi + K::ONE;
+    assert!(check(pp.vk.cm_rom, &stage, &wrong, &mut replay()).is_err());
+    println!("FETCH_REAL_PRODUCER exact_vs_point=1 original_roots=1 terminal_arguments=1 vk_bytes={} total_pcs_bytes={} recursive_pc_activation=OPEN",pp.vk.to_bytes().len(),wire.len());
 }
 #[test]
 fn generated_full_fetch_reduces_to_exact_original_parents() {

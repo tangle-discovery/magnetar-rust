@@ -28,6 +28,10 @@ pub enum FetchError {
     ParentRejected(usize),
     Sumcheck(msumcheck::SumcheckError),
 }
+
+#[cfg(test)]
+#[path = "fetch_consumer/reference_tests.rs"]
+mod reference_tests;
 impl From<msumcheck::SumcheckError> for FetchError {
     fn from(e: msumcheck::SumcheckError) -> Self {
         Self::Sumcheck(e)
@@ -44,6 +48,8 @@ pub struct RomIdentity {
     pub column_vars: usize,
     pub logical_columns: usize,
     pub physical_vars: usize,
+    pub packing_vars: usize,
+    pub basis: mpcs::rs::PcsBasis,
 }
 // Fixed protocol properties (not proof-controlled): packing = 128 consecutive
 // bits per K; original subspace-Lagrange PCS basis; index m + (b << a_rom);
@@ -202,6 +208,8 @@ impl FetchSpec {
                 column_vars: fetch.log_len,
                 logical_columns: vk.cols_rom as usize,
                 physical_vars: (a + fetch.log_len).max(13),
+                packing_vars: mpcs::ringswitch::PACK_VARS,
+                basis: mpcs::rs::PcsBasis::Lagrange,
             },
         })
     }
@@ -318,7 +326,7 @@ impl FetchSpec {
                 SegId::Pc.code() as u64,
                 SegId::Fetch.code() as u64,
                 128,
-                0,
+                1, // canonical original ROM subspace-Lagrange basis
             ],
             0,
             &v,

@@ -1,0 +1,15 @@
+FETCH_SHAPE n=0 a=1 fields=216 padding_checked=1
+FETCH_REJECT invalid_boolean_relation=1 high_limb_mutations=54
+test fetch_consumer::reference_tests::invalid_boolean_relation_and_each_coefficient_reject ... ok
+FETCH_DENSE_REFERENCE full_cube=4096 rounds=12 coefficients=all finals=all
+test fetch_consumer::reference_tests::every_lookup_coefficient_matches_independent_full_domain ... ok
+FETCH variant=0 n=4 a=3 fields=220 alloc=256 bytes=2624 parents=5 local_error=62/2^256
+test roots_and_parent_identity_fail_closed ... ok
+FETCH_SHAPE n=1 a=4 fields=222 padding_checked=1
+FETCH variant=1 n=4 a=3 fields=220 alloc=256 bytes=2624 parents=5 local_error=62/2^256
+test generated_full_fetch_reduces_to_exact_original_parents ... ok
+FETCH_REAL_PRODUCER exact_vs_point=1 original_roots=1 terminal_arguments=1 vk_bytes=155 total_pcs_bytes=126992 recursive_pc_activation=OPEN
+test real_vs_fetch_point_and_original_roots_share_one_total_argument ... ok
+FETCH_SHAPE n=2 a=6 fields=226 padding_checked=1
+test fetch_consumer::reference_tests::scalar_cycle_and_larger_address_geometry_preserve_full_padding ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.53s

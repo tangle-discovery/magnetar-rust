@@ -1,0 +1,7 @@
+C3_V4_EXACT_STORE_REPLAY_PASS log_t=9 payload_bytes=3968 leaves=7
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=pc payload_bytes=1472 leaves=1
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=ram_wa payload_bytes=1984 leaves=2
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=rdv payload_bytes=1984 leaves=2
+EXACT_RESIDUAL_COMPONENT_AND_POINT_CHANGES_REJECT count=5
+PARTIAL_UNCOMMITTED_PCS_PASS covered=Pc,RamWa,Rdv,RamWv,StateIn,StateOut erased_ones=17058 leaves=14 all_leaf_changes_reject=14
+FULL_VIRTUAL_COVERAGE=MissingConsumer(1); all other virtual commitments retained; established_bits=0
