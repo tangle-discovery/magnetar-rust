@@ -1,0 +1,224 @@
+[
+  {
+    "label": "source-mpcs-identity",
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code",
+      "442edfa",
+      "40cb0bb",
+      "--",
+      "crates/mpcs/src/params.rs",
+      "crates/mpcs/src/evalarg.rs"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.0075984200011589564,
+    "log": "source-mpcs-identity.log"
+  },
+  {
+    "label": "trace",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/native_receipt",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/input.bin",
+      "8192"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.0026326209990656935,
+    "log": "trace.log"
+  },
+  {
+    "label": "before-honest",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.038210491999052465,
+    "log": "before-honest.log"
+  },
+  {
+    "label": "before-modified-prefix",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.008909195999876829,
+    "log": "before-modified-prefix.log"
+  },
+  {
+    "label": "before-wrong-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched/before-wrong-output.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.020814072999201017,
+    "log": "before-wrong-output.log"
+  },
+  {
+    "label": "before-wrong-budget",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/vk.bin",
+      "--cycles",
+      "8191",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.004395288000523578,
+    "log": "before-wrong-budget.log"
+  },
+  {
+    "label": "before-wrong-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/baseline/current-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.0038314890007313807,
+    "log": "before-wrong-key.log"
+  },
+  {
+    "label": "after-honest",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.04198648700185004,
+    "log": "after-honest.log"
+  },
+  {
+    "label": "after-modified-prefix",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.008564798001316376,
+    "log": "after-modified-prefix.log"
+  },
+  {
+    "label": "after-wrong-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched/after-wrong-output.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.008357694998267107,
+    "log": "after-wrong-output.log"
+  },
+  {
+    "label": "after-wrong-budget",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/vk.bin",
+      "--cycles",
+      "8191",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.004348318998381728,
+    "log": "after-wrong-budget.log"
+  },
+  {
+    "label": "after-wrong-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/current-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/e20/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/root-d/post-terminal/matched-binding/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "elapsed_s": 0.004710995999630541,
+    "log": "after-wrong-key.log"
+  }
+]

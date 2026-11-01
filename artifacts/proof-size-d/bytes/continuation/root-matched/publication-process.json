@@ -1,0 +1,18 @@
+{
+  "kind": "process",
+  "publication": "UNCONFIRMED",
+  "failed_receipts": [
+    "knowledge_read#1",
+    "knowledge_read#3",
+    "knowledge_record#2",
+    "knowledge_resolve#4",
+    "knowledge_read#5",
+    "knowledge_read#7"
+  ],
+  "error": "Knowledge mutation epoch held by verify-growth writer s3:s3, pid338326 on drew-GTR-Pro since2026-11-01T11:19:15.163Z; read waited120s, write waited900s. Final read#7 still failed after2507s holder duration.",
+  "root_rc4_feedback": "NOT SOLVED: prover for keccak-f1600 at4096 cycles exited1; guest did not halt within requested --cycles4096 (retired4096; virtual cap16777216).",
+  "repair": "coordinator report_blocked reran knowledge_read and returned pending receipt#7; that pending call later failed in the own journal. It was not a completed read.",
+  "next_route": "publish necessary new diagnostics/maps in one small batch referencing immutable owner proof pages; CAS-update exact main page with expected old digest, preserve stale rejection if any; no duplicate e20 prove or primitive edits",
+  "large_proposal": "11495055 characters; timed out awaiting tools/call after300s, outcome UNKNOWN; do not repeat blindly",
+  "checked_local": "root pair489492->504564 allMosaic+15072, 10fresh native controls and6degraded byte cases; combined Knowledge rerun also binds inheritede20 905332/566152 and9degraded cases"
+}

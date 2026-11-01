@@ -1,0 +1,6 @@
+(node:14653) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14660) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+To https://github.com/tangle-discovery/magnetar-rust.git
+   955313c..e8b4820  runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba
