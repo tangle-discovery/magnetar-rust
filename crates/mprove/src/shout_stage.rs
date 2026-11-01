@@ -547,31 +547,16 @@ pub fn verify_shout(
     Ok((claims, rom_claims))
 }
 pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
-    let mut b = vec![];
-    put_u32(&mut b, p.scs.len() as u32);
-    for sc in &p.scs {
-        let sub = sc_to_bytes(sc);
-        put_u32(&mut b, sub.len() as u32);
-        b.extend_from_slice(&sub);
-    }
-    b
+    shout_sparse_encode(p)
 }
 pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
-    let mut sr = SectionReader::new(bytes);
-    let n = sr.u32().map_err(|e| e.to_string())?;
-    if n != 2 {
-        return Err("shout: unsupported sumcheck count".into());
-    }
-    let mut scs = vec![];
-    for _ in 0..n {
-        let size = sr.u32().map_err(|e| e.to_string())? as usize;
-        scs.push(sc_from_bytes(sr.take(size).map_err(|e| e.to_string())?)?);
-    }
-    if !sr.done() {
-        return Err("shout trailing bytes".into());
-    }
-    Ok(ShoutStageProof { scs })
+    shout_sparse_decode(bytes)
 }
 #[cfg(test)]
 #[path = "shout_j_tests.rs"]
 mod shout_j_tests;
+
+// Virtual Spartan hands its prior segment evaluations to this reduction.
+// Keep this isolated from c3 until the virtual-segment owner wires the seam.
+include!("shout_consumers.rs");
+include!("shout_codec.rs");
