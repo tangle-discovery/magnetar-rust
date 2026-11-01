@@ -204,8 +204,9 @@ def check_bundle(path):
         root = Path(temp)
         for name in ['before', 'after']:
             directory = root / name; directory.mkdir()
-            blob = path.parent / certificate[name + '_proof_artifact']
-            (directory / 'proof.bin').write_bytes(base64.b64decode(fenced(blob), validate=True))
+            blobs = certificate.get(name + '_proof_artifacts', [certificate.get(name + '_proof_artifact')])
+            encoded = ''.join(fenced(path.parent / blob) for blob in blobs)
+            (directory / 'proof.bin').write_bytes(base64.b64decode(encoded, validate=True))
             (directory / 'anatomy.json').write_text(json.dumps(certificate[name]))
             for filename, value in certificate['frozen_files_hex'].items():
                 require(filename in ['input.bin', 'vk.bin', 'public.json'], 'frozen filename')
