@@ -16,7 +16,7 @@ def main():
         for p in encoded.iterdir():
             if p.is_file():p.unlink()
     for p in sorted(OUT.rglob('*')):
-        if not p.is_file() or 'encoded' in p.relative_to(OUT).parts or 'knowledge-proposal' in p.name or 'knowledge-packets' in p.parts:continue
+        if not p.is_file() or 'encoded' in p.relative_to(OUT).parts or p.name.startswith('knowledge-') or 'knowledge-packets' in p.parts:continue
         raw=p.read_bytes()
         try:raw.decode('utf-8');binary=False
         except UnicodeDecodeError:binary=True

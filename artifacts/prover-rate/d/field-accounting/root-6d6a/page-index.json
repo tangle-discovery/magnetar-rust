@@ -1,0 +1,580 @@
+{
+  "files": [
+    {
+      "raw_path": "build.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/build.log.md",
+      "sha256": "fd2802c29eea140abc077b0754492524bcad67b4a4607fea3f726ad74d1e90da",
+      "bytes": 38902
+    },
+    {
+      "raw_path": "changed-proof.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/changed-proof.log.md",
+      "sha256": "28bca950b5bfcdf2f26b0b8f3aecb5bc8b44967a182d813972996928f9c89530",
+      "bytes": 98
+    },
+    {
+      "raw_path": "changed-public.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/changed-public.log.md",
+      "sha256": "3f8ee6330d905a5c99aaf1421da925ca831ec67874ad71ba394bdd3dda6653b4",
+      "bytes": 93
+    },
+    {
+      "raw_path": "changed-request.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/changed-request.log.md",
+      "sha256": "fd20be62c25f191bc436f6cefb670ea2845a82a7486b39e8f1f2c9d51538ad13",
+      "bytes": 122
+    },
+    {
+      "raw_path": "checkout.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/checkout.log.md",
+      "sha256": "227fee26b8e7980c1f3522ab6ab97b7f28ac5be601b49643274a07c2b776a042",
+      "bytes": 139
+    },
+    {
+      "raw_path": "code-commit.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/code-commit.log.md",
+      "sha256": "ebd79a3d12b647f619e7ba1ab7b7a827efd74a9d3de35831b0d74a196dba5207",
+      "bytes": 261
+    },
+    {
+      "raw_path": "code-push.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/code-push.log.md",
+      "sha256": "84dc19bc69dae8dfe3248e7e73b6c2dd1b41bcf37e6865dbf7ecb6f0bcd6470d",
+      "bytes": 205
+    },
+    {
+      "raw_path": "commands.jsonl",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/commands.jsonl.md",
+      "sha256": "b78a009e085ab139df298f36281b99eadd4cddafd87b33e3c8c089ad13b7ac8b",
+      "bytes": 4518
+    },
+    {
+      "raw_path": "core-costs-with-counts.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/core-costs-with-counts.json.md",
+      "sha256": "815a403ddf2f264c0ede3ea39b46b19a7a84f02096dd34bb82c9b654dc30403b",
+      "bytes": 36495
+    },
+    {
+      "raw_path": "core-costs.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/core-costs.log.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "raw_path": "core_costs.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/core_costs.py.md",
+      "sha256": "846b47716e989677d263c0b9da530706514c66701c54853fb87cade4db8c2f86",
+      "bytes": 2884
+    },
+    {
+      "raw_path": "count-freeze.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/count-freeze.json.md",
+      "sha256": "574861aa76bf13091033f32dc1dea31160aea08fe81c5591218dbf0ae8411317",
+      "bytes": 27648
+    },
+    {
+      "raw_path": "count.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/count.log.md",
+      "sha256": "0adddbde2994537bdf1b4b2200d66c9fd1eaeb69a57942357b7a0909bdd1d5cb",
+      "bytes": 895
+    },
+    {
+      "raw_path": "counts-root-schema.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/counts-root-schema.json.md",
+      "sha256": "ebbeacf3d4b80139f3257c76b2bddbe276c12a81e731937552c15746b967d7a3",
+      "bytes": 29560
+    },
+    {
+      "raw_path": "encoded/__pycache____core_costs.cpython-313.pyc.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/__pycache____core_costs.cpython-313.pyc.part000.b64.md",
+      "sha256": "9330618ce9bd380b51c0877ea931b6144cd908f6537bf2691545b154f7ceb0f8",
+      "bytes": 3636
+    },
+    {
+      "raw_path": "encoded/counts.jsonl.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/counts.jsonl.part000.b64.md",
+      "sha256": "82f5353c7613d01928a22118b8a0ed145b21cf68256cd397604a90460c83f68b",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/counts.jsonl.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/counts.jsonl.part001.b64.md",
+      "sha256": "0e6fcbdac85d6ed1ffb7b7f8643f415ca5da5a9a34f23650e0b116d6f2a2d296",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/counts.jsonl.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/counts.jsonl.part002.b64.md",
+      "sha256": "b486e37f7ebb51542e7b3993a573607c059d69bc7c178ceb855108f006da75c0",
+      "bytes": 129508
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part000.b64.md",
+      "sha256": "2d05809b97f44181805649dc55ec0fc1928dd3abecc047cc0b1e7e4726d06059",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part001.b64.md",
+      "sha256": "acdaa885c0c79943a67ac0b9682f85846f3efdec10ea347d530ceea1f1562829",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part002.b64.md",
+      "sha256": "f368653388e4aaee9fe826ced0ba7588c1e05adfbc1c0cf521c252bf00be6f41",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part003.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part003.b64.md",
+      "sha256": "212657bb79254ead1bc0b6550807ec5150a3b0c1c955c65eec4dc01cbf593c24",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part004.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part004.b64.md",
+      "sha256": "07ce2374587050d1d756989f737379e4ca84f49f4950413f0027eb17f5e385f3",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part005.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part005.b64.md",
+      "sha256": "f021c4c27421b9fe1d0b156c0dd3997cb8f617c9938dd280a454f167b5fcaf77",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part006.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part006.b64.md",
+      "sha256": "95010be77a77aa0346ae894c1180f6c11d3d2e0b29d8ec26df4f60e453584fbf",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/frozen-count-bin__magnetar-prove.part007.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/frozen-count-bin__magnetar-prove.part007.b64.md",
+      "sha256": "b085337dd61c4a93574fcfca6c0c2d20c4068ed8cfc401e1d6e5ef04af96f7c2",
+      "bytes": 86024
+    },
+    {
+      "raw_path": "encoded/manifest.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/manifest.json.md",
+      "sha256": "4722f17b2f10bf79acd64d3f3476fcdf28c75eb34d346ca9aa5c1916080c5324",
+      "bytes": 6890
+    },
+    {
+      "raw_path": "encoded/native__samples.jsonl.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/native__samples.jsonl.part000.b64.md",
+      "sha256": "d2c15ec4e299fdea50e0cdfcf07a945d95125c212686d0419a40d5ba32d0b3b3",
+      "bytes": 82917
+    },
+    {
+      "raw_path": "encoded/program.elf.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/program.elf.part000.b64.md",
+      "sha256": "737091656de59e38a63b2f9be0588047a6a840dd559319de86de856a3d36a98d",
+      "bytes": 223
+    },
+    {
+      "raw_path": "encoded/proof.bin.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/proof.bin.part000.b64.md",
+      "sha256": "42e02a7bae3538cfa6ab3b73e0b2a46d72f11386b2da61f146f9e4e17001b639",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/proof.bin.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/proof.bin.part001.b64.md",
+      "sha256": "10cd3e2cbc550a99100546cf73b44316f94a302fed1b9b3ba992601bc0f094f1",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/proof.bin.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/proof.bin.part002.b64.md",
+      "sha256": "4ff0366ca351c08d9da68613d0ba44c7eaed4d494b363b529bf3d2a3f26f2a60",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/proof.bin.part003.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/proof.bin.part003.b64.md",
+      "sha256": "75480885485dc01e90e50787716082c457a306de19f8a6df424b122562ddec5a",
+      "bytes": 31922
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-preprocess.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-preprocess.part000.b64.md",
+      "sha256": "b7f5f76ac5e2cc5017166dd1c1f718e07306b4bf2c8d0e588d2464de5db32afa",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-preprocess.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-preprocess.part001.b64.md",
+      "sha256": "1fb5e916b858b221e13b3ba9df21abb567072a4ccf878e12e796184edc831660",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-preprocess.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-preprocess.part002.b64.md",
+      "sha256": "6ed47c425e2a795fb9048b0f6bf6e3d1c8625bf1f22a0e19b2fabfad7ebac219",
+      "bytes": 40338
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part000.b64.md",
+      "sha256": "922c2862c08fed4f108cb0b167185f74bc528cd83760d6a4777250d7fd050cca",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part001.b64.md",
+      "sha256": "8d6ea373fe0ca141388008876ebf5b07d864f532c448ea5c0bca10e373046b1e",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part002.b64.md",
+      "sha256": "68d09ef377aa825a4a0f5fa90710572e9a3a9ec74687b99a8daca1d32d8a2a64",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part003.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part003.b64.md",
+      "sha256": "b3b3560f7d0eca5a3214441616ce752639e1127f813b483d3528c13736ca2bbc",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part004.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part004.b64.md",
+      "sha256": "b6fd01aa4a852c98a31791b40de2fb639e1f087dc753c81307e98f25e5cddceb",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part005.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part005.b64.md",
+      "sha256": "626e7a44896e21472c0d0350543619ea1c3b05585a67aa6fc691e999cecf170a",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part006.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part006.b64.md",
+      "sha256": "8446136d2851a475a668555f3c670d3a24323f4611c8ec9ca36b843c75ce4b2c",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-prove.part007.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-prove.part007.b64.md",
+      "sha256": "83b11316155d0637be716ddd6d0f4c846bd9c80fa85453eea9471218189a68ad",
+      "bytes": 66912
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-verify.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-verify.part000.b64.md",
+      "sha256": "c29d801c5718b2e20c1ba2e44d81b2336f247236796aff93e966f1889d7f0d3d",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-verify.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-verify.part001.b64.md",
+      "sha256": "3fc43cdfe85cb84bc6f82fe973e38a72d577a6ce89c59310f056cbcbb1ba774b",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-verify.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-verify.part002.b64.md",
+      "sha256": "8b9e0396b33d6d04ae4d913ede5d7ac1a4ff21076a1fc750c623aca979a80586",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/root-frozen-bin__magnetar-verify.part003.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/root-frozen-bin__magnetar-verify.part003.b64.md",
+      "sha256": "013088170a8a64cab6f805e0f3849abfd3a74900749b17cf3e12ea87a4fd0003",
+      "bytes": 131394
+    },
+    {
+      "raw_path": "encoded/seed.bin.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/seed.bin.part000.b64.md",
+      "sha256": "416195b7346a543591815d3c03fe84abfe2b1f7abcb1fc982298eb921a10899b",
+      "bytes": 77
+    },
+    {
+      "raw_path": "encoded/verify-inputs__changed-proof.bin.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/verify-inputs__changed-proof.bin.part000.b64.md",
+      "sha256": "42e02a7bae3538cfa6ab3b73e0b2a46d72f11386b2da61f146f9e4e17001b639",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/verify-inputs__changed-proof.bin.part001.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/verify-inputs__changed-proof.bin.part001.b64.md",
+      "sha256": "9a4046076f6e43c8d7f35b2bde726a0943cc0cbce31888ca16797c56888b2711",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/verify-inputs__changed-proof.bin.part002.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/verify-inputs__changed-proof.bin.part002.b64.md",
+      "sha256": "4ff0366ca351c08d9da68613d0ba44c7eaed4d494b363b529bf3d2a3f26f2a60",
+      "bytes": 240000
+    },
+    {
+      "raw_path": "encoded/verify-inputs__changed-proof.bin.part003.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/verify-inputs__changed-proof.bin.part003.b64.md",
+      "sha256": "9589f668056e5fc7c14a36f59f36eca3adb29d8104cdf4150f5b1f9e055e34ee",
+      "bytes": 31922
+    },
+    {
+      "raw_path": "encoded/verify-inputs__vk.bin.part000.b64",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/encoded/verify-inputs__vk.bin.part000.b64.md",
+      "sha256": "ca3b7aa0158c2054a84ff41c94190f4908afabac959989202528de7f61d59ecd",
+      "bytes": 240
+    },
+    {
+      "raw_path": "export-controls.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/export-controls.json.md",
+      "sha256": "429dd5e008571d6fbd73fdb592f0b9b57c2d3bed6146c5fc8ac9e6f14a89c94b",
+      "bytes": 7556
+    },
+    {
+      "raw_path": "export-controls.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/export-controls.log.md",
+      "sha256": "ab063dd6be97d597f773575e227cb356c6a8c2eaf4a9106466dc39b5b6d6c39d",
+      "bytes": 44
+    },
+    {
+      "raw_path": "export.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/export.log.md",
+      "sha256": "185623e1dc49738df73862035e3557bd7e5917fe22aa8602f427b788c55fac5e",
+      "bytes": 30
+    },
+    {
+      "raw_path": "honest.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/honest.log.md",
+      "sha256": "757c11a5dcb8e7987f6c17faa1d8170a4f92d4ab8d93e56029738e498def723d",
+      "bytes": 38
+    },
+    {
+      "raw_path": "native/events.jsonl",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/events.jsonl.md",
+      "sha256": "78f2f1a3d12f0a40e8fc4963966243ba5ba66a53bc7e306c15b7d103b4e61b24",
+      "bytes": 120161
+    },
+    {
+      "raw_path": "native/final.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/final.json.md",
+      "sha256": "b232c72a87b5411235aa2c8a4c6096e6dbc6503a4c1fe1ae8b619b515925c634",
+      "bytes": 975
+    },
+    {
+      "raw_path": "native/meta.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/meta.json.md",
+      "sha256": "ae0177b42b32e737067c5d83b404e8393c5e1349cf462a52691098fb30997ba7",
+      "bytes": 26076
+    },
+    {
+      "raw_path": "native/partial.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/partial.json.md",
+      "sha256": "7ad9e4cf692b0c00e4b92c2db775a2e09a47162d4d6c5a3538d8818304afe62a",
+      "bytes": 253
+    },
+    {
+      "raw_path": "native/stderr.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/stderr.log.md",
+      "sha256": "d018294dbe408e5e10db2f3545e0f083d8b99391276b67c455bd321ce23bdd78",
+      "bytes": 33095
+    },
+    {
+      "raw_path": "native/stdout.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/native/stdout.log.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "raw_path": "overlay.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/overlay.json.md",
+      "sha256": "4a6bbd4152278dbe417b0f0cdf75ed0cb5ba6da86f36f76fc69ae556c6d89ad2",
+      "bytes": 10558
+    },
+    {
+      "raw_path": "overlay.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/overlay.log.md",
+      "sha256": "74c10e2512e2e808f77c0730c0be62dcc8378ad4c30f27f5dea04dc509c8d504",
+      "bytes": 90
+    },
+    {
+      "raw_path": "preprocess.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/preprocess.log.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "raw_path": "public.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/public.json.md",
+      "sha256": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+      "bytes": 187
+    },
+    {
+      "raw_path": "receipt.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/receipt.json.md",
+      "sha256": "41f6ef97bd302ec697964c19fbb7f72fdd75bdea32fa0d5be0443230110cb4e0",
+      "bytes": 1833
+    },
+    {
+      "raw_path": "recheck.err",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/recheck.err.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "raw_path": "recheck.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/recheck.json.md",
+      "sha256": "92446eea94386c898ece6a2283b3776ae2b4d74db7d4b0174c8541dd360caf50",
+      "bytes": 2520
+    },
+    {
+      "raw_path": "root-timing/changed-proof.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/changed-proof.log.md",
+      "sha256": "a346dce53c251e99e7080981484f23a9628f789674b5894842c639285c442dde",
+      "bytes": 1097
+    },
+    {
+      "raw_path": "root-timing/changed-request.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/changed-request.log.md",
+      "sha256": "303a6733d674f677a180020d6e676344ccf1cecdcc83671df3a4dde8888feb04",
+      "bytes": 122
+    },
+    {
+      "raw_path": "root-timing/core-costs.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/core-costs.json.md",
+      "sha256": "4adbe667d00befb2ebd442e612e6a98f7b9ad4fbf7f65c8e9978db32ba79aa99",
+      "bytes": 5524
+    },
+    {
+      "raw_path": "root-timing/honest.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/honest.log.md",
+      "sha256": "bacdd1c655500a8d4f36a9fbba84791697c30b55b50801fddad4275e0966563c",
+      "bytes": 2844
+    },
+    {
+      "raw_path": "root-timing/identity.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/identity.json.md",
+      "sha256": "933def2c4dfe56fc9585033dffe9b0e5af4f0a9ec7d5095f023b37f55dd56609",
+      "bytes": 699
+    },
+    {
+      "raw_path": "root-timing/native/final.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/native/final.json.md",
+      "sha256": "a0f6b3b1a38741916e2ed12026899e5c1b00695853125a9a0096fe4b4e572f02",
+      "bytes": 984
+    },
+    {
+      "raw_path": "root-timing/native/meta.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/native/meta.json.md",
+      "sha256": "8da3fd57c6515c62f84ac006cb372704e7c1deac09f398753343e243333492f4",
+      "bytes": 21982
+    },
+    {
+      "raw_path": "root-timing/stages.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/stages.json.md",
+      "sha256": "80b153d05a14dd79d940317fce6a74dbadd726aa493c83f763c3bf5968b9af8b",
+      "bytes": 5707
+    },
+    {
+      "raw_path": "root-timing/trace.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/root-timing/trace.json.md",
+      "sha256": "a8680786659b8f1e34cfaf6b43948b7883584e0dd60fbfcce972b1ca9cdcea37",
+      "bytes": 262
+    },
+    {
+      "raw_path": "run.log",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/run.log.md",
+      "sha256": "c2796832d8d5de8be59ffd4cd0bfa5969f7ae00aa699918c1af69f6f63941c26",
+      "bytes": 47
+    },
+    {
+      "raw_path": "source/field_accounting.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_accounting.py.md",
+      "sha256": "969ff30c9a8c123a6b64bf6be4ce8bbd4ac475bdc7aa6d845c2279892b7d92e1",
+      "bytes": 6126
+    },
+    {
+      "raw_path": "source/field_count_assess.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_count_assess.py.md",
+      "sha256": "0f28c5dbe70dd8322127b4cdfba931e12ea7d2972c634f8494a77554365f3306",
+      "bytes": 5801
+    },
+    {
+      "raw_path": "source/field_count_controls.rs",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_count_controls.rs.md",
+      "sha256": "d80acee72334f733b70729911ce6f5f01636d32fc495ff0e77ff4f88feff78c6",
+      "bytes": 1240
+    },
+    {
+      "raw_path": "source/field_counter.rs",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_counter.rs.md",
+      "sha256": "ea19a177e37b59b82c77007934004b987d4f73762878f4debc70ef4f9bca95c1",
+      "bytes": 5731
+    },
+    {
+      "raw_path": "source/field_export.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_export.py.md",
+      "sha256": "be481870fc4870f449ed4e506f300befc9996e308c6d8748bbc612904a08f196",
+      "bytes": 4959
+    },
+    {
+      "raw_path": "source/field_export_controls.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_export_controls.py.md",
+      "sha256": "1eea9761546d4f19f02dad7779eccc287c551a4d40911e72ed25e053c60f9e08",
+      "bytes": 3070
+    },
+    {
+      "raw_path": "source/field_pack.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_pack.py.md",
+      "sha256": "074eb898d0527b7432452633015b9b60e2b0de597f6f71e639d73f24d5b3013b",
+      "bytes": 1966
+    },
+    {
+      "raw_path": "source/field_pages.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/field_pages.py.md",
+      "sha256": "781ccaa29f533667faf2ea665e8e30f370c9ece85780bb4fbb6f5f5a2228016b",
+      "bytes": 3236
+    },
+    {
+      "raw_path": "source/root_field_count.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/root_field_count.py.md",
+      "sha256": "b4a971949b732506688c51711b8b79758fedcb550ded0194908d81c92196f4e6",
+      "bytes": 6231
+    },
+    {
+      "raw_path": "source/root_field_materialize.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/root_field_materialize.py.md",
+      "sha256": "ce8764f4822ed1e92e292b8b922cdcbbb955bf4f73f3a755714c2fcedc5cc76f",
+      "bytes": 2093
+    },
+    {
+      "raw_path": "source/root_field_pages.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/root_field_pages.py.md",
+      "sha256": "a4b88b04907b310f63d32b4591467f2e54f285c80eb44e55a72a6aedc91f77a4",
+      "bytes": 2602
+    },
+    {
+      "raw_path": "source/root_field_recheck.py",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/source/root_field_recheck.py.md",
+      "sha256": "e1215fd5f15324e7c04053457e4bac70e95c51cef2e9195a3d4c32a54cb8f9c4",
+      "bytes": 3092
+    },
+    {
+      "raw_path": "summary.md",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/summary.md.md",
+      "sha256": "b996e51618a54ba4ea155753f18e52b0fc8612a68c5d74883eac0d68a20b3c5a",
+      "bytes": 5984
+    },
+    {
+      "raw_path": "verify-inputs/changed-public.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/verify-inputs/changed-public.json.md",
+      "sha256": "c00a938262757334a5f4e70503c3d46592e06d578f3af6dbca68075639dcb4a2",
+      "bytes": 186
+    },
+    {
+      "raw_path": "verify-inputs/public.json",
+      "page_path": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/root-6d6a/verify-inputs/public.json.md",
+      "sha256": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+      "bytes": 187
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "format": "gzip-mtime0/base64; concatenated pieces",
+  "files": [
+    {
+      "path": "__pycache__/core_costs.cpython-313.pyc",
+      "chunks": [
+        "encoded/__pycache____core_costs.cpython-313.pyc.part000.b64"
+      ],
+      "raw_bytes": 4456,
+      "raw_sha256": "d39cb8d310a0c349b227b4b254d86bbe011cecb7f9dec76f601dc533fd5f79b9",
+      "gzip_sha256": "ef2507aab16d126c329b7b227be9c86191a3eb2ed4c9ef21979d198bb313a8d5",
+      "executable": false
+    },
+    {
+      "path": "counts.jsonl",
+      "chunks": [
+        "encoded/counts.jsonl.part000.b64",
+        "encoded/counts.jsonl.part001.b64",
+        "encoded/counts.jsonl.part002.b64"
+      ],
+      "raw_bytes": 8067855,
+      "raw_sha256": "2c50baa4ba4335f63da0cff89d30805258cbf60e42a06fdf550fce9d3610ae5a",
+      "gzip_sha256": "019e3c133dd81514cc10d58cfdc2ad6a3ac4a34774b49e3b9afeaa528274012c",
+      "executable": false
+    },
+    {
+      "path": "frozen-count-bin/magnetar-prove",
+      "chunks": [
+        "encoded/frozen-count-bin__magnetar-prove.part000.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part001.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part002.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part003.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part004.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part005.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part006.b64",
+        "encoded/frozen-count-bin__magnetar-prove.part007.b64"
+      ],
+      "raw_bytes": 3890320,
+      "raw_sha256": "a0cabedbe837a5741ab0bc071dd6e53a0b433bce52993339d2a976a10dd116af",
+      "gzip_sha256": "04397ecc6c4137b0db656e99ce1dab1f91b8afd5461a1f27028a0103b1bfea1b",
+      "executable": true
+    },
+    {
+      "path": "native/samples.jsonl",
+      "chunks": [
+        "encoded/native__samples.jsonl.part000.b64"
+      ],
+      "raw_bytes": 490300,
+      "raw_sha256": "901db4a3852a801771db7513aeeca15fe9fcf65565fd660758da4f9964a6b467",
+      "gzip_sha256": "e620fe1b94b5503a667982c5a396d4a1ccb33e266ce35c73e9965dd2a4584d5b",
+      "executable": false
+    },
+    {
+      "path": "program.elf",
+      "chunks": [
+        "encoded/program.elf.part000.b64"
+      ],
+      "raw_bytes": 4228,
+      "raw_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+      "gzip_sha256": "3702ae7e72ec820fe38497b202921ebcd8c16e253e20ca44a45c710558d30b81",
+      "executable": false
+    },
+    {
+      "path": "proof.bin",
+      "chunks": [
+        "encoded/proof.bin.part000.b64",
+        "encoded/proof.bin.part001.b64",
+        "encoded/proof.bin.part002.b64",
+        "encoded/proof.bin.part003.b64"
+      ],
+      "raw_bytes": 879988,
+      "raw_sha256": "6f3513bec8ba9e64d43ce9bc736a06296e3875e5983ee6ab951ecc1cc331a15c",
+      "gzip_sha256": "68e346bd8af1268528629998410509697b5c6789751efcbe071e6ae11d4f9ada",
+      "executable": false
+    },
+    {
+      "path": "root-frozen-bin/magnetar-preprocess",
+      "chunks": [
+        "encoded/root-frozen-bin__magnetar-preprocess.part000.b64",
+        "encoded/root-frozen-bin__magnetar-preprocess.part001.b64",
+        "encoded/root-frozen-bin__magnetar-preprocess.part002.b64"
+      ],
+      "raw_bytes": 1364744,
+      "raw_sha256": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+      "gzip_sha256": "43af83fcc3b916d29fc56853ac1d4ed3a98a1acd71c4e09ceda9512ce2de6e11",
+      "executable": true
+    },
+    {
+      "path": "root-frozen-bin/magnetar-prove",
+      "chunks": [
+        "encoded/root-frozen-bin__magnetar-prove.part000.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part001.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part002.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part003.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part004.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part005.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part006.b64",
+        "encoded/root-frozen-bin__magnetar-prove.part007.b64"
+      ],
+      "raw_bytes": 3839472,
+      "raw_sha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "gzip_sha256": "ea5886b95a1f04e9e527b16632bb3e62630fccd4ddb170a78c9486e72c58c56f",
+      "executable": true
+    },
+    {
+      "path": "root-frozen-bin/magnetar-verify",
+      "chunks": [
+        "encoded/root-frozen-bin__magnetar-verify.part000.b64",
+        "encoded/root-frozen-bin__magnetar-verify.part001.b64",
+        "encoded/root-frozen-bin__magnetar-verify.part002.b64",
+        "encoded/root-frozen-bin__magnetar-verify.part003.b64"
+      ],
+      "raw_bytes": 1972536,
+      "raw_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "gzip_sha256": "3a86e8278970e3484f43bd4482847483aaf0aa11ad7d782baf51a8537dab9e2b",
+      "executable": true
+    },
+    {
+      "path": "seed.bin",
+      "chunks": [
+        "encoded/seed.bin.part000.b64"
+      ],
+      "raw_bytes": 32,
+      "raw_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "gzip_sha256": "463057605e47a7490faf64e931236398026db9c923414010ee3d6f9b63d31c68",
+      "executable": false
+    },
+    {
+      "path": "verify-inputs/changed-proof.bin",
+      "chunks": [
+        "encoded/verify-inputs__changed-proof.bin.part000.b64",
+        "encoded/verify-inputs__changed-proof.bin.part001.b64",
+        "encoded/verify-inputs__changed-proof.bin.part002.b64",
+        "encoded/verify-inputs__changed-proof.bin.part003.b64"
+      ],
+      "raw_bytes": 879988,
+      "raw_sha256": "4bd8ecf2e147350773744ddca420fdd82d3491f345251a9c93f50185fa5991bd",
+      "gzip_sha256": "9fc5af9c124037395b3f60f0144f91cb740a25aa1c98fb5cbf332a3cc55b499e",
+      "executable": false
+    },
+    {
+      "path": "verify-inputs/proof.bin",
+      "chunks": [
+        "encoded/proof.bin.part000.b64",
+        "encoded/proof.bin.part001.b64",
+        "encoded/proof.bin.part002.b64",
+        "encoded/proof.bin.part003.b64"
+      ],
+      "raw_bytes": 879988,
+      "raw_sha256": "6f3513bec8ba9e64d43ce9bc736a06296e3875e5983ee6ab951ecc1cc331a15c",
+      "gzip_sha256": "68e346bd8af1268528629998410509697b5c6789751efcbe071e6ae11d4f9ada",
+      "executable": false
+    },
+    {
+      "path": "verify-inputs/vk.bin",
+      "chunks": [
+        "encoded/verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    },
+    {
+      "path": "vk.bin",
+      "chunks": [
+        "encoded/verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    }
+  ]
+}

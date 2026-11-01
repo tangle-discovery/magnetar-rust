@@ -1,0 +1,19 @@
+{
+  "batches": [
+    {
+      "name": "priority",
+      "pages": 50,
+      "bytes": 282987,
+      "sha256": "7895f0359a4ab5c8acbcd8b086214bee1df7991f3e0707507cfdf3512940a0fb",
+      "proposal": "knowledge-priority-proposal.txt"
+    },
+    {
+      "name": "archive",
+      "pages": 48,
+      "bytes": 7310512,
+      "sha256": "429c828887c29a28eaf813986227e89fbdd714e070940bc3b4cdf2b87a5e5d07",
+      "proposal": "knowledge-archive-proposal.txt"
+    }
+  ],
+  "canonical": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting-root-6d6a.md"
+}
