@@ -1,0 +1,88 @@
+{
+  "kind": "evidence",
+  "observed_utc": "2026-11-01T00:01:35.266283+00:00",
+  "native_source_base": "464ca042f9626e9634f90935f566061d1c5c75d6",
+  "root_main_fetched": "3beff8ef0b8d29ba2d2b2c958db50aa2d28d4312",
+  "root_main_native_diff_from_base": "",
+  "lead_source_commit": "fa112854842f7e7a7aea1b06dff13458a2b8c38d",
+  "hostname": "978fdd791b60",
+  "description": "9 retired RV64I instructions, 7-row register SLL, 15 active virtual rows plus one halted row; proof geometry16",
+  "commands": 12,
+  "cases": [
+    {
+      "requested": 8,
+      "prove_exit": 1,
+      "verifications": []
+    },
+    {
+      "requested": 9,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 8,
+          "exit": 1
+        },
+        {
+          "requested": 9,
+          "exit": 0
+        },
+        {
+          "requested": 10,
+          "exit": 1
+        }
+      ],
+      "proof_log_t": 4,
+      "proof_retired": 9,
+      "virtual_padded_rows": 16
+    },
+    {
+      "requested": 10,
+      "prove_exit": 0,
+      "verifications": [
+        {
+          "requested": 8,
+          "exit": 1
+        },
+        {
+          "requested": 9,
+          "exit": 1
+        },
+        {
+          "requested": 10,
+          "exit": 0
+        }
+      ],
+      "proof_log_t": 4,
+      "proof_retired": 9,
+      "virtual_padded_rows": 16
+    }
+  ],
+  "binary_hashes": {
+    "magnetar-prove": "5895fca5b186ccb784338f7e464ef10672b10a3c1766272e18319cabf0a3fc34",
+    "magnetar-preprocess": "e5eca5d24b699b886c60e1d1172103a535fd0be6b3a5444eeddf24d8c34251b3",
+    "magnetar-verify": "d5b8426b56d530b043c262fd3f8c447053e3c6010eea7e43c9c488323c64b0a4"
+  },
+  "source_hashes": {
+    "artifacts/verify-growth/lead-j/expansion/check-expansion.rs": "569b73aae1d76c77beef0c9537b3444a94939d8091dbdc4d559ef046773b834e",
+    "artifacts/verify-growth/lead-j/expansion/check-expansion.py": "dd580441a26aff8f1528edfe4a33d36fc8197c6aefe8e87fab140787ba071014",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mvm/src/virt.rs": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+    "crates/mprove/src/c3.rs": "2cbbe38e38bd7ccc9ba8a3ca89308e0ed0cc5b510de291f8d35728697eb4f095",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mprove/src/budget.rs": "9d15aa51bac9e751937e5ed63fcbf8e394cd04ee8afef78dbf27473347ceac8c"
+  },
+  "expected_pass_substring": "NATIVE_MULTIROW_REQUESTED_BOUNDARY_PASS",
+  "actual_stdout": "command=0 exit=0\ncommand=1 exit=0\ncommand=2 exit=0\ncommand=3 exit=1\ncommand=4 exit=0\ncommand=5 exit=1\ncommand=6 exit=0\ncommand=7 exit=1\ncommand=8 exit=0\ncommand=9 exit=1\ncommand=10 exit=1\ncommand=11 exit=0\nNATIVE_MULTIROW_REQUESTED_BOUNDARY_PASS\n",
+  "independent_native_stdout": "REGISTER_SLL_STATIC_EXPANSION pc=65544 start=2 rows=7\nARCHITECTURAL requested=8 NotHalted { cycles: 8, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nMICRO requested=8 records=14 SLL_rows=7 SLL_retire_rows=1 end=NotHalted { cycles: 14, retired: 8, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nROW requested=8 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false\nROW requested=8 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false\nROW requested=8 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false\nROW requested=8 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false\nROW requested=8 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false\nROW requested=8 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false\nROW requested=8 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false\nROW requested=8 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false\nROW requested=8 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false\nROW requested=8 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false\nROW requested=8 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false\nROW requested=8 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false\nROW requested=8 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false\nROW requested=8 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false\nARCHITECTURAL requested=9 Halted { cycles: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nMICRO requested=9 records=16 SLL_rows=7 SLL_retire_rows=1 end=Halted { cycles: 16, retired: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nROW requested=9 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false\nROW requested=9 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false\nROW requested=9 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false\nROW requested=9 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false\nROW requested=9 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false\nROW requested=9 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false\nROW requested=9 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false\nROW requested=9 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false\nROW requested=9 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false\nROW requested=9 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false\nROW requested=9 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false\nROW requested=9 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false\nROW requested=9 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false\nROW requested=9 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false\nROW requested=9 row=14 pc=65568 micro_pc=14 retires=true retired=9 halted=false\nROW requested=9 row=15 pc=0 micro_pc=15 retires=false retired=9 halted=true\nARCHITECTURAL requested=10 Halted { cycles: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nMICRO requested=10 records=16 SLL_rows=7 SLL_retire_rows=1 end=Halted { cycles: 16, retired: 9, output: [96, 0, 0, 0, 0, 0, 0, 0] }\nROW requested=10 row=0 pc=65536 micro_pc=0 retires=true retired=1 halted=false\nROW requested=10 row=1 pc=65540 micro_pc=1 retires=true retired=2 halted=false\nROW requested=10 row=2 pc=65544 micro_pc=2 retires=false retired=2 halted=false\nROW requested=10 row=3 pc=65544 micro_pc=3 retires=false retired=2 halted=false\nROW requested=10 row=4 pc=65544 micro_pc=4 retires=false retired=2 halted=false\nROW requested=10 row=5 pc=65544 micro_pc=5 retires=false retired=2 halted=false\nROW requested=10 row=6 pc=65544 micro_pc=6 retires=false retired=2 halted=false\nROW requested=10 row=7 pc=65544 micro_pc=7 retires=false retired=2 halted=false\nROW requested=10 row=8 pc=65544 micro_pc=8 retires=true retired=3 halted=false\nROW requested=10 row=9 pc=65548 micro_pc=9 retires=true retired=4 halted=false\nROW requested=10 row=10 pc=65552 micro_pc=10 retires=true retired=5 halted=false\nROW requested=10 row=11 pc=65556 micro_pc=11 retires=true retired=6 halted=false\nROW requested=10 row=12 pc=65560 micro_pc=12 retires=true retired=7 halted=false\nROW requested=10 row=13 pc=65564 micro_pc=13 retires=true retired=8 halted=false\nROW requested=10 row=14 pc=65568 micro_pc=14 retires=true retired=9 halted=false\nROW requested=10 row=15 pc=0 micro_pc=15 retires=false retired=9 halted=true\nINDEPENDENT_MULTIROW_BOUNDARY_PASS\n",
+  "proof9_sha256": "494456e4d7eb4aa8291c56e7efe42e9b425545fa492d0058a0a687d8ae8cf2e2",
+  "proof10_sha256": "8d0128df8f2af2616c6914af0aa05d17d8647808e6e12473a4bf179b0b9ccbef",
+  "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "rerun": [
+    "python3",
+    "artifacts/verify-growth/lead-j/expansion/check-expansion.py",
+    "--out",
+    "FRESH_OUTPUT"
+  ],
+  "scope": "Independent native replay of worker multi-row retirement boundary on existing repaired native binaries. No native source mutation. Required full soundness gaps remain open."
+}
