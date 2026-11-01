@@ -61,6 +61,7 @@ pub struct ReductionReceipt {
 pub(crate) enum CheckedSpec {
     Prefix(PrefixState),
     Store(crate::store_consumer::StoreRouter),
+    Projection(crate::projection_consumer::Projection),
 }
 
 impl ReductionReceipt {
@@ -73,6 +74,16 @@ impl ReductionReceipt {
     pub fn outputs(&self) -> &[VirtualClaim] {
         &self.outputs
     }
+    /// Exact source subcube identities for a projection receipt. These
+    /// verifier-derived identities disambiguate equal-width splits. A PCS
+    /// adapter must authenticate the specified subcube, never infer it from
+    /// just (PolyId, point length). Legacy consumers have no such accessor.
+    pub fn projection_residuals(&self) -> Option<Vec<(crate::Segment, VirtualClaim)>> {
+        if let CheckedSpec::Projection(spec)=&self.spec {
+            Some(spec.targets().into_iter().zip(self.outputs.iter().cloned()).collect())
+        } else { None }
+    }
+
 }
 
 fn same_claim(a: &VirtualClaim, b: &VirtualClaim) -> bool {
@@ -318,6 +329,7 @@ pub enum SegmentRoute {
     Direct,
     PrefixState(PrefixState),
     Store(crate::store_consumer::StoreRouter),
+    Projection(crate::projection_consumer::Projection),
     Pending(String),
 }
 
@@ -358,6 +370,9 @@ impl ConsumerPlan {
             return Err(ConsumerError::Shape);
         }
         for (segment, route) in layout.segments.iter().filter(|s| !s.padding).zip(&routes) {
+            if let SegmentRoute::Projection(spec) = route {
+                spec.check_layout(layout, log_cycles, segment, &routes)?;
+            }
             if let SegmentRoute::Store(spec) = route {
                 spec.check_layout(layout, log_cycles, segment, &routes)?;
             }
@@ -419,7 +434,7 @@ impl ConsumerPlan {
             match route {
                 SegmentRoute::Direct => result.direct.push(input.clone()),
                 SegmentRoute::Pending(_) => return Err(ConsumerError::MissingConsumer(slot)),
-                SegmentRoute::PrefixState(_) | SegmentRoute::Store(_) => {
+                SegmentRoute::PrefixState(_) | SegmentRoute::Store(_) | SegmentRoute::Projection(_) => {
                     let matches: Vec<_> = receipts
                         .iter()
                         .enumerate()
@@ -432,6 +447,7 @@ impl ConsumerPlan {
                     let correct_spec = match (route, &receipt.spec) {
                         (SegmentRoute::PrefixState(a), CheckedSpec::Prefix(b)) => a == b,
                         (SegmentRoute::Store(a), CheckedSpec::Store(b)) => a == b,
+                        (SegmentRoute::Projection(a), CheckedSpec::Projection(b)) => a == b,
                         _ => false,
                     };
                     if !correct_spec || !same_claim(&receipt.input, input) {

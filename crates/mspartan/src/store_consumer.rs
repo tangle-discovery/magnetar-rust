@@ -13,10 +13,10 @@ use std::sync::Arc;
 /// checked against the layout, never accepted from a serialized proof.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ColumnTarget {
-    poly: PolyId,
-    log_width: usize,
-    suffix: u64,
-    column: usize,
+    pub(crate) poly: PolyId,
+    pub(crate) log_width: usize,
+    pub(crate) suffix: u64,
+    pub(crate) column: usize,
 }
 impl ColumnTarget {
     pub fn new(
@@ -35,7 +35,7 @@ impl ColumnTarget {
             column,
         })
     }
-    fn claim(&self, cycle: &[F256], value: F256) -> VirtualClaim {
+    pub(crate) fn claim(&self, cycle: &[F256], value: F256) -> VirtualClaim {
         let mut point = cycle.to_vec();
         point.extend(
             (0..self.log_width).map(|b| F256::from_k(mfield::K(((self.column >> b) & 1) as u128))),
@@ -46,7 +46,7 @@ impl ColumnTarget {
             value,
         }
     }
-    fn words(&self) -> Vec<u64> {
+    pub(crate) fn words(&self) -> Vec<u64> {
         let mut w = poly_words(self.poly).to_vec();
         w.extend([self.log_width as u64, self.suffix, self.column as u64]);
         w

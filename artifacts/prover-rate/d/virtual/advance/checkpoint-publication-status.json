@@ -1,0 +1,10 @@
+{
+  "status": "prepared_not_sent",
+  "page_paths": [
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/checkpoint-s6.md",
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/identity-s6.json.md"
+  ],
+  "proposal_sha256": "036a1f0f4aa7b0405d5efa054068c4e91b51f49bd359fd5ff75dc130f131b449",
+  "inherited22page": "UNCONFIRMED HTTP502; not retried",
+  "knowledge_read#1": "pending; not retried"
+}

@@ -27,6 +27,7 @@ pub mod simd;
 pub mod sparse_outer;
 pub mod consumer;
 pub mod store_consumer;
+pub mod projection_consumer;
 // Bit-packed witness storage + the lazy z view streamed by the sparse-outer
 // engine (the z_tables materialization collapse).
 mod zbits;

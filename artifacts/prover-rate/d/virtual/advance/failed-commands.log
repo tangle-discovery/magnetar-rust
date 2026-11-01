@@ -1,0 +1,3 @@
+Recovery attempt: git -C repo cherry-pick 8149e9e6 279c254a 149dccb8 9903f702 5a018569 7ea4d341 2fb06310 failed exit128: Committer identity unknown. Repaired repository-local identity from predecessor author and continued successfully.
+Read wrong historical work/ path with git show exited128; actual historical source is artifacts/prover-rate/d/virtual/continuation/state.md.
+rg unavailable; commands using rg exited127. Used grep and Python fallback. Cargo/rustc absent from PATH; preserved toolchain /nix/profile/bin will be used.

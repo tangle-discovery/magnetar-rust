@@ -1,0 +1,121 @@
+{
+  "utc": "2026-11-01T12:04:11.471966+00:00",
+  "cwd": "/home/agent/workspace/repo",
+  "PATH_addition": "/nix/profile/bin",
+  "source_files": {
+    "crates/mspartan/src/consumer.rs": "d859743e5baaa7e5ed7cebc4179d7bbcb933688558d18195d5630a14aa2a682f",
+    "crates/mspartan/src/store_consumer.rs": "1c3f002aaae2701742fd28071ff4ca6f55447cebd538ccea0c3db82f9ce9a0c4",
+    "crates/mspartan/src/projection_consumer.rs": "bab62353097180b99fd254a39a4ca64b221f1654b95f9f71df9ff2f07e42fc9b"
+  },
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "-u",
+        "RUSTC_WRAPPER",
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/baseline-build.log",
+      "log_sha256": "a3ab217c98e16dc6d50ed990360daa05e90f060c79f22409dc85410a56d10e0f"
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "RUSTC_WRAPPER",
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/build.log",
+      "log_sha256": "4ca6eed48bc2f32790a762ea57ad6df1f006ef30ce2ac1eaca77e891631719b7"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/selfcheck.log",
+      "log_sha256": "0543f4fc6bd5e53df6ece4bf92269cdcf034fa763a1d69c1db13d8cdf84ebb22"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "artifacts/prover-rate/d/virtual/advance/current-binding"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/current-binding.log",
+      "log_sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "RUSTC_WRAPPER",
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mspartan"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/all-properties.log",
+      "log_sha256": "f608c16c761fc87cf85f1b30f42fcdbb262fa7d54e66084ffddbe7cfc7b8361b"
+    },
+    {
+      "argv": [
+        "env",
+        "-u",
+        "RUSTC_WRAPPER",
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mspartan",
+        "--test",
+        "projection_consumers"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/final-properties.log",
+      "log_sha256": "d50c70d9b5d8af675bba4dd7b0fd9f3ac7c07257ded396aa87d178b8e73d5f8c"
+    },
+    {
+      "argv": [
+        "bash",
+        "artifacts/prover-rate/d/virtual/advance/run-native-projection.sh",
+        "artifacts/prover-rate/d/virtual/advance/native-hot"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/native-hot-projections.log",
+      "log_sha256": "b07240f971e16954e03901bc69f3884a4450cdb77d020143f55aba5d0d1376a3"
+    },
+    {
+      "argv": [
+        "artifacts/prover-rate/d/virtual/advance/native-hot/native-projection",
+        "--verify-lower",
+        "artifacts/prover-rate/d/virtual/advance/native-hot/input.bin",
+        "artifacts/prover-rate/d/virtual/advance/native-hot/vk.bin",
+        "artifacts/prover-rate/d/virtual/advance/native-hot/proof.bin",
+        "artifacts/prover-rate/d/virtual/advance/native-hot/public.json"
+      ],
+      "exit": 0,
+      "log": "artifacts/prover-rate/d/virtual/advance/program-free-hot.log",
+      "log_sha256": "01aa9da0cb53e6c37a2451573f15a3b6860e71fe45740adf5fde57767d360125"
+    }
+  ]
+}
