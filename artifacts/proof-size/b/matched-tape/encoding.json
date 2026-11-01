@@ -1,0 +1,65 @@
+[
+  {
+    "file": "before/proof.bin",
+    "encoded_file": "before/proof.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 473348,
+    "sha256": "1bac00d3f047e4ccbcda8078ea5bffb28583cb62d83a5b0dbfe9f6fc1d2df9ba"
+  },
+  {
+    "file": "before/vk.bin",
+    "encoded_file": "before/vk.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 155,
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+  },
+  {
+    "file": "before/input.bin",
+    "encoded_file": "before/input.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 32,
+    "sha256": "6df7db49115bd1babcfad7ddb60addcc10a0fb7ff0455b6aa146d7057a88efa7"
+  },
+  {
+    "file": "after/proof.bin",
+    "encoded_file": "after/proof.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 473364,
+    "sha256": "f10afd02eeb552f9e2bf811f1c6041f6c8389f1631746a0eb9fd1d6ef40a69d2"
+  },
+  {
+    "file": "after/vk.bin",
+    "encoded_file": "after/vk.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 155,
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41"
+  },
+  {
+    "file": "after/input.bin",
+    "encoded_file": "after/input.bin.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 32,
+    "sha256": "6df7db49115bd1babcfad7ddb60addcc10a0fb7ff0455b6aa146d7057a88efa7"
+  },
+  {
+    "file": "guest.elf",
+    "encoded_file": "guest.elf.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 4232,
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+  },
+  {
+    "file": "before/ledger.json",
+    "encoded_file": "before/ledger.json.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 277672,
+    "sha256": "e32f79f6446f9370247e799c58176d9b49d7e189a0dca3e616d8e1c6ce40dc90"
+  },
+  {
+    "file": "after/ledger.json",
+    "encoded_file": "after/ledger.json.gz.base64",
+    "encoding": "gzip+base64",
+    "bytes": 277641,
+    "sha256": "324ff7fb144a7e72b53d99b9027938f2a582b9f723c86aca35fbfe20895144d3"
+  }
+]

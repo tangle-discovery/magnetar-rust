@@ -1,0 +1,415 @@
+{
+  "kind": "matched-small-native-diagnostic",
+  "before_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "before_frozen_artifact": "d9b1c2da27981f02695e9c9203371f27660f2082",
+  "after_source": "e87e637c9ae9531bc92fe28a2d1f24d8e7e5b929",
+  "after_original_receipt_source": "e4f37af05a946c757d7cf9246049c57fdece11e1",
+  "after_c3_domain_integration": false,
+  "current_e20_bytes": "UNKNOWN",
+  "established_bits": 0,
+  "target_bits": 120,
+  "before_native_binaries": {
+    "magnetar-preprocess": "a8070c0e6e31509bbffad037238148fd9f7d8a71bd38b8a29cc3dba01eb0e57e",
+    "magnetar-prove": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243",
+    "magnetar-verify": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d",
+    "trace-receipt": "ea2d413948909877cdbf9f5a0116abc6d17f8226ad590f3a3968036760105c17"
+  },
+  "after_native_binaries": {
+    "magnetar-preprocess": "b423c04ae43744fea67def5391420cac43d41b08b911496db088316e604247a5",
+    "magnetar-prove": "ca3683069443b183702fb683f46b2632d49e5fea3ded33756503b9739fdd05ed",
+    "magnetar-verify": "8228c9d625aa8840c3533778a57217a7e46ec9228e2032a5f848f07d7495667d"
+  },
+  "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "input_sha256": "6df7db49115bd1babcfad7ddb60addcc10a0fb7ff0455b6aa146d7057a88efa7",
+  "input_hex": "bb16c0bd112c4b4752b2e0dcc0c613e3215e6bb5c057719235434da5c61d3a37",
+  "requested_cycles": 8192,
+  "before_proof_bytes": 473348,
+  "after_proof_bytes": 473364,
+  "before_proof_sha256": "1bac00d3f047e4ccbcda8078ea5bffb28583cb62d83a5b0dbfe9f6fc1d2df9ba",
+  "after_proof_sha256": "f10afd02eeb552f9e2bf811f1c6041f6c8389f1631746a0eb9fd1d6ef40a69d2",
+  "before_padded_rows": 256,
+  "after_padded_rows": 256,
+  "before_retired": 243,
+  "after_retired": 243,
+  "before_spans": 2672,
+  "after_spans": 2672,
+  "codec_controls_before": {
+    "known_good": true,
+    "negative_controls": [
+      {
+        "name": "truncated",
+        "rejected": true,
+        "error": "AssertionError: ('Mosaic', 266632, 32, 266663)"
+      },
+      {
+        "name": "trailing",
+        "rejected": true,
+        "error": "AssertionError: (473348, 473349)"
+      },
+      {
+        "name": "malformed-section-length",
+        "rejected": true,
+        "error": "AssertionError: ('requested_cycles', 'unparsed', 4, 473328)"
+      },
+      {
+        "name": "missing-leaf",
+        "rejected": true,
+        "error": "ValueError: truncated ledger 473316 != 473348"
+      },
+      {
+        "name": "double-counted-leaf",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 20: {'start': 16, 'end': 20, 'bytes': 4, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "overlap",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 15, 'end': 20, 'bytes': 5, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "gap",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 17, 'end': 20, 'bytes': 3, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "blank-byte-count",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 16, 'end': 20, 'bytes': None, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      }
+    ],
+    "verdict": "CALIBRATION_PASS"
+  },
+  "codec_controls_after": {
+    "known_good": true,
+    "negative_controls": [
+      {
+        "name": "truncated",
+        "rejected": true,
+        "error": "AssertionError: ('Mosaic', 266632, 32, 266663)"
+      },
+      {
+        "name": "trailing",
+        "rejected": true,
+        "error": "AssertionError: (473364, 473365)"
+      },
+      {
+        "name": "malformed-section-length",
+        "rejected": true,
+        "error": "AssertionError: ('requested_cycles', 'unparsed', 4, 473344)"
+      },
+      {
+        "name": "missing-leaf",
+        "rejected": true,
+        "error": "ValueError: truncated ledger 473332 != 473364"
+      },
+      {
+        "name": "double-counted-leaf",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 20: {'start': 16, 'end': 20, 'bytes': 4, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "overlap",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 15, 'end': 20, 'bytes': 5, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "gap",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 17, 'end': 20, 'bytes': 3, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      },
+      {
+        "name": "blank-byte-count",
+        "rejected": true,
+        "error": "ValueError: gap/overlap/invalid span at 16: {'start': 16, 'end': 20, 'bytes': None, 'codec': 'frame_length', 'stage': 'frame', 'path': 'requested_cycles', 'count': 1}"
+      }
+    ],
+    "verdict": "CALIBRATION_PASS"
+  },
+  "wrong_source_codec_rejected": true,
+  "stages": [
+    {
+      "stage": "requested_cycles",
+      "before": 4,
+      "after": 4,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 4,
+        "u32_count": 1
+      },
+      "after_codec": {
+        "u32_bytes": 4,
+        "u32_count": 1
+      }
+    },
+    {
+      "stage": "VS",
+      "before": 8620,
+      "after": 8620,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 236,
+        "u32_count": 59,
+        "F256_bytes": 8384,
+        "F256_count": 262
+      },
+      "after_codec": {
+        "u32_bytes": 236,
+        "u32_count": 59,
+        "F256_bytes": 8384,
+        "F256_count": 262
+      }
+    },
+    {
+      "stage": "registers",
+      "before": 52548,
+      "after": 52548,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 1540,
+        "u32_count": 385,
+        "F256_bytes": 51008,
+        "F256_count": 1594
+      },
+      "after_codec": {
+        "u32_bytes": 1540,
+        "u32_count": 385,
+        "F256_bytes": 51008,
+        "F256_count": 1594
+      }
+    },
+    {
+      "stage": "RAM",
+      "before": 78176,
+      "after": 78176,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 1952,
+        "u32_count": 488,
+        "F256_bytes": 76224,
+        "F256_count": 2382
+      },
+      "after_codec": {
+        "u32_bytes": 1952,
+        "u32_count": 488,
+        "F256_bytes": 76224,
+        "F256_count": 2382
+      }
+    },
+    {
+      "stage": "tape",
+      "before": 26044,
+      "after": 26060,
+      "delta": 16,
+      "before_codec": {
+        "F128_bytes": 16,
+        "F128_count": 1,
+        "u32_bytes": 748,
+        "u32_count": 187,
+        "F256_bytes": 25280,
+        "F256_count": 790
+      },
+      "after_codec": {
+        "F256_bytes": 25312,
+        "F256_count": 791,
+        "u32_bytes": 748,
+        "u32_count": 187
+      }
+    },
+    {
+      "stage": "scan",
+      "before": 24144,
+      "after": 24144,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 656,
+        "u32_count": 164,
+        "F256_bytes": 23488,
+        "F256_count": 734
+      },
+      "after_codec": {
+        "u32_bytes": 656,
+        "u32_count": 164,
+        "F256_bytes": 23488,
+        "F256_count": 734
+      }
+    },
+    {
+      "stage": "state",
+      "before": 2424,
+      "after": 2424,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 24,
+        "u32_count": 6,
+        "F256_bytes": 2400,
+        "F256_count": 75
+      },
+      "after_codec": {
+        "u32_bytes": 24,
+        "u32_count": 6,
+        "F256_bytes": 2400,
+        "F256_count": 75
+      }
+    },
+    {
+      "stage": "shift",
+      "before": 5588,
+      "after": 5588,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 148,
+        "u32_count": 37,
+        "F256_bytes": 5440,
+        "F256_count": 170
+      },
+      "after_codec": {
+        "u32_bytes": 148,
+        "u32_count": 37,
+        "F256_bytes": 5440,
+        "F256_count": 170
+      }
+    },
+    {
+      "stage": "store",
+      "before": 4640,
+      "after": 4640,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 128,
+        "u32_count": 32,
+        "F256_bytes": 4512,
+        "F256_count": 141
+      },
+      "after_codec": {
+        "u32_bytes": 128,
+        "u32_count": 32,
+        "F256_bytes": 4512,
+        "F256_count": 141
+      }
+    },
+    {
+      "stage": "Shout",
+      "before": 4436,
+      "after": 4436,
+      "delta": 0,
+      "before_codec": {
+        "u32_bytes": 148,
+        "u32_count": 37,
+        "F256_bytes": 4288,
+        "F256_count": 134
+      },
+      "after_codec": {
+        "u32_bytes": 148,
+        "u32_count": 37,
+        "F256_bytes": 4288,
+        "F256_count": 134
+      }
+    },
+    {
+      "stage": "Mosaic",
+      "before": 266664,
+      "after": 266664,
+      "delta": 0,
+      "before_codec": {
+        "top_root_bytes": 32,
+        "top_root_count": 1,
+        "F256_bytes": 34176,
+        "F256_count": 1068,
+        "u32_bytes": 40,
+        "u32_count": 10,
+        "folded_root_bytes": 0,
+        "folded_root_count": 0,
+        "F128_bytes": 177152,
+        "F128_count": 11072,
+        "merkle_path_bytes": 55264,
+        "merkle_path_count": 1727
+      },
+      "after_codec": {
+        "top_root_bytes": 32,
+        "top_root_count": 1,
+        "F256_bytes": 34176,
+        "F256_count": 1068,
+        "u32_bytes": 40,
+        "u32_count": 10,
+        "folded_root_bytes": 0,
+        "folded_root_count": 0,
+        "F128_bytes": 177152,
+        "F128_count": 11072,
+        "merkle_path_bytes": 55264,
+        "merkle_path_count": 1727
+      }
+    }
+  ],
+  "commands": [
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/bin/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/guest.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/vk.bin"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.026303100999939488
+    },
+    {
+      "label": "small-prove",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/guest.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/public.json"
+      ],
+      "exit": 0,
+      "wall_seconds": 1.4671483960009937
+    },
+    {
+      "label": "before-honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/public.json"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.06599175599876617
+    },
+    {
+      "label": "before-changed",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/changed.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/matched-tape/before/public.json"
+      ],
+      "exit": 1,
+      "wall_seconds": 0.036996446000557626
+    }
+  ],
+  "before_host": {
+    "hostname": "ffa7e141cd5a",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "after_hardware_receipt": "artifacts/proof-size/b/tape/receipt.json at e87e637",
+  "scope": "Serialization cost on matched small statement only. Reused decoder plus explicit source-selected D4 width; no performance or security gain."
+}
