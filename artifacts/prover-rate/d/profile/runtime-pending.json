@@ -1,0 +1,24 @@
+{
+  "status": "AWAITING_RUNTIME_SETTLEMENT",
+  "pending": [
+    {
+      "tool": "knowledge_read",
+      "receipt": "knowledge_read#2",
+      "purpose": "canonical profile page digest"
+    },
+    {
+      "tool": "knowledge_read",
+      "receipt": "knowledge_read#3",
+      "purpose": "assessor code page digest"
+    },
+    {
+      "tool": "knowledge_record",
+      "receipt": "knowledge_record#4",
+      "purpose": "complete compact evidence, code pages, completion state"
+    }
+  ],
+  "instruction": "End turn; consume Runtime settlements without polling. After reads settle, update canonical work/prover-rate-d/profile.md and final assessor code page, then submit structured result. Native runs complete; no diagnostic native session remains live.",
+  "native_status": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+  "render_audit": "UNKNOWN: no Chromium available",
+  "cold_readers": "root communicator owns; no worker cold-reader pass claimed"
+}
