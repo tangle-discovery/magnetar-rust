@@ -1,0 +1,159 @@
+{
+  "scope": "Parent finite native check of pinned candidate; child proof metrics preserved separately. Strict4096 remains failed; feasibility UNKNOWN.",
+  "candidate_commit": "784916853c4d9917ef870141e52429cb31f8b2b6",
+  "candidate_elf": "artifacts/verify-growth-d/merkle/resume/fused.elf",
+  "candidate_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+  "parent_probe": {
+    "seeds": 10,
+    "directions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "retired_range": [
+      18278,
+      18280
+    ],
+    "larger_budget": 32768,
+    "strict_budget": 4096,
+    "result": "finite output/count PASS; strict budget REJECT both arms",
+    "receipt": "artifacts/verify-growth-d/merkle-parent/fused-checked/receipt.json"
+  },
+  "child_proof_pair": {
+    "source_commit": "326356e86d6c5d4e3add4b72176c679187e96e23",
+    "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "requested_cycles": 32768,
+    "binaries": {
+      "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+      "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+    },
+    "rows": {
+      "before": {
+        "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+        "elf_bytes": 34276,
+        "trace": {
+          "retired": 18374,
+          "micro_rows": 32768,
+          "active_micro_rows": 18387,
+          "halted_rows": 14381,
+          "halted_fraction": 0.438873291015625,
+          "a_rom": 13,
+          "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+        },
+        "proof_bytes": 1071520,
+        "proof_sha256": "144dba0aa0f2a0bc38512d6237bdf23288f213b4009c8ab12bfcb687c0d6d1ba",
+        "vk_bytes": 155,
+        "prove": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers-duplicated-seed.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/seed.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 33.3448677439992,
+          "user_s": 112.662475,
+          "system_s": 8.683686999999999,
+          "peak_rss_kib": 1769000
+        },
+        "verify": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 39.83 ms ACCEPT\n",
+          "wall_s": 0.042767975999595365,
+          "user_s": 0.033233,
+          "system_s": 0.010385,
+          "peak_rss_kib": 22572
+        }
+      },
+      "after": {
+        "elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+        "elf_bytes": 34072,
+        "trace": {
+          "retired": 18278,
+          "micro_rows": 32768,
+          "active_micro_rows": 18289,
+          "halted_rows": 14479,
+          "halted_fraction": 0.441864013671875,
+          "a_rom": 13,
+          "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+        },
+        "proof_bytes": 1071520,
+        "proof_sha256": "b225e9e65fb48fc679e8f77cb4a6efae63cddcf55a1ad937303701858ac349cf",
+        "vk_bytes": 155,
+        "prove": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fused.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/seed.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 33.25391173300159,
+          "user_s": 113.688263,
+          "system_s": 8.319899,
+          "peak_rss_kib": 1768876
+        },
+        "verify": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/after/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 39.08 ms ACCEPT\n",
+          "wall_s": 0.042282787999283755,
+          "user_s": 0.030116999999999998,
+          "system_s": 0.012629,
+          "peak_rss_kib": 22572
+        }
+      }
+    }
+  },
+  "proof_timing_scope": "One native verifier trial per arm; no warmup+median3 timing claim, no hardware normalization. Separate from old898848B arm.",
+  "materialization_model_accounting_scope": "Runtime settled receipt confirms sandbox-9f1014fa6d8a/modelgpt-6.1-sol and profile digests; xhigh/subscription declared in matching authored profile. Token/spend/trace unavailable, not measured zero.",
+  "publication_pending": [
+    "knowledge_record#20",
+    "knowledge_record#21"
+  ],
+  "continuation_request": "artifacts/verify-growth-d/staffing/merkle-representation-request.json"
+}

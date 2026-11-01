@@ -1,0 +1,164 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s5",
+  "status": "done",
+  "assignmentId": "ordinal:2",
+  "identity": {
+    "profileDigest": "sha256:8130f8853f983f06b5858bc709a1ec47f0a85ec5bf0a600bf1245465aff9fa94",
+    "taskDigest": "sha256:83c05bd0792f591c26cbb254b24dfeb003894cf5f7c4c0a6803710afb7221a87"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:8130f8853f983f06b5858bc709a1ec47f0a85ec5bf0a600bf1245465aff9fa94",
+    "effectiveProfileDigest": "sha256:a0d41a3ae5b69356ee53bbfa25e90b04bbc52bf63f0cfdf2805a2023f28608dc",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-9f1014fa6d8a"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s5:attempt:397c4f0e-46ef-4823-afab-331518a4014b",
+      "materializationReceiptDigest": "sha256:2695f142b460c61efa41157304d913c3aeec25208912d7a5ec13b886a569d8ef",
+      "bindingDigest": "sha256:7ce4fc1830121fce8b19c8b6f7348e93bbd53762f81de185660e74c80acc2d0f",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793534636768,
+  "outRef": "sha256:d7f7ada8f79049a560846e9b85e5188642e1b1ab8dc9a5004ac00dd36ca2929c",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/resume/fused-checkpoint.md",
+    "work_page": "pages/magnetar-rust-sandbox/work/verify-growth/merkle-d.md",
+    "status": "partial diagnostic improvement; waiting for Knowledge acknowledgements, continue on wake",
+    "strict4096fit": false,
+    "retired_min": 18278,
+    "retired_max": 18280,
+    "independentoutput": "PASS: QEMU/native/Python/hashlib eight seeds; native/Python 278 boundary seeds; FIPS34/34",
+    "commit": "784916853c4d9917ef870141e52429cb31f8b2b6",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-9f1014fa6d8a",
+    "source_base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+    "best_elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+    "native_gate": "matched request32768 honest and proof/output/key/request rejection pass; strict4096 prove rejects without proof",
+    "feasibility": "UNKNOWN; no rigorous lower bound or new CHECK-DISPUTE",
+    "publication": "Pending knowledge_record#1/#3/#4/#9 and knowledge_read#2/#5/#6/#7/#8. Explicit running receipts, no reported failures, no retries.",
+    "next": "Reconcile pending acknowledgements and canonical helper/main-page digests; continue next state/schedule representation route under identical strict4096 contract.",
+    "model_receipt": "requested exact Codex gpt-6.1-sol/xhigh/subscription; effective profile/model and physical Sandbox receipt UNKNOWN; native session/mounted file receipts recorded"
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s5",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793531519257,
+    "lastActivityAt": 1793534601401,
+    "idleMs": 134387,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793534419093,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793534419093,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793534419097,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793534419097,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793534419098,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793534419098,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793534419098,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793534419271,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793534466968,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793534558426,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793534561882,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793534583641,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}
