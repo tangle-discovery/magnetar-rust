@@ -1,0 +1,359 @@
+{
+  "schema": "prover-rate-settlement-and-continuation-v1",
+  "kind": "process",
+  "recorded_utc": "2026-11-01T10:49:51.098Z",
+  "settlements": [
+    {
+      "id": "magnetar-rust-sandbox-20261101d:s0:s1",
+      "assignmentId": "key:prover-rate-d-virtual",
+      "identity": {
+        "profileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+        "taskDigest": "sha256:5a6e3f9d0556986ecc65d3f00cf01f16cbd413ab81bdaa75d4b13b580fab2115"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+        "effectiveProfileDigest": "sha256:5b43177f4bf137f41a0aa8a6261ecd4859070f3ea02fc397914eefb3c410ef5e",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-6b6505751e5d"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s0:s1:attempt:e19e706f-05e2-47a8-9b96-5dbde04e26a8",
+          "materializationReceiptDigest": "sha256:fc5e6ae67d8ecca1ffaf5fee6749f07d744f5ea09ec52114a5736e3fd4e1cc93",
+          "bindingDigest": "sha256:b8574c17832b88db1ceb6c474ae64098ab2d097a0d4e0112e1c01580a759850a",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        },
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s0:s1:attempt:4cba9048-e0ba-45c8-b993-35220f8f80d8",
+          "materializationReceiptDigest": "sha256:fc5e6ae67d8ecca1ffaf5fee6749f07d744f5ea09ec52114a5736e3fd4e1cc93",
+          "bindingDigest": "sha256:ed15ccf0b71aef8ffc674eb6e25f72ad5fb184c61773634514a3dbfe5bc611b5",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "settledAt": 1793529236387,
+      "budgetViolation": {
+        "overspent": [
+          {
+            "channel": "deadline",
+            "reserved": 1800000,
+            "spent": 1992209
+          }
+        ]
+      },
+      "budgetStop": "deadline 1,992 s of 1,800 s",
+      "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "status": "done",
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "score": 1,
+      "valid": true,
+      "outRef": "sha256:7f12935953b9e5e8354085e25bf3fe00ec884fe7f8c93e179b06b0f9b25a33aa"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101d:s0:s0",
+      "assignmentId": "key:prover-rate-d-profile",
+      "identity": {
+        "profileDigest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f",
+        "taskDigest": "sha256:8e7247814e0ac314d6eee76963977030eb771269bab466fe7077be78d3290fbb"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f",
+        "effectiveProfileDigest": "sha256:74a8d52eec606f0f8548630d2a1bf68cc4a05ba4b4a30745074d3d4aa33861e7",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-785827e1fc42"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s0:s0:attempt:5202af8a-1bde-4f64-b616-0a597b0b3168",
+          "materializationReceiptDigest": "sha256:32702415f0d7201b81818f120758181b5e1742498da0e55539fb04936fa204e9",
+          "bindingDigest": "sha256:9b5965463a2e3ccc7536db2925085d070d153b559aa9a0c2653e5a761c39947c",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "settledAt": 1793529511876,
+      "budgetViolation": {
+        "overspent": [
+          {
+            "channel": "deadline",
+            "reserved": 1800000,
+            "spent": 2194197
+          }
+        ]
+      },
+      "budgetStop": "deadline 2,194 s of 1,800 s",
+      "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "status": "done",
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101d:s0:s2",
+      "assignmentId": "key:prover-rate-d-pcs",
+      "identity": {
+        "profileDigest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2",
+        "taskDigest": "sha256:85cda9050b7bd9d7716d41457f0e54c4b7d34c40b24c094f51fa249bff84ea02"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2",
+        "effectiveProfileDigest": "sha256:49e599e7078344260638773ce52db6f184a6b01a7ea39518682a9b7b3d74fb2a",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-09668c5f2177"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s0:s2:attempt:084ae1b9-4250-4425-8f0c-19763fc62d3f",
+          "materializationReceiptDigest": "sha256:b4133fa686e30d245633fcb9ea82b82f38a385e0fd3502a3a9f21b6ddbf40dfc",
+          "bindingDigest": "sha256:e5a1cb1a9b8f30a5aed2d2dacfe16593bf259d1cafe43da819596accf81aa301",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "settledAt": 1793529520869,
+      "budgetViolation": {
+        "overspent": [
+          {
+            "channel": "deadline",
+            "reserved": 1800000,
+            "spent": 2191470
+          }
+        ]
+      },
+      "budgetStop": "deadline 2,191 s of 1,800 s",
+      "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "status": "done",
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    }
+  ],
+  "binding_resolution": "All three original workers now have authoritative tangle-sandbox materialization/model/execution receipts. Earlier driver/missing-binding audit is historical; no conclusion of unmaterialized workers remains.",
+  "current_concurrency": "Original workers stopped at deadline; continuation admissions PENDING. Do not count stopped or pending assignments as live research execution.",
+  "virtual_assessment": {
+    "validity": "PARTIAL",
+    "state_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/virtual.md",
+    "assessment_page": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/assessment.md",
+    "archive_commit": "60a8d6d650c4813f6ed9de31f3c5c4efae59227a",
+    "checked_production_source": "bdc650b28400a946b69f16a9f92c903b2cb87790",
+    "pushed_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-6b6505751e5d",
+    "implemented": "Exact-input F256 StateIn/StateOut prefix consumer to IncState; strict sealed consumer identities and complete rejecting registry; proposed root C3 patch, not activated",
+    "checks": "offline locked release PASS; selfcheck14/14; mspartan44 including5new; current-binding PASS; native exact VS state replay PASS; honest and9modified proof/public/key/request controls PASS",
+    "coverage": "INCOMPLETE MissingConsumer(0); all unconsumed obligations retained; commitments not removed",
+    "scope": "Older diagnostic C3 domainv3 baseline before root442edfa terminal repair; no new-terminal verification or full-system soundness qualification. Terminal-oracle-binding gap retained. Only authenticated residual committed claims belong in PCS total::Statement seam.",
+    "remaining": "Exact-input Twist/Router/Shout and recursive discharge; IncState PCS authentication; root C3 wire/transcript/geometry activation; all required field/PCS/NI/extractor and terminal premises. Full established bits0; 2^20 profileUNKNOWN; c309bb08b9af open; historical rc3opt3/1.92x/1000x pending validation.",
+    "identity": "Sandbox sandbox-6b6505751e5d branch-declared, native hostname bebf36d7ef1e; independent platform/admission/turn receiptsUNKNOWN;25filemount digests matched; no descendants",
+    "publication": "State/code/raw evidence recorded; assessment knowledge_record#2 confirmed."
+  },
+  "source_claim_scope": "Virtual PARTIAL despite local score1/validtrue; coverage INCOMPLETE MissingConsumer(0), no removal of virtual commitments; old domainv3 baseline; root owns C3 and terminal adaptation.",
+  "continuations": [
+    {
+      "key": "prover-rate-d-profile",
+      "priorWorkerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+      "budget": {
+        "deadlineMs": 7200000
+      },
+      "changed": "larger deadline; original profile/task retained; continuity flag omitted",
+      "receipt": {
+        "running": true,
+        "receipt": "spawn_worker#7",
+        "tool": "spawn_worker",
+        "elapsedMs": 45000,
+        "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#7 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    },
+    {
+      "key": "prover-rate-d-virtual",
+      "priorWorkerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+      "budget": {
+        "deadlineMs": 7200000
+      },
+      "changed": "larger deadline; original profile/task retained; continuity flag omitted",
+      "receipt": {
+        "running": true,
+        "receipt": "spawn_worker#8",
+        "tool": "spawn_worker",
+        "elapsedMs": 47512,
+        "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#8 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    },
+    {
+      "key": "prover-rate-d-pcs",
+      "priorWorkerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+      "budget": {
+        "deadlineMs": 7200000
+      },
+      "changed": "larger deadline; original profile/task retained; continuity flag omitted",
+      "receipt": {
+        "running": true,
+        "receipt": "spawn_worker#9",
+        "tool": "spawn_worker",
+        "elapsedMs": 45591,
+        "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#9 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    }
+  ],
+  "recovery_failures": [
+    {
+      "tool": "spawn_worker",
+      "key": "prover-rate-d-profile",
+      "error": "invalid-profile resources.skills[0]: environment sandbox-eb89de8bcbcb: Failed to connect to Sandbox API: fetch failed",
+      "action": "report_blocked exact arguments"
+    },
+    {
+      "tool": "spawn_worker coordinator retry",
+      "error": "resume-with-key: Drop the key to resume, or keep the key and spawn fresh",
+      "action": "retained semantic key and larger budget, omitted continuity flag; corrected request pending spawn_worker#7"
+    },
+    {
+      "tool": "observe_agent",
+      "error": "direct outRef unknown-result; outputLimit20000 refused(max16384)",
+      "action": "read owned virtual worker by workerId with outputLimit16000; successful"
+    }
+  ],
+  "knowledge_failures": [
+    {
+      "receipt": "knowledge_read#2",
+      "tool": "knowledge_read",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s1:s14 of pages/magnetar-rust-sandbox/review/communicator-d/expert-memo-terminal.md (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T10:30:35.829Z, 121 s); 10 writer(s) still queued",
+      "elapsedMs": 187862
+    },
+    {
+      "receipt": "knowledge_read#4",
+      "tool": "knowledge_read",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s0 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/check-receipts.py.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/checked.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-binding.log.md and 12 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T10:38:16.527Z, 120 s); 24 writer(s) still queued",
+      "elapsedMs": 366219
+    },
+    {
+      "receipt": "knowledge_read#5",
+      "tool": "knowledge_read",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s0 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/check-receipts.py.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/checked.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-binding.log.md and 12 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T10:38:16.527Z, 120 s); 24 writer(s) still queued",
+      "elapsedMs": 319141
+    }
+  ],
+  "knowledge_probe": {
+    "blocked": false,
+    "probe": {
+      "tool": "knowledge_read",
+      "ok": true,
+      "result": {
+        "running": true,
+        "receipt": "knowledge_read#10",
+        "tool": "knowledge_read",
+        "elapsedMs": 45201,
+        "instruction": "knowledge_read is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_read#10 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    },
+    "guidance": "The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective."
+  },
+  "pending_knowledge_write": "Existing one-time audit publication knowledge_record#6 still awaiting receipt; not repeated.",
+  "root_contract_feedback": [
+    {
+      "messageId": "1dffa49d-8dd0-42ee-b06b-70d31aa0e4f8",
+      "kind": "steer",
+      "text": "Requester's goal (their words, registered; its first sentence, the whole under # Goal in inputs/commission.md): Drew, 2026-10-26: \"the first move toward paper speed is to measure where a 2^20 prove spends its time, stage by stage, against the paper's own cost model.\n\nContract failure on magnetar-rust-sandbox-20261101d/rc3 (commit 856fa6c62a5477b29c51ab67b2fb417e7ad6f2bc), checked 2026-11-01T10:34:12.193Z. The check stopped at a requirement the commission's deliverable states; its line, verbatim:\nNOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1\nThe bar, largest gap first:\n- Proving rate: not measured; target 7,200,000–8,700,000, stretch 9,500,000–12,800,000.\n- Proof size: not measured; target ≈613,376.\n- Verify time: not measured; target 11–13, stretch 8–11.\n- Peak RSS: not measured; target ≈6,291,456, stretch ≤4,194,304.\nRequired claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.\nFix what it names as the deliverable states, then release again; the check reruns on the next version. Its hidden probes stay with the requester.",
+      "interrupt": false
+    }
+  ],
+  "operational_invariants": [
+    "No live session replaced or cancelled",
+    "No active profiling binary rebuilt",
+    "Resume same retained keys/sessions rather than cold roles",
+    "All required gaps and full established bits0 retained",
+    "No tuning while required regimes/premises remain open"
+  ]
+}
