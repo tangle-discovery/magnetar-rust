@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 2.20 ms REJECT
+magnetar-verify: REJECT — bad magic

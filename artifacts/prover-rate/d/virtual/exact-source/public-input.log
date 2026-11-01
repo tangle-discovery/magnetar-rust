@@ -1,0 +1,3 @@
+[c3-timing]          v_parse     start 
+[verify-warm] run 1/1 6.30 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch

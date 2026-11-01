@@ -1,0 +1,105 @@
+{
+  "validity": "PARTIAL",
+  "production_source_commit": "bdc650b28400a946b69f16a9f92c903b2cb87790",
+  "checked_utc": "2026-11-01T10:17:09.151509+00:00",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "source_files": {
+    "crates/mspartan/src/consumer.rs": {
+      "sha256": "74fc8b06f905fbd7b540b0420d72097c313aacaecd975f9cfc4d08a7caf954c4",
+      "bytes": 14251
+    },
+    "crates/mspartan/src/lib.rs": {
+      "sha256": "600adb21a48afc1bc330a466a56344e8754207982429be82b6bfe48f67e7aab4",
+      "bytes": 16035
+    },
+    "crates/mspartan/tests/virtual_consumers.rs": {
+      "sha256": "22b70f160f1d21ac4eba98f6a5e1354d24ce88d080dc0054392e63e142471f63",
+      "bytes": 10968
+    },
+    "artifacts/prover-rate/d/virtual/native-prefix.rs": {
+      "sha256": "97d9468f2bc7e8d069719528c2726eef7b0062a716a315f7c881af7eacbb8b56",
+      "bytes": 5897
+    },
+    "artifacts/prover-rate/d/virtual/root-c3-registry.rs": {
+      "sha256": "f0435962ef473a3014c9476b09c98e2b07c8adafb8e2c453d3593628c49c7f87",
+      "bytes": 3095
+    },
+    "artifacts/prover-rate/d/virtual/root-c3-consumer-registry.patch": {
+      "sha256": "f9f008f0ed9de59ff95b88103046eadd45b66d51601adf316fece6d2084ca601",
+      "bytes": 3324
+    },
+    "artifacts/prover-rate/d/virtual/run-native-prefix.sh": {
+      "sha256": "e06ae35e2331b1b28ea6472d78c7e7d2d5a3a163da8be3393dc785233f7b79ba",
+      "bytes": 964
+    },
+    "artifacts/prover-rate/d/virtual/check-native-controls.py": {
+      "sha256": "56339bb380cf4616922b54bab116f712d2ab1ca80f4e9b6dc96f8669fbbbf797",
+      "bytes": 5497
+    }
+  },
+  "checks": [
+    {
+      "command": "env -u RUSTC_WRAPPER cargo build --release --offline --locked",
+      "log": "checked-build.log",
+      "decisive_marker": "Finished",
+      "exit": 0
+    },
+    {
+      "command": "env -u RUSTC_WRAPPER bash scripts/selfcheck.sh",
+      "log": "checked-selfcheck.log",
+      "decisive_marker": "PASS=14 FAIL=0 SKIP=0",
+      "exit": 0
+    },
+    {
+      "command": "env -u RUSTC_WRAPPER cargo test --release --offline --locked -p mspartan",
+      "log": "checked-mspartan-tests.log",
+      "decisive_marker": "test result: ok. 5 passed",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/check-current-binding.py --out artifacts/prover-rate/d/virtual/latest-binding --seed 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "log": "checked-current-binding.log",
+      "decisive_marker": "NATIVE_CURRENT_BINDING_PASS",
+      "exit": 0
+    },
+    {
+      "command": "bash artifacts/prover-rate/d/virtual/run-native-prefix.sh artifacts/prover-rate/d/virtual/latest-binding",
+      "log": "checked-native-prefix.log",
+      "decisive_marker": "NATIVE_PREFIX_SCENARIO_PASS",
+      "exit": 0
+    },
+    {
+      "command": "python3 artifacts/prover-rate/d/virtual/check-native-controls.py --out artifacts/prover-rate/d/virtual/latest-source",
+      "log": "checked-native-controls.log",
+      "decisive_marker": "NATIVE_VIRTUAL_CONTROLS_PASS",
+      "exit": 0
+    }
+  ],
+  "part_test_total": 44,
+  "new_property_tests": 5,
+  "root_patch": "applies cleanly; its registry function compiled and executed by native-prefix harness; NOT APPLIED to production C3",
+  "full_virtual_coverage": "INCOMPLETE: MissingConsumer(0)",
+  "required_gaps": "all inherited gaps retained; none closed by this part",
+  "established_full_system_bits": 0,
+  "current_2pow20_profile": "UNKNOWN",
+  "promotion": "none",
+  "no_descendants": true,
+  "proof_equality": {
+    "exact-source/proof.bin": "d908577cc69f7cee8a3903ab4f1eeb7a99c8c1df00d44e66ce7e3b9d82b024c7",
+    "latest-source/proof.bin": "d908577cc69f7cee8a3903ab4f1eeb7a99c8c1df00d44e66ce7e3b9d82b024c7",
+    "latest-binding/proof.bin": "d908577cc69f7cee8a3903ab4f1eeb7a99c8c1df00d44e66ce7e3b9d82b024c7"
+  },
+  "cost": {
+    "new_state_prefix_payload_bytes_each": 1280,
+    "new_state_prefix_payload_bytes_two": 2560,
+    "active_C3_added_proof_bytes": 0,
+    "active_C3_removed_commitment_bytes": 0,
+    "active_C3_proof_bytes_before": 457236,
+    "active_C3_proof_bytes_after": 457236,
+    "VK_bytes_before": 155,
+    "VK_bytes_after": 155,
+    "hypothetical_raw_packed_state_bits_removed_at_T128_width64_bytes": 2048,
+    "hypothetical_raw_packed_state_bits_removed_at_T2pow20_width64_bytes": 16777216,
+    "actual_uncommitted_C3_migration": "not activated; total commitment/proof-byte savings UNKNOWN"
+  }
+}

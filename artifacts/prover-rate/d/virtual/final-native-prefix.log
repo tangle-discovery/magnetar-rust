@@ -1,0 +1,4 @@
+STATE_PREFIX_NATIVE_PASS code=Segment(9) log_t=7 width=64 payload_bytes=1280 leaf=Segment(16)
+STATE_PREFIX_NATIVE_PASS code=Segment(10) log_t=7 width=64 payload_bytes=1280 leaf=Segment(16)
+FULL_VIRTUAL_CONSUMER_COVERAGE=INCOMPLETE reason=MissingConsumer(0) (fail-closed control)
+NATIVE_PREFIX_SCENARIO_PASS (C3 commitment geometry unchanged)
