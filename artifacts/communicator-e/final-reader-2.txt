@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure and rebuild its expensive proof stages.
+2. High confidence in that recommendation; eventual success is uncertain.
+3. A complete security argument, passing comprehensive and independent correctness checks, and measured costs suitable for our workloads and machine.
+Stuck on: “security bits”; “proof-method checks”; “valid-proof and changed-proof checks.”

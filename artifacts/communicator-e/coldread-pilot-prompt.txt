@@ -1,0 +1,22 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Magnetar Rust: continue as a research prototype
+
+**Keep Magnetar as a research prototype. Before adopting it, require the missing security arguments, proof checks covering all allowed program behavior and an independent correctness pass.** In parallel, measure the current proof generator stage by stage and rebuild its most expensive stages using the paper’s methods. [Plan and owners](review/plan.md).
+
+**Confidence is high in this recommendation; eventual success remains uncertain.** Working examples and checks that reject changed proofs support continued engineering. The team still needs to justify a mathematical limit on accepting an invalid proof across the complete system. It records [0 established security bits against a target of 120](magnetar.json.md). The bit count expresses the strength of a justified security guarantee. Zero reports missing assurance; the intended limit remains unproved. [Current assessment](docs/SOUNDNESS-CURRENT.md).
+
+**Reconsider adoption when** all required execution and proof-method checks pass; the complete security argument is established; the exact delivered build passes independent correctness checks; and its measured proving cost, proof size, verification time and memory suit your workloads and machine. Two required programs still exceed the fixed [4,096-instruction budget](gaps.json.md). Current measurements for long executions after the latest changes to the proof generator remain **UNKNOWN**. [Acceptance and measurement requirements](review/plan.md).
+
+Magnetar aims to let someone check a program’s execution from a compact proof and a small key identifying the program, without receiving or rerunning the program. The missing guarantees currently prevent relying on that result. [Construction and limits](docs/SOUNDNESS-CURRENT.md).
+
+Next, the proving team measures and rebuilds the expensive proof stages. The proof-size team accounts for every proof byte and repairs the proof check for a program’s output length. The verifier team measures checking costs as executions grow and repairs the over-budget programs. The lead engineer repairs checks for all allowed memory locations, completes the mathematical security argument and integrates independently checked changes. The plan calls for these teams to work concurrently; actual staffing requires a separate count. [Responsibilities](review/plan.md).
+
+The latest retained independent correctness result is a **failure**: a required program did not finish within the allowed instruction count. It supplies no performance result. Delivery acceptance and paper performance targets remain open. [Retained verdict and scope](docs/SOUNDNESS-CURRENT.md).
+
+For the next engineering decision, require completed measurements tied to the exact source, compiled program, input and machine. Use programs with long executions when measuring large proofs. Earlier measurements help choose what to rebuild; their costs belong to their recorded version. Each integrated change needs fresh valid-proof and changed-proof checks before its results can support adoption.

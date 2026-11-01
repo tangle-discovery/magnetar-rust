@@ -64,3 +64,42 @@ The practitioner reference scored20/0/21 quoted obstacles. Supplemental semicolo
 The remaining repeated revised-reader terms were security bits and construction claims/changes. The final opening explains what the bit count means and calls the requirements execution and proof-method checks. A fresh trio receives only the newly generated final prompt. Its profile strengthens retained-result delivery after two null settlements; model, effort, subscription, role and canonical skill bytes are unchanged. Final reader counts remain pending.
 
 Final prose before reader settlement:1160words, meta0, negations2, listedjargon0/unexplained0, slop0, debris1(M4 Max), all37/37numbers traced. Final render audit exited2 because Chromium is absent; defects remain UNKNOWN. Largest remaining numeric hill is reader obstacle count; the two recurring terms were rewritten before this final measurement. The single Markdown source/template remains handoff.md.
+
+## First pilot reader acceptance and current root evidence
+
+COLD READER PASSED: Keep Magnetar as a research prototype; high confidence in that recommendation, uncertain eventual success. Reconsider after complete security, required execution/proof checks, independent acceptance of the exact build and suitable workload measurements. Final stuck counts 3/3/3; all three state decision, confidence and reversal triggers.
+
+Canonical score reports all three numbered answers for every final reader. Each reader quotes three obstacles. The fresh practitioner reference reports20/0/21 quoted obstacles, with19/19/23 semicolon entries; its second zero is an omitted-quotation undercount. The final readers have fewer listed obstacles than every reference reader. Raw replies are unchanged. The final first-screen task digest is8e38cba803db66ec351f7faab0d0d0ae31ff32458ad5c50d5130dd8cbdf4c468. The generated pilot prompt remains byte-identical after the body update.
+
+| Check | First draft | Revised opening | Final pilot body |
+|---|---:|---:|---:|
+| Words |1106|1113 before new source finding|1345|
+| Sentences about itself |0|0|0|
+| Negations |2|2|2|
+| Listed jargon / unglossed |0/0|0/0|0/0|
+| Slop |0|0|0|
+| Debris |1|1|1|
+| Numbers traced |35/37 before link fix|37/37|50/50|
+| Render defects |UNKNOWN|UNKNOWN|UNKNOWN|
+| Canonical cold-reader obstacles |7/0/8|2/3/UNKNOWN|3/3/3|
+
+The revised first reader's three unnumbered answers were semantically complete but fail canonical numbered-answer extraction. Both null reader settlements remain unassessed; neither is scored as zero. The final cohort fixes retention with explicit submit_result transport instructions. All four canonical skill digests, model/effort/subscription and metadata.role=cold-reader are retained in the admission receipts. Native runtime token/spend zero counters are preserved as raw provider output, not asserted as measured free execution.
+
+| Final reader | Runtime worker | Actual Sandbox |
+|---|---|---|
+|1|s1:s11|sandbox-78c3cca1572c|
+|2|s1:s12|sandbox-274642aa75ac|
+|3|s1:s13|sandbox-f08f513d9f0a|
+
+Root's first-pilot checkpoint arrived after the current cohort settled. The reader body now includes the [new root profile](../../docs/prover-profile-e.md), source8447f9c with c69 production crates, Rust1.90.0, Intel Corei7-8700,8CPUquota16GiB:47.555136s wall,149.472938sCPU,1592336KiB kernel RSS,957404Bproof155Bkey,46057retired/65536rows. It retains all four changed-proof/output/key/request rejections and589workspace tests0failed2ignored plus native14/binding/FIPS34. It is a separate source-bound build/host from the earlier AMD and Rust1.93 measurements; no timing gain is claimed. The page links all50reported numbers. The new exact-root2^20/2^22 rows remain UNKNOWN.
+
+Root's received checkpoint states: “all three researchteams have3activeworkers.” This is an attributed live-staffing report; physical box identities beyond this communicator's descendants are not independently counted here. Root also states the first pilot is cut from checked maind88a10a with overall handoff checkfalse and no SOLVED. The first-screen recommendation and security0,target120 remain unchanged. The [integration log](../log-20261101e.md) records the production controls; complete soundness, construction and strict4096guest fit remain open.
+
+The full local log remains review/communicator-e/log.md. Its initial Knowledge path still reads missing despite confirmed write/existing-path CAS; root confirms the same platform issue on its integration log. This complete readable snapshot and root-log-lines.md preserve the final lines under separate owned Knowledge paths. No root integration log or research source was overwritten.
+
+Next reader milestone: rewrite the recurring phrases security bits, proof-method checks and valid-proof/changed-proof checks in the first screen, then rerun three fresh readers. The glossary now defines the proof-control phrase; the bit-count explanation is already inline. Preserve this measured opening until that new cohort is complete. Markdown handoff.md remains the single source/template, and no custom charts/layout were introduced.
+
+Questions still needed from root/research owners:
+- [docs/SOUNDNESS-CURRENT.md](../../docs/SOUNDNESS-CURRENT.md), [gaps.json](../../gaps.json.md) and [RAM seams](../../artifacts/prover-rate/e/ram/seams.md): what integrated source-bound receipts settle full-address coverage and the address-bit linkage, ECALL a1, virtual consumers, joint-PCS extraction/composition and the whole security theorem? These remain open; planned activation is not closure.
+- [docs/prover-profile-e.md](../../docs/prover-profile-e.md): when do exact-root2^20/2^22 runs and their native controls complete? Current higher-scale costs remain unknown. The paper-budget denominator question is resolved for this receipt:12/7.2M=1.6666667coreus/cycle.
+- [review/log-20261101e.md](../log-20261101e.md): provide the new immutable pilot's retained outside verdict when available, plus the physical-box census supporting the reported3activeworkers per team. Root owns that observation; no independent global census is claimed here.

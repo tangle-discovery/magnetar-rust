@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure and rebuild expensive proof stages before considering adoption.
+2. Confidence in that advice is high; eventual success is uncertain, security is unproved, and the latest independent check failed.
+3. Established security, passing required checks and independent checks of the delivered build, and measured costs that suit my workloads and machine.
+Stuck on: “security bits”; “proof-method checks”; “the paper’s methods.”
