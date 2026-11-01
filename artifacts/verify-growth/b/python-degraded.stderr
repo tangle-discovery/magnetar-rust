@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth/b/independent-python-count.py", line 70, in <module>
+    if __name__=="__main__": main()
+                             ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth/b/independent-python-count.py", line 50, in main
+    assert output == expected, (name,label,"independent full output mismatch")
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('keccak-f1600', 'zero', 'independent full output mismatch')

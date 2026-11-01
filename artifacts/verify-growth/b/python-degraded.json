@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "artifacts/verify-growth/b/independent-python-count.py",
+    "--out",
+    "artifacts/verify-growth/b/python-degraded",
+    "--seeds",
+    "artifacts/verify-growth/b/python-current/seeds.json",
+    "--degrade"
+  ],
+  "exit": 1,
+  "expected": "nonzero: independent full output mismatch"
+}
