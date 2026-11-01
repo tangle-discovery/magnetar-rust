@@ -14,12 +14,6 @@
     "--offline",
     "--locked"
   ],
-  "explicit_env": {
-    "RUSTC_WRAPPER": "",
-    "MAGNETAR_THREADS": "8",
-    "RAYON_NUM_THREADS": "8",
-    "PATH_prefix": "/opt/cache/cargo/bin"
-  },
   "ambient_nonsecret_build_flags": {
     "RUSTFLAGS": null,
     "CARGO_ENCODED_RUSTFLAGS": null,
@@ -90,5 +84,15 @@
       "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
     }
   },
-  "scope": "Binary hashes and native outputs are in native-receipt.json; profile flags above are actual source and explicit override identities; no toolchain/source equivalence is inferred for old25b."
+  "scope": "Binary hashes and native outputs are in native-receipt.json; profile flags above are actual source and explicit override identities; no toolchain/source equivalence is inferred for old25b.",
+  "build_explicit_env": {
+    "RUSTC_WRAPPER": "",
+    "PATH_prefix": "/opt/cache/cargo/bin"
+  },
+  "native_explicit_env": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "PATH_prefix": "/opt/cache/cargo/bin"
+  }
 }
