@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.noninteractive-source.v1",
-  "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
+  "source_commit": "5a26e85b39421ef1d507cdd5577aa8dca0229cb0",
   "protocol_continuation": "f1b9fcf",
   "files": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",

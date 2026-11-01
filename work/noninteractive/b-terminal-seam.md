@@ -1,5 +1,5 @@
 ---
-kind: process
+kind: evidence
 review_pdf_sources: [{"url":"https://angeris.github.io/papers/ligerito.pdf","page":13,"sha256":"829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257"}]
 ---
 # Terminal knowledge seam: required source interface
@@ -34,13 +34,42 @@ verifies genuine committed rows against it, and checks its remaining inner produ
 directly. A further independently sound terminal evaluation argument could be an
 alternative; a claimed scalar value alone does not discharge the premise.
 
-I am implementing the terminal-table consumer as isolated artifact code and native
-controls. Root and the PCS/proof-size owners must review integration: this changes
-the PCS codec/transcript order. For final dimension mu, replacing the final mu
-quadratic round messages and scalar by a full F256 vector changes raw PCS payload
-by 32*2^mu - 96*mu - 32 bytes, if all other fields are held fixed. This may be large
-at current mu=15, so no performance or size acceptance is asserted. Exact native
-schedule costs will be supplied. No unsupported parameter inflation is proposed.
+The isolated [terminal consumer](../../artifacts/noninteractive-b/terminal-consumer.rs)
+and exact codec are implemented. Six native release tests pass using genuine
+Merkle openings, both bases and both field representations, with tamper, phase
+and strict-length refusal controls. The [prefix-predicate argument](../../artifacts/noninteractive-b/terminal-predicate.md)
+explains the local base-case closure and its classical row-oracle scope.
+
+Root and the PCS/proof-size owners must review integration: this changes the PCS
+codec and transcript schedule. The exact raw PCS payload change is
+32*2^mu - 96*mu - 32 bytes when other root/row/path fields stay fixed.
+
+| Native table log length | Final mu | Added raw PCS bytes | Proposed raw PCS bytes |
+|---:|---:|---:|---:|
+| 12 | 6 | 1,440 | 197,536 |
+| 18 | 12 | 129,888 | 355,168 |
+| 19 | 10 | 31,776 | 362,080 |
+| 27 | 15 | 1,047,104 | 1,578,464 |
+| 36 | 15 | 1,047,104 | 2,146,752 |
+
+All 31 source-selected schedules are in [terminal-receipt.json](../../artifacts/noninteractive-b/terminal-receipt.json).
+These are exact payload calculations, not proof-wide benchmark acceptance.
+The reference consumer needs O(S*2^mu) field work and O(2^mu) memory; wall-time
+change is unmeasured. No parameter inflation or production integration is applied.
+The codec and transcript require a new version even when mu=0 gives zero byte
+change. Root's frozen source/binary and existing preprocessing roots are preserved.
+
+Integration hooks are evalarg's proof struct, prover terminal phase, verifier
+terminal phase and strict serializer/parser; the PCS size model and outer wire
+length accounting must follow. The current implicit g evaluation needs a faithful
+remaining-target evaluator for the direct final dot product. This implementation
+and design contract are supplied for those owners, not merged into their source.
+
+Rerun `python3 artifacts/noninteractive-b/check-terminal-b.py --native`.
+`--require-source-premise` exits 1 for the unchanged source. The checker also
+refuses three degraded native receipts (missing bindings, bad log hash and
+failed process), and the main B ledger explicitly withdraws candidate PCS budget
+applicability until this missing terminal premise is discharged.
 
 The oracle-to-commitment extraction and finite ROM/QROM compiler obligations
 remain independent unknowns after this repair. In particular, a full classical

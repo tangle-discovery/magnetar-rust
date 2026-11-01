@@ -1,4 +1,4 @@
-TERMINAL_INTERFACE_CONTROLS_PASS; native=5; production_premise=MISSING
+TERMINAL_INTERFACE_CONTROLS_PASS; native=6; production_premise=MISSING
 candidate PCS budget applicability=WITHDRAWN; arithmetic remains hypothetical
 n36_terminal_payload_delta_bytes=1047104; codec/transcript integration=PENDING
 complete bound=UNKNOWN; quantum row extraction and NI compiler=UNKNOWN

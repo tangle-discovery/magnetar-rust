@@ -356,8 +356,8 @@ test native_parameter_geometries_b ... ok
 test independent_lagrange_reencoding_checks_recovered_tensor_message ... ok
 test refuses_columnwise_proximity_without_joint_row_proximity ... ok
 test refuses_outside_radius_and_malformed_oracles ... ok
-test recovers_native_component_split_with_shared_row_errors ... ok
 test fixed_pair_selector_is_an_invertible_row_map ... ok
+test recovers_native_component_split_with_shared_row_errors ... ok
 test component_split_commutes_with_extension_field_linear_combination ... ok
 EXTRACTION_RECOVERY_CASES=24
 test recovers_native_bases_at_unique_radius ... ok

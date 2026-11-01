@@ -11,7 +11,8 @@ oracle authentication for the last evaluation. The decoder and local affine
 proximity lemmas remain valid. See [terminal seam](b-terminal-seam.md).
 
 **Complete bound=UNKNOWN; missing theorem premise=source-compatible composed
-round-by-round knowledge plus finite noninteractive extraction mapping/constants.**
+round-by-round knowledge plus finite noninteractive extraction mapping/constants;
+fixed authenticated terminal-table consumer missing in source.**
 Keep manifest established security at **0**. This is source/evidence continuation
 from f1b9fcf; prior native-session continuity is UNKNOWN.
 
@@ -23,11 +24,11 @@ knowledge-preserving transition. The remaining whole-system proof is explicit.
 | Recover a nearby full row oracle, both native bases and F256 component split | [proof](../../artifacts/noninteractive-b/extraction-proof.md), [Rust](../../artifacts/noninteractive-b/extractor.rs) | Proved conditional sublemma; native controls pass |
 | Preserve far-to-near predicate through one fresh fold, error N/2^256 | [Diamond–Gruen Theorems 1–2, PDF page 7](https://cic.iacr.org/p/1/4/8/pdf#page=7), [source mapping](../../artifacts/noninteractive-b/pcs-rbr-route.md) | Primary theorem applies to the mapped row code |
 | Handle the fixed first ring-switch coordinate | [pairing argument](../../artifacts/noninteractive-b/pcs-rbr-route.md), native fixed-selector control | Exact invertible pair map; top has nu0-1 random coordinates |
-| Account for distinct queries, power batching, sumcheck and glue | [exact rational ledger](../../artifacts/noninteractive-b/ledger.json) | Conditional interactive oracle route; global predicate still open |
+| Account for distinct queries, power batching, sumcheck and glue | [exact rational ledger](../../artifacts/noninteractive-b/ledger.json) | Hypothesis only; fixed terminal premise missing |
 | Stop challenge-counter reuse after wrapping | [root proposal](interface-proposal-b.md), [patch](../../artifacts/noninteractive-b/counter-cap.patch) | Tested proposal; production source unchanged |
 
-At the three-opening envelope corner G36/ROM31/RAM0_33, the new conditional
-oracle budget is 120.374153999172 displayed bits. It includes exact distinct-row
+At the three-opening envelope corner G36/ROM31/RAM0_33, the uninstantiated
+oracle-budget scenario evaluates to 120.374153999172 displayed bits. It includes exact distinct-row
 miss fractions, local affine proximity, quadratic sumcheck and power-weight glue
 terms. Its premises and scope are in the ledger; it is not a full knowledge
 certificate. The inherited coarse ten-level proximity budget remains

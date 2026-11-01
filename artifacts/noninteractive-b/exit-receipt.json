@@ -5,7 +5,7 @@
       "artifacts/noninteractive-b/security-ledger-b.py"
     ],
     "exit": 0,
-    "stdout": "CONSTRUCTIVE_LEDGER_PASS; native_schedules=31; calibrated_refusals=19+13\nconditional_three_PCS_oracle_budget_bits=120.374153999172; scope=interactive_oracle_candidate\ncomplete bound=UNKNOWN; missing theorem premise=source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants\nmanifest established=0; no finite O-notation constants or unbounded QROM assumptions\n",
+    "stdout": "CONSTRUCTIVE_LEDGER_PASS; native_schedules=31; calibrated_refusals=19+13\nconditional_three_PCS_oracle_budget_bits=120.374153999172; scope=interactive_oracle_candidate\nsource_PCS_budget_applicability=WITHDRAWN; fixed_terminal_table_premise=MISSING\ncomplete bound=UNKNOWN; missing theorem premise=fixed authenticated terminal table; source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants\nmanifest established=0; no finite O-notation constants or unbounded QROM assumptions\n",
     "stderr": ""
   },
   {
@@ -15,7 +15,7 @@
       "--require-full"
     ],
     "exit": 1,
-    "stdout": "CONSTRUCTIVE_LEDGER_PASS; native_schedules=31; calibrated_refusals=19+13\nconditional_three_PCS_oracle_budget_bits=120.374153999172; scope=interactive_oracle_candidate\ncomplete bound=UNKNOWN; missing theorem premise=source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants\nmanifest established=0; no finite O-notation constants or unbounded QROM assumptions\n",
+    "stdout": "CONSTRUCTIVE_LEDGER_PASS; native_schedules=31; calibrated_refusals=19+13\nconditional_three_PCS_oracle_budget_bits=120.374153999172; scope=interactive_oracle_candidate\nsource_PCS_budget_applicability=WITHDRAWN; fixed_terminal_table_premise=MISSING\ncomplete bound=UNKNOWN; missing theorem premise=fixed authenticated terminal table; source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants\nmanifest established=0; no finite O-notation constants or unbounded QROM assumptions\n",
     "stderr": ""
   }
 ]

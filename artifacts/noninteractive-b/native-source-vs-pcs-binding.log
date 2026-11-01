@@ -13,15 +13,6 @@ warning: function `addmul_slice_vpcl` is never used
     |                      ^^^^^^^^^^^^^^^^^
 
 warning: `mfield` (lib) generated 2 warnings
-warning: function `push_complement` is never used
-   --> crates/mvm/src/virt.rs:617:4
-    |
-617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
-    |    ^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: `mvm` (lib) generated 1 warning
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -45,143 +36,7 @@ warning: unnecessary `unsafe` block
     |
     = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
-warning: unnecessary parentheses around assigned value
-   --> crates/marith/src/trace.rs:805:22
-    |
-805 |                 x |= (((r[cols.state_in as usize + k as usize]
-    |                      ^
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 |                     << k);
-    |                         ^
-    |
-    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
-help: remove these parentheses
-    |
-805 ~                 x |= ((r[cols.state_in as usize + k as usize]
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 ~                     << k;
-    |
-
-warning: function `betas` is never used
-  --> crates/marith/src/s2.rs:21:4
-   |
-21 | fn betas(n: u32) -> Vec<(u32, u128)> {
-   |    ^^^^^
-   |
-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/addr.rs:30:23
-   |
-30 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-   |
-   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused import: `mul`
-  --> crates/mmem/src/router.rs:40:30
-   |
-40 | use crate::dep::field::{add, mul, K};
-   |                              ^^^
-
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/router.rs:41:23
-   |
-41 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-
-warning: unnecessary parentheses around function argument
-   --> crates/mmem/src/twist.rs:252:17
-    |
-252 |                 (a + n),
-    |                 ^     ^
-    |
-    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
-help: remove these parentheses
-    |
-252 -                 (a + n),
-252 +                 a + n,
-    |
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:129:9
-    |
-129 |     let w = a / d;
-    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
-    |
-    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:262:9
-    |
-262 |     let w = a / d;
-    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:165:5
-    |
-165 |     w: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:234:5
-    |
-234 |     w: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:206:5
-    |
-206 |     n: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: value assigned to `jt` is never read
-   --> crates/mmem/src/shout.rs:251:26
-    |
-251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
-    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
-...
-257 |             jt = t;
-    |             -- `jt` is overwritten here before the previous value is read
-    |
-    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:544:5
-    |
-544 |     n: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/tape.rs:274:13
-    |
-274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
-    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: unused variable: `r_j`
-   --> crates/mmem/src/twist.rs:494:5
-    |
-494 |     r_j: &[K],
-    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/twist.rs:547:13
-    |
-547 |     let (a, n) = (trace.a, trace.n);
-    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: value assigned to `want` is never read
-   --> crates/mmem/src/twist.rs:564:31
-    |
-564 |             let mut want: K = 0;
-    |                               ^ this value is reassigned later and never used
-...
-571 |             want = eval_mle(&g, pt);
-    |             ----------------------- `want` is overwritten here before the previous value is read
-
 warning: `mhash` (lib) generated 2 warnings
-warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
-warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
 warning: unused variable: `k`
     --> crates/msumcheck/src/compact.rs:1487:24
      |
@@ -190,6 +45,16 @@ warning: unused variable: `k`
      |
      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `msumcheck` (lib) generated 1 warning (run `cargo fix --lib -p msumcheck` to apply 1 suggestion)
+warning: `mvm` (lib) generated 1 warning
 warning: unused doc comment
    --> crates/mpcs/src/commit.rs:711:1
     |
@@ -466,8 +331,140 @@ warning: variable `r_G` should have a snake case name
 1566 |     let mut r_G = Vec::with_capacity(layout.l());
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
-warning: `msumcheck` (lib) generated 1 warning (run `cargo fix --lib -p msumcheck` to apply 1 suggestion)
-warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 9 suggestions)
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:165:5
+    |
+165 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:234:5
+    |
+234 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:26
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+257 |             jt = t;
+    |             -- `jt` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:544:5
+    |
+544 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:274:13
+    |
+274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:494:5
+    |
+494 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:547:13
+    |
+547 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:564:31
+    |
+564 |             let mut want: K = 0;
+    |                               ^ this value is reassigned later and never used
+...
+571 |             want = eval_mle(&g, pt);
+    |             ----------------------- `want` is overwritten here before the previous value is read
+
 warning: unused import: `mle_eval256`
   --> crates/mspartan/src/simd.rs:11:68
    |
@@ -506,6 +503,9 @@ warning: methods `block_insts` and `materialize_w` are never used
 290 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
     |                   ^^^^^^^^^^^^^
 
+warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 9 suggestions)
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 13 suggestions)
 warning: `mspartan` (lib) generated 4 warnings (run `cargo fix --lib -p mspartan` to apply 2 suggestions)
 warning: unused import: `TapeStageProof`
   --> crates/mprove/src/c3.rs:22:30
@@ -1148,5 +1148,5 @@ VCLAIMS [(0, 10, [198, 60, 89, 38, 171, 77, 66, 19, 13, 34, 48, 211, 18, 2, 252,
 VCLAIMS [(0, 10, [198, 60, 89, 38, 171, 77, 66, 19, 13, 34, 48, 211, 18, 2, 252, 214, 21, 199, 83, 249, 66, 109, 113, 226, 52, 228, 239, 85, 246, 17, 244, 157]), (1, 15, [151, 145, 146, 220, 34, 115, 199, 13, 26, 149, 186, 55, 132, 166, 67, 240, 123, 101, 176, 81, 28, 99, 28, 117, 33, 23, 105, 60, 62, 93, 160, 204]), (2, 13, [246, 29, 190, 108, 153, 46, 103, 184, 18, 54, 254, 131, 61, 45, 176, 0, 171, 155, 231, 148, 69, 149, 209, 170, 66, 139, 45, 73, 156, 94, 64, 65]), (3, 13, [237, 56, 89, 93, 63, 243, 244, 202, 174, 204, 184, 255, 249, 79, 52, 243, 38, 103, 156, 203, 113, 61, 13, 98, 233, 173, 221, 154, 255, 232, 216, 84]), (4, 13, [212, 178, 199, 45, 218, 206, 250, 53, 241, 62, 240, 20, 221, 207, 28, 100, 115, 216, 239, 207, 150, 141, 123, 195, 129, 253, 246, 56, 30, 48, 155, 15]), (5, 13, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (6, 12, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (7, 13, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (8, 13, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (9, 13, [105, 68, 171, 97, 35, 42, 69, 128, 18, 9, 11, 30, 253, 2, 100, 249, 88, 37, 89, 202, 170, 192, 205, 102, 170, 133, 98, 152, 175, 73, 98, 148]), (10, 13, [23, 64, 76, 200, 40, 49, 36, 128, 13, 199, 160, 118, 168, 144, 161, 174, 124, 147, 56, 140, 14, 61, 129, 122, 221, 29, 125, 63, 197, 121, 88, 213]), (11, 14, [165, 22, 32, 221, 252, 129, 133, 71, 158, 50, 216, 146, 160, 86, 51, 46, 131, 61, 49, 26, 146, 131, 44, 243, 124, 112, 38, 22, 142, 67, 211, 5]), (12, 15, [75, 114, 100, 85, 127, 101, 13, 84, 227, 131, 200, 164, 237, 197, 223, 70, 103, 145, 72, 13, 82, 80, 152, 189, 185, 19, 183, 161, 147, 155, 100, 46]), (13, 16, [91, 147, 80, 149, 2, 214, 129, 144, 133, 239, 197, 1, 224, 192, 28, 185, 241, 97, 105, 153, 145, 4, 101, 239, 96, 210, 178, 106, 23, 151, 27, 167]), (14, 16, [7, 18, 11, 59, 89, 145, 173, 139, 152, 59, 136, 203, 157, 123, 198, 148, 202, 34, 255, 244, 17, 200, 55, 214, 144, 81, 41, 177, 68, 168, 138, 147]), (15, 15, [119, 82, 159, 241, 136, 197, 3, 57, 8, 202, 111, 209, 169, 109, 29, 63, 190, 172, 179, 212, 130, 122, 156, 190, 169, 193, 143, 2, 210, 184, 203, 206]), (16, 13, [4, 193, 242, 214, 40, 12, 233, 4, 71, 106, 166, 209, 99, 164, 49, 59, 25, 27, 108, 208, 74, 47, 166, 40, 6, 17, 43, 118, 207, 224, 113, 255]), (17, 10, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (18, 9, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (19, 8, [159, 44, 154, 235, 78, 59, 41, 41, 226, 168, 210, 205, 139, 219, 239, 102, 194, 41, 136, 80, 2, 241, 16, 68, 171, 230, 30, 243, 118, 101, 60, 77]), (20, 7, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (21, 12, [77, 176, 136, 178, 235, 13, 60, 234, 154, 231, 51, 250, 78, 27, 46, 101, 88, 29, 147, 254, 63, 242, 179, 21, 145, 176, 209, 67, 74, 188, 241, 116]), (22, 11, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (23, 14, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (24, 9, [124, 16, 227, 29, 111, 238, 118, 0, 141, 18, 44, 181, 51, 13, 255, 62, 76, 70, 142, 212, 136, 209, 68, 151, 240, 48, 132, 71, 211, 177, 123, 111]), (25, 7, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), (26, 14, [252, 199, 54, 108, 90, 56, 21, 186, 87, 39, 129, 43, 121, 115, 55, 153, 158, 2, 35, 203, 79, 146, 73, 21, 203, 231, 173, 165, 71, 51, 64, 190]), (27, 13, [126, 4, 231, 169, 11, 27, 97, 0, 31, 206, 171, 104, 85, 146, 197, 87, 36, 182, 97, 70, 164, 253, 76, 28, 119, 152, 31, 167, 106, 48, 58, 65]), (28, 6, [125, 111, 7, 44, 20, 218, 21, 197, 147, 109, 245, 35, 210, 159, 125, 85, 215, 161, 65, 210, 89, 27, 10, 131, 149, 193, 212, 101, 173, 215, 39, 79]), (29, 7, [2, 96, 19, 174, 23, 86, 230, 118, 139, 31, 14, 46, 138, 51, 106, 32, 179, 114, 183, 191, 8, 179, 94, 118, 21, 113, 229, 175, 145, 57, 219, 80]), (30, 6, [164, 216, 85, 133, 105, 239, 163, 226, 64, 102, 108, 129, 16, 217, 246, 185, 57, 25, 164, 66, 188, 99, 215, 31, 132, 25, 153, 49, 178, 106, 48, 50])]
 test pcs::tests::prepared_pcs_early_vs_roundtrip_and_rejections ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 76 filtered out; finished in 0.27s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 76 filtered out; finished in 0.23s
 

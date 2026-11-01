@@ -1,6 +1,6 @@
 {
   "scope": "lexical source sites, includes prover/verifier/support paths; never dynamic rounds or Q",
-  "source_commit": "f370db2167d43b529c659c3f6ec1d7cba35a76ed",
+  "source_commit": "5a26e85b39421ef1d507cdd5577aa8dca0229cb0",
   "sites": [
     {
       "file": "crates/mhash/src/transcript.rs",

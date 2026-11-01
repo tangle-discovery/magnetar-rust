@@ -45,13 +45,13 @@ test transcript::tests::absorb_field256_participates_and_framing_golden_vector .
 test transcript::tests::field256_corresponds_to_field_challenge_same_digest ... ok
 test transcript::tests::field256_determinism_and_domain_separation ... ok
 test transcript::tests::transcript_all_absorb_kinds_participate ... ok
-test transcript::tests::field256_1024_challenges_pairwise_distinct ... ok
-test transcript::tests::transcript_challenge_u32_bounds ... ok
 test transcript::tests::transcript_challenges_do_not_mutate_state ... ok
-test transcript::tests::transcript_domain_separation ... ok
-test transcript::tests::transcript_framing_golden_vectors ... ok
-test transcript::tests::transcript_genesis_is_domain_seeded ... ok
+test transcript::tests::transcript_challenge_u32_bounds ... ok
 test transcript::tests::transcript_1024_challenges_pairwise_distinct ... ok
+test transcript::tests::field256_1024_challenges_pairwise_distinct ... ok
+test transcript::tests::transcript_framing_golden_vectors ... ok
+test transcript::tests::transcript_domain_separation ... ok
+test transcript::tests::transcript_genesis_is_domain_seeded ... ok
 test transcript::tests::u64_query_rejection_matches_framed_sha256_and_counter ... ok
 test transcript::tests::transcript_determinism_100_random_sequences ... ok
 

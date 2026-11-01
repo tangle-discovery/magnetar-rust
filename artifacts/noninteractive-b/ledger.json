@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.constructive-noninteractive-b.v1",
-  "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
+  "source_commit": "5a26e85b39421ef1d507cdd5577aa8dca0229cb0",
   "source_files_sha256": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
     "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
@@ -40,7 +40,7 @@
     "artifacts/noninteractive-b/composition.json": "f9090b8cbe7d1e518e095ee84542626efbc10b55e01c0399d3c2a39883309a2d"
   },
   "script_sha256": "eace5f71ca8c745f7051c7021c82570910268e2a795477743339d8f85ddfa9fc",
-  "native_schedule_log_sha256": "ce7b2d0f359d4c3e1629cc8df4b15322e1e38331a4dfef9666b29167c4f8c86c",
+  "native_schedule_log_sha256": "8e0dc44ea3cd988d6dc97349b200899c1866c20ea2d1d11fe49e75fbc71c9212",
   "opening_oracle_route": {
     "6": {
       "table_log_len": 6,
@@ -2505,7 +2505,7 @@
   },
   "interface_map": {
     "scope": "lexical source sites, includes prover/verifier/support paths; never dynamic rounds or Q",
-    "source_commit": "c0db2ad9000bd2c1790a36bb11f4c73e4a4fe142",
+    "source_commit": "5a26e85b39421ef1d507cdd5577aa8dca0229cb0",
     "sites": [
       {
         "file": "crates/mhash/src/transcript.rs",

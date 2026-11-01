@@ -5,7 +5,8 @@
       "artifacts/noninteractive-b/check-terminal-b.py"
     ],
     "exit": 0,
-    "stdout": "TERMINAL_INTERFACE_CONTROLS_PASS; native=6; production_premise=MISSING\ncandidate PCS budget applicability=WITHDRAWN; arithmetic remains hypothetical\nn36_terminal_payload_delta_bytes=1047104; codec/transcript integration=PENDING\ncomplete bound=UNKNOWN; quantum row extraction and NI compiler=UNKNOWN\n"
+    "stdout": "TERMINAL_INTERFACE_CONTROLS_PASS; native=6; production_premise=MISSING\ncandidate PCS budget applicability=WITHDRAWN; arithmetic remains hypothetical\nn36_terminal_payload_delta_bytes=1047104; codec/transcript integration=PENDING\ncomplete bound=UNKNOWN; quantum row extraction and NI compiler=UNKNOWN\n",
+    "stderr": ""
   },
   {
     "argv": [
@@ -14,6 +15,7 @@
       "--require-source-premise"
     ],
     "exit": 1,
-    "stdout": "TERMINAL_INTERFACE_CONTROLS_PASS; native=6; production_premise=MISSING\ncandidate PCS budget applicability=WITHDRAWN; arithmetic remains hypothetical\nn36_terminal_payload_delta_bytes=1047104; codec/transcript integration=PENDING\ncomplete bound=UNKNOWN; quantum row extraction and NI compiler=UNKNOWN\n"
+    "stdout": "TERMINAL_INTERFACE_CONTROLS_PASS; native=6; production_premise=MISSING\ncandidate PCS budget applicability=WITHDRAWN; arithmetic remains hypothetical\nn36_terminal_payload_delta_bytes=1047104; codec/transcript integration=PENDING\ncomplete bound=UNKNOWN; quantum row extraction and NI compiler=UNKNOWN\n",
+    "stderr": ""
   }
 ]

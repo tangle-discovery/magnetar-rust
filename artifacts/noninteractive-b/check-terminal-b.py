@@ -22,6 +22,18 @@ SOURCE_SHA='208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d'
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 
+def native_evidence(source_files,log,receipt):
+    if set(receipt.get('files_sha256',{}))!=set(source_files):
+        raise ValueError('missing native source binding')
+    for name in source_files:
+        if sha((ROOT/name).read_bytes())!=receipt['files_sha256'][name]:
+            raise ValueError('native source drift: '+name)
+    if receipt.get('exit')!=0 or sha(log)!=receipt.get('log_sha256'):
+        raise ValueError('native terminal log provenance mismatch')
+    matches=re.findall(rb'test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored',log)
+    if matches!=[(b'6',b'0',b'0')]:raise ValueError('missing genuine terminal controls')
+    return 6
+
 def body(text,name):
     m=re.search(r'\bfn '+re.escape(name)+r'\s*\(',text)
     if not m:raise ValueError('missing source function '+name)
@@ -75,6 +87,8 @@ def main():
         raise ValueError('zero-dimension size control failed')
     if code_size({'n':36,'queries':149,'rate_log':3,'dims':[[30,6],[25,5],[20,5],[15,5]]})['raw_PCS_payload_delta_bytes']!=1047104:
         raise ValueError('envelope size control failed')
+    source_files=list(json.loads((ROOT/'artifacts/noninteractive-a/source-bindings.json').read_text())['files'])
+    source_files+=['artifacts/noninteractive-b/terminal-consumer.rs','crates/mpcs/tests/noninteractive_terminal_b.rs']
     if a.native:
         cargo=shutil.which('cargo') or '/home/agent/.cargo/bin/cargo'
         env=dict(os.environ);env.pop('RUSTC_WRAPPER',None)
@@ -84,10 +98,24 @@ def main():
         (OUT/'native-terminal.log').write_bytes(run.stdout)
         if run.returncode or b'test result: ok. 6 passed; 0 failed; 0 ignored' not in run.stdout:
             raise ValueError('native terminal consumer controls failed')
+        nr={'argv':argv,'exit':run.returncode,'log_sha256':sha(run.stdout),
+            'files_sha256':{f:sha((ROOT/f).read_bytes()) for f in source_files}}
+        (OUT/'terminal-native-receipt.json').write_text(json.dumps(nr,indent=2)+'\n')
+    nr=json.loads((OUT/'terminal-native-receipt.json').read_text())
+    native_log=(OUT/'native-terminal.log').read_bytes()
+    count=native_evidence(source_files,native_log,nr)
+    for label,bad in [('missing_binding',dict(nr,files_sha256={})),
+                      ('wrong_log_digest',dict(nr,log_sha256='0'*64)),
+                      ('failed_native_process',dict(nr,exit=1))]:
+        try:native_evidence(source_files,native_log,bad)
+        except ValueError:pass
+        else:raise ValueError('degraded native receipt accepted: '+label)
     files=[SOURCE,'artifacts/noninteractive-b/terminal-consumer.rs','crates/mpcs/tests/noninteractive_terminal_b.rs',
            'artifacts/noninteractive-b/native-terminal.log','artifacts/noninteractive-b/check-terminal-b.py']
-    receipt={'schema':'magnetar.terminal-premise-b.v1','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-             'source_premise':source,'native_terminal_controls':6,
+    receipt={'schema':'magnetar.terminal-premise-b.v1','protocol_source_commit':'f1b9fcf',
+             'evidence_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+             'source_premise':source,'native_terminal_controls':count,'native_receipt_refusals':3,
+             'native_receipt_sha256':sha((OUT/'terminal-native-receipt.json').read_bytes()),
              'files_sha256':{f:sha((ROOT/f).read_bytes()) for f in files},'native_schedule_costs':cost,
              'production_files_changed':False,'root_review_and_integration':'PENDING',
              'quantum_row_commitment_extraction':'UNKNOWN','concrete_noninteractive_compiler':'UNKNOWN',

@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.native-b.v1",
-  "source_bindings_sha256": "96d2c1c56443e925259b306d89937fc6152cff007de564d6947ae3cc6d367f7e",
+  "source_bindings_sha256": "d60fa6d3f9bbaadcf6acd9cd8b0bd9d41decb58ab69d68331fb79d18974fa389",
   "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
   "environment": "user-local toolchain; inherited missing RUSTC_WRAPPER removed",
@@ -16,9 +16,9 @@
       ],
       "exit": 0,
       "passed": null,
-      "seconds": 0.06362431399975321,
+      "seconds": 0.04649735700149904,
       "log": "artifacts/noninteractive-b/native-release-build.log",
-      "log_sha256": "c79c191d7d6d2044cccb931eda7e667484671e3af31ee037086c68247d119b82"
+      "log_sha256": "2717891b2e5251eb4a4e41490d7d3330c1c30871181a43833db77a92cd276e9e"
     },
     {
       "label": "extractor",
@@ -37,9 +37,9 @@
       ],
       "exit": 0,
       "passed": 8,
-      "seconds": 0.11233611599982396,
+      "seconds": 0.11456946100042842,
       "log": "artifacts/noninteractive-b/native-extractor.log",
-      "log_sha256": "ce7b2d0f359d4c3e1629cc8df4b15322e1e38331a4dfef9666b29167c4f8c86c"
+      "log_sha256": "8e0dc44ea3cd988d6dc97349b200899c1866c20ea2d1d11fe49e75fbc71c9212"
     },
     {
       "label": "transcript",
@@ -58,9 +58,9 @@
       ],
       "exit": 0,
       "passed": 13,
-      "seconds": 0.031593091999639,
+      "seconds": 0.030549500999768497,
       "log": "artifacts/noninteractive-b/native-transcript.log",
-      "log_sha256": "60aaa4a5e0d75ab11638a19de2746606a6870c5822f0d8285a73a15c1eb1d82e"
+      "log_sha256": "a7708fe507f9f1f60735a3e4362579932f6bf5ebfc53d5144507d3bd5e612ae7"
     },
     {
       "label": "pcs-honest",
@@ -79,9 +79,9 @@
       ],
       "exit": 0,
       "passed": 1,
-      "seconds": 0.1077583139995113,
+      "seconds": 0.142346794000332,
       "log": "artifacts/noninteractive-b/native-pcs-honest.log",
-      "log_sha256": "bcff6945820ab3a87f7a5ee661ac486b8e8a0641cf794e62b85de0fbbd308ab7"
+      "log_sha256": "ae607cb9d79382c9e8fa4ab9da7296b5afe39b615b76051051996bd003d5934b"
     },
     {
       "label": "pcs-wrong-point-value",
@@ -100,9 +100,9 @@
       ],
       "exit": 0,
       "passed": 1,
-      "seconds": 0.07367826200061245,
+      "seconds": 0.056599932999233715,
       "log": "artifacts/noninteractive-b/native-pcs-wrong-point-value.log",
-      "log_sha256": "5e459941a8dfa74f56207efb8fdb3e908b8ead00ac4a4173e0429ed64b6dfb42"
+      "log_sha256": "0e5ab5d22922152f3eaad8464bb157694ca60133d4661da930778e6d1a05e6bc"
     },
     {
       "label": "pcs-cross-statement",
@@ -121,9 +121,9 @@
       ],
       "exit": 0,
       "passed": 1,
-      "seconds": 0.08123763899948244,
+      "seconds": 0.058051660998899024,
       "log": "artifacts/noninteractive-b/native-pcs-cross-statement.log",
-      "log_sha256": "fd4a0751c4a247b4a83e9cff795fe28dc54052486f1a38c8f21c3db82caa3336"
+      "log_sha256": "993df64a406d457c7c6f2a243c41897e84039ccb629f4fe63bd269d90ae03ce3"
     },
     {
       "label": "pcs-every-byte-multilevel",
@@ -142,9 +142,9 @@
       ],
       "exit": 0,
       "passed": 1,
-      "seconds": 1.4283078759999626,
+      "seconds": 1.423751103999166,
       "log": "artifacts/noninteractive-b/native-pcs-every-byte-multilevel.log",
-      "log_sha256": "2c1ef849cac50634aed7b2219dc2797921992d3feabf2d65a6f4fe4ccb375b87"
+      "log_sha256": "acb3ae47730a94c2593b8cb40098dc53fb74351abc08e58177034c252db5482a"
     },
     {
       "label": "source-vs-pcs-binding",
@@ -163,9 +163,9 @@
       ],
       "exit": 0,
       "passed": 1,
-      "seconds": 0.31202113200015447,
+      "seconds": 0.2745343779988616,
       "log": "artifacts/noninteractive-b/native-source-vs-pcs-binding.log",
-      "log_sha256": "f54f5c73f68c0939f35e289fd99bc0dbb11fbef34b6b48a5c4d9125dca78683d"
+      "log_sha256": "d51927ec4ef7a4d0617e6337a484f05213a2c378a71065cc18638dad06d43dd5"
     }
   ],
   "passed_tests": 26,
