@@ -1,5 +1,5 @@
 {
-  "status": "KNOWLEDGE_FINAL_MUTATION_UNCONFIRMED_TIMEOUT",
+  "status": "TECHNICAL_WORK_CHECKED_AWAITING_ORIGINAL_KNOWLEDGE_RECONCILIATION",
   "utc": "2026-11-01T13:16:06.039683+00:00",
   "tool": "mcp__agent_runtime_coordination__knowledge_record",
   "function_cell": "66",
@@ -19,5 +19,11 @@
   "last_observed_utc": "2026-11-01T13:17:32.621664+00:00",
   "error": "timed out awaiting tools/call after300s",
   "receipt": "knowledge-final-timeout-receipt.json",
-  "next": "One read-only canonical-page reconciliation; no duplicate mutation or blind retry"
+  "next": "One read-only canonical-page reconciliation; no duplicate mutation or blind retry",
+  "reconciliation": {
+    "receipt": "knowledge_read#3",
+    "status": "running after45770ms; consume original reply when Runtime wakes this retained author",
+    "duplicate_requests": 0
+  },
+  "publication_completion": "UNCONFIRMED; first canonical partial confirmed; final batch timed out; exact source packet preserved"
 }
