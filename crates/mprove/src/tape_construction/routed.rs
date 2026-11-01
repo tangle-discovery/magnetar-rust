@@ -7,6 +7,7 @@ use crate::memstages::{FacKind, ScProof, ScSpec};
 use mfield::{tower256::F256, K};
 use mhash::Transcript;
 use msumcheck::CFactor;
+use rayon::prelude::*;
 use std::collections::HashMap;
 
 #[derive(Clone)]
@@ -260,39 +261,56 @@ pub(super) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> (ScProof, 
             // The empty-output construction has lq=0, LH at l=0 and
             // LT(j,0)=0 for all j. Thus its prefix messages are exactly
             // zero; the length suffix is still checked with real finals.
-            for e in prefix_pairs(hint, r, spec.num_vars) {
-                let u = (e >> start) & ((1 << lt) - 1);
-                // Only factors covering r contribute an affine degree.
-                let mut product_poly = vec![F256::ONE];
-                let mut order: Vec<_> = product.iter().copied().zip(&spec.products[pi]).collect();
-                order.sort_by_key(|(id, _)| match pool[*id] {
-                    State::Tensor { .. } => 0,
-                    State::Dense { .. } => 1,
-                    State::Eq { .. } => 2,
-                });
-                for (id, f) in order {
-                    let lo = pool[id].value(e, u);
-                    let hi = pool[id].value(e | (1 << r), u);
-                    if lo == F256::ZERO && hi == F256::ZERO {
-                        product_poly.clear();
-                        break;
-                    }
-                    let mut next = vec![
-                        F256::ZERO;
-                        product_poly.len()
-                            + usize::from(positions(&f.cf).contains(&r))
-                    ];
-                    for (i, &v) in product_poly.iter().enumerate() {
-                        next[i] = next[i].add(v.mul(lo));
-                        if next.len() > product_poly.len() {
-                            next[i + 1] = next[i + 1].add(v.mul(lo.add(hi)));
-                        } else {
-                            assert_eq!(lo, hi);
+            let mut order: Vec<_> = product
+                .iter()
+                .copied()
+                .zip(&spec.products[pi])
+                .map(|(id, f)| (id, positions(&f.cf).contains(&r)))
+                .collect();
+            order.sort_by_key(|(id, _)| match pool[*id] {
+                State::Tensor { .. } => 0,
+                State::Dense { .. } => 1,
+                State::Eq { .. } => 2,
+            });
+            let entries = prefix_pairs(hint, r, spec.num_vars);
+            crate::rayon_pool_init();
+            // Independent exact field sums on fixed support chunks. All
+            // transcript mutation remains in the serial round boundary.
+            let partials: Vec<Vec<F256>> = entries
+                .par_chunks(4096)
+                .map(|chunk| {
+                    let mut sum = vec![F256::ZERO; dr + 1];
+                    for &e in chunk {
+                        let u = (e >> start) & ((1 << lt) - 1);
+                        let mut product_poly = vec![F256::ONE];
+                        for &(id, dependent) in &order {
+                            let lo = pool[id].value(e, u);
+                            let hi = pool[id].value(e | (1 << r), u);
+                            if lo == F256::ZERO && hi == F256::ZERO {
+                                product_poly.clear();
+                                break;
+                            }
+                            let mut next =
+                                vec![F256::ZERO; product_poly.len() + usize::from(dependent)];
+                            for (i, &v) in product_poly.iter().enumerate() {
+                                next[i] = next[i].add(v.mul(lo));
+                                if dependent {
+                                    next[i + 1] = next[i + 1].add(v.mul(lo.add(hi)));
+                                } else {
+                                    assert_eq!(lo, hi);
+                                }
+                            }
+                            product_poly = next;
+                        }
+                        for (a, b) in sum.iter_mut().zip(product_poly) {
+                            *a = a.add(b);
                         }
                     }
-                    product_poly = next;
-                }
-                for (a, b) in polynomial.iter_mut().zip(product_poly) {
+                    sum
+                })
+                .collect();
+            for sum in partials {
+                for (a, b) in polynomial.iter_mut().zip(sum) {
                     *a = a.add(b);
                 }
             }
