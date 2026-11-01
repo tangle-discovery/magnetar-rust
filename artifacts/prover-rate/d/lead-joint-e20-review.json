@@ -1,0 +1,252 @@
+{
+  "result": "JOINT_E20_SOURCE_AND_FRESH_VERIFY_PASS",
+  "packet": "005231c69a078de54085288a21a5124f52a7334e",
+  "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "crates_tree": "36f3fe2b8932ceaf181920702fc5c860c89d2282",
+  "source_files_verified": 1474,
+  "prover_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+  "proof_sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "wall_s": 473.06978218600125,
+  "cpu_s": 2027.4225270000002,
+  "kernel_peak_RSS_KiB": 6842068,
+  "proof_bytes": 1189212,
+  "VK_bytes": 155,
+  "nominal_trace_cycles_per_s": 2216.5355714640036,
+  "genuine_retirements_per_s": 1548.7186617891743,
+  "whole_core_us_per_trace_cycle": 1933.5007925033572,
+  "inferred_paper_whole_cycle_core_us_budget": 1.5915119363395225,
+  "stage_accounting": {
+    "status": "ACCOUNTING_COMPLETE",
+    "schema": "profile-arrival-accounting-v2",
+    "scope": "unsafe-baseline diagnostics only",
+    "full_system_security": "UNESTABLISHED",
+    "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+    "protocol": "totalpcs-v5",
+    "binary_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+    "trace": {
+      "records": 1048576,
+      "log_t": 20,
+      "active_micro_rows": 732652,
+      "first_halt_index": 732652,
+      "halted_rows": 315924,
+      "retired_rv64i": 732652,
+      "active_fraction": 0.6987113952636719,
+      "a_rom": 6,
+      "step_record_bytes": 144,
+      "output": "7f511615282440b6"
+    },
+    "wall_s_lifetime": 473.06978218600125,
+    "cpu_s_wait4": 2027.4225270000002,
+    "rss_kib_lifetime_peak_wait4": 6842068,
+    "observed_cpu_parallelism_lifetime": 4.285673284037532,
+    "stage_peak_rss_exact": "UNKNOWN; asynchronous proc snapshots only",
+    "sampled_peak_minus_wait4_peak_kib": 448,
+    "rss_accounting_source": "https://docs.kernel.org/filesystems/proc.html",
+    "identity_verification": "metadata declarations only; exact source/input/binary bytes require separate verification",
+    "work_unit_counts": "trace geometry only; operation counts require source/probe evidence",
+    "arrival_boundary_uncertainty": "pipe/scheduler delay; see raw events and samples",
+    "stages": [
+      {
+        "stage": "guest_exec",
+        "wall_s_arrival": 0.472987965997163,
+        "cpu_s_sampled": 0.1,
+        "observed_cpu_parallelism": 0.21142186945322794,
+        "rss_kib_sampled_peak": 117068,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "build_vs",
+        "wall_s_arrival": 9.92199046800306,
+        "cpu_s_sampled": 9.92,
+        "observed_cpu_parallelism": 0.9997993882367173,
+        "rss_kib_sampled_peak": 746640,
+        "threads_max_observed": 1
+      },
+      {
+        "stage": "prepare_pcs",
+        "wall_s_arrival": 27.431307142996957,
+        "cpu_s_sampled": 74.23,
+        "observed_cpu_parallelism": 2.7060321847969417,
+        "rss_kib_sampled_peak": 6842516,
+        "threads_max_observed": 17
+      },
+      {
+        "stage": "prove_vs",
+        "wall_s_arrival": 82.13398787100232,
+        "cpu_s_sampled": 614.15,
+        "observed_cpu_parallelism": 7.477416060262035,
+        "rss_kib_sampled_peak": 2881444,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "twist_regs",
+        "wall_s_arrival": 40.3274569109999,
+        "cpu_s_sampled": 94.44000000000005,
+        "observed_cpu_parallelism": 2.3418287993815987,
+        "rss_kib_sampled_peak": 3421552,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "twist_ram",
+        "wall_s_arrival": 60.18855793900002,
+        "cpu_s_sampled": 217.44999999999993,
+        "observed_cpu_parallelism": 3.6128129240175757,
+        "rss_kib_sampled_peak": 3433492,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "tape",
+        "wall_s_arrival": 76.2901466559997,
+        "cpu_s_sampled": 412.59000000000015,
+        "observed_cpu_parallelism": 5.408168919381055,
+        "rss_kib_sampled_peak": 4816716,
+        "threads_max_observed": 17
+      },
+      {
+        "stage": "scan",
+        "wall_s_arrival": 17.762196087998745,
+        "cpu_s_sampled": 43.169999999999845,
+        "observed_cpu_parallelism": 2.4304427102439323,
+        "rss_kib_sampled_peak": 3298840,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "state",
+        "wall_s_arrival": 3.4541127030024654,
+        "cpu_s_sampled": 3.4500000000000455,
+        "observed_cpu_parallelism": 0.9988093315545712,
+        "rss_kib_sampled_peak": 2914600,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "shift",
+        "wall_s_arrival": 18.00131903399597,
+        "cpu_s_sampled": 71.22000000000003,
+        "observed_cpu_parallelism": 3.956376744698495,
+        "rss_kib_sampled_peak": 3002596,
+        "threads_max_observed": 17
+      },
+      {
+        "stage": "store",
+        "wall_s_arrival": 41.20621542799927,
+        "cpu_s_sampled": 41.210000000000036,
+        "observed_cpu_parallelism": 1.0000918446880271,
+        "rss_kib_sampled_peak": 5197812,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "shout",
+        "wall_s_arrival": 57.73756831600622,
+        "cpu_s_sampled": 308.46000000000004,
+        "observed_cpu_parallelism": 5.342448755578915,
+        "rss_kib_sampled_peak": 4805932,
+        "threads_max_observed": 17
+      },
+      {
+        "stage": "assemble",
+        "wall_s_arrival": 0.1975649629966938,
+        "cpu_s_sampled": 0.1999999999998181,
+        "observed_cpu_parallelism": 1.0123252471804176,
+        "rss_kib_sampled_peak": 4327352,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "pcs_total",
+        "wall_s_arrival": 37.73516844400001,
+        "cpu_s_sampled": 136.61000000000013,
+        "observed_cpu_parallelism": 3.620230295320743,
+        "rss_kib_sampled_peak": 3117188,
+        "threads_max_observed": 17
+      },
+      {
+        "stage": "serialize",
+        "wall_s_arrival": 0.0894923279993236,
+        "cpu_s_sampled": 0.08999999999991815,
+        "observed_cpu_parallelism": 1.0056727991319923,
+        "rss_kib_sampled_peak": 1405272,
+        "threads_max_observed": 9
+      },
+      {
+        "stage": "cli_tail_selfverify_io",
+        "wall_s_arrival": 0.11970992800343083,
+        "cpu_s_sampled": 0.13252700000020923,
+        "observed_cpu_parallelism": 1.1070677445935067,
+        "rss_kib_sampled_peak": 611948,
+        "threads_max_observed": 9
+      }
+    ]
+  },
+  "fresh_verification": [
+    {
+      "label": "honest",
+      "exit_code": 0,
+      "log_sha256": "38c265326f97abbf6d41c7ccab8992588b13f537712264195cf2615f40118a4e"
+    },
+    {
+      "label": "source-G",
+      "exit_code": 1,
+      "log_sha256": "406e02fce4d3d3aa6ac733d29e26ea0e1f66f1882df83ca88d53068736e4edc7"
+    },
+    {
+      "label": "source-ROM",
+      "exit_code": 1,
+      "log_sha256": "37f1d952bd5ffc5f6a6bd542b7d64bde4dbe21b45494f1b8e9595a3c368d0b2a"
+    },
+    {
+      "label": "source-RAM0",
+      "exit_code": 1,
+      "log_sha256": "e818aea65e9853a3d77f2970488ab7286dbb107e528edd56907cebf223aaf239"
+    },
+    {
+      "label": "shared-terminal",
+      "exit_code": 1,
+      "log_sha256": "dd053618ef2fe299a2ef8edc1de7384f0fee5a1cdce65c0b89c497103367db11"
+    },
+    {
+      "label": "changed-input",
+      "exit_code": 1,
+      "log_sha256": "2b2044035cd925674856bd0eec60f9c72fba00458ce26c0fb869547e17e1a68f"
+    },
+    {
+      "label": "changed-output",
+      "exit_code": 1,
+      "log_sha256": "885f7a0968fc3ff739e5af1695c1e3f613a29fa6c947073a645512be6d059e58"
+    },
+    {
+      "label": "changed-request",
+      "exit_code": 1,
+      "log_sha256": "a43d92a8d50ffcb85459a9df4385d9fddef5eaa7ccb1dcfd0be2966ff188adb1"
+    },
+    {
+      "label": "cross-program-key",
+      "exit_code": 1,
+      "log_sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0"
+    },
+    {
+      "label": "changed-proof",
+      "exit_code": 1,
+      "log_sha256": "19690f0d1d4b9f70f4ad389452f3d51039b6609cf87cce16c9d48c7edfb13058"
+    }
+  ],
+  "recorded_preparation_commands_before_launch": 14,
+  "timing_overlap_limit": "Original build/selfcheck timestamps are not in commands.jsonl; their ordering is the leaf's assertion, not independently recovered from archive mtimes.",
+  "scope": "one pre-macro joint-v5 E20 diagnostic; sampled stages/nested clocks/hardware/workload caveats retained",
+  "paper_corresponding_counts": "UNKNOWN",
+  "current_source_field_counts": "UNKNOWN",
+  "fresh_kernel_filesystem_denial_test": false,
+  "full_system_established_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af OPEN"
+}
