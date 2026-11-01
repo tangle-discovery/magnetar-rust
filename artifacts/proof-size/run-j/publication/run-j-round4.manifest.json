@@ -1,0 +1,20 @@
+{
+  "status": "READY_NOT_PUBLISHED",
+  "root_policy_message": "31f5fe7c-f853-48c1-83aa-1de071269ced",
+  "proposal": "artifacts/proof-size/run-j/publication/run-j-round4.proposal.md",
+  "proposal_utf8_bytes": 27031,
+  "proposal_sha256": "5003bb844ec36098b132257e90c7471c5b69b843c5476b147eaa44fa6895dda8",
+  "update_pages": [
+    "pages/magnetar-rust-sandbox/work/proof-size/run-j.md"
+  ],
+  "new_pages": [
+    "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/round4-checkpoint.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/prose-round4.json.md"
+  ],
+  "root_editor_action": "Fresh knowledge_read of existing run-j page; attach current digest and nulls for new paths, then knowledge_record this exact FILE-block proposal. Do not use a stale lead digest.",
+  "source_branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-b233675c7f2c",
+  "published_ref": "refs/disco/magnetar-rust-sandbox-20261031j/sandbox-b233675c7f2c",
+  "scientific_state": "Native measured905316-byte proof remains bound to9a12003; no relabeling; pending Tape/Shout protocol repair deltasUNKNOWN",
+  "target_bits": 120,
+  "manifest_security_bits": 0
+}

@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2026-11-01T00:36:42.487240+00:00",
+  "publication_policy": {
+    "source_message": "31f5fe7c-f853-48c1-83aa-1de071269ced",
+    "new_knowledge_calls": "stopped across subtree; pending calls may settle",
+    "delivery": "ready FILE-block UTF8 proposal files on pushed branches; root integration editor serializes publication",
+    "science": "native experiments and isolated commits remain concurrent"
+  },
+  "roles": [
+    {
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s6",
+      "sandbox": "sandbox-16d8d5fa7bf4",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-16d8d5fa7bf4",
+      "work": "technical evidence/benchmark regime audit and bounded proposal inventory"
+    },
+    {
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s7",
+      "sandbox": "sandbox-7fac77f1f197",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-7fac77f1f197",
+      "work": "isolated Shout collision/lookup terminal transcript framing",
+      "source_baseline": "3cfd61e2e9dc79327be5d4bd49405cb9a80aec89",
+      "tree": "5d4161788c3fbfeb513b9f2ea1024f366823ee94"
+    },
+    {
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s8",
+      "sandbox": "sandbox-30b2e7f4fc2d",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-30b2e7f4fc2d",
+      "work": "isolated active Tape F128 points/equality factors/D4 to shared F256",
+      "source_baseline": "07ebbc0",
+      "no_pending_Shout_variant_merged": true
+    }
+  ],
+  "root_reported_integration": {
+    "source": "lead-message31f5fe7c-f853-48c1-83aa-1de071269ced",
+    "main": "b435",
+    "checks": "offline/native14;FIPS34;binding;independent84tests",
+    "matched_fixed_input_small_before": 479248,
+    "matched_fixed_input_small_after": 473348,
+    "scope": "reported by root; separate from lead measured range-input and scale ledgers"
+  },
+  "measured_scale": {
+    "bytes": 905316,
+    "source": "9a12003a149c16b07badc60b36f7f4911c13152e",
+    "sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+    "new_terminal_or_Tape_delta": "UNKNOWN until measured; prior proof never relabeled"
+  },
+  "settled_results": {
+    "accounting": {
+      "outRef": "sha256:1ef4861c517fcd0095ca1f815a8d453a5e5527196cce316219fd378869fe9f2d",
+      "valid": true,
+      "scope": "exact accounting independently reviewed"
+    },
+    "F256": {
+      "outRef": "sha256:a0371e0a9e432bc46b1659f1f2b99f28cedab8fd57dc2551a97730809fe29ef9",
+      "valid": true,
+      "scope": "six-path actual-field repair independently reviewed"
+    },
+    "Shout_derivation": {
+      "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "assessment": "null/unassessed Runtime result; coherent Git source and derivation independently reviewed"
+    }
+  },
+  "target_bits": 120,
+  "manifest_security_bits": 0
+}
