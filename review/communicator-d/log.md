@@ -144,3 +144,11 @@ Pilot reader2 admission is pending spawn_worker#10; do not repeat it. Reader3 ha
 Root's actual pilot outside failure is retained verbatim from journal event35 in outside-feedback-rc3.txt. The handoff now links that current failure, while separately preserving c rc2's failure. The first400-word prompt remains byte-identical (cmp exit0). The new feedback reports no rate/size/verify/RSS measurements and leaves13 named required claims open; it is not a success or new complete security evidence.
 
 knowledge_read#8 eventually resolved the recovered independent terminal memo, digestefefb91e393ac1a78abb56b8a3987f7803cc88d37f386c55ad077012997987c4, confirming the exact published source. knowledge_resolve#6 failed after399480ms,120s behind a ladder evidence write with24 writers queued. Those failures are recorded separately from successful memo recovery and root native gates. Pre-pilot handoff CAS read#9 remains pending; no unguarded handoff write is attempted.
+
+## Guarded pilot publication and final readers
+
+Pre-pilot read#9 completed with the current handoff text and digestcaa34af67f4b7ce84d6fa631c208bfaf370556fc0ab834fd45865090b3d5ee78. The current publication preserves all inherited/source evidence and updates source repair/native/size/current-failure facts. It is running as knowledge_record#11; do not duplicate it. The same proposal records raw pilot reader1, count outputs, source receipt snapshots, current feedback, frozen prompt and prose.
+
+Pilot reader2=s1:s19, admission acknowledgement from spawn_worker#10. Pilot reader3=s1:s20 was then admitted through the maintained sequential path. Both carry the exact same taskDigest8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac as successful reader1. Their raw replies, actual physical identities and counts remain pending. Current three counts4/PENDING/PENDING quoted and5/PENDING/PENDING actual lists. No additional reader admissions are needed if these complete correctly.
+
+Final current prose and render audit rerun are retained as prose-pilot-final.json/audit-pilot-final.*. Render still lacks Chromium; no render pass is asserted. No build or protocol test was rerun by this writer, since only source-linked Markdown and evidence changed. Final reader pass is still pending the remaining two replies.
