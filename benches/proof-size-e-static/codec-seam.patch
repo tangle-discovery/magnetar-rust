@@ -1,0 +1,31 @@
+--- a/crates/mprove/src/pcs/total.rs
++++ b/crates/mprove/src/pcs/total.rs
+@@ -218,7 +218,7 @@
+     )
+ }
+ 
+-const SECTION_VERSION: &[u8; 8] = b"MPC3T001";
++const SECTION_VERSION: &[u8; 8] = b"MPC3D002";
+ 
+ fn shapes(
+     a_rom: u32,
+@@ -335,9 +335,7 @@
+         &p.ram0.rs,
+         ram_n as usize + PACK_VARS,
+     )?;
+-    let e = p
+-        .evaluation
+-        .to_bytes(&ss)
++    let e = crate::pcs_merkle_codec::encode(&p.evaluation, &ss)
+         .ok_or("total PCS: joint encode")?;
+     b.extend_from_slice(&e);
+     Ok(b)
+@@ -361,7 +359,7 @@
+     let rom = read_reduction(&mut sr, rom_n as usize + PACK_VARS)?;
+     let ram0 = read_reduction(&mut sr, ram_n as usize + PACK_VARS)?;
+     let tail = &sr.buf[sr.pos..];
+-    let evaluation = TotalProof::from_bytes(tail, &ss).ok_or("total PCS: joint decode")?;
++    let evaluation = crate::pcs_merkle_codec::decode(tail, &ss).ok_or("total PCS: joint decode")?;
+     Ok(TotalPcsProof {
+         witness: WitnessReduction {
+             cm_g,

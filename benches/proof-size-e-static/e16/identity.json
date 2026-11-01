@@ -1,17 +1,17 @@
 {
-  "source": "a2445dff60a105a491390b77742496b57b6d4057",
-  "branch": "runs/magnetar-rust-sandbox-20261101e/sandbox-face91ab72c3",
-  "crates_tree": "20e0688fa781126470971e5aa5c50a0b092ac05d",
-  "hostname": "191dadc21662",
+  "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+  "branch": "runs/magnetar-rust-sandbox-20261101e/sandbox-c27cda3caa96",
+  "crates_tree": "30a117989661f8dc3cea5c4f085f4be4f37ad8a0",
+  "hostname": "e15e33a8a6cf",
   "uname": [
     "Linux",
-    "191dadc21662",
-    "6.8.0-146-generic",
-    "#146-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep  3 16:12:30 UTC 2026",
+    "e15e33a8a6cf",
+    "6.8.0-101-generic",
+    "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
     "x86_64",
     ""
   ],
-  "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "cpu_max": "800000 100000",
   "memory_max": "17179869184",
   "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
@@ -19,17 +19,17 @@
     "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
     "benches/proof-size-e-static/e16/input.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
     "benches/proof-size-e-static/e16/proof.bin": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
-    "benches/proof-size-e-static/e16/proof.dictionary.bin": "d55178b7372e3615fc7352879297fea191dab2dcb9c66ee82b58bf6c538818ba",
+    "benches/proof-size-e-static/e16/proof.dictionary.bin": "8b5a6caeca9c98be0d51b4a8f48eb9188404ab2427f1de8feca27b879dce5514",
     "benches/proof-size-e-static/e16/joint.native.bin": "1f5d43c82dd535827859129d238500c819d658195f4bc11e5e26dbe1fb0061b6",
-    "benches/proof-size-e-static/e16/joint.dictionary.bin": "9b80d8243b8804be1e1f744c43172cc57641fee407127b1937ebc1f907385c57",
+    "benches/proof-size-e-static/e16/joint.dictionary.bin": "96c08968ed080b372673976a67d33fe9ba7cb79d5a884bbf6c0cdf083f227843",
     "benches/proof-size-e-static/e16/vk.bin": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
     "benches/proof-size-e-static/e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
-    "benches/proof-size-e-static/run.py": "1961161e151c5360ba42cac3a794e105176bb4a6d9cdcce9124171e8731b900f",
-    "benches/proof-size-e-static/check.py": "2a7501569cc4ff534d7a69e7c7e9e4d3a44733ce9d41aa1e043c7b3bb48f2aa4",
-    "target/release/magnetar-prove": "f1e4f87e52473b1fca122018308c31c50e03f81f4d0daf7149c4caa97badd709",
-    "target/release/magnetar-preprocess": "19c351d015e612741ed323769eb177b25662352e60719f7371e8c3c784afb3f6",
-    "target/release/magnetar-verify": "0dbdb9ff6892e9fa095f8dd7e551b49c17534832ee5b78a4599ba24e0829951a",
-    "target/release/examples/canonical_merkle": "d770f92896de370c9c2f11e730f970f8ca0a1c3d1c19c1641228f92e36081b28"
+    "benches/proof-size-e-static/run.py": "b8445f0b9e7d1de8c86dce35c00e74341ca7d4947467fe0ad50a75200bf8a233",
+    "benches/proof-size-e-static/check.py": "ec9439a0b02b0fe66d6f05776b6ae431da51be02f57c9f63ba196b08d69b21fc",
+    "target/release/magnetar-prove": "03fd6880e12fcbfa6f740ddacae4574fc9bf174c5c8c8da80ba7b482eb2a5d4a",
+    "target/release/magnetar-preprocess": "ccce7a07f0e14cd3d3d81ca07243c02509bb6e453b71ec2f49f885c43bd990b1",
+    "target/release/magnetar-verify": "8ae4c2eb6895476631cabbf7775533290a00cf20cbf1baa2f54c7ed98bf042f5",
+    "target/release/examples/canonical_merkle": "65c4501bcce1536b6648683776923d397725683bf9ba79fbda16420e2caeaa7e"
   },
   "assumptions": {
     "queries": 149,
@@ -37,5 +37,6 @@
     "conditional_bits_per_level": 123.68117478509545,
     "established_bits": 0
   },
-  "scope": "alternate codec only; production C3 integration pending parent review"
+  "native_proof_source": "fresh current source",
+  "scope": "alternate codec only; production C3 integration pending parent review; fresh e16 native input"
 }

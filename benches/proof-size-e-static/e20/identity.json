@@ -1,0 +1,42 @@
+{
+  "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+  "branch": "runs/magnetar-rust-sandbox-20261101e/sandbox-c27cda3caa96",
+  "crates_tree": "30a117989661f8dc3cea5c4f085f4be4f37ad8a0",
+  "hostname": "e15e33a8a6cf",
+  "uname": [
+    "Linux",
+    "e15e33a8a6cf",
+    "6.8.0-101-generic",
+    "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "sha256": {
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "benches/proof-size-e-static/e20/input.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+    "benches/proof-size-e-static/e20/proof.bin": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+    "benches/proof-size-e-static/e20/proof.dictionary.bin": "4160fe0369be30f9fbc28dd3e7fc1e15ab73e5bf1867fa5c5d01bda2f16a3c89",
+    "benches/proof-size-e-static/e20/joint.native.bin": "e7fc869400982f5b2184e25719d7b3770cc326031405752917f3dfe74852edd1",
+    "benches/proof-size-e-static/e20/joint.dictionary.bin": "dc4fdb78a1348d622f5eaf05aa8d848903d9d0a73a4276f7dc4f4903a47e491d",
+    "benches/proof-size-e-static/e20/vk.bin": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6",
+    "benches/proof-size-e-static/e20/public.json": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+    "benches/proof-size-e-static/run.py": "b8445f0b9e7d1de8c86dce35c00e74341ca7d4947467fe0ad50a75200bf8a233",
+    "benches/proof-size-e-static/check.py": "ec9439a0b02b0fe66d6f05776b6ae431da51be02f57c9f63ba196b08d69b21fc",
+    "target/release/magnetar-prove": "03fd6880e12fcbfa6f740ddacae4574fc9bf174c5c8c8da80ba7b482eb2a5d4a",
+    "target/release/magnetar-preprocess": "ccce7a07f0e14cd3d3d81ca07243c02509bb6e453b71ec2f49f885c43bd990b1",
+    "target/release/magnetar-verify": "8ae4c2eb6895476631cabbf7775533290a00cf20cbf1baa2f54c7ed98bf042f5",
+    "target/release/examples/canonical_merkle": "65c4501bcce1536b6648683776923d397725683bf9ba79fbda16420e2caeaa7e"
+  },
+  "assumptions": {
+    "queries": 149,
+    "rate": 0.125,
+    "conditional_bits_per_level": 123.68117478509545,
+    "established_bits": 0
+  },
+  "native_proof_source": "c69deb14923aca9939ab40dc8ee7c7ee179f5029",
+  "scope": "alternate codec only; production C3 integration pending parent review; inherited e20 native input"
+}

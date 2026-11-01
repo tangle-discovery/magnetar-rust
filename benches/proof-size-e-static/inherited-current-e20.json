@@ -1,0 +1,32 @@
+{
+  "kind": "inherited source-bound totalpcs-v5 native files, reverified and recoded on this worker",
+  "source": "c69deb14923aca9939ab40dc8ee7c7ee179f5029",
+  "lead_page": "pages/magnetar-rust-sandbox/work/proof-size/e-anatomy.md",
+  "proof_bytes": 1189212,
+  "proof_sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+  "key_bytes": 155,
+  "key_sha256": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6",
+  "public_bytes": 187,
+  "public_sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+  "source_packed_logs": [
+    26,
+    7,
+    6
+  ],
+  "terminal_schedule": [
+    [
+      16,
+      6
+    ],
+    [
+      12,
+      4
+    ]
+  ],
+  "retired": 732652,
+  "requested_cycles": 1048576,
+  "native_generation_host": "c01c5fa90062, Intel i7-8700,8CPU/16GiB; not generated in this worker",
+  "current_codec_source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+  "independent_parent_remeasurement": "pending",
+  "established_system_bits": 0
+}

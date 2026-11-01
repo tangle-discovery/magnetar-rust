@@ -1,0 +1,14 @@
+{
+  "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+  "bytes": 1510408,
+  "sha256": "3be7fcef298d908ee0f65536cf18b20c0ef8711a927152cb68e7601d95257040",
+  "parts": [
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part00.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part01.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part02.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part03.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part04.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/replay-v2.tar.xz.part05.base64.md"
+  ],
+  "scope": "raw native and compact proofs/keys/public/commands/logs; no binary executable"
+}
