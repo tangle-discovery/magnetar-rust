@@ -1,0 +1,90 @@
+{
+  "kind": "continuation-and-contract-status",
+  "shout": {
+    "stoppedWorker": "magnetar-rust-sandbox-20261101d:s2:s2",
+    "savedSHA": "9d1cb9050207811afa97adc128d01c4132b2c537",
+    "failedResume": {
+      "receipt": "spawn_worker#5",
+      "error": "resume-with-key",
+      "reason": "Explicit continuity resume is incompatible with a semantic key"
+    },
+    "correctedResume": {
+      "sameKey": "proof-size-d-shout",
+      "continuityField": "omitted",
+      "deadlineMs": 7200000,
+      "status": "pending",
+      "receipt": "spawn_worker#7"
+    }
+  },
+  "ledger": {
+    "stoppedWorker": "magnetar-rust-sandbox-20261101d:s2:s1",
+    "savedSHA": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+    "materialization": {
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": "gpt-6.1-sol",
+      "environment": "sandbox-00f2243fea8c",
+      "effectiveProfileDigest": "sha256:b7a4d83f5bed4d6caeaecff89d90f1e7cc801a5d8a3fa3cbc2fa1c2deb8051c3"
+    },
+    "correctedResume": {
+      "sameKey": "proof-size-d-ledger",
+      "continuityField": "omitted",
+      "deadlineMs": 7200000,
+      "status": "pending",
+      "receipt": "spawn_worker#8"
+    },
+    "baselineScope": "8geometrycases; conditional prices; full interactive/NI UNKNOWN; established0"
+  },
+  "knowledge": {
+    "failedReads": [
+      "knowledge_read#2,399478ms",
+      "knowledge_read#3,345586ms"
+    ],
+    "error": "Could not observe a stable mutation epoch; waited120s behind s3:s0writer holding since2026-11-01T10:38:16.527Z,24writersqueued",
+    "pendingWrites": [
+      "knowledge_record#4",
+      "knowledge_record#6"
+    ],
+    "coordinatorProbe": {
+      "blocked": false,
+      "status": "readpending",
+      "receipt": "knowledge_read#9"
+    },
+    "action": "No pending request duplicated; continue source/native work from exact Git refs"
+  },
+  "externalCheck": {
+    "candidate": "856fa6c62a5477b29c51ab67b2fb417e7ad6f2bc",
+    "runCandidate": "magnetar-rust-sandbox-20261101d/rc3",
+    "checkedAt": "2026-11-01T10:34:12.193Z",
+    "verdict": "NOT SOLVED",
+    "line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+    "openClaims": [
+      "correctness-keccak-f1600",
+      "correctness-sha256-merkle-path",
+      "fiat-shamir-standard-hash",
+      "ligerito-evaluation",
+      "mosaic-pcs",
+      "reference-rv64i",
+      "router-shifts",
+      "router-subword-stores",
+      "security-bits",
+      "shout-bytecode",
+      "twist-ram",
+      "twist-registers",
+      "virtual-spartan"
+    ],
+    "scope": "Root/verify-growth own guest-fit fixes; fixed check and ISA/cycle semantics preserved"
+  },
+  "independentBytes": {
+    "workerEvidenceSHA": "096ab7a481aec03a4003a78f18db672ceb99e4b0",
+    "script": "artifacts/proof-size-d/verify-byte-partitions.py",
+    "receipt": "artifacts/proof-size-d/independent-byte-partitions.json",
+    "stdout": "artifacts/proof-size-d/independent-byte-partitions.log",
+    "cases": 5,
+    "degradedControlsRejected": 7,
+    "scope": "Coverage/framing/byte conservation only; no codec win or repaired-source performance qualification"
+  },
+  "establishedBits": 0,
+  "targetBits": 120,
+  "openDispute": "c309bb08b9af"
+}

@@ -1,0 +1,6 @@
+BYTE_PARTITIONS_REMEASURED: 5 proofs; 7 degraded controls rejected
+historical-25b: 956804 = 56 framing + 956748 section payload
+current-4096: 457236 = 60 framing + 457176 section payload
+current-16384: 457236 = 60 framing + 457176 section payload
+occupied-4096: 537876 = 60 framing + 537816 section payload
+occupied-16384: 675060 = 60 framing + 675000 section payload

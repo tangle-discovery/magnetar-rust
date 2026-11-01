@@ -1,0 +1,380 @@
+{
+  "worker_ref": "096ab7a481aec03a4003a78f18db672ceb99e4b0",
+  "cases": {
+    "historical-25b": {
+      "total_bytes": 956804,
+      "leaf_count": 4497,
+      "framing_bytes": 56,
+      "sections": [
+        {
+          "name": "VS",
+          "offset": 20,
+          "bytes": 12216
+        },
+        {
+          "name": "registers",
+          "offset": 12240,
+          "bytes": 96560
+        },
+        {
+          "name": "RAM",
+          "offset": 108804,
+          "bytes": 118204
+        },
+        {
+          "name": "tape",
+          "offset": 227012,
+          "bytes": 51800
+        },
+        {
+          "name": "scan",
+          "offset": 278816,
+          "bytes": 43820
+        },
+        {
+          "name": "state",
+          "offset": 322640,
+          "bytes": 2344
+        },
+        {
+          "name": "shift",
+          "offset": 324988,
+          "bytes": 7936
+        },
+        {
+          "name": "store",
+          "offset": 332928,
+          "bytes": 8524
+        },
+        {
+          "name": "Shout",
+          "offset": 341456,
+          "bytes": 20232
+        },
+        {
+          "name": "Mosaic",
+          "offset": 361692,
+          "bytes": 595112
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 9296,
+        "F256": 390752,
+        "F128": 253456,
+        "hash": 96,
+        "merkle_path": 303200
+      },
+      "proof_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+      "requested_cycles": null,
+      "retired_rv64i": 732652,
+      "padded_micro_rows": 1048576
+    },
+    "current-4096": {
+      "total_bytes": 457236,
+      "leaf_count": 2560,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 8356
+        },
+        {
+          "name": "registers",
+          "offset": 8388,
+          "bytes": 48880
+        },
+        {
+          "name": "RAM",
+          "offset": 57272,
+          "bytes": 74840
+        },
+        {
+          "name": "tape",
+          "offset": 132116,
+          "bytes": 24872
+        },
+        {
+          "name": "scan",
+          "offset": 156992,
+          "bytes": 22504
+        },
+        {
+          "name": "state",
+          "offset": 179500,
+          "bytes": 2264
+        },
+        {
+          "name": "shift",
+          "offset": 181768,
+          "bytes": 5392
+        },
+        {
+          "name": "store",
+          "offset": 187164,
+          "bytes": 4316
+        },
+        {
+          "name": "Shout",
+          "offset": 191484,
+          "bytes": 4172
+        },
+        {
+          "name": "Mosaic",
+          "offset": 195660,
+          "bytes": 261576
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 5424,
+        "F256": 224128,
+        "hash": 32,
+        "F128": 177152,
+        "merkle_path": 50496
+      },
+      "proof_sha256": "06f9d67da10967831edf000ee8b252e1c91ecf578454cd3fc75bce16c1650270",
+      "requested_cycles": 4096,
+      "retired_rv64i": 108,
+      "padded_micro_rows": 128
+    },
+    "current-16384": {
+      "total_bytes": 457236,
+      "leaf_count": 2560,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 8356
+        },
+        {
+          "name": "registers",
+          "offset": 8388,
+          "bytes": 48880
+        },
+        {
+          "name": "RAM",
+          "offset": 57272,
+          "bytes": 74840
+        },
+        {
+          "name": "tape",
+          "offset": 132116,
+          "bytes": 24872
+        },
+        {
+          "name": "scan",
+          "offset": 156992,
+          "bytes": 22504
+        },
+        {
+          "name": "state",
+          "offset": 179500,
+          "bytes": 2264
+        },
+        {
+          "name": "shift",
+          "offset": 181768,
+          "bytes": 5392
+        },
+        {
+          "name": "store",
+          "offset": 187164,
+          "bytes": 4316
+        },
+        {
+          "name": "Shout",
+          "offset": 191484,
+          "bytes": 4172
+        },
+        {
+          "name": "Mosaic",
+          "offset": 195660,
+          "bytes": 261576
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 5424,
+        "F256": 224128,
+        "hash": 32,
+        "F128": 177152,
+        "merkle_path": 50496
+      },
+      "proof_sha256": "b2219ecd63305f03980fc33103487d1fccb99677d55a12faa71252280647bb11",
+      "requested_cycles": 16384,
+      "retired_rv64i": 108,
+      "padded_micro_rows": 128
+    },
+    "occupied-4096": {
+      "total_bytes": 537876,
+      "leaf_count": 3200,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 9676
+        },
+        {
+          "name": "registers",
+          "offset": 9708,
+          "bytes": 67220
+        },
+        {
+          "name": "RAM",
+          "offset": 76932,
+          "bytes": 91520
+        },
+        {
+          "name": "tape",
+          "offset": 168456,
+          "bytes": 30812
+        },
+        {
+          "name": "scan",
+          "offset": 199272,
+          "bytes": 30704
+        },
+        {
+          "name": "state",
+          "offset": 229980,
+          "bytes": 3064
+        },
+        {
+          "name": "shift",
+          "offset": 233048,
+          "bytes": 6372
+        },
+        {
+          "name": "store",
+          "offset": 239424,
+          "bytes": 5936
+        },
+        {
+          "name": "Shout",
+          "offset": 245364,
+          "bytes": 5492
+        },
+        {
+          "name": "Mosaic",
+          "offset": 250860,
+          "bytes": 287016
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 6704,
+        "F256": 279648,
+        "hash": 32,
+        "F128": 177152,
+        "merkle_path": 74336
+      },
+      "proof_sha256": "c916bdcb665d0a4105ca9f7d931c1cb592425166a756e75d848f8d95de4e011e",
+      "requested_cycles": 4096,
+      "retired_rv64i": 3141,
+      "padded_micro_rows": 4096
+    },
+    "occupied-16384": {
+      "total_bytes": 675060,
+      "leaf_count": 3459,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 10204
+        },
+        {
+          "name": "registers",
+          "offset": 10236,
+          "bytes": 74556
+        },
+        {
+          "name": "RAM",
+          "offset": 84796,
+          "bytes": 98192
+        },
+        {
+          "name": "tape",
+          "offset": 182992,
+          "bytes": 33188
+        },
+        {
+          "name": "scan",
+          "offset": 216184,
+          "bytes": 33984
+        },
+        {
+          "name": "state",
+          "offset": 250172,
+          "bytes": 3384
+        },
+        {
+          "name": "shift",
+          "offset": 253560,
+          "bytes": 6764
+        },
+        {
+          "name": "store",
+          "offset": 260328,
+          "bytes": 6584
+        },
+        {
+          "name": "Shout",
+          "offset": 266916,
+          "bytes": 6020
+        },
+        {
+          "name": "Mosaic",
+          "offset": 272940,
+          "bytes": 402120
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 7216,
+        "F256": 301856,
+        "hash": 64,
+        "F128": 215296,
+        "merkle_path": 150624
+      },
+      "proof_sha256": "6b38694673c53596336c61a7b4ad8dfe5a0e0ff4486f93511f536f3416f046b8",
+      "requested_cycles": 16384,
+      "retired_rv64i": 11727,
+      "padded_micro_rows": 16384
+    }
+  },
+  "scope": "Raw byte coverage, LE-u32 section framing, codec and length sums only; no source theorem, full decoder semantics, new performance or security claim.",
+  "calibration": {
+    "wrong_total": "REJECTED",
+    "dropped_leaf": "REJECTED",
+    "leaf_overlap": "REJECTED",
+    "boolean_width": "REJECTED",
+    "wrong_digest": "REJECTED",
+    "wrong_section_payload": "REJECTED",
+    "wrong_framing": "REJECTED"
+  }
+}
