@@ -49,9 +49,12 @@
     "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/checks.json.md": null
   },
   "prior_mutations": "predecessor22page HTTP502 UNCONFIRMED; knowledge_record#2 RUNNING; neither repeated",
-  "status": "running_unconfirmed",
+  "status": "confirmed_written",
   "archive_sha256": "0a7abe3d9bf6959b89d3dec7c7c25f649a92e7dd6f6638e226ed0dd8e6400865",
   "receipt": "knowledge_record#3",
   "no_repeat": true,
-  "publication_receipt_file": "artifacts/prover-rate/d/virtual/advance/final-publication-receipt.json"
+  "confirmed_pages": 20,
+  "warnings": [],
+  "publication_outcomes_file": "artifacts/prover-rate/d/virtual/advance/publication-outcomes.json",
+  "initial_dispatch_receipt_file": "artifacts/prover-rate/d/virtual/advance/final-publication-receipt.json"
 }

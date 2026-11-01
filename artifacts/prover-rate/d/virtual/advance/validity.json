@@ -660,8 +660,9 @@
   "memory_max": "17179869184",
   "publication": {
     "predecessor22pages": "UNCONFIRMED HTTP502; not repeated",
-    "knowledge_read#1": "RUNNING; not repeated",
-    "knowledge_record#2": "RUNNING; not repeated"
+    "knowledge_read#1": "FAILED stable mutation epoch timeout; not retried",
+    "knowledge_record#2": "FAILED lock timeout; not retried",
+    "knowledge_record#3": "CONFIRMED: all20 final pages written, no warnings"
   },
   "limits": {
     "full_plan": "MissingConsumer(1):Fetch; also Rs1v/Rs2v/RamR/ShiftOut Pending",

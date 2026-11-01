@@ -1,0 +1,57 @@
+[
+  {
+    "type": "tool-outcome",
+    "receipt": "knowledge_read#1",
+    "tool": "knowledge_read",
+    "ok": false,
+    "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2265 s); 10 writer(s) still queued",
+    "elapsedMs": 132350,
+    "eventSeq": 0
+  },
+  {
+    "type": "tool-outcome",
+    "receipt": "knowledge_record#2",
+    "tool": "knowledge_record",
+    "ok": false,
+    "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 12 writer(s) still queued",
+    "elapsedMs": 855001,
+    "eventSeq": 1
+  },
+  {
+    "type": "tool-outcome",
+    "receipt": "knowledge_record#3",
+    "tool": "knowledge_record",
+    "ok": true,
+    "value": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/state.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/seam.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/crates/mspartan/src/consumer.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/crates/mspartan/src/lib.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/crates/mspartan/src/store_consumer.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/crates/mspartan/src/projection_consumer.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/crates/mspartan/tests/projection_consumers.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/native-projection.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/root-registry.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/make-pcs-adapter.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/run-native-projection.sh.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/rerun-advance.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/root-c3-projection-registry.patch.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/code/artifacts/prover-rate/d/virtual/advance/root-pcs-exact-residual.patch.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/identity.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/evidence-capsule.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/pcs-adapter-provenance.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/inputs.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/advance/final-s6/checks.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 60279,
+        "lockHoldMs": 25745
+      }
+    },
+    "elapsedMs": 41009,
+    "eventSeq": 2
+  }
+]
