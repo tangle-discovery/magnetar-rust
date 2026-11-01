@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-01T11:33:45.412709+00:00",
+  "knowledge_read": {
+    "receipt": "knowledge_read#1",
+    "status": "PENDING, not retried"
+  },
+  "knowledge_record": {
+    "status": "HTTP502, mutation outcome UNKNOWN, not manually retried",
+    "proposal_sha256": "e2b098341f0d5e923bdd816293ebf32ac39847d98587ce9481f0f34d391c9fcf",
+    "bytes": 2312655,
+    "pages": 22
+  },
+  "report_blocked": {
+    "status": "HTTP502, no confirmed recovery"
+  },
+  "canonical_owned_state": "pages/magnetar-rust-sandbox/work/prover-rate-d/virtual.md",
+  "canonical_update": "UNCONFIRMED; returned digest required before conditional update",
+  "new_page_prefix": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/continuation-20261101t1106",
+  "checked_source": "9903f702ef1fd3a6e082c514410eea46785c9e7f",
+  "checked_native_driver": "5a0185693fc2f8eb1a84f7089f8780fc4b5c6d5a",
+  "checked_evidence_archive": "7ea4d3412269b267bffbf66177d883be1398abd4",
+  "status": "PARTIAL; native route assessed; all required full-system gaps remain open"
+}
