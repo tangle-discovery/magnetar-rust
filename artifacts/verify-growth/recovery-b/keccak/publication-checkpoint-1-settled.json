@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-01T04:19:00.661653+00:00",
+  "event": {
+    "type": "tool-outcome",
+    "receipt": "knowledge_record#1",
+    "tool": "knowledge_record",
+    "ok": true,
+    "value": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/gen-based-mapped-complement.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/measure.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/native-normalize-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/native-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/reference-check.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/mask-schedule.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/mask-search.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/measure.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/native-normalize-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/native-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/rustup-init.sh.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/search-masks.c.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/session.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/target-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/toolchain-command.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/toolchain-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/keccak-f1600.elf.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 60002,
+        "lockHoldMs": 14608
+      }
+    },
+    "elapsedMs": 29361,
+    "eventSeq": 0
+  },
+  "all_five_groups": "confirmed written; each of37deliverable pages sent exactly once"
+}

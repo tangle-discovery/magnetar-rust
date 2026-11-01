@@ -1,0 +1,11 @@
+[
+  {
+    "tool": "mcp__agent_runtime_coordination__read_journal",
+    "arguments": {
+      "limit": 100,
+      "maxBytes": 20000
+    },
+    "error": "functions.exec TypeError: tools.mcp__agent_runtime_coordination__read_journal is not a function at exec_main.mjs:5:7",
+    "repair": "Discover ALL_TOOLS metadata then call exposed tool"
+  }
+]
