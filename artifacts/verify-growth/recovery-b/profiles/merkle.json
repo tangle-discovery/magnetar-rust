@@ -38,17 +38,17 @@
       {
         "kind": "inline",
         "name": "be-ambitious",
-        "path": ".codex/skills/be-ambitious/SKILL.md"
+        "path": "repo/artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "research-director",
-        "path": ".codex/skills/research-director/SKILL.md"
+        "path": "repo/artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "profile-authoring",
-        "path": ".codex/skills/profile-authoring/SKILL.md"
+        "path": "repo/artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md"
       }
     ],
     "files": [

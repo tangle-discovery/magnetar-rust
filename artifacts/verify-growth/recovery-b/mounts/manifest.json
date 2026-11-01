@@ -1,0 +1,20 @@
+[
+  {
+    "source": ".codex/skills/be-ambitious/SKILL.md",
+    "mount": "repo/artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md",
+    "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "bytes": 3085
+  },
+  {
+    "source": ".codex/skills/research-director/SKILL.md",
+    "mount": "repo/artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md",
+    "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "bytes": 17314
+  },
+  {
+    "source": ".codex/skills/profile-authoring/SKILL.md",
+    "mount": "repo/artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md",
+    "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "bytes": 17241
+  }
+]
