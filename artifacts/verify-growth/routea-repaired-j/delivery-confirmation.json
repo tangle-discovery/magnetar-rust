@@ -1,0 +1,117 @@
+{
+  "kind": "evidence",
+  "scientific_validity": "EXECUTED_REPAIRED_MATCHED_PAIR_PASS",
+  "delivery": "CONFIRMED_AND_REPLAYED_FROM_DELIVERED_KNOWLEDGE_PAGES",
+  "worker": "magnetar-rust-sandbox-20261031j:s2:s3",
+  "sandbox": "sandbox-969005afa8b0",
+  "lead_steer_read": "d6481b2f-91fc-4dc4-bdab-0dd77d9bb21f; requested interruption recovery already completed",
+  "work_page": "pages/magnetar-rust-sandbox/work/verify-growth/routea-repaired-j.md",
+  "work_page_read_digest": "sha256:94b697f5651752b85f132622f2ce7f0bcb8d4685a20da1cfc601cd9ea5570140",
+  "archive_bytes": 2759596,
+  "archive_sha256": "55ffe9f8f685ca40bdefd1c9d4d564df98cfde4a2aa237109af1adbc3f9b325c",
+  "wall_growth": 0.7697281420629483,
+  "warm_growth": 1.1617405582922824,
+  "padded_trace_ratio": 256,
+  "retirement_ratio": 233.25437758675582,
+  "delivered_pages": [
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part000.b64.md",
+      "page_digest": "sha256:8edbc2da2530630add179b3fdf5bafda5471f6fa64905ff553422aa1a7a4b4b9"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part001.b64.md",
+      "page_digest": "sha256:ce317228d0205b00caa727c89e9aceac10e4c608460a00be4d3d3894f91197fd"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part002.b64.md",
+      "page_digest": "sha256:850e20ddbfa45ec5500eb92b183212c39daaa982e9774b69779b433196129fd1"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part003.b64.md",
+      "page_digest": "sha256:59dddd1eff1d9252fd44d790e045b4563218d8b570f202323dedab3ea514687e"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part004.b64.md",
+      "page_digest": "sha256:fd37d67064933b9245c105169fb3e9e3cff896adb58dd40b12bf1f3f52ea85c4"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part005.b64.md",
+      "page_digest": "sha256:1a8a150ebb2125231f4624813a4484e3bd8c478a50f476dfe16ebac4e5b066f9"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part006.b64.md",
+      "page_digest": "sha256:34825520d04e91b1975d24b57a0380f4b7d04cd613992fed217836b8781edc34"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part007.b64.md",
+      "page_digest": "sha256:0f8ac27e6f43da43146fafabffa2637e021e4b1d34b6d0f695e4aeed0512af00"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part008.b64.md",
+      "page_digest": "sha256:a576059a260fb5c16f4369c357810aa43527859c5703e437d3c6aac94e92cfbf"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part009.b64.md",
+      "page_digest": "sha256:091a5106c0257d10a6e008ce224af109bbbbb4678ac956842c57e3a4b343a6ed"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part010.b64.md",
+      "page_digest": "sha256:30ab31fe97ce3a1fa6b9e1dbbf49d5ef2d7f1c0e2282490de8ea183c565e014a"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part011.b64.md",
+      "page_digest": "sha256:c34beef0e3ed33830b5f4299d44ad845bb4c1a9840820f7461aac2493fec5432"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part012.b64.md",
+      "page_digest": "sha256:e80f415f2c302153a4c7ffc8de51c12e8ffc3b67574d20c2ab41089d98691466"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part013.b64.md",
+      "page_digest": "sha256:d735bf5087574fdc69949733494d6a1224e5be0c44f9ae4e52c7da4ebeae105d"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part014.b64.md",
+      "page_digest": "sha256:4d0443a4bf3b13f75594f7640ea2d9f560f4ed020d5c70c714668e17cc2c8567"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part015.b64.md",
+      "page_digest": "sha256:2975dd0055e9ed00aace68a5998eec584e9e4896bf5294c23b0c93723efd1c66"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part016.b64.md",
+      "page_digest": "sha256:bcddc9a7b4a2cb925f8089a6ffc058f74f7758c5338a1adbc8702c597bebec45"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part017.b64.md",
+      "page_digest": "sha256:91aeb661c35a8649cf60477176211061c02bea9dcc776630f6491ed78770d8cc"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part018.b64.md",
+      "page_digest": "sha256:47322cd89f148bac103ef210c4c07f556f163cb6e37cc5df5f030af0dc0e3b6d"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part019.b64.md",
+      "page_digest": "sha256:fb67909a3260b6f6dfa940ec128b21f8f87d3efea7f0d89fa1634131c6350536"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part020.b64.md",
+      "page_digest": "sha256:fd1be201d73341921be60f6e3f977bcbe0433233d9ff87c9da7ee9e88c813eba"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence.part021.b64.md",
+      "page_digest": "sha256:f3108a0f4bfb3dabb6cd59aeb1d10ced5a4a7273ac488b55ac29ba9f7fcbda81"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/reconstruct.py.md",
+      "page_digest": "sha256:4ce943cf7dc80b87452c3747408c5fbba270f00004b403c66af4aeb5698438fb"
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence-index.json.md",
+      "page_digest": "sha256:a5d94da394560e2cdc2ed8d8169355cf6e8b705041aaa30039d5d987dd127728"
+    }
+  ],
+  "execution": "Declared rerun argv executed from a directory containing the actual retrieved Knowledge pages; reconstruction, every file hash, native honest/modified verification, and calibrated archived timing assessment PASS",
+  "expect": "REPAIRED_CAPSULE_RECONSTRUCTED_AND_REPLAYED",
+  "scope": "Measured repaired-source verification and delivery only; root owns full theorem, claims, canonical sources and promotion"
+}

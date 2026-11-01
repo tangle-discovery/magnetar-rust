@@ -1,0 +1,29 @@
+CAPSULE_HASHES_AND_NATIVE_CONTROLS_PASS
+{
+  "bounded": "PASS",
+  "proof_growth_4x": 1.2528332354668232,
+  "calibration": "known-good accepted; 5 degraded receipts rejected",
+  "paired": "PASS",
+  "wall_growth": 0.7697281420629483,
+  "warm_growth": 1.1617405582922824,
+  "medians": {
+    "12": {
+      "wall_s": 0.053236183999615605,
+      "cpu_s": 0.05250799999999999,
+      "peak_rss_bytes": 31981568
+    },
+    "20": {
+      "wall_s": 0.04097738900054537,
+      "cpu_s": 0.040306999999999996,
+      "peak_rss_bytes": 31981568
+    }
+  },
+  "median_compute_ms": {
+    "12": 12.18,
+    "20": 14.15
+  },
+  "retirement_ratio": 233.25437758675582,
+  "padded_trace_ratio": 256
+}
+REPAIRED_EVIDENCE_ASSESSED_PAIR_PASS
+REPAIRED_CAPSULE_RECONSTRUCTED_AND_REPLAYED

@@ -33,35 +33,17 @@
     "reconstruction": "declared Knowledge-root argv executed successfully; native controls and independently recomputed medians PASS"
   },
   "knowledge_delivery": {
-    "confirmed_parts": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19
-    ],
-    "pending": "compact final work-page/index/scripts/parts20-21 write and read9 confirmation lack settled receipt; original atomic HTTP502 retained; one report_blocked recovery attempted",
-    "prior_confirmed": "initial work page, bounded report/code pages and recovery/assessor/capsule code pages"
+    "status": "CONFIRMED_AND_REPLAYED_FROM_DELIVERED_KNOWLEDGE_PAGES",
+    "parts": 22,
+    "index_and_reconstruction": "read back",
+    "replay": "REPAIRED_CAPSULE_RECONSTRUCTED_AND_REPLAYED",
+    "prior_HTTP502": "retained; bounded batch recovery completed"
   },
   "caveats": [
     "program-free cwd, not OS read-denial jail",
     "local-host matched measurement, no cross-hardware speedup",
     "warm excludes startup/file reads and initial key/public parsing, includes verification proof decoding",
     "required security/virtual-discharge/field/theorem gaps remain root-owned; no full theorem or promotion claim"
-  ]
+  ],
+  "lead_steer_read": "d6481b2f-91fc-4dc4-bdab-0dd77d9bb21f; interruption recovery already completed"
 }
