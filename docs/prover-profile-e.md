@@ -1,7 +1,13 @@
 ---
 kind: check
 ---
-# Exact current release profile — run e
+# Exact current memory release profile — run e
+
+Frozen main production source `8158e5b` completes the genuine 2^16 diagnostic and all honest/rejection controls: **72.794832304 s elapsed, 182.762298 CPU s, 1,970,080 KiB kernel peak RSS, 1,010,164 proof bytes and a 155-byte key**. It has 65,536 rows and 46,057 retired instructions, on the same root hardware, compiler, ELF and seed as the earlier profiles. Cost is **2,788.731354 core us/cycle**, versus the paper's whole-prover 1.666667. Twelve stages exceed that budget. The integrated memory repair has passed 595 workspace tests and the native release controls; full-system security remains 0, target 120, and the outside check remains NOT SOLVED.
+
+[Current stage table, work units, before/after byte table, limitations and evidence](memory-construction-e.md). Current 2^20/2^22 results remain UNKNOWN. Historical source-bound measurements below are retained without a speed or paper-parity claim.
+
+# Earlier exact A1 release profile — run e
 
 The full-width ECALL repair is active in the exact frozen build fd909ff (production integration 95603f8). It completes honest verification and changed-proof/output/key/request rejection on 65,536 rows, with 46,057 retired/active instructions and 19,479 halted rows. Established end-to-end security remains 0, target 120. The fixed outside check remains NOT SOLVED. [Component construction and byte table](ecall-authentication-e.md).
 

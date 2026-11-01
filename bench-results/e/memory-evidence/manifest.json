@@ -1,0 +1,580 @@
+{
+  "source": "8158e5b5888322c2f467f4e840575aec44839bde",
+  "scope": "Exact main memory/A1 e16 profile and native controls; source-equivalent isolated full-workspace testing; full-system established security0,target120. Compiled executables excluded, hashes/compiler/build bindings retained. Earlier interrupted workspace log and failed standalone-helper gate retained without a false full-pass claim.",
+  "archive_bytes": 3667280,
+  "archive_sha256": "fbda76d2a9674e370e1a34a5cf7da3c17b49dfc0510ea28cbc3a5c53addc3020",
+  "files": {
+    "artifacts/prover-rate/d/profile/input.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+    "bench-results/e/memory-main-e16/anatomy.json": "87339f5b9141ff7cbc9b1ae4fd01062c881a0da39678f498ed6846bd9b8d24cb",
+    "bench-results/e/memory-main-e16/changed-key.log": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "bench-results/e/memory-main-e16/changed-output.log": "b9752ecc8cc9ac37df6f2021d9ab8fbc15418a35871b42d9c486b899fe39c602",
+    "bench-results/e/memory-main-e16/changed-proof.log": "ad60a55a997c77c363125da5c2950ba9cddc01743499b70bb068ba3f84653568",
+    "bench-results/e/memory-main-e16/changed-request.log": "ade2120fc5cf0216af986ea0fb51212fa84d91b98ab4ebc405315167fed44c3c",
+    "bench-results/e/memory-main-e16/core-costs.json": "5f6f3e4adc100993524a2377f47926a6b09e9c2a68b77687fb7dd848df265037",
+    "bench-results/e/memory-main-e16/core-costs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-e16/honest.log": "0722a381c79390657738242e70f7771c03cbeb9279c2a0ce27e374cf226a55cf",
+    "bench-results/e/memory-main-e16/identity.json": "4e43999c32228dbbc5097bc48985382e5168b442add36d21c264451d7b06c462",
+    "bench-results/e/memory-main-e16/native/events.jsonl": "cb1038d7b35340c3b9895a27a454cef359cb64c4e17729aa4ad13c0e2571f1c8",
+    "bench-results/e/memory-main-e16/native/final.json": "4f1d157d232b46a0fb351e9608f8aec1f236ac49b00578f95b9b73cf22e564ad",
+    "bench-results/e/memory-main-e16/native/meta.json": "f07b18fee5df15ad0bfaf7d5a2fe0d4ade587787aa90db9e2eef77d784b9a2d3",
+    "bench-results/e/memory-main-e16/native/partial.json": "7357d0f594ff8982eeb1aa6edc1a9749e70249368dcc35f254f5dfddc29a4cd9",
+    "bench-results/e/memory-main-e16/native/samples.jsonl": "321c66b7e2adf2bfb8942487721821d302ff626637b8392ab6add50461c31637",
+    "bench-results/e/memory-main-e16/native/stderr.log": "611499951cf019661edf2fce3351e25c96f49869b043f846f1f1c37f6b1ccec7",
+    "bench-results/e/memory-main-e16/native/stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-e16/other-preprocess.log": "b2925f71d56ba2827d417f0118de5e33118232f1fdd4c2c378a03516435b258f",
+    "bench-results/e/memory-main-e16/preprocess.log": "36a6a2f31b721b896910b736cd3acad3457f54c8befae45d8998ed80cd5bf16c",
+    "bench-results/e/memory-main-e16/proof.bin": "5260018707cb66482a2dd7591c9a0adef4c4b3ca4bf260df7de185a233f3ee61",
+    "bench-results/e/memory-main-e16/prove.log": "37a30a107dcd216d3cc794929f74cbca60a742b47f8e697e4c9ea871d801f447",
+    "bench-results/e/memory-main-e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+    "bench-results/e/memory-main-e16/stages.json": "a711733fa6e1319aa56793efeaf7e771e0f1489579e95eef62a21c1d28bd9e1a",
+    "bench-results/e/memory-main-e16/trace-work.txt": "77244e894354b5fbe11715cbd9a16b1df77e3c002400d505821988b0bd55923e",
+    "bench-results/e/memory-main-e16/trace.json": "a8680786659b8f1e34cfaf6b43948b7883584e0dd60fbfcce972b1ca9cdcea37",
+    "bench-results/e/memory-main-e16/verify-inputs/changed-public.json": "3ae8cb5247949a04a24855bc22e38d23e30485e8dce9007d412b8e0347e09d85",
+    "bench-results/e/memory-main-e16/verify-inputs/other-vk.bin": "b3d1acb8465e87def4eda1ff19698ac403b14a2477ad4a5cea644a57d7c74c01",
+    "bench-results/e/memory-main-e16/vk.bin": "449beae5666267befb921c29556aba0e8706ed1d55cbd92927189476cf2f8cd8",
+    "bench-results/e/memory-main-freeze/freeze.json": "c728bd0f8e8aad485904173d0434c408d613e32c1c5be4c83ae219dfef3e7e63",
+    "bench-results/e/memory-main-gates/current-binding/command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-gates/current-binding/command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-gates/current-binding/command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-gates/current-binding/command-3.log": "962e9dc0e0bd0d45bba5792acc660937bb61509ac6c50af4a69e150043819355",
+    "bench-results/e/memory-main-gates/current-binding/command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "bench-results/e/memory-main-gates/current-binding/command-5.log": "eb09267d290ee787d70f2388206435fb4fb8b6e08f11e94b4d82e58f76924655",
+    "bench-results/e/memory-main-gates/current-binding/input.bin": "6ee9151d947a112a9cb5534c71abb40304966d4545fe02a3d51aba09365393f3",
+    "bench-results/e/memory-main-gates/current-binding/proof.bin": "093cd59fedfd3b2299ef30ce7d97873cd00c565f654295fcd5cd9c34e7e59ed2",
+    "bench-results/e/memory-main-gates/current-binding/public.json": "84d5e3f8cea3921ee494669b4a3b93be133c61d554d2ef3c915884dc9a24ab05",
+    "bench-results/e/memory-main-gates/current-binding/receipt.json": "0dc86526aa343c206469d396e32a01407f9225538d443a078dd5956cf2d33af1",
+    "bench-results/e/memory-main-gates/current-binding/vk.bin": "253fe4d81af310b395342697dbc4e9d335baaabe98f9a2b4325ec59111f17236",
+    "bench-results/e/memory-main-gates/fips.json": "c30d3e250939d9ea823f6a32f5e95c2afec370e2a6623166ef3a9a40fc33d223",
+    "bench-results/e/memory-main-gates/gate-0.log": "2ae97316f8e5db21371e1cdd47808c82d185bb66e147940c7608c8d37582d492",
+    "bench-results/e/memory-main-gates/gate-1.log": "b74738a4388ad9eae4dbd4a19eccebedddd4c4ee82d0688b4d47cff9b7ee7d86",
+    "bench-results/e/memory-main-gates/gate-2.log": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+    "bench-results/e/memory-main-gates/gate-3.log": "e81443205e55fb24def26a5a11c5c741d1734e6494dfc54964c2f3e77980784d",
+    "bench-results/e/memory-main-gates/gates-receipt.json": "4ec0312d1da663da1da6a6688d8c0946a521cc150ec45e18417d2b33c61007f0",
+    "bench-results/e/memory-main-job/anatomy-build.log": "d6a0f622e247b5d11249ba147093d2ac19340acafc2ecf47df33a4370dbcac7e",
+    "bench-results/e/memory-main-job/anatomy.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-job/ecall.log": "29f17f12da8c58986c5edacc2ec7c25337a7eccaa8d59aa2707173d880fbfbb0",
+    "bench-results/e/memory-main-job/final.json": "0db3f205bb3c1290faa4653e1aa4999695a73c59f68e07c22df59f15caa0ebac",
+    "bench-results/e/memory-main-job/freeze.log": "a1ea9fee4c3db30b156e0bdf243899c6f6dc5dccfbe9232106c29f5f6cb3fa78",
+    "bench-results/e/memory-main-job/gates.log": "e9cb059aca1e195b36a23aa36a17bd629c525cad9c288f0ac6b09c4762086014",
+    "bench-results/e/memory-main-job/job.json": "0db3f205bb3c1290faa4653e1aa4999695a73c59f68e07c22df59f15caa0ebac",
+    "bench-results/e/memory-main-job/profile.log": "06abf39e51963960a02505c711146a6067712ddfa207096c918766688c20e7ad",
+    "bench-results/e/memory-main-job/ram.log": "458c8d46f7a6c20059cad046b151c66a1ad8b8c4955c912807289f4364fe880d",
+    "bench-results/e/memory-main-native/anatomy.json": "da686a68497be8e65e8b38a2fe603421f5c0e44537cca38bdeb6af74e0ab17e9",
+    "bench-results/e/memory-main-native/anatomy.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/anatomy.stdout": "e3dc30919fd07abfe0620e9e3154da35565bef00f8f2e23f48c14e20e84cf2b9",
+    "bench-results/e/memory-main-native/different.elf": "0c2d149d85b1d3a552f1ed80f0525dabd12a7bd36ce9936bd1c682360e8608c2",
+    "bench-results/e/memory-main-native/honest.stderr": "76f2e46ca647ed176ca7d688efd3d49ffebc8d5f44ceeb614123e1d89195cbbb",
+    "bench-results/e/memory-main-native/honest.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/invalid-bit63.elf": "61c2ed8fce5d7afc0e091d1c386a866ae2021c41679b6aaa2e2b9dfd07a76e62",
+    "bench-results/e/memory-main-native/invalid-bit8.elf": "576d6a5f45480be6b1bd4d62dcc56a9ee0ffa6be3d4ad6121b9a9464d210caa1",
+    "bench-results/e/memory-main-native/invalid-length-bit63.stderr": "5311c2e48e606b53537d2147cbcd0ac4ad9052da6e70c5886e94122c35b5ddad",
+    "bench-results/e/memory-main-native/invalid-length-bit63.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/invalid-length-bit8.stderr": "dadb8f305cfc0770b52ca060d98533dde8d5b6aad9308ab0963792d0186cd1ad",
+    "bench-results/e/memory-main-native/invalid-length-bit8.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/invalid-length-nine.stderr": "729fc1f841771568df91a28063ce26d65b0b7139fbea983fa6e435eae01454e9",
+    "bench-results/e/memory-main-native/invalid-length-nine.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/invalid-length-zero.stderr": "376c4a59f5403cb71f4e413fe0ab6d4bb6d162a950dc53808f6e5b3e039d3153",
+    "bench-results/e/memory-main-native/invalid-length-zero.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/invalid-nine.elf": "c068b80abba478035499ff6aa5891ff45af4996915cec52e2d64f066e0cbd2fc",
+    "bench-results/e/memory-main-native/invalid-zero.elf": "900862b78f5ca8ba46fefccbbe6016b0cbc7a315c35113c094e6e1c9cb716941",
+    "bench-results/e/memory-main-native/lengths1to8.elf": "dd0c13bfcc9e9bb9ed0a1be39a4f70a64da201841261c66e92b58441939456c5",
+    "bench-results/e/memory-main-native/modified-key.stderr": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "bench-results/e/memory-main-native/modified-key.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/modified-output.stderr": "9c474b06109aeb43b1c17f1448854581933ff995ad65c4fef29d1f883197a914",
+    "bench-results/e/memory-main-native/modified-output.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/modified-proof.stderr": "586499102814c0b05fb20b8b32d9f2d11962a702c86e16605c3c297195a2114c",
+    "bench-results/e/memory-main-native/modified-proof.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/modified-request.stderr": "9a049dc4a469ee5660cc0e907a387d2bccdaefc81ff4380052ee264a5a9e734a",
+    "bench-results/e/memory-main-native/modified-request.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/other-vk.bin": "0095d6c6c602e24db393db241a29f6eda9c2dab7b244bb4bcedc482824c89a4d",
+    "bench-results/e/memory-main-native/preprocess-other.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/preprocess-other.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/preprocess.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/preprocess.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/proof.bin": "c9452057778cb08feb2d65d09a2cd44b8ea2b1f80f2be84ffad363f0e5641cb5",
+    "bench-results/e/memory-main-native/prove.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/prove.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-native/public.json": "d2b1d982abb7d9ead1fb132d263d5e2d5d436100ea7ce0510a453d06f2e952ff",
+    "bench-results/e/memory-main-native/receipt.json": "3352b90bfe97398ceac13900c3fd9cb925579139ffe44b74ec72aa474e8b9d6f",
+    "bench-results/e/memory-main-native/seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "bench-results/e/memory-main-native/vk.bin": "798946f3ccb55e360e874464d4bae34b1ff506989daad791185b6f417a19ed69",
+    "bench-results/e/memory-main-native/wrong-output.json": "fffd1c8f81e67412409409ceadc5d7292b5898e23e83c987a2ce46dde212b436",
+    "bench-results/e/memory-main-ram/all-bits.elf": "0bb4915f628771984ed959077f5a81558236724e9b3ec4712dd74b341e4414b0",
+    "bench-results/e/memory-main-ram/changed-input.json": "0cc2322df036ba8dafc3646fdaf2a490974da34306bb8ec5e770921f12559f01",
+    "bench-results/e/memory-main-ram/changed-input.stderr": "dfc02019e1bb013a2314efde49976cdac51d6b0a895d593148a0548985c1a1d4",
+    "bench-results/e/memory-main-ram/changed-input.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/changed-key.stderr": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "bench-results/e/memory-main-ram/changed-key.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/changed-output.stderr": "0ff7ba4f624361695c24c93004f85dd0cdf56039e290a7ae67887b11cc29b06a",
+    "bench-results/e/memory-main-ram/changed-output.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/changed-public.json": "e46db6828018ca605f2b85dd76822b74162b5032227c7206348be06cd8466d6b",
+    "bench-results/e/memory-main-ram/changed-request.stderr": "258f305e2f6828218d0f42c801a3d5d2b548d5f7e8eec451fbc7a251cb288407",
+    "bench-results/e/memory-main-ram/changed-request.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/honest.stderr": "f1d1fe23e7d1aae1837ccc4956d6887be49aad5573b369d8c4502b07998a756b",
+    "bench-results/e/memory-main-ram/honest.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/other-key.elf": "382233ee6946896846975c92fa711f85cee8b38f6f9f29a8ae1787864a1c9bb2",
+    "bench-results/e/memory-main-ram/other-preprocess.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/other-preprocess.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/other.bin": "ea112b46d23755d9f212e8bc49c65df96eb8dfe1d70e5ab21aede72218736d59",
+    "bench-results/e/memory-main-ram/preprocess.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/preprocess.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/proof-flip-0.stderr": "cd60fc9956a7e2b01e084fab5c945ee9137d8096ce17fdfd602d281bfc77258c",
+    "bench-results/e/memory-main-ram/proof-flip-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/proof-flip-1.stderr": "4807d2bdd84eb1ff632ce6629ebad964c2e789bdb9d842f37188e230c252cf31",
+    "bench-results/e/memory-main-ram/proof-flip-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/proof-flip-2.stderr": "bae2cec9531790f661392dddc3bcb5d68b7067444dcb61360f7af0b807ea83ad",
+    "bench-results/e/memory-main-ram/proof-flip-2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/proof-flip-3.stderr": "6a6b63caf28e946ac4469d4dbd3f8b04162a7c1746ae3d6be611938905d86ecb",
+    "bench-results/e/memory-main-ram/proof-flip-3.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/proof.bin": "1b84a57a729746d5d660bd277ae8f36992bc423d0b796141fc37be6ca874fe31",
+    "bench-results/e/memory-main-ram/prove.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/prove.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bench-results/e/memory-main-ram/public.json": "f7b93270a0a291205a5342fe5d53af87433ca76b78406d4aa67bb7be6196798f",
+    "bench-results/e/memory-main-ram/receipt.json": "080138515de10897869e880f828ce3cdd2212b8adb15723842cbee3b6e6bfbc1",
+    "bench-results/e/memory-main-ram/seed.bin": "9ce8cc489cbb1731b389c218dfcb6d575600d7a429abdec62c0fea911b8445ce",
+    "bench-results/e/memory-main-ram/vk.bin": "ef1a65e3ac9d87d8ad78bb0280f300257cbdc90a54945b8db3025db4751e378c",
+    "benches/proof-size-e/account.py": "eb4fd6612d54f5b179d8567dd37f6579775c636db1206230f92f2158e548764d",
+    "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+    "independent-byte-audit.json": "bb9a1310e442dcd77657422c3392c1e29b5fc30e979acb0ab56f8f142b7b4404",
+    "matched-ecall/after-memory-anatomy.json": "da686a68497be8e65e8b38a2fe603421f5c0e44537cca38bdeb6af74e0ab17e9",
+    "matched-ecall/before-a1-anatomy.json": "9367a4d7552c38bf0b84f3cc1f60c9ff9b8381a0fbefffa03d60b62338b60842",
+    "matched-ecall/before-proof.bin": "f5824bb365d0561c9678684e711a33f18e680bf797784fa86cf88eacd364c819",
+    "source/benches/ram-fullwidth/check_receipt.py": "c6d2ce1d8f89a9bf2c3502c6d8e96a81d83895ac6b1a43072cd18f80e92fedd0",
+    "source/benches/ram-fullwidth/gate.py": "b8616390f844f400888717017b39a98c2c30a8cee61361c1db676e39e547e3aa",
+    "source/crates/marith/src/layout.rs": "45d47808487da03df908ccdb5e5a2ba4a8f6036cb0fc40da10e38ac90371f134",
+    "source/crates/marith/src/s2.rs": "f7967c3e9346967437b3230c63c3d2528de4c1b50bb656076c3ebc5acdb34758",
+    "source/crates/marith/src/trace.rs": "050d305c29987477f40de80fe483c61659aae7da0ca22aa20c3723c6e037d0bd",
+    "source/crates/marith/tests/layout.rs": "8734d3e9a204d307f6304048fd7c2a5fac9dd9b4219173405383c3669acf8fb2",
+    "source/crates/mprove/examples/proof_anatomy_e.rs": "f57d3c6e9b243768eacad4994aba027f35490454a05df51309f4cbb4ab9038b2",
+    "source/crates/mprove/src/address_bind.rs": "5ff3b401bde00ea8c55f14ff6ab60a6b51e669f7a44183260c26738eceeeb705",
+    "source/crates/mprove/src/c3.rs": "353e9b1a445bad5dfaae683ff16693abc719d4d9a0d4441cff689aad3b165d7b",
+    "source/crates/mprove/src/ecall_a1.rs": "5f8b3b1f57dc79a0d74c42e39db1493102035dc14bf54f3fc137ab9e4abcbc6a",
+    "source/crates/mprove/src/lib.rs": "bcd9d52b319dbc441f5c458fe06dbb6393c8eae11b14c545bdaac33bf2834f80",
+    "source/crates/mprove/src/memory_construction.rs": "fce4f3832984a627ea29693522411ade36555862c52aa78be4104c7ebcbff366",
+    "source/crates/mprove/src/memwire256.rs": "dab40188cb8525c3c1b7dddfad6b1a551f5d38268153e16d32e7d98b3921787a",
+    "source/crates/mprove/src/preprocess.rs": "770f2893208e82eb7419e15aa1a408e9c59adfc5bf2be0f3e12e772b4e7fbffa",
+    "source/crates/mprove/src/ram_init.rs": "7beb782568869e821b699c2cd815189b4e45a3f2121ede0585f3bf8603f4b19c",
+    "source/crates/mprove/src/wire.rs": "9f4018afe061da285d6a5d82550a4c1b875a441cbd5bfc8736e0f59b68943d55",
+    "source/crates/mprove/tests/address_source_discharge.rs": "56aebfe3cb27cf05e21c5349e95bee60c06fc08c45c395b826ecb01df4fd47f2",
+    "source/crates/mprove/tests/ram_init_sparse.rs": "08d8204828d13a55684d0a1bfe168d2079f52c08eb401bec6594b25df7f9c627",
+    "source/crates/mprove/tests/twist_requests.rs": "a924e676b30638e741cb1ec5343df513e4b3580e1f337eb6306e73a994678a16",
+    "source/scripts/check-current-binding.rs": "d497ec5a0f252e341eec674aa5a8f0b48daef0f5f07b6f78f7f8b34846ae5a48",
+    "staged-checks/bench-results/e-memory-build.log": "0ed668ebf25b0b3c79da400ec83c74c302300cfa6a0c4cd8c5fa4dc3375e73a5",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-3.log": "87796123da176a698c50263a68cfbf71f56a25186f4a5cbe8e7412b33d3feb4e",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/command-5.log": "eb11214c3fe33caf76398f95fc685c23081ddd18ea5323a5c6c2aa399d7ba637",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/input.bin": "a95c0de9f080bce4b2c3e4a395d845e46f12920b8e3ba1d78175bc3ddad86e7b",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/proof.bin": "d8d68d46483311c69c32290be52ac042245fc5e2698ace2831953ff1b812f133",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/public.json": "f5c58833258b2d5c40143226028f539cc05d2c54feabec45747c86ec9cdfa34b",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/receipt.json": "be195a78286c1bd3e1a526897c6f8a54a1b5748c103551c0614688b42a229163",
+    "staged-checks/bench-results/e-memory-controls-rerun/current-binding/vk.bin": "253fe4d81af310b395342697dbc4e9d335baaabe98f9a2b4325ec59111f17236",
+    "staged-checks/bench-results/e-memory-controls-rerun/fips.json": "7975bc34b4089d802aa4e517848a8e8778338078b1634e0a31ecec85d9ea9a0a",
+    "staged-checks/bench-results/e-memory-controls-rerun/gate-0.log": "76b6183c1e2c937ef24e176ac01551255799c7b326bc5d52a959539be49e889b",
+    "staged-checks/bench-results/e-memory-controls-rerun/gate-1.log": "66bc94cf8c617c24832b8671ee14b3fe5c4a584d032abd03833fd23f6576b68b",
+    "staged-checks/bench-results/e-memory-controls-rerun/gate-2.log": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+    "staged-checks/bench-results/e-memory-controls-rerun/gate-3.log": "e81443205e55fb24def26a5a11c5c741d1734e6494dfc54964c2f3e77980784d",
+    "staged-checks/bench-results/e-memory-controls-rerun/gates-receipt.json": "1ea30891e4d65b295dc04090ec240cb868970c0cfc1314d47ab1c5e8c4ea4a69",
+    "staged-checks/bench-results/e-memory-controls/current-binding/command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls/current-binding/command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls/current-binding/command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "staged-checks/bench-results/e-memory-controls/current-binding/command-3.log": "150316360faaf420ee933b9929e145ddd4c9c57caf0db4f4487b75a4c699c68e",
+    "staged-checks/bench-results/e-memory-controls/current-binding/command-4.log": "6b45c4fb3fa55c5c75391a0ae95357451a45b77d428b7c92f7a190c10a87ab7e",
+    "staged-checks/bench-results/e-memory-controls/current-binding/input.bin": "042711da8a9883ed5abc43fbca33bfe17aa16c1b09932f737c54057d12c5660e",
+    "staged-checks/bench-results/e-memory-controls/current-binding/proof.bin": "3c74300ce7bb4814a8ee0bc4741ef038defe23ccce68f0e130194995b8229900",
+    "staged-checks/bench-results/e-memory-controls/current-binding/public.json": "7dcd20fbf3ac40214e0059d3f990a2a3433747c874fc69af2b15b8cf289362b2",
+    "staged-checks/bench-results/e-memory-controls/current-binding/vk.bin": "253fe4d81af310b395342697dbc4e9d335baaabe98f9a2b4325ec59111f17236",
+    "staged-checks/bench-results/e-memory-controls/gate-0.log": "626c142cd8e28f9c51ca35f5387ff4858066c3a5b9f98c3d044aa4d8167796c6",
+    "staged-checks/bench-results/e-memory-controls/gate-1.log": "1d704f9640ca6fd1aac6400b9c7c0bd3cacaad2d9640e72f044bfef9c078808d",
+    "staged-checks/bench-results/e-memory-controls/gate-2.log": "a9ddfc5c5eeb219db188fa186645cc5f254efe70a2032f09334a54cc52d2129e",
+    "staged-checks/bench-results/e-memory-controls/gates-receipt.json": "db2aa84a49e7e10d036204c6d7f35f7d67e8e9d21bc43a08daed0036542a201b",
+    "staged-checks/bench-results/e-memory-focused-rerun.log": "67dee7a1ceec0974c9d64040a803349617840a25030b2c6a6cd7e99f051ffbd0",
+    "staged-checks/bench-results/e-memory-focused.log": "b428a182dbdb37462d685d2696860ef7edf6e4438be503e4d1cf32ebef2c8c9d",
+    "staged-checks/bench-results/e-memory-workspace-managed/final.json": "4e52c1c9884710f953b93b57848ffd30f2911f89c13148ac0615b13678587dd7",
+    "staged-checks/bench-results/e-memory-workspace-managed/start.json": "3cfc72db5e0dcdb38ec2bab96c2531550c2305ef6101e01e178119a59c46e114",
+    "staged-checks/bench-results/e-memory-workspace-managed/summary.json": "dbcb9e55c41ea5574d3035e9db4785277f3887d6db919dc895ab4d4c9dfebfc5",
+    "staged-checks/bench-results/e-memory-workspace-managed/workspace.log": "9974562579df23c960163c9045615eb69d1e4b2f9471723cdfe04ed12dc17a24",
+    "staged-checks/bench-results/e-memory-workspace.log": "3e493997840c24e5f9ac3516078b8283cef9bbaa8239a5690d3cf4f97f9d679f"
+  },
+  "parts": [
+    {
+      "path": "bench-results/e/memory-evidence/part-0000.b64",
+      "bytes": 65537,
+      "sha256": "ba72e19969163b8d8bc3a761f0caf28a61c2bac396574f686cd9f88f51ac1e30"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0001.b64",
+      "bytes": 65537,
+      "sha256": "7752a9fc56ba9c1b95efa6a8aaa6ab3b8f0956648f3e6b27d8131af00c8192ad"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0002.b64",
+      "bytes": 65537,
+      "sha256": "c49f97dbd712d6aff36e5d849a195b4096a7bb594a2552a07620970504d19a02"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0003.b64",
+      "bytes": 65537,
+      "sha256": "a14d39a61ff05fe8076e69c0b0b3f8a2a63ec49883ffbc72bdf00fecea733cd1"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0004.b64",
+      "bytes": 65537,
+      "sha256": "aa3fb024394d76e8319d4b5679d00cf4af12b59847c1a9067e93d5bed28dab64"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0005.b64",
+      "bytes": 65537,
+      "sha256": "e5917e1331d97427a7209eeca41b9f41f41de6839db46eb6aed7c04584e45338"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0006.b64",
+      "bytes": 65537,
+      "sha256": "7faffb17a1b4d7a7243436277c80623dd5bdfe50b4863d11b00b5a25e551d60a"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0007.b64",
+      "bytes": 65537,
+      "sha256": "0df58945030fdd3bcff253e6f36cdcb536f15e58f760ce25e16ddd057e61b475"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0008.b64",
+      "bytes": 65537,
+      "sha256": "765e2b3a07d5ed36b705ba34189d103d3a76d3419b8c0738f27fffd28c6e67d7"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0009.b64",
+      "bytes": 65537,
+      "sha256": "7a01bc9003c5a66c812616c6693ed113daff9c5e06dc2a0e137489a5a5482fe8"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0010.b64",
+      "bytes": 65537,
+      "sha256": "e17ea14309e4f70760c7d7b0b61581e4daff58c1e1041552c4e9cc9780813ddf"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0011.b64",
+      "bytes": 65537,
+      "sha256": "849f7ea993535cc779ce73eff12f021e4fb40d86e552cbd33b128d0ce1648e5f"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0012.b64",
+      "bytes": 65537,
+      "sha256": "67dd1dffb9a21d9d80d902236c1f4013fb7d24b1782f7be3f7947a6dcdc856c8"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0013.b64",
+      "bytes": 65537,
+      "sha256": "4cace23e776416b7a47a4ec77ffe7394bd163939d82342d3af4aa07449e4b536"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0014.b64",
+      "bytes": 65537,
+      "sha256": "e2037bf6dfffa95f67ebebb21e6da909e828c7e6c043e781e879441fa2792cc6"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0015.b64",
+      "bytes": 65537,
+      "sha256": "61067ca7d66cd2df1fd10bb39b16bdef604ec7fefedbac8e19b115a665df985c"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0016.b64",
+      "bytes": 65537,
+      "sha256": "09f8c710c2de053bad4000f352b93804afd577406b4eded01d5d33e2b9a70b73"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0017.b64",
+      "bytes": 65537,
+      "sha256": "8c5e0e06b09d0989d17f0848226d7f793fddf618fdaf6fb31f3f93593e9749d1"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0018.b64",
+      "bytes": 65537,
+      "sha256": "54b04e165d8d8d538c07e2f3222376fd84ac450705f36a4dc4db6e39b7c205bd"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0019.b64",
+      "bytes": 65537,
+      "sha256": "233981f06ea5e3758181a0e69c10cbf0a34487d377d6776ae676b07c30d7dc75"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0020.b64",
+      "bytes": 65537,
+      "sha256": "d07d770db80c1f1361ea0e38968a95d945c911898420363a43769e9e5508cd90"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0021.b64",
+      "bytes": 65537,
+      "sha256": "ec7151196570fd263fdff1f398e70f127b664b66e6b84b015a52671c667c8903"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0022.b64",
+      "bytes": 65537,
+      "sha256": "c429552da2cdceb6a437cf748118d62a782c8284928bb2b0285f513f2c2bd19d"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0023.b64",
+      "bytes": 65537,
+      "sha256": "d62a030a70111dd8dff65bd1c130b71fd0985043e21259cb5a65f9178d9af434"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0024.b64",
+      "bytes": 65537,
+      "sha256": "bea8c8f3ffbf70ec2f9e8cb0d98e4e45fb4418181754160d143ce7be642cd67b"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0025.b64",
+      "bytes": 65537,
+      "sha256": "bb0055e58e52c99340fbcd5e11b16b550e10f11d69e2709ad476a0c8880b2133"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0026.b64",
+      "bytes": 65537,
+      "sha256": "5122ceb4e4fd233d965d4a6b2d459c668d1542f33d214fb44b3828b6df6b058a"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0027.b64",
+      "bytes": 65537,
+      "sha256": "00017007e44cea1a0f4e3bf3ef8ce20dcf4071f165c8be32b45c2298cf57b4fa"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0028.b64",
+      "bytes": 65537,
+      "sha256": "064a046ab5879343625fdcd5ec07746784e6f333b299e36b66ddbb5c7e92059f"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0029.b64",
+      "bytes": 65537,
+      "sha256": "ec4b5950c485c59d3804a1db854ec190e94715c461ad93b71877bef181e1a775"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0030.b64",
+      "bytes": 65537,
+      "sha256": "fc7407dfb1dd5e6fa4413a79571b95a973ad8e17623be63465737bf51f2c816e"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0031.b64",
+      "bytes": 65537,
+      "sha256": "fefefa3a28db8a3ba09a0a6f86bd65b520001e25543b4d14aef3e80a5f0a76e9"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0032.b64",
+      "bytes": 65537,
+      "sha256": "edd495c30c9ff8a6138a057924cabbfa0dc4bf40b5b052e033c6000294ec5dba"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0033.b64",
+      "bytes": 65537,
+      "sha256": "3252867df14d6688b2bea2d8b068ce1fcb12985cc69bad60bc04107836f96f5f"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0034.b64",
+      "bytes": 65537,
+      "sha256": "2c33c4b6664b84632496015dea00dc1e59649905085ee1a39edd757492351c8e"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0035.b64",
+      "bytes": 65537,
+      "sha256": "e3227cb10d210dfe944a8893a5247b2f18ffe3d23538a308449fabc3f86beee9"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0036.b64",
+      "bytes": 65537,
+      "sha256": "b2aae43dd9d7d96bce66c9004ac94264c9bb72c23fe449ca221cab8fb547bdda"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0037.b64",
+      "bytes": 65537,
+      "sha256": "574a378e3b4c84e9c3101be79ae093fc1b60b4f2ecfc126a4e4d9fd32fa7e64a"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0038.b64",
+      "bytes": 65537,
+      "sha256": "db8a1a085bf4caa22ae989b159456776e6ff9f7a7ac2bcaaaf1cccba89e8d533"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0039.b64",
+      "bytes": 65537,
+      "sha256": "1b54ab4dda66c4c6fd221312172c964a82130969d4c7fbb7633a0e24a7427247"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0040.b64",
+      "bytes": 65537,
+      "sha256": "0fd3974c1bcb978a3e1f24d0a29fad32226dc0a86f12c8359dc8de1e4c4b5930"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0041.b64",
+      "bytes": 65537,
+      "sha256": "1f18fbc6c192f7295b36cd9e9b509c1ed8d4710c6e03ea09f65f0ef27c544b49"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0042.b64",
+      "bytes": 65537,
+      "sha256": "8cbeffef4348fa3b8596e3f68d94580e7210506d792a694758ed9d6b1e3d7283"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0043.b64",
+      "bytes": 65537,
+      "sha256": "bed545e0c949b9e6ad96abede2abebcc2e9f6a8c9e16d957c9d82cd4de46e7dc"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0044.b64",
+      "bytes": 65537,
+      "sha256": "22ef1d6b42bea78da664b31472bcd8b11ee84b0b1fded90decce8e8f1ab2de1f"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0045.b64",
+      "bytes": 65537,
+      "sha256": "91cb6782fd0cb2d52e7d542ef35c2d8018a2b4209e99ad68d7cda09bd4004117"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0046.b64",
+      "bytes": 65537,
+      "sha256": "0bfd89949f2e4568bdef407de79be01964510cf86c8ad8e96724d24cdf1463a3"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0047.b64",
+      "bytes": 65537,
+      "sha256": "a9a6fdc17750dec8a2d63da75f18b84d865978b7f3ccb310e66c0cf16804164f"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0048.b64",
+      "bytes": 65537,
+      "sha256": "8497d27fdbe44ce248f08b00f505f56fa0b7bed19c028bb240c7a7ccc0cfcf58"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0049.b64",
+      "bytes": 65537,
+      "sha256": "34d8b786db78cba7539a01454a5ebc041a4a98d40803e53649095de149ace50b"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0050.b64",
+      "bytes": 65537,
+      "sha256": "e25582cf69caffe51b0afc384df43e2aef9003af15636d11b987dc71cf17b90b"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0051.b64",
+      "bytes": 65537,
+      "sha256": "5fb2893653bdd59476e3d673cd9fc3f227dfe36fd2e427ce27028c8ba39669f9"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0052.b64",
+      "bytes": 65537,
+      "sha256": "d35b6e2292c3f2cdd87b49746e182bdb64f901177d8d68228ea21dad93c2249c"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0053.b64",
+      "bytes": 65537,
+      "sha256": "4d0cccbc0ec6e66ac5fc08d9304a1c7c29051582a986313cdd90b490adc805e2"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0054.b64",
+      "bytes": 65537,
+      "sha256": "d6d8d5c48943e9684cdaebecb8e712f70c54356cd728d3cd2382f47708a3fc65"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0055.b64",
+      "bytes": 65537,
+      "sha256": "338170347ba1c28ce2567f59d082d9ca6060964d4f8771f2040fad08f9141716"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0056.b64",
+      "bytes": 65537,
+      "sha256": "4840a1e176d2b11cd9d027c3068c8c15e0333c9ba6364d3c1c2e7b9ed03fb1f0"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0057.b64",
+      "bytes": 65537,
+      "sha256": "5c693b5c8e80cf5e6c2385d11cb56b5fd148d71eadb5ee50005a152890f50f66"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0058.b64",
+      "bytes": 65537,
+      "sha256": "da05ab5a2d712600dec1ffc215b6ea24ac165428810f82c9279d147bdf08b003"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0059.b64",
+      "bytes": 65537,
+      "sha256": "e1a343a9ceaf8e3eec4d5e547b0f8eeca34c8b3eaa251904a5b77d695eb7cd15"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0060.b64",
+      "bytes": 65537,
+      "sha256": "bafc2ed472b2a1f05289ccad438d98fb2d2c0c608adc61674843019a42384dac"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0061.b64",
+      "bytes": 65537,
+      "sha256": "d1f6440aac015a9d8deab529473132bf30bc7d5c630740ae63ade72885e328ab"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0062.b64",
+      "bytes": 65537,
+      "sha256": "4bb8a8e6305be79bf7245c596e50d3354f8730d1c7686c0b496ee80237c212d9"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0063.b64",
+      "bytes": 65537,
+      "sha256": "2da16dc45e124f538a7b212a36d82b0276d8d3cc606343817dfc715e0c153374"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0064.b64",
+      "bytes": 65537,
+      "sha256": "786478df09bd52e5b673d4088d46e6e3d1f8c1ca5202d64af8467941c484d4dd"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0065.b64",
+      "bytes": 65537,
+      "sha256": "8fcbbd96cd4abca017a8d7ff376bbd0e65037c03df809d9a7b480f3697d68def"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0066.b64",
+      "bytes": 65537,
+      "sha256": "13fae3dcdcda9e821591ea74cac35da8a0e1b4111df6f504264f397120c99551"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0067.b64",
+      "bytes": 65537,
+      "sha256": "a31292cda02f55c9e9df0a6e7e80a1571b6aefd7a2e067d241c1d15cbd14d082"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0068.b64",
+      "bytes": 65537,
+      "sha256": "70a4e7fcc593228552c422a0c43a9a2afc565bcb701f6e6e8fbf571a94dfbbfa"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0069.b64",
+      "bytes": 65537,
+      "sha256": "bb2c3224f9cb20f0dd5565aaa6e2695387835b9273d0d5bfc1a4691bfdb4b3a5"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0070.b64",
+      "bytes": 65537,
+      "sha256": "6e66a44ad875ea161eedf410cbcf0c427bd6810592f22a72d8a62ea7597567b3"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0071.b64",
+      "bytes": 65537,
+      "sha256": "c137b6857bc89b83e66dfda4f6b75cfc83a683e87ad27edfb6c86cdeac0724a7"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0072.b64",
+      "bytes": 65537,
+      "sha256": "b6af47f3b50a84ab618f1e46944a5fdd67c7e453d010fc362d4953a358bd1eac"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0073.b64",
+      "bytes": 65537,
+      "sha256": "2dcad879504a164d72d2396bc22bb5bc7fb16e904039639dde2ccaa7767ddaa3"
+    },
+    {
+      "path": "bench-results/e/memory-evidence/part-0074.b64",
+      "bytes": 40045,
+      "sha256": "473a6ca7056a87af979b16b8da792ee3064cabb7456bf11fa3ff68c3e8f4912d"
+    }
+  ],
+  "independently_reconstructed_files": 193,
+  "verification": "PASS: decoded all published parts and rehashed every archive member"
+}

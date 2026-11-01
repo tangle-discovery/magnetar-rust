@@ -110,6 +110,16 @@
       "reference-rv64i",
       "rv64i-harvard"
     ],
-    "evidence": "Current c69deb1 c3.rs header explicitly retains B1/B2: address one-hots are not pinned to trace columns. In memwire256::twist_stage_verify the bitbind sumcheck binds proof.bitbind bits to one-hot components and public weights, but its emitted claim list and c3::assemble_claims do not discharge those bit values to Fetch register indices or arithmetic RAM addresses. Full-width addressing alone does not settle which cell each port selects. RAM worker e/ram/seams.md confirms the source contract and implements address_bind/memory_construction companions; root must independently activate and verify their residuals through the common PCS. This is a source-regime gap, not an accepted dishonest-proof demonstration. A1 prefix consumer remains conditional on register write-address consistency; established full security stays0,target120."
+    "evidence": "Main8158e5b activates the full-width register/RAM source consumers, exact-component claim identities, sparse initial memory and complete RGA1/MEM4 composition. Root independently evaluates returned source claims; 595 workspace tests, six focused scenarios, 31-address native controls and all release gates pass. This closes the pending implementation/gate work. Architectural fault coverage, Virtual Spartan discharge and complete extraction/composition remain open; full-system security stays0. docs/memory-construction-e.md."
+  },
+  {
+    "id": "architectural-fault-constraints",
+    "claims": [
+      "reference-rv64i",
+      "rv64i-harvard",
+      "virtual-spartan",
+      "router-subword-stores"
+    ],
+    "evidence": "Root source audit has not established proof constraints for naturally aligned loads/stores and rejection of stores into instruction memory. Interpreter/micro admission rejects faults, but that does not discharge the proof relation. S1 load.window0 constrains cross-word window sources, not by itself natural alignment within a word. The new full-width address binder authenticates selected cells; fault coverage needs a separate source argument or constraints. Existing RAM constructor owns the audit/repair. No accepted-invalid proof is claimed. Established full-system security remains0."
   }
 ]
