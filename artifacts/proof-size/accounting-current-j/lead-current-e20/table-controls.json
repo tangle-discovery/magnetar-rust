@@ -1,0 +1,131 @@
+{
+  "honest_bound": "PASS",
+  "count": 31,
+  "controls": [
+    {
+      "control": "missing proof_bytes",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing sections",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing categories",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing leaves",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing geometry",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing proof_sha256",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing sum_to_length",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer None",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer True",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer nan",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer inf",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer -1",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer 0.5",
+      "result": "REJECT"
+    },
+    {
+      "control": "invalid integer '457220'",
+      "result": "REJECT"
+    },
+    {
+      "control": "NaN units",
+      "result": "REJECT"
+    },
+    {
+      "control": "wrong proof digest",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing category",
+      "result": "REJECT"
+    },
+    {
+      "control": "category one byte missing",
+      "result": "REJECT"
+    },
+    {
+      "control": "NaN category",
+      "result": "REJECT"
+    },
+    {
+      "control": "bool category",
+      "result": "REJECT"
+    },
+    {
+      "control": "leaf gap",
+      "result": "REJECT"
+    },
+    {
+      "control": "leaf overlap",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing last leaf",
+      "result": "REJECT"
+    },
+    {
+      "control": "field128 classified as field256",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing requested budget",
+      "result": "REJECT"
+    },
+    {
+      "control": "stale ten-section framing",
+      "result": "REJECT"
+    },
+    {
+      "control": "section size wrong",
+      "result": "REJECT"
+    },
+    {
+      "control": "missing G range",
+      "result": "REJECT"
+    },
+    {
+      "control": "opening boundary wrong",
+      "result": "REJECT"
+    },
+    {
+      "control": "wrong native path-node count",
+      "result": "REJECT"
+    },
+    {
+      "control": "stale T",
+      "result": "REJECT"
+    }
+  ],
+  "verdict": "MALFORMED_TABLE_CONTROLS_PASS"
+}

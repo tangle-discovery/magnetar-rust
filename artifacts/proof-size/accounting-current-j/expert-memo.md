@@ -1,0 +1,5 @@
+Drew, use 905,316 bytes as the measured million-row proof size. Measurement confidence is high; a rerun mismatch, missing category or wrong source/input would revise the counts. Investigate the unchanged 517,548-byte execution-data component next, subject to security-repair gates.
+
+The exact predecessor was 914,808 bytes, a 9,492-byte reduction with the same program, input and public output. The short proof fell from 462,812 to 457,220 bytes, saving 5,592. Every byte is assigned exactly once, and native Rust proof-file readers agree. Honest proofs verify; modified cases reject. The short proof was independently reproduced. The large proof was imported from the lead and independently verified, without repeating the large proving run.
+
+These measurements establish neither security nor speed. Security repairs remain required: claimed security stays zero, target 120 is unchanged, and the full-system security theorem remains unestablished. Completing that theorem would revise the security declaration. The older inherited measurement remains UNKNOWN because its original source and workload cannot be established.

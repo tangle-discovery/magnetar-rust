@@ -1,0 +1,4 @@
+1. Use 905,316 bytes; investigate the 517,548-byte execution-data proof next, keeping the security claim at zero.
+2. Confidence in sizes is high; security and speed remain unresolved, and the large proof was not regenerated.
+3. Rerun discrepancies or mismatched source/input would change the counts; a complete security proof would change the security claim.
+Stuck on: “guest,” “Rust decoders,” “bytecode lookup argument,” “cycle-budget binding,” “execution-data opening,” “bind25b,” “source and workload are unbound,” which protocol requirements apply, and what “120 bits” means.

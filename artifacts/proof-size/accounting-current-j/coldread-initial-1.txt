@@ -1,0 +1,4 @@
+1. Use 905,316 bytes; investigate the unchanged 517,548-byte component next; keep claimed security at zero.
+2. High confidence in byte counts; security and speed remain unresolved.
+3. Different rerun results, missing bytes or mismatched inputs would change counts; a complete security proof would change the security claim.
+Stuck on: “guest,” “bytecode lookup argument,” “execution-data opening,” “cycle-budget binding,” “bind25b,” “source and workload are unbound,” and which protocol requirements govern eligible changes.

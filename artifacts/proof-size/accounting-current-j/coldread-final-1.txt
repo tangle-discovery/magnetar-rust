@@ -1,0 +1,4 @@
+1. Use 905,316 bytes; finish security repairs before investigating size reductions.
+2. Byte counts are highly certain; security and speed remain unresolved.
+3. A conflicting rerun would change the counts; a complete security proof would change the security declaration.
+Stuck on: “million-row proof”; “proof of claims about execution data”; “retained proofs verify”; “exact instruction limit”; “native checks.”

@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-10-31T23:48:51.302676+00:00",
+  "observed_utc": "2026-11-01T00:00:45.950379+00:00",
   "role": "resumed exact proof-byte accountant",
   "sandbox": "sandbox-b95e24b0dcb1",
   "worker": "magnetar-rust-sandbox-20261031j:s1:s3",
@@ -17,10 +17,10 @@
   "hypothesis": "independent parser and active native codecs partition the repaired strict proof exactly",
   "rival": "inherited ten-section or inner-v1 assumptions misclassify current bytes",
   "decisive_check": "sum-to-length plus per-stage native canonical roundtrips, full verify, malformed table and proof rejection",
-  "next": "run malformed accounting-table controls and exact opening-category comparison; publish current evidence batch",
+  "next": "root assess isolated accounting commits; retain target120/manifest0; examine unchanged517548B execution opening only under required regime gates",
   "large_run": "do not duplicate PID176828 in sandbox-b233675c7f2c",
   "knowledge_pending": [
-    "knowledge_read#1"
+    "knowledge_read#1; do not retry"
   ],
   "historical_bind25b": "UNKNOWN unbound",
   "target_security_bits": 120,
@@ -31,7 +31,19 @@
   ],
   "knowledge_state_write": "confirmed",
   "checks": {
-    "small": "457220 bytes independently reproduced;63 accounting controls;34 native controls pass",
-    "large": "lead3d52ff3 imported905316B; local native verify and complete partition pass; no duplicate prove"
-  }
+    "offline_locked_build": "PASS",
+    "protocol_tests": "77+4+3 pass;0 failed/ignored",
+    "native_selfcheck": "14 pass;0 failed/skipped",
+    "small": "457220B byte-identical independent reproduction",
+    "large": "905316B imported from3d52ff3; full native verification; no local large prove",
+    "per_proof_accounting_rejections": 63,
+    "per_proof_table_rejections": 31,
+    "per_proof_native_cases": "1 honest accepts+33 modified rejections",
+    "per_proof_format_cases": 39,
+    "portable_rerun": "PASS both current proofs and before/after openings",
+    "cold_readers": "5/5/3 concerns vs expert4/8/5; decision test passes",
+    "render": "UNKNOWN no Chromium"
+  },
+  "status": "named current-source checks complete; publishing final batch",
+  "large_source_match": "protocol_files_sha25610f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7"
 }

@@ -1,0 +1,4 @@
+1. Use 905,316 bytes; investigate the execution-data component after the required security checks.
+2. Byte-count confidence is high; the large proving run was not repeated, and security remains unestablished.
+3. A rerun mismatch, missing category, wrong source/input, or completed security theorem would revise the relevant claim.
+Stuck on: “execution-data component,” “security-repair gates,” “native Rust proof-file readers,” “honest proofs,” “modified cases,” “claimed security stays zero,” “target 120,” “full-system security theorem.”

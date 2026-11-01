@@ -1,0 +1,18 @@
+{
+  "lead_git_commit": "3d52ff3",
+  "lead_source_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "local_verifier_source_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+  "proof_bytes": 457220,
+  "lead_proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+  "local_proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+  "byte_identical": true,
+  "producer_toolchains": {
+    "lead": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "local": "rustc1.99.1"
+  },
+  "lead_binary_hashes": {
+    "magnetar-preprocess": "205f35ea4630c17e890a9021c4ff80ba123d7a333dfe080c86499bedc79fec26",
+    "magnetar-prove": "bb44c6f9c55576ce1d867e6fc7ea3538b809f11bb387a1feb76010ab1b702a25",
+    "magnetar-verify": "4158127e4bbc2664604441aedc821de328008d1ab56f7dac3b08e5fd8b65afeb"
+  }
+}

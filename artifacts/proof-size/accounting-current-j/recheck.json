@@ -1,0 +1,28 @@
+{
+  "protocol_files_sha256": "10f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7",
+  "decoder_binary": {
+    "bytes": 6029872,
+    "sha256": "643841a1f9376fc6fc33083dd6ff62228fca167ed65362b400255bba4f307ac9"
+  },
+  "verifier_binary": {
+    "bytes": 1914792,
+    "sha256": "1ef6fee7398ed0c14df200f11228e41cc11906ea35874fbd325b1ebfd25952eb"
+  },
+  "proofs": [
+    {
+      "mode": "current-small",
+      "proof_bytes": 457220,
+      "proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "native_roundtrip": "PASS",
+      "raw_partition": "PASS"
+    },
+    {
+      "mode": "lead-current-e20",
+      "proof_bytes": 905316,
+      "proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+      "native_roundtrip": "PASS",
+      "raw_partition": "PASS"
+    }
+  ],
+  "classification": "reverification only; no new prove; original producer binaries remain bound in original receipts"
+}

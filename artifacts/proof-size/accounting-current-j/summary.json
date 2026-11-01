@@ -1,0 +1,452 @@
+{
+  "classification": "source-bound unsafe-baseline diagnostics; soundness repairs, no whole-system acceptance",
+  "target_security_bits": 120,
+  "manifest_security_bits": 0,
+  "historical_bind25b": "UNKNOWN: unbound source/workload/input/format/proof/binary; no measured comparison",
+  "comparisons": [
+    {
+      "mode": "current-small",
+      "before_commit": "0f166384874b8540a2681570048438a8c5f3bf7a",
+      "after_verifier_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+      "after_producer_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+      "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "guest_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "requested_cycles": 4096,
+      "T": 128,
+      "retired": 108,
+      "before_proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "after_proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "before_bytes": 462812,
+      "after_bytes": 457220,
+      "delta_bytes": -5592,
+      "after_KiB_exact": "446.50390625",
+      "after_KB_exact": "457.22",
+      "sections": [
+        {
+          "section": "RequestedCycles",
+          "before_bytes": 0,
+          "after_bytes": 4,
+          "delta_bytes": 4
+        },
+        {
+          "section": "VS",
+          "before_bytes": 8356,
+          "after_bytes": 8356,
+          "delta_bytes": 0
+        },
+        {
+          "section": "TwistRegs",
+          "before_bytes": 48876,
+          "after_bytes": 48880,
+          "delta_bytes": 4
+        },
+        {
+          "section": "TwistRAM",
+          "before_bytes": 74836,
+          "after_bytes": 74840,
+          "delta_bytes": 4
+        },
+        {
+          "section": "Tape",
+          "before_bytes": 24856,
+          "after_bytes": 24856,
+          "delta_bytes": 0
+        },
+        {
+          "section": "TapeScan",
+          "before_bytes": 22500,
+          "after_bytes": 22504,
+          "delta_bytes": 4
+        },
+        {
+          "section": "State",
+          "before_bytes": 2260,
+          "after_bytes": 2264,
+          "delta_bytes": 4
+        },
+        {
+          "section": "RouterShift",
+          "before_bytes": 5388,
+          "after_bytes": 5392,
+          "delta_bytes": 4
+        },
+        {
+          "section": "RouterStore",
+          "before_bytes": 4312,
+          "after_bytes": 4316,
+          "delta_bytes": 4
+        },
+        {
+          "section": "Shout",
+          "before_bytes": 9796,
+          "after_bytes": 4172,
+          "delta_bytes": -5624
+        },
+        {
+          "section": "Mosaic",
+          "before_bytes": 261576,
+          "after_bytes": 261576,
+          "delta_bytes": 0
+        }
+      ],
+      "categories": [
+        {
+          "category": "field128",
+          "before_bytes": 177168,
+          "after_bytes": 177168,
+          "delta_bytes": 0
+        },
+        {
+          "category": "field256",
+          "before_bytes": 229472,
+          "after_bytes": 224096,
+          "delta_bytes": -5376
+        },
+        {
+          "category": "file_framing",
+          "before_bytes": 56,
+          "after_bytes": 60,
+          "delta_bytes": 4
+        },
+        {
+          "category": "hash",
+          "before_bytes": 50528,
+          "after_bytes": 50528,
+          "delta_bytes": 0
+        },
+        {
+          "category": "internal_framing",
+          "before_bytes": 5588,
+          "after_bytes": 5368,
+          "delta_bytes": -220
+        }
+      ],
+      "before_openings": [
+        {
+          "opening": "G",
+          "start": 201236,
+          "end": 414208,
+          "bytes": 212972,
+          "categories": {
+            "hash": 47712,
+            "field256": 12672,
+            "internal_framing": 12,
+            "field128": 152576
+          },
+          "field128_slots": 9536,
+          "field256_slots": 396,
+          "hash_slots": 1491
+        },
+        {
+          "opening": "ROM",
+          "start": 414212,
+          "end": 443408,
+          "bytes": 29196,
+          "categories": {
+            "field256": 10752,
+            "internal_framing": 12,
+            "field128": 16384,
+            "hash": 2048
+          },
+          "field128_slots": 1024,
+          "field256_slots": 336,
+          "hash_slots": 64
+        },
+        {
+          "opening": "RAM0",
+          "start": 443408,
+          "end": 462812,
+          "bytes": 19404,
+          "categories": {
+            "field256": 10432,
+            "internal_framing": 12,
+            "field128": 8192,
+            "hash": 768
+          },
+          "field128_slots": 512,
+          "field256_slots": 326,
+          "hash_slots": 24
+        }
+      ],
+      "after_openings": [
+        {
+          "opening": "G",
+          "start": 195644,
+          "end": 408616,
+          "bytes": 212972,
+          "categories": {
+            "hash": 47712,
+            "field256": 12672,
+            "internal_framing": 12,
+            "field128": 152576
+          },
+          "field128_slots": 9536,
+          "field256_slots": 396,
+          "hash_slots": 1491
+        },
+        {
+          "opening": "ROM",
+          "start": 408620,
+          "end": 437816,
+          "bytes": 29196,
+          "categories": {
+            "field256": 10752,
+            "internal_framing": 12,
+            "field128": 16384,
+            "hash": 2048
+          },
+          "field128_slots": 1024,
+          "field256_slots": 336,
+          "hash_slots": 64
+        },
+        {
+          "opening": "RAM0",
+          "start": 437816,
+          "end": 457220,
+          "bytes": 19404,
+          "categories": {
+            "field256": 10432,
+            "internal_framing": 12,
+            "field128": 8192,
+            "hash": 768
+          },
+          "field128_slots": 512,
+          "field256_slots": 326,
+          "hash_slots": 24
+        }
+      ],
+      "framing_before": 56,
+      "framing_after": 60,
+      "same_public_json_bytes": true,
+      "same_proximity_parameters": true,
+      "regime_change": "six active memory paths now shared F256; Shout exact-one collision and combined lookup; strict requested-cycle statement",
+      "size_delta_attribution": {
+        "F256_version_tags": 24,
+        "Shout": -5624,
+        "strict_budget_payload_and_framing": 8
+      }
+    },
+    {
+      "mode": "lead-current-e20",
+      "before_commit": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+      "after_verifier_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+      "after_producer_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
+      "input_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+      "guest_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "requested_cycles": 1048576,
+      "T": 1048576,
+      "retired": 732652,
+      "before_proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+      "after_proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+      "before_bytes": 914808,
+      "after_bytes": 905316,
+      "delta_bytes": -9492,
+      "after_KiB_exact": "884.09765625",
+      "after_KB_exact": "905.316",
+      "sections": [
+        {
+          "section": "RequestedCycles",
+          "before_bytes": 0,
+          "after_bytes": 4,
+          "delta_bytes": 4
+        },
+        {
+          "section": "VS",
+          "before_bytes": 11788,
+          "after_bytes": 11788,
+          "delta_bytes": 0
+        },
+        {
+          "section": "TwistRegs",
+          "before_bytes": 96560,
+          "after_bytes": 96564,
+          "delta_bytes": 4
+        },
+        {
+          "section": "TwistRAM",
+          "before_bytes": 118204,
+          "after_bytes": 118208,
+          "delta_bytes": 4
+        },
+        {
+          "section": "Tape",
+          "before_bytes": 40300,
+          "after_bytes": 40300,
+          "delta_bytes": 0
+        },
+        {
+          "section": "TapeScan",
+          "before_bytes": 43820,
+          "after_bytes": 43824,
+          "delta_bytes": 4
+        },
+        {
+          "section": "State",
+          "before_bytes": 4340,
+          "after_bytes": 4344,
+          "delta_bytes": 4
+        },
+        {
+          "section": "RouterShift",
+          "before_bytes": 7936,
+          "after_bytes": 7940,
+          "delta_bytes": 4
+        },
+        {
+          "section": "RouterStore",
+          "before_bytes": 8524,
+          "after_bytes": 8528,
+          "delta_bytes": 4
+        },
+        {
+          "section": "Shout",
+          "before_bytes": 17128,
+          "after_bytes": 7604,
+          "delta_bytes": -9524
+        },
+        {
+          "section": "Mosaic",
+          "before_bytes": 566152,
+          "after_bytes": 566152,
+          "delta_bytes": 0
+        }
+      ],
+      "categories": [
+        {
+          "category": "field128",
+          "before_bytes": 329744,
+          "after_bytes": 329744,
+          "delta_bytes": 0
+        },
+        {
+          "category": "field256",
+          "before_bytes": 377568,
+          "after_bytes": 368448,
+          "delta_bytes": -9120
+        },
+        {
+          "category": "file_framing",
+          "before_bytes": 56,
+          "after_bytes": 60,
+          "delta_bytes": 4
+        },
+        {
+          "category": "hash",
+          "before_bytes": 198368,
+          "after_bytes": 198368,
+          "delta_bytes": 0
+        },
+        {
+          "category": "internal_framing",
+          "before_bytes": 9072,
+          "after_bytes": 8696,
+          "delta_bytes": -376
+        }
+      ],
+      "before_openings": [
+        {
+          "opening": "G",
+          "start": 348656,
+          "end": 866204,
+          "bytes": 517548,
+          "categories": {
+            "hash": 195552,
+            "field256": 16832,
+            "internal_framing": 12,
+            "field128": 305152
+          },
+          "field128_slots": 19072,
+          "field256_slots": 526,
+          "hash_slots": 6111
+        },
+        {
+          "opening": "ROM",
+          "start": 866208,
+          "end": 895404,
+          "bytes": 29196,
+          "categories": {
+            "field256": 10752,
+            "internal_framing": 12,
+            "field128": 16384,
+            "hash": 2048
+          },
+          "field128_slots": 1024,
+          "field256_slots": 336,
+          "hash_slots": 64
+        },
+        {
+          "opening": "RAM0",
+          "start": 895404,
+          "end": 914808,
+          "bytes": 19404,
+          "categories": {
+            "field256": 10432,
+            "internal_framing": 12,
+            "field128": 8192,
+            "hash": 768
+          },
+          "field128_slots": 512,
+          "field256_slots": 326,
+          "hash_slots": 24
+        }
+      ],
+      "after_openings": [
+        {
+          "opening": "G",
+          "start": 339164,
+          "end": 856712,
+          "bytes": 517548,
+          "categories": {
+            "hash": 195552,
+            "field256": 16832,
+            "internal_framing": 12,
+            "field128": 305152
+          },
+          "field128_slots": 19072,
+          "field256_slots": 526,
+          "hash_slots": 6111
+        },
+        {
+          "opening": "ROM",
+          "start": 856716,
+          "end": 885912,
+          "bytes": 29196,
+          "categories": {
+            "field256": 10752,
+            "internal_framing": 12,
+            "field128": 16384,
+            "hash": 2048
+          },
+          "field128_slots": 1024,
+          "field256_slots": 336,
+          "hash_slots": 64
+        },
+        {
+          "opening": "RAM0",
+          "start": 885912,
+          "end": 905316,
+          "bytes": 19404,
+          "categories": {
+            "field256": 10432,
+            "internal_framing": 12,
+            "field128": 8192,
+            "hash": 768
+          },
+          "field128_slots": 512,
+          "field256_slots": 326,
+          "hash_slots": 24
+        }
+      ],
+      "framing_before": 56,
+      "framing_after": 60,
+      "same_public_json_bytes": true,
+      "same_proximity_parameters": true,
+      "regime_change": "six active memory paths now shared F256; Shout exact-one collision and combined lookup; strict requested-cycle statement",
+      "size_delta_attribution": {
+        "F256_version_tags": 24,
+        "Shout": -9524,
+        "strict_budget_payload_and_framing": 8
+      }
+    }
+  ]
+}

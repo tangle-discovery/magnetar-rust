@@ -1,0 +1,4 @@
+1. Use 905,316 bytes; finish security repairs before reducing size.
+2. High confidence in bytes; security and speed remain unresolved.
+3. Different rerun results or missing accounting change counts; a complete security proof changes the security declaration.
+Stuck on: “million-row proof,” “proof of claims about execution data,” “instruction limit,” “opening/category tables,” “security target.”

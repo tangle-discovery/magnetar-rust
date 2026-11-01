@@ -1,0 +1,360 @@
+{
+  "proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+  "count": 39,
+  "records": [
+    {
+      "control": "unsupported tag proof/TwistRegs/F256_codec_version=0",
+      "proof_sha256": "a04253b2ba628f89eb85c4ae501c485299c8f1d397e98da2eec22e965e444f7b",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 14.56 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TwistRegs/F256_codec_version=1",
+      "proof_sha256": "cf88e807218887e9a8bc5d88201e57cb8248819736a61956121a5133233300a9",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 20.69 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TwistRegs/F256_codec_version=3",
+      "proof_sha256": "00f64e2c71c1b32a41c6fe3d220b88c070fe484567f9202a7f55a592687eea02",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 19.03 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TwistRAM/F256_codec_version=0",
+      "proof_sha256": "914bfb90c4866c2483e33421550d165c8fe6a17eff87fe880591c2256607b295",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 40.10 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TwistRAM/F256_codec_version=1",
+      "proof_sha256": "dd3e1b35c92d5423eb3c6549a7a9278f026a0ea2da6bfaf44494f1fdb3737c37",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 29.26 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TwistRAM/F256_codec_version=3",
+      "proof_sha256": "9ed25a535990d6786cda51c8be0f3a3789cda31cd04aa46fae6ff610ebe62e8b",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 29.38 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TapeScan/F256_codec_version=0",
+      "proof_sha256": "c74a943474a0c74614d425894e86f78f1ddae68e8a6f45530212914be77654f3",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 41.60 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TapeScan/F256_codec_version=1",
+      "proof_sha256": "2198505f2af6ad0cad68c90b701592fdcdcdc8e2a33529ab0fc14bf3d13da1ad",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 40.37 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/TapeScan/F256_codec_version=3",
+      "proof_sha256": "a37a685720eb5e7620af4f43df59780711cbdfbf2365ca03a90f24cd79c43574",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"Twist F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 17.54 ms REJECT\nmagnetar-verify: REJECT \u2014 Twist F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/State/final_xor/F256_codec_version=0",
+      "proof_sha256": "121a63b456863f3dfd90a141003241472ef4dae2797977025f86b0f6ba500ab4",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"StateFinal F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 17.11 ms REJECT\nmagnetar-verify: REJECT \u2014 StateFinal F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/State/final_xor/F256_codec_version=1",
+      "proof_sha256": "ddb015aaf6799cf2e24b70b3b0217776662401dbb692e9d2e50bd6641ecb9dd5",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"StateFinal F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 26.87 ms REJECT\nmagnetar-verify: REJECT \u2014 StateFinal F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/State/final_xor/F256_codec_version=3",
+      "proof_sha256": "1cde634f2a4666939b0ec7cc97e19c45501766be1b92b699cddd4b1de6ea7fe5",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"StateFinal F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 21.93 ms REJECT\nmagnetar-verify: REJECT \u2014 StateFinal F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterShift/F256_codec_version=0",
+      "proof_sha256": "19b9bb9a1683058020ac02c2fc59aab4eefd24d406a52431fdbcf0e371ed799e",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterShift F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 17.45 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterShift/F256_codec_version=1",
+      "proof_sha256": "8d47db2568b5495b4982ed37bb106df54f3dd23b405302f2a5ae97b1cda0b206",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterShift F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 41.94 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterShift/F256_codec_version=3",
+      "proof_sha256": "bf63ad5e93261666b68f6c3e3e2e87e949972bd2baeec6641c77a449c0e83b1d",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterShift F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 37.25 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterStore/F256_codec_version=0",
+      "proof_sha256": "d1e6609c96bad7c69f1567d2e51f57828915a33dbbc1a5908b4d68df5c91cb0c",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterStore F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 44.13 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterStore/F256_codec_version=1",
+      "proof_sha256": "771f720df5bafd79234388e8f7e244d2d74cec2d608b8c0ef7893cb5f366baca",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterStore F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 24.09 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore F256 codec version\n"
+    },
+    {
+      "control": "unsupported tag proof/RouterStore/F256_codec_version=3",
+      "proof_sha256": "20a4d7cdebeadef5e480f3873d85332e6b5f9de244cdb39445971f9be10c0fd6",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"RouterStore F256 codec version\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 20.69 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore F256 codec version\n"
+    },
+    {
+      "control": "Shout sumcheck count 0",
+      "proof_sha256": "2ba748280476ad20c18a6176a6074ea6da94920c6506178678d6d366c9d64fdf",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"shout: unsupported sumcheck count\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 21.80 ms REJECT\nmagnetar-verify: REJECT \u2014 shout: unsupported sumcheck count\n"
+    },
+    {
+      "control": "Shout sumcheck count 1",
+      "proof_sha256": "072eb1a15a61833f2e0872fab68c0d5db17490627962cbb4c0e94e7a193b0c79",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"shout: unsupported sumcheck count\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 33.71 ms REJECT\nmagnetar-verify: REJECT \u2014 shout: unsupported sumcheck count\n"
+    },
+    {
+      "control": "Shout sumcheck count 3",
+      "proof_sha256": "9c1a839cf7017225838bad8848751b05428ef9abfbe7d64dc695425449949054",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"shout: unsupported sumcheck count\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 26.17 ms REJECT\nmagnetar-verify: REJECT \u2014 shout: unsupported sumcheck count\n"
+    },
+    {
+      "control": "budget-zero",
+      "proof_sha256": "04c7504387e218c2322d13e18a5899ed2eb06278a8440dbc959b0ecd919df97c",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"--cycles must be a positive integer\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.20 ms REJECT\nmagnetar-verify: REJECT \u2014 --cycles must be a positive integer\n"
+    },
+    {
+      "control": "budget-below-retired",
+      "proof_sha256": "93d15c1b0c7773b75f9aa6a69506e6b4078972b97806eb2835fc3cecc09584cd",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"guest retired 108 instructions; requested --cycles 107\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.06 ms REJECT\nmagnetar-verify: REJECT \u2014 guest retired 108 instructions; requested --cycles 107\n"
+    },
+    {
+      "control": "budget-above-maximum",
+      "proof_sha256": "6cf89ab06d2aec87ad6661dda157063134f377ec6af74153c6924c65218317fc",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"vs verify: RoundSumMismatch\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.02 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 16777217; verifier requested 4096\n"
+    },
+    {
+      "control": "budget-payload-size",
+      "proof_sha256": "43e5d033b3a19827537fa1b314e0ca0d92f8db636e5eff61bf4965c72a999e2b",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"requested cycles section must contain exactly four bytes\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.15 ms REJECT\nmagnetar-verify: REJECT \u2014 requested cycles section must contain exactly four bytes\n"
+    },
+    {
+      "control": "legacy omitted budget section",
+      "proof_sha256": "1b88e2cca4884a2c07669cfa7831935a7b2630219f6826f2df7013c79442a092",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"requested cycles section must contain exactly four bytes\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.04 ms REJECT\nmagnetar-verify: REJECT \u2014 requested cycles section must contain exactly four bytes\n"
+    },
+    {
+      "control": "changed embedded valid budget",
+      "proof_sha256": "e6a94dd6330c79b184639c9dd8d423e67689f36a1a933fc2f95308d6cba98b5d",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"vs verify: RoundSumMismatch\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.47 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4095; verifier requested 4096\n"
+    },
+    {
+      "control": "different CLI requested budget",
+      "proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "decoder_exit": 0,
+      "verifier_exit": 1,
+      "decoder_expected_accept": true,
+      "decoder_stderr": "",
+      "verifier_stderr": "[verify-warm] run 1/1 2.23 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 4095\n"
+    },
+    {
+      "control": "section-length RequestedCycles",
+      "proof_sha256": "f6838959e55c52cdb5eb7e3df08d8adda5098eb91b9036b28c007eb02d705eaa",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"requested cycles section must contain exactly four bytes\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.03 ms REJECT\nmagnetar-verify: REJECT \u2014 requested cycles section must contain exactly four bytes\n"
+    },
+    {
+      "control": "section-length VS",
+      "proof_sha256": "15641ca961298beff1d6d949215b76878395d4517089198964189966345d2a58",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.02 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length TwistRegs",
+      "proof_sha256": "0c46bc24b6c674e12a0bd171c6d8162c36940fcbf260f48b6bbae14176fd5462",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.14 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length TwistRAM",
+      "proof_sha256": "9a4f8777386ddd045e03c2223528530a47b9ab555ca88b241a09ca911edce0f1",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.79 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length Tape",
+      "proof_sha256": "778f7382dbefae8a32f56423b2f21459e9e9d006c6c4bfac12c4ec6d1e774415",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.49 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length TapeScan",
+      "proof_sha256": "ea8c4520613312583f1e43b015562aa77c8dcc0e17a94b4186791bdabedada4a",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 2.68 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length State",
+      "proof_sha256": "58e30b38a05e35b61746c6fb5b8101cd2ede4ba3395d37a6f97313cf4a7ca6de",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.90 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length RouterShift",
+      "proof_sha256": "6a448b366f87b06fc85a8784e96076f2358b406f7e16ffd792b6959d2489152f",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.91 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length RouterStore",
+      "proof_sha256": "6a2766947e7a5c36caa5543db0bf6b34f87ca19bf87bbd5e9cd816f941e8e751",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 5.21 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length Shout",
+      "proof_sha256": "0f85bfb27b8fc0bb1c19e056515b30faaf83211c0881e5fd1592c6f13a9337b7",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.85 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    },
+    {
+      "control": "section-length Mosaic",
+      "proof_sha256": "dfd5ce8ee7b3a439c06a495b5ad67ead06a14a824a21a1bc6c3028af053c483a",
+      "decoder_exit": 1,
+      "verifier_exit": 1,
+      "decoder_expected_accept": false,
+      "decoder_stderr": "Error: \"truncated input\"\n",
+      "verifier_stderr": "[verify-warm] run 1/1 4.93 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+    }
+  ],
+  "verdict": "CURRENT_FORMAT_CONTROLS_PASS",
+  "native_decoder_sha256": "643841a1f9376fc6fc33083dd6ff62228fca167ed65362b400255bba4f307ac9",
+  "native_verifier_sha256": "1ef6fee7398ed0c14df200f11228e41cc11906ea35874fbd325b1ebfd25952eb"
+}

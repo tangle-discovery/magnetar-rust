@@ -1,0 +1,4 @@
+1. Use 905,316 bytes, keep security at zero, and investigate the 517,548-byte execution-data proof.
+2. Byte counts have high confidence; security and speed remain unresolved.
+3. Rerun discrepancies would change the counts; a complete security proof would change the security declaration.
+Stuck on: protocol requirements; Rust decoders; bytecode lookup argument; format tags; cycle-budget binding; execution-data opening; bind25b; source and workload are unbound; 120 bits.
