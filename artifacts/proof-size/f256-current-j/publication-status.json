@@ -2,11 +2,13 @@
   "code_and_report_pages": "15 acknowledged written; canonical source pages untouched",
   "independent_lead_account": "acknowledged written",
   "native_measurement_page": "confirmed readable by knowledge_read",
-  "evidence_batch": "knowledge_record#1 pending; never retried",
+  "evidence_batch": "knowledge_record#1 confirmed written in delivered tool-outcome: all14 pages; no retry occurred",
   "archive_final_state_batch": "actual tool timeout300s; page was missing and state unchanged on read",
   "recovery": "single report_blocked attempt failed HTTP502; no further retries",
   "exact_evidence": "85-file archive plus direct Git artifacts pushed",
   "first_state_checkin": "23:51 UTC October31; within15minutes, actor s1:s4 / sandbox99ed376214a6 / hostname b1f9e4812ce6",
   "final_head_before_status_commit": "1f55048",
-  "unsupported_acceptance": "none; target120/manifest0 maintained"
+  "unsupported_acceptance": "none; target120/manifest0 maintained",
+  "state_read": "refresh requested; Knowledge receipt pending",
+  "handoff_read": "refresh requested; Knowledge receipt pending"
 }

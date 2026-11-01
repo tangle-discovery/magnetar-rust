@@ -44,7 +44,7 @@ Confirmed remaining dependency: unchanged tape fresh_point and D4 are F128 even 
 
 ## Publication and recovery
 
-Fifteen source/report/ledger variant pages were acknowledged written. Fourteen evidence pages are pending receipt knowledge_record#1; no failure is inferred and none will be retried while pending. A base64 gzip/tar page holds all85 immutable evidence files from61b1987, including complete before/after bytes and budget proof artifacts; its metadata and exact-byte verification accompany it. Publication completion must be checked from the eventual receipt.
+Fifteen source/report/ledger variant pages were acknowledged written. All fourteen evidence pages are confirmed written by delivered receipt knowledge_record#1; none were retried. The portable archive in Git holds all85 immutable evidence files from61b1987, including complete before/after bytes and budget proof artifacts. Its Knowledge body publication timed out; metadata is published and exact-byte verification is preserved.
 
 Rust1.90.0 was recovered using the prior worker's user-local installation method; no privilege escalation. Canonical mounted skills/inputs were read and their digests retained. Reader prose measured; fresh-reader stuck counts improved12/11/12 to6/6/4. Render audit UNKNOWN because Chromium absent; no formal reader or security acceptance asserted.
 
@@ -52,4 +52,8 @@ Rust1.90.0 was recovered using the prior worker's user-local installation method
 
 Latest pushed head1f55048 adds independent raw accounting of the lead's already completed2^20 proof:905316B, T1048576, retired732652, 52 repaired sum-check instances, charged degree sum4442. Its SHA25679c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048 matches fetched evidence3d52ff3. Source9a12003 is a detached object absent from the fetched ref here, so source attribution remains through the lead receipt. No duplicate prove/native verify was run. This independent account's Knowledge page is acknowledged written.
 
-Archive/final-state Knowledge batch failed after300s. Exactly one report_blocked recovery failed with HTTP502. No further retries. Initial Knowledge state remains confirmed, native measurement page is readable, other evidence batch receipt knowledge_record#1 remains pending. All exact files including the portable archive remain committed in Git. This local state is preserved for resumption; final Knowledge publication remains incomplete.
+Archive/final-state Knowledge batch failed after300s. Exactly one report_blocked recovery failed with HTTP502. No further retries. Initial Knowledge state remains confirmed, native measurement page is readable, evidence batch receipt knowledge_record#1 is now confirmed written. All exact files including the portable archive remain committed in Git. This local state is preserved for resumption; final Knowledge publication remains incomplete.
+
+## Delivered continuation events
+
+The lead steer and successful fourteen-page evidence receipt were delivered on continuation. They confirm the already-preserved lead2^20 account and establish the evidence pages as published. Latest source/evidence branch was b46ce83 before this receipt-update commit. This update changes documentation only; production sources and all executed controls are unchanged. Root retains integration and whole-system acceptance.

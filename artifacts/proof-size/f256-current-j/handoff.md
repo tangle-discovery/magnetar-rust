@@ -2,7 +2,7 @@
 
 Root can review the rebased field repair and its separate C3 activation. The repaired register, RAM, scan, final-state and router paths consume full field values. Current native checks pass, including exact requested-budget rejection. Keep the security declaration at zero: tape weighting points and the complete security proof remain open.
 
-The source-matched short proof grows by [24 bytes](measurement.json.md), entirely from six version words. Both proofs verify. All [319 high-half mutations](measurement.json.md) reject. These results establish a checked implementation repair; paper-scale measurements remain UNKNOWN. The lead owns the running large proof.
+The source-matched short proof grows by [24 bytes](measurement.json.md), entirely from six version words. Both proofs verify. All [319 high-half mutations](measurement.json.md) reject. These results establish a checked implementation repair; paper-scale measurements remain UNKNOWN. The lead completed its large proof; the independent byte/degree account is linked below.
 
 The next investment is the remaining tape field support and the root's security-premise audit. A complete source-bound security derivation and independent checks would change the zero declaration. The [degree/support ledger](degree-support-ledger.json.md) separates verified source facts from those assumptions.
 
@@ -88,7 +88,7 @@ Source-paired native workload: `guests/fibonacci.elf`; seed bytes `00..1f`; requ
 | Store | 4,312 | 4,316 |
 | Complete proof | 462,820 | 462,844 |
 
-Other section lengths are unchanged. The four-byte requested-budget payload and its four-byte length framing appear in both measurements. All eleven outer lengths sum with the header to the exact file length. Full before/after proof bytes and input are committed; base64 Knowledge pages preserve those same bytes.
+Other section lengths are unchanged. The four-byte requested-budget payload and its four-byte length framing appear in both measurements. All eleven outer lengths sum with the header to the exact file length. Full before/after proof bytes and input are committed. The 85-file base64 archive is pushed in Git; its Knowledge body publication timed out, while archive metadata and every measurement receipt are now confirmed written.
 
 Run from repo with `/opt/cache/cargo/bin` on PATH and stale compiler wrappers unset:
 
@@ -111,3 +111,9 @@ The F256 adjacent-state continuity dependency is retained and uses degree-two ro
 All reductions still require consistent Boolean/exact-one source tables, early common commitment, complete virtual-consumer discharge, public ROM/initial-memory authentication, batching/ring-switching/PCS bounds, and the correct noninteractive theorem and adversary/query regime. The shared transcript's 32-bit draw counter must stay below wraparound, including collision-sampling retries. Native rejection tests establish the stated controls, while whole-system acceptance remains UNESTABLISHED.
 
 Canonical field/hash/transcript/PCS implementations are unchanged. Root owns integration and canonical source pages. Every published variant file stays under the assigned artifact path. The four mounted skills and complete mounted inputs were read; archived skill bytes match the canonical mounts. Toolchain recovery used the predecessor's pinned Rust 1.90.0 method. No Knowledge write was retried while pending.
+
+## Delivered receipt and lead scale evidence
+
+The delivered knowledge_record#1 outcome confirms all fourteen evidence pages were written. The fifteen source/report pages and independent lead-account page were already acknowledged. The archive/final-state batch timed out after 300 seconds; its single report_blocked recovery returned HTTP502. The archive is preserved in Git and is not retried. Compact state/receipt updates are a separate change.
+
+The lead completed its managed2^20 prove on its composed source. Independent decoding of the existing proof from evidence3d52ff3 confirms905316 bytes, T1048576, retired732652 and proof SHA25679c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048. The six repaired paths contain52 sum-check instances charged4442 permitted degrees. See [independent scale account](lead-e20-independent-account.json.md). Native acceptance and14 modified-proof rejections are lead observations. Detached source9a12003 was absent from the fetched lead ref here, so source attribution comes from its receipt. This worker did not rerun that prove or native verification.
