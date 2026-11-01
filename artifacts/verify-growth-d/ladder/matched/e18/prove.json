@@ -1,0 +1,34 @@
+{
+  "label": "prove",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e18.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/seed.bin",
+    "--cycles",
+    "262144",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e18/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e18/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "wall_seconds": 146.080426549,
+  "cpu_user_seconds": 479.365253,
+  "cpu_system_seconds": 20.705692,
+  "cpu_seconds": 500.070945,
+  "maxrss_bytes": 2835525632,
+  "voluntary_switches": 22398,
+  "involuntary_switches": 87208,
+  "jail": null,
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 1124846005\nuser_usec 1024435579\nsystem_usec 100410426\ncore_sched.force_idle_usec 0\nnr_periods 7557\nnr_throttled 12\nthrottled_usec 566425\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=0.13 avg60=0.39 avg300=2.05 total=27057472\nfull avg10=0.01 avg60=0.14 avg300=0.73 total=10876161\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 1646580481\nuser_usec 1518150668\nsystem_usec 128429813\ncore_sched.force_idle_usec 0\nnr_periods 9018\nnr_throttled 24\nthrottled_usec 1332650\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=1.02 avg60=1.01 avg300=1.71 total=29575525\nfull avg10=0.49 avg60=0.51 avg300=0.69 total=12454065\n"
+  }
+}

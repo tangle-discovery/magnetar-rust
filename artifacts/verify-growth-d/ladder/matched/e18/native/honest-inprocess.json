@@ -1,0 +1,36 @@
+{
+  "label": "honest-inprocess",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/jail-native",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e18/native/jail",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e18.elf",
+    "/home/agent/workspace/repo/Cargo.toml",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e18/native/jail/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "262144",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e18/native/jail",
+  "exit": 0,
+  "wall_seconds": 0.093624667,
+  "cpu_user_seconds": 0.082929,
+  "cpu_system_seconds": 0.009991,
+  "cpu_seconds": 0.09292,
+  "maxrss_bytes": 25243648,
+  "voluntary_switches": 1,
+  "involuntary_switches": 1,
+  "jail": null,
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 1704471811\nuser_usec 1552932401\nsystem_usec 151539410\ncore_sched.force_idle_usec 0\nnr_periods 12583\nnr_throttled 24\nthrottled_usec 1332650\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.38 total=30328731\nfull avg10=0.00 avg60=0.00 avg300=0.13 total=12947092\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 1704591158\nuser_usec 1553032258\nsystem_usec 151558900\ncore_sched.force_idle_usec 0\nnr_periods 12583\nnr_throttled 24\nthrottled_usec 1332650\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.38 total=30328818\nfull avg10=0.00 avg60=0.00 avg300=0.13 total=12947178\n"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "label": "independent-native",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+    "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+    "--cycles",
+    "16384"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "wall_seconds": 0.001707052,
+  "cpu_user_seconds": 0.0,
+  "cpu_system_seconds": 0.0014169999999999999,
+  "cpu_seconds": 0.0014169999999999999,
+  "maxrss_bytes": 37879808,
+  "voluntary_switches": 1,
+  "involuntary_switches": 0,
+  "jail": null,
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 1705140295\nuser_usec 1553353067\nsystem_usec 151787227\ncore_sched.force_idle_usec 0\nnr_periods 12586\nnr_throttled 24\nthrottled_usec 1332650\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.38 total=30330068\nfull avg10=0.00 avg60=0.00 avg300=0.13 total=12948428\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 1705147889\nuser_usec 1553359340\nsystem_usec 151788548\ncore_sched.force_idle_usec 0\nnr_periods 12586\nnr_throttled 24\nthrottled_usec 1332650\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.38 total=30330075\nfull avg10=0.00 avg60=0.00 avg300=0.13 total=12948435\n"
+  }
+}

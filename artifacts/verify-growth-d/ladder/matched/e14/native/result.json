@@ -1,0 +1,48 @@
+{
+  "point": 14,
+  "trace": {
+    "requested_cycles": 16384,
+    "T": 16384,
+    "log_t": 14,
+    "retired": 11727,
+    "active_rows": 11727,
+    "halted_rows": 4657,
+    "active_fraction": 0.71575927734375,
+    "output_hex": "6d0a5a22b81a7282",
+    "a_rom": 6
+  },
+  "proof_bytes": 675060,
+  "vk_bytes": 155,
+  "honest": "ACCEPT",
+  "rejection": "REJECT_ALL_SIX",
+  "median3": {
+    "wall_seconds": 0.038241335,
+    "cpu_seconds": 0.03757,
+    "maxrss_bytes": 24453120
+  },
+  "warm_inprocess_ms": [
+    35.17,
+    17.09,
+    16.55,
+    15.8
+  ],
+  "warm_inprocess_median3_ms": 16.55,
+  "accounting": "wait4 lifetime wall/CPU/maxRSS of tiny native launcher exec verifier; all trials same proof",
+  "program_absence": "Landlock ABI4 kernel read/execute allowlist; original ELF and source EACCES every trial",
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "hashes": {
+    "artifacts/verify-growth-d/ladder/matched/identity.json": "65514fc76b4f7fe4e313c37bc2d05e004915c29cb2b1176a1c32c39dabb87fc6",
+    "artifacts/verify-growth-d/ladder/matched/verify-native.py": "fe901f4e171d5b6bbe1c0a4d29fd0a85af239c5082f5f24beb9281e4ac4e29a5",
+    "artifacts/verify-growth-d/ladder/matched/jail.rs": "54d0a17288a6534f893e83d78a47dcd4e9640257a81ea7e423f063a284672678",
+    "artifacts/verify-growth-d/ladder/matched/jail-native": "451e4f9af2f8cf319a28367861f4fb8fde45bd839bfa48b4907b4f82dcacd5b5",
+    "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+    "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+    "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+    "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "artifacts/verify-growth-d/ladder/matched/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+    "artifacts/verify-growth-d/ladder/matched/e14/proof.bin": "6b38694673c53596336c61a7b4ad8dfe5a0e0ff4486f93511f536f3416f046b8",
+    "artifacts/verify-growth-d/ladder/matched/e14/public.json": "a3203fe6f498f879811cd980502b1451c5666ba42e4b68535177f3e35a6559e9"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "status": "CHECKED_PARTIAL",
+  "points": [
+    12,
+    14,
+    16,
+    18
+  ],
+  "degraded_controls_rejected": 16,
+  "rungs": [
+    {
+      "point": 12,
+      "trace": {
+        "requested_cycles": 4096,
+        "T": 4096,
+        "log_t": 12,
+        "retired": 3141,
+        "active_rows": 3141,
+        "halted_rows": 955,
+        "active_fraction": 0.766845703125,
+        "output_hex": "1b18980793231835",
+        "a_rom": 6
+      },
+      "proof_bytes": 537876,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.039791721,
+        "cpu_seconds": 0.039039,
+        "maxrss_bytes": 19922944
+      },
+      "warm_inprocess_ms": [
+        34.62,
+        17.14,
+        15.74,
+        15.19
+      ],
+      "warm_inprocess_median3_ms": 15.74,
+      "accounting": "wait4 lifetime wall/CPU/maxRSS of tiny native launcher exec verifier; all trials same proof",
+      "program_absence": "Landlock ABI4 kernel read/execute allowlist; original ELF and source EACCES every trial",
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "artifacts/verify-growth-d/ladder/matched/identity.json": "65514fc76b4f7fe4e313c37bc2d05e004915c29cb2b1176a1c32c39dabb87fc6",
+        "artifacts/verify-growth-d/ladder/matched/verify-native.py": "fe901f4e171d5b6bbe1c0a4d29fd0a85af239c5082f5f24beb9281e4ac4e29a5",
+        "artifacts/verify-growth-d/ladder/matched/jail.rs": "54d0a17288a6534f893e83d78a47dcd4e9640257a81ea7e423f063a284672678",
+        "artifacts/verify-growth-d/ladder/matched/jail-native": "451e4f9af2f8cf319a28367861f4fb8fde45bd839bfa48b4907b4f82dcacd5b5",
+        "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+        "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "artifacts/verify-growth-d/ladder/matched/e12/vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "artifacts/verify-growth-d/ladder/matched/e12/proof.bin": "c916bdcb665d0a4105ca9f7d931c1cb592425166a756e75d848f8d95de4e011e",
+        "artifacts/verify-growth-d/ladder/matched/e12/public.json": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302"
+      }
+    },
+    {
+      "point": 14,
+      "trace": {
+        "requested_cycles": 16384,
+        "T": 16384,
+        "log_t": 14,
+        "retired": 11727,
+        "active_rows": 11727,
+        "halted_rows": 4657,
+        "active_fraction": 0.71575927734375,
+        "output_hex": "6d0a5a22b81a7282",
+        "a_rom": 6
+      },
+      "proof_bytes": 675060,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.038241335,
+        "cpu_seconds": 0.03757,
+        "maxrss_bytes": 24453120
+      },
+      "warm_inprocess_ms": [
+        35.17,
+        17.09,
+        16.55,
+        15.8
+      ],
+      "warm_inprocess_median3_ms": 16.55,
+      "accounting": "wait4 lifetime wall/CPU/maxRSS of tiny native launcher exec verifier; all trials same proof",
+      "program_absence": "Landlock ABI4 kernel read/execute allowlist; original ELF and source EACCES every trial",
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "artifacts/verify-growth-d/ladder/matched/identity.json": "65514fc76b4f7fe4e313c37bc2d05e004915c29cb2b1176a1c32c39dabb87fc6",
+        "artifacts/verify-growth-d/ladder/matched/verify-native.py": "fe901f4e171d5b6bbe1c0a4d29fd0a85af239c5082f5f24beb9281e4ac4e29a5",
+        "artifacts/verify-growth-d/ladder/matched/jail.rs": "54d0a17288a6534f893e83d78a47dcd4e9640257a81ea7e423f063a284672678",
+        "artifacts/verify-growth-d/ladder/matched/jail-native": "451e4f9af2f8cf319a28367861f4fb8fde45bd839bfa48b4907b4f82dcacd5b5",
+        "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+        "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "artifacts/verify-growth-d/ladder/matched/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+        "artifacts/verify-growth-d/ladder/matched/e14/proof.bin": "6b38694673c53596336c61a7b4ad8dfe5a0e0ff4486f93511f536f3416f046b8",
+        "artifacts/verify-growth-d/ladder/matched/e14/public.json": "a3203fe6f498f879811cd980502b1451c5666ba42e4b68535177f3e35a6559e9"
+      }
+    },
+    {
+      "point": 16,
+      "trace": {
+        "requested_cycles": 65536,
+        "T": 65536,
+        "log_t": 16,
+        "retired": 46057,
+        "active_rows": 46057,
+        "halted_rows": 19479,
+        "active_fraction": 0.7027740478515625,
+        "output_hex": "7debf26cd8c94bff",
+        "a_rom": 6
+      },
+      "proof_bytes": 716852,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.039599951,
+        "cpu_seconds": 0.038925999999999995,
+        "maxrss_bytes": 25243648
+      },
+      "warm_inprocess_ms": [
+        35.75,
+        17.98,
+        16.05,
+        16.22
+      ],
+      "warm_inprocess_median3_ms": 16.22,
+      "accounting": "wait4 lifetime wall/CPU/maxRSS of tiny native launcher exec verifier; all trials same proof",
+      "program_absence": "Landlock ABI4 kernel read/execute allowlist; original ELF and source EACCES every trial",
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "artifacts/verify-growth-d/ladder/matched/identity.json": "65514fc76b4f7fe4e313c37bc2d05e004915c29cb2b1176a1c32c39dabb87fc6",
+        "artifacts/verify-growth-d/ladder/matched/verify-native.py": "fe901f4e171d5b6bbe1c0a4d29fd0a85af239c5082f5f24beb9281e4ac4e29a5",
+        "artifacts/verify-growth-d/ladder/matched/jail.rs": "54d0a17288a6534f893e83d78a47dcd4e9640257a81ea7e423f063a284672678",
+        "artifacts/verify-growth-d/ladder/matched/jail-native": "451e4f9af2f8cf319a28367861f4fb8fde45bd839bfa48b4907b4f82dcacd5b5",
+        "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+        "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "artifacts/verify-growth-d/ladder/matched/e16/vk.bin": "94c36bc8e1213c2953c726775e229a7e4f0fe5a09e8be9d8811ec82c2078e94a",
+        "artifacts/verify-growth-d/ladder/matched/e16/proof.bin": "0eaac3715faf06cbbc8d0a20e6779f3166c2a881868cb2b65e70146c37573902",
+        "artifacts/verify-growth-d/ladder/matched/e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b"
+      }
+    },
+    {
+      "point": 18,
+      "trace": {
+        "requested_cycles": 262144,
+        "T": 262144,
+        "log_t": 18,
+        "retired": 183372,
+        "active_rows": 183372,
+        "halted_rows": 78772,
+        "active_fraction": 0.6995086669921875,
+        "output_hex": "711f5d31b0eb333f",
+        "a_rom": 6
+      },
+      "proof_bytes": 758644,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "median3": {
+        "wall_seconds": 0.040594571,
+        "cpu_seconds": 0.040175,
+        "maxrss_bytes": 25243648
+      },
+      "warm_inprocess_ms": [
+        36.05,
+        17.28,
+        18.08,
+        17.62
+      ],
+      "warm_inprocess_median3_ms": 17.62,
+      "accounting": "wait4 lifetime wall/CPU/maxRSS of tiny native launcher exec verifier; all trials same proof",
+      "program_absence": "Landlock ABI4 kernel read/execute allowlist; original ELF and source EACCES every trial",
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "artifacts/verify-growth-d/ladder/matched/identity.json": "65514fc76b4f7fe4e313c37bc2d05e004915c29cb2b1176a1c32c39dabb87fc6",
+        "artifacts/verify-growth-d/ladder/matched/verify-native.py": "fe901f4e171d5b6bbe1c0a4d29fd0a85af239c5082f5f24beb9281e4ac4e29a5",
+        "artifacts/verify-growth-d/ladder/matched/jail.rs": "54d0a17288a6534f893e83d78a47dcd4e9640257a81ea7e423f063a284672678",
+        "artifacts/verify-growth-d/ladder/matched/jail-native": "451e4f9af2f8cf319a28367861f4fb8fde45bd839bfa48b4907b4f82dcacd5b5",
+        "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "guests/scale/bin/fibonacci-scale.e18.elf": "94da02fbc8ec88584288297ff5441b58d87d1973a4facf85e1fc33f0e4c31fea",
+        "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "artifacts/verify-growth-d/ladder/matched/e18/vk.bin": "390ac7fbaef7134f4041428fa0a628fce374eba4cfa0adf1d6259609c729fef7",
+        "artifacts/verify-growth-d/ladder/matched/e18/proof.bin": "5fdecee4124d318352b4052000cd3a1fe8a2a7012ac3381ce9df4edb691f4421",
+        "artifacts/verify-growth-d/ladder/matched/e18/public.json": "6d5e2f4f2305fc401667d1a0c63a782d14af208d7e3ac184c85dde8766b4abce"
+      }
+    }
+  ],
+  "source_manifest_sha256": "d1bb30d70770afce200529ed2085227e7ae7ed754b84ca72d776037fe100f9ff",
+  "exact_256x_active_growth": "UNKNOWN",
+  "full_system_soundness": "UNKNOWN; root owns required gaps"
+}

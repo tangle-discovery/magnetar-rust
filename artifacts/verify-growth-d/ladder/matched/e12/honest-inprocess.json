@@ -1,0 +1,32 @@
+{
+  "label": "honest-inprocess",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e12/jail/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/matched/e12/jail",
+  "exit": 0,
+  "wall_seconds": 0.114097646,
+  "cpu_user_seconds": 0.09665499999999999,
+  "cpu_system_seconds": 0.015943,
+  "cpu_seconds": 0.11259799999999999,
+  "maxrss_bytes": 14905344,
+  "voluntary_switches": 1,
+  "involuntary_switches": 0,
+  "jail": "Landlock read/execute allowlist; every source/guest open checked EACCES",
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 940158684\nuser_usec 855850606\nsystem_usec 84308078\ncore_sched.force_idle_usec 0\nnr_periods 6940\nnr_throttled 12\nthrottled_usec 566425\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=1.86 avg60=0.79 avg300=2.50 total=26716025\nfull avg10=0.86 avg60=0.35 avg300=0.91 total=10696017\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 940293973\nuser_usec 855954105\nsystem_usec 84339868\ncore_sched.force_idle_usec 0\nnr_periods 6941\nnr_throttled 12\nthrottled_usec 566425\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=1.52 avg60=0.76 avg300=2.49 total=26716137\nfull avg10=0.71 avg60=0.34 avg300=0.90 total=10696129\n"
+  }
+}

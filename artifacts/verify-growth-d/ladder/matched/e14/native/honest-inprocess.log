@@ -1,0 +1,5 @@
+LANDLOCK_ABI=4; guest=EACCES; source=EACCES
+[verify-warm] run 1/4 35.17 ms ACCEPT
+[verify-warm] run 2/4 17.09 ms ACCEPT
+[verify-warm] run 3/4 16.55 ms ACCEPT
+[verify-warm] run 4/4 15.80 ms ACCEPT

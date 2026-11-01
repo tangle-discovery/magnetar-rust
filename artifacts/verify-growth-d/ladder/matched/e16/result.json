@@ -1,0 +1,44 @@
+{
+  "point": 16,
+  "trace": {
+    "requested_cycles": 65536,
+    "T": 65536,
+    "log_t": 16,
+    "retired": 46057,
+    "active_rows": 46057,
+    "halted_rows": 19479,
+    "active_fraction": 0.7027740478515625,
+    "output_hex": "7debf26cd8c94bff",
+    "a_rom": 6
+  },
+  "proof_bytes": 716852,
+  "vk_bytes": 155,
+  "honest": "ACCEPT",
+  "rejection": "REJECT_ALL_SIX",
+  "medians": {
+    "wall_seconds": 0.047561494,
+    "cpu_seconds": 0.045843999999999996,
+    "maxrss_bytes": 18120704
+  },
+  "warm_inprocess_wall_ms": [
+    39.33,
+    19.72,
+    17.12,
+    17.04
+  ],
+  "warm_inprocess_median3_ms": 17.12,
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "hashes": {
+    "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+    "artifacts/verify-growth-d/ladder/matched/seed.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+    "artifacts/verify-growth-d/ladder/matched/e16/proof.bin": "0eaac3715faf06cbbc8d0a20e6779f3166c2a881868cb2b65e70146c37573902",
+    "artifacts/verify-growth-d/ladder/matched/e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+    "artifacts/verify-growth-d/ladder/matched/e16/vk.bin": "94c36bc8e1213c2953c726775e229a7e4f0fe5a09e8be9d8811ec82c2078e94a",
+    "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+    "artifacts/verify-growth-d/ladder/matched/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+    "artifacts/verify-growth-d/ladder/matched/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+    "artifacts/verify-growth-d/ladder/matched/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+  }
+}
