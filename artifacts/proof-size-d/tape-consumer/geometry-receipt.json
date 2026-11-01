@@ -1,0 +1,22 @@
+{
+  "kind": "evidence",
+  "source_commit": "45a3701e1c60a6fe8be5ebf9b9e2dff321336f51",
+  "source_sha256": "3300e2951c04254be0f0bdfc557060104f2d8c7937a8f48540a2cf264545de2d",
+  "binary_sha256": "121e0fd63b5c5036b027188e6f1af70e2e7749f6396ee9bc875cbc9ba8f9ebb8",
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "argv": [
+    [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "repo/artifacts/proof-size-d/tape-consumer/native/derive-current.rs",
+      "-o",
+      "repo/artifacts/proof-size-d/tape-consumer/native/derive-current"
+    ],
+    [
+      "repo/artifacts/proof-size-d/tape-consumer/native/derive-current"
+    ]
+  ],
+  "workload": "geometry extraction of literal current tape_sc_kinds(n20,a3,tape_code15,tape_alloc7); no execution/proof cycles",
+  "hardware_reference": "receipt.json hardware",
+  "stdout": "GEOMETRY PASS current_base_occurrences=56 direct_occurrences=5 public_finals=114; DESIGN_schedules=20\n"
+}
