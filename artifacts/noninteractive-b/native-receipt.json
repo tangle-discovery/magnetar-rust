@@ -1,0 +1,174 @@
+{
+  "schema": "magnetar.native-b.v1",
+  "source_bindings_sha256": "330a3906bd9f1704b893147b5fe4ad937d839b2b17f70ff9c5d0cf2ef6f652f0",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "environment": "user-local toolchain; inherited missing RUSTC_WRAPPER removed",
+  "checks": [
+    {
+      "label": "release-build",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "passed": null,
+      "seconds": 16.480200315999355,
+      "log": "artifacts/noninteractive-b/native-release-build.log",
+      "log_sha256": "96bb1c4f9c1fe49c668838ca96ad58e3b45c2ca7d2d630fc22c874de5cb82d5a"
+    },
+    {
+      "label": "extractor",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--test",
+        "noninteractive_extractor_b",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 8,
+      "seconds": 0.11773820700000215,
+      "log": "artifacts/noninteractive-b/native-extractor.log",
+      "log_sha256": "8e0dc44ea3cd988d6dc97349b200899c1866c20ea2d1d11fe49e75fbc71c9212"
+    },
+    {
+      "label": "transcript",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mhash",
+        "--lib",
+        "transcript",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 13,
+      "seconds": 3.1734341270002915,
+      "log": "artifacts/noninteractive-b/native-transcript.log",
+      "log_sha256": "125fe1679334b4ca98c9f310acb3b10451df6a7771296307c3b4ed68841d16f5"
+    },
+    {
+      "label": "pcs-honest",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "roundtrip_all_sizes",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 1,
+      "seconds": 7.209882713999832,
+      "log": "artifacts/noninteractive-b/native-pcs-honest.log",
+      "log_sha256": "9f390d22a227c8141a41703d68556ba555f67148da301112af439389524c7279"
+    },
+    {
+      "label": "pcs-wrong-point-value",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "wrong_v_and_wrong_r_rejected",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 1,
+      "seconds": 0.10673291100010829,
+      "log": "artifacts/noninteractive-b/native-pcs-wrong-point-value.log",
+      "log_sha256": "26ff8119c9c47536eb82cdf699443af40555a3ceaa6458b1477ac0b1afb13c8c"
+    },
+    {
+      "label": "pcs-cross-statement",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "verify_rejects_cross_statement_proof",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 1,
+      "seconds": 0.12166886300019542,
+      "log": "artifacts/noninteractive-b/native-pcs-cross-statement.log",
+      "log_sha256": "794781758a42d35f2434b07ced9b3990bd8cf894b524ad0c9c72d28b557d0ca8"
+    },
+    {
+      "label": "pcs-every-byte-multilevel",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "flip_any_byte_rejected_multilevel",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 1,
+      "seconds": 1.42837381299978,
+      "log": "artifacts/noninteractive-b/native-pcs-every-byte-multilevel.log",
+      "log_sha256": "192a47738bfe8049ed02d99ad3a2574a2880a54393adcd20dc5622697940cfe1"
+    },
+    {
+      "label": "source-vs-pcs-binding",
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "prepared_pcs_early_vs_roundtrip_and_rejections",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 1,
+      "seconds": 15.933457762000216,
+      "log": "artifacts/noninteractive-b/native-source-vs-pcs-binding.log",
+      "log_sha256": "f5f4cc9fce02f4da80331c019935b88fd2a4b0bfbd8d3197177005238eba7f70"
+    }
+  ],
+  "passed_tests": 26,
+  "protocol_source_changed": false,
+  "whole_system_bound": "UNKNOWN"
+}

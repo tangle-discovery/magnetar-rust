@@ -1,0 +1,29 @@
+{
+  "blockers": [
+    {
+      "tool": "web__run and urllib.request",
+      "arguments": {
+        "url": "https://eprint.iacr.org/2025/2166.pdf"
+      },
+      "verbatim_error": "Failed to fetch https://eprint.iacr.org/2025/2166.pdf: (403) Forbidden",
+      "fallback": "author slides at https://zihanhu.cn/assets/pdf/pq-bcs.pdf retrieved; O-notation only; proceed with primary DG interleaved theorem and native extractor"
+    },
+    {
+      "tool": "report_blocked",
+      "verbatim_error": "no tool named \"web__run\" is served to you, so there is nothing to probe; call the tools you were given",
+      "fallback": "retained evidence and continued source/author retrieval"
+    },
+    {
+      "tool": "raw source retrieval",
+      "arguments": {
+        "url": "https://cic.iacr.org/p/1/4/8/pdf"
+      },
+      "verbatim_error": "HTTP Error 403: Forbidden",
+      "fallback": "full13page publisher PDF readable through web; exact page references retained; byte digest UNKNOWN"
+    },
+    {
+      "premise": "complete bound=UNKNOWN; missing theorem premise=source-compatible composed round-by-round knowledge plus finite noninteractive extraction mapping/constants",
+      "next": "review local proof and preserve the early commitment, pair-selector/fresh-rho and roots-before-query interfaces in concurrent team changes"
+    }
+  ]
+}

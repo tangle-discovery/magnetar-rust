@@ -1,48 +1,86 @@
 ---
-kind: process
+kind: evidence
+review_pdf_sources: [{"url":"https://cic.iacr.org/p/1/4/8/pdf","page":7},{"url":"https://zihanhu.cn/assets/pdf/pq-bcs.pdf","page":95,"sha256":"1be128e0e36877a25bab90093b73b5c72b6ca14d1c10d748f1e97cf354aca120"},{"url":"https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf","page":34,"sha256":"5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b"}]
 ---
-# Noninteractive B checkpoint
+# Noninteractive B: constructive recovery and interface ledger
 
-Complete bound=UNKNOWN; manifest established security stays0. Source/evidence
-continuation from f1b9fcf, native-session continuity UNKNOWN. No gap-team files
-or production parameters changed.
+**Complete bound=UNKNOWN; missing theorem premise=source-compatible composed
+round-by-round knowledge plus finite noninteractive extraction mapping/constants.**
+Keep manifest established security at **0**. This is source/evidence continuation
+from f1b9fcf; prior native-session continuity is UNKNOWN.
 
-Constructive progress: implemented polynomial-time straightline recovery of a
-nearby full committed row oracle, using genuine F128, both native RS bases,
-and the F256 component-split layout. Six native release tests pass, including
-24geometry/basis boundary cases and a separate per-column-versus-row-distance
-negative control. The proof and code are in
-[extraction-proof.md](../../artifacts/noninteractive-b/extraction-proof.md) and
-[extractor.rs](../../artifacts/noninteractive-b/extractor.rs). This discharges
-the conditional codeword-to-message recovery sublemma; it leaves the Ligerito
-folding/proximity and global knowledge premises open.
+The constructive route now has a native recovery algorithm and a primary local
+knowledge-preserving transition. The remaining whole-system proof is explicit.
 
-Best whole-system route: CDHZ ePrint2025/2166, modular extractable vector
-commitments plus quantum state-restoration knowledge, using a source-compatible
-classical round-by-round recovery map. Exact missing premise: the composed IOP's
-round-by-round knowledge predicate, including Ligerito proximity/folding and
-terminal discharge. The new oracle recovery map is one necessary component.
+| Result | Evidence | Status |
+|---|---|---|
+| Recover a nearby full row oracle, both native bases and F256 component split | [proof](../../artifacts/noninteractive-b/extraction-proof.md), [Rust](../../artifacts/noninteractive-b/extractor.rs) | Proved conditional sublemma; native controls pass |
+| Preserve far-to-near predicate through one fresh fold, error N/2^256 | [Diamond–Gruen Theorems 1–2, PDF page 7](https://cic.iacr.org/p/1/4/8/pdf#page=7), [source mapping](../../artifacts/noninteractive-b/pcs-rbr-route.md) | Primary theorem applies to the mapped row code |
+| Handle the fixed first ring-switch coordinate | [pairing argument](../../artifacts/noninteractive-b/pcs-rbr-route.md), native fixed-selector control | Exact invertible pair map; top has nu0-1 random coordinates |
+| Account for distinct queries, power batching, sumcheck and glue | [exact rational ledger](../../artifacts/noninteractive-b/ledger.json) | Conditional interactive oracle route; global predicate still open |
+| Stop challenge-counter reuse after wrapping | [root proposal](interface-proposal-b.md), [patch](../../artifacts/noninteractive-b/counter-cap.patch) | Tested proposal; production source unchanged |
 
-Latest official metadata reports2026-03-02. Full latest PDF retrieval fails403
-at the official ePrint endpoints; publisher PDF redirects to subscription
-chapter; institutional EPFL record has metadata and a license but no original
-PDF. Exact attempts retained in retrieval JSON. Author's raw Eurocrypt2026
-slides retrieved at https://zihanhu.cn/assets/pdf/pq-bcs.pdf, SHA256
-1be128e0e36877a25bab90093b73b5c72b6ca14d1c10d748f1e97cf354aca120.
-PDF page95states the modular bound only in O-notation, including the quadratic
-query loss and cubic Merkle term. This corroborates the viable route; it supplies
-no finite constants. No finite theorem imported from these slides.
+At the three-opening envelope corner G36/ROM31/RAM0_33, the new conditional
+oracle budget is 120.374153999172 displayed bits. It includes exact distinct-row
+miss fractions, local affine proximity, quadratic sumcheck and power-weight glue
+terms. Its premises and scope are in the ledger; it is not a full knowledge
+certificate. The inherited coarse ten-level proximity budget remains
+120.359246690208 bits. Tape weighting remains 309/2^128 at the inherited
+logT20/logOutput20 geometry, or 119.728536972096 conditional bits. The tape and
+jointPCS teams retain their required changes.
 
-Native locked offline release build succeeds after provisioning user-local
-Rust1.99.1 and removing inherited missing sccache wrapper. Prior native receipts
-remain inherited; the new build and extractor logs are current.
+The whole interactive equation is epsilonI <= epsilonStat+epsilonPCS, where
+all real reductions and all three active PCS openings must be represented.
+The ledger keeps every unfinished reduction/extractor leaf UNKNOWN. The
+[composition map](../../artifacts/noninteractive-b/composition.json) names the
+actual shared fields, hash, transcript, producer/consumer functions and upstream
+point provenance. The [live inventory](../../artifacts/noninteractive-b/interface-map.json)
+binds 268 lexical absorption/challenge sites to source hashes; those sites are
+not a count of rounds or adversary queries.
 
-Root integration notice: new code lives only in an artifact and a new integration
-test. No transcript/hash/codec changes. Proposed next finite-interface repair is
-a checked transcript counter cap to prevent challenge-query reuse after u32
-wrap; framing and outputs below exhaustion would remain byte-identical. Exact
-patch and differential controls will be supplied before root integrates it.
+Magnetar's exact source claim is a public-coin ROM argument of knowledge with
+expected polynomial-time adversaries and extractors (Definitions 1–2, PDF
+pages 14–15). [Theorem 1, PDF page 34](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf#page=34)
+uses epsilonStat+epsilonPCS; section 6.1 sets a per-round 2^-120 target. It gives
+no concrete QROM query cap or finite quantum extraction loss. A stronger concrete
+QROM requirement must separately specify coherent adversary queries, verifier
+and extractor overhead, proof count, fixed/adaptive instance timing, extraction
+runtime and output-state guarantees. Those quantities remain UNKNOWN. Per-round
+error, whole-proof failure at fixed resources and work for constant success are
+different meanings of 120 bits.
 
-Next work: live interface map, exact rational compositional ledger with explicit
-UNKNOWN leaves, bounded counter patch proposal, and genuine transcript/PCS
-verification controls. S149/rho1/8 and all inherited unknowns remain.
+CDHZ 2025/2166 remains the strongest whole-system route: quantum state-restoration
+knowledge plus extractable vector commitments. Latest metadata reports the
+2026-03-02 revision. Full latest PDF downloads return HTTP 403; exact attempts
+and fallbacks are in [blockers.json](../../artifacts/noninteractive-b/blockers.json).
+The author's [Eurocrypt slides, PDF page 95](https://zihanhu.cn/assets/pdf/pq-bcs.pdf#page=95)
+confirm adaptive straightline extraction and only an O-notation bound. No finite
+constant is imported. The fallback DG theorem advances the source premise while
+that paper remains unavailable. DFM's exact multi-round factor and CMS's exact
+intermediate database expression and additional oracle-lifting term remain
+separate diagnostics. No unbounded SHA256 QROM collision assumption is used.
+
+Verification: a locked offline release build and 26 genuine native controls pass,
+including honest PCS verification, wrong point/value, cross-statement, every-byte
+multilevel tampering, early commitment/VS/PCS binding, exact transcript framing,
+and eight new extractor tests. The latter include 24 boundary geometries.
+The counter proposal passes 16 transcript controls; its inherited wrapping
+canary fails two boundary controls, and original source bytes are restored.
+The inherited 19 calibration refusals remain, with 13 additional refusals for
+missing leaves, unsupported theorem constants, missing resources and degraded
+native schedules. `--require-full` correctly exits 1.
+
+Rerun from the repository root:
+
+```sh
+python3 artifacts/noninteractive-b/check-native-b.py
+python3 artifacts/noninteractive-b/security-ledger-b.py
+python3 artifacts/noninteractive-b/security-ledger-b.py --require-full
+```
+
+Root should review the local source proof and preserve early commitments,
+pair-selector/fresh-rho provenance, roots-before-query order and all terminal
+consumers while integrating the other teams. The checked counter patch has zero
+proof/VK byte delta before exhaustion and no extra hash; its performance delta
+is unmeasured. No transcript-chain, hash-width or security-parameter inflation
+is proposed. Root owns cross-team review and the full check.

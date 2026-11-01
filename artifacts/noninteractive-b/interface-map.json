@@ -1,0 +1,1888 @@
+{
+  "scope": "lexical source sites, includes prover/verifier/support paths; never dynamic rounds or Q",
+  "source_commit": "3e4a71c3e20b2f3ec99cbf313e1ad1e1e49f4ebb",
+  "sites": [
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 208,
+      "enclosing_function_lexical": "u64_query_rejection_matches_framed_sha256_and_counter",
+      "api": "challenge_u64",
+      "source": "assert_eq!(tr.challenge_u64(dom::PCS, n), expected);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 254,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "absorb_bytes",
+      "source": "t.absorb_bytes(dom::TWIST, &r.bytes(n));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 256,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "absorb_field",
+      "source": "0 => t.absorb_field(dom::SHOUT, rng_k(&mut r)),"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 260,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "absorb_fields",
+      "source": "t.absorb_fields(dom::MOSAIC, &vs);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 262,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "absorb_u32",
+      "source": "v => t.absorb_u32(dom::ROUTER, v),"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 265,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "challenge_field",
+      "source": "cf.push(t.challenge_field(dom::VSO));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 267,
+      "enclosing_function_lexical": "transcript_determinism_100_random_sequences",
+      "api": "challenge_u32",
+      "source": "cu.push(t.challenge_u32(dom::VSI, 7));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 281,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "challenge_field",
+      "source": "let a = t0.challenge_field(dom::VSO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 282,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "challenge_field",
+      "source": "let b = t1.challenge_field(dom::VSI);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 289,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "absorb_field",
+      "source": "ta.absorb_field(dom::TWIST, x);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 290,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "absorb_field",
+      "source": "ta.absorb_field(dom::TWIST, y);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 292,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "absorb_field",
+      "source": "tb.absorb_field(dom::TWIST, y);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 293,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "absorb_field",
+      "source": "tb.absorb_field(dom::TWIST, x);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 294,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "challenge_field",
+      "source": "assert_ne!(ta.challenge_field(dom::PCS), tb.challenge_field(dom::PCS));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 294,
+      "enclosing_function_lexical": "transcript_domain_separation",
+      "api": "challenge_field",
+      "source": "assert_ne!(ta.challenge_field(dom::PCS), tb.challenge_field(dom::PCS));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 303,
+      "enclosing_function_lexical": "transcript_1024_challenges_pairwise_distinct",
+      "api": "challenge_field",
+      "source": "t.challenge_field(dom::VSO)"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 305,
+      "enclosing_function_lexical": "transcript_1024_challenges_pairwise_distinct",
+      "api": "challenge_u32",
+      "source": "let v = t.challenge_u32(dom::VSI, u32::MAX / 3 + 7);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 322,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "let c0 = base.challenge_field(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 325,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "absorb_u32",
+      "source": "tu.absorb_u32(dom::PCS, 42);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 326,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "assert_ne!(tu.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 329,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "absorb_bytes",
+      "source": "tb.absorb_bytes(dom::PCS, b\"payload\");"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 330,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "assert_ne!(tb.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 333,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "absorb_field",
+      "source": "tf.absorb_field(dom::PCS, K::ZERO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 334,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "assert_ne!(tf.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 337,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "absorb_fields",
+      "source": "ts.absorb_fields(dom::PCS, &[]);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 338,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "assert_ne!(ts.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 342,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "absorb_bytes",
+      "source": "te.absorb_bytes(dom::PCS, b\"\");"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 343,
+      "enclosing_function_lexical": "transcript_all_absorb_kinds_participate",
+      "api": "challenge_field",
+      "source": "assert_ne!(te.challenge_field(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 354,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "absorb_u32",
+      "source": "t1.absorb_u32(dom::TWIST, 7);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 355,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 356,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let _ = t1.challenge_field(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 357,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "absorb_u32",
+      "source": "t1.absorb_u32(dom::SHOUT, 9);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 358,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let a = t1.challenge_field(dom::VSO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 361,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 362,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "absorb_u32",
+      "source": "t2.absorb_u32(dom::TWIST, 7);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 363,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "absorb_u32",
+      "source": "t2.absorb_u32(dom::SHOUT, 9);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 364,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let _ = t2.challenge_field(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 365,
+      "enclosing_function_lexical": "transcript_challenges_do_not_mutate_state",
+      "api": "challenge_field",
+      "source": "let b = t2.challenge_field(dom::VSO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 416,
+      "enclosing_function_lexical": "transcript_framing_golden_vectors",
+      "api": "absorb_u32",
+      "source": "t.absorb_u32(dom, 0xDEAD_BEEF);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 417,
+      "enclosing_function_lexical": "transcript_framing_golden_vectors",
+      "api": "absorb_field",
+      "source": "t.absorb_field(dom, k);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 418,
+      "enclosing_function_lexical": "transcript_framing_golden_vectors",
+      "api": "absorb_fields",
+      "source": "t.absorb_fields(dom, &ks);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 419,
+      "enclosing_function_lexical": "transcript_framing_golden_vectors",
+      "api": "challenge_field",
+      "source": "assert_eq!(t.challenge_field(dom::PCS), want);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 438,
+      "enclosing_function_lexical": "transcript_framing_golden_vectors",
+      "api": "challenge_u32",
+      "source": "assert_eq!(t.challenge_u32(dom::PCS, n), expected);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 445,
+      "enclosing_function_lexical": "transcript_challenge_u32_bounds",
+      "api": "challenge_u32",
+      "source": "let n = 1 + t.challenge_u32(dom::ROUTER, 1000); // 1..=1000"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 446,
+      "enclosing_function_lexical": "transcript_challenge_u32_bounds",
+      "api": "challenge_u32",
+      "source": "let v = t.challenge_u32(dom::ROUTER, n);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 449,
+      "enclosing_function_lexical": "transcript_challenge_u32_bounds",
+      "api": "challenge_u32",
+      "source": "assert_eq!(t.challenge_u32(dom::ROUTER, 1), 0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 470,
+      "enclosing_function_lexical": "field256_corresponds_to_field_challenge_same_digest",
+      "api": "challenge_field",
+      "source": "let c128 = t128.challenge_field(dom);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 471,
+      "enclosing_function_lexical": "field256_corresponds_to_field_challenge_same_digest",
+      "api": "challenge_field256",
+      "source": "let c256 = t256.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 492,
+      "enclosing_function_lexical": "field256_corresponds_to_field_challenge_same_digest",
+      "api": "challenge_field",
+      "source": "let c128b = t128.challenge_field(dom);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 493,
+      "enclosing_function_lexical": "field256_corresponds_to_field_challenge_same_digest",
+      "api": "challenge_field256",
+      "source": "let c256b = t256.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 511,
+      "enclosing_function_lexical": "field256_determinism_and_domain_separation",
+      "api": "absorb_field256",
+      "source": "t.absorb_field256(dom::SHOUT, *s);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 513,
+      "enclosing_function_lexical": "field256_determinism_and_domain_separation",
+      "api": "challenge_field256",
+      "source": "out.push(t.challenge_field256(dom::VSO));"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 524,
+      "enclosing_function_lexical": "field256_determinism_and_domain_separation",
+      "api": "challenge_field256",
+      "source": "t0.challenge_field256(dom::VSO),"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 525,
+      "enclosing_function_lexical": "field256_determinism_and_domain_separation",
+      "api": "challenge_field256",
+      "source": "t1.challenge_field256(dom::VSI)"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 534,
+      "enclosing_function_lexical": "field256_1024_challenges_pairwise_distinct",
+      "api": "challenge_field256",
+      "source": "let c = t.challenge_field256(dom::VSO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 546,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "let c0 = base.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 548,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field256",
+      "source": "t.absorb_field256(dom::PCS, F256::ZERO);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 549,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 551,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field256",
+      "source": "t.absorb_field256(dom::PCS, F256::ONE);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 552,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 558,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field256",
+      "source": "t.absorb_field256(dom::PCS, fy);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 559,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_ne!(t.challenge_field256(dom::PCS), c0);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 574,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field256",
+      "source": "t1.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 577,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field256",
+      "source": "t2.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 583,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_eq!(t1.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 584,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_eq!(t2.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 590,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field",
+      "source": "t3.absorb_field(dom::PCS, v.lo);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 591,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "absorb_field",
+      "source": "t3.absorb_field(dom::PCS, v.hi);"
+    },
+    {
+      "file": "crates/mhash/src/transcript.rs",
+      "line": 592,
+      "enclosing_function_lexical": "absorb_field256_participates_and_framing_golden_vector",
+      "api": "challenge_field256",
+      "source": "assert_ne!(t3.challenge_field256(dom::VSO), want_c);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 101,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 104,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::PROOF_INIT, mpcs::params::QUERIES as u32);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 105,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::PROOF_INIT, mpcs::params::LOG_INV_RATE);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 106,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::PROOF_INIT, mpcs::ringswitch::PACK_VARS as u32);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 133,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, &geometry);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 134,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, input);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 135,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, output);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 137,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::PROOF_INIT, requested_cycles);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 139,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, &ProofWriter::new(log_t, retired).finish());"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 140,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::PROOF_INIT, log_l2);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 141,
+      "enclosing_function_lexical": "bind_c3_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 1736,
+      "enclosing_function_lexical": "continuity_claims_match_committed_g_and_reject_broken_edges",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 1794,
+      "enclosing_function_lexical": "continuity_claims_match_committed_g_and_reject_broken_edges",
+      "api": "challenge_field256",
+      "source": "tp.challenge_field256(dom::PCS),"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 1795,
+      "enclosing_function_lexical": "continuity_claims_match_committed_g_and_reject_broken_edges",
+      "api": "challenge_field256",
+      "source": "tv.challenge_field256(dom::PCS)"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 1862,
+      "enclosing_function_lexical": "continuity_claims_match_committed_g_and_reject_broken_edges",
+      "api": "absorb_bytes",
+      "source": "bad_ts.absorb_bytes(dom::PCS, &bad_prepared.cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/c3.rs",
+      "line": 2073,
+      "enclosing_function_lexical": "early_prefix_binds_key_header_input_output_and_commitment",
+      "api": "challenge_field256",
+      "source": "Ok::<_, String>(ts.challenge_field256(dom::VSO))"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 493,
+      "enclosing_function_lexical": "prove_pcs",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, &prepared.cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 714,
+      "enclosing_function_lexical": "open_prepared_pcs",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 716,
+      "enclosing_function_lexical": "open_prepared_pcs",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, r);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 718,
+      "enclosing_function_lexical": "open_prepared_pcs",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 805,
+      "enclosing_function_lexical": "verify_pcs",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, &proof.cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 857,
+      "enclosing_function_lexical": "verify_pcs_after_commit",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 859,
+      "enclosing_function_lexical": "verify_pcs_after_commit",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, r);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 861,
+      "enclosing_function_lexical": "verify_pcs_after_commit",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1049,
+      "enclosing_function_lexical": "early_prefix",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, b\"fixed test statement\");"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1050,
+      "enclosing_function_lexical": "early_prefix",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1097,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts_p.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1100,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts_v.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1120,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "challenge_field256",
+      "source": "ts_p.challenge_field256(dom::PCS),"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1121,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "challenge_field256",
+      "source": "ts_v.challenge_field256(dom::PCS),"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1130,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "challenge_field256",
+      "source": "ts.challenge_field256(dom::MOSAIC);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1160,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, &cm_g);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1175,
+      "enclosing_function_lexical": "prepared_pcs_early_vs_roundtrip_and_rejections",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PROOF_INIT, b\"fixed test statement\");"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1235,
+      "enclosing_function_lexical": "prepared_pcs_wrapper_bytes_and_determinism",
+      "api": "absorb_bytes",
+      "source": "wrapped_ts.absorb_bytes(dom::PROOF_INIT, b\"fixed test statement\");"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1251,
+      "enclosing_function_lexical": "prepared_pcs_wrapper_bytes_and_determinism",
+      "api": "challenge_field256",
+      "source": "explicit_ts.challenge_field256(dom::PCS),"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1252,
+      "enclosing_function_lexical": "prepared_pcs_wrapper_bytes_and_determinism",
+      "api": "challenge_field256",
+      "source": "wrapped_ts.challenge_field256(dom::PCS)"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1255,
+      "enclosing_function_lexical": "prepared_pcs_wrapper_bytes_and_determinism",
+      "api": "absorb_bytes",
+      "source": "verify_ts.absorb_bytes(dom::PROOF_INIT, b\"fixed test statement\");"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1408,
+      "enclosing_function_lexical": "open_bit_table_claims",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1411,
+      "enclosing_function_lexical": "open_bit_table_claims",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, r);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1413,
+      "enclosing_function_lexical": "open_bit_table_claims",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, *v);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1457,
+      "enclosing_function_lexical": "verify_bit_table_claims",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::PCS, cm);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1460,
+      "enclosing_function_lexical": "verify_bit_table_claims",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, r);"
+    },
+    {
+      "file": "crates/mprove/src/pcs.rs",
+      "line": 1462,
+      "enclosing_function_lexical": "verify_bit_table_claims",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::MOSAIC, *v);"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 636,
+      "enclosing_function_lexical": "absorb_bytes",
+      "api": "absorb_bytes",
+      "source": "self.0.absorb_bytes(domv, bytes);"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 640,
+      "enclosing_function_lexical": "challenge_field",
+      "api": "challenge_field",
+      "source": "self.0.challenge_field(domv)"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 644,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "self.0.challenge_field256(domv)"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 913,
+      "enclosing_function_lexical": "absorb_bytes",
+      "api": "absorb_bytes",
+      "source": "self.ts.absorb_bytes(domv, bytes);"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 917,
+      "enclosing_function_lexical": "challenge_field",
+      "api": "challenge_field",
+      "source": "self.ts.challenge_field(domv)"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 921,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "let v = self.ts.challenge_field256(domv);"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 1240,
+      "enclosing_function_lexical": "fresh_point",
+      "api": "challenge_field",
+      "source": "(0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 3013,
+      "enclosing_function_lexical": "tape_stage_roundtrip_and_tamper",
+      "api": "challenge_field",
+      "source": "let fp1 = ts.challenge_field(0x9999_0001);"
+    },
+    {
+      "file": "crates/mprove/src/memstages.rs",
+      "line": 3022,
+      "enclosing_function_lexical": "tape_stage_roundtrip_and_tamper",
+      "api": "challenge_field",
+      "source": "let fp2 = tv.challenge_field(0x9999_0001);"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 84,
+      "enclosing_function_lexical": "absorb_flds",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(d, &b);"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 88,
+      "enclosing_function_lexical": "absorb_fld",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(d, v);"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 92,
+      "enclosing_function_lexical": "challenge_fld",
+      "api": "challenge_field256",
+      "source": "tr.challenge_field256(d)"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 108,
+      "enclosing_function_lexical": "absorb_claims_sorted",
+      "api": "absorb_u32",
+      "source": "tr.absorb_u32(d, c.id as u32);"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 1485,
+      "enclosing_function_lexical": "twist_stage_prove",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::TWIST, b\"Magnetar/Twist/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire256.rs",
+      "line": 1920,
+      "enclosing_function_lexical": "twist_stage_verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::TWIST, b\"Magnetar/Twist/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 160,
+      "enclosing_function_lexical": "state_stage_prove",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::TWIST, b\"Magnetar/StateFinal/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 226,
+      "enclosing_function_lexical": "state_stage_verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::TWIST, b\"Magnetar/StateFinal/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 482,
+      "enclosing_function_lexical": "shift_stage_prove",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::ROUTER, b\"Magnetar/RouterShift/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 940,
+      "enclosing_function_lexical": "shift_stage_prove",
+      "api": "absorb_u32",
+      "source": "tr.absorb_u32(dom::ROUTER, c.id as u32);"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 1015,
+      "enclosing_function_lexical": "shift_stage_verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::ROUTER, b\"Magnetar/RouterShift/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 1276,
+      "enclosing_function_lexical": "store_stage_prove",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::ROUTER, b\"Magnetar/RouterStore/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 1561,
+      "enclosing_function_lexical": "end",
+      "api": "absorb_u32",
+      "source": "tr.absorb_u32(dom::ROUTER, c.id as u32);"
+    },
+    {
+      "file": "crates/mprove/src/memwire_stages256.rs",
+      "line": 1640,
+      "enclosing_function_lexical": "store_stage_verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::ROUTER, b\"Magnetar/RouterStore/F256/v2\");"
+    },
+    {
+      "file": "crates/mprove/src/shout_stage.rs",
+      "line": 258,
+      "enclosing_function_lexical": "shout_point",
+      "api": "challenge_field256",
+      "source": "(0..n).map(|_| ts.challenge_field256(dom::SHOUT)).collect()"
+    },
+    {
+      "file": "crates/mprove/src/shout_stage.rs",
+      "line": 262,
+      "enclosing_function_lexical": "shout_nonzero",
+      "api": "challenge_field256",
+      "source": "let x = ts.challenge_field256(dom::SHOUT);"
+    },
+    {
+      "file": "crates/mprove/src/shout_stage.rs",
+      "line": 274,
+      "enclosing_function_lexical": "collision_points",
+      "api": "challenge_field256",
+      "source": "let x = ts.challenge_field256(dom::SHOUT);"
+    },
+    {
+      "file": "crates/mprove/src/protocol3.rs",
+      "line": 631,
+      "enclosing_function_lexical": "absorb_vs_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::VSO, a_rom);"
+    },
+    {
+      "file": "crates/mprove/src/protocol3.rs",
+      "line": 632,
+      "enclosing_function_lexical": "absorb_vs_statement",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::VSO, log_t);"
+    },
+    {
+      "file": "crates/mprove/src/protocol3.rs",
+      "line": 633,
+      "enclosing_function_lexical": "absorb_vs_statement",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::VSO, input32);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 71,
+      "enclosing_function_lexical": "points",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom::TWIST, b\"Magnetar/StateContinuity/v1\");"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 72,
+      "enclosing_function_lexical": "points",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::TWIST, log_t);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 73,
+      "enclosing_function_lexical": "points",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::TWIST, width);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 74,
+      "enclosing_function_lexical": "points",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::TWIST, F256::from_k(K(initial)));"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 75,
+      "enclosing_function_lexical": "points",
+      "api": "challenge_field256",
+      "source": "let column: Vec<_> = (0..column_vars).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 76,
+      "enclosing_function_lexical": "points",
+      "api": "challenge_field256",
+      "source": "let row: Vec<_> = (0..log_t).map(|_| ts.challenge_field256(dom::TWIST)).collect();"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 82,
+      "enclosing_function_lexical": "round_challenge",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::TWIST, index as u32);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 83,
+      "enclosing_function_lexical": "round_challenge",
+      "api": "absorb_u32",
+      "source": "ts.absorb_u32(dom::TWIST, 3);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 84,
+      "enclosing_function_lexical": "round_challenge",
+      "api": "absorb_field256",
+      "source": "for &v in coeff { ts.absorb_field256(dom::TWIST, v); }"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 85,
+      "enclosing_function_lexical": "round_challenge",
+      "api": "challenge_field256",
+      "source": "ts.challenge_field256(dom::TWIST)"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 127,
+      "enclosing_function_lexical": "prove",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::TWIST, input_value);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 145,
+      "enclosing_function_lexical": "prove",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::TWIST, output_value);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 157,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::TWIST, proof.input_value);"
+    },
+    {
+      "file": "crates/mprove/src/state_continuity.rs",
+      "line": 168,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_field256",
+      "source": "ts.absorb_field256(dom::TWIST, proof.output_value);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 235,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts.challenge_field256(dom::VS_TAU_BIN))"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 238,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts.challenge_field256(dom::VS_TAU_FLD))"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 295,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(dom::VS_RINST);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 301,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": "let rb = ts.challenge_field256(dom::VS_RROW_BIN);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 302,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": "let rf = ts.challenge_field256(dom::VS_RROW_FLD);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 319,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": "alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 416,
+      "enclosing_function_lexical": "virtual_spartan_prove",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(dom::VS_INNER);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 503,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts.challenge_field256(dom::VS_TAU_BIN))"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 506,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": ".map(|_| ts.challenge_field256(dom::VS_TAU_FLD))"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 520,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(dom::VS_RINST);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 525,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": "let rb = ts.challenge_field256(dom::VS_RROW_BIN);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 526,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": "let rf = ts.challenge_field256(dom::VS_RROW_FLD);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 548,
+      "enclosing_function_lexical": "virtual_spartan_verify",
+      "api": "challenge_field256",
+      "source": "alpha[t][mi] = ts.challenge_field256(dom::VS_ALPHA);"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 784,
+      "enclosing_function_lexical": "absorb_bytes",
+      "api": "absorb_bytes",
+      "source": "self.inner.absorb_bytes(dom, bytes)"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 788,
+      "enclosing_function_lexical": "challenge_field",
+      "api": "challenge_field",
+      "source": "self.inner.challenge_field(dom)"
+    },
+    {
+      "file": "crates/mspartan/src/virtual.rs",
+      "line": 792,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "let k = self.inner.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 81,
+      "enclosing_function_lexical": "absorb_frame",
+      "api": "absorb_bytes",
+      "source": "ts.absorb_bytes(dom, &frame);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 498,
+      "enclosing_function_lexical": "round_with",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 584,
+      "enclosing_function_lexical": "prove",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 1024,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field",
+      "source": "let lo = self.challenge_field(_dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 1025,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field",
+      "source": "let hi = self.challenge_field(_dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 1215,
+      "enclosing_function_lexical": "round_trip_native_f256_products",
+      "api": "challenge_field256",
+      "source": "b.bind(ts.challenge_field256(DOM));"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 1450,
+      "enclosing_function_lexical": "multithreaded_prove_bit_identical",
+      "api": "challenge_field256",
+      "source": "let r = ts.challenge_field256(DOM);"
+    },
+    {
+      "file": "crates/msumcheck/src/lib.rs",
+      "line": 1579,
+      "enclosing_function_lexical": "verify_sum_fold_matches_round_with",
+      "api": "challenge_field256",
+      "source": "let r = ts_b.challenge_field256(DOM);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 1661,
+      "enclosing_function_lexical": "pool_add",
+      "api": "challenge_field256",
+      "source": "let c = ts.challenge_field256(dom);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 1792,
+      "enclosing_function_lexical": "prove_compact_ref",
+      "api": "challenge_field256",
+      "source": "b.bind(ts.challenge_field256(dom));"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 2114,
+      "enclosing_function_lexical": "compact_matches_materialized",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 2222,
+      "enclosing_function_lexical": "sparse_matches_materialized",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 2789,
+      "enclosing_function_lexical": "hinted_driver_matches_dense_eqm_shape",
+      "api": "challenge_field256",
+      "source": "let c = ts0.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3031,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3099,
+      "enclosing_function_lexical": "sparse_byte_matches_materialized",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3184,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3307,
+      "enclosing_function_lexical": "challenge_field256",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3386,
+      "enclosing_function_lexical": "scattered_tape_regression",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/msumcheck/src/compact.rs",
+      "line": 3460,
+      "enclosing_function_lexical": "s3_shapes_match_materialized",
+      "api": "challenge_field256",
+      "source": "let c = ts1.challenge_field256(7);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 77,
+      "enclosing_function_lexical": "sample_queries",
+      "api": "challenge_u32",
+      "source": "tr.challenge_u32(dom::PCS, n32) as usize"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 79,
+      "enclosing_function_lexical": "sample_queries",
+      "api": "challenge_u64",
+      "source": "tr.challenge_u64(dom::PCS, n as u64) as usize"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 341,
+      "enclosing_function_lexical": "open",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &m.root());"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 353,
+      "enclosing_function_lexical": "open",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 364,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 365,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 397,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 416,
+      "enclosing_function_lexical": "open",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &m.root());"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 430,
+      "enclosing_function_lexical": "open",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 436,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 437,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 470,
+      "enclosing_function_lexical": "open",
+      "api": "challenge_field256",
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 535,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &proof.roots[0]);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 551,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rb);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 557,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let alpha0 = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 558,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let lambda = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 598,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 604,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &proof.roots[i]);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 626,
+      "enclosing_function_lexical": "verify",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rb);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 632,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let alpha = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 633,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let beta = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 663,
+      "enclosing_function_lexical": "verify",
+      "api": "challenge_field256",
+      "source": "let c = tr.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1353,
+      "enclosing_function_lexical": "wide_queries_are_distinct_sorted_full_width_and_replayable",
+      "api": "challenge_field256",
+      "source": "assert_eq!(prover.challenge_field256(dom::PCS), verifier.challenge_field256(dom::PCS));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1353,
+      "enclosing_function_lexical": "wide_queries_are_distinct_sorted_full_width_and_replayable",
+      "api": "challenge_field256",
+      "source": "assert_eq!(prover.challenge_field256(dom::PCS), verifier.challenge_field256(dom::PCS));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1365,
+      "enclosing_function_lexical": "existing_small_query_stream_and_following_challenges_are_unchanged",
+      "api": "challenge_u32",
+      "source": "while want.len() < s { want.insert(old.challenge_u32(dom::PCS, n as u32) as usize); }"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1367,
+      "enclosing_function_lexical": "existing_small_query_stream_and_following_challenges_are_unchanged",
+      "api": "challenge_field256",
+      "source": "assert_eq!(old.challenge_field256(dom::PCS), current.challenge_field256(dom::PCS));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1367,
+      "enclosing_function_lexical": "existing_small_query_stream_and_following_challenges_are_unchanged",
+      "api": "challenge_field256",
+      "source": "assert_eq!(old.challenge_field256(dom::PCS), current.challenge_field256(dom::PCS));"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1556,
+      "enclosing_function_lexical": "stmt_transcript",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1561,
+      "enclosing_function_lexical": "stmt_transcript",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rb);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 1562,
+      "enclosing_function_lexical": "stmt_transcript",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2333,
+      "enclosing_function_lexical": "stmt",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2338,
+      "enclosing_function_lexical": "stmt",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &rb);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2339,
+      "enclosing_function_lexical": "stmt",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2449,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2451,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(dom::PCS, x);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2453,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2456,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_bytes",
+      "source": "vtr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2458,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_field256",
+      "source": "vtr.absorb_field256(dom::PCS, x);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2460,
+      "enclosing_function_lexical": "w3_params_schedule_roundtrip",
+      "api": "absorb_field256",
+      "source": "vtr.absorb_field256(dom::PCS, v);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2517,
+      "enclosing_function_lexical": "measured_proof_bytes_match_model",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &[0u8; 32]);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2561,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2564,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_u32",
+      "source": "tr.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2566,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_field256",
+      "source": "tr.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2571,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_bytes",
+      "source": "vt.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2573,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_u32",
+      "source": "vt.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2575,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_field256",
+      "source": "vt.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2596,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_bytes",
+      "source": "tr2.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2598,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_u32",
+      "source": "tr2.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2600,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_field256",
+      "source": "tr2.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2604,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_bytes",
+      "source": "vt2.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2606,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_u32",
+      "source": "vt2.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2608,
+      "enclosing_function_lexical": "mosaic_batch_then_single_ligerito_open",
+      "api": "absorb_field256",
+      "source": "vt2.absorb_field256(dom::MOSAIC, *v_i);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2664,
+      "enclosing_function_lexical": "make_proof",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2718,
+      "enclosing_function_lexical": "truncated_and_extended_serializations_rejected",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2763,
+      "enclosing_function_lexical": "roundtrip_r3_deep_schedule",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2766,
+      "enclosing_function_lexical": "roundtrip_r3_deep_schedule",
+      "api": "absorb_bytes",
+      "source": "vtr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2773,
+      "enclosing_function_lexical": "roundtrip_r3_deep_schedule",
+      "api": "absorb_bytes",
+      "source": "vtr2.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2789,
+      "enclosing_function_lexical": "roundtrip_r3_deep_schedule",
+      "api": "absorb_bytes",
+      "source": "vtr3.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2852,
+      "enclosing_function_lexical": "flip_any_byte_rejected_multilevel",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/evalarg.rs",
+      "line": 2860,
+      "enclosing_function_lexical": "flip_any_byte_rejected_multilevel",
+      "api": "absorb_bytes",
+      "source": "vtr.absorb_bytes(dom::PCS, &cm);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 90,
+      "enclosing_function_lexical": "absorb_f256s",
+      "api": "absorb_bytes",
+      "source": "tr.absorb_bytes(dom_tag, &buf);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 364,
+      "enclosing_function_lexical": "sumcheck2_prove",
+      "api": "challenge_field256",
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 463,
+      "enclosing_function_lexical": "sumcheck2_prove_bits_a",
+      "api": "challenge_field256",
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 477,
+      "enclosing_function_lexical": "sumcheck2_prove_bits_a",
+      "api": "challenge_field256",
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 894,
+      "enclosing_function_lexical": "sumcheck2_ringswitch",
+      "api": "challenge_field256",
+      "source": "let ch = t.challenge_field256(dom_tag);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 1242,
+      "enclosing_function_lexical": "prove_ringswitch_packed",
+      "api": "challenge_field256",
+      "source": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 1254,
+      "enclosing_function_lexical": "prove_ringswitch_packed",
+      "api": "absorb_field256",
+      "source": "transcript.absorb_field256(dom::PCS, final_value);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 1335,
+      "enclosing_function_lexical": "check_ringswitch",
+      "api": "challenge_field256",
+      "source": "alpha[u] = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 1370,
+      "enclosing_function_lexical": "check_ringswitch",
+      "api": "challenge_field256",
+      "source": "let ri = transcript.challenge_field256(dom::PCS);"
+    },
+    {
+      "file": "crates/mpcs/src/ringswitch.rs",
+      "line": 1375,
+      "enclosing_function_lexical": "check_ringswitch",
+      "api": "absorb_field256",
+      "source": "transcript.absorb_field256(dom::PCS, proof.final_value);"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1267,
+      "enclosing_function_lexical": "blockwise_batch",
+      "api": "challenge_field256",
+      "source": "let r = t.challenge_field256(dom_tag);"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1470,
+      "enclosing_function_lexical": "prove_batch_with_cap_packed",
+      "api": "challenge_field256",
+      "source": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1543,
+      "enclosing_function_lexical": "verify_batch",
+      "api": "challenge_field256",
+      "source": ".map(|_| transcript.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1584,
+      "enclosing_function_lexical": "verify_batch",
+      "api": "challenge_field256",
+      "source": "let rho = transcript.challenge_field256(dom::MOSAIC);"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1651,
+      "enclosing_function_lexical": "absorb_statement",
+      "api": "absorb_u32",
+      "source": "t.absorb_u32(dom::MOSAIC, *i as u32);"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1653,
+      "enclosing_function_lexical": "absorb_statement",
+      "api": "absorb_field256",
+      "source": "t.absorb_field256(dom::MOSAIC, *v);"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1724,
+      "enclosing_function_lexical": "blockwise_matches_materialized",
+      "api": "challenge_field256",
+      "source": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    },
+    {
+      "file": "crates/mpcs/src/mosaic.rs",
+      "line": 1818,
+      "enclosing_function_lexical": "blockwise_capped_tabs_match_eager",
+      "api": "challenge_field256",
+      "source": ".map(|_| tr.challenge_field256(dom::MOSAIC))"
+    }
+  ],
+  "shared_primitives": {
+    "hash": "SHA256 ideal-oracle model; actual standard hash code retained",
+    "field": "F256 arithmetic over F128 tower; tape weights currently F128",
+    "transcript": "absorbed-message hash chain; challenges do not mutate state; wrapping u32 counter",
+    "row_queries": "U32/U64 rejection, distinct sorted rows, duplicate retries; no finite retry bound in source"
+  }
+}

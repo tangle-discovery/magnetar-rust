@@ -1,0 +1,144 @@
+{
+  "schema": "magnetar.composition-interface-b.v1",
+  "production_snapshot": "f1b9fcf crypto sources unchanged at3e4a71c",
+  "primitives": {
+    "hash": "mhash::sha2::sha256",
+    "transcript": "mhash::Transcript",
+    "challenge_field": "mfield::tower256::F256; tape residual weights retain mfield::K",
+    "pcs": "mprove::pcs + mpcs::{mosaic,ringswitch,evalarg,commit,rs,tower}"
+  },
+  "nodes": [
+    {
+      "id": "VS",
+      "source": "crates/mprove/src/protocol3.rs",
+      "verifier": "verify_vs",
+      "output": "witness and virtual segment evaluations",
+      "dependency_owner": "virtual-consumers/jointPCS team",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify",
+      "underlying_source": "crates/mspartan/src/virtual.rs"
+    },
+    {
+      "id": "registers",
+      "source": "crates/mprove/src/memwire256.rs",
+      "verifier": "twist_stage_verify",
+      "output": "register auxiliary and segment evaluations",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "RAM",
+      "source": "crates/mprove/src/memwire256.rs",
+      "verifier": "twist_stage_verify",
+      "output": "RAM auxiliary and segment evaluations; fresh store claims",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "tape",
+      "source": "crates/mprove/src/memstages.rs",
+      "verifier": "verify_tape",
+      "output": "tape and scan auxiliary evaluations",
+      "dependency_owner": "tapeF256/Shout team",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "scan",
+      "source": "crates/mprove/src/memwire256.rs",
+      "verifier": "twist_stage_verify",
+      "output": "OFF and OFFS link evaluations",
+      "dependency_owner": "tapeF256/Shout team",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "state",
+      "source": "crates/mprove/src/memwire_stages256.rs",
+      "verifier": "state_stage_verify",
+      "output": "state increment evaluations",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "continuity",
+      "source": "crates/mprove/src/state_continuity.rs",
+      "verifier": "verify",
+      "output": "committed input/output state evaluations",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "router_shift",
+      "source": "crates/mprove/src/memwire_stages256.rs",
+      "verifier": "shift_stage_verify",
+      "output": "ShiftOut, Rs1v, lane claims",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "router_store",
+      "source": "crates/mprove/src/memwire_stages256.rs",
+      "verifier": "store_stage_verify",
+      "output": "store claims linked to RAM fresh points",
+      "dependency_owner": "current F256 relation",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    },
+    {
+      "id": "Shout",
+      "source": "crates/mprove/src/shout_stage.rs",
+      "verifier": "verify_shout (via memstages::verify_shout)",
+      "output": "fetch,PC,OHF,ROM claims",
+      "dependency_owner": "tapeF256/Shout team",
+      "knowledge_error": "UNKNOWN",
+      "consumer": "canonicalize -> mosaic::verify_batch -> check_ringswitch -> evalarg::verify"
+    }
+  ],
+  "openings": [
+    {
+      "id": "G",
+      "entry": "verify_pcs_after_commit",
+      "source": "crates/mprove/src/pcs.rs",
+      "basis": "Tensor",
+      "point_origin": "check_ringswitch -> pair_fold_claim",
+      "root_bound": "bind_c3_statement before reductions"
+    },
+    {
+      "id": "ROM",
+      "entry": "verify_bit_table_claims",
+      "source": "crates/mprove/src/pcs.rs",
+      "basis": "Lagrange",
+      "point_origin": "check_ringswitch -> pair_fold_claim",
+      "root_bound": "preprocessing VK bound before reductions"
+    },
+    {
+      "id": "RAM0",
+      "entry": "verify_bit_table_claims",
+      "source": "crates/mprove/src/pcs.rs",
+      "basis": "Lagrange",
+      "point_origin": "check_ringswitch -> pair_fold_claim",
+      "root_bound": "preprocessing VK bound before reductions"
+    }
+  ],
+  "algebra": {
+    "interactive": "epsilonStat=epsilonVS+epsilonRegs+epsilonRAM+epsilonTape+epsilonScan+epsilonState+epsilonContinuity+epsilonShift+epsilonStore+epsilonShout; epsilonPCS includes all mosaic/ring-switch and G/ROM/RAM0 evaluation arguments; epsilonI<=epsilonStat+epsilonPCS",
+    "oracle_PCS_candidate": "sum_i (N_i-floor((N_i-k_i)/2)-1)_(S_i)/(N_i)_(S_i) + [sum_i N_i*theta_i+2*mu0+sum_i S_i]/2^256, theta0=nu0-1 and theta_i=nu_i for i>=1",
+    "noninteractive": "apply a source-compatible knowledge compiler to a proved RBR predicate and extractable row commitments with finite adversary+verifier+extractor overhead; UNKNOWN",
+    "field_hygiene": "F128 tape weights have denominator2^128 even when downstream claims embed into F256; no double field entropy"
+  },
+  "whole_bound": "UNKNOWN",
+  "pending_interfaces": [
+    "uncommitted virtual consumer witness reconstruction",
+    "joint evaluation argument redesign",
+    "tape field lift and Shout composition",
+    "source BCS/chain/vector-query mapping",
+    "complete reduction/PCS round-by-round knowledge predicate",
+    "concrete finite extraction constants and explicit adversary regime"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "magnetar.counter-proposal-b.v1",
+  "production_source_restored": true,
+  "source_sha256": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+  "proposed_source_sha256": "dce7052d8aa480202eceb99025cfcc33924177ac8df6a1aedf85818d556dd881",
+  "patch_sha256": "c1228635d4b64877312acdd7bbb4cf8fbe236886aa81a85afda4921b6891d81d",
+  "max_successful_challenge_hashes": "4294967295",
+  "changes_hash_chain": false,
+  "proof_bytes_delta": 0,
+  "regime": "finite distinct verifier challenge inputs only; not adversary query cap or extraction theorem",
+  "checks": [
+    {
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mhash",
+        "--lib",
+        "transcript",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "passed": 16,
+      "log_sha256": "21d960b48ddbb13718453e5f134b9cf3b6fd3aeeefa76ea78533da6a2d9d9963"
+    },
+    {
+      "case": "inherited wrapping source plus same controls",
+      "exit": 101,
+      "expected_failed": 2,
+      "log_sha256": "e6b983dbe6f259c1a915610f998806965fe6e923fd9ec0b3ed4409251e97fd48"
+    }
+  ]
+}

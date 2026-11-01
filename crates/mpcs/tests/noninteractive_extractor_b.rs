@@ -111,3 +111,37 @@ fn independent_lagrange_reencoding_checks_recovered_tensor_message() {
         for i in 0..32 { assert_eq!(check[i],r[i][c]); }
     }
 }
+
+#[test]
+fn fixed_pair_selector_is_an_invertible_row_map() {
+    // The actual ring-switch point starts with a CONSTANT selector. Pairing
+    // F128 columns first leaves nu0-1 genuinely random F256 coordinates.
+    let (point,a)=mpcs::ringswitch::pair_fold_claim(&[],F256::ONE);
+    let c=point[0];
+    let tau=F256{lo:K::ZERO,hi:K::ONE};
+    assert_eq!(a,F256::ONE+c);
+    assert_eq!(a*tau,c);
+    for basis in [PcsBasis::Lagrange,PcsBasis::Tensor] {
+        let t=table(16);
+        let r=rows(&t,2,2,3,basis);
+        for row in &r {
+            for pair in row.chunks_exact(2) {
+                let packed=F256{lo:pair[0],hi:pair[1]};
+                let selected=(F256::ONE+c)*F256::from_k(pair[0])+c*F256::from_k(pair[1]);
+                assert_eq!(selected,a*packed);
+                assert_eq!(selected*a.inv(),packed);
+            }
+        }
+    }
+}
+
+#[test]
+fn native_parameter_geometries_b() {
+    // The Python ledger reads these actual native outputs as data; it never
+    // supplies expected schedules or its own verdict to this test binary.
+    for n in 6..=36 {
+        let p=mpcs::params::params_for_log_len(n);
+        let dims=p.dims.iter().map(|(m,v)|format!("[{m},{v}]")).collect::<Vec<_>>().join(",");
+        println!("NATIVE_PARAMS_B {{\"n\":{n},\"queries\":{},\"rate_log\":{},\"dims\":[{}]}}",p.queries,p.log_inv_rate,dims);
+    }
+}

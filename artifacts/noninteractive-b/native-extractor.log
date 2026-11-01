@@ -1,4 +1,3 @@
-   Compiling typenum v1.20.1
 warning: function `clmul64_instr` is never used
   --> crates/mfield/src/intrinsics.rs:60:11
    |
@@ -13,10 +12,8 @@ warning: function `addmul_slice_vpcl` is never used
 261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     |                      ^^^^^^^^^^^^^^^^^
 
-   Compiling mfield v0.1.0 (/home/agent/workspace/repo/crates/mfield)
-   Compiling cpufeatures v0.3.0
-   Compiling cfg-if v1.0.5
 warning: `mfield` (lib) generated 2 warnings
+warning: `mfield` (lib) generated 2 warnings (2 duplicates)
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -318,28 +315,52 @@ warning: variable `r_G` should have a snake case name
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
 warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 9 suggestions)
-   Compiling mpoly v0.1.0 (/home/agent/workspace/repo/crates/mpoly)
-warning: `mfield` (lib) generated 2 warnings (2 duplicates)
-   Compiling hybrid-array v0.4.15
-   Compiling block-buffer v0.12.0
-   Compiling crypto-common v0.2.1
-   Compiling digest v0.11.3
-   Compiling sha2 v0.11.1
-   Compiling mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)
-   Compiling mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
 warning: `mhash` (lib) generated 2 warnings (2 duplicates)
 warning: `mpcs` (lib) generated 37 warnings (37 duplicates)
-    Finished `release` profile [optimized] target(s) in 7.30s
+    Finished `release` profile [optimized] target(s) in 0.01s
      Running tests/noninteractive_extractor_b.rs (target/release/deps/noninteractive_extractor_b-839fafa0e4de1faf)
 
-running 6 tests
+running 8 tests
+NATIVE_PARAMS_B {"n":6,"queries":149,"rate_log":3,"dims":[[0,6]]}
+NATIVE_PARAMS_B {"n":7,"queries":149,"rate_log":3,"dims":[[1,6]]}
+NATIVE_PARAMS_B {"n":8,"queries":149,"rate_log":3,"dims":[[2,6]]}
+NATIVE_PARAMS_B {"n":9,"queries":149,"rate_log":3,"dims":[[3,6]]}
+NATIVE_PARAMS_B {"n":10,"queries":149,"rate_log":3,"dims":[[4,6]]}
+NATIVE_PARAMS_B {"n":11,"queries":149,"rate_log":3,"dims":[[5,6]]}
+NATIVE_PARAMS_B {"n":12,"queries":149,"rate_log":3,"dims":[[6,6]]}
+NATIVE_PARAMS_B {"n":13,"queries":149,"rate_log":3,"dims":[[7,6]]}
+NATIVE_PARAMS_B {"n":14,"queries":149,"rate_log":3,"dims":[[8,6]]}
+NATIVE_PARAMS_B {"n":15,"queries":149,"rate_log":3,"dims":[[9,6]]}
+NATIVE_PARAMS_B {"n":16,"queries":149,"rate_log":3,"dims":[[10,6]]}
+NATIVE_PARAMS_B {"n":17,"queries":149,"rate_log":3,"dims":[[11,6]]}
+NATIVE_PARAMS_B {"n":18,"queries":149,"rate_log":3,"dims":[[12,6]]}
+NATIVE_PARAMS_B {"n":19,"queries":149,"rate_log":3,"dims":[[13,6],[10,3]]}
+NATIVE_PARAMS_B {"n":20,"queries":149,"rate_log":3,"dims":[[14,6],[11,3]]}
+NATIVE_PARAMS_B {"n":21,"queries":149,"rate_log":3,"dims":[[15,6],[12,3]]}
+NATIVE_PARAMS_B {"n":22,"queries":149,"rate_log":3,"dims":[[16,6],[13,3]]}
+NATIVE_PARAMS_B {"n":23,"queries":149,"rate_log":3,"dims":[[17,6],[14,3]]}
+NATIVE_PARAMS_B {"n":24,"queries":149,"rate_log":3,"dims":[[18,6],[15,3]]}
+NATIVE_PARAMS_B {"n":25,"queries":149,"rate_log":3,"dims":[[19,6],[15,4]]}
+NATIVE_PARAMS_B {"n":26,"queries":149,"rate_log":3,"dims":[[20,6],[15,5]]}
+NATIVE_PARAMS_B {"n":27,"queries":149,"rate_log":3,"dims":[[21,6],[18,3],[15,3]]}
+NATIVE_PARAMS_B {"n":28,"queries":149,"rate_log":3,"dims":[[22,6],[18,4],[15,3]]}
+NATIVE_PARAMS_B {"n":29,"queries":149,"rate_log":3,"dims":[[23,6],[19,4],[15,4]]}
+NATIVE_PARAMS_B {"n":30,"queries":149,"rate_log":3,"dims":[[24,6],[19,5],[15,4]]}
+NATIVE_PARAMS_B {"n":31,"queries":149,"rate_log":3,"dims":[[25,6],[20,5],[15,5]]}
+NATIVE_PARAMS_B {"n":32,"queries":149,"rate_log":3,"dims":[[25,7],[20,5],[15,5]]}
+NATIVE_PARAMS_B {"n":33,"queries":149,"rate_log":3,"dims":[[25,8],[20,5],[15,5]]}
+NATIVE_PARAMS_B {"n":34,"queries":149,"rate_log":3,"dims":[[28,6],[23,5],[19,4],[15,4]]}
+NATIVE_PARAMS_B {"n":35,"queries":149,"rate_log":3,"dims":[[29,6],[24,5],[19,5],[15,4]]}
+NATIVE_PARAMS_B {"n":36,"queries":149,"rate_log":3,"dims":[[30,6],[25,5],[20,5],[15,5]]}
+test native_parameter_geometries_b ... ok
 test independent_lagrange_reencoding_checks_recovered_tensor_message ... ok
 test refuses_columnwise_proximity_without_joint_row_proximity ... ok
 test refuses_outside_radius_and_malformed_oracles ... ok
+test fixed_pair_selector_is_an_invertible_row_map ... ok
 test recovers_native_component_split_with_shared_row_errors ... ok
 test component_split_commutes_with_extension_field_linear_combination ... ok
 EXTRACTION_RECOVERY_CASES=24
 test recovers_native_bases_at_unique_radius ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 

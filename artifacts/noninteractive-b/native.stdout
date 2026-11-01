@@ -1,0 +1,9 @@
+NATIVE_B_STEP_PASS release-build
+NATIVE_B_STEP_PASS extractor
+NATIVE_B_STEP_PASS transcript
+NATIVE_B_STEP_PASS pcs-honest
+NATIVE_B_STEP_PASS pcs-wrong-point-value
+NATIVE_B_STEP_PASS pcs-cross-statement
+NATIVE_B_STEP_PASS pcs-every-byte-multilevel
+NATIVE_B_STEP_PASS source-vs-pcs-binding
+NATIVE_B_PASS; genuine_controls=26; complete bound=UNKNOWN

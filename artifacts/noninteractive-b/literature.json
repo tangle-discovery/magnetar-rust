@@ -1,0 +1,86 @@
+{
+  "inherited": "artifacts/noninteractive-a/literature.json",
+  "retrieved_date": "2026-11-01",
+  "sources": [
+    {
+      "id": "magnetar",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf",
+      "version": "October5,2026 internal; retrieved digest matches inherited",
+      "bytes": 553724,
+      "sha256": "5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b",
+      "pdf_pages": [
+        14,
+        15,
+        34,
+        35
+      ],
+      "status": "raw bytes retrieved and read"
+    },
+    {
+      "id": "dfm",
+      "url": "https://arxiv.org/pdf/2003.05207",
+      "version": "arXiv2003.05207v3",
+      "bytes": 405689,
+      "sha256": "73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa",
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "status": "raw bytes retrieved and read"
+    },
+    {
+      "id": "ligerito-author",
+      "url": "https://angeris.github.io/papers/ligerito.pdf",
+      "version": "May2025 author copy",
+      "bytes": 217470,
+      "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
+      "pdf_pages": [
+        5,
+        14
+      ],
+      "status": "raw bytes retrieved and read"
+    },
+    {
+      "id": "aer24-author",
+      "url": "https://angeris.github.io/papers/log-randomness.pdf",
+      "version": "September2024 author copy",
+      "bytes": 307103,
+      "sha256": "3595d382495a483caa55ce701e5ab94f3024736ae293735f20f61c2167f1c93f",
+      "pdf_pages": [
+        7
+      ],
+      "status": "raw bytes retrieved and read"
+    },
+    {
+      "id": "cdhz-author-slides",
+      "url": "https://zihanhu.cn/assets/pdf/pq-bcs.pdf",
+      "version": "Eurocrypt2026 author slides; not latest full paper",
+      "bytes": 13802289,
+      "sha256": "1be128e0e36877a25bab90093b73b5c72b6ca14d1c10d748f1e97cf354aca120",
+      "pdf_pages": [
+        95
+      ],
+      "status": "raw bytes retrieved and read"
+    },
+    {
+      "id": "dg24-published",
+      "url": "https://cic.iacr.org/p/1/4/8/pdf",
+      "version": "published13page version; received2024-09-10 accepted2024-12-03",
+      "pdf_pages": [
+        6,
+        7,
+        10,
+        11
+      ],
+      "status": "complete primary PDF text readable in web tool; direct raw download403",
+      "sha256": "UNKNOWN"
+    },
+    {
+      "id": "cdhz-latest-full",
+      "url": "https://eprint.iacr.org/2025/2166.pdf",
+      "version": "metadata latest2026-03-02",
+      "status": "HTTP403; no finite theorem constants imported",
+      "sha256": "UNKNOWN"
+    }
+  ]
+}

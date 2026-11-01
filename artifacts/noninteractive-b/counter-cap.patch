@@ -1,0 +1,12 @@
+--- a/crates/mhash/src/transcript.rs
++++ b/crates/mhash/src/transcript.rs
+@@ -113,7 +113,8 @@
+         self.scratch.extend_from_slice(&dom.to_be_bytes());
+         self.scratch.extend_from_slice(&self.state);
+         self.scratch.extend_from_slice(&self.counter.to_be_bytes());
+-        self.counter = self.counter.wrapping_add(1);
++        self.counter = self.counter.checked_add(1)
++            .expect("transcript challenge counter exhausted");
+         sha256(&self.scratch)
+     }
+ 
