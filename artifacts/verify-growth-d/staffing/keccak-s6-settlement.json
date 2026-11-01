@@ -1,0 +1,176 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s6",
+  "status": "done",
+  "assignmentId": "ordinal:3",
+  "identity": {
+    "profileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+    "taskDigest": "sha256:4dacef63a68d4c5fe145858c259d9fba916d2c5eed0c20ded0109df4033fba19"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+    "effectiveProfileDigest": "sha256:cd1b50bde1f9994a360749abb94283effe3d2eb940437a0dfb4735b8640d5fdb",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-90375cd91dd9"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s6:attempt:3ab3acc4-f9ca-4920-9ec6-32f9f41d9321",
+      "materializationReceiptDigest": "sha256:b1643a1520c17c7aa828b0b0c68c9a9315753febe28ac3e73080983cb637f293",
+      "bindingDigest": "sha256:7999993c317d1992fc0c5610c6453aa1dda9745ebf4b82e781a7ec4b2580bb6e",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793537364281,
+  "outRef": "sha256:b43536e0e8f511b872110eef77c9b8b63023f5280fa7ac7102294d5184a35af3",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "CHECKED_PARTIAL_NOT_COMPLETE",
+    "summary": "Keccak retired=4759; strict4096fit=FAIL; independentoutput=PASS on18 current-session QEMU seeds. Universal feasibility=UNKNOWN; no universal lower bound or check dispute.",
+    "checked_commit": "214bce7e16f85ae1a292905e355005f6fe8d6f35",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-90375cd91dd9",
+    "production_source_preserved": "8914de6586a06378e81ec6a91c0cf7daefda96ab",
+    "source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+    "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+    "matched_proof_bytes": {
+      "incumbent": 935480,
+      "shear": 935480
+    },
+    "rows": {
+      "requested": 8192,
+      "true_retired": 4759,
+      "halted": 3433
+    },
+    "native_controls": {
+      "column_parity": 5173,
+      "same_column_shear": 4759,
+      "wrong_inverse": "REJECT"
+    },
+    "post30min_work": "Weighted rotated search65cells; calibrated exact29-XOR solver UNKNOWN timeout180s; one-column5-XOR UNSAT, two-column11-XOR UNKNOWN timeout30s; parity all-seed symbolic PASS; cold fenced materialization440files PASS. These are restricted diagnostics, not global minima.",
+    "status_page": "pages/magnetar-rust-sandbox/work/verify-growth/keccak-d-s6-post30.md",
+    "full_status_page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/keccak/basis-s6/status-s6.md",
+    "evidence_manifest": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/keccak/basis-s6/evidence-manifest-xz.json.md",
+    "archive_sha256": "34a149d196707f735be5bf8b66088e1b4a0347dd3cb7c2ad879d65d5dbd3f243",
+    "next_viable_source_route": "Use the explicit137-operation circuit as the calibrated seed for joint nonlinear-coordinate / rotated-linear graph search with live-register/spill cost scored inside search. Existing greedy identity143 leaves6-op calibration gap; do not repeat RC/chi-only/orientation searches.",
+    "publication": "All code/evidence submitted. Archive00/01 acknowledged. Other writes running receipts#4,#6,#7,#8,#9,#11,#12,#13,#14. Canonical keccak-d safe update awaits digest from reads#5/#10. report_blocked returned blocked=false and running recovery, not a failure. Do not duplicate pending writes.",
+    "outcome": "No new source improvement over4759. Task remains unfinished; partial submission is not completion. Resume from this checked ref and queued page receipts."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s6",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793533326360,
+    "lastActivityAt": 1793536679848,
+    "idleMs": 929712,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793536512403,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793536512403,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793536534571,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793536534572,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793536534572,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793536534572,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793536534573,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793536534573,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793536580404,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793536611731,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793536612982,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793536635007,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}
