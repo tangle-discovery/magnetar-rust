@@ -50,15 +50,15 @@
       "benches/ecout-field-ledger.rs": "7dac94b5e772a3dd579862221aca053dedeb550b4bc5155defc6be88379728c9",
       "benches/ecout-field-ledger.py": "ccdd3e4e946de96473d055699efa4e00347528e7807eb5610ebf5e795470eb90"
     },
-    "native_binary_sha256": "e387e9d6c9c95a7d12c9d91f11eeb645d52823818f4715238755c3ebfd42b6e1",
+    "native_binary_sha256": "2c149f9adc62f809be0bd338d0644550b8b80c1676c7c8bb58e428791c3a6321",
     "native_elf_machine": 62,
     "rlibs": {
-      "marith": "fd226237cb1033e908b063d4d76ee649b7715b0ec89a8fedbdcef5b17dd6ec21",
-      "mvm": "7d08b842b189b3a1fcee533b9c48a80e9250563cf1a546d275c1188be8dbe272",
-      "mprove": "97a8adfd0b2034aec907c6cc1a295a5742fac603e55615eff5798c3523adecc3",
-      "mfield": "dfe7745f203b4261286a70a1136daf62eab618e7a63e38ff60e1ad5c94609ede",
-      "mhash": "102d367925d4587e4336c607723cc358b76590f83b43efbe7dd1e570f5bd121d",
-      "mpcs": "02f8f1802b9981848110e25305884383f2c702ce9df24ea30353e8219e7fd7ea"
+      "marith": "e377576a62194d0a19e202a537b8f22ab10ab1d19b642e5cd3c3c1e1b0b169f5",
+      "mvm": "2c56099fa879a7980e9a9e6be3a69c11186a2f6b25f6e6d94c6ca534d9fbab4e",
+      "mprove": "d8111fad9807b6512adccd96880e94b46c047ba6d42617c60fc2fadea525ca2e",
+      "mfield": "2473e706ae06db6f559599ee18f3544e102165fd7cf5d26520bfc2871b98b894",
+      "mhash": "12c0324367d7f33d33d5fb158a9d931f55b2388c4000f22ce10b3be61f93416a",
+      "mpcs": "bc3f2e15befa762217785601e324f9b588ae51729912af1398e4f49fba6cdfb4"
     },
     "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
     "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
@@ -121,7 +121,7 @@
         "worktree",
         "add",
         "--detach",
-        "/home/agent/workspace/.magnetar-ecout-ledger-apscjc3t/work",
+        "/home/agent/workspace/.magnetar-ecout-ledger-nlwttdg9/work",
         "b8dc4a934c62acc9bc0d963743b202cfc35027ef"
       ],
       "exit": 0,

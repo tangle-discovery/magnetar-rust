@@ -1,6 +1,6 @@
 {
   "kind": "process",
-  "local_checked_commit": "2844c175",
+  "local_checked_commit": "b18f897dd29a38b53dea0f52e1845bbdb118308e",
   "latest_disjoint_source": "benches/ecout-field-ledger.rs and .py; final verifier caps extracted",
   "exact_check": [
     "python3",
@@ -10,8 +10,11 @@
   "last_expected_exit": 2,
   "last_result": "EXTRACTION_PASS; REQUIRED_AUTHENTICATION_REJECT; full_system0/120",
   "first_push": "REJECTED; no publication retry",
-  "pending": "fresh fenced-page rerun then final checked distinct-step commit and configured push",
+  "pending": "Knowledge artifact record and submit_result; no implementation work outstanding in assigned disjoint scope",
   "next_source_route": "Consumer8 actual repair source receipt -> inspect complete all64 prestate/range, recompute actual row/ROM/local/adapter/G/PCS; current fc8ca547 has endpoint bench only",
   "required_gaps_preserved": 14,
-  "open_dispute": "c309bb08b9af"
+  "open_dispute": "c309bb08b9af",
+  "published_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f",
+  "published_source": "b18f897dd29a38b53dea0f52e1845bbdb118308e",
+  "publication": "ACKNOWLEDGED; exact remote sha matched"
 }

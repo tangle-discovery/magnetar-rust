@@ -1,0 +1,1 @@
+{"argv": ["python3", "-c", "from pathlib import Path; p=Path('pages/magnetar-rust-sandbox/artifacts/proof-size-d/ecout-field-ledger/knowledge-rerun.py.md'); s=p.read_text().split('```python\\n',1)[1].rsplit('```',1)[0]; exec(compile(s,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})"], "cwd": "/home/agent/workspace", "exit": 0}

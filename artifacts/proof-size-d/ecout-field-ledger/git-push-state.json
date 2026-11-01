@@ -23,5 +23,18 @@
     "exit": 0,
     "stdout": ""
   },
-  "next_route": "next distinct checked step on configured ref only; no scratch refs/tags; exact rejected receipt preserved"
+  "next_route": "next distinct checked step on configured ref only; no scratch refs/tags; exact rejected receipt preserved",
+  "attempt2_distinct_checked_step": {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "push"
+    ],
+    "sha": "b18f897dd29a38b53dea0f52e1845bbdb118308e",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/tangle-discovery/magnetar-rust.git\n * [new reference]     runs/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f\n",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f"
+  }
 }
