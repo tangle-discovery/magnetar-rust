@@ -1,0 +1,71 @@
+# Proof bytes: inherited 2²⁰ bound; terminal repair cost checked
+
+Inherited byte anatomy is historical until exact source and workload are bound.
+
+Continue the protocol premise repairs before size tuning. The completed **3d17c0b+tape52c1519 source** proof is now accounted at **905,332 B**, including **566,152 B of Mosaic**. It exceeds 599 KiB (613,376 B) by **291,956 B**. The recovered historical artifact is **956,804 B**, including **595,112 B of Mosaic**; its original compiler and binary remain UNKNOWN. Neither measurement establishes 120-bit security.
+
+The integrated terminal-binding repair costs **2,784 B** on a matched small Fibonacci case: **457,236 → 460,020 B**. This is a repair cost, with no codec gain claimed. A completed **terminal-repair-source 2²⁰ proof remains UNKNOWN**. No duplicate 2²⁰ prove was started; this continuation consumed the prover team's committed proof and receipt.
+
+| Case | Requested instructions | Retired instructions | Padded micro rows | Halted rows | Proof B | Mosaic B |
+|---|---:|---:|---:|---:|---:|---:|
+| Historical scale e20 | 1,048,576¹ | 732,652 | 1,048,576 | 315,924 | 956,804 | 595,112 |
+| Inherited commission Fibonacci | 4,096 | 108 | 128 | 20 | 457,236 | 261,576 |
+| Inherited commission Fibonacci | 16,384 | 108 | 128 | 20 | 457,236 | 261,576 |
+| Inherited occupied scale e12 | 4,096 | 3,141 | 4,096 | 955 | 537,876 | 287,016 |
+| Inherited occupied scale e14 | 16,384 | 11,727 | 16,384 | 4,657 | 675,060 | 402,120 |
+| Inherited occupied scale e20 | 1,048,576 | 732,652 | 1,048,576 | 315,924 | **905,332** | **566,152** |
+| Terminal repair, matched small | 8,192 | 108 | 128 | 20 | 460,020 | 264,360 |
+
+¹ Historical request comes from runner metadata, not its old proof framing. The two short commission proofs bind different requested budgets to the same 128-row execution; they do not measure occupied-trace growth. The e12/e14 scale ELFs are separately calibrated, so their 1.255x size ratio is not a fixed-ELF growth gate. The occupied e20 trace is 69.87% active; padding is not retired work.
+
+## Every byte, including framing
+
+The 16-byte MAGP header and all top-level u32 length prefixes are counted in Frame. The current requested-cycle payload is a further 4 B. Anatomy files partition every nested count, point, coefficient, terminal, root, opened row and Merkle path into contiguous ranges with zero gaps or overlaps.
+
+| Payload B | Historical e20 | Inherited e12 | Inherited e14 | Inherited e20 | e20 historical→inherited delta |
+|---|---:|---:|---:|---:|---:|
+| requested_cycles | absent | 4 | 4 | 4 | +4 |
+| VS | 12,216 | 9,676 | 10,204 | 11,788 | −428 |
+| registers | 96,560 | 67,220 | 74,556 | 96,564 | +4 |
+| RAM | 118,204 | 91,520 | 98,192 | 118,208 | +4 |
+| tape | 51,800 | 30,812 | 33,188 | 40,316 | −11,484 |
+| scan | 43,820 | 30,704 | 33,984 | 43,824 | +4 |
+| state | 2,344 | 3,064 | 3,384 | 4,344 | +2,000 |
+| shift | 7,936 | 6,372 | 6,764 | 7,940 | +4 |
+| store | 8,524 | 5,936 | 6,584 | 8,528 | +4 |
+| Shout | 20,232 | 5,492 | 6,020 | 7,604 | −12,628 |
+| Mosaic | 595,112 | 287,016 | 402,120 | 566,152 | −28,960 |
+| Frame | 56 | 60 | 60 | 60 | +4 |
+| **Full file** | **956,804** | **537,876** | **675,060** | **905,332** | **−51,472** |
+
+The historical difference is an observed difference across source versions and machines, not a measured codec optimization. Both saved scale runs use the same ELF and seed. The inherited proof has 339,180 non-Mosaic bytes. Holding Mosaic fixed leaves only 47,224 B below the total bar: the shortfall is 291,956 B. This is an accounting constraint, not a feasible optimization certificate.
+
+The inherited e20 file also sums independently by encoding: magic 4 + all u32 values 8,752 + F256 368,480 + F128 329,728 + roots 64 + Merkle paths 198,304 = **905,332 B**. It has **4,227 leaf ranges**.
+
+Its Mosaic partition is G 517,548 + ROM 29,196 + RAM0 19,404 + the ROM subframe length 4 = **566,152 B**. G's Ligerito argument is 502,624 B: roots 32, opened rows 305,152, paths 195,488, round coefficients 1,920 and terminal w 32. There are **three complete evaluation arguments**, preserving the open literal-one-total-PCS gap.
+
+## Source and workload binding
+
+Historical recovery: archive commit `6cbfd793a75c591e596f41ef25798c22c4b566b2`, `benches/scale/diet6-rebase`; its README names source `8c23ae4c71cc275f7bd0620b6081d53868bf5dd5` (rc121). A fresh exact-source verifier previously accepted the saved proof and source replay reproduced its output and occupancy. This establishes source compatibility; it does not identify an absent original binary. Recorded machine: AMD RYZEN AI MAX+395, Linux 7.0.0-38, 24 reported cores, 16 GiB cgroup. Original compiler, original binary hash, reserved cores and CPU quota are **UNKNOWN**. Retain [recovery](../artifacts/proof-size-d/bytes/historical-25b/recovery.json.md), [original README](../artifacts/proof-size-d/bytes/historical-25b/README.txt.md) and [source replay](../artifacts/proof-size-d/bytes/historical-25b/replay-receipt.json.md).
+
+The inherited e20 measurement comes from prover-rate source `2df14394bb5985d1d5a8541a771b995ee8f378c9`, crates tree `5d8a9daad3a4860177f9655170b4601b4c5e56e9`. Executed Git diff against `3d17c0b` exits 0 for crates, guests, Cargo inputs, vendoring and the current-binding script. It therefore binds the requested inherited source including tape repair `52c15195e372abcd736577d2a987f2ce7631dbd6`. The exact prover SHA256 is `a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5`; the saved proof SHA256 is `600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f`.
+
+Compiler: rustc 1.90.0, commit `1159e78c4747b02ef996e55082b704c09b970588`, LLVM 20.1.8; compiler SHA256 `e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa`. Release opt-level3, thin LTO, four codegen units, panic abort. ELF SHA256 `a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66`; seed32 `cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2`; output `7f511615282440b6`. Native host CPUID: AMD EPYC-Genoa; CPU quota 800000/100000 (8 CPUs), affinity 0–15, memory cap 17,179,869,184 B, MAGNETAR_THREADS=8. These are the original run's recorded identities. No timing or hardware normalization is claimed.
+
+## Integrated repair and native checks
+
+Current entry source is `40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e`; this already includes production terminal repairs beyond the inherited source. Byte-accounting work changed no production serializer, guest, shared interface or check script. The separate terminal parser follows the disclosed F256 bottom oracle and the current source-derived schedule. On the matched 8,192-request Fibonacci case, seed32 `000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f`, input/public/ELF and trace geometry match. VKs remain 155 B but roots differ with the schedule.
+
+All top-level size differences are in Mosaic: G +4,096 B, ROM −1,344 B, RAM0 +32 B, for **+2,784 B**. The disclosed terminal vectors total **4,160 B**; the changed ROM schedule saves 1,376 B elsewhere. Before/after Mosaic is **261,576 → 264,360 B**, and full proof **457,236 → 460,020 B**. This is a small repaired-source diagnostic, not a paper-scale result. Its compiler is rustc 1.99.1 / LLVM 23.1.1; exact binaries, compiler hash, hardware and commands are in the [current freeze](../artifacts/proof-size-d/bytes/continuation/current-freeze.json.md).
+
+`cargo build --release --offline --locked` passes. `bash scripts/selfcheck.sh` reports **PASS=14 FAIL=0 SKIP=0** in its default guest scope. `python3 scripts/check-current-binding.py --help` passes; the supported `--out … --seed …` invocation prints **NATIVE_CURRENT_BINDING_PASS**. The saved inherited e20 proof freshly accepts; a flipped proof, wrong output, wrong budget and cross-program VK freshly reject. Current native message-prefix modification also rejects. The packet rerun independently executes **7 native verifier controls**, recomputes **8 full byte partitions**, and refuses **56 degraded accounting controls**. Working directories contain only verification inputs; this is not an OS read-denial jail.
+
+Known failures remain: current Keccak and Merkle `--cycles 4096` invocations both exit 1 with `guest did not halt within requested --cycles 4096`. The original packet rerun's JSON-as-base64 error and its corrected rerun are retained. No check was relaxed. Paper per-round statistical error, the composed interactive bound, and concrete-adversary noninteractive scenarios remain distinct. Complete established system security stays **0**, target **120**; required gaps and dispute **c309bb08b9af** remain open.
+
+## Identity, rerun and handoff
+
+Authenticated nativeSandboxID **sandbox-b443c9e3a5ba**, Runtime actor **magnetar-rust-sandbox-20261101d:s2:s4**; branch `runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba`, entry base `40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e`. [Early receipt](../artifacts/proof-size-d/bytes/continuation/early-receipt.json.md) includes actual canonical mount digests and materialization receipts. Native served model gpt-6.1-sol and OAuth are observed; xhigh/subscription is declared. Billing, admission details and other workers' live status are UNKNOWN. Pending Knowledge reads/writes are process state, not failed or completed operations.
+
+The frontmatter argv was executed from a materialized Knowledge store root on Linux x86_64 before recording. It uses the [packet checker](../artifacts/proof-size-d/bytes/continuation/check_packet.py.md), raw saved proof pages, exact source schedules, frozen verifier binaries and [comparison](../artifacts/proof-size-d/bytes/continuation/comparison.json.md). [Packet output](../artifacts/proof-size-d/bytes/continuation/packet-rerun.json.md), [native commands/log hashes](../artifacts/proof-size-d/bytes/continuation/checks.json.md), [e20 source/binary freeze](../artifacts/proof-size-d/bytes/continuation/e20/original-freeze.json.md), [original native receipt](../artifacts/proof-size-d/bytes/continuation/e20/receipt.json.md) and [native hardware/argv](../artifacts/proof-size-d/bytes/continuation/e20/original-native-meta.json.md) preserve provenance. Binary pages use one gzip+base64 block with original SHA256 and byte length; source/log files use one plain fenced block.
+
+Next eligible route: the prover/PCS owner supplies a completed terminal-repair-source e20 proof, frozen receipt and schedule; apply the terminal-aware parser and retain the same native rejection gates. Until then keep that size cell UNKNOWN and finish required protocol premises before tuning.
