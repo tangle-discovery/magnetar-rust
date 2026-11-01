@@ -1,0 +1,636 @@
+{
+  "files": [
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/concurrency-replay.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/concurrency-replay.json.md",
+      "sha256": "c9369eac051854715a3977e368791ca98c30b2c895016f53206e58d67ff75b71",
+      "bytes": 1012,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/growth.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/growth.json.md",
+      "sha256": "2425c4e091f0e7e4cbede256c2725e86c714eab99f022ed2d04dca20c60985a7",
+      "bytes": 14896,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/keccak-invalid-absolute-mounts.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-invalid-absolute-mounts.json.md",
+      "sha256": "678db324f9f47ed91a8665cec8baf8600109f444053e79b1c423b95176c6ef3e",
+      "bytes": 10543,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/keccak-mounted-file-not-found.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-mounted-file-not-found.json.md",
+      "sha256": "11f287134e6584f5d4ef3f2439c11bd1aa4e483365bd6bed102e434d76f47114",
+      "bytes": 10265,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/keccak.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak.json.md",
+      "sha256": "0f045afab2bc378d255e3f7bdfd14a76e23fa524c048510ba00bae623978e0b9",
+      "bytes": 14327,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/materialized-file-refusal-replay.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/materialized-file-refusal-replay.json.md",
+      "sha256": "a70e8b376f3d08ce596a455b4c818d3444f5989f905ee58d1f5f3c446e998358",
+      "bytes": 12147,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/admissions/merkle.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/merkle.json.md",
+      "sha256": "a4b07c15154c1136ae5078a47afa473d170a9f66b080ada7c17ecf1a359c8d1f",
+      "bytes": 13694,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/check.py",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/check.py.md",
+      "sha256": "ff35f63d4a66d193229f44b6e45b2db8e686ccd6227d0b9b1db989b3d5119e72",
+      "bytes": 6365,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/common/mod.rs",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/common/mod.rs.md",
+      "sha256": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+      "bytes": 11936,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/fips-merkle-candidate.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fips-merkle-candidate.json.md",
+      "sha256": "15c111b08ce1b190f1392ed0a2e2959ecb68469123c53e719a6513337b8f7e18",
+      "bytes": 10275,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/fresh-seeds.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fresh-seeds.json.md",
+      "sha256": "d0c2c247c00eacac2f1ec7b570bf11eb4952a4b6a95da2dabea511c0a4785c18",
+      "bytes": 673,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/gen-partial.py",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/gen-partial.py.md",
+      "sha256": "de353b09b0cf9cfe103d153ed96c47faa3625c7c2b3166d91936201fadc976ad",
+      "bytes": 2713,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/inherited/gen-merkle.py",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/gen-merkle.py.md",
+      "sha256": "0c2868996008aaed1819a2ec24a3ee73930ce60eb107e3cb981f334d28deadd3",
+      "bytes": 4848,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs.md",
+      "sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
+      "bytes": 53505,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf.md",
+      "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "bytes": 45464,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf.md",
+      "sha256": "87753932e535d0ab8170e3ed4354168d6914032f9e28705dd06a6565dbda2875",
+      "bytes": 46400,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf.md",
+      "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "bytes": 45464,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.md",
+      "sha256": "9399379b7884fba55057bd10ca8d94576fa43a1f6db297c9aaaa84b09a106fbc",
+      "bytes": 412336,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/native-run.rs",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.rs.md",
+      "sha256": "dcf410e7fc3961f23bf5dd0338446777a9f7866e3ba21f104efe78c7eaa09887",
+      "bytes": 938,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/built.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/built.elf.md",
+      "sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+      "bytes": 71476,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs.md",
+      "sha256": "f6a0b14c1f272579cafc50eb95528df61a833fbb1eed5ff404f5101235fdd97d",
+      "bytes": 88149,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf.md",
+      "sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+      "bytes": 71476,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf.md",
+      "sha256": "a63bd69511d19b0aba2d4127d9bd4eb2ee08357ed2c6d7e3490e95e61b92c857",
+      "bytes": 72696,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.md",
+      "sha256": "0a439cc9e55b38749e3f06c8146fadec26c1c2c886527e45667dfb317aed482d",
+      "bytes": 182922,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.md",
+      "sha256": "2915d15a34fe1f296075df651f645952ad2821ca9345b722b367e277721675f1",
+      "bytes": 182996,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.md",
+      "sha256": "14db3097b361a0bcc0266239ab986ec6cb01b28746e3b1673898903a3f25dca9",
+      "bytes": 182996,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.md",
+      "sha256": "b055196e34b3334dec80dceb3e4dfef96d4fbd3ae150b78125758614929ba3d7",
+      "bytes": 182993,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.md",
+      "sha256": "dbb63a550a9ef911325d9e7fbe12809f057b4081580dad392ab42eaca723a135",
+      "bytes": 182993,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.md",
+      "sha256": "2cd383e966708dde6c8c8f0469a726692536c4e5fd5d68bbb722291b153bac9e",
+      "bytes": 182993,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.md",
+      "sha256": "544a2a5cce410f285fadc0e15a3091ce2d69e84ebf27b0c15cbbbe16e3f01520",
+      "bytes": 182990,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.md",
+      "sha256": "bbc8df1b7ab685034956113845b292985f80321b786b094a5bd24e229cac1d5e",
+      "bytes": 182921,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.md",
+      "sha256": "90053f3509ea0d46583de516135685199270cfba78cd2dea30da12496047fa74",
+      "bytes": 288925,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.md",
+      "sha256": "8a06c55518a7e2efcdf20b4802b643d35bcc809ab91c27c87b6097afecdf01eb",
+      "bytes": 288999,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.md",
+      "sha256": "1d0dc4bfce72f20fa99c42847fe84fbb6b3b8c55aaed96e52b218430c2fa1c1f",
+      "bytes": 288999,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.md",
+      "sha256": "a17ac4ff9c29fb58005d083ade233f3fec1954caed7d34f98961637d000cd82b",
+      "bytes": 288996,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.md",
+      "sha256": "b9e078bb11a76f483aeaf821a39b63755c14bb2bfc3ef8874d12f3cbca28f89a",
+      "bytes": 288996,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.md",
+      "sha256": "1391d8eba6f5381ee16a123c188a01d3b9d2d05c8dc18cec712d7c76e548fdd2",
+      "bytes": 288996,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.md",
+      "sha256": "2cb521cd5bb612af6b7324c40b3a1a745cd0d29a681854ed0a3076cef0c17da5",
+      "bytes": 288993,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.md",
+      "sha256": "4e5c2d61e8b42750d3c5eea77bc0cfa59b9eb32e85ad5d6a965aef603aa91ca1",
+      "bytes": 288924,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.stderr",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.stderr.md",
+      "sha256": "6ded6165b929b5ff4988998a07976ec48ed73481d6ba6692946ec5e6fd164392",
+      "bytes": 139,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/receipt.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/receipt.json.md",
+      "sha256": "db7e7f1d14bd2365040adb0e86f38d0732d712b11070ef0fceeb01115db43d5d",
+      "bytes": 50961,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/run.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/run.log.md",
+      "sha256": "73e7d315733706962ab7d23a8953de69df36dea1c35f1f9e742635f641945980",
+      "bytes": 986,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/independent-merkle/source-manifest.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/source-manifest.json.md",
+      "sha256": "6de68a85f3ddd41d4892cccd9c2c495b6ece5e464f4d6c647d6d8550897ae8e9",
+      "bytes": 1529,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/growth.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/growth.md.md",
+      "sha256": "d68306b5748ddb5b47517f8b2d5798df8fa3021030a0562b854285d79106da33",
+      "bytes": 6187,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/keccak-b-admission.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-admission.json.md",
+      "sha256": "604843a857031d69a39ef23109f36a603e054bfcac9a872931584328d192075f",
+      "bytes": 13791,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/keccak-b-first-native.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-first-native.log.md",
+      "sha256": "323b0a06eabe078f4595a33b556cb93fb52ee8af496a824c2a8daf1027411e7e",
+      "bytes": 124,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/keccak.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak.md.md",
+      "sha256": "e8db181c93030fab8810ff0a2d45f871da9d3be48a768540c20365269ac23658",
+      "bytes": 9821,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json.md",
+      "sha256": "0ffa90391d16b7f7139dfcda46813c7883fe9621b704788c773ee1d432e66613",
+      "bytes": 1898,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/inherited/recovery-a.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/recovery-a.md.md",
+      "sha256": "d5cd72e54ae805681234463bb2a4e9f9877e7694948fe16c63ad14f1c4b333b9",
+      "bytes": 18954,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/mounts/manifest.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/manifest.json.md",
+      "sha256": "8918f3b0c8efff73418c0da858038ce12000d6e7325b28c628f6c40b10c472b2",
+      "bytes": 787,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "bytes": 3085,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "bytes": 17241,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md.md",
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "bytes": 17314,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/fips.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/fips.json.md",
+      "sha256": "00a38c0aa498222d616c86a1db6e8da32b18e090f67c1305ed93184dc937e88a",
+      "bytes": 27496,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/lead-identity.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/lead-identity.json.md",
+      "sha256": "7a53eb83d280ea44edf997d164517a17b911c02e87e461f70e9279972d45dc2d",
+      "bytes": 642,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/native-census.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/native-census.json.md",
+      "sha256": "0eb34eb9571d6c11a14a2c021ecfe57f263ff3ae777d6e77334712f1688f5444",
+      "bytes": 1273,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/qemu-provision.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/qemu-provision.log.md",
+      "sha256": "cc5f277f1086aea5d2586c029331d6ae432abdea21bcc08795cb5113d6bd51c4",
+      "bytes": 151,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/real-failures.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/real-failures.json.md",
+      "sha256": "33845436e9e94d360ccd2b541ff171d18c50af8bb998654846c6f98788118e21",
+      "bytes": 1874,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/release-build.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/release-build.log.md",
+      "sha256": "70a464631faa4df4f594a6759a90dd5704219c8c1fdbbfc95fb416aabf2ba513",
+      "bytes": 38496,
+      "encoding": "gzip+base64"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/riscv-target-install.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/riscv-target-install.log.md",
+      "sha256": "831ad8906cd548d1be0b512110752469e0a5b4f23e8ea459eb4bf438761bef31",
+      "bytes": 37,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/runtime-path-mapping.txt",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/runtime-path-mapping.txt.md",
+      "sha256": "f8b07b79e81501b1de6cef3392140100cb5a929b5239cd7f386d1940036a1563",
+      "bytes": 280,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/rust-bootstrap.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rust-bootstrap.log.md",
+      "sha256": "efe802f5666f5abc1f0b3468a071598ef9683a118b061698499bc33266012496",
+      "bytes": 1531,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/rustup-init.sh",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rustup-init.sh.md",
+      "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+      "bytes": 29915,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/selfcheck-build-initial-sccache-failure.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-build-initial-sccache-failure.log.md",
+      "sha256": "a63555ef68d20078b0f953e36b2cb9bc6fcaed9200625ca49212891b3ace3ce3",
+      "bytes": 190,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/selfcheck-initial-sccache-failure.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-initial-sccache-failure.log.md",
+      "sha256": "3b91708705117330aae6d1b3a380c9ee1ffb84ada90ba8e965f716e4eed53ee3",
+      "bytes": 1011,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/selfcheck.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck.log.md",
+      "sha256": "b98a26a680861ef3e91461aeb3bfdbeada494bf728eafcc01bb2f5b122e87d63",
+      "bytes": 795,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/source-binary-binding.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/source-binary-binding.json.md",
+      "sha256": "39cc91ffb7d743553b5b69afb5ae40757f4514f9359cca05ed99188cd7f55595",
+      "bytes": 23159,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/native-evidence/workload-tests.log",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/workload-tests.log.md",
+      "sha256": "b5c94ae265e38f358153931b0604fd4cc82647d155d90c162064045608265c62",
+      "bytes": 1831,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/growth-task.txt",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth-task.txt.md",
+      "sha256": "9624669ed6cd634ab65fc145e96ffd2823dbc67e99e1c60866d19d9cb91e2000",
+      "bytes": 4084,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/growth.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth.json.md",
+      "sha256": "506eab625cd69df6e288ccc4ab50696ac57e80656f7c31b3dc78c892a95c2c18",
+      "bytes": 5091,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/keccak-task.txt",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak-task.txt.md",
+      "sha256": "145e6b5d2528f5a4d89c7495fd97314d413ca67620ae7658fbae2ec6283fa088",
+      "bytes": 3585,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/keccak.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak.json.md",
+      "sha256": "edde508b61b45c2def648909c696c0c2425fe5123a6adbf0875161547d5b4016",
+      "bytes": 5015,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/merkle-task.txt",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle-task.txt.md",
+      "sha256": "2d546dc5e681fd80e8eba4a072548e6749f88cac80c6dd13f079278311c2adb6",
+      "bytes": 2944,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/profiles/merkle.json",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle.json.md",
+      "sha256": "8f1e286d5bb42527175c51c112a47990af88cdc691283119bc9d1fc17ecf3998",
+      "bytes": 5029,
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-b/publish-packet.py",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publish-packet.py.md",
+      "sha256": "993c2b19a504823d7c9f24baedee0363d23048492bfd0231d23ba8ccb53d6fd4",
+      "bytes": 3207,
+      "encoding": "utf-8"
+    }
+  ],
+  "work_page": "pages/magnetar-rust-sandbox/work/verify-growth/recovery-b.md",
+  "scope": "lossless file transport; not a new scientific or concurrency acceptance"
+}
