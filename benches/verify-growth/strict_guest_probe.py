@@ -70,7 +70,8 @@ def main():
               "probe_sha256": sha(__file__), "vectors_sha256": sha(vectors_file),
               "runner_sha256": sha(root / "target/release/rvrun"),
               "normalizer_sha256": sha(root / "target/release/normalize"),
-              "source_files": {}, "guests": [], "commands": commands,
+              "source_files": {"guests/link.ld": sha(root / "guests/link.ld")},
+              "guests": [], "commands": commands,
               "scope": "source rebuild identity, hash outputs and retired counts only; "
                        "no proof, independent ISA or universal lower-bound conclusion"}
     seeds = [bytes(32), bytes(range(32)), bytes([255]) * 32]
@@ -83,6 +84,8 @@ def main():
             main_rs = root / "guests/src" / name / "main.rs"
             raw, rebuilt = staging / (name + ".raw.elf"), staging / (name + ".elf")
             report["source_files"][str(main_rs.relative_to(root))] = sha(main_rs)
+            for module in sorted(main_rs.parent.rglob("*.rs")):
+                report["source_files"][str(module.relative_to(root))] = sha(module)
             if name == "sha256-merkle-path":
                 common = root / "guests/src/common/mod.rs"
                 report["source_files"][str(common.relative_to(root))] = sha(common)
