@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-01T14:01:55.994804+00:00",
+  "nativeSandboxID": "sandbox-63dcce7d571d",
+  "checked_commits": [
+    "237d690868e05db49eedd073dd58cfaea8fd360d",
+    "4167a9a845505b489489eb6ad7257947d667df19"
+  ],
+  "push_receipts": [
+    "push-step1.log",
+    "push-step2.log"
+  ],
+  "acknowledged_knowledge": {
+    "knowledge_record#4": "start page, own journal row3",
+    "knowledge_record#6": "83710-byte source/result batch, own journal row5",
+    "knowledge_record#7": "68904-byte source/graph batch, own journal row7",
+    "knowledge_record#8": "70202-byte source/capture batch, own journal row8"
+  },
+  "pending_fresh_calls": [],
+  "original_actor_pending": "record#9 and reads#6/#7/#8 unavailable in fresh own journal; not repeated",
+  "work_page_expected_digest": "sha256:b980701ef3e99b5f8dac79b65994fd5b80e7f9684641ddffff3bed5cb1ce47da",
+  "digest_source": "report_blocked coordinator retry after known failed read#5; actual returned page read in full",
+  "root_steer": "a209cab5; next commit changed executable benches/tape-publicio-endpoints.rs at4167a9a8; no sibling/prod files edited",
+  "next": "publish one compact new executable/result batch and expected-digest work update; submit retained result; root/prover owns production virtual consumer and EC_A1 repair; no publication retries or bulk archives",
+  "scope": "complete owned endpoint audit; production virtual binding DESIGN/OPEN; established0 target120; all required gaps and c309bb08b9af OPEN"
+}

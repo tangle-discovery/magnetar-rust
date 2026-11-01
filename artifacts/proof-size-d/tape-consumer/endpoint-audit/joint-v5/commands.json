@@ -31,7 +31,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 5.552355766296387,
+    "wall_s": 5.364874362945557,
     "log": "probe-build.log"
   },
   {
@@ -42,7 +42,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.3248426914215088,
+    "wall_s": 0.21927571296691895,
     "log": "native.jsonl"
   },
   {
@@ -55,7 +55,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.018565654754638672,
+    "wall_s": 0.008233308792114258,
     "log": "preprocess.log"
   },
   {
@@ -74,7 +74,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.8913354873657227,
+    "wall_s": 0.7638156414031982,
     "log": "prove.log"
   },
   {
@@ -91,7 +91,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.059267282485961914,
+    "wall_s": 0.05107688903808594,
     "log": "verify.log"
   },
   {
@@ -108,7 +108,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 1,
-    "wall_s": 0.013373136520385742,
+    "wall_s": 0.009168863296508789,
     "log": "wrong-output.log"
   },
   {
@@ -125,7 +125,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 1,
-    "wall_s": 0.03100895881652832,
+    "wall_s": 0.026601076126098633,
     "log": "bad-proof.log"
   },
   {
@@ -139,7 +139,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.0886223316192627,
+    "wall_s": 0.08910608291625977,
     "log": "d4-pcs-rejection.log"
   },
   {
@@ -149,7 +149,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 2,
-    "wall_s": 0.006858110427856445,
+    "wall_s": 0.00436711311340332,
     "log": "production-virtual-required.log"
   },
   {
@@ -159,7 +159,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.023468971252441406,
+    "wall_s": 0.01839923858642578,
     "log": "rustc.log"
   },
   {
@@ -168,7 +168,7 @@
     ],
     "cwd": "/home/agent/workspace/repo",
     "exit": 0,
-    "wall_s": 0.015454530715942383,
+    "wall_s": 0.028668880462646484,
     "log": "hardware.log"
   }
 ]

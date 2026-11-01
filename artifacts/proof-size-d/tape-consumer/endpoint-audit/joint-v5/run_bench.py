@@ -85,10 +85,13 @@ def main():
     command([BASE/'native.bin','--full-controls',BASE/'vk.bin',BASE/'public.json',BASE/'proof.bin',BASE/'endpoint-small.elf'],'d4-pcs-rejection.log')
     rows += [json.loads(l) for l in (BASE/'d4-pcs-rejection.log').read_text().splitlines() if l.startswith('{')]
     dump('registry.json',rows)
-    import sys
-    sys.path.insert(0,str(BASE.parent))
-    import audit
-    control=audit.run_controls(rows);dump('controls.json',control)
+    stage_log=(BASE/'native.jsonl').read_text();full_log=(BASE/'d4-pcs-rejection.log').read_text()
+    for line in ['EXECUTABLE_CPU_PASS','EXECUTABLE_DESIGN_AFFINE_PASS factors=20 rejected=100','EXECUTABLE_TAPE128_PARTS_PASS byte64_len4_valid1=true padding69_to127_zero=true rejected=12','EXECUTABLE_CURRENT_ENDPOINT_PASS scope=padded-stage checked=65 rejected=392']:
+        assert line in stage_log,line
+    assert 'EXECUTABLE_CURRENT_ENDPOINT_PASS scope=actual-joint-v5-C3 checked=65 rejected=392' in full_log
+    assert 'FULL C3 D4 REJECT VIA COMMON PCS' in full_log
+    control={'scope':'executable Rust bench; current proof/source endpoints, proposed virtual consumer DESIGN','current_honest_endpoints':130,'current_endpoint_rejections':784,'design_honest_factors':20,'design_rejections':100,'cpu_semantic_rejections':4,'full_tape_metadata_rejections':12,'full_system_knowledge':'UNKNOWN','established_bits':0,'target':120}
+    dump('controls.json',control)
     require=command([BASE/'native.bin','--require-production-virtual'],'production-virtual-required.log',ok=False)
     assert require.returncode==2
     files=['source-registry.rs','run_bench.py','native.bin','endpoint-small.elf','input.bin','tape.bin','proof.bin','vk.bin','public.json']

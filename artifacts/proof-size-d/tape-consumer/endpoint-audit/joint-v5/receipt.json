@@ -27,8 +27,8 @@
       "bytes": 21096
     },
     "run_bench.py": {
-      "sha256": "9d47bfbb125c7d219f6ff131959c03ae2fd3519b021980e5ca1432b5aea1b97e",
-      "bytes": 8420
+      "sha256": "032b176a08dd2a9d4100259c2d10f1e815f3345cdffe6c95803e6c75bbce522f",
+      "bytes": 9245
     },
     "native.bin": {
       "sha256": "d53863dba79fbc95c7029465701f585544266796cdcd789c474be0a2ccb86675",
@@ -87,10 +87,13 @@
     "wire_bytes": 27380
   },
   "controls": {
-    "scope": "current source endpoint controls plus DESIGN integration adapter; no proof of production virtual consumption",
+    "scope": "executable Rust bench; current proof/source endpoints, proposed virtual consumer DESIGN",
     "current_honest_endpoints": 130,
-    "design_honest_factors": 22,
-    "rejected": 884,
+    "current_endpoint_rejections": 784,
+    "design_honest_factors": 20,
+    "design_rejections": 100,
+    "cpu_semantic_rejections": 4,
+    "full_tape_metadata_rejections": 12,
     "full_system_knowledge": "UNKNOWN",
     "established_bits": 0,
     "target": 120
