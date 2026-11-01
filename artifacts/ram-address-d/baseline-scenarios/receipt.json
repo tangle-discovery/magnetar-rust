@@ -1,0 +1,242 @@
+{
+  "source": "bef3f856b046277f7f6fd993e8813d9a57b3fe1b",
+  "diff_sha256": "716ed2098b783e88d3f0d4e76cc8f23cc1568d5d8c7a169445b54d964a871ea1",
+  "seed": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+  "scope": "legitimate honest executions and rejection controls; no security certificate",
+  "cases": [
+    {
+      "case": "distinct-quarters",
+      "elf_sha256": "1a72e937890b5b595abae4d03eb2fd3caeabe3946276736048526d49355d5e13",
+      "expected": "0100000000000000020000000000000003000000000000000400000000000000",
+      "model_cycles": 59,
+      "qemu": "0100000000000000020000000000000003000000000000000400000000000000",
+      "qemu_ecalls": 5,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/distinct-quarters.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/distinct-quarters.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.012734674965031445,
+          "log": "distinct-quarters.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/distinct-quarters.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/distinct-quarters.json"
+          ],
+          "exit": 1,
+          "seconds": 0.014359808003064245,
+          "log": "distinct-quarters.native1.log"
+        }
+      ],
+      "honest": false
+    },
+    {
+      "case": "stack-versus-low",
+      "elf_sha256": "55f2f654c93ca4c7fcef36720492b0bbd855e758e94eb6e5c19aa61ce1a39c2f",
+      "expected": "11000000000000002200000000000000",
+      "model_cycles": 19,
+      "qemu": "11000000000000002200000000000000",
+      "qemu_ecalls": 3,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/stack-versus-low.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/stack-versus-low.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.011175481020472944,
+          "log": "stack-versus-low.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/stack-versus-low.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/stack-versus-low.json"
+          ],
+          "exit": 1,
+          "seconds": 0.015263231005519629,
+          "log": "stack-versus-low.native1.log"
+        }
+      ],
+      "honest": false
+    },
+    {
+      "case": "top-word-widths",
+      "elf_sha256": "dc2c4c7604cce7665c20c1da0d608bb8e8ef8b3db8abd61027903b178214f7b7",
+      "expected": "80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffff8080ffffffffff80ff80ffffff80ffffff",
+      "model_cycles": 52,
+      "qemu": "80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffff8080ffffffffff80ff80ffffff80ffffff",
+      "qemu_ecalls": 11,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.014942250039894134,
+          "log": "top-word-widths.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 1.0938020189641975,
+          "log": "top-word-widths.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 0.08829047600738704,
+          "log": "top-word-widths.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 446612,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.0448941090144217,
+          "log": "top-word-widths.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.019302869972307235,
+          "log": "top-word-widths.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.008578884007874876,
+          "log": "top-word-widths.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.001979332009796053,
+          "log": "top-word-widths.reject-key.log"
+        }
+      }
+    },
+    {
+      "case": "sparse-initial-zero-bss-high",
+      "elf_sha256": "6b33749a440538ca5a4391e4ecf711bb19ab6f1aa71496ef7ed6fe2d3997b971",
+      "expected": "810000000000000000110000220000000000000102030405060000000000000000000000000000000a141e28323c46504100000000000000",
+      "model_cycles": 57,
+      "qemu": "810000000000000000110000220000000000000102030405060000000000000000000000000000000a141e28323c46504100000000000000",
+      "qemu_ecalls": 8,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/.ram-baseline/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/sparse-initial-zero-bss-high.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/baseline-scenarios/sparse-initial-zero-bss-high.vk"
+          ],
+          "exit": 1,
+          "seconds": 0.002218008041381836,
+          "log": "sparse-initial-zero-bss-high.native0.log"
+        }
+      ],
+      "honest": false
+    }
+  ]
+}

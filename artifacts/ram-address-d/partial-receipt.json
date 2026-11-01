@@ -1,0 +1,70 @@
+{
+  "baseline-scenarios": [
+    {
+      "case": "distinct-quarters",
+      "model_cycles": 59,
+      "qemu_match": true,
+      "honest": false
+    },
+    {
+      "case": "stack-versus-low",
+      "model_cycles": 19,
+      "qemu_match": true,
+      "honest": false
+    },
+    {
+      "case": "top-word-widths",
+      "model_cycles": 52,
+      "qemu_match": true,
+      "honest": true,
+      "proof_bytes": 446612,
+      "vk_bytes": 155
+    },
+    {
+      "case": "sparse-initial-zero-bss-high",
+      "model_cycles": 57,
+      "qemu_match": true,
+      "honest": false
+    }
+  ],
+  "repaired-scenarios": [
+    {
+      "case": "distinct-quarters",
+      "model_cycles": 59,
+      "qemu_match": true,
+      "honest": true,
+      "proof_bytes": 485732,
+      "vk_bytes": 155
+    },
+    {
+      "case": "stack-versus-low",
+      "model_cycles": 19,
+      "qemu_match": true,
+      "honest": true,
+      "proof_bytes": 457960,
+      "vk_bytes": 155
+    },
+    {
+      "case": "top-word-widths",
+      "model_cycles": 52,
+      "qemu_match": true,
+      "honest": true,
+      "proof_bytes": 488116,
+      "vk_bytes": 155
+    },
+    {
+      "case": "sparse-initial-zero-bss-high",
+      "model_cycles": 57,
+      "qemu_match": true,
+      "honest": true,
+      "proof_bytes": 486924,
+      "vk_bytes": 155
+    }
+  ],
+  "baseline_controls": true,
+  "source_commit": "bef3f856b046277f7f6fd993e8813d9a57b3fe1b",
+  "source_diff_sha256": "76c0598cc46a92576ae412b13949ee9cd11a087d1694b3f5753de90f84113ce2",
+  "established_bits": 0,
+  "target_bits": 120,
+  "qualification": "Workspace/full release gates pending. Root integration proposal not promoted. Prebuild-invalid-scenarios excluded because binaries were not yet built coherently."
+}

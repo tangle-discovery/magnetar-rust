@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-01T12:18:43.587552+00:00",
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "host": "f60841ae8b17",
+  "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.41",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                13\nCPU(s) scaling MHz:                      84%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7200.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               256 KiB (8 instances)\nL1i cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 14.555272874014918,
+      "log": "gate-0.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 5.992223921988625,
+      "log": "gate-1.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/baseline/current-binding"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.64929845900042,
+      "log": "gate-2.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/reference-fips.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/ram-address-d/baseline/fips.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.1273635149700567,
+      "log": "gate-3.log"
+    }
+  ],
+  "scope": "Native development controls only. Short halted selfcheck guests do not establish true-trace scaling; a program-free working directory is not an OS access-denial jail. No full-system security certificate or outside acceptance.",
+  "hashes": {
+    "scripts/check-release-baseline.py": "abdcf75aaa5f42ad4d9015eb39e8ab39272ae64655704b90d523a3161820c051",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "crates/mpcs/src/params.rs": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "target/release/magnetar-preprocess": "c5b54dcaf4b280e529da7f6470f17cc09ea4888047a6340b9c10763ecd8efbff",
+    "target/release/magnetar-prove": "4a4aacd6d3f98c0c5856c3a0c8e5ef3ab4dd5439975409d4fec0bdd9fd3c20c2",
+    "target/release/magnetar-verify": "31313a9aac92b62442cfa74f54d9a3e8301843dcd1606ab1d8145eafa830e9b6",
+    "target/release/rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+    "artifacts/ram-address-d/baseline/gate-0.log": "4adcea9a3b0d97c5f55a866bea1fbc39351dadd394aee51c14721178b72ab4b4",
+    "artifacts/ram-address-d/baseline/gate-1.log": "621475dc989eb42a1a87f381f5f72b4a51f749096eed4e1fc020d9a229ba0edf",
+    "artifacts/ram-address-d/baseline/gate-2.log": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+    "artifacts/ram-address-d/baseline/gate-3.log": "e81443205e55fb24def26a5a11c5c741d1734e6494dfc54964c2f3e77980784d"
+  },
+  "development_controls_pass": true
+}

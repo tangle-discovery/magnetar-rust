@@ -1,0 +1,512 @@
+{
+  "source": "bef3f856b046277f7f6fd993e8813d9a57b3fe1b",
+  "diff_sha256": "76c0598cc46a92576ae412b13949ee9cd11a087d1694b3f5753de90f84113ce2",
+  "seed": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+  "scope": "legitimate honest executions and rejection controls; no security certificate",
+  "cases": [
+    {
+      "case": "distinct-quarters",
+      "elf_sha256": "1a72e937890b5b595abae4d03eb2fd3caeabe3946276736048526d49355d5e13",
+      "expected": "0100000000000000020000000000000003000000000000000400000000000000",
+      "model_cycles": 59,
+      "qemu": "0100000000000000020000000000000003000000000000000400000000000000",
+      "qemu_ecalls": 5,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.10699337098049,
+          "log": "distinct-quarters.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.json"
+          ],
+          "exit": 0,
+          "seconds": 3.443593800999224,
+          "log": "distinct-quarters.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.json"
+          ],
+          "exit": 0,
+          "seconds": 0.07116917398525402,
+          "log": "distinct-quarters.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 485732,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.json"
+          ],
+          "exit": 1,
+          "seconds": 0.05337419599527493,
+          "log": "distinct-quarters.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.019738977018278092,
+          "log": "distinct-quarters.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.json"
+          ],
+          "exit": 1,
+          "seconds": 0.008883942035026848,
+          "log": "distinct-quarters.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/distinct-quarters.json"
+          ],
+          "exit": 1,
+          "seconds": 0.005838500976096839,
+          "log": "distinct-quarters.reject-key.log"
+        }
+      }
+    },
+    {
+      "case": "stack-versus-low",
+      "elf_sha256": "55f2f654c93ca4c7fcef36720492b0bbd855e758e94eb6e5c19aa61ce1a39c2f",
+      "expected": "11000000000000002200000000000000",
+      "model_cycles": 19,
+      "qemu": "11000000000000002200000000000000",
+      "qemu_ecalls": 3,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.0626094289473258,
+          "log": "stack-versus-low.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.json"
+          ],
+          "exit": 0,
+          "seconds": 2.7737203929573298,
+          "log": "stack-versus-low.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.json"
+          ],
+          "exit": 0,
+          "seconds": 0.18294065701775253,
+          "log": "stack-versus-low.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 457960,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.json"
+          ],
+          "exit": 1,
+          "seconds": 0.07514081196859479,
+          "log": "stack-versus-low.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.034973222005646676,
+          "log": "stack-versus-low.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.json"
+          ],
+          "exit": 1,
+          "seconds": 0.009783742018043995,
+          "log": "stack-versus-low.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/stack-versus-low.json"
+          ],
+          "exit": 1,
+          "seconds": 0.005794226017314941,
+          "log": "stack-versus-low.reject-key.log"
+        }
+      }
+    },
+    {
+      "case": "top-word-widths",
+      "elf_sha256": "dc2c4c7604cce7665c20c1da0d608bb8e8ef8b3db8abd61027903b178214f7b7",
+      "expected": "80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffff8080ffffffffff80ff80ffffff80ffffff",
+      "model_cycles": 52,
+      "qemu": "80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffffff80ffffffffffff8080ffffffffff80ff80ffffff80ffffff",
+      "qemu_ecalls": 11,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.13987161399563774,
+          "log": "top-word-widths.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 4.125249462027568,
+          "log": "top-word-widths.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.json"
+          ],
+          "exit": 0,
+          "seconds": 0.1126258599688299,
+          "log": "top-word-widths.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 488116,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.11153105599805713,
+          "log": "top-word-widths.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.14756948599824682,
+          "log": "top-word-widths.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.031423993001226336,
+          "log": "top-word-widths.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/top-word-widths.json"
+          ],
+          "exit": 1,
+          "seconds": 0.008656335005071014,
+          "log": "top-word-widths.reject-key.log"
+        }
+      }
+    },
+    {
+      "case": "sparse-initial-zero-bss-high",
+      "elf_sha256": "6b33749a440538ca5a4391e4ecf711bb19ab6f1aa71496ef7ed6fe2d3997b971",
+      "expected": "810000000000000000110000220000000000000102030405060000000000000000000000000000000a141e28323c46504100000000000000",
+      "model_cycles": 57,
+      "qemu": "810000000000000000110000220000000000000102030405060000000000000000000000000000000a141e28323c46504100000000000000",
+      "qemu_ecalls": 8,
+      "qemu_match": true,
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.vk"
+          ],
+          "exit": 0,
+          "seconds": 0.13009109103586525,
+          "log": "sparse-initial-zero-bss-high.native0.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.json"
+          ],
+          "exit": 0,
+          "seconds": 3.275786900019739,
+          "log": "sparse-initial-zero-bss-high.native1.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.json"
+          ],
+          "exit": 0,
+          "seconds": 0.13818722101859748,
+          "log": "sparse-initial-zero-bss-high.verify.log"
+        }
+      ],
+      "honest": true,
+      "proof_bytes": 486924,
+      "vk_bytes": 155,
+      "rejections": {
+        "proof": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.modified",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.json"
+          ],
+          "exit": 1,
+          "seconds": 0.11402453103801236,
+          "log": "sparse-initial-zero-bss-high.reject-proof.log"
+        },
+        "output": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.wrong-output.json"
+          ],
+          "exit": 1,
+          "seconds": 0.04530833597527817,
+          "log": "sparse-initial-zero-bss-high.reject-output.log"
+        },
+        "request": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.vk",
+            "--cycles",
+            "4095",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.json"
+          ],
+          "exit": 1,
+          "seconds": 0.01899810996837914,
+          "log": "sparse-initial-zero-bss-high.reject-request.log"
+        },
+        "key": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/other.vk",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.proof",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/ram-address-d/repaired-scenarios/sparse-initial-zero-bss-high.json"
+          ],
+          "exit": 1,
+          "seconds": 0.004943860985804349,
+          "log": "sparse-initial-zero-bss-high.reject-key.log"
+        }
+      }
+    }
+  ]
+}
