@@ -71,8 +71,9 @@ fn violations(records: &[StepRecord], index: usize, a: u32) -> Vec<String> {
 }
 
 #[test]
-fn zero_data_cannot_hide_misalignment_or_upper_address_bits() {
+fn zero_data_cannot_hide_misalignment_and_data_addresses_keep_modulo32_abi() {
     let mut faults = 0;
+    let mut wrapped = 0;
     for store in [false, true] {
         for kind in 0..if store { 4 } else { 7 } {
             let (records, index, a) = fixture(store, kind);
@@ -105,20 +106,21 @@ fn zero_data_cannot_hide_misalignment_or_upper_address_bits() {
             for high in 32..64 {
                 let mut changed = records.clone();
                 changed[index].rs1v = 1 << high;
-                assert_eq!(
-                    violations(&changed, index, a),
-                    ["memory.address_range"],
+                assert!(
+                    violations(&changed, index, a).is_empty(),
                     "{store}/{kind}/{high}"
                 );
-                faults += 1;
+                wrapped += 1;
             }
         }
     }
-    println!("MEMORY_FAULT_CONSTRAINTS rejected={faults} upper_bits=32..63 widths=1,2,4,8 zero_data=BOUND");
+    println!(
+        "MEMORY_ALIGNMENT rejected={faults} modulo32_rows={wrapped} widths=1,2,4,8 zero_data=BOUND"
+    );
 }
 
 #[test]
-fn both_executors_reject_full_width_out_of_range_effective_addresses() {
+fn both_executors_preserve_modulo32_data_effective_addresses() {
     for store in [false, true] {
         // t0=1; slli t0,t0,32; load/store zero at (t0).
         let access = if store {
@@ -138,9 +140,7 @@ fn both_executors_reject_full_width_out_of_range_effective_addresses() {
         let program = load(&build_test_elf(0x1000, &[(0x1000, PF_R | PF_X, bytes)])).unwrap();
         assert!(matches!(
             mvm::interp::run(&program, [0; 32], 128),
-            Err(mvm::abi::Fault::DataAddressOutOfRange {
-                addr: 0x1_0000_0000
-            })
+            Ok(mvm::interp::RunEnd::Halted { .. })
         ));
         assert!(matches!(
             run_micro_with(
@@ -150,9 +150,7 @@ fn both_executors_reject_full_width_out_of_range_effective_addresses() {
                 128,
                 &mut |_| {}
             ),
-            Err(mvm::abi::Fault::DataAddressOutOfRange {
-                addr: 0x1_0000_0000
-            })
+            Ok(mvm::micro::MicroEnd::Halted { .. })
         ));
     }
 }

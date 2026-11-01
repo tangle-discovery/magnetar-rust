@@ -54,8 +54,6 @@ pub enum Fault {
     LoadMisaligned { addr: u32, width: u8 },
     /// Store effective address not naturally aligned.
     StoreMisaligned { addr: u32, width: u8 },
-    /// The full RV64 effective data address is outside the guest space.
-    DataAddressOutOfRange { addr: u64 },
     /// A store whose byte range `[addr, addr+width)` intersects any PF_X
     /// range (IMEM is immutable).
     StoreToImem { addr: u32 },
@@ -94,8 +92,6 @@ impl core::fmt::Display for Fault {
                 f,
                 "FAULT store misaligned: addr=0x{addr:08x} width={width} (ABI: naturally aligned stores)"
             ),
-            Fault::DataAddressOutOfRange { addr } => write!(f,
-                "FAULT data address out of range: addr=0x{addr:016x} outside [0,2^32)"),
             Fault::StoreToImem { addr } => write!(
                 f,
                 "FAULT store into IMEM: addr=0x{addr:08x} intersects a PF_X range (IMEM is immutable)"
@@ -125,11 +121,6 @@ impl core::fmt::Display for Fault {
 }
 
 impl std::error::Error for Fault {}
-
-/// Validate after the RV64 wrapping addition, before alignment/access.
-pub fn data_address(addr: u64) -> Result<u32, Fault> {
-    u32::try_from(addr).map_err(|_| Fault::DataAddressOutOfRange { addr })
-}
 
 /// Outcome of an execution attempt, parameterized over a host-defined payload
 /// `H` (e.g. the output tape, a trace handle, or `()`). This is the shared

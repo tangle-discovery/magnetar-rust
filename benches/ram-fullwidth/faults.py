@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native fault controls for the full-width data-address source constraints.
+"""Native natural-alignment controls, preserving modulo32 data addresses.
 
 The Rust memory_faults property checks the R1CS itself on self-consistent
 invalid rows. This companion checks that the actual prover CLI reports the
@@ -39,8 +39,6 @@ def main():
     seed.write_bytes(bytes(range(32)))
     cases = []
     for store in [False, True]:
-        for bit in range(32, 64):
-            cases.append((store, 0, 1, bit, 'DataAddressOutOfRange'))
         for kind in range(4 if store else 7):
             width = 1 << kind if store else [1, 2, 4, 8, 1, 2, 4][kind]
             if width > 1:
@@ -62,8 +60,7 @@ def main():
         (out / f'fault-{i}.stderr').write_bytes(run.stderr)
         diagnostic = (run.stdout + run.stderr).decode(errors='replace')
         # protocol3 prints typed fault Debug names; Display text is also accepted.
-        token = {'DataAddressOutOfRange': 'data address out of range',
-                 'StoreMisaligned': 'store misaligned', 'LoadMisaligned': 'load misaligned'}[expected]
+        token = {'StoreMisaligned': 'store misaligned', 'LoadMisaligned': 'load misaligned'}[expected]
         assert run.returncode != 0 and not proof.exists(), (i, diagnostic)
         assert expected in diagnostic or token in diagnostic, (i, expected, diagnostic)
         receipt['cases'].append({'store': store, 'kind': kind, 'upper_bit': bit,
@@ -72,7 +69,7 @@ def main():
         (out / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     receipt['status'] = 'PASS'
     (out / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
-    print(f'NATIVE_MEMORY_FAULTS rejected={len(cases)} proof_files=0 upper_bits=32..63 widths=1,2,4,8')
+    print(f'NATIVE_MEMORY_ALIGNMENT rejected={len(cases)} proof_files=0 data_EA=modulo32 widths=1,2,4,8')
 
 
 if __name__ == '__main__':

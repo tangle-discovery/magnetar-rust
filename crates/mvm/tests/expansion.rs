@@ -487,9 +487,7 @@ impl<'a> RefVm<'a> {
                 }
             }
             0x03 => {
-                let full = self.rd(rs1).wrapping_add(iimm as u64);
-                if full > u32::MAX as u64 { return Err(Fault::DataAddressOutOfRange { addr: full }); }
-                let addr = full as u32;
+                let addr = self.rd(rs1).wrapping_add(iimm as u64) as u32;
                 let (width, signed) = match f3 {
                     0 => (1u32, true),
                     1 => (2, true),
@@ -523,9 +521,7 @@ impl<'a> RefVm<'a> {
                 self.wr(rd, v);
             }
             0x23 => {
-                let full = self.rd(rs1).wrapping_add(simm as u64);
-                if full > u32::MAX as u64 { return Err(Fault::DataAddressOutOfRange { addr: full }); }
-                let addr = full as u32;
+                let addr = self.rd(rs1).wrapping_add(simm as u64) as u32;
                 let width = 1u32 << f3;
                 if addr % width != 0 {
                     return Err(Fault::StoreMisaligned {
@@ -1941,9 +1937,9 @@ fn gate_large_program_expansion() {
 fn gate_edge_top_of_memory_store() {
     // SD/LD at 0xffff_fff8 (the last aligned word below 2^32).
     let mut a = asm::Asm::new(0x1000);
-    a.addi(T0, ZERO, -8); // RV64 -8, then explicitly zero-extend to u32.
+    a.addi(T0, ZERO, -8);
     a.slli(T0, T0, 32);
-    a.srli(T0, T0, 32); // actual full RV64 address 0x00000000_fffffff8
+    a.srli(T0, T0, 32); // actual unsigned0xfffffff8, not old signed0xffffffffffffeff8
     a.li(T1, 0x77);
     a.sd(T1, T0, 0);
     a.ld(T2, T0, 0);
@@ -1958,13 +1954,13 @@ fn gate_edge_top_of_memory_store() {
     let (i, v) = cross_check(&w, 10_000);
     assert_eq!(i, 13);
     assert_eq!(v, 13);
-    // The formerly implicit truncation is a fault, not another spelling
-    // of the last word. All three engines must reject the signed address.
+    // Data effective addresses wrap; control-target high-bit rules are
+    // independent. A signed-8 data address aliases the same last word.
     let mut a=asm::Asm::new(0x1000);
     a.addi(T0,ZERO,-8);a.sd(ZERO,T0,0);halt(&mut a);
     let (_,code)=a.fini();
-    assert_eq!(cross_fault("signed-top-address",&make_elf(&code,&[]),[0;32]),
-        Fault::DataAddressOutOfRange{addr:u64::MAX-7});
+    let alias=Workload{name:"data-modulo32",elf:make_elf(&code,&[]),input:[0;32]};
+    assert_eq!(cross_check(&alias,1000),(5,5));
 }
 
 #[test]

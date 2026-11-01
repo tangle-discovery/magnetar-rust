@@ -166,7 +166,6 @@ fn fuzz_loader_never_panics() {
                         | Fault::DecodeInvalid { .. }
                         | Fault::LoadMisaligned { .. }
                         | Fault::StoreMisaligned { .. }
-                        | Fault::DataAddressOutOfRange { .. }
                         | Fault::StoreToImem { .. }
                         | Fault::Ebreak { .. }
                         | Fault::EcallInvalidA7 { .. }

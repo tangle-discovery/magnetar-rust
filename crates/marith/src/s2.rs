@@ -287,11 +287,6 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     );
 
     // ---- tape emission ----
-    // The guest data space is [0,2^32). Check the entire effective sum,
-    // not a host-side u32 cast. Bit-valued SUM makes this packing injective.
-    b.row("memory.address_range", "(LOAD+STORE) * pack(SUM[32..64]) = 0",
-        vec![(c.fclass(class::LOAD), 1), (c.fclass(class::STORE), 1)],
-        (32..64).map(|i| (c.a(ab::SUM, i), beta(i - 32))).collect(), vec![]);
     // [witness-diet DIET#1] TAPEP is gone: s1's tape.byte/tape.zero
     // select-equality rows bind TAPE.BYTES to the hasbyte-masked rs2v
     // directly (bit-level over F2); the packed bind is no longer needed.
