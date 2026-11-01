@@ -1,0 +1,617 @@
+== building normalize ==
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around function argument
+   --> guests/tools/normalize/src/rvc.rs:353:21
+    |
+353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+    |                     ^                                                        ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
+    |
+
+warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.06s
+== guest fibonacci ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest hot-cell-increment ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest stream-copy ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest pointer-chase ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest binary-search ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest radix-sort-u64 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest lz4-decode ==
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:48:25
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+48 |             let token = unsafe { *bp.add(ip) } as usize;
+   |                         ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:53:27
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+53 |                 let ext = unsafe { *bp.add(ip) } as usize;
+   |                           ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:59:17
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+59 |                 unsafe { *op.add(w) = *bp.add(ip) };
+   |                 ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:69:18
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+69 |                 (unsafe { *bp.add(ip) } as usize) | ((unsafe { *bp.add(ip + 1) } as usize) << 8);
+   |                  ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:69:55
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+69 |                 (unsafe { *bp.add(ip) } as usize) | ((unsafe { *bp.add(ip + 1) } as usize) << 8);
+   |                                                       ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:75:31
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+75 |                 let mut ext = unsafe { *bp.add(ip) } as usize;
+   |                               ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:79:27
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+79 |                     ext = unsafe { *bp.add(ip) } as usize;
+   |                           ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> guests/src/lz4-decode/main.rs:86:17
+   |
+21 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+86 |                 unsafe { *op.add(w) = *op.add(w - off) };
+   |                 ^^^^^^ unnecessary `unsafe` block
+
+warning: creating a shared reference to mutable static
+  --> guests/src/lz4-decode/main.rs:39:18
+   |
+39 |         let bp = BLOCK.as_ptr();
+   |                  ^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: `#[warn(static_mut_refs)]` on by default
+
+warning: creating a mutable reference to mutable static
+  --> guests/src/lz4-decode/main.rs:40:18
+   |
+40 |         let op = OUT.as_mut_ptr();
+   |                  ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 14 warnings emitted
+
+== guest varint-decode ==
+warning: unnecessary `unsafe` block
+  --> guests/src/varint-decode/main.rs:28:17
+   |
+17 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+28 |                 unsafe {
+   |                 ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+  --> guests/src/varint-decode/main.rs:45:28
+   |
+17 |     unsafe {
+   |     ------ because it's nested under this `unsafe` block
+...
+45 |                 let byte = unsafe { *BUF.as_ptr().add(ip) } as u64;
+   |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: creating a mutable reference to mutable static
+  --> guests/src/varint-decode/main.rs:29:22
+   |
+29 |                     *BUF.as_mut_ptr().add(LEN) = byte;
+   |                      ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+   = note: `#[warn(static_mut_refs)]` on by default
+
+warning: creating a shared reference to mutable static
+  --> guests/src/varint-decode/main.rs:45:38
+   |
+45 |                 let byte = unsafe { *BUF.as_ptr().add(ip) } as u64;
+   |                                      ^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 8 warnings emitted
+
+== guest sha256 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest keccak-f1600 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest sha256-merkle-path ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest erc20-transfer ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest erc20-transfer-from ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest erc20-mixed-block ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+== guest evm-erc20-transfer ==
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:126:22
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+126 |             let op = unsafe { *code.add(pc) } as usize;
+    |                      ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:136:36
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+136 |                     let v: U256 = [unsafe { *CODE.as_ptr().add(pc) } as u64, 0, 0, 0];
+    |                                    ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:163:29
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+163 |                     let v = unsafe { *STACK.as_ptr().add(SP - 2) };
+    |                             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:169:29
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+169 |                     let t = unsafe { *p.add(SP - 1) };
+    |                             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:170:21
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+170 |                     unsafe { *p.add(SP - 1) = *p.add(SP - 2) };
+    |                     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:171:21
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+171 |                     unsafe { *p.add(SP - 2) = t };
+    |                     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> guests/src/evm-erc20-transfer/main.rs:202:47
+    |
+ 96 |     unsafe {
+    |     ------ because it's nested under this `unsafe` block
+...
+202 |                         if dv < CODE.len() && unsafe { *CODE.as_ptr().add(dv) } == 0x5b {
+    |                                               ^^^^^^ unnecessary `unsafe` block
+
+warning: creating a mutable reference to mutable static
+  --> guests/src/evm-erc20-transfer/main.rs:36:6
+   |
+36 |     *STACK.as_mut_ptr().add(SP) = v;
+   |      ^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+   = note: `#[warn(static_mut_refs)]` on by default
+
+warning: creating a shared reference to mutable static
+  --> guests/src/evm-erc20-transfer/main.rs:42:6
+   |
+42 |     *STACK.as_ptr().add(SP)
+   |      ^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+   --> guests/src/evm-erc20-transfer/main.rs:163:39
+    |
+163 |                     let v = unsafe { *STACK.as_ptr().add(SP - 2) };
+    |                                       ^^^^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a mutable reference to mutable static
+   --> guests/src/evm-erc20-transfer/main.rs:168:29
+    |
+168 |                     let p = STACK.as_mut_ptr();
+    |                             ^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 15 warnings emitted
+
+== workload tests (reference interpreter vs independent spec) ==
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around function argument
+   --> guests/tools/normalize/src/rvc.rs:353:21
+    |
+353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+    |                     ^                                                        ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
+    |
+
+warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+   Compiling normalize v0.1.0 (/home/agent/workspace/repo/guests/tools/normalize)
+warning: `normalize` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 3.61s
+     Running tests/interp_workloads.rs (target/release/deps/interp_workloads-c2260858216177b4)
+
+running 2 tests
+test workload_cycle_counts ... ok
+test workloads_via_reference_interpreter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+== workload tests (mvm loader+interpreter) ==
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+    Finished `release` profile [optimized] target(s) in 3.28s
+     Running tests/workloads.rs (target/release/deps/workloads-ddda4061629b9323)
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+== all guests built and verified ==

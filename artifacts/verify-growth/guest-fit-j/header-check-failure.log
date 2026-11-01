@@ -1,0 +1,13 @@
+ROUND_OUTPUT_PASS 37 cases
+QEMU_STEP_PASS 0 4705
+QEMU_STEP_PASS 1 4713
+QEMU_STEP_PASS 2 4705
+QEMU_STEP_PASS 3 4709
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/scripts/check-guest-fit.py", line 125, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/agent/workspace/repo/scripts/check-guest-fit.py", line 116, in main
+    raw=proof.read_bytes();assert struct.unpack_from('<IIQ',raw,8)==(row['rows']['padded_rows'].bit_length()-1,n,budget)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

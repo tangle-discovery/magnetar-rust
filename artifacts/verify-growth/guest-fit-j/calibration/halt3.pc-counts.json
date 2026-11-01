@@ -1,0 +1,17 @@
+[
+  {
+    "pc": 4096,
+    "instruction_hex": "00000513",
+    "count": 1
+  },
+  {
+    "pc": 4100,
+    "instruction_hex": "05d00893",
+    "count": 1
+  },
+  {
+    "pc": 4104,
+    "instruction_hex": "00000073",
+    "count": 1
+  }
+]

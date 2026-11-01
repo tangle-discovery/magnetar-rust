@@ -1,0 +1,116 @@
+{
+  "guest": "halt3",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "elf_sha256": "34d2891439c1d52df846f256214fdbbbfa6af9e0bf8c8c8bc50f58a26a72403b",
+  "cycles": 3,
+  "output_hex": "",
+  "qemu_argv": [
+    "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+    "-machine",
+    "none",
+    "-cpu",
+    "rv64i",
+    "-m",
+    "4G",
+    "-accel",
+    "tcg,thread=single",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "none",
+    "-nodefaults",
+    "-S",
+    "-chardev",
+    "socket,path=magnetar-cost-41c927f1847b4daeb2c55188a736d0c2,abstract=on,server=on,wait=off,id=gdb0",
+    "-gdb",
+    "chardev:gdb0",
+    "-device",
+    "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/calibration/halt3.elf,cpu-num=0"
+  ],
+  "opcode_classes": {
+    "op-imm": 2,
+    "ecall": 1
+  },
+  "ecall_events": [
+    {
+      "cycle": 3,
+      "pc": 4104,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0,
+      "halt": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "cycles": 3,
+      "pc": 4104,
+      "halted": true,
+      "output_bytes": 0,
+      "registers_sha256": "6300250e4712b76cfdc9510a8f41d77169b063698b70a7a2cf62c6a85c1dc8a2"
+    }
+  ],
+  "ordered_pc_word_sha256": "e53229f455fd4bfbeb3064258ceb4ad33a3b6a67452dd326c374749bca52e67d",
+  "rsp_records": 11,
+  "rsp_sha256": "ec5bb36b30ad0ea2ec5943fb67268851007c78535daf9cb314f85b6f67d9a86b",
+  "pc_cost_trace": "halt3.pc-counts.json",
+  "pc_cost_trace_sha256": "f9865a04959521fa2fbca7b3f5b09c27cd98187525a89aff16c9b61b1e266cc8",
+  "python_qemu_register_comparisons": 4,
+  "outputs_match": true,
+  "fits_4096": true,
+  "scope": "current guest cost; no universal ISA lower bound",
+  "degraded_receipts_rejected": 4,
+  "boundary_commands": [
+    {
+      "argv": [
+        "target/release/rvrun",
+        "artifacts/verify-growth/guest-fit-j/calibration/halt3.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 2 cycles\n"
+    },
+    {
+      "argv": [
+        "target/release/rvrun",
+        "artifacts/verify-growth/guest-fit-j/calibration/halt3.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "3"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 3\n"
+    },
+    {
+      "argv": [
+        "target/release/rvrun",
+        "artifacts/verify-growth/guest-fit-j/calibration/halt3.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 3\n"
+    },
+    {
+      "argv": [
+        "target/release/rvrun",
+        "artifacts/verify-growth/guest-fit-j/calibration/halt3.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "cycles: 3\n"
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "commit": "1d20330b3e66d72ae25501a042787d4eb01fbad2",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-20503f9e212d",
+  "guest": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+  "guest_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "proof_sha256": "0558ff21fa7ce36cc499763f65d1286147c987b11f77fcd9bc4be4bb19afff03",
+  "proof_bytes": 1070152,
+  "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+  "vk_bytes": 155,
+  "cm_g": "880beb9b7c26cd25610ee60315444406ab72e1972e60d45f6da1e5a69a463332",
+  "log_t": 13,
+  "retired": 4713,
+  "output_bytes": 200,
+  "log_l2": 8,
+  "binaries": {
+    "preprocess": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "sha256": "5d2555f9960e43ce0300d12501c006c52430558da7217eda13379c515b30fc98"
+    },
+    "prove": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "sha256": "05f16e54e4c9c6ea503d3dc35ba2d9976e42e66116af6da88b28e34de73086d6"
+    },
+    "verify": {
+      "path": "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "sha256": "fc74e5dfba06ee1240b459456684eab705b4f96ffff8440a096325d8ee870e79"
+    }
+  },
+  "public": {
+    "program": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+    "input": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+  },
+  "environment": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "cases": [
+    {
+      "name": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.21495621399844822,
+      "cpu_s": 0.270829,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/seed.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 15.213919222000186,
+      "cpu_s": 40.51982999999999,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/honest/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/honest/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/honest/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_s": 0.11494500800108653,
+      "cpu_s": 0.07389500000000027,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "coordinated-key-public-identity-rebound",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/coordinated-key-public-identity-rebound/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/coordinated-key-public-identity-rebound/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/coordinated-key-public-identity-rebound/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.016895365000891616,
+      "cpu_s": 0.010381999999999891,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-rom-root/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-rom-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-rom-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.016710005000277306,
+      "cpu_s": 0.009505999999999126,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-ram0-root/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-ram0-root/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-ram0-root/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.033196509999470436,
+      "cpu_s": 0.024138000000001547,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-entry",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-entry/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-entry/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-entry/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03273098600038793,
+      "cpu_s": 0.020873000000002584,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "vk-config",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-config/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-config/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/vk-config/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01691754800049239,
+      "cpu_s": 0.011614000000003344,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-0/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.032996567999362014,
+      "cpu_s": 0.02259999999999973,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "input-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-31/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/input-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03255042499949923,
+      "cpu_s": 0.022913000000002626,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-0/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01632691499980865,
+      "cpu_s": 0.013931000000001248,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-byte-199",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-199/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-199/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-byte-199/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.032996067999192746,
+      "cpu_s": 0.02247300000000152,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-append",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-append/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-append/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-append/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03282220399887592,
+      "cpu_s": 0.030096999999999596,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "output-empty",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-empty/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-empty/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/output-empty/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.017036367000400787,
+      "cpu_s": 0.013910999999998452,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-version/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.008294661000036285,
+      "cpu_s": 0.00510799999999989,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-logT",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-logT/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-logT/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-logT/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01627817200096615,
+      "cpu_s": 0.010303000000001283,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "header-retired",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-retired/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-retired/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/header-retired/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.016301807001582347,
+      "cpu_s": 0.012565999999998745,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-0",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-0/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-0/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-0/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01645707100033178,
+      "cpu_s": 0.012767000000006412,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "cmG-byte-31",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-31/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-31/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/cmG-byte-31/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03284324600099353,
+      "cpu_s": 0.02252900000000224,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-low",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-low/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-low/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-low/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03322850900076446,
+      "cpu_s": 0.030118000000000755,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-input-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-high/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-input-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.032846693000465166,
+      "cpu_s": 0.018470999999999904,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "state-continuity-output-high",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-output-high/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-output-high/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/state-continuity-output-high/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.03252832999896782,
+      "cpu_s": 0.023241999999995322,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "combined-state-version",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/combined-state-version/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/combined-state-version/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/combined-state-version/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01620365799863066,
+      "cpu_s": 0.013490000000005331,
+      "peak_rss_kib": null
+    },
+    {
+      "name": "VS-round-message",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/VS-round-message/vk.bin",
+        "--cycles",
+        "4800",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/VS-round-message/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls/VS-round-message/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/native-controls",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_s": 0.01610302599874558,
+      "cpu_s": 0.009229000000007481,
+      "peak_rss_kib": null
+    }
+  ],
+  "unknowns": [
+    "full hidden gate",
+    "F256 integration",
+    "virtual discharge/continuity/onehot/QROM closure",
+    "paper-scale rate/peakRSS"
+  ],
+  "scope": "CLI statement-integrity mutations, not a full honest-KeyGen forgery test"
+}

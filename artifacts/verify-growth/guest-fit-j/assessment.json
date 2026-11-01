@@ -1,0 +1,44 @@
+{
+  "outcome": "checked partial improvement",
+  "source_closure_commit": "275c9bca8eb2d9ee660055e1524c1a8c9585ab0c",
+  "worker": "magnetar-rust-sandbox-20261031j:s2:s4",
+  "sandbox": "sandbox-20503f9e212d",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-20503f9e212d",
+  "named_page": "pages/magnetar-rust-sandbox/work/verify-growth/guest-fit-j.md",
+  "publication_bundle": "artifacts/verify-growth/guest-fit-j/knowledge-proposal.txt",
+  "elf_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+  "baseline_retired": 7038,
+  "candidate_qemu_retired": [
+    4705,
+    4713,
+    4705,
+    4709
+  ],
+  "candidate_all37_retired_range": [
+    4701,
+    4722
+  ],
+  "zero_seed_reduction": 2333,
+  "virtual_rows": [
+    4706,
+    4714,
+    4706,
+    4710
+  ],
+  "padded_rows": 8192,
+  "requested4096": "all four native prover attempts reject, fit UNKNOWN",
+  "native_proofs": 8,
+  "wrong_requested_budget_rejections": 24,
+  "statement_mutation_rejections": 21,
+  "selfcheck": "14 PASS 0 FAIL 0 SKIP",
+  "fips_controls": 34,
+  "round_boundary_cases": 37,
+  "field_hash_transcript_pcs_changes": false,
+  "full_acceptance": "UNKNOWN; root theorem/security gaps remain gated",
+  "publication_transport": "knowledge_record HTTP502; single report_blocked recovery HTTP502; smaller batch recovery pending",
+  "known_failures": [
+    "receipt reader initially assumed a raw u64 budget instead of framed u32; corrected and resumed with exact ELF/source binding",
+    "an initial Cargo filter selected zero tests; replaced with four continuity and one early-prefix test"
+  ],
+  "next_decision": "integrate faithful partial reduction while preserving exact4096 and all root gates; another construction or cross-round fusion needed for further large reduction"
+}

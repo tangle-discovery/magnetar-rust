@@ -1,0 +1,1 @@
+GUEST_FIT_RECEIPT_PASS cases=37 qemu=4 native_proof_receipts=8; requested4096 rejects; fit UNKNOWN

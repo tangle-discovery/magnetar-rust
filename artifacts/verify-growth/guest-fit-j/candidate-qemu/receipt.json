@@ -1,0 +1,1220 @@
+{
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "elf_sha256": "1936bafaf76cb698cecf580a60e738dc9d289d9567e88f643197639ffbdd495f",
+      "cycles": 4767,
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-545be1deec1e4c7e9c1f2d667090136f,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/specialized/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1592,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2978,
+        "lui": 24,
+        "load": 24
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4716,
+          "pc": 84604,
+          "a7": 3,
+          "a0": 17376452488221285863,
+          "a1": 8,
+          "append_hex": "e7dde140798f25f1"
+        },
+        {
+          "cycle": 4718,
+          "pc": 84612,
+          "a7": 3,
+          "a0": 9571781953733019530,
+          "a1": 8,
+          "append_hex": "8a47c033f9ccd584"
+        },
+        {
+          "cycle": 4720,
+          "pc": 84620,
+          "a7": 3,
+          "a0": 15391093639620504046,
+          "a1": 8,
+          "append_hex": "eea95aa61e2698d5"
+        },
+        {
+          "cycle": 4722,
+          "pc": 84628,
+          "a7": 3,
+          "a0": 13624874521033984333,
+          "a1": 8,
+          "append_hex": "4d49806f304715bd"
+        },
+        {
+          "cycle": 4724,
+          "pc": 84636,
+          "a7": 3,
+          "a0": 10027350355371872343,
+          "a1": 8,
+          "append_hex": "57d05362054e288b"
+        },
+        {
+          "cycle": 4726,
+          "pc": 84644,
+          "a7": 3,
+          "a0": 18417369716475457492,
+          "a1": 8,
+          "append_hex": "d46f8e7f2da497ff"
+        },
+        {
+          "cycle": 4728,
+          "pc": 84652,
+          "a7": 3,
+          "a0": 10448040663659726788,
+          "a1": 8,
+          "append_hex": "c44746a4a0e5fe90"
+        },
+        {
+          "cycle": 4730,
+          "pc": 84660,
+          "a7": 3,
+          "a0": 10113917136857017974,
+          "a1": 8,
+          "append_hex": "762e19d60cda5b8c"
+        },
+        {
+          "cycle": 4732,
+          "pc": 84668,
+          "a7": 3,
+          "a0": 12479658147685402012,
+          "a1": 8,
+          "append_hex": "9c05191bf7a630ad"
+        },
+        {
+          "cycle": 4734,
+          "pc": 84676,
+          "a7": 3,
+          "a0": 3500241080921619556,
+          "a1": 8,
+          "append_hex": "64fc8fd0b75a9330"
+        },
+        {
+          "cycle": 4736,
+          "pc": 84684,
+          "a7": 3,
+          "a0": 16959053435453822517,
+          "a1": 8,
+          "append_hex": "35d617233fa95aeb"
+        },
+        {
+          "cycle": 4738,
+          "pc": 84692,
+          "a7": 3,
+          "a0": 12224711289652453635,
+          "a1": 8,
+          "append_hex": "0321710d26e6a6a9"
+        },
+        {
+          "cycle": 4740,
+          "pc": 84700,
+          "a7": 3,
+          "a0": 9342009439668884831,
+          "a1": 8,
+          "append_hex": "5f55cfdb167ca581"
+        },
+        {
+          "cycle": 4742,
+          "pc": 84708,
+          "a7": 3,
+          "a0": 4879704952849025062,
+          "a1": 8,
+          "append_hex": "26c84703cd31b843"
+        },
+        {
+          "cycle": 4744,
+          "pc": 84716,
+          "a7": 3,
+          "a0": 140226327413610143,
+          "a1": 8,
+          "append_hex": "9f56a5111a2ff201"
+        },
+        {
+          "cycle": 4746,
+          "pc": 84724,
+          "a7": 3,
+          "a0": 424854978622500449,
+          "a1": 8,
+          "append_hex": "61aed9215a63e505"
+        },
+        {
+          "cycle": 4748,
+          "pc": 84732,
+          "a7": 3,
+          "a0": 7259519967065370866,
+          "a1": 8,
+          "append_hex": "f270c98cf2febe64"
+        },
+        {
+          "cycle": 4750,
+          "pc": 84740,
+          "a7": 3,
+          "a0": 7004910057750291985,
+          "a1": 8,
+          "append_hex": "1166c47b95703661"
+        },
+        {
+          "cycle": 4752,
+          "pc": 84748,
+          "a7": 3,
+          "a0": 13293599522548616907,
+          "a1": 8,
+          "append_hex": "cb0ed04f555a7cb8"
+        },
+        {
+          "cycle": 4754,
+          "pc": 84756,
+          "a7": 3,
+          "a0": 10105770293752443592,
+          "a1": 8,
+          "append_hex": "c832cf1c8ae83e8c"
+        },
+        {
+          "cycle": 4756,
+          "pc": 84764,
+          "a7": 3,
+          "a0": 10668034807192757780,
+          "a1": 8,
+          "append_hex": "14263aae22790c94"
+        },
+        {
+          "cycle": 4758,
+          "pc": 84772,
+          "a7": 3,
+          "a0": 1747952066141424100,
+          "a1": 8,
+          "append_hex": "e409c5a224f94118"
+        },
+        {
+          "cycle": 4760,
+          "pc": 84780,
+          "a7": 3,
+          "a0": 1654286879329379778,
+          "a1": 8,
+          "append_hex": "c26504e72635f516"
+        },
+        {
+          "cycle": 4762,
+          "pc": 84788,
+          "a7": 3,
+          "a0": 8500057116360352059,
+          "a1": 8,
+          "append_hex": "3ba1307fe944f675"
+        },
+        {
+          "cycle": 4764,
+          "pc": 84796,
+          "a7": 3,
+          "a0": 16929593379567477321,
+          "a1": 8,
+          "append_hex": "49a2ec5c7bfff1ea"
+        },
+        {
+          "cycle": 4767,
+          "pc": 84808,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82112,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "8505427b11a0e4a666d3b8e1b49d8cfe553a117b7b12437f70e33d6b947c5d9e"
+        },
+        {
+          "cycles": 4767,
+          "pc": 84808,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "e1c01d51b097dfffc1d80ca206bd5c95232a47d50af14cff811f79b243d50925"
+        }
+      ],
+      "ordered_pc_word_sha256": "95607a0d1ebcd6a5b21c7a2fd6475d83bdcf9f53ca2502de58ac4c6ff4f297e5",
+      "rsp_records": 9580,
+      "rsp_sha256": "f92a3a50d3e08f4a91550e1bb5908c753bbbfe357f547997c697b69129504bbd",
+      "pc_cost_trace": "specialized-0.pc-counts.json",
+      "pc_cost_trace_sha256": "243f51e8fa5933cf6a058cde866a2cc939b15f8c67b6ffcc81c7e212dfe1972c",
+      "python_qemu_register_comparisons": 4768,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "elf_sha256": "1936bafaf76cb698cecf580a60e738dc9d289d9567e88f643197639ffbdd495f",
+      "cycles": 4755,
+      "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-85ad97d7a41b4aca86d1270c9d7e2bc8,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/specialized/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1580,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2978,
+        "lui": 24,
+        "load": 24
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4704,
+          "pc": 84604,
+          "a7": 3,
+          "a0": 3498817739936343012,
+          "a1": 8,
+          "append_hex": "e4a3bd6a324c8e30"
+        },
+        {
+          "cycle": 4706,
+          "pc": 84612,
+          "a7": 3,
+          "a0": 502163265098831127,
+          "a1": 8,
+          "append_hex": "1755773bd40af806"
+        },
+        {
+          "cycle": 4708,
+          "pc": 84620,
+          "a7": 3,
+          "a0": 12746571445751027950,
+          "a1": 8,
+          "append_hex": "ee98201832ebe4b0"
+        },
+        {
+          "cycle": 4710,
+          "pc": 84628,
+          "a7": 3,
+          "a0": 12226660981011372220,
+          "a1": 8,
+          "append_hex": "bcd84ff261d3ada9"
+        },
+        {
+          "cycle": 4712,
+          "pc": 84636,
+          "a7": 3,
+          "a0": 7178637759627959295,
+          "a1": 8,
+          "append_hex": "ff9bd42102a59f63"
+        },
+        {
+          "cycle": 4714,
+          "pc": 84644,
+          "a7": 3,
+          "a0": 14805368405496681723,
+          "a1": 8,
+          "append_hex": "fbd46b621f3c77cd"
+        },
+        {
+          "cycle": 4716,
+          "pc": 84652,
+          "a7": 3,
+          "a0": 14686267379256003433,
+          "a1": 8,
+          "append_hex": "690bf6c85e1ad0cb"
+        },
+        {
+          "cycle": 4718,
+          "pc": 84660,
+          "a7": 3,
+          "a0": 12788958994657503213,
+          "a1": 8,
+          "append_hex": "ede7986372827bb1"
+        },
+        {
+          "cycle": 4720,
+          "pc": 84668,
+          "a7": 3,
+          "a0": 16868437271404382433,
+          "a1": 8,
+          "append_hex": "e188045653ba18ea"
+        },
+        {
+          "cycle": 4722,
+          "pc": 84676,
+          "a7": 3,
+          "a0": 9134932421551741320,
+          "a1": 8,
+          "append_hex": "8859ca71a3ccc57e"
+        },
+        {
+          "cycle": 4724,
+          "pc": 84684,
+          "a7": 3,
+          "a0": 13063782721473458441,
+          "a1": 8,
+          "append_hex": "09b14f982be14bb5"
+        },
+        {
+          "cycle": 4726,
+          "pc": 84692,
+          "a7": 3,
+          "a0": 5924797166636370628,
+          "a1": 8,
+          "append_hex": "c40a9ad3a11b3952"
+        },
+        {
+          "cycle": 4728,
+          "pc": 84700,
+          "a7": 3,
+          "a0": 11341366595176346945,
+          "a1": 8,
+          "append_hex": "41b5f744d4a0649d"
+        },
+        {
+          "cycle": 4730,
+          "pc": 84708,
+          "a7": 3,
+          "a0": 10787719683897960808,
+          "a1": 8,
+          "append_hex": "68293a8fe5adb595"
+        },
+        {
+          "cycle": 4732,
+          "pc": 84716,
+          "a7": 3,
+          "a0": 12909906033142215597,
+          "a1": 8,
+          "append_hex": "ad331d35233329b3"
+        },
+        {
+          "cycle": 4734,
+          "pc": 84724,
+          "a7": 3,
+          "a0": 3348989829212773937,
+          "a1": 8,
+          "append_hex": "319e9f8681007a2e"
+        },
+        {
+          "cycle": 4736,
+          "pc": 84732,
+          "a7": 3,
+          "a0": 1901253890284581037,
+          "a1": 8,
+          "append_hex": "adf03d06579c621a"
+        },
+        {
+          "cycle": 4738,
+          "pc": 84740,
+          "a7": 3,
+          "a0": 3578884152288928524,
+          "a1": 8,
+          "append_hex": "0ce374bd2cc0aa31"
+        },
+        {
+          "cycle": 4740,
+          "pc": 84748,
+          "a7": 3,
+          "a0": 2226815361465986482,
+          "a1": 8,
+          "append_hex": "b22d90e8c53ce71e"
+        },
+        {
+          "cycle": 4742,
+          "pc": 84756,
+          "a7": 3,
+          "a0": 11634121691255860394,
+          "a1": 8,
+          "append_hex": "aaecf8b809b474a1"
+        },
+        {
+          "cycle": 4744,
+          "pc": 84764,
+          "a7": 3,
+          "a0": 9207978983991056546,
+          "a1": 8,
+          "append_hex": "a2980c981950c97f"
+        },
+        {
+          "cycle": 4746,
+          "pc": 84772,
+          "a7": 3,
+          "a0": 458654611272579297,
+          "a1": 8,
+          "append_hex": "e1387f5bf0775d06"
+        },
+        {
+          "cycle": 4748,
+          "pc": 84780,
+          "a7": 3,
+          "a0": 11335691151858778781,
+          "a1": 8,
+          "append_hex": "9dc214260b77509d"
+        },
+        {
+          "cycle": 4750,
+          "pc": 84788,
+          "a7": 3,
+          "a0": 8425642961802438948,
+          "a1": 8,
+          "append_hex": "242981fea1e5ed74"
+        },
+        {
+          "cycle": 4752,
+          "pc": 84796,
+          "a7": 3,
+          "a0": 11612747838895196075,
+          "a1": 8,
+          "append_hex": "ab8788eba1c428a1"
+        },
+        {
+          "cycle": 4755,
+          "pc": 84808,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82152,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "9f773ce8307dc3c39dce7cb7e32b0cb0b39b2a93ecc556581544ff30f56fbb85"
+        },
+        {
+          "cycles": 4755,
+          "pc": 84808,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "ca291c6a78f4e5224757fbd89611465dbb653b2005cdcd772ffde11a1c7b9a06"
+        }
+      ],
+      "ordered_pc_word_sha256": "60253f166826a6320ccacdeb2eff1ec750e5304dfa0a0c703ef86cbfbd99117b",
+      "rsp_records": 9556,
+      "rsp_sha256": "0c66c5ac1a9ef998e193c808596b30b2a2e716f0e9524cd30fce41ed0eefadec",
+      "pc_cost_trace": "specialized-1.pc-counts.json",
+      "pc_cost_trace_sha256": "96b900ea75216599eec41f8fc8e518717fada5dd3f7ba72695ec6015ae591417",
+      "python_qemu_register_comparisons": 4756,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+      "seed_sha256": "72bfeba97893581671036cbba8364ad11446b12d5b9db74aa684d946f507fe24",
+      "elf_sha256": "1936bafaf76cb698cecf580a60e738dc9d289d9567e88f643197639ffbdd495f",
+      "cycles": 4761,
+      "output_hex": "ad2a0672384cb4c17cb757ae572957d6947ca2f5de2ac24b63e1e7ccd130eca18421115c33314668cfb6073d97621df18ddae9d0d69a4354febe78a3a40247b7fb0a99d200446192510a7a792c1373ef27e4632043fb405c2098d25718eabb5990e8b8a920d54470b068e831565f53b54cc31a18fdf948fa0b30464d4f8ff395ab7c0c9fb3da5389b086c00cfd6197cc13a4ccdcc816895474fdd9892709fa0716725e762e81830ae23b89a75f1202ee4a011f53923b30be0868198853d49913fb1e9693ed9e12a8",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-a878f87832ec4e389d18ce3b6a48d330,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/specialized/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1586,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2978,
+        "lui": 24,
+        "load": 24
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4710,
+          "pc": 84604,
+          "a7": 3,
+          "a0": 13957864950442896045,
+          "a1": 8,
+          "append_hex": "ad2a0672384cb4c1"
+        },
+        {
+          "cycle": 4712,
+          "pc": 84612,
+          "a7": 3,
+          "a0": 15444858903654283132,
+          "a1": 8,
+          "append_hex": "7cb757ae572957d6"
+        },
+        {
+          "cycle": 4714,
+          "pc": 84620,
+          "a7": 3,
+          "a0": 5458972835418635412,
+          "a1": 8,
+          "append_hex": "947ca2f5de2ac24b"
+        },
+        {
+          "cycle": 4716,
+          "pc": 84628,
+          "a7": 3,
+          "a0": 11667754412254159203,
+          "a1": 8,
+          "append_hex": "63e1e7ccd130eca1"
+        },
+        {
+          "cycle": 4718,
+          "pc": 84636,
+          "a7": 3,
+          "a0": 7513747124971970948,
+          "a1": 8,
+          "append_hex": "8421115c33314668"
+        },
+        {
+          "cycle": 4720,
+          "pc": 84644,
+          "a7": 3,
+          "a0": 17374151339168741071,
+          "a1": 8,
+          "append_hex": "cfb6073d97621df1"
+        },
+        {
+          "cycle": 4722,
+          "pc": 84652,
+          "a7": 3,
+          "a0": 6071866970044226189,
+          "a1": 8,
+          "append_hex": "8ddae9d0d69a4354"
+        },
+        {
+          "cycle": 4724,
+          "pc": 84660,
+          "a7": 3,
+          "a0": 13206527338427760382,
+          "a1": 8,
+          "append_hex": "febe78a3a40247b7"
+        },
+        {
+          "cycle": 4726,
+          "pc": 84668,
+          "a7": 3,
+          "a0": 10547786572602346235,
+          "a1": 8,
+          "append_hex": "fb0a99d200446192"
+        },
+        {
+          "cycle": 4728,
+          "pc": 84676,
+          "a7": 3,
+          "a0": 17254155679124032081,
+          "a1": 8,
+          "append_hex": "510a7a792c1373ef"
+        },
+        {
+          "cycle": 4730,
+          "pc": 84684,
+          "a7": 3,
+          "a0": 6647589315723650087,
+          "a1": 8,
+          "append_hex": "27e4632043fb405c"
+        },
+        {
+          "cycle": 4732,
+          "pc": 84692,
+          "a7": 3,
+          "a0": 6466019080294012960,
+          "a1": 8,
+          "append_hex": "2098d25718eabb59"
+        },
+        {
+          "cycle": 4734,
+          "pc": 84700,
+          "a7": 3,
+          "a0": 8089825166927390864,
+          "a1": 8,
+          "append_hex": "90e8b8a920d54470"
+        },
+        {
+          "cycle": 4736,
+          "pc": 84708,
+          "a7": 3,
+          "a0": 13065891767741081776,
+          "a1": 8,
+          "append_hex": "b068e831565f53b5"
+        },
+        {
+          "cycle": 4738,
+          "pc": 84716,
+          "a7": 3,
+          "a0": 18034939573231600460,
+          "a1": 8,
+          "append_hex": "4cc31a18fdf948fa"
+        },
+        {
+          "cycle": 4740,
+          "pc": 84724,
+          "a7": 3,
+          "a0": 10805137501753585675,
+          "a1": 8,
+          "append_hex": "0b30464d4f8ff395"
+        },
+        {
+          "cycle": 4742,
+          "pc": 84732,
+          "a7": 3,
+          "a0": 9895493271265508523,
+          "a1": 8,
+          "append_hex": "ab7c0c9fb3da5389"
+        },
+        {
+          "cycle": 4744,
+          "pc": 84740,
+          "a7": 3,
+          "a0": 14742359644689172144,
+          "a1": 8,
+          "append_hex": "b086c00cfd6197cc"
+        },
+        {
+          "cycle": 4746,
+          "pc": 84748,
+          "a7": 3,
+          "a0": 6091425022948975635,
+          "a1": 8,
+          "append_hex": "13a4ccdcc8168954"
+        },
+        {
+          "cycle": 4748,
+          "pc": 84756,
+          "a7": 3,
+          "a0": 574781967864298868,
+          "a1": 8,
+          "append_hex": "74fdd9892709fa07"
+        },
+        {
+          "cycle": 4750,
+          "pc": 84764,
+          "a7": 3,
+          "a0": 757591198882755094,
+          "a1": 8,
+          "append_hex": "16725e762e81830a"
+        },
+        {
+          "cycle": 4752,
+          "pc": 84772,
+          "a7": 3,
+          "a0": 17150290533022252002,
+          "a1": 8,
+          "append_hex": "e23b89a75f1202ee"
+        },
+        {
+          "cycle": 4754,
+          "pc": 84780,
+          "a7": 3,
+          "a0": 13704519165734224202,
+          "a1": 8,
+          "append_hex": "4a011f53923b30be"
+        },
+        {
+          "cycle": 4756,
+          "pc": 84788,
+          "a7": 3,
+          "a0": 1412393413388101640,
+          "a1": 8,
+          "append_hex": "0868198853d49913"
+        },
+        {
+          "cycle": 4758,
+          "pc": 84796,
+          "a7": 3,
+          "a0": 12110917091173211899,
+          "a1": 8,
+          "append_hex": "fb1e9693ed9e12a8"
+        },
+        {
+          "cycle": 4761,
+          "pc": 84808,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82120,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "5d6003a56ff97708e029e7bde49f629ba69d0c028ab2953108002817533e5e04"
+        },
+        {
+          "cycles": 4761,
+          "pc": 84808,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "d34f9843448b7d342adfb2f2a554933ab91fe6417a237a65c9f221244d1ded14"
+        }
+      ],
+      "ordered_pc_word_sha256": "52ea2f6b7630a0b368680644c3dd185e2e716ca9d71765d0947d685d3f4851bc",
+      "rsp_records": 9568,
+      "rsp_sha256": "5fd0b8e45ca21619fb15286dd82f61996fcbec6444355b68e2500fb25a0c323b",
+      "pc_cost_trace": "specialized-2.pc-counts.json",
+      "pc_cost_trace_sha256": "8237e6e5a610141460d56a3997191f78e44d7a5ee546c32d2112dc2a0b30518e",
+      "python_qemu_register_comparisons": 4762,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+      "seed_sha256": "59ddf79e6f294aa1e3b73f6d682a0344f3e27edd0338ac77b6be995376bfef3c",
+      "elf_sha256": "1936bafaf76cb698cecf580a60e738dc9d289d9567e88f643197639ffbdd495f",
+      "cycles": 4757,
+      "output_hex": "1c5a93c45e0b6648e5ade14de9d4e01707bd8568ae911a64a34a910636a1c1101cbfba53f029c2ce6966acecc973b3641062da820f28ed992d82bf95e3eb3c77e05a36129d2500818527339ca30d4cb1f19e63e4fc3344b20a4e6153864624d89e7c815622ff678f308f8ec95d29698635d340f2f3fdb76a340361071d7922e04fb363a3f7ee4bbfa0896663f0f68642f3180e4746508f7c5cf740c354c2d39a516538ea5bdc200d16ce86291b2bd8b6e5c5230e67edadf9da2f70c2ab81afd85cbc5bd701ed6447",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-f25b4b0e4650426080788c11154f72cc,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/specialized/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1582,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2978,
+        "lui": 24,
+        "load": 24
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4706,
+          "pc": 84604,
+          "a7": 3,
+          "a0": 5216869720008120860,
+          "a1": 8,
+          "append_hex": "1c5a93c45e0b6648"
+        },
+        {
+          "cycle": 4708,
+          "pc": 84612,
+          "a7": 3,
+          "a0": 1720609156154633701,
+          "a1": 8,
+          "append_hex": "e5ade14de9d4e017"
+        },
+        {
+          "cycle": 4710,
+          "pc": 84620,
+          "a7": 3,
+          "a0": 7213237931451202823,
+          "a1": 8,
+          "append_hex": "07bd8568ae911a64"
+        },
+        {
+          "cycle": 4712,
+          "pc": 84628,
+          "a7": 3,
+          "a0": 1207423428522494627,
+          "a1": 8,
+          "append_hex": "a34a910636a1c110"
+        },
+        {
+          "cycle": 4714,
+          "pc": 84636,
+          "a7": 3,
+          "a0": 14898516629468659484,
+          "a1": 8,
+          "append_hex": "1cbfba53f029c2ce"
+        },
+        {
+          "cycle": 4716,
+          "pc": 84644,
+          "a7": 3,
+          "a0": 7256270735720343145,
+          "a1": 8,
+          "append_hex": "6966acecc973b364"
+        },
+        {
+          "cycle": 4718,
+          "pc": 84652,
+          "a7": 3,
+          "a0": 11091565504368370192,
+          "a1": 8,
+          "append_hex": "1062da820f28ed99"
+        },
+        {
+          "cycle": 4720,
+          "pc": 84660,
+          "a7": 3,
+          "a0": 8592001551818523181,
+          "a1": 8,
+          "append_hex": "2d82bf95e3eb3c77"
+        },
+        {
+          "cycle": 4722,
+          "pc": 84668,
+          "a7": 3,
+          "a0": 9295470987438349024,
+          "a1": 8,
+          "append_hex": "e05a36129d250081"
+        },
+        {
+          "cycle": 4724,
+          "pc": 84676,
+          "a7": 3,
+          "a0": 12775601239294683013,
+          "a1": 8,
+          "append_hex": "8527339ca30d4cb1"
+        },
+        {
+          "cycle": 4726,
+          "pc": 84684,
+          "a7": 3,
+          "a0": 12845449198424006385,
+          "a1": 8,
+          "append_hex": "f19e63e4fc3344b2"
+        },
+        {
+          "cycle": 4728,
+          "pc": 84692,
+          "a7": 3,
+          "a0": 15574650954092465674,
+          "a1": 8,
+          "append_hex": "0a4e6153864624d8"
+        },
+        {
+          "cycle": 4730,
+          "pc": 84700,
+          "a7": 3,
+          "a0": 10333508392970189982,
+          "a1": 8,
+          "append_hex": "9e7c815622ff678f"
+        },
+        {
+          "cycle": 4732,
+          "pc": 84708,
+          "a7": 3,
+          "a0": 9685317956427222832,
+          "a1": 8,
+          "append_hex": "308f8ec95d296986"
+        },
+        {
+          "cycle": 4734,
+          "pc": 84716,
+          "a7": 3,
+          "a0": 7689894112941626165,
+          "a1": 8,
+          "append_hex": "35d340f2f3fdb76a"
+        },
+        {
+          "cycle": 4736,
+          "pc": 84724,
+          "a7": 3,
+          "a0": 16150604379288830772,
+          "a1": 8,
+          "append_hex": "340361071d7922e0"
+        },
+        {
+          "cycle": 4738,
+          "pc": 84732,
+          "a7": 3,
+          "a0": 13784373831863087951,
+          "a1": 8,
+          "append_hex": "4fb363a3f7ee4bbf"
+        },
+        {
+          "cycle": 4740,
+          "pc": 84740,
+          "a7": 3,
+          "a0": 4793790365702719904,
+          "a1": 8,
+          "append_hex": "a0896663f0f68642"
+        },
+        {
+          "cycle": 4742,
+          "pc": 84748,
+          "a7": 3,
+          "a0": 8975480845142726899,
+          "a1": 8,
+          "append_hex": "f3180e4746508f7c"
+        },
+        {
+          "cycle": 4744,
+          "pc": 84756,
+          "a7": 3,
+          "a0": 11156474371235706716,
+          "a1": 8,
+          "append_hex": "5cf740c354c2d39a"
+        },
+        {
+          "cycle": 4746,
+          "pc": 84764,
+          "a7": 3,
+          "a0": 945998209077503313,
+          "a1": 8,
+          "append_hex": "516538ea5bdc200d"
+        },
+        {
+          "cycle": 4748,
+          "pc": 84772,
+          "a7": 3,
+          "a0": 13175328105533197846,
+          "a1": 8,
+          "append_hex": "16ce86291b2bd8b6"
+        },
+        {
+          "cycle": 4750,
+          "pc": 84780,
+          "a7": 3,
+          "a0": 17991297113289639397,
+          "a1": 8,
+          "append_hex": "e5c5230e67edadf9"
+        },
+        {
+          "cycle": 4752,
+          "pc": 84788,
+          "a7": 3,
+          "a0": 15613841007818321882,
+          "a1": 8,
+          "append_hex": "da2f70c2ab81afd8"
+        },
+        {
+          "cycle": 4754,
+          "pc": 84796,
+          "a7": 3,
+          "a0": 5144497266527812700,
+          "a1": 8,
+          "append_hex": "5cbc5bd701ed6447"
+        },
+        {
+          "cycle": 4757,
+          "pc": 84808,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82144,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "808036d06a2e81425c0c267ce3ae6a87917c12f2308f72ac0a45df445e89adfa"
+        },
+        {
+          "cycles": 4757,
+          "pc": 84808,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "62a682a791e9d966cc3effc73b10a4d3177ebe9929262c64648740dfaebdb56e"
+        }
+      ],
+      "ordered_pc_word_sha256": "ec9e2f3538bd70407da525736031d6f0f4ee7d32705154cdbdead80a88538ebb",
+      "rsp_records": 9560,
+      "rsp_sha256": "fb022549f4b066e05f128c8b194cc60766ab3c3711277e3849a1678386950614",
+      "pc_cost_trace": "specialized-3.pc-counts.json",
+      "pc_cost_trace_sha256": "e40d81c4fdee6be35bd87405709ffc01692e84454337854a6a598c17d7ef00d2",
+      "python_qemu_register_comparisons": 4758,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    }
+  ]
+}

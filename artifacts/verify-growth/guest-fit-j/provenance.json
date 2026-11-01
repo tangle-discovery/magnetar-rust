@@ -1,0 +1,50 @@
+{
+  "source_closure_commit": "275c9bca8eb2d9ee660055e1524c1a8c9585ab0c",
+  "measured_parent_commit": "ddd7001c7d99dadbec1e9984740e3752998aa342",
+  "source_hashes": {
+    "crates/mprove/src/c3.rs": "2cbbe38e38bd7ccc9ba8a3ca89308e0ed0cc5b510de291f8d35728697eb4f095",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "guests/src/keccak-f1600/main.rs": "5ae7f376a534c79a35080b322ec95e10f2e29dcb4e9cfc05a5582418d3772715",
+    "guests/keccak-f1600.elf": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+    "guests/src/sha256-merkle-path/main.rs": "04e3c2c39de1c15c4284a5d0cde817a4ed63780f1b4992fd1aee49744054e182",
+    "guests/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "scripts/check-guest-fit.py": "f89118068c88c8861cf6457a0bafb7848b37cb96cbd02c87d1858eca753c737e",
+    "scripts/gen-keccak-rv64i.py": "ce330ec59a181b6e6c29ecedb922757b0872de0d31c5e682af7a031c088b7df2",
+    "scripts/check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "scripts/check-current-binding.rs": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+  },
+  "native_binaries": {
+    "magnetar-preprocess": "5d2555f9960e43ce0300d12501c006c52430558da7217eda13379c515b30fc98",
+    "magnetar-verify": "fc74e5dfba06ee1240b459456684eab705b4f96ffff8440a096325d8ee870e79",
+    "magnetar-stage-bench": "5846aac554511d6c68554b8fcea8c951ea9f333858e27e313c52e8b5752bf009",
+    "magnetar-prove": "05f16e54e4c9c6ea503d3dc35ba2d9976e42e66116af6da88b28e34de73086d6"
+  },
+  "mounted_inputs": {
+    "claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "commission.md": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+    "director-plan.md": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+    "previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "repository.md": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4"
+  },
+  "skills": {
+    "research-director": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d",
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  },
+  "worker": "magnetar-rust-sandbox-20261031j:s2:s4",
+  "sandbox": "sandbox-20503f9e212d",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-20503f9e212d",
+  "profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "scope": "faithful guest-cost premise repair, full-system gates remain open"
+}

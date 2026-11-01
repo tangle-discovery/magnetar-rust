@@ -1,0 +1,3146 @@
+{
+  "source_commit": "ddd7001c7d99dadbec1e9984740e3752998aa342",
+  "argv": [
+    "scripts/check-guest-fit.py",
+    "--out",
+    "artifacts/verify-growth/guest-fit-j/checked",
+    "--qemu",
+    "--proofs",
+    "--resume"
+  ],
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "hashes": {
+    "artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+    "artifacts/verify-growth/guest-fit-j/variants/final.rs": "5ae7f376a534c79a35080b322ec95e10f2e29dcb4e9cfc05a5582418d3772715",
+    "scripts/check-guest-fit.py": "f89118068c88c8861cf6457a0bafb7848b37cb96cbd02c87d1858eca753c737e",
+    "scripts/gen-keccak-rv64i.py": "ce330ec59a181b6e6c29ecedb922757b0872de0d31c5e682af7a031c088b7df2",
+    "scripts/audit-guest-costs.py": "358a6180898cad10b469d6349b65dfe37b8afaeb8fa675c53600f753b5e2689b",
+    "crates/mprove/src/c3.rs": "2cbbe38e38bd7ccc9ba8a3ca89308e0ed0cc5b510de291f8d35728697eb4f095",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258"
+  },
+  "development": [
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4705,
+      "rounds_checked": 24,
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "retired": 4713,
+      "rounds_checked": 24,
+      "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "opcode_classes": {
+        "op-imm": 1547,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+      "retired": 4705,
+      "rounds_checked": 24,
+      "output_hex": "ad2a0672384cb4c17cb757ae572957d6947ca2f5de2ac24b63e1e7ccd130eca18421115c33314668cfb6073d97621df18ddae9d0d69a4354febe78a3a40247b7fb0a99d200446192510a7a792c1373ef27e4632043fb405c2098d25718eabb5990e8b8a920d54470b068e831565f53b54cc31a18fdf948fa0b30464d4f8ff395ab7c0c9fb3da5389b086c00cfd6197cc13a4ccdcc816895474fdd9892709fa0716725e762e81830ae23b89a75f1202ee4a011f53923b30be0868198853d49913fb1e9693ed9e12a8",
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+      "retired": 4709,
+      "rounds_checked": 24,
+      "output_hex": "1c5a93c45e0b6648e5ade14de9d4e01707bd8568ae911a64a34a910636a1c1101cbfba53f029c2ce6966acecc973b3641062da820f28ed992d82bf95e3eb3c77e05a36129d2500818527339ca30d4cb1f19e63e4fc3344b20a4e6153864624d89e7c815622ff678f308f8ec95d29698635d340f2f3fdb76a340361071d7922e04fb363a3f7ee4bbfa0896663f0f68642f3180e4746508f7c5cf740c354c2d39a516538ea5bdc200d16ce86291b2bd8b6e5c5230e67edadf9da2f70c2ab81afd85cbc5bd701ed6447",
+      "opcode_classes": {
+        "op-imm": 1543,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "retired": 4707,
+      "rounds_checked": 24,
+      "output_hex": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "opcode_classes": {
+        "op-imm": 1541,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "1bcc380ac63ff081b3b35a0b8b7c99fbedba321866c1ebe958c670f352287d34",
+      "retired": 4722,
+      "rounds_checked": 24,
+      "output_hex": "f1890c5e8b49d14f13c0caec453926cce358f2daaf8b1fc4ae160c0245662363771cdfd0aa8f518a55256f0767e05f1f6257125993a8f3b92690075949a28481e5eefbc8aa70ec014aa92a2275d4cd1f7b5a9040bdbc3e346a506698507238c6bf9fb8d39f4545f9eec441e057f09eaef4de0e15a9b2b23e08bb3d9c0df89a09ccd4a7d3483573a6b2f219e0141017966b48d768644d70bf9720f70ee060e9ac2653718d2fc819226ecf2c54a97cf8f66a18d59e18dd892808505cb5bfe85a72b73178abff81c435",
+      "opcode_classes": {
+        "op-imm": 1556,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "e6b2b3c71699a873da4d7815fa2e8c668327ffd4691c44b46b6ca5106b7546c5",
+      "retired": 4709,
+      "rounds_checked": 24,
+      "output_hex": "886840c599e270059f4b20c3983753757fdf53aa95a33cbcbdd49b13d9fdd96b99e9aee9fd0d880ab20ced5fa3448e9f903ef8dd360df62eb442dad9ce79c1d81db7b3e7fd05a803de759da3fb6ef4fe633c8a4017458881ad3ea2276ebadb41eaa49bc71f4f1ba80c0b0496f7666f9506b49b09e0389979ddc42d57984ec50de38a49a0d0f8e7d560f016576f4d80a9d80bb24bfee44abaca2db7d7eafdcb1982f734229c1b117d93ee48619270185c7f06637dc07fb17c8759785650fe2c3897eee060e1f59bda",
+      "opcode_classes": {
+        "op-imm": 1543,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "3aac3ace616aba947b3e4e81f495f2c98dc37977b249bf8465e63978d5d523ef",
+      "retired": 4709,
+      "rounds_checked": 24,
+      "output_hex": "af9b87a5575c92ff9abbcb463e076b7a1c23a313ec3ce7455d23e422d31863592c22b6e1e7d55f74c00098ede1f814fedce2757bb5a20dd9f70699a58bda8b27141498d6e96f9269580238d279af710bc9cffae309e5d8ad7842e00bd41fde3c8c35dc870ebbd7b5730dea42d7f09b22d541132943192764d527e4af1b42a880af6283ef8019e46408a6638809fc6d1f7758207c1e768e55846376f0bf45089a687efdec33eb01271ca349a73994bffaf57a1e55b424d1d9c9b9b2a1c13ea824e04ec8b1ab1599df",
+      "opcode_classes": {
+        "op-imm": 1543,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "6f98e590d06fd1f893e0ed0116bea830a6a80a12b34c8ff7bb61ccc3dc6c1d90",
+      "retired": 4714,
+      "rounds_checked": 24,
+      "output_hex": "c85f64ffc2bec3cbb61fc102ab3722e030baf56c28d485233bb20bd50469c5b2cda26e2a021cc552d23b7297cf8e83ab26caca760991c6e38569fc6c1ba827a9a95779ab9e24c5ec2e1738ba490bb23257dd009520ca08f00c66bea202c1dcc5b03ba7ac51a82e637927c47687b423917e677f02b49867584136052bdb9f185654cbde4b6ab2db5efe06821dc2b3aab38b01a7faee0863c6fb5fbab81dff4feb8110ee3d8a2b250173c8bc76b06c69d23532e82d07681626e05003c95092b96dfce36039ef7c1f5b",
+      "opcode_classes": {
+        "op-imm": 1548,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "b59cf3835f06536101e8a977e3318b4bdc4017ea916fcef52743bbedddb1201f",
+      "retired": 4701,
+      "rounds_checked": 24,
+      "output_hex": "af164e80eea193b8d592978cf3ab3942a9bcefe62a9973f5fd0fcd4a2f0a180924763c81c29c3e27b021d81a9fd4d5a882b47f2429693fae86fa5872d76a3464e8c7027cde2f088227cdb6559020ed02351ade1f90ae4cea8d7c9eca8a2bf440eaf258a1f6915f6dabdf70c2fce4153f9c1ceace28db91ced42341bb37bcbc7c7b2f1e7a58ecb7e4a85a76f2ec6be6cb5c0169bbec10dd684fc495b69fd39dfdda9882e25e98604e6ef8c078ea990f831113974053e2151bcbb366dc34037582e27f3779cb77849f",
+      "opcode_classes": {
+        "op-imm": 1535,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "8385b41d0b1869da81bc6abf3f93c51daf07257182e19c6c3372ac5d422ee55d",
+      "retired": 4717,
+      "rounds_checked": 24,
+      "output_hex": "d2916932b5bfe6c6ebddac629d206c60b4dbe6633543f7578dc3e9ce710c8027c984f9510a609ce1a58c6560138e2002088f98555a313f587eabb5f56d2c24234616b2a0fe8d8faf62b6c813338bc830d9d778db24f36541f12a9fc43fed33a3409eaa829d5391ada37609c43e512ba0444941ee915cc00b2c9d0a30999cdbb8a2eff154f0adef9306343fc72cd5402f252b2f3ceeaa2560599a5009da658795f9cad1f1b756d7392dd7d2d867b94f12df76efcbf6fa1ddc1ef78f0477cd7d688e4509464c74fed2",
+      "opcode_classes": {
+        "op-imm": 1551,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "17e08597372fc00240e1ed7db81b051e2a1d60265307d8e57bb64a5d37fc3b0c",
+      "retired": 4708,
+      "rounds_checked": 24,
+      "output_hex": "76bcc33fe799192d9576772f79d8199635a8b62994e9e3335cdad3c72d9f36f39a5cdaac919584510cae5534d38966b97e86f3e97fc1f575c052749943cf51810e7514e68dd8228304657733da25d7d98b38c322e8e1a451e656e6b54dfb66978f50637f590cbaf3e1f4156ca5a0fac75f7401fa4928259f97db29461cb168c2b43a9e7f923adb52067e8ac864647f47c06597c1229e4e8fa0f11c180c777e88d954c3417fcf6e727ea13720fa80767f211f91d3369cbf8f2d5b75070e31dcbd69b10d39d56726c8",
+      "opcode_classes": {
+        "op-imm": 1542,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "5fdc81e7f438065033e93ce6acd1e1bba9364bd72aa27c686f36e1a95f569cd2",
+      "retired": 4707,
+      "rounds_checked": 24,
+      "output_hex": "5120365e966f8652107031da4a324c3cfe3aafa48e5e57b7839df4945995f2b6ed091157caa8c6c8e146a286ef384d10e74d73833f858f0984b323a325afc1805cf03022f1152575c1fb53252a6581fa99d2fec16d34f57d476831b131dc4db73de419765b6b33585e3318323e7756abbcbc3005ac0411c271c95459032385c5a9eb6776ee88f5c3d167342d106004817c4a975ee83d0577779efc91417a2e36dbdc045abe1b43666811ffa40b4fe41294f1f738aba466b6cf704ae3a7fdf5202750510326c7da4f",
+      "opcode_classes": {
+        "op-imm": 1541,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "8c36046d36c088d44da60efd056df4affc8d887502fb853248e9f1541386a704",
+      "retired": 4708,
+      "rounds_checked": 24,
+      "output_hex": "3c7c6adbcd16fa7b85ab9cc032462f229b86d2e079142f57811e1e6e2f885357bf8139511827813be91ea3d2d2c707c9e42c2300940b550f189760d63e131cb24e59faa9bfc737893df71e52e2d0ceb33a4156f82cf78e6519c8067d11b8379fc7a6e5f4549a8d6750a0c0b1642b9fc9e27095a66d5085bf4a157409cbf1eff47332918c3706007aa09eb58d60f5090276cb748aea8c93e94719ea7217fa59fd5656374172b18183aa9be43d681cd283c5427b4218f660a530b7f56d24781215befe2f1cce05b60c",
+      "opcode_classes": {
+        "op-imm": 1542,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "1125f172b43a0289cd43ed27c5b2c11916a079ab42f0a65de5440f2244b17146",
+      "retired": 4712,
+      "rounds_checked": 24,
+      "output_hex": "e9ce685ad4b23021ffedff9aa817a93c32013a3dec7dc1b9bf11d1050a42a2cd274f904860113e8d2f7ffb9fb58b7f9da0b895f82e92b32e51b6605dd501fd585103f864f7d74726f460494e86a8774363986a36c1a4932d3a05a4a666ee1769f20648fa5bc87439864fb947f50465a161ab74c0419a1db61d4c0c6df8fde3ae14fde57cc342a4214a788a0a9ea5924b45a6e0e7c457dc5b593c3b6e8d15ae916bffac533bc8d7dcc222e659f484ce870607e54cc07a41b6ddadc2d06cf89a29df2816beff6d34d1",
+      "opcode_classes": {
+        "op-imm": 1546,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "7804c6364449e626d19ed070d13f689f4e1d98a378109bafa0dfc03cd2e1de87",
+      "retired": 4707,
+      "rounds_checked": 24,
+      "output_hex": "a850f74dba266f83dc9abb011b033780b914285823fcff93028022626564128970082950a9512d604681f886c1d08181deee984966ac228d1775b1d5776779f8ce6b3be339750b11c138bda9b2f20d3973cc6382f7c95e98d480ef4e3727813eb50dd9e984cbd72718d42d2a5c7563d0e7bb062a4b4d20bf8c7d05f44665e0de515b61e1a407fe048b2ac1a36199be74b4c508f30bbe61dba33f1af6f853d509f179531facab2321d9eba952e8c0bd48b9947d6dbade4e79579b7f7ebc6af2c595f981135995a21f",
+      "opcode_classes": {
+        "op-imm": 1541,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "47e9a26fb219c269cb7bc644f37e284b59d83647cd9a97f5b8b4c2bd3631d6d9",
+      "retired": 4713,
+      "rounds_checked": 24,
+      "output_hex": "69abb3d6bcbf2f89efd80de55664b608422315ca84a506d3969067e33c42828df07466d32fbc3037f0351cfbc6fc03bd687fe8586761dc877f17d3fdb1ce1bdc3f88aa3b6c1238141726c793b680c17d0ef283d81b53699ba5724e63add82c1fff50461c40880695cb1a7035c98ca9fc12821057528bda6696c4066376dd13883d958e28ecbf585fccf108ebcde5c2b9e656192de1bba7295d671b0645305e2055ad1e192298e34072536fa40bfdaad65c1571ffe888899ae9e82f139fe9d54cd5615c53b9674824",
+      "opcode_classes": {
+        "op-imm": 1547,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "1b630f19a3b1c61cc15132fa8c78055631968d18711db5f51746b118e3e9d55d",
+      "retired": 4708,
+      "rounds_checked": 24,
+      "output_hex": "7b8bfc161c35b59134ed05147dc9a36484d7f47f68d17f36ac58777125b645eb896e2a3f60dd7138d4c3cb77cecf6c63940a0a89a8d74a71995aebcd15254caef9455e74c35c359f9db7af6cf13d571ff63ebc9f858845542ae07cf6bfc7db2b87a833e9c2b58d4f751070c55f2abcb1a18566db98c202a6ce9c6e7bd5b96c3ea1d9be3c6dca5effa62ddcee04a64852b471a0384454a432c1a93a5e4686ee2e68382cfca2ee8de802b8648717b89a4d46a32e891c40d0f5ca4dbe4405c949b58d48ecae15f45659",
+      "opcode_classes": {
+        "op-imm": 1542,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "24bf777b1e2b9088eac85448765ce255ecb713989e22add5ef62f99b37cd2a05",
+      "retired": 4711,
+      "rounds_checked": 24,
+      "output_hex": "6e9a9f1e19045877f0f77c37ca1600142db267d92599a2f6f2b72dc540f8327f5231acf93f115ee8dd827647432bf681da83be0263c54c9cec80f66356450c9efd8eb5f3f98ffaebd2d8dcabe32a39e5d053a53d087a82a67cd695771f780fbe359b21c0c49cbd91e2536ae677a1d512ca70d0d6a5b963e6803dd757a82c2aea6ced0e1bfda2f085cba96377c0021620ceeabe83eb08eb9b2d36a8581d4a464e90f39a2ba4b10dbac45e8cdfd63eabae07d7f25e0229939c55a66b803c5243f5d6c41d679f414f80",
+      "opcode_classes": {
+        "op-imm": 1545,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "2bdd0f8dd456c6730be9fa6e2e53f62ff64b4c96c60c39bb951c05751648711e",
+      "retired": 4711,
+      "rounds_checked": 24,
+      "output_hex": "236addc7b2695378d8bd317e8b77af86b075b73e2ee3b7a23b099688624515c18930a6eeb586fcd72d1e6877b04db17626a1b046dfc8f28b60ca460228454ba7126caff85885179b7aee375bda5dfa3f15be0c986a65c0efd2b5e5b4aaa1d8a4b4565421affcb50d4b7838d4d198679c0a201cecef697680864f1851d4f279830c7cd59b336e10caf05be4306253238085cd161794658afa486716de2745f4388db6b1d96717ebe3047d00593efb0e59e40a8a02c4b02a50e2943b96453f140c4e517882e8e21569",
+      "opcode_classes": {
+        "op-imm": 1545,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "c1bb36cedc6b8fd8d21aaf499628e7bfe4101ad4da665b892828eccfb08937fc",
+      "retired": 4710,
+      "rounds_checked": 24,
+      "output_hex": "d8fefe32f7ae16100714fcf125b42ef40319d13a9ab3390c5aa3f94ea0c3b17811fe2414412fbd6f1772f67e00d9a487b96f5fc8939abd87b4a694f2954a6f40d0df5c3adb0fda447b886a00049095cf4571c87c76de1bc2c5e2a10d8ab6bc2012c89a788e5b7ba9ab338a87131fbbf24a736f9a7f648ed645b2f6250a1da7e2879d5299013187d8861485e06d0a71cc73afc56549503c0b21b21fce68f2fff66c3d7e59214c6e427d1bcbdfc6c99e1a97452ebf131ba523ccfbd84599737107fe621b67509d7b04",
+      "opcode_classes": {
+        "op-imm": 1544,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4708,
+      "rounds_checked": 24,
+      "output_hex": "c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5",
+      "opcode_classes": {
+        "op-imm": 1542,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0200000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4710,
+      "rounds_checked": 24,
+      "output_hex": "6009b4f9af11af175206ff0c792fcdce9af3b0181fe17d2f1707170b0828f3d1a3970579a5ae1e1e43d19e53186a12c78f8d8223c9d8649fdad8396c17ea004dd1b526e95a57d56bc5c7c91554280ae45b48ec55d6b394b27bae480f93053a81516dbad5cff93932e7791f6d66549d7884ba5d677ba1546b67b1221717cc9693260ae482c2cabeae569c3314a5b2e87e0c4e5c73e9252f29031ba020aad406a8f4a7a05b0b8b1cc9e8b67e47a43f1652750d960073228fb19142f51ada81adad8a029c9ecfb34478",
+      "opcode_classes": {
+        "op-imm": 1544,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0400000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4701,
+      "rounds_checked": 24,
+      "output_hex": "d12e30562a54825d9a166a9c95accb5ab81c50979b376dca8721bc09529b902419d0c69185c309c785c940bf892bd87a254c570526ba2c6e42eae7e84a300a1f718ed6be90ae028a0f9dd6335345b87f9910112085ed25b06b44da5903adffe483d971a21b6192d1ffbc0df722e5a557d77387c118371b4e1fd665a70703ca3bd1ab9b3bbb45f3b2be904a78bd5742c2d7e1af0e360e15c1c2cbded8a29fff1e18413af2b6047cbf417e408d4719e186ed20b31937faed3bdd9110398578d98f9a5428eded02beba",
+      "opcode_classes": {
+        "op-imm": 1535,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0800000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4707,
+      "rounds_checked": 24,
+      "output_hex": "1a9a602def9afb6ab24cb3082c1c860bcb631ba2931a37ee582955dd2149a28e4d310af576c2fae5b26dd2ed16c4305f91605085a5098431274211b7ea6e90c00e4f77ffbd017c69da777357686cc7509bee0186cc472c3c346ea121e86f3d7cb8759dfce2d545e19b5fdf2a58ddb2fc801b57e8a0972b71fe0e47680d6b8db3f9923be02b137f482665cbf0e7ff7d8755ac232dffe2c1360f232e334c648ea391111c380172dcd11504f79e1dfd8c9ecfce90d7514bb77fc63f96545909affafd6427aa13741b84",
+      "opcode_classes": {
+        "op-imm": 1541,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "1000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4718,
+      "rounds_checked": 24,
+      "output_hex": "6d5f5c9265ca2d3c50dd803e89e7b62ae123c6e56af64444d73d2940fae938865073da062935a3194e6849e07f8e36682a12e9c44f3c372859d277f0cb5a1405335a9b87711e32e66a1260a1a080c9c85d5740cdb720764b2b646fbe27c73011adbea1b4c7b1eb013d7fff0a7ce8fdad4a899fed024168e03620d26a021869bbbe0c18fcc0a656356ffe9f1ed32c92d935a5220994c38d0d4a0c62cdba229b95bef6576aaa59a561f5031adf1ea7a96cd3317ef43f69eec560f1bbefdc4da27188dcb3ddac5488de",
+      "opcode_classes": {
+        "op-imm": 1552,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "2000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4703,
+      "rounds_checked": 24,
+      "output_hex": "c6ee79315a6b07bc034bc829da68d4b0c4ea26e99250b0b440f01f09403879cb927e0b0bf711acccd866b4f2155eccb3db6a95dd6a36012aecf4a08cdebc63c3cfaf4d8b18c21a3e62e14e45de831db5adc52e9e925aaaee02559d8790db6ab4500676d328834c2ee15b236677a43edb97d0160a3797625086eeac2c48e9229953b430f29b7e19a38fe9e7e987d06e069cde41c22150c6297d13731d6b6a6b4d3609ad4fcd25c78ffcaa2a184f48cb088e3cbc9535214477553c6041db927bd36c1571d6adc319f2",
+      "opcode_classes": {
+        "op-imm": 1537,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "4000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4706,
+      "rounds_checked": 24,
+      "output_hex": "e3481b2d048714eca46663d8d8f050fa3d019e1543f9ce8f4d8c1c2b53ecc85faf4514ec1b582e77477bd094112abf08f2b6f89680dc1c4f4fbeea73849473c1d124f62df4b3ba9579e108263ee9c7cca515d32d7605eb00ad5a87c8f697aa9626de3b6dc23b3be004a207e7e3ec37dd1eacf1709957c911893032efa0f3ac02c48f9bc87f084a15e27f776abd97396a920b7f98379ae1e1a3653d2cdb03c63e7277c8233c18776f3523a15523851dd8b73f85ecb44679c1cfb3ff4bb32395b5569de741d1eb3622",
+      "opcode_classes": {
+        "op-imm": 1540,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "8000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4706,
+      "rounds_checked": 24,
+      "output_hex": "44e0e58ca968975c4c2592a157f53f2124519b010b89e15e301ef58f76501db59cde067f1fde09c0a4b5c210a6a19f06ba4c8f0c6fc868f0fc80a63b2553791e41c82278ad115efc70f71d641ff0774aa5d547b6d9914914022c514c45fceca61cb66b0f0313e34988ae0d36737e2c0529907fe653fc4e185d07f3961f826bb88031af844d9e7d9876170363fde76786c58ccbcf5c3a01bb914c1b0208a27c7be3bbbbbb9976e040317afc2afbfadc7ba7fc237235c65551aa3139641fa8db2e6483f28740b31b61",
+      "opcode_classes": {
+        "op-imm": 1540,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000001",
+      "retired": 4703,
+      "rounds_checked": 24,
+      "output_hex": "501885caf532c10a1a7d385f052ebd12746016008b80750fc62d1751de344a33c52234dd92adff8a20124e9e1f6bc3405325c56fa9ba68bea51a90522dd4abcff87698e6c4f9f17d0a2706569fec6371866e944881343451524b075bd85782f0336ef0c48cc048bc4d998f30b4379e5d8b3bd946ae5097a17f8034fbfc5377478d4c84f47fdf57cbe525ef107d1764a460f959b28f3162dd520d18e177f19529c44f062dff578b2c9b0a81fd154a75b17c7962eeb71ba47faa944d0f38742ba5c816881f36bc9f01",
+      "opcode_classes": {
+        "op-imm": 1537,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000002",
+      "retired": 4706,
+      "rounds_checked": 24,
+      "output_hex": "846d2217dce0e446935abc5aed56e335b68d92ae0e74c26be7ebe684b9c7b9b8997e4cd68a3a138c2ac6f4315661a30eebb5a675f90559d0a13730d96eea4512dd44513276c8708caf04e87eb8d30a7752af7ecb60dc5f2f98db929fec84c084ea4f4efc5f0a94cb5d1c257698435d78d38007bf710d8f8bc20eb7dd0e4538d855aa85532bacb37a3d0f3d9e4ffdaab41460f48441a72726fca5841ec230df5e381c30f4d933d435a65122af2c6ab591c781f6bc9e584d567c7426cef598b50fb022bd4987171120",
+      "opcode_classes": {
+        "op-imm": 1540,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000004",
+      "retired": 4707,
+      "rounds_checked": 24,
+      "output_hex": "668808a771ceb6dab822021c83a9ea1fc5a57eda110878c989ea205df66fdd10398433db0719515e85910197d0fd4e92545bc47b28f7cb37d927202abe3123691a56a401838d432d9fe90dd5a88c93242c0927e4a2943cca04253ccb29679b0827736ca4e99b93be13b819ff430afd00e6f3dd18c065fe7496460cd2eaeea5aac52cc09bc5cafc9249b93a4822f9bc0e50d11a217e41cedbc4c14514d9e621a150fec56e8f6bd7989d9b0a963cecc9eac65e1e2104a792921addf7abdb2bec6aec34f8f27597ab51",
+      "opcode_classes": {
+        "op-imm": 1541,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000008",
+      "retired": 4701,
+      "rounds_checked": 24,
+      "output_hex": "621f4b6207fd2c11bf6e9ebd4410b9fb73d83f86b487ce81ae281a70031f1879db56ba9d1d13fc185a0911d0c91866976df386fbb7c337c7997aed2b4b319b7547b955a692a969ac499f5623817ef6177f8c8eb436bffcc1e2bdcb4ccd5cb46a570e1813534add90104b6cd85708def497868e2a0071fdd80fa5120a4e5e75decf9306e425992543dd4b48bbde502fc5d477f0bb6eb6ba5cd74211ddffb5fbb517b5c412bb329000af7da48cea67e5902960207b5e2cbf1f1c649d06f0e08e4d0ae7ba9a8ba741f5",
+      "opcode_classes": {
+        "op-imm": 1535,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000010",
+      "retired": 4710,
+      "rounds_checked": 24,
+      "output_hex": "a31be7fa2208eb758fe9daaf87328ea565f44d1b85f0e03be1690ea5af4dd3bd11e7b022ae206eb3fbfc433d4373319ccdcd082a2fec7c942a077f659c18ebbc152e3ae95fc7ba7c5b09f29db361530c65dee794951a0a793653fbe65cf8b65b4bdff4977e307b04241c838cf3838ef4a032c7104630ffca6559f99b8d80e732a70e48149db68dc74b9df208383de8d21b28ab0df0a8275fe5c697de74a6d651bd7d24e556d5fc47ca4de76aba990f3189996809afdaa7cdfde8094e7cf42670b3ee42e847438a5d",
+      "opcode_classes": {
+        "op-imm": 1544,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000020",
+      "retired": 4718,
+      "rounds_checked": 24,
+      "output_hex": "c524fbd49c8ec8ff20c0132fd60a9409e21618065ed410c1d03a1a760b5b1cd313bedf8f2f935e16cbf4b96f4935e4dab1c2169ac32328a20fd08902315e2c0f52136bfe77da9de9fb55c23960fbe1d1edd2d9e549f52fe094855999e7bfc8401ecd359dac919744937148354d15fef0226178f47e0c38e1a324085a450a4504bd1b90481565566d6ec67c4ae994f104a21c330b4a2039838fed803dc4cc850b8e9e53cb56824ae5a0b59bb8f2bb27f546f4fd8bd857e69bdf60cca91c979dcafc7d90f687101b81",
+      "opcode_classes": {
+        "op-imm": 1552,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000040",
+      "retired": 4710,
+      "rounds_checked": 24,
+      "output_hex": "b990646507d26e34529fe7dd637b946eef7bc124c4317ad54021e662c0c3d502a570fd2fe70f1cdb84f8a02a31773feaf116d1671ad26694307ec8f2d7465041fc222933e4d84dee3c4aaa837029dade825c2dfe9fe9c2049c4597e8f504f55354f1e32763db249ab27157bc2fa1483cc494f033b4e7b84b87b5442362dfe6518ed868809dad238e524d06923d1e687d1042945a7b85b4c012b9b89d6271c3bba78f94b177b448603799c6fe9dfd842059656ba192f33534cf4b0e39ba2100fd1033c3ab587130c8",
+      "opcode_classes": {
+        "op-imm": 1544,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    },
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000080",
+      "retired": 4708,
+      "rounds_checked": 24,
+      "output_hex": "0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402",
+      "opcode_classes": {
+        "op-imm": 1542,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      }
+    }
+  ],
+  "qemu": [
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "elf_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+      "cycles": 4705,
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-03b5a0a5a82843b09fe7d45c0a0677f5,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4654,
+          "pc": 84408,
+          "a7": 3,
+          "a0": 17376452488221285863,
+          "a1": 8,
+          "append_hex": "e7dde140798f25f1"
+        },
+        {
+          "cycle": 4656,
+          "pc": 84416,
+          "a7": 3,
+          "a0": 9571781953733019530,
+          "a1": 8,
+          "append_hex": "8a47c033f9ccd584"
+        },
+        {
+          "cycle": 4658,
+          "pc": 84424,
+          "a7": 3,
+          "a0": 15391093639620504046,
+          "a1": 8,
+          "append_hex": "eea95aa61e2698d5"
+        },
+        {
+          "cycle": 4660,
+          "pc": 84432,
+          "a7": 3,
+          "a0": 13624874521033984333,
+          "a1": 8,
+          "append_hex": "4d49806f304715bd"
+        },
+        {
+          "cycle": 4662,
+          "pc": 84440,
+          "a7": 3,
+          "a0": 10027350355371872343,
+          "a1": 8,
+          "append_hex": "57d05362054e288b"
+        },
+        {
+          "cycle": 4664,
+          "pc": 84448,
+          "a7": 3,
+          "a0": 18417369716475457492,
+          "a1": 8,
+          "append_hex": "d46f8e7f2da497ff"
+        },
+        {
+          "cycle": 4666,
+          "pc": 84456,
+          "a7": 3,
+          "a0": 10448040663659726788,
+          "a1": 8,
+          "append_hex": "c44746a4a0e5fe90"
+        },
+        {
+          "cycle": 4668,
+          "pc": 84464,
+          "a7": 3,
+          "a0": 10113917136857017974,
+          "a1": 8,
+          "append_hex": "762e19d60cda5b8c"
+        },
+        {
+          "cycle": 4670,
+          "pc": 84472,
+          "a7": 3,
+          "a0": 12479658147685402012,
+          "a1": 8,
+          "append_hex": "9c05191bf7a630ad"
+        },
+        {
+          "cycle": 4672,
+          "pc": 84480,
+          "a7": 3,
+          "a0": 3500241080921619556,
+          "a1": 8,
+          "append_hex": "64fc8fd0b75a9330"
+        },
+        {
+          "cycle": 4674,
+          "pc": 84488,
+          "a7": 3,
+          "a0": 16959053435453822517,
+          "a1": 8,
+          "append_hex": "35d617233fa95aeb"
+        },
+        {
+          "cycle": 4676,
+          "pc": 84496,
+          "a7": 3,
+          "a0": 12224711289652453635,
+          "a1": 8,
+          "append_hex": "0321710d26e6a6a9"
+        },
+        {
+          "cycle": 4678,
+          "pc": 84504,
+          "a7": 3,
+          "a0": 9342009439668884831,
+          "a1": 8,
+          "append_hex": "5f55cfdb167ca581"
+        },
+        {
+          "cycle": 4680,
+          "pc": 84512,
+          "a7": 3,
+          "a0": 4879704952849025062,
+          "a1": 8,
+          "append_hex": "26c84703cd31b843"
+        },
+        {
+          "cycle": 4682,
+          "pc": 84520,
+          "a7": 3,
+          "a0": 140226327413610143,
+          "a1": 8,
+          "append_hex": "9f56a5111a2ff201"
+        },
+        {
+          "cycle": 4684,
+          "pc": 84528,
+          "a7": 3,
+          "a0": 424854978622500449,
+          "a1": 8,
+          "append_hex": "61aed9215a63e505"
+        },
+        {
+          "cycle": 4686,
+          "pc": 84536,
+          "a7": 3,
+          "a0": 7259519967065370866,
+          "a1": 8,
+          "append_hex": "f270c98cf2febe64"
+        },
+        {
+          "cycle": 4688,
+          "pc": 84544,
+          "a7": 3,
+          "a0": 7004910057750291985,
+          "a1": 8,
+          "append_hex": "1166c47b95703661"
+        },
+        {
+          "cycle": 4690,
+          "pc": 84552,
+          "a7": 3,
+          "a0": 13293599522548616907,
+          "a1": 8,
+          "append_hex": "cb0ed04f555a7cb8"
+        },
+        {
+          "cycle": 4692,
+          "pc": 84560,
+          "a7": 3,
+          "a0": 10105770293752443592,
+          "a1": 8,
+          "append_hex": "c832cf1c8ae83e8c"
+        },
+        {
+          "cycle": 4694,
+          "pc": 84568,
+          "a7": 3,
+          "a0": 10668034807192757780,
+          "a1": 8,
+          "append_hex": "14263aae22790c94"
+        },
+        {
+          "cycle": 4696,
+          "pc": 84576,
+          "a7": 3,
+          "a0": 1747952066141424100,
+          "a1": 8,
+          "append_hex": "e409c5a224f94118"
+        },
+        {
+          "cycle": 4698,
+          "pc": 84584,
+          "a7": 3,
+          "a0": 1654286879329379778,
+          "a1": 8,
+          "append_hex": "c26504e72635f516"
+        },
+        {
+          "cycle": 4700,
+          "pc": 84592,
+          "a7": 3,
+          "a0": 8500057116360352059,
+          "a1": 8,
+          "append_hex": "3ba1307fe944f675"
+        },
+        {
+          "cycle": 4702,
+          "pc": 84600,
+          "a7": 3,
+          "a0": 16929593379567477321,
+          "a1": 8,
+          "append_hex": "49a2ec5c7bfff1ea"
+        },
+        {
+          "cycle": 4705,
+          "pc": 84612,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82156,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "8ee4a3d9e5f72751337ddc7125ddc57a292a2c8a9ce1ee3a19d2bad03578c74e"
+        },
+        {
+          "cycles": 4705,
+          "pc": 84612,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "63e059f05501fe67f514d0b380a41defa48eb84d3542d5b7483890e5114607bf"
+        }
+      ],
+      "ordered_pc_word_sha256": "703431827a6454df9c295cd9bb54afaad9e69f6cc6f2cdbb5477df908aa159e5",
+      "rsp_records": 9456,
+      "rsp_sha256": "e8fe14f830b7e7a5273eaa529abb27f9d76b3f14ae689ec28f17e241473df2d3",
+      "pc_cost_trace": "qemu-0.pc-counts.json",
+      "pc_cost_trace_sha256": "95b1851ac24683d86ccbb9202d63944eb422be66c20b82ca1e516f66d15b274a",
+      "python_qemu_register_comparisons": 4706,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "elf_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+      "cycles": 4713,
+      "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-946f8663c5a1429a9fac4a11f4250ca6,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1547,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4662,
+          "pc": 84408,
+          "a7": 3,
+          "a0": 3498817739936343012,
+          "a1": 8,
+          "append_hex": "e4a3bd6a324c8e30"
+        },
+        {
+          "cycle": 4664,
+          "pc": 84416,
+          "a7": 3,
+          "a0": 502163265098831127,
+          "a1": 8,
+          "append_hex": "1755773bd40af806"
+        },
+        {
+          "cycle": 4666,
+          "pc": 84424,
+          "a7": 3,
+          "a0": 12746571445751027950,
+          "a1": 8,
+          "append_hex": "ee98201832ebe4b0"
+        },
+        {
+          "cycle": 4668,
+          "pc": 84432,
+          "a7": 3,
+          "a0": 12226660981011372220,
+          "a1": 8,
+          "append_hex": "bcd84ff261d3ada9"
+        },
+        {
+          "cycle": 4670,
+          "pc": 84440,
+          "a7": 3,
+          "a0": 7178637759627959295,
+          "a1": 8,
+          "append_hex": "ff9bd42102a59f63"
+        },
+        {
+          "cycle": 4672,
+          "pc": 84448,
+          "a7": 3,
+          "a0": 14805368405496681723,
+          "a1": 8,
+          "append_hex": "fbd46b621f3c77cd"
+        },
+        {
+          "cycle": 4674,
+          "pc": 84456,
+          "a7": 3,
+          "a0": 14686267379256003433,
+          "a1": 8,
+          "append_hex": "690bf6c85e1ad0cb"
+        },
+        {
+          "cycle": 4676,
+          "pc": 84464,
+          "a7": 3,
+          "a0": 12788958994657503213,
+          "a1": 8,
+          "append_hex": "ede7986372827bb1"
+        },
+        {
+          "cycle": 4678,
+          "pc": 84472,
+          "a7": 3,
+          "a0": 16868437271404382433,
+          "a1": 8,
+          "append_hex": "e188045653ba18ea"
+        },
+        {
+          "cycle": 4680,
+          "pc": 84480,
+          "a7": 3,
+          "a0": 9134932421551741320,
+          "a1": 8,
+          "append_hex": "8859ca71a3ccc57e"
+        },
+        {
+          "cycle": 4682,
+          "pc": 84488,
+          "a7": 3,
+          "a0": 13063782721473458441,
+          "a1": 8,
+          "append_hex": "09b14f982be14bb5"
+        },
+        {
+          "cycle": 4684,
+          "pc": 84496,
+          "a7": 3,
+          "a0": 5924797166636370628,
+          "a1": 8,
+          "append_hex": "c40a9ad3a11b3952"
+        },
+        {
+          "cycle": 4686,
+          "pc": 84504,
+          "a7": 3,
+          "a0": 11341366595176346945,
+          "a1": 8,
+          "append_hex": "41b5f744d4a0649d"
+        },
+        {
+          "cycle": 4688,
+          "pc": 84512,
+          "a7": 3,
+          "a0": 10787719683897960808,
+          "a1": 8,
+          "append_hex": "68293a8fe5adb595"
+        },
+        {
+          "cycle": 4690,
+          "pc": 84520,
+          "a7": 3,
+          "a0": 12909906033142215597,
+          "a1": 8,
+          "append_hex": "ad331d35233329b3"
+        },
+        {
+          "cycle": 4692,
+          "pc": 84528,
+          "a7": 3,
+          "a0": 3348989829212773937,
+          "a1": 8,
+          "append_hex": "319e9f8681007a2e"
+        },
+        {
+          "cycle": 4694,
+          "pc": 84536,
+          "a7": 3,
+          "a0": 1901253890284581037,
+          "a1": 8,
+          "append_hex": "adf03d06579c621a"
+        },
+        {
+          "cycle": 4696,
+          "pc": 84544,
+          "a7": 3,
+          "a0": 3578884152288928524,
+          "a1": 8,
+          "append_hex": "0ce374bd2cc0aa31"
+        },
+        {
+          "cycle": 4698,
+          "pc": 84552,
+          "a7": 3,
+          "a0": 2226815361465986482,
+          "a1": 8,
+          "append_hex": "b22d90e8c53ce71e"
+        },
+        {
+          "cycle": 4700,
+          "pc": 84560,
+          "a7": 3,
+          "a0": 11634121691255860394,
+          "a1": 8,
+          "append_hex": "aaecf8b809b474a1"
+        },
+        {
+          "cycle": 4702,
+          "pc": 84568,
+          "a7": 3,
+          "a0": 9207978983991056546,
+          "a1": 8,
+          "append_hex": "a2980c981950c97f"
+        },
+        {
+          "cycle": 4704,
+          "pc": 84576,
+          "a7": 3,
+          "a0": 458654611272579297,
+          "a1": 8,
+          "append_hex": "e1387f5bf0775d06"
+        },
+        {
+          "cycle": 4706,
+          "pc": 84584,
+          "a7": 3,
+          "a0": 11335691151858778781,
+          "a1": 8,
+          "append_hex": "9dc214260b77509d"
+        },
+        {
+          "cycle": 4708,
+          "pc": 84592,
+          "a7": 3,
+          "a0": 8425642961802438948,
+          "a1": 8,
+          "append_hex": "242981fea1e5ed74"
+        },
+        {
+          "cycle": 4710,
+          "pc": 84600,
+          "a7": 3,
+          "a0": 11612747838895196075,
+          "a1": 8,
+          "append_hex": "ab8788eba1c428a1"
+        },
+        {
+          "cycle": 4713,
+          "pc": 84612,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82112,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "893e1f2658842f632373d152f58ce3a9b827f8c92ab5fb6b6239682adf312a41"
+        },
+        {
+          "cycles": 4713,
+          "pc": 84612,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "886cbeed2271c41c169dd3f4af459333f18f352d22c6a4498bdf30cf01e2ccaa"
+        }
+      ],
+      "ordered_pc_word_sha256": "675de3ac1a3b2841f7955165c43aa364ebf2fc95926b431e640170a975997df8",
+      "rsp_records": 9472,
+      "rsp_sha256": "d8f6dea1984d5936b9f95bd69423fc4fa24164bc440f794f3cc7c2f9e6cbbf0a",
+      "pc_cost_trace": "qemu-1.pc-counts.json",
+      "pc_cost_trace_sha256": "d633302ef08931909949f7dd1540272746ba37239618f976af1ac91993d4e82a",
+      "python_qemu_register_comparisons": 4714,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+      "seed_sha256": "72bfeba97893581671036cbba8364ad11446b12d5b9db74aa684d946f507fe24",
+      "elf_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+      "cycles": 4705,
+      "output_hex": "ad2a0672384cb4c17cb757ae572957d6947ca2f5de2ac24b63e1e7ccd130eca18421115c33314668cfb6073d97621df18ddae9d0d69a4354febe78a3a40247b7fb0a99d200446192510a7a792c1373ef27e4632043fb405c2098d25718eabb5990e8b8a920d54470b068e831565f53b54cc31a18fdf948fa0b30464d4f8ff395ab7c0c9fb3da5389b086c00cfd6197cc13a4ccdcc816895474fdd9892709fa0716725e762e81830ae23b89a75f1202ee4a011f53923b30be0868198853d49913fb1e9693ed9e12a8",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-c25665baef994e5a95eb3837c5d4ba95,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4654,
+          "pc": 84408,
+          "a7": 3,
+          "a0": 13957864950442896045,
+          "a1": 8,
+          "append_hex": "ad2a0672384cb4c1"
+        },
+        {
+          "cycle": 4656,
+          "pc": 84416,
+          "a7": 3,
+          "a0": 15444858903654283132,
+          "a1": 8,
+          "append_hex": "7cb757ae572957d6"
+        },
+        {
+          "cycle": 4658,
+          "pc": 84424,
+          "a7": 3,
+          "a0": 5458972835418635412,
+          "a1": 8,
+          "append_hex": "947ca2f5de2ac24b"
+        },
+        {
+          "cycle": 4660,
+          "pc": 84432,
+          "a7": 3,
+          "a0": 11667754412254159203,
+          "a1": 8,
+          "append_hex": "63e1e7ccd130eca1"
+        },
+        {
+          "cycle": 4662,
+          "pc": 84440,
+          "a7": 3,
+          "a0": 7513747124971970948,
+          "a1": 8,
+          "append_hex": "8421115c33314668"
+        },
+        {
+          "cycle": 4664,
+          "pc": 84448,
+          "a7": 3,
+          "a0": 17374151339168741071,
+          "a1": 8,
+          "append_hex": "cfb6073d97621df1"
+        },
+        {
+          "cycle": 4666,
+          "pc": 84456,
+          "a7": 3,
+          "a0": 6071866970044226189,
+          "a1": 8,
+          "append_hex": "8ddae9d0d69a4354"
+        },
+        {
+          "cycle": 4668,
+          "pc": 84464,
+          "a7": 3,
+          "a0": 13206527338427760382,
+          "a1": 8,
+          "append_hex": "febe78a3a40247b7"
+        },
+        {
+          "cycle": 4670,
+          "pc": 84472,
+          "a7": 3,
+          "a0": 10547786572602346235,
+          "a1": 8,
+          "append_hex": "fb0a99d200446192"
+        },
+        {
+          "cycle": 4672,
+          "pc": 84480,
+          "a7": 3,
+          "a0": 17254155679124032081,
+          "a1": 8,
+          "append_hex": "510a7a792c1373ef"
+        },
+        {
+          "cycle": 4674,
+          "pc": 84488,
+          "a7": 3,
+          "a0": 6647589315723650087,
+          "a1": 8,
+          "append_hex": "27e4632043fb405c"
+        },
+        {
+          "cycle": 4676,
+          "pc": 84496,
+          "a7": 3,
+          "a0": 6466019080294012960,
+          "a1": 8,
+          "append_hex": "2098d25718eabb59"
+        },
+        {
+          "cycle": 4678,
+          "pc": 84504,
+          "a7": 3,
+          "a0": 8089825166927390864,
+          "a1": 8,
+          "append_hex": "90e8b8a920d54470"
+        },
+        {
+          "cycle": 4680,
+          "pc": 84512,
+          "a7": 3,
+          "a0": 13065891767741081776,
+          "a1": 8,
+          "append_hex": "b068e831565f53b5"
+        },
+        {
+          "cycle": 4682,
+          "pc": 84520,
+          "a7": 3,
+          "a0": 18034939573231600460,
+          "a1": 8,
+          "append_hex": "4cc31a18fdf948fa"
+        },
+        {
+          "cycle": 4684,
+          "pc": 84528,
+          "a7": 3,
+          "a0": 10805137501753585675,
+          "a1": 8,
+          "append_hex": "0b30464d4f8ff395"
+        },
+        {
+          "cycle": 4686,
+          "pc": 84536,
+          "a7": 3,
+          "a0": 9895493271265508523,
+          "a1": 8,
+          "append_hex": "ab7c0c9fb3da5389"
+        },
+        {
+          "cycle": 4688,
+          "pc": 84544,
+          "a7": 3,
+          "a0": 14742359644689172144,
+          "a1": 8,
+          "append_hex": "b086c00cfd6197cc"
+        },
+        {
+          "cycle": 4690,
+          "pc": 84552,
+          "a7": 3,
+          "a0": 6091425022948975635,
+          "a1": 8,
+          "append_hex": "13a4ccdcc8168954"
+        },
+        {
+          "cycle": 4692,
+          "pc": 84560,
+          "a7": 3,
+          "a0": 574781967864298868,
+          "a1": 8,
+          "append_hex": "74fdd9892709fa07"
+        },
+        {
+          "cycle": 4694,
+          "pc": 84568,
+          "a7": 3,
+          "a0": 757591198882755094,
+          "a1": 8,
+          "append_hex": "16725e762e81830a"
+        },
+        {
+          "cycle": 4696,
+          "pc": 84576,
+          "a7": 3,
+          "a0": 17150290533022252002,
+          "a1": 8,
+          "append_hex": "e23b89a75f1202ee"
+        },
+        {
+          "cycle": 4698,
+          "pc": 84584,
+          "a7": 3,
+          "a0": 13704519165734224202,
+          "a1": 8,
+          "append_hex": "4a011f53923b30be"
+        },
+        {
+          "cycle": 4700,
+          "pc": 84592,
+          "a7": 3,
+          "a0": 1412393413388101640,
+          "a1": 8,
+          "append_hex": "0868198853d49913"
+        },
+        {
+          "cycle": 4702,
+          "pc": 84600,
+          "a7": 3,
+          "a0": 12110917091173211899,
+          "a1": 8,
+          "append_hex": "fb1e9693ed9e12a8"
+        },
+        {
+          "cycle": 4705,
+          "pc": 84612,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82152,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "abb3ab4ffdc2a76177aafa24dc1b97dc6a1c915ed327ea21e9784d1f237e1eec"
+        },
+        {
+          "cycles": 4705,
+          "pc": 84612,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "0dfe7fd0fa96a3ffea2a0717e72130a427884d78f4e66687e3904a1585eb608b"
+        }
+      ],
+      "ordered_pc_word_sha256": "8a7dd6be2776a5ac661f1d10629680d11de3d9696922efae4e395891b32e37d4",
+      "rsp_records": 9456,
+      "rsp_sha256": "ddcf6ba76b1b6c12a387bef836d59d56ff640bbd047cd6257f2f41013ece860e",
+      "pc_cost_trace": "qemu-2.pc-counts.json",
+      "pc_cost_trace_sha256": "467d7063eba073fa3e25d936d5c1f27f90f2ce5b44e059f7c673d44c05cfeaac",
+      "python_qemu_register_comparisons": 4706,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+      "seed_sha256": "59ddf79e6f294aa1e3b73f6d682a0344f3e27edd0338ac77b6be995376bfef3c",
+      "elf_sha256": "e50ca6f6e7d0d253a9b00860b7cebba9f56ababa7a5951961f0e26e76f31e784",
+      "cycles": 4709,
+      "output_hex": "1c5a93c45e0b6648e5ade14de9d4e01707bd8568ae911a64a34a910636a1c1101cbfba53f029c2ce6966acecc973b3641062da820f28ed992d82bf95e3eb3c77e05a36129d2500818527339ca30d4cb1f19e63e4fc3344b20a4e6153864624d89e7c815622ff678f308f8ec95d29698635d340f2f3fdb76a340361071d7922e04fb363a3f7ee4bbfa0896663f0f68642f3180e4746508f7c5cf740c354c2d39a516538ea5bdc200d16ce86291b2bd8b6e5c5230e67edadf9da2f70c2ab81afd85cbc5bd701ed6447",
+      "qemu_argv": [
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+        "-machine",
+        "none",
+        "-cpu",
+        "rv64i",
+        "-m",
+        "4G",
+        "-accel",
+        "tcg,thread=single",
+        "-display",
+        "none",
+        "-monitor",
+        "none",
+        "-serial",
+        "none",
+        "-nodefaults",
+        "-S",
+        "-chardev",
+        "socket,path=magnetar-cost-3314aeca7a344742b1eb86f3a394e5ee,abstract=on,server=on,wait=off,id=gdb0",
+        "-gdb",
+        "chardev:gdb0",
+        "-device",
+        "loader,file=/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf,cpu-num=0"
+      ],
+      "opcode_classes": {
+        "op-imm": 1543,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "ecall_events": [
+        {
+          "cycle": 3,
+          "pc": 65544,
+          "a7": 2,
+          "a0": 0,
+          "a1": 0
+        },
+        {
+          "cycle": 6,
+          "pc": 65556,
+          "a7": 2,
+          "a0": 8,
+          "a1": 0
+        },
+        {
+          "cycle": 9,
+          "pc": 65568,
+          "a7": 2,
+          "a0": 16,
+          "a1": 0
+        },
+        {
+          "cycle": 12,
+          "pc": 65580,
+          "a7": 2,
+          "a0": 24,
+          "a1": 0
+        },
+        {
+          "cycle": 4658,
+          "pc": 84408,
+          "a7": 3,
+          "a0": 5216869720008120860,
+          "a1": 8,
+          "append_hex": "1c5a93c45e0b6648"
+        },
+        {
+          "cycle": 4660,
+          "pc": 84416,
+          "a7": 3,
+          "a0": 1720609156154633701,
+          "a1": 8,
+          "append_hex": "e5ade14de9d4e017"
+        },
+        {
+          "cycle": 4662,
+          "pc": 84424,
+          "a7": 3,
+          "a0": 7213237931451202823,
+          "a1": 8,
+          "append_hex": "07bd8568ae911a64"
+        },
+        {
+          "cycle": 4664,
+          "pc": 84432,
+          "a7": 3,
+          "a0": 1207423428522494627,
+          "a1": 8,
+          "append_hex": "a34a910636a1c110"
+        },
+        {
+          "cycle": 4666,
+          "pc": 84440,
+          "a7": 3,
+          "a0": 14898516629468659484,
+          "a1": 8,
+          "append_hex": "1cbfba53f029c2ce"
+        },
+        {
+          "cycle": 4668,
+          "pc": 84448,
+          "a7": 3,
+          "a0": 7256270735720343145,
+          "a1": 8,
+          "append_hex": "6966acecc973b364"
+        },
+        {
+          "cycle": 4670,
+          "pc": 84456,
+          "a7": 3,
+          "a0": 11091565504368370192,
+          "a1": 8,
+          "append_hex": "1062da820f28ed99"
+        },
+        {
+          "cycle": 4672,
+          "pc": 84464,
+          "a7": 3,
+          "a0": 8592001551818523181,
+          "a1": 8,
+          "append_hex": "2d82bf95e3eb3c77"
+        },
+        {
+          "cycle": 4674,
+          "pc": 84472,
+          "a7": 3,
+          "a0": 9295470987438349024,
+          "a1": 8,
+          "append_hex": "e05a36129d250081"
+        },
+        {
+          "cycle": 4676,
+          "pc": 84480,
+          "a7": 3,
+          "a0": 12775601239294683013,
+          "a1": 8,
+          "append_hex": "8527339ca30d4cb1"
+        },
+        {
+          "cycle": 4678,
+          "pc": 84488,
+          "a7": 3,
+          "a0": 12845449198424006385,
+          "a1": 8,
+          "append_hex": "f19e63e4fc3344b2"
+        },
+        {
+          "cycle": 4680,
+          "pc": 84496,
+          "a7": 3,
+          "a0": 15574650954092465674,
+          "a1": 8,
+          "append_hex": "0a4e6153864624d8"
+        },
+        {
+          "cycle": 4682,
+          "pc": 84504,
+          "a7": 3,
+          "a0": 10333508392970189982,
+          "a1": 8,
+          "append_hex": "9e7c815622ff678f"
+        },
+        {
+          "cycle": 4684,
+          "pc": 84512,
+          "a7": 3,
+          "a0": 9685317956427222832,
+          "a1": 8,
+          "append_hex": "308f8ec95d296986"
+        },
+        {
+          "cycle": 4686,
+          "pc": 84520,
+          "a7": 3,
+          "a0": 7689894112941626165,
+          "a1": 8,
+          "append_hex": "35d340f2f3fdb76a"
+        },
+        {
+          "cycle": 4688,
+          "pc": 84528,
+          "a7": 3,
+          "a0": 16150604379288830772,
+          "a1": 8,
+          "append_hex": "340361071d7922e0"
+        },
+        {
+          "cycle": 4690,
+          "pc": 84536,
+          "a7": 3,
+          "a0": 13784373831863087951,
+          "a1": 8,
+          "append_hex": "4fb363a3f7ee4bbf"
+        },
+        {
+          "cycle": 4692,
+          "pc": 84544,
+          "a7": 3,
+          "a0": 4793790365702719904,
+          "a1": 8,
+          "append_hex": "a0896663f0f68642"
+        },
+        {
+          "cycle": 4694,
+          "pc": 84552,
+          "a7": 3,
+          "a0": 8975480845142726899,
+          "a1": 8,
+          "append_hex": "f3180e4746508f7c"
+        },
+        {
+          "cycle": 4696,
+          "pc": 84560,
+          "a7": 3,
+          "a0": 11156474371235706716,
+          "a1": 8,
+          "append_hex": "5cf740c354c2d39a"
+        },
+        {
+          "cycle": 4698,
+          "pc": 84568,
+          "a7": 3,
+          "a0": 945998209077503313,
+          "a1": 8,
+          "append_hex": "516538ea5bdc200d"
+        },
+        {
+          "cycle": 4700,
+          "pc": 84576,
+          "a7": 3,
+          "a0": 13175328105533197846,
+          "a1": 8,
+          "append_hex": "16ce86291b2bd8b6"
+        },
+        {
+          "cycle": 4702,
+          "pc": 84584,
+          "a7": 3,
+          "a0": 17991297113289639397,
+          "a1": 8,
+          "append_hex": "e5c5230e67edadf9"
+        },
+        {
+          "cycle": 4704,
+          "pc": 84592,
+          "a7": 3,
+          "a0": 15613841007818321882,
+          "a1": 8,
+          "append_hex": "da2f70c2ab81afd8"
+        },
+        {
+          "cycle": 4706,
+          "pc": 84600,
+          "a7": 3,
+          "a0": 5144497266527812700,
+          "a1": 8,
+          "append_hex": "5cbc5bd701ed6447"
+        },
+        {
+          "cycle": 4709,
+          "pc": 84612,
+          "a7": 93,
+          "a0": 0,
+          "a1": 8,
+          "halt": true
+        }
+      ],
+      "checkpoints": [
+        {
+          "cycles": 4096,
+          "pc": 82128,
+          "halted": false,
+          "output_bytes": 0,
+          "registers_sha256": "0c32f3a6f8557c2d5213d2910d70cbf4d56e677c6d205a2007687ca11c04e0ee"
+        },
+        {
+          "cycles": 4709,
+          "pc": 84612,
+          "halted": true,
+          "output_bytes": 200,
+          "registers_sha256": "99d1c99f5d260997327b7fcf6cdbb5b8522b76ca1ab04246af3195685dfedfa2"
+        }
+      ],
+      "ordered_pc_word_sha256": "96260d180a831ea1d79833e089a4f4708b6cfe984afcb54673cc4af1baba2325",
+      "rsp_records": 9464,
+      "rsp_sha256": "b700032886b865b639e236b85c0d95f8fbe6f18fc2aa00836a93cfbf566851b7",
+      "pc_cost_trace": "qemu-3.pc-counts.json",
+      "pc_cost_trace_sha256": "f7f3639bfbf0e6ef4ce73bd7bbf337d20baf0093212ccf094f0384687cb77107",
+      "python_qemu_register_comparisons": 4710,
+      "outputs_match": true,
+      "fits_4096": false,
+      "scope": "current guest cost; no universal ISA lower bound"
+    }
+  ],
+  "native": [
+    {
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "retired": 4705,
+      "rounds_checked": 24,
+      "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "rows": {
+        "retired": 4705,
+        "virtual_rows": 4706,
+        "halt_marker_rows": 0,
+        "padded_rows": 8192,
+        "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "proofs": [
+        {
+          "requested": 4705,
+          "proof_bytes": 1070152,
+          "proof_sha256": "aa9a4cbaeb8a6187ac2ebeefd0216412fff959b1dd776a7ef7aadcb7ef43158e",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "f20aa90d0bb69dd3be8d7f597f7ea5da1a19c17bb273b29bb7c8860e22d02568"
+        },
+        {
+          "requested": 4706,
+          "proof_bytes": 1070152,
+          "proof_sha256": "6d61347b23e6dd191fa0473c596d84a86883529decac4b12b8d4e3b75a63aa13",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "f20aa90d0bb69dd3be8d7f597f7ea5da1a19c17bb273b29bb7c8860e22d02568"
+        }
+      ]
+    },
+    {
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "retired": 4713,
+      "rounds_checked": 24,
+      "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "opcode_classes": {
+        "op-imm": 1547,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "rows": {
+        "retired": 4713,
+        "virtual_rows": 4714,
+        "halt_marker_rows": 0,
+        "padded_rows": 8192,
+        "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "proofs": [
+        {
+          "requested": 4713,
+          "proof_bytes": 1070152,
+          "proof_sha256": "46913eb68d477900f5f7fa06528ee990c36ff44c0872404cbaba403043fa9cff",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "8d69ac44ffb7c292a036f4f959ac73fb87502d0d7a710f29240f9ce9d4b2fdd2"
+        },
+        {
+          "requested": 4714,
+          "proof_bytes": 1070152,
+          "proof_sha256": "e794be42c3139c5a957cb0db20e14e4c088de9f20856d42c17a1ce311210ac4d",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "8d69ac44ffb7c292a036f4f959ac73fb87502d0d7a710f29240f9ce9d4b2fdd2"
+        }
+      ]
+    },
+    {
+      "seed_hex": "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+      "retired": 4705,
+      "rounds_checked": 24,
+      "output_hex": "ad2a0672384cb4c17cb757ae572957d6947ca2f5de2ac24b63e1e7ccd130eca18421115c33314668cfb6073d97621df18ddae9d0d69a4354febe78a3a40247b7fb0a99d200446192510a7a792c1373ef27e4632043fb405c2098d25718eabb5990e8b8a920d54470b068e831565f53b54cc31a18fdf948fa0b30464d4f8ff395ab7c0c9fb3da5389b086c00cfd6197cc13a4ccdcc816895474fdd9892709fa0716725e762e81830ae23b89a75f1202ee4a011f53923b30be0868198853d49913fb1e9693ed9e12a8",
+      "opcode_classes": {
+        "op-imm": 1539,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "seed_sha256": "72bfeba97893581671036cbba8364ad11446b12d5b9db74aa684d946f507fe24",
+      "rows": {
+        "retired": 4705,
+        "virtual_rows": 4706,
+        "halt_marker_rows": 0,
+        "padded_rows": 8192,
+        "output_hex": "ad2a0672384cb4c17cb757ae572957d6947ca2f5de2ac24b63e1e7ccd130eca18421115c33314668cfb6073d97621df18ddae9d0d69a4354febe78a3a40247b7fb0a99d200446192510a7a792c1373ef27e4632043fb405c2098d25718eabb5990e8b8a920d54470b068e831565f53b54cc31a18fdf948fa0b30464d4f8ff395ab7c0c9fb3da5389b086c00cfd6197cc13a4ccdcc816895474fdd9892709fa0716725e762e81830ae23b89a75f1202ee4a011f53923b30be0868198853d49913fb1e9693ed9e12a8"
+      },
+      "proofs": [
+        {
+          "requested": 4705,
+          "proof_bytes": 1070152,
+          "proof_sha256": "930461ad2b8b5a32741537d5bfebacb2b3f59e0063d8f613944b2813073072fe",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "d469469ca372f52b35ae552787da8af6e63dff90a3d9d5556f9c42b3c0663088"
+        },
+        {
+          "requested": 4706,
+          "proof_bytes": 1070152,
+          "proof_sha256": "0e38358a9e4260e0888c2678a3f2b8df360d4034a6f3f438b35e27ddf63ea603",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "d469469ca372f52b35ae552787da8af6e63dff90a3d9d5556f9c42b3c0663088"
+        }
+      ]
+    },
+    {
+      "seed_hex": "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+      "retired": 4709,
+      "rounds_checked": 24,
+      "output_hex": "1c5a93c45e0b6648e5ade14de9d4e01707bd8568ae911a64a34a910636a1c1101cbfba53f029c2ce6966acecc973b3641062da820f28ed992d82bf95e3eb3c77e05a36129d2500818527339ca30d4cb1f19e63e4fc3344b20a4e6153864624d89e7c815622ff678f308f8ec95d29698635d340f2f3fdb76a340361071d7922e04fb363a3f7ee4bbfa0896663f0f68642f3180e4746508f7c5cf740c354c2d39a516538ea5bdc200d16ce86291b2bd8b6e5c5230e67edadf9da2f70c2ab81afd85cbc5bd701ed6447",
+      "opcode_classes": {
+        "op-imm": 1543,
+        "ecall": 30,
+        "branch": 119,
+        "op": 2975,
+        "lui": 21,
+        "load": 21
+      },
+      "seed_sha256": "59ddf79e6f294aa1e3b73f6d682a0344f3e27edd0338ac77b6be995376bfef3c",
+      "rows": {
+        "retired": 4709,
+        "virtual_rows": 4710,
+        "halt_marker_rows": 0,
+        "padded_rows": 8192,
+        "output_hex": "1c5a93c45e0b6648e5ade14de9d4e01707bd8568ae911a64a34a910636a1c1101cbfba53f029c2ce6966acecc973b3641062da820f28ed992d82bf95e3eb3c77e05a36129d2500818527339ca30d4cb1f19e63e4fc3344b20a4e6153864624d89e7c815622ff678f308f8ec95d29698635d340f2f3fdb76a340361071d7922e04fb363a3f7ee4bbfa0896663f0f68642f3180e4746508f7c5cf740c354c2d39a516538ea5bdc200d16ce86291b2bd8b6e5c5230e67edadf9da2f70c2ab81afd85cbc5bd701ed6447"
+      },
+      "proofs": [
+        {
+          "requested": 4709,
+          "proof_bytes": 1070152,
+          "proof_sha256": "29022f9d286acd9988625f45b93bb18b5a72235927fc70e8e3e08358c002c6f8",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "49ce4f1e91289fbefb361b7573c528e334ecb70ad07fa6d5b1463c3e208f5134"
+        },
+        {
+          "requested": 4710,
+          "proof_bytes": 1070152,
+          "proof_sha256": "87913ec65434d5792893c93c29eecd9694024f733471b3e0213f16e91b653055",
+          "vk_bytes": 155,
+          "vk_sha256": "5f5c33d923f206a38daeaf5f7c478ea6496e0cfa7f97f08fa9843f747d89da8f",
+          "public_sha256": "49ce4f1e91289fbefb361b7573c528e334ecb70ad07fa6d5b1463c3e208f5134"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/count-rows",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-0.log",
+      "log_sha256": "fb102a690f2b125ce9492393da6bca0981e9703ee2ec147b1ef3ad5240e95898"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "log": "command-1.log",
+      "log_sha256": "63c01c15d423eed626798eb19f868902ef3b20fe462e2b6321092cc497f32fb5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4704"
+      ],
+      "exit": 1,
+      "log": "command-2.log",
+      "log_sha256": "eb440290a731af68d2e5602f662070815c35be97e2b6e1d4b476ed868d3a0d95"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-3.log",
+      "log_sha256": "960ae2f4ba19216cb454bcbc40504fc0ba2db5daee57d67f424cd97a88e585e0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4706"
+      ],
+      "exit": 0,
+      "log": "command-4.log",
+      "log_sha256": "960ae2f4ba19216cb454bcbc40504fc0ba2db5daee57d67f424cd97a88e585e0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin"
+      ],
+      "exit": 0,
+      "log": "command-5.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4096.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-6.log",
+      "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4704",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4704.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4704.json"
+      ],
+      "exit": 1,
+      "log": "command-7.log",
+      "log_sha256": "07d79ae446ba2e1eb67e9bb085390df45407a113f5f30ea59aa8fa2b4915d17e"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 0,
+      "log": "command-8.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 0,
+      "log": "command-9.log",
+      "log_sha256": "3bcec74b4b63a18350bce2cbc4609a646be114192148c67411d6e0b3c3c4c360"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/count-rows",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-10.log",
+      "log_sha256": "fb102a690f2b125ce9492393da6bca0981e9703ee2ec147b1ef3ad5240e95898"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "log": "command-11.log",
+      "log_sha256": "63c01c15d423eed626798eb19f868902ef3b20fe462e2b6321092cc497f32fb5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4704"
+      ],
+      "exit": 1,
+      "log": "command-12.log",
+      "log_sha256": "eb440290a731af68d2e5602f662070815c35be97e2b6e1d4b476ed868d3a0d95"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-13.log",
+      "log_sha256": "960ae2f4ba19216cb454bcbc40504fc0ba2db5daee57d67f424cd97a88e585e0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4706"
+      ],
+      "exit": 0,
+      "log": "command-14.log",
+      "log_sha256": "960ae2f4ba19216cb454bcbc40504fc0ba2db5daee57d67f424cd97a88e585e0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin"
+      ],
+      "exit": 0,
+      "log": "command-15.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4096.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-16.log",
+      "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4704",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4704.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4704.json"
+      ],
+      "exit": 1,
+      "log": "command-17.log",
+      "log_sha256": "07d79ae446ba2e1eb67e9bb085390df45407a113f5f30ea59aa8fa2b4915d17e"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 0,
+      "log": "command-18.log",
+      "log_sha256": "ba269629980965f845c5fbb653c71b9601c0da8132b7d262d7251953d4364a93"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4704",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-19.log",
+      "log_sha256": "97b3ad8e50a7d3cf81ecdcbd4adb4d89bbc9724dc20e706fade57039b75affb6"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-20.log",
+      "log_sha256": "7b1455a18901c8e6720a40eadcfb2c1e51ad7e7c3e5917553d58d6b8cef31f83"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-21.log",
+      "log_sha256": "670cebeb39ce954bd89ee0d2111f28b8fabc74abc0caa0e08f863de5a44748f4"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/input.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4706.json"
+      ],
+      "exit": 0,
+      "log": "command-22.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4706.json"
+      ],
+      "exit": 0,
+      "log": "command-23.log",
+      "log_sha256": "a16242181fd0cfb3a139c371f7d622b54129fd953ec40a16fbf5b5a232f9aa89"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-24.log",
+      "log_sha256": "9cb7310fde67acd4348a582890d4d58e04ed7ed4398999a778c2933c3080f4a6"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4707",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-25.log",
+      "log_sha256": "71fb48458907179d6db4554e67f6dc708586521cc3fb3982124b51ae5fe432e1"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/0/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-26.log",
+      "log_sha256": "e78afb547d44d5e92f93c97949e5d4e465ae8e7a6560319831d6a77efe060162"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/count-rows",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/input.bin",
+        "4713"
+      ],
+      "exit": 0,
+      "log": "command-27.log",
+      "log_sha256": "6ea0efa7017e0c6274d0659b8ce4186c7bf2c3e25f80c726f9bb7b4cff880a93"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "log": "command-28.log",
+      "log_sha256": "63c01c15d423eed626798eb19f868902ef3b20fe462e2b6321092cc497f32fb5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4712"
+      ],
+      "exit": 1,
+      "log": "command-29.log",
+      "log_sha256": "8cde003189b4335b6611559d054121b5036b558015c0f0339f65a6807b5cec8b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4713"
+      ],
+      "exit": 0,
+      "log": "command-30.log",
+      "log_sha256": "49ddc1b069e8e7de331d3f71624040b840225a08bf666ab9a13a9cf457344d1b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4714"
+      ],
+      "exit": 0,
+      "log": "command-31.log",
+      "log_sha256": "49ddc1b069e8e7de331d3f71624040b840225a08bf666ab9a13a9cf457344d1b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin"
+      ],
+      "exit": 0,
+      "log": "command-32.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4096.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-33.log",
+      "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/input.bin",
+        "--cycles",
+        "4712",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4712.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4712.json"
+      ],
+      "exit": 1,
+      "log": "command-34.log",
+      "log_sha256": "b521caa17c14d5bd1ac06b8f4c33bc23893b1fb92e1fb9f1789ef5cfd9bf48d1"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/input.bin",
+        "--cycles",
+        "4713",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4713.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4713.json"
+      ],
+      "exit": 0,
+      "log": "command-35.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4713",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4713.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4713.json"
+      ],
+      "exit": 0,
+      "log": "command-36.log",
+      "log_sha256": "412f8d31384a2ca1db740ccd25c6e09f280e2ab7679e38da668db4b633092a32"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4712",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4713.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4713.json"
+      ],
+      "exit": 1,
+      "log": "command-37.log",
+      "log_sha256": "954b21436178df6398f843896f4e678aa515a09594f912a3b6f2e60432b675e3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4714",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4713.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4713.json"
+      ],
+      "exit": 1,
+      "log": "command-38.log",
+      "log_sha256": "5507302e6fce82ae433faabbe2600a350569478aeb035ba7ae84cba2e104af30"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4713.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4713.json"
+      ],
+      "exit": 1,
+      "log": "command-39.log",
+      "log_sha256": "ad7796f49cc1f2909d483db21fed0da16c1001e82335b9ca55ac0db86b64273f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/input.bin",
+        "--cycles",
+        "4714",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4714.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4714.json"
+      ],
+      "exit": 0,
+      "log": "command-40.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4714",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4714.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4714.json"
+      ],
+      "exit": 0,
+      "log": "command-41.log",
+      "log_sha256": "a14eac06becd437e94167314660db4f275e28f80749a57a4291a6d9e660e7d1b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4713",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4714.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4714.json"
+      ],
+      "exit": 1,
+      "log": "command-42.log",
+      "log_sha256": "a45a32fb63e3fda4be28dd6fd360cc38fb1beb1a7bd12d0efcf19f454b135200"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4715",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4714.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4714.json"
+      ],
+      "exit": 1,
+      "log": "command-43.log",
+      "log_sha256": "2284fee1bf1e9409d0c3b1ac1a545ba176449af48348a8f4a39d34bfe9f0f360"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/proof-4714.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/1/public-4714.json"
+      ],
+      "exit": 1,
+      "log": "command-44.log",
+      "log_sha256": "4a62ca038eefcae1f4d5c04195cdd4791ed7a2fd4c31820ef67c066d21e7b7e6"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/count-rows",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/input.bin",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-45.log",
+      "log_sha256": "142915cd5272dd956c1ebe30df43ff8fcfd6386ca0e1bb9016ea38d8687041af"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "log": "command-46.log",
+      "log_sha256": "63c01c15d423eed626798eb19f868902ef3b20fe462e2b6321092cc497f32fb5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+        "--cycles",
+        "4704"
+      ],
+      "exit": 1,
+      "log": "command-47.log",
+      "log_sha256": "eb440290a731af68d2e5602f662070815c35be97e2b6e1d4b476ed868d3a0d95"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+        "--cycles",
+        "4705"
+      ],
+      "exit": 0,
+      "log": "command-48.log",
+      "log_sha256": "e5db9f1aa4c11afa7feeabd9facbdc00eaee9e45e30bbc232322d85c04d06256"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "d2a11e068dd80dc9bdf0eaa1aecec879b0aa56fb062340fb4ff9d7593666bcb0",
+        "--cycles",
+        "4706"
+      ],
+      "exit": 0,
+      "log": "command-49.log",
+      "log_sha256": "e5db9f1aa4c11afa7feeabd9facbdc00eaee9e45e30bbc232322d85c04d06256"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin"
+      ],
+      "exit": 0,
+      "log": "command-50.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4096.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-51.log",
+      "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/input.bin",
+        "--cycles",
+        "4704",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4704.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4704.json"
+      ],
+      "exit": 1,
+      "log": "command-52.log",
+      "log_sha256": "07d79ae446ba2e1eb67e9bb085390df45407a113f5f30ea59aa8fa2b4915d17e"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/input.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4705.json"
+      ],
+      "exit": 0,
+      "log": "command-53.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4705.json"
+      ],
+      "exit": 0,
+      "log": "command-54.log",
+      "log_sha256": "cd8d930667aeaa5946128d4749fa1165b8b4a49e6f53b2098a937fffbb832236"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4704",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-55.log",
+      "log_sha256": "f2e7ede4ec2705acfc0747f0aa4aebf462b30fbb899a6698fd5c7628a7f398b7"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-56.log",
+      "log_sha256": "23ab1beaf29fdf3a73e5ab014095618d94cf2e34e447ebe80f975ffb6dfb9d47"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4705.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4705.json"
+      ],
+      "exit": 1,
+      "log": "command-57.log",
+      "log_sha256": "1e0e2e2e93def6b70b5d7d407de87886824a1067369fbfa57ed24ccc82bffa4d"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/input.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4706.json"
+      ],
+      "exit": 0,
+      "log": "command-58.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4706",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4706.json"
+      ],
+      "exit": 0,
+      "log": "command-59.log",
+      "log_sha256": "3b2a91185241962bdaf5ad91aee5a110f3977722dd87e3b0b7af2b219e03c78b"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4705",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-60.log",
+      "log_sha256": "482402a3973a3769fc0f44fb8136a2f88fb435c673ec32a3f5a3d4c3072146c1"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4707",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-61.log",
+      "log_sha256": "0bf8ec054dfadc5d406dcd16b7130eb96db025f681a9b319fb7ee7cd299747b3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/proof-4706.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/2/public-4706.json"
+      ],
+      "exit": 1,
+      "log": "command-62.log",
+      "log_sha256": "18ff14ce51caaff633d1e6de256179e2b4758a685ae744d00bc278ba525f500e"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/count-rows",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/input.bin",
+        "4709"
+      ],
+      "exit": 0,
+      "log": "command-63.log",
+      "log_sha256": "652e714fcf2d7cead32e3cc7787d4191f96edbd58083c42ba5de4baf77bc6d10"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "log": "command-64.log",
+      "log_sha256": "63c01c15d423eed626798eb19f868902ef3b20fe462e2b6321092cc497f32fb5"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+        "--cycles",
+        "4708"
+      ],
+      "exit": 1,
+      "log": "command-65.log",
+      "log_sha256": "dcf10eac4d29c85229385c241d7c0da7bf605a3524e36fdfb81a39ac566d66bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+        "--cycles",
+        "4709"
+      ],
+      "exit": 0,
+      "log": "command-66.log",
+      "log_sha256": "1a4c9cd5c227915a72f6ae656561c815fa6c00030c066ad93aaa327e54ca91e2"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "7780f70798ad14a8083e516022433bbb3d1ec2d8f2648841067069ddd108efb3",
+        "--cycles",
+        "4710"
+      ],
+      "exit": 0,
+      "log": "command-67.log",
+      "log_sha256": "1a4c9cd5c227915a72f6ae656561c815fa6c00030c066ad93aaa327e54ca91e2"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin"
+      ],
+      "exit": 0,
+      "log": "command-68.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4096.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4096.json"
+      ],
+      "exit": 1,
+      "log": "command-69.log",
+      "log_sha256": "1deaec0a86f1f510bb8b2021b285f57ce46b002ec6c04e816e3eaaec627af7bd"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/input.bin",
+        "--cycles",
+        "4708",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4708.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4708.json"
+      ],
+      "exit": 1,
+      "log": "command-70.log",
+      "log_sha256": "0768c7cfad7d69792dfb48989dabbdd997920910c6b76681fe7385259a95362c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/input.bin",
+        "--cycles",
+        "4709",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4709.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4709.json"
+      ],
+      "exit": 0,
+      "log": "command-71.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4709",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4709.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4709.json"
+      ],
+      "exit": 0,
+      "log": "command-72.log",
+      "log_sha256": "ce146132b5c61e393e761c028a2ddbe71aadec50e23d70e1efdb45c2638fd94c"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4708",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4709.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4709.json"
+      ],
+      "exit": 1,
+      "log": "command-73.log",
+      "log_sha256": "d15eddc113d2b7066eccc5ebd6cb231958f543a6b75922a802a576a6c95d6b01"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4710",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4709.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4709.json"
+      ],
+      "exit": 1,
+      "log": "command-74.log",
+      "log_sha256": "d65202a4f64e5f0960a1d9cc470a3663b922c3831a0fead0ba3f26ab143c0728"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4709.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4709.json"
+      ],
+      "exit": 1,
+      "log": "command-75.log",
+      "log_sha256": "92f181c29b9a7c4710d8711b5fe0d4960cdbdc322b43ae778fce36f0140b63e4"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/variants/final/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/input.bin",
+        "--cycles",
+        "4710",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4710.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4710.json"
+      ],
+      "exit": 0,
+      "log": "command-76.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4710",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4710.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4710.json"
+      ],
+      "exit": 0,
+      "log": "command-77.log",
+      "log_sha256": "9501a28a5c9a799d3fc742973d6af9414ec9d00c9a59cd210717908bcd6f993f"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4709",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4710.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4710.json"
+      ],
+      "exit": 1,
+      "log": "command-78.log",
+      "log_sha256": "3617e368033bbedcaac4b5c71427a1d930c2750109e1f991fd3839a0a1924cbe"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4711",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4710.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4710.json"
+      ],
+      "exit": 1,
+      "log": "command-79.log",
+      "log_sha256": "4f60cd9fd697910008e13806b63d19d1d159db20f58eb3eb7c64f43a8626a7f0"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/proof-4710.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guest-fit-j/checked/3/public-4710.json"
+      ],
+      "exit": 1,
+      "log": "command-80.log",
+      "log_sha256": "8a624faa22c1bf92e350c8ef8751b5c5a66400e612e0641b9e3965f976b0eec5"
+    }
+  ],
+  "prior_receipt_sha256": "22777103376c959dc63932545a6179a15cb474650a5700edd9a1da9dcbcd7236",
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f",
+  "known_answer": {
+    "source": "https://raw.githubusercontent.com/XKCP/XKCP/master/tests/TestVectors/KeccakF-1600-IntermediateValues.txt",
+    "source_sha256": "db0947545a5d91c20b2105aac75fac430deafe0ccaecb660af60044244df30d4",
+    "input_seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+  },
+  "assessment": "Checked partial guest cost reduction; requested4096 rejects; universal fit UNKNOWN; full-system soundness gates remain open."
+}
