@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 6.39 ms REJECT
+[verify-warm] run 1/1 15.66 ms REJECT
 magnetar-verify: REJECT — vs verify: RoundSumMismatch

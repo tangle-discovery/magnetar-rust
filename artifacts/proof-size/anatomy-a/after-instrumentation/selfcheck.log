@@ -18,6 +18,6 @@ PASS cross-key rejected
 === 5. scaling probes
 PASS prove 2^14
 PASS proof growth 2^12->2^14 = 1.0x (<=2x)
-PASS verify time 72ms -> 38ms (<=8x)
+PASS verify time 37ms -> 57ms (<=8x)
 === RESULT
 PASS=14 FAIL=0 SKIP=0

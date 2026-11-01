@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 19.73 ms REJECT
+magnetar-verify: REJECT — tape sc8 (26 vars): sumcheck: FinalMismatch

@@ -1,0 +1,13 @@
+{
+  "tool": "knowledge_record",
+  "failed_proposal_chars": 1438553,
+  "error": "tool call failed for agent-runtime-coordination/knowledge_record: Transport send error: unexpected server response HTTP502",
+  "report_blocked": {
+    "called": true,
+    "tool": "knowledge_record",
+    "arguments": "exact original1438553-characterproposal passed from exec store binaryProposal",
+    "outcome": "probe remained pending; orchestration cell terminated while waiting; no successful probe verdict claimed"
+  },
+  "repair": "record one compressed binary page per proposal; original small/after-small/large/inherited proof pages all subsequently written and large read resolved",
+  "status": "repaired using smaller gzip+base64 proposals"
+}

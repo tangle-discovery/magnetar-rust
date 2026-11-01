@@ -1,0 +1,50 @@
+{
+  "change": "read-only offline parser/driver plus canonical trace geometry example; no proving primitive or transcript change",
+  "before_code_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "e12": {
+    "BEFORE_total_bytes": 537860,
+    "AFTER_total_bytes": 537860,
+    "BEFORE_Mosaic_bytes": 287016,
+    "AFTER_Mosaic_bytes": 287016,
+    "delta_total": 0,
+    "delta_Mosaic": 0,
+    "artifacts": {
+      "proof.bin": {
+        "before": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+        "after": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+        "identical": true
+      },
+      "vk.bin": {
+        "before": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "after": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "identical": true
+      },
+      "public.json": {
+        "before": "fbf6155ba07fdb7ab299e7fdcd769b061aff69fdbc4bbd0525c1084619dbad59",
+        "after": "fbf6155ba07fdb7ab299e7fdcd769b061aff69fdbc4bbd0525c1084619dbad59",
+        "identical": true
+      }
+    }
+  },
+  "e20": {
+    "BEFORE_total_bytes": "UNKNOWN",
+    "AFTER_total_bytes": "UNKNOWN",
+    "BEFORE_Mosaic_bytes": "UNKNOWN",
+    "AFTER_Mosaic_bytes": "UNKNOWN",
+    "reason": "Original BEFORE process completed with identical source/binary hashes. AFTER here is parsing the same proof, not a second independently generated scale proof. At code addition the size was explicitly UNKNOWN.",
+    "completed_original_BEFORE_total_bytes": 905316,
+    "completed_original_BEFORE_Mosaic_bytes": 566152,
+    "AFTER_read_only_reparse_total_bytes": 905316,
+    "AFTER_read_only_reparse_Mosaic_bytes": 566152,
+    "independent_reprove_AFTER": "UNKNOWN"
+  },
+  "soundness": "unchanged/open: scripts only observe serialized files or rerun canonical VM geometry; parser is not cryptographic verification; no parameters/fields/commitments/bytes changed",
+  "checks": [
+    "offline locked release PASS",
+    "native selfcheck14/14 PASS",
+    "paired driver --points12 PASS",
+    "honest+section/position flips+output+cross-key+framing controls PASS",
+    "truncated/appended parser canaries refused",
+    "checksum verification PASS"
+  ]
+}

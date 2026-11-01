@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 34.00 ms REJECT
+[verify-warm] run 1/1 19.51 ms REJECT
 magnetar-verify: REJECT — TwistRam: I1[0]: round 5 does not telescope

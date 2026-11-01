@@ -1,0 +1,20 @@
+{
+  "change": "exclude generated modified.bin from checksum deliverable inventory",
+  "BEFORE": {
+    "small_total": 537860,
+    "small_Mosaic": 287016,
+    "large_total": 905316,
+    "large_Mosaic": 566152
+  },
+  "AFTER": {
+    "small_total": 537860,
+    "small_Mosaic": 287016,
+    "large_total_reparse": 905316,
+    "large_Mosaic_reparse": 566152,
+    "independent_large_reprove": "UNKNOWN"
+  },
+  "small_reprove_byte_identical": true,
+  "proof_or_library_change": false,
+  "soundness": "unchanged/open; inventory filter is outside prover and verifier",
+  "driver_stdout": "CHECKSUMS_OK\nPAIRED_ANATOMY_OK\n"
+}

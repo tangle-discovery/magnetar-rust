@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 38.27 ms REJECT
+[verify-warm] run 1/1 18.27 ms REJECT
 magnetar-verify: REJECT — tape-scan: ∆⋆[1]: round 8 does not telescope

@@ -1,0 +1,640 @@
+[
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.05430837700009761,
+    "cpu_seconds": 0.053248,
+    "log": "honest.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.005521673000203009,
+    "cpu_seconds": 0.005139999999999999,
+    "log": "flip-00-0.log",
+    "flipped_offset": 0
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.005099837999978263,
+    "cpu_seconds": 0.004432000000000005,
+    "log": "flip-01-20.log",
+    "flipped_offset": 20
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.007962305999853925,
+    "cpu_seconds": 0.007474999999999999,
+    "log": "flip-02-28.log",
+    "flipped_offset": 28
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.012217692000149327,
+    "cpu_seconds": 0.011839000000000002,
+    "log": "flip-03-11820.log",
+    "flipped_offset": 11820
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.01931608899985804,
+    "cpu_seconds": 0.018957,
+    "log": "flip-04-53253.log",
+    "flipped_offset": 53253
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.03219072000001688,
+    "cpu_seconds": 0.031626,
+    "log": "flip-05-106506.log",
+    "flipped_offset": 106506
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.02742426500003603,
+    "cpu_seconds": 0.026394000000000008,
+    "log": "flip-06-108388.log",
+    "flipped_offset": 108388
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.021764705999885336,
+    "cpu_seconds": 0.020864,
+    "log": "flip-07-159759.log",
+    "flipped_offset": 159759
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.020793622999917716,
+    "cpu_seconds": 0.020070000000000005,
+    "log": "flip-08-213012.log",
+    "flipped_offset": 213012
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.029814473999977054,
+    "cpu_seconds": 0.029153999999999985,
+    "log": "flip-09-226600.log",
+    "flipped_offset": 226600
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.022728465000000142,
+    "cpu_seconds": 0.022316999999999976,
+    "log": "flip-10-266265.log",
+    "flipped_offset": 266265
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.023016920000145547,
+    "cpu_seconds": 0.022566999999999976,
+    "log": "flip-11-266904.log",
+    "flipped_offset": 266904
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.023158513999987917,
+    "cpu_seconds": 0.022319999999999993,
+    "log": "flip-12-310732.log",
+    "flipped_offset": 310732
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.02325485899996238,
+    "cpu_seconds": 0.022673000000000054,
+    "log": "flip-13-315080.log",
+    "flipped_offset": 315080
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.041812215999925684,
+    "cpu_seconds": 0.041301000000000004,
+    "log": "flip-14-319518.log",
+    "flipped_offset": 319518
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.025439076000111527,
+    "cpu_seconds": 0.024519000000000027,
+    "log": "flip-15-323024.log",
+    "flipped_offset": 323024
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.025393447999931595,
+    "cpu_seconds": 0.02469200000000002,
+    "log": "flip-16-331556.log",
+    "flipped_offset": 331556
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.010662581999895338,
+    "cpu_seconds": 0.009909999999999988,
+    "log": "flip-17-339164.log",
+    "flipped_offset": 339164
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.034658886000215716,
+    "cpu_seconds": 0.034122999999999945,
+    "log": "flip-18-372771.log",
+    "flipped_offset": 372771
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.030538683000031597,
+    "cpu_seconds": 0.029793,
+    "log": "flip-19-426024.log",
+    "flipped_offset": 426024
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.031355974000007336,
+    "cpu_seconds": 0.030834999999999987,
+    "log": "flip-20-479277.log",
+    "flipped_offset": 479277
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.032136839999793665,
+    "cpu_seconds": 0.03152299999999997,
+    "log": "flip-21-532530.log",
+    "flipped_offset": 532530
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.031174950999911744,
+    "cpu_seconds": 0.03040300000000004,
+    "log": "flip-22-585783.log",
+    "flipped_offset": 585783
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.03449226599991562,
+    "cpu_seconds": 0.033776999999999946,
+    "log": "flip-23-639036.log",
+    "flipped_offset": 639036
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.03012105499988138,
+    "cpu_seconds": 0.029398000000000007,
+    "log": "flip-24-692289.log",
+    "flipped_offset": 692289
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.03060176999997566,
+    "cpu_seconds": 0.030129999999999962,
+    "log": "flip-25-745542.log",
+    "flipped_offset": 745542
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.030098891000079675,
+    "cpu_seconds": 0.02969299999999997,
+    "log": "flip-26-798795.log",
+    "flipped_offset": 798795
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.030696732000023985,
+    "cpu_seconds": 0.03023099999999998,
+    "log": "flip-27-852048.log",
+    "flipped_offset": 852048
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.04116627299981701,
+    "cpu_seconds": 0.040750999999999954,
+    "log": "flip-28-905301.log",
+    "flipped_offset": 905301
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.04169632100001763,
+    "cpu_seconds": 0.04115099999999988,
+    "log": "flip-29-905315.log",
+    "flipped_offset": 905315
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public-modified.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.009939213000052405,
+    "cpu_seconds": 0.009217000000000086,
+    "log": "changed-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/other-vk.bin"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.009937360000094486,
+    "cpu_seconds": 0.013093999999999967,
+    "log": "other-preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/other-vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.004448437000064587,
+    "cpu_seconds": 0.004022000000000053,
+    "log": "cross-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.0067798160000620555,
+    "cpu_seconds": 0.006050999999999973,
+    "log": "truncated.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/modified.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    "exit": 1,
+    "wall_seconds": 0.006567137000047296,
+    "cpu_seconds": 0.005928000000000044,
+    "log": "appended.log"
+  }
+]

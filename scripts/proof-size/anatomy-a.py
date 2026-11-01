@@ -369,7 +369,8 @@ def controls(out, n, env):
 
 def checksums(out):
     files = sorted(p for p in out.rglob('*') if p.is_file()
-                   and p.name != 'SHA256SUMS' and not p.name.endswith('-driver.log'))
+                   and p.name not in ['SHA256SUMS', 'modified.bin']
+                   and not p.name.endswith('-driver.log'))
     (out/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.relative_to(out)}\n' for p in files))
 
 

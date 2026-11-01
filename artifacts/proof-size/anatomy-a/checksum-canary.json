@@ -1,0 +1,5 @@
+{
+  "known_good": "CHECKSUMS_OK",
+  "degraded_refused": true,
+  "exact_error": "AssertionError('probe')"
+}

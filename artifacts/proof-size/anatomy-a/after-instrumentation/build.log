@@ -12,7 +12,6 @@ warning: function `addmul_slice_vpcl` is never used
 261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
     |                      ^^^^^^^^^^^^^^^^^
 
-warning: `mfield` (lib) generated 2 warnings
 warning: function `push_complement` is never used
    --> crates/mvm/src/virt.rs:617:4
     |
@@ -21,7 +20,155 @@ warning: function `push_complement` is never used
     |
     = note: `#[warn(dead_code)]` on by default
 
+warning: `mfield` (lib) generated 2 warnings
 warning: `mvm` (lib) generated 1 warning
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:165:5
+    |
+165 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:234:5
+    |
+234 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:21
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                     ^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:544:5
+    |
+544 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:274:13
+    |
+274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:494:5
+    |
+494 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:547:13
+    |
+547 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:564:21
+    |
+564 |             let mut want: K = 0;
+    |                     ^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: unnecessary parentheses around function argument
+   --> guests/tools/normalize/src/rvc.rs:353:21
+    |
+353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+    |                     ^                                                        ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
+    |
+
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -322,7 +469,6 @@ warning: variable `r_G` should have a snake case name
 1566 |     let mut r_G = Vec::with_capacity(layout.l());
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
-warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 5 suggestions)
 warning: unused variable: `k`
     --> crates/msumcheck/src/compact.rs:1487:24
      |
@@ -331,154 +477,8 @@ warning: unused variable: `k`
      |
      = note: `#[warn(unused_variables)]` on by default
 
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/addr.rs:30:23
-   |
-30 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-   |
-   = note: `#[warn(unused_imports)]` on by default
-
-warning: unused import: `mul`
-  --> crates/mmem/src/router.rs:40:30
-   |
-40 | use crate::dep::field::{add, mul, K};
-   |                              ^^^
-
-warning: unused imports: `eq_table` and `eq`
-  --> crates/mmem/src/router.rs:41:23
-   |
-41 | use crate::dep::mle::{eq, eq_table, eval_mle};
-   |                       ^^  ^^^^^^^^
-
-warning: unnecessary parentheses around function argument
-   --> crates/mmem/src/twist.rs:252:17
-    |
-252 |                 (a + n),
-    |                 ^     ^
-    |
-    = note: `#[warn(unused_parens)]` on by default
-help: remove these parentheses
-    |
-252 -                 (a + n),
-252 +                 a + n,
-    |
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:129:9
-    |
-129 |     let w = a / d;
-    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
-    |
-    = note: `#[warn(unused_variables)]` on by default
-
-warning: unused variable: `w`
-   --> crates/mmem/src/addr.rs:262:9
-    |
-262 |     let w = a / d;
-    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:165:5
-    |
-165 |     w: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `w`
-   --> crates/mmem/src/onehot.rs:234:5
-    |
-234 |     w: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:206:5
-    |
-206 |     n: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: value assigned to `jt` is never read
-   --> crates/mmem/src/shout.rs:251:21
-    |
-251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
-    |                     ^^
-    |
-    = help: maybe it is overwritten before being read?
-    = note: `#[warn(unused_assignments)]` on by default
-
-warning: unused variable: `n`
-   --> crates/mmem/src/shout.rs:544:5
-    |
-544 |     n: usize,
-    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/tape.rs:274:13
-    |
-274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
-    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: unused variable: `r_j`
-   --> crates/mmem/src/twist.rs:494:5
-    |
-494 |     r_j: &[K],
-    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
-
-warning: unused variable: `n`
-   --> crates/mmem/src/twist.rs:547:13
-    |
-547 |     let (a, n) = (trace.a, trace.n);
-    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
-
-warning: value assigned to `want` is never read
-   --> crates/mmem/src/twist.rs:564:21
-    |
-564 |             let mut want: K = 0;
-    |                     ^^^^
-    |
-    = help: maybe it is overwritten before being read?
-
-warning: unnecessary parentheses around assigned value
-   --> crates/marith/src/trace.rs:805:22
-    |
-805 |                 x |= (((r[cols.state_in as usize + k as usize]
-    |                      ^
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 |                     << k);
-    |                         ^
-    |
-    = note: `#[warn(unused_parens)]` on by default
-help: remove these parentheses
-    |
-805 ~                 x |= ((r[cols.state_in as usize + k as usize]
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 ~                     << k;
-    |
-
-warning: function `betas` is never used
-  --> crates/marith/src/s2.rs:21:4
-   |
-21 | fn betas(n: u32) -> Vec<(u32, u128)> {
-   |    ^^^^^
-   |
-   = note: `#[warn(dead_code)]` on by default
-
-warning: unnecessary parentheses around function argument
-   --> guests/tools/normalize/src/rvc.rs:353:21
-    |
-353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
-    |                     ^                                                        ^
-    |
-    = note: `#[warn(unused_parens)]` on by default
-help: remove these parentheses
-    |
-353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
-353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
-    |
-
+warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 5 suggestions)
 warning: `msumcheck` (lib) generated 1 warning
-warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
-warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
-warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
 warning: unused import: `mle_eval256`
   --> crates/mspartan/src/simd.rs:11:68
    |
@@ -1080,4 +1080,4 @@ warning: unused variable: `log_t`
    = note: `#[warn(unused_variables)]` on by default
 
 warning: `mprove` (bin "witness-check") generated 1 warning
-    Finished `release` profile [optimized] target(s) in 0.12s
+    Finished `release` profile [optimized] target(s) in 0.04s

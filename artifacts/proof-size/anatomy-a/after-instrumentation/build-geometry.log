@@ -13,15 +13,6 @@ warning: function `addmul_slice_vpcl` is never used
     |                      ^^^^^^^^^^^^^^^^^
 
 warning: `mfield` (lib) generated 2 warnings
-warning: function `push_complement` is never used
-   --> crates/mvm/src/virt.rs:617:4
-    |
-617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
-    |    ^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(dead_code)]` on by default
-
-warning: `mvm` (lib) generated 1 warning
 warning: unnecessary `unsafe` block
    --> crates/mhash/src/shani.rs:90:13
     |
@@ -45,30 +36,13 @@ warning: unnecessary `unsafe` block
     |
     = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
-warning: unnecessary parentheses around assigned value
-   --> crates/marith/src/trace.rs:805:22
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
     |
-805 |                 x |= (((r[cols.state_in as usize + k as usize]
-    |                      ^
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 |                     << k);
-    |                         ^
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
     |
-    = note: `#[warn(unused_parens)]` on by default
-help: remove these parentheses
-    |
-805 ~                 x |= ((r[cols.state_in as usize + k as usize]
-806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
-807 ~                     << k;
-    |
-
-warning: function `betas` is never used
-  --> crates/marith/src/s2.rs:21:4
-   |
-21 | fn betas(n: u32) -> Vec<(u32, u128)> {
-   |    ^^^^^
-   |
-   = note: `#[warn(dead_code)]` on by default
+    = note: `#[warn(dead_code)]` on by default
 
 warning: unused imports: `eq_table` and `eq`
   --> crates/mmem/src/addr.rs:30:23
@@ -177,7 +151,7 @@ warning: value assigned to `want` is never read
     = help: maybe it is overwritten before being read?
 
 warning: `mhash` (lib) generated 2 warnings
-warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: `mvm` (lib) generated 1 warning
 warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
 warning: unused variable: `k`
     --> crates/msumcheck/src/compact.rs:1487:24
@@ -186,6 +160,31 @@ warning: unused variable: `k`
      |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
      |
      = note: `#[warn(unused_variables)]` on by default
+
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
 
 warning: unused doc comment
    --> crates/mpcs/src/commit.rs:711:1
@@ -464,6 +463,7 @@ warning: variable `r_G` should have a snake case name
      |             ^^^ help: convert the identifier to snake case: `r_g`
 
 warning: `msumcheck` (lib) generated 1 warning
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
 warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 5 suggestions)
 warning: unused import: `mle_eval256`
   --> crates/mspartan/src/simd.rs:11:68
@@ -1057,4 +1057,4 @@ warning: variable `r_G` should have a snake case name
      |         ^^^ help: convert the identifier to snake case: `r_g`
 
 warning: `mprove` (lib) generated 78 warnings (run `cargo fix --lib -p mprove` to apply 33 suggestions)
-    Finished `release` profile [optimized] target(s) in 0.09s
+    Finished `release` profile [optimized] target(s) in 0.03s
