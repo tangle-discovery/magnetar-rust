@@ -21,8 +21,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cohort", type=Path)
     ap.add_argument("--readbarrier", type=Path, help="Linux Landlock helper for program-free native controls")
-    args = ap.parse_args()
-    cohort = args.cohort.resolve()
+    options = ap.parse_args()
+    cohort = options.cohort.resolve()
     meta = json.loads((cohort/"cohort.json").read_text())
     rows = json.loads((cohort/"rows.json").read_text())
     routea.assessment(rows, meta["source_commit"])
@@ -43,9 +43,9 @@ def main():
               "cpu":routea.shell(["lscpu"]), "uname":uname, "cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text(),
               "memory_max":Path("/sys/fs/cgroup/memory.max").read_text(), "cpu_stat_before":Path("/sys/fs/cgroup/cpu.stat").read_text(),
               "cpu_pressure_before":Path("/proc/pressure/cpu").read_text(), "rows":[]}
-    if args.readbarrier:
-        args.readbarrier = args.readbarrier.resolve()
-        report["readbarrier_sha256"] = routea.sha(args.readbarrier)
+    if options.readbarrier:
+        options.readbarrier = options.readbarrier.resolve()
+        report["readbarrier_sha256"] = routea.sha(options.readbarrier)
     for row in rows:
         rung = cohort/f"e{row['exponent']}"
         for file, key in [("proof.bin","proof_sha256"),("vk.bin","vk_sha256"),("public.json","public_sha256"),("seed.bin","input_sha256")]:
@@ -77,18 +77,18 @@ def main():
                     verify_core_ms=statistics.median((r["user_s"]+r["system_s"])*1000 for r in process),
                     peak_rss_kib=max(r["peak_rss_kib"] for r in process),
                     cross_key_core_rejected=True)
-        if args.readbarrier:
+        if options.readbarrier:
             guest = row["prove"]["argv"][row["prove"]["argv"].index("--program")+1]
             controls = {}
             def restricted(label, command, accept=False):
-                rec = routea.execute([args.readbarrier, guest] + command, rung/("barrier-"+label), cwd=rung, env=env)
+                rec = routea.execute([options.readbarrier, guest] + command, rung/("barrier-"+label), cwd=rung, env=env)
                 stderr = (rung/("barrier-"+label+".stderr")).read_text()
                 if "PROGRAM_READ_DENIED" not in stderr or rec["returncode"] == 125:
                     raise RuntimeError("program-free restriction did not execute: "+label)
                 if (rec["returncode"] == 0) != accept:
                     raise RuntimeError("program-free control failed: "+label)
                 controls[label] = rec
-            calibration = routea.execute([args.readbarrier, rung/"vk.bin"] + vf, rung/"barrier-calibration", cwd=rung, env=env)
+            calibration = routea.execute([options.readbarrier, rung/"vk.bin"] + vf, rung/"barrier-calibration", cwd=rung, env=env)
             if calibration["returncode"] != 125 or "guest readable inside barrier" not in (rung/"barrier-calibration.stderr").read_text():
                 raise RuntimeError("read barrier failed its deliberately readable-path control")
             result["readbarrier_calibration"] = calibration
