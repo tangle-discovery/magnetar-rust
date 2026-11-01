@@ -1,0 +1,50 @@
+{
+  "nativeSandboxID": "sandbox-935954559df4",
+  "identity_receipt": "../ledger/current-442/sandbox-identity.json",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "base": "4f0e31237ddd38fdbd6eb9fa6b34ff81eac10d21",
+  "protocol_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "active_native_command": null,
+  "reason": "Python3 source audit; no duplicate native prove; cargo unavailable",
+  "mounts": {
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "/home/agent/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "/home/agent/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "/home/agent/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "/home/agent/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "/home/agent/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "/home/agent/inputs/directors/communicator.json": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+    "repo/review/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "repo/approaches.md": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b"
+  },
+  "source_hashes": {
+    "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mprove/src/c3.rs": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61"
+  },
+  "credentials": "omitted",
+  "diagnostic_error": {
+    "argv": [
+      "python",
+      "-"
+    ],
+    "exit": 127,
+    "stderr": "/bin/bash: line 2: python: command not found",
+    "next_eligible": [
+      "python3",
+      "-"
+    ]
+  }
+}
