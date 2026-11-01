@@ -24,6 +24,7 @@ pub mod protocol3;
 mod public_json;
 pub mod regs;
 pub mod state_continuity;
+mod tape_construction;
 pub mod wire;
 
 pub use ledger::{ClaimLedger, LedgerEntry, Stage};

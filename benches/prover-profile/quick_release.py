@@ -31,6 +31,8 @@ def main():
     ap.add_argument('--freeze', type=Path, required=True, help='verified source/binary freeze receipt')
     ap.add_argument('--cycles', type=int, default=65536)
     ap.add_argument('--protocol', choices=['terminal-v4', 'totalpcs-v5'], default='terminal-v4')
+    ap.add_argument('--tape-mode', choices=['auto', 'legacy', 'contracted'], default='auto',
+                    help='explicit matched construction arm; auto uses the compiled default')
     ap.add_argument('--resume', action='store_true', help='finalize an existing completed native run without reproving')
     args = ap.parse_args()
     out = args.out.resolve()
@@ -63,15 +65,19 @@ def main():
         'crates_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD:crates'], cwd=ROOT, text=True).strip(),
         'binary_hashes': {p.name: sha(p) for p in frozen.iterdir()},
         'elf_sha256': sha(program), 'input_sha256': sha(seed), 'cycles': args.cycles,
-        'protocol': args.protocol}
+        'protocol': args.protocol, 'tape_mode': args.tape_mode}
     if args.resume:
         identity = json.loads((out / 'identity.json').read_text())
         assert identity['elf_sha256'] == sha(program) and identity['input_sha256'] == sha(seed)
         assert identity['cycles'] == args.cycles
         assert identity.get('protocol', 'terminal-v4') == args.protocol
+        assert identity.get('tape_mode', 'auto') == args.tape_mode
     else:
         (out / 'identity.json').write_text(json.dumps(identity, indent=2) + '\n')
     env = dict(os.environ, MAGNETAR_THREADS='8', RAYON_NUM_THREADS='8', MAGNETAR_TIMING='1', MAGNETAR_RSS='1')
+    env.pop('MAGNETAR_TAPE_LEGACY', None)
+    if args.tape_mode == 'legacy':
+        env['MAGNETAR_TAPE_LEGACY'] = '1'
 
     def run(argv, name, cwd=ROOT, reject=False):
         with (out / name).open('w') as log:
