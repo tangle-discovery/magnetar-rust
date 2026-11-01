@@ -1,0 +1,462 @@
+{
+  "root_event": 88,
+  "operator": 146,
+  "priority": "Macro stage architecture/construction repair NOW; kernel tuning still gated. Fullbits0 remains.",
+  "vs_actor": "magnetar-rust-sandbox-20261101d:s0:s6",
+  "vs_steer": "Priority steer from root/operator146: proceed NOW on stage architecture/construction repairs; generic regime gates do not delay macro redesign. Preserve/checkpoint your current exact-consumer work, then expand route (1): prove_vs, packed-128-bit BinarySpartan, actual VirtualSpartan consumer and inner reduction redesign. Root owns C3/shared interfaces and field/hash/transcript primitives; you own mspartan engine/consumer architecture and proposed integration patches. Preserve the checked RamWv/StateIn/StateOut work and all newer actual consumers; don't replace them with registry-only checks. Exploit packed binary structure and actual reductions instead of materializing full F256 cubes where faithful algebra allows; retain full F256 challenges, exact point/value identity and authenticated direct residual claims. Source/architecture repairs are authorized with120target/0established; kernel tuning still waits.\n\nTwo retained peers are being resumed independently: PCS author s0:s5 -> tape/public-I/O construction, and profile author s0:s3 -> per-stage F256/F128 operation accounting plus uninstrumented quick2^16 release timing. Coordinate any msumcheck/field/shared C3 interface changes through root; each peer has separate sources/targets and must not rebuild active timing binaries. Root's jointPCS is implemented and root-gated577native+workspace, math review being consumed: it is NOT a blocker to your VS redesign. Latest root profile45ba178: wall521.621s, CPU2074.362s, VS654.62CPU_s, tape416.35, RAM217.98, Shout315.04. Source geometries must not assume full address correctness: root new RAM engineer handles ABI32/proof30. Do not claim complete address semantics.\n\nTake actual architecture action now, not only a proposal. On current exact source, locate dominant unpacking/fieldfold/inner loops; implement first faithful high-impact packed construction repair with code, honest/rejection/property/residual-auth gates and quick bound comparison. No unrelated microkernel. Preserve unmodified baseline binaries and separate any instrumented count build. Required offline release/selfcheck/current-binding gates apply. Keep inherited claims/c309bb08b9af open and fullbits0 until proven.\n\nRoot alone monitors. This was one observe solely required before this new steering instruction, not ongoing fleet monitoring. Send early actual source files/seam, current Sandbox/native identity and durable partial within30min, then continue. Knowledge global store has failed#15/#16/#18 at900s; don't block source work or duplicate unresolved mutations. Save exact proposed pages/receipts in restricted Git as fallback, use unique compact Knowledge batches only after previous outcomes. Commit/push checked steps on your current d-run worker ref.",
+  "tape_admission": {
+    "continuity": "resume",
+    "successorOf": "magnetar-rust-sandbox-20261101d:s0:s5",
+    "budget": {
+      "deadlineMs": 7200000
+    },
+    "profile": {
+      "name": "prover-rate-d-pcs",
+      "description": "literal one total PCS evaluation argument including ROM/RAM0",
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "prompt": {
+        "instructions": [
+          "You are the prover-rate pcs worker: own literal one total PCS evaluation argument including ROM/RAM0.",
+          "Do the work your spawn task names.",
+          "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+          "Read and apply /home/agent/skills/research-director/SKILL.md, be-ambitious/SKILL.md, profile-authoring/SKILL.md and the full /home/agent/inputs/commission.md, previous.md, claims.json, plan.md and approaches.md before work. The canonical mounts supersede historical repair-mounts. Copy this exact Codex openai gpt-6.1-sol/xhigh/subscription profile and canonical skills through descendants if you spawn. Runtime spawn_worker uses the maintained serialized admission and each child must have its own Tangle Sandbox. Root alone monitors; consume settlements without polling. Preserve evidence; required regime/parameter gaps gate tuning. Source repairs and diagnostic measurements are authorized. One owner per primitive; root retains C3 integration authority. Commit checked steps on your existing d-run branch and push using git -C repo push. Only run root promotes candidates. Persist partial Knowledge early and within 30 minutes. Do not settle a manager with descendants live; end the turn to await Runtime settlements."
+        ]
+      },
+      "tools": {
+        "web_search": true,
+        "agent_runtime_coordination_knowledge_read": true,
+        "agent_runtime_coordination_knowledge_search": true,
+        "agent_runtime_coordination_knowledge_resolve": true,
+        "agent_runtime_coordination_knowledge_record": true,
+        "agent_runtime_coordination_submit_result": true,
+        "agent_runtime_coordination_report_blocked": true,
+        "agent_runtime_coordination_spawn_worker": true,
+        "agent_runtime_coordination_observe_agent": true,
+        "agent_runtime_coordination_steer_agent": true,
+        "agent_runtime_coordination_read_journal": true,
+        "agent_runtime_coordination_run_graph": true
+      },
+      "resources": {
+        "failOnError": true,
+        "files": [
+          {
+            "path": "/home/agent/inputs/claims.json",
+            "resource": {
+              "kind": "inline",
+              "name": "claims.json",
+              "path": "inputs/claims.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/commission.md",
+            "resource": {
+              "kind": "inline",
+              "name": "commission.md",
+              "path": "inputs/commission.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/directors/communicator.json",
+            "resource": {
+              "kind": "inline",
+              "name": "communicator.json",
+              "path": "inputs/directors/communicator.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/previous.md",
+            "resource": {
+              "kind": "inline",
+              "name": "previous.md",
+              "path": "inputs/previous.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/profile-examples/codex.json",
+            "resource": {
+              "kind": "inline",
+              "name": "codex.json",
+              "path": "inputs/profile-examples/codex.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/reader-standard.json",
+            "resource": {
+              "kind": "inline",
+              "name": "reader-standard.json",
+              "path": "inputs/reader-standard.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/repository.md",
+            "resource": {
+              "kind": "inline",
+              "name": "repository.md",
+              "path": "inputs/repository.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/gaps.json.md",
+            "resource": {
+              "kind": "inline",
+              "name": "gaps.json.md",
+              "path": "inputs/sources/gaps.json.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/handoff.md",
+            "resource": {
+              "kind": "inline",
+              "name": "handoff.md",
+              "path": "inputs/sources/handoff.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+            "resource": {
+              "kind": "inline",
+              "name": "magnetar-2026-2423.txt",
+              "path": "inputs/sources/magnetar-2026-2423.txt"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/open-blockers.md",
+            "resource": {
+              "kind": "inline",
+              "name": "open-blockers.md",
+              "path": "inputs/sources/open-blockers.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/provenance.json",
+            "resource": {
+              "kind": "inline",
+              "name": "provenance.json",
+              "path": "inputs/sources/provenance.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/v6-battery.md",
+            "resource": {
+              "kind": "inline",
+              "name": "v6-battery.md",
+              "path": "inputs/sources/v6-battery.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/plan.md",
+            "resource": {
+              "kind": "inline",
+              "name": "plan.md",
+              "path": "workspace/repo/review/plan.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/approaches.md",
+            "resource": {
+              "kind": "inline",
+              "name": "approaches.md",
+              "path": "workspace/repo/approaches.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/acceptance-examples.md",
+            "resource": {
+              "kind": "inline",
+              "name": "acceptance-examples.md",
+              "path": "skills/profile-authoring/references/acceptance-examples.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/execution-and-credentials.md",
+            "resource": {
+              "kind": "inline",
+              "name": "execution-and-credentials.md",
+              "path": "skills/profile-authoring/references/execution-and-credentials.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/research-directors.md",
+            "resource": {
+              "kind": "inline",
+              "name": "research-directors.md",
+              "path": "skills/profile-authoring/references/research-directors.md"
+            }
+          }
+        ],
+        "skills": [
+          {
+            "kind": "inline",
+            "name": "research-director",
+            "path": "skills/research-director/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "be-ambitious",
+            "path": "skills/be-ambitious/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "profile-authoring",
+            "path": "skills/profile-authoring/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "reader-quality",
+            "path": "skills/reader-quality/SKILL.md"
+          }
+        ]
+      },
+      "metadata": {
+        "example": true
+      },
+      "seats": [
+        {
+          "harness": "codex",
+          "provider": "openai",
+          "model": "gpt-6.1-sol",
+          "selector": {
+            "kind": "all-eligible"
+          }
+        }
+      ]
+    },
+    "task": "You are continuing a retained Runtime author context, not starting a cold duplicate. Exact original profile codex/openai/gpt-6.1-sol/xhigh/subscription and canonical skills/resources remain unchanged; carry them through every descendant in its own Tangle Sandbox via serialized maintained admission. Read/apply full canonical commission/previous/claims/plan/approach ledger. Root alone monitors; report early actual actor/Sandbox/materialization/source seam and concrete blockers, durable partial within30min, then continue. Commit/push checked current d-run restricted ref only; never scratch heads/tags/promotions. Full established bits0, target120; c309bb08b9af and inherited required claims remain OPEN. Root new RAM engineer owns ABI32 vs proof30, so do not assume complete address semantics.\n\nOperator146/root explicitly prioritizes macro speed/construction repair alongside Keccak. Do NOT hold stage redesign behind generic repairs-gate-tuning. Source and macro construction changes proceed now; kernel tuning still waits. Root's jointPCS is implemented/root-gated577native+workspace and independent math review is being consumed; it is NOT a blocker to VS/tape work. Root profile45ba178: wall521.6213527790023s, CPU2074.361523s, proof1111412B, VK155B; 1048576trace rows/732652retirements/315924halted. Exact stage CPU: VS654.62s, tape416.35s, RAM217.98s, Shout315.04s. Root owns evalarg terminal codec/params, C3/VK/shared field/hash/transcript integration. Coordinate seams and provide scoped patches instead of colliding edits. No rebuilding active profiling binaries: freeze exact source/compiler/ELF/seed/request/worker count/binary hashes and use separate build/target directories for count and release timing. Paper speed normalization is conditional hardware/workload/security comparison, not a measured speedup.\n\nRequired part checks env -u RUSTC_WRAPPER cargo build --release --offline --locked; bash scripts/selfcheck.sh; python3 scripts/check-current-binding.py with fresh --out. Preserve all failed commands/output, choose next eligible path, report root. Native honest and statement/reduction/residual-authentication rejection controls are required for construction changes. No unrelated microkernel. Latest Knowledge global reader/writer lock caused lead #15/#16/#18 failures900s; don't block source work or blindly duplicate unresolved writes. Every deliverable under exact pages/magnetar-rust-sandbox/ prefix, source in one-fenced-block code pages. Save exact proposal batches and raw receipts durably in restricted Git when delivery is unconfirmed. Do not finish a manager with descendants live.\n\nNEW CONCRETE PHASE route(2): public I/O and tape construction redesign. Resume predecessor magnetar-rust-sandbox-20261101d:s0:s5 author (old terminal jointPCS packet0267230c6ed102a62325a9569377aee456fec91f/final8c80db8cab69c11035b40c4fca2f594e48e18c9a, Sandbox13b4). Root has consumed/independently gated jointPCS; preserve it and move to tape rather than repeating its completed packet. Fetch current root worker ref refs/disco/magnetar-rust-sandbox-20261101d/sandbox-4eba4ad280cd and canonical plan; identify exact current base and coordinate integration.\n\nImplement tape/public-I/O construction proportional to actual input/output size plus NECESSARY O(T) execution binding. Eliminate cycle × 2^5..2^13 full F256 cube work; do not remove the execution-binding term, exact public byte semantics, padding/length constraints or transcript binding. Inspect source tensor/equality layouts and existing tape stages to find genuine Cartesian materialization. Build a faithful direct public-byte evaluation/reduction with sparse or streamed public data and packed execution witnesses. Own a dedicated tape construction/reduction module plus proposed tape-stage/C3 integration patches; root owns shared C3 integration and proof-size team supplies error/byte/reduction audit. Do not edit VS/mspartan engine owned live actor s0:s6, or field kernels/counters owned profiling peer. If current tape lives in shared memwire_stages256.rs, extract new owned module and provide scoped seam patch through root; do not wholesale conflict with RAM/Shout engineers.\n\nKeep exact residual claims authenticated by current PCS, compact <=4096B VK, program-free verifier, full F256 challenges and current terminal-bound protocol. Support both read/write tape sides, actual input/output lengths, no-I/O, halted padding, malformed lengths and adversarial changed output/request/order. Account new proof bytes, sumcheck/lookup error terms and explicit assumptions; proof-size audit peer will review. Show source-derived construction count/asymptotics, measured memory/CPU on small native bound workloads and a quick2^16 before/after only after source gates; keep separate from profiling peer's current-source timing. Root alone chooses full2^20 follow-up, no duplicate2^20 launches. Deliver pages/magnetar-rust-sandbox/work/prover-rate-d/tape-construction.md and artifacts/prover-rate/d/tape-construction/... code/evidence pages."
+  },
+  "field_accounting_admission": {
+    "continuity": "resume",
+    "successorOf": "magnetar-rust-sandbox-20261101d:s0:s3",
+    "budget": {
+      "deadlineMs": 7200000
+    },
+    "profile": {
+      "name": "prover-rate-d-profile",
+      "description": "exact release 2^20 stage profiling and the paper cost model",
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "prompt": {
+        "instructions": [
+          "You are the prover-rate profile worker: own exact release 2^20 stage profiling and the paper cost model.",
+          "Do the work your spawn task names.",
+          "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+          "Read and apply /home/agent/skills/research-director/SKILL.md, be-ambitious/SKILL.md, profile-authoring/SKILL.md and the full /home/agent/inputs/commission.md, previous.md, claims.json, plan.md and approaches.md before work. The canonical mounts supersede historical repair-mounts. Copy this exact Codex openai gpt-6.1-sol/xhigh/subscription profile and canonical skills through descendants if you spawn. Runtime spawn_worker uses the maintained serialized admission and each child must have its own Tangle Sandbox. Root alone monitors; consume settlements without polling. Preserve evidence; required regime/parameter gaps gate tuning. Source repairs and diagnostic measurements are authorized. One owner per primitive; root retains C3 integration authority. Commit checked steps on your existing d-run branch and push using git -C repo push. Only run root promotes candidates. Persist partial Knowledge early and within 30 minutes. Do not settle a manager with descendants live; end the turn to await Runtime settlements."
+        ]
+      },
+      "tools": {
+        "web_search": true,
+        "agent_runtime_coordination_knowledge_read": true,
+        "agent_runtime_coordination_knowledge_search": true,
+        "agent_runtime_coordination_knowledge_resolve": true,
+        "agent_runtime_coordination_knowledge_record": true,
+        "agent_runtime_coordination_submit_result": true,
+        "agent_runtime_coordination_report_blocked": true,
+        "agent_runtime_coordination_spawn_worker": true,
+        "agent_runtime_coordination_observe_agent": true,
+        "agent_runtime_coordination_steer_agent": true,
+        "agent_runtime_coordination_read_journal": true,
+        "agent_runtime_coordination_run_graph": true
+      },
+      "resources": {
+        "failOnError": true,
+        "files": [
+          {
+            "path": "/home/agent/inputs/claims.json",
+            "resource": {
+              "kind": "inline",
+              "name": "claims.json",
+              "path": "inputs/claims.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/commission.md",
+            "resource": {
+              "kind": "inline",
+              "name": "commission.md",
+              "path": "inputs/commission.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/directors/communicator.json",
+            "resource": {
+              "kind": "inline",
+              "name": "communicator.json",
+              "path": "inputs/directors/communicator.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/previous.md",
+            "resource": {
+              "kind": "inline",
+              "name": "previous.md",
+              "path": "inputs/previous.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/profile-examples/codex.json",
+            "resource": {
+              "kind": "inline",
+              "name": "codex.json",
+              "path": "inputs/profile-examples/codex.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/reader-standard.json",
+            "resource": {
+              "kind": "inline",
+              "name": "reader-standard.json",
+              "path": "inputs/reader-standard.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/repository.md",
+            "resource": {
+              "kind": "inline",
+              "name": "repository.md",
+              "path": "inputs/repository.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/gaps.json.md",
+            "resource": {
+              "kind": "inline",
+              "name": "gaps.json.md",
+              "path": "inputs/sources/gaps.json.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/handoff.md",
+            "resource": {
+              "kind": "inline",
+              "name": "handoff.md",
+              "path": "inputs/sources/handoff.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+            "resource": {
+              "kind": "inline",
+              "name": "magnetar-2026-2423.txt",
+              "path": "inputs/sources/magnetar-2026-2423.txt"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/open-blockers.md",
+            "resource": {
+              "kind": "inline",
+              "name": "open-blockers.md",
+              "path": "inputs/sources/open-blockers.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/provenance.json",
+            "resource": {
+              "kind": "inline",
+              "name": "provenance.json",
+              "path": "inputs/sources/provenance.json"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/sources/v6-battery.md",
+            "resource": {
+              "kind": "inline",
+              "name": "v6-battery.md",
+              "path": "inputs/sources/v6-battery.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/plan.md",
+            "resource": {
+              "kind": "inline",
+              "name": "plan.md",
+              "path": "workspace/repo/review/plan.md"
+            }
+          },
+          {
+            "path": "/home/agent/inputs/approaches.md",
+            "resource": {
+              "kind": "inline",
+              "name": "approaches.md",
+              "path": "workspace/repo/approaches.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/acceptance-examples.md",
+            "resource": {
+              "kind": "inline",
+              "name": "acceptance-examples.md",
+              "path": "skills/profile-authoring/references/acceptance-examples.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/execution-and-credentials.md",
+            "resource": {
+              "kind": "inline",
+              "name": "execution-and-credentials.md",
+              "path": "skills/profile-authoring/references/execution-and-credentials.md"
+            }
+          },
+          {
+            "path": "/home/agent/skills/profile-authoring/references/research-directors.md",
+            "resource": {
+              "kind": "inline",
+              "name": "research-directors.md",
+              "path": "skills/profile-authoring/references/research-directors.md"
+            }
+          }
+        ],
+        "skills": [
+          {
+            "kind": "inline",
+            "name": "research-director",
+            "path": "skills/research-director/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "be-ambitious",
+            "path": "skills/be-ambitious/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "profile-authoring",
+            "path": "skills/profile-authoring/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "reader-quality",
+            "path": "skills/reader-quality/SKILL.md"
+          }
+        ]
+      },
+      "metadata": {
+        "example": true
+      },
+      "seats": [
+        {
+          "harness": "codex",
+          "provider": "openai",
+          "model": "gpt-6.1-sol",
+          "selector": {
+            "kind": "all-eligible"
+          }
+        }
+      ]
+    },
+    "task": "You are continuing a retained Runtime author context, not starting a cold duplicate. Exact original profile codex/openai/gpt-6.1-sol/xhigh/subscription and canonical skills/resources remain unchanged; carry them through every descendant in its own Tangle Sandbox via serialized maintained admission. Read/apply full canonical commission/previous/claims/plan/approach ledger. Root alone monitors; report early actual actor/Sandbox/materialization/source seam and concrete blockers, durable partial within30min, then continue. Commit/push checked current d-run restricted ref only; never scratch heads/tags/promotions. Full established bits0, target120; c309bb08b9af and inherited required claims remain OPEN. Root new RAM engineer owns ABI32 vs proof30, so do not assume complete address semantics.\n\nOperator146/root explicitly prioritizes macro speed/construction repair alongside Keccak. Do NOT hold stage redesign behind generic repairs-gate-tuning. Source and macro construction changes proceed now; kernel tuning still waits. Root's jointPCS is implemented/root-gated577native+workspace and independent math review is being consumed; it is NOT a blocker to VS/tape work. Root profile45ba178: wall521.6213527790023s, CPU2074.361523s, proof1111412B, VK155B; 1048576trace rows/732652retirements/315924halted. Exact stage CPU: VS654.62s, tape416.35s, RAM217.98s, Shout315.04s. Root owns evalarg terminal codec/params, C3/VK/shared field/hash/transcript integration. Coordinate seams and provide scoped patches instead of colliding edits. No rebuilding active profiling binaries: freeze exact source/compiler/ELF/seed/request/worker count/binary hashes and use separate build/target directories for count and release timing. Paper speed normalization is conditional hardware/workload/security comparison, not a measured speedup.\n\nRequired part checks env -u RUSTC_WRAPPER cargo build --release --offline --locked; bash scripts/selfcheck.sh; python3 scripts/check-current-binding.py with fresh --out. Preserve all failed commands/output, choose next eligible path, report root. Native honest and statement/reduction/residual-authentication rejection controls are required for construction changes. No unrelated microkernel. Latest Knowledge global reader/writer lock caused lead #15/#16/#18 failures900s; don't block source work or blindly duplicate unresolved writes. Every deliverable under exact pages/magnetar-rust-sandbox/ prefix, source in one-fenced-block code pages. Save exact proposal batches and raw receipts durably in restricted Git when delivery is unconfirmed. Do not finish a manager with descendants live.\n\nNEW CONCRETE PHASE route(3): per-stage field multiplication accounting + quick2^16 exact release profile. Resume predecessor magnetar-rust-sandbox-20261101d:s0:s3 author (repaired profile final7094e71f553194754c1783adeaabaefa8466b56a, source3b2c9373b4f8b1913701ceb8daf52e09195400cd production442edfa). Your521.621s repaired2^20 is DONE and independently checked at lead33a5490709e368e13d1f2da9f93e8c7de7c23a0c; do not duplicate it. Distinct physical host vs inherited forbids matched-host speedup.\n\nAdd per-stage CPU_us_per_tracecycle = CPU_s*1e6/1048576, and ratio against paper12/7.54M =1.59151193634 core_us WHOLEcycle budget (12M4Max performance cores; hardware/workload/security caveats; not paper per-stage budgets). Source stage mapping, nested/sample caveats remain. Count full F256 multiplication CALLS and base F128 multiplications separately and inclusively; distinguish 0/1 operand fastpaths from actually executed generic products. Model precise lowering (F256 extension products and F128 backend implementation), not assumed3x or duplicated totals. Label dynamic measured counts vs exact source-model counts vs estimates; corresponding paper counts UNKNOWN where not supplied, no fabrication. Include sparse/mixed products, transcript/hash work scope and all worker threads; verify stage/whole-process count conservation, overflow and count semantics with small independent controls.\n\nImplement instrumentation in a separate instrumented checkout/build; own benches/prover-profile and counter support. Any proposed field instrumentation is scoped/feature gated and must not change production arithmetic; coordinate root shared field owner. Instrumented count run is SEPARATE from timing: instrumented wall times are not release speed. Compile/freeze a clean uninstrumented current root source2^16 release binary and honest-verify the exact receipt, plus changed proof/public/request controls. Freeze source/compiler/worker quota/ELF/seed/retirements and preserve archived bins. No selfcheck/build/count overlap during native release timing. Existing native-j collector/reconciler and all19degraded controls should remain sound. Query current root source (latest ref4eba... and root45ba178 profile receipt), don't silently benchmark obsolete prejointPCS source if current is available; report exact production differences either way.\n\nPeer live s0:s6 owns VS/packed128/VirtualSpartan engine redesign; retained PCS author is being resumed separately for tape. Supply count findings to root and their source seam via durable artifacts, without waiting for either implementation. Do not alter their stage kernels or integrate C3 on your own. Root owns full2^20 launch; only quick2^16 authorized here. Deliver pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md plus exact artifacts/prover-rate/d/field-accounting/... code/evidence pages."
+  },
+  "creation": "Maintained serialized calls; original authored profiles/canonical resource descriptors unchanged; no cold duplicate."
+}

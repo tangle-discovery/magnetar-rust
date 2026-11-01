@@ -1,0 +1,32 @@
+{
+  "operator": 146,
+  "root_event": 88,
+  "vs": {
+    "workerId": "magnetar-rust-sandbox-20261101d:s0:s6",
+    "sandbox": "sandbox-51acfdecd100",
+    "materialization_receipt_digest": "sha256:94e68676f11f457d88282180970906c94d6a6841257be16ec692690e811e0e32",
+    "binding_digest": "sha256:6b6917f5d3e13d18705c64b53abea575a6e2572759f0e4fb107630b2885ffc6d",
+    "status": "running/steerable; priority146steer delivered",
+    "model": "gpt-6.1-sol",
+    "authored_profile": "unchanged codex/openai/gpt-6.1-sol/xhigh/subscription",
+    "observation_scope": "Single observation required before changed-task steer; root alone fleet-monitors"
+  },
+  "tape": {
+    "receipt": "spawn_worker#19",
+    "status": "running tool request, workerID/materialization not yet returned",
+    "successorOf": "magnetar-rust-sandbox-20261101d:s0:s5",
+    "continuity": "resume",
+    "profile_digest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2"
+  },
+  "field_accounting": {
+    "receipt": "spawn_worker#20",
+    "status": "running tool request, workerID/materialization not yet returned",
+    "successorOf": "magnetar-rust-sandbox-20261101d:s0:s3",
+    "continuity": "resume",
+    "profile_digest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f"
+  },
+  "serialization": "Observe then steer; tape spawn awaited before accounting spawn. No duplicate pending request. Maintained Runtime provider serializes physical create/admission.",
+  "macro_repairs": "Authorized now besideKeccak; kernel tuning waits. No generic regime gate blocks VS/tape construction work.",
+  "source_seams": "VS/mspartan s6; dedicated tape module/new adapter resumedPCSauthor; counters/bench scripts resumedprofileauthor. Root owns shared C3/field/hash/transcript/evalarg integration; RAMaddressABI32/proof30 is separately owned.",
+  "full_established_security_bits": 0
+}
