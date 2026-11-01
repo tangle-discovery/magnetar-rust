@@ -42,3 +42,9 @@ All three first-draft readers stated the recommendation, high confidence in that
 The repeated obstacles were “faithful execution rules,” “security bits,” “full memory-address coverage,” “Keccak” and “repeated rows added after a program halts.” The revision explains the missing security limit, says allowed program behavior and memory locations, moves the guest name into technical evidence, and uses long executions in the measurement instruction. Three fresh readers are admitted on the revised generated prompt; comparison against the new practitioner memo remains pending. No reader pass is claimed.
 
 After numeric source-link fixes, the first-draft prose report is1106 words, meta0, negations2, jargon0/unexplained0, slop0, debris1, traced37/37. The frozen first prompt remained unchanged by those fixes. The revised opening is a new task digest and requires its own results.
+
+## New team source finding
+
+The RAM worker reports that register/RAM address bitbind values are unlinked to execution columns and is building a source binder. This is attributed as an open source finding in the reader page, with no accepted-false-proof demonstration claimed. [Worker account](../../artifacts/prover-rate/e/ram/seams.md). VS seam/consumer pages describe proposals awaiting coordinated activation; they establish no integrated closure.
+
+Question for root / artifacts/prover-rate/e/ram/seams.md: please confirm the current address-binding gap is tracked with the width/initializer repair and identify the integrated source-bound closure when available. [VS interfaces](../../artifacts/prover-rate/e/vs/consumer-contract.md) also request caller-owned query points and additional register-port handling; which owner will integrate those interfaces with the ECALL repair?

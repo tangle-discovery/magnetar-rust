@@ -24,6 +24,8 @@ The continuation starts from source `c69deb1`. Measurement rows below name their
 | Complete security | Active arithmetic, every reduction’s error, binding, extraction and Fiat–Shamir losses must fit one justified guarantee. Component calculations leave this unresolved. [Compiler premises](docs/noninteractive-security-c.md). |
 | Required guests | Keccak and SHA-256 Merkle-path need faithful implementations within the unchanged instruction ceiling. Existing over-budget runs establish a gap, without establishing impossibility. [Guest evidence](gaps.json.md). |
 
+The RAM worker additionally reports that register/RAM address-bit checks lack links to execution columns, and is constructing a binder. This is a source finding awaiting integration and review, alongside the address-width repair. [Worker’s source account](artifacts/prover-rate/e/ram/seams.md).
+
 The intended RV64I machine uses public immutable instructions and separate mutable data memory. Virtual expansion is fixed by the program. BinaryRouter covers shifts, word variants and subword stores. BinaryTwist checks register/memory consistency; BinaryShout checks instruction lookup. The remaining gaps limit the full-machine claim. [Source assessment](docs/SOUNDNESS-CURRENT.md), [terms](glossary.md).
 
 All proving challenges and Merkle commitments use SHA-256; the source introduces no trusted setup, curve, lattice or algebraic digest. Actual proximity parameters are [149 queries at rate 1/8](magnetar.json.md). Their conditional calculation yields [123.681 bits per level and 120.359 bits after a ten-level union](review/plan.md). Those numbers depend on protocol premises still being proved; they supply no complete-system certificate. [Security audit](docs/noninteractive-security-c.md).
