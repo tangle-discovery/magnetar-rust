@@ -1,0 +1,4 @@
+{"argv": ["cargo", "build", "--release", "--offline", "--locked"], "exit": 0, "elapsed_seconds": 77.5443661649997, "log": "gate-0.log"}
+{"argv": ["bash", "scripts/selfcheck.sh"], "exit": 0, "elapsed_seconds": 5.333041883000078, "log": "gate-1.log"}
+{"argv": ["python3", "scripts/check-current-binding.py", "--out", "/home/agent/workspace/repo/worktrees/totalpcs/artifacts/root-a/totalpcs/baseline/current-binding"], "exit": 1, "elapsed_seconds": 4.214983496999594, "log": "gate-2.log"}
+NATIVE_RELEASE_CONTROLS_FAIL

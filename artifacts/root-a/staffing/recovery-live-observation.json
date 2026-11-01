@@ -1,0 +1,332 @@
+{
+  "at": "2026-11-01T03:29:00Z (approximate; per-progress clocks authoritative)",
+  "s7": {
+    "id": "magnetar-rust-sandbox-20261101a:s7",
+    "status": "running",
+    "assignmentId": "ordinal:1",
+    "identity": {
+      "profileDigest": "sha256:4a1db3ecfc4012ae743e64250d66bdbe3b848521c17b7cfea027e1f517daf781",
+      "taskDigest": "sha256:5900695f76f1827de56935a0d4932ea9f0dca8eb90bf36183045dfeab99d9564"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101a:s7",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793503469470,
+      "lastActivityAt": 1793503703649,
+      "idleMs": 12761,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793503591877,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793503604692,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__report_blocked"
+        },
+        {
+          "at": 1793503640028,
+          "kind": "turn",
+          "label": "model output"
+        },
+        {
+          "at": 1793503653377,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__report_blocked",
+          "status": "ok"
+        },
+        {
+          "at": 1793503653378,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read"
+        },
+        {
+          "at": 1793503668589,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_read",
+          "status": "ok"
+        },
+        {
+          "at": 1793503668590,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503668630,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793503698172,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_record"
+        },
+        {
+          "at": 1793503703479,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_record",
+          "status": "ok"
+        },
+        {
+          "at": 1793503703481,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503703649,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "s8": {
+    "id": "magnetar-rust-sandbox-20261101a:s8",
+    "status": "running",
+    "assignmentId": "ordinal:2",
+    "identity": {
+      "profileDigest": "sha256:d54afd1197188cb24e8aaa4dd548bdb4b30f771fa2c8b1285969533c5d3ebb68",
+      "taskDigest": "sha256:5c290768c56053ee44d8259b9408d9d0c4784546baff83b95f4ca33293fc641a"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101a:s8",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793503518342,
+      "lastActivityAt": 1793503712925,
+      "idleMs": 3713,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793503711728,
+          "kind": "tool",
+          "label": "file_change"
+        },
+        {
+          "at": 1793503711729,
+          "kind": "tool",
+          "label": "file_change"
+        },
+        {
+          "at": 1793503711729,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent"
+        },
+        {
+          "at": 1793503711729,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent",
+          "status": "ok"
+        },
+        {
+          "at": 1793503711730,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent"
+        },
+        {
+          "at": 1793503712239,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent",
+          "status": "ok"
+        },
+        {
+          "at": 1793503712239,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent"
+        },
+        {
+          "at": 1793503712240,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__observe_agent",
+          "status": "ok"
+        },
+        {
+          "at": 1793503712240,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__report_blocked"
+        },
+        {
+          "at": 1793503712755,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__report_blocked",
+          "status": "ok"
+        },
+        {
+          "at": 1793503712756,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503712925,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "s9": {
+    "id": "magnetar-rust-sandbox-20261101a:s9",
+    "status": "running",
+    "assignmentId": "ordinal:3",
+    "identity": {
+      "profileDigest": "sha256:4e8bff21454855ff730629268b2fbd7eeb164a5ef1074a7051ac0befc7ed12c6",
+      "taskDigest": "sha256:f41fca7e508d5ad48ac4d27fff0cd621f093a54f4888c6d57136c920c62605b4"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101a:s9",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793503562107,
+      "lastActivityAt": 1793503706424,
+      "idleMs": 11354,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793503685900,
+          "kind": "tool",
+          "label": "websearch",
+          "status": "ok"
+        },
+        {
+          "at": 1793503690392,
+          "kind": "tool",
+          "label": "websearch"
+        },
+        {
+          "at": 1793503691892,
+          "kind": "tool",
+          "label": "websearch",
+          "status": "ok"
+        },
+        {
+          "at": 1793503691893,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503691893,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793503704064,
+          "kind": "turn",
+          "label": "model output"
+        },
+        {
+          "at": 1793503704064,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503704064,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793503704402,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793503704903,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793503704904,
+          "kind": "tool",
+          "label": "websearch"
+        },
+        {
+          "at": 1793503706424,
+          "kind": "tool",
+          "label": "websearch",
+          "status": "ok"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Contract failure on magnetar-rust-sandbox-20261101a/rc2 (commit 22dd98cfcb1db3796d7f39ffed8423ebef5e6c61), checked 2026-11-01T03:19:58.733Z.
+NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1
+All paper metrics unmeasured by outside check. Required claim gaps unchanged.

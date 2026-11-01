@@ -1,0 +1,62 @@
+{
+  "utc": "2026-11-01T03:29:48.410501+00:00",
+  "source_commit": "31042d07af62f4dbea1939ad979e35ae3f09848f",
+  "host": "bfe14cbd23ce",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 77.5443661649997,
+      "log": "gate-0.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 5.333041883000078,
+      "log": "gate-1.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/worktrees/totalpcs/artifacts/root-a/totalpcs/baseline/current-binding"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 4.214983496999594,
+      "log": "gate-2.log"
+    }
+  ],
+  "scope": "Native development controls only. Short halted selfcheck guests do not establish true-trace scaling; a program-free working directory is not an OS access-denial jail. No full-system security certificate or outside acceptance.",
+  "hashes": {
+    "scripts/check-release-baseline.py": "abdcf75aaa5f42ad4d9015eb39e8ab39272ae64655704b90d523a3161820c051",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "target/release/magnetar-preprocess": "d42008437e1bbd25a6f6a50f58a123055d302d36569603ed9e297b293b9438f9",
+    "target/release/magnetar-prove": "baae2b3ff7c433bb10e8d00e346f833d0cab38f10ca5f25f90129e15c54e72ca",
+    "target/release/magnetar-verify": "ee999541b5542eaebb48870f0bbb22e111df2f7d1a396dd3508c059fbc3c1281",
+    "target/release/rvrun": "3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b",
+    "artifacts/root-a/totalpcs/baseline/gate-0.log": "5cb8fb16962bc86399c36038093aeb3d17951106426200c62a3f1c2558bfe9e2",
+    "artifacts/root-a/totalpcs/baseline/gate-1.log": "f880a7a7d58978cf5ee5c21d942311dc3ffc0c5b0373dd204442102857b41b83",
+    "artifacts/root-a/totalpcs/baseline/gate-2.log": "41f1959942c94c88f007b4accd20214ab6f11762fac95e6434f37c75ad71a999"
+  },
+  "development_controls_pass": false
+}

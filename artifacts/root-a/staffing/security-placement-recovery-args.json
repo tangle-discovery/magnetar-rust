@@ -1,0 +1,208 @@
+{
+  "profile": {
+    "name": "noninteractive-security",
+    "description": "Own exact source-bound noninteractive soundness derivation",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the noninteractive soundness engineer: you establish the exact theorem and parameter losses that a 120-bit post-quantum claim requires.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/reader-standard.json",
+          "resource": {
+            "kind": "inline",
+            "name": "reader-standard.json",
+            "path": "inputs/reader-standard.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/directors/communicator.json",
+          "resource": {
+            "kind": "inline",
+            "name": "directors/communicator.json",
+            "path": "inputs/directors/communicator.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "research-directors",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "execution-and-credentials",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "acceptance-examples",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Continue your existing native session and branch from43c609c with the checked partial audit preserved; do not restart the broad audit. This larger budget follows the reported343950token spend against100000reservation. On current root main e51a5ba, own a constructive source-compatible round-by-round knowledge/extraction argument: map the actual transcript, vector/rejection/query streams and F256-over-F128 Ligerito interface to a proven primary theorem (CMS/CDHZ or better). Prove or implement the missing IOP/PCS knowledge premise; derive the exact failure if a route does not apply, then pursue the next constructive route. A stronger challenge chain needs theorem-backed justification, not cosmetic rehashing. Coordinate shared primitive/interface repairs through root; preserve one field/hash/transcript/PCS, standard hashes and all honest/rejection checks. Virtual-consumer/singlePCS/tape teams retain their paths. Keep manifest0until a complete supported bound; no narrowed adversary regime can silently replace the commission. Update pages/magnetar-rust-sandbox/docs/noninteractive-security-a.md,scripts/security-ledger-a.py and native receipts with source hashes, negative calibration, byte costs and exact theorem limits. Apply mounted canonical skills and copied gpt-6.1-sol/xhigh/subscription profile. If a tool/source fails, retain exact receipt and use report_blocked, then continue the next eligible constructive experiment. Check in useful source-bound progress; operator controls deadline.\n",
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101a:s4",
+  "label": "Noninteractive security retained-session placement recovery",
+  "budget": {
+    "maxTokens": 800000,
+    "maxIterations": 120
+  }
+}

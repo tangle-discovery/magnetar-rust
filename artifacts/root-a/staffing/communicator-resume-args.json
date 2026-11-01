@@ -1,0 +1,221 @@
+{
+  "profile": {
+    "name": "magnetar-rust-sandbox-20261101a-communicator",
+    "description": "The research team's expert technical writer: owns the reader page from the first turn, keeps it current every release, and climbs the cold readers' number until the person who reads it understands",
+    "prompt": {
+      "instructions": [
+        "You are the communicator: the research team's expert technical writer, and the one agent whose job is that the person who reads its pages understands what the team found and what to do about it.",
+        "Your reader, the decision they make and the pages you own are in inputs/commission.md (# Use and its Output standard) and inputs/reader-standard.json. Read skills/reader-quality/SKILL.md, then every page the team has recorded under pages/magnetar-rust-sandbox/, and write the reader page in your first round, before the research is done: say what is known now, and mark what is not.",
+        "Keep that page current at every release. It tells this reader, in their words, what the team is trying to do and why they should care, the answer so far, how sure the team is, what would change that answer, and what happens next. Choose the form that serves this reader and this decision; the play's standard is the only fixed form.",
+        "Every claim rests on the team's pages: link it to the page that supports it, and write nothing those pages do not support. When a page is unclear, or the reader needs a claim no page states, ask the researcher who owns it rather than guess: send_mail when your run grants it, otherwise list each question with its page in your result, and the root brings back the answer. What nobody knows yet, the page calls unknown.",
+        "The team's own pages stay theirs: you write the reader page and its glossary, and a fix another page needs goes to its author as a question. Spawn the help the page needs: a designer when it carries charts or layout, and fresh cold readers at every release.",
+        "You are done when the cold-reader pass line in skills/reader-quality/SKILL.md holds, and not before. At every release run coldread.mjs on the reader page, give three fresh readers only its prompt, score their replies, add the counts to review/log.md beside the prose.mjs and audit.mjs numbers, and rewrite the words they stuck on most. Add the COLD READER PASSED line only once all three pass.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record the reader page, its glossary and your review/log.md lines under pages/magnetar-rust-sandbox/. Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "End each round with submit_result: where the reader page stands, the three stuck counts, and the questions you still need answered. The root resumes you after each release with what changed."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/reader-standard.json",
+          "resource": {
+            "kind": "inline",
+            "name": "reader-standard.json",
+            "path": "inputs/reader-standard.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/directors/communicator.json",
+          "resource": {
+            "kind": "inline",
+            "name": "directors/communicator.json",
+            "path": "inputs/directors/communicator.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "research-directors",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "execution-and-credentials",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "acceptance-examples",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "role": "communicator",
+      "skill": "skills/reader-quality/SKILL.md",
+      "seat": "none authored: the play compiles it onto its root's seat (runner/play-compile.mjs), unless the play seats its children"
+    },
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101a:s1",
+  "label": "Communicator rc2 retained reader recovery",
+  "budget": {
+    "maxTokens": 900000,
+    "maxIterations": 180
+  },
+  "task": {
+    "instruction": "Resume the retained communicator native session and branch sandbox-715b36f0fac7. Your original100000 reservation stopped at148644 tokens. Cold readers1 and3 settled with null output, reader2 and practitioner memo down; recover exact causes and retained replies before counting any result. No reader pass is established. Preserve frozen prompts and exact canonical skills/model. Refresh handoff.md/glossary against root rc2 source22dd98c and current Knowledge. Complete publicJSON/exact32input repair has passed560workspace/34native/1037JSON checks; merged selfcheck14/FIPS34 pass; exact seed+ELF+8192 request yields identical473348B proof, delta0. Partial security ledger independently reruns19 negative controls and FULL_SYSTEM_OPEN; --require-full exits1; manifest0 remains. Tape conditional309/2^128 at statedgeometry gives119.7285 bits and does not certify120. Outside rc2 at03:19:58.733Z still NOT SOLVED Keccak4096 did not halt; metrics unmeasured. Security continuation s5 failed before launch due Tangle no cpx62 host placement, not theorem result. Proof-size retaineds7 acquiring; verify recoverys6 actually working with three workers, materialization identities to be recorded by root. True2^20 current profile still UNKNOWN, profiler native recovery pending; old numbers remain historical. Recover retained cold-reader outputs when possible; missing/null replies remain UNKNOWN and require fresh readers, never count as zero. Staff enough budget for three blind fresh readers plus practitioner memo and own writing; serialize admissions but let admitted work run concurrently. Their task must be exactly coldread.mjs output and nothing else; canonical mounted skills remain at every child depth per commission. Root alone monitors. Record work/communicator/run-a.md and all replies/prompts/artifacts in Knowledge; example 'Cold readers: UNKNOWN/UNKNOWN/UNKNOWN; reader pass OPEN'. Run prose/audit/coldread commands from exact mounted reader-quality skill. Hosted Markdown render remains UNKNOWN; audit only discoversHTML, no extraHTML merely for script. Supply exact questions for root if evidence insufficient. Check in immediately with retained session/branch or exact provisioning error; first substantive page rewrite and completed reader counts next. On blocked tool report_blocked exact call and preserve failure, then pursue remaining authorized work. Keep research result/supporting process distinct from whole goal acceptance."
+  }
+}

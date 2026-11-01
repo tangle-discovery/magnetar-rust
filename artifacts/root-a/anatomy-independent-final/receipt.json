@@ -1,0 +1,99 @@
+{
+  "utc": "2026-11-01T03:32:01.608972+00:00",
+  "worker_source": "cdf39b7e42f06819c571f10281d85aff9b4f20c3",
+  "protocol_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "root_source": "22dd98cfcb1db3796d7f39ffed8423ebef5e6c61",
+  "proof_sha256": "072781f76a94a1fda98f2687ec0233dcee64cf2415160d58ef6ac86470e07846",
+  "native_verifier_sha256": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d",
+  "total_bytes": 905316,
+  "mosaic_bytes": 566152,
+  "framing_bytes": 60,
+  "sections": [
+    {
+      "name": "requested_cycles",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 11788
+    },
+    {
+      "name": "registers",
+      "offset": 11820,
+      "bytes": 96564
+    },
+    {
+      "name": "RAM",
+      "offset": 108388,
+      "bytes": 118208
+    },
+    {
+      "name": "tape",
+      "offset": 226600,
+      "bytes": 40300
+    },
+    {
+      "name": "scan",
+      "offset": 266904,
+      "bytes": 43824
+    },
+    {
+      "name": "state",
+      "offset": 310732,
+      "bytes": 4344
+    },
+    {
+      "name": "shift",
+      "offset": 315080,
+      "bytes": 7940
+    },
+    {
+      "name": "store",
+      "offset": 323024,
+      "bytes": 8528
+    },
+    {
+      "name": "Shout",
+      "offset": 331556,
+      "bytes": 7604
+    },
+    {
+      "name": "Mosaic",
+      "offset": 339164,
+      "bytes": 566152
+    }
+  ],
+  "codec_conservation": true,
+  "root_native_honest_exit": 0,
+  "root_native_flip_exit": 1,
+  "retired_rv64i": 732652,
+  "padded_rows": 1048576,
+  "commands": [
+    [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/anatomy/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/worktrees/anatomy/artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/anatomy/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/worktrees/anatomy/artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/root-a/anatomy-independent-final/flipped.bin",
+      "--public",
+      "/home/agent/workspace/repo/worktrees/anatomy/artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ]
+  ],
+  "instrument_correction": "Initial independent assertion omitted the separately reported 60-byte frame; source/accounting unchanged.",
+  "scope": "Independent framing/codec byte conservation and native verification of worker proof. No new prove, stage profile or scale-guest output reference; security remains open."
+}
