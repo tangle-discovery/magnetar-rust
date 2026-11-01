@@ -1,0 +1,94 @@
+{
+  "production_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "production_tree": "fd855a39e48d768e466425ad7112dd8ca08f3add",
+  "source_subtrees": {
+    "crates": "50550b75be81f2eaaf34c9406df86b951e2d1cd4",
+    "guests": "1a95df75c0f452d84b81991b13e42956cc88b49d",
+    "vendor": "dda52c7be86cc69eeaf403d77b7a3d3c1a0fafce",
+    ".cargo": "45623301b267d6578a9517d085f2ac5b18372181"
+  },
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "explicit_env": {
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "PATH_prefix": "/opt/cache/cargo/bin"
+  },
+  "ambient_nonsecret_build_flags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_PROFILE_RELEASE_OPT_LEVEL": null,
+    "CARGO_PROFILE_RELEASE_LTO": null,
+    "MAGNETAR_SCHEME": null,
+    "MAGNETAR_MMAP_KIB": null
+  },
+  "config_hashes": {
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    ".cargo/config.toml": "77e9219c27274120197571fd165cbe4121963b5ad3bc0b20b383c86ef0ce6c2b",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "release_profile": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 4,
+    "panic": "abort"
+  },
+  "native_tool_hashes": {
+    "anatomy-a.py": "75d43cc5708cb18414a533aa733ebd0b24e6d697e94e86e51f10cc0f232150d7",
+    "ledger.py": "f525ccf1927603d61527d0fa1508f6ea91f4312870a1079d1fc86ea00aeca881",
+    "native.py": "4e077432f60c1e6288e8c725dbcee626045da00da2d7bcb9d8a7777502399893",
+    "anatomy_geometry.rs": "709db652495cf0c4b3f19566aa2980b913752e600f8dbe793b463a4074c7a02a",
+    "recheck.py": "2bd48407bd1d2a86a4384413c81ea6a8af8770b74c4b020e48078d3473c5dfdc"
+  },
+  "complete_manifest": {
+    "security_bits": 0,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "scope": "Binary hashes and native outputs are in native-receipt.json; profile flags above are actual source and explicit override identities; no toolchain/source equivalence is inferred for old25b."
+}
