@@ -1,0 +1,21 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Magnetar decision
+
+Drew—Keep Magnetar in research and prioritize construction and assurance repairs before performance tuning. Withhold production approval and 120-bit security claims. **Confidence: high in this hold; eventual feasibility is unknown.** Passing controls do not close the outstanding security arguments. Declared security remains zero: missing assurance, rather than measured attack strength. [Soundness](knowledge://magnetar-rust-sandbox-docs-soundness-current)
+
+Required repairs: implement the prescribed checks for derived values; independently establish security of the combined proof; cover all allowed 32-bit memory addresses; and authenticate the ECALL system call’s third register read. Keccak’s best recorded implementation uses 4,712 instructions against the unchanged 4,096 ceiling; SHA-256 Merkle-path execution must also fit that ceiling. [Gaps](knowledge://magnetar-rust-sandbox-gaps-json)
+
+Current packed-prover evidence is limited: 588 tests pass, and the matched 65,536-row control preserves the complete 957,404-byte proof and 155-byte key. Its single root-host run took 53.91 seconds on EPYC-Genoa with an eight-CPU quota; scheduling variation prevents a wall-time gain claim. [Packed Spartan](knowledge://magnetar-rust-sandbox-docs-packed-spartan-root-d) Sampled CPU time for public input/output checks fell from 15.74 to 0.57 seconds in one matched pair on that host; repetition remains necessary. [Tape](knowledge://magnetar-rust-sandbox-docs-tape-construction-root-d)
+
+The earlier terminal-v4 source measured 521.62 seconds, 1,111,412 proof bytes and 6.53 GiB at 2^20 rows on another EPYC VM. It predates today’s combined proof and packed engine. Current 2^20/2^22 throughput, proof size and matched scaling are **unknown**; historical doubling estimates and cross-host timings establish no current speedup or paper parity. [Earlier profile](knowledge://magnetar-rust-sandbox-docs-prover-profile-d-repaired)
+
+**Change the decision** after faithful repairs, independent whole-system security review and the unchanged external acceptance check passing with no required gaps. Performance approval additionally needs repeated current-source measurements at scale on a named reference machine. [Plan](knowledge://magnetar-rust-sandbox-review-plan)
+
+**Next owners (team roles):** integration lead/root—address coverage; noninteractive specialist—security theorem; proof-size—ECALL authentication; prover-rate—derived-value checks, combined-proof construction and profiling; verify-growth—guest instruction fit and scaling. Drew should name the reference machine. [Ownership](knowledge://magnetar-rust-sandbox-review-plan) [Open repairs](knowledge://magnetar-rust-sandbox-docs-soundness-current)
+

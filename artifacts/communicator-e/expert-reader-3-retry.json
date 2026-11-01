@@ -1,0 +1,15 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"error\":\"duplicate-key\",\"reason\":\"a worker under this key is still live; wait for it to settle, or use a different key for different work\",\"live\":3,\"freeSlots\":3}"
+    }
+  ],
+  "structuredContent": {
+    "error": "duplicate-key",
+    "reason": "a worker under this key is still live; wait for it to settle, or use a different key for different work",
+    "live": 3,
+    "freeSlots": 3
+  },
+  "isError": false
+}

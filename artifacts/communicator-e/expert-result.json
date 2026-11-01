@@ -1,0 +1,146 @@
+{
+  "id": "magnetar-rust-sandbox-20261101e:s1:s3",
+  "status": "done",
+  "assignmentId": "key:communicator-e-expert-memo",
+  "identity": {
+    "profileDigest": "sha256:06c3b106e4d308bc10f5cad7bbbf2d047ebae51d7fe768ddb43c5e92a080e280",
+    "taskDigest": "sha256:6019898684a2fac3a1d3d4b29fe1b882580f7aaac9fd2630efe513495fa4d350"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:06c3b106e4d308bc10f5cad7bbbf2d047ebae51d7fe768ddb43c5e92a080e280",
+    "effectiveProfileDigest": "sha256:98cf0c7d72a94e470482597579a29907049d4c4204617cb4464484d0be354834",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:00825fc6b803969b839970412df834be58cfcc26eee075db2af7bacc76e7f27e",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-b7f165017b66"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101e:s1:s3:attempt:30f0619e-a140-484e-bf6b-bb5351583a97",
+      "materializationReceiptDigest": "sha256:11a8412444874e31be89f11f6e8da4d81126009ce3d465e64fe617e4b1242b21",
+      "bindingDigest": "sha256:c58e765caeb9312b42831abbeb50e51a04040ba253581993da6505e7fd46e398",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793551704695,
+  "outRef": "sha256:0490a0b4e3477af005b1dcdd1b8cecadeeb7a9771027cd935b705b4c3192b796",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": "# Magnetar decision\n\nDrew—Keep Magnetar in research and prioritize construction and assurance repairs before performance tuning. Withhold production approval and 120-bit security claims. **Confidence: high in this hold; eventual feasibility is unknown.** Passing controls do not close the outstanding security arguments. Declared security remains zero: missing assurance, rather than measured attack strength. [Soundness](knowledge://magnetar-rust-sandbox-docs-soundness-current)\n\nRequired repairs: implement the prescribed checks for derived values; independently establish security of the combined proof; cover all allowed 32-bit memory addresses; and authenticate the ECALL system call’s third register read. Keccak’s best recorded implementation uses 4,712 instructions against the unchanged 4,096 ceiling; SHA-256 Merkle-path execution must also fit that ceiling. [Gaps](knowledge://magnetar-rust-sandbox-gaps-json)\n\nCurrent packed-prover evidence is limited: 588 tests pass, and the matched 65,536-row control preserves the complete 957,404-byte proof and 155-byte key. Its single root-host run took 53.91 seconds on EPYC-Genoa with an eight-CPU quota; scheduling variation prevents a wall-time gain claim. [Packed Spartan](knowledge://magnetar-rust-sandbox-docs-packed-spartan-root-d) Sampled CPU time for public input/output checks fell from 15.74 to 0.57 seconds in one matched pair on that host; repetition remains necessary. [Tape](knowledge://magnetar-rust-sandbox-docs-tape-construction-root-d)\n\nThe earlier terminal-v4 source measured 521.62 seconds, 1,111,412 proof bytes and 6.53 GiB at 2^20 rows on another EPYC VM. It predates today’s combined proof and packed engine. Current 2^20/2^22 throughput, proof size and matched scaling are **unknown**; historical doubling estimates and cross-host timings establish no current speedup or paper parity. [Earlier profile](knowledge://magnetar-rust-sandbox-docs-prover-profile-d-repaired)\n\n**Change the decision** after faithful repairs, independent whole-system security review and the unchanged external acceptance check passing with no required gaps. Performance approval additionally needs repeated current-source measurements at scale on a named reference machine. [Plan](knowledge://magnetar-rust-sandbox-review-plan)\n\n**Next owners (team roles):** integration lead/root—address coverage; noninteractive specialist—security theorem; proof-size—ECALL authentication; prover-rate—derived-value checks, combined-proof construction and profiling; verify-growth—guest instruction fit and scaling. Drew should name the reference machine. [Ownership](knowledge://magnetar-rust-sandbox-review-plan) [Open repairs](knowledge://magnetar-rust-sandbox-docs-soundness-current)",
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101e:s1:s3",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793551160197,
+    "lastActivityAt": 1793551430671,
+    "idleMs": 299628,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793551250226,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_read",
+        "status": "ok"
+      },
+      {
+        "at": 1793551250226,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_read"
+      },
+      {
+        "at": 1793551250718,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_read",
+        "status": "ok"
+      },
+      {
+        "at": 1793551259904,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793551259904,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793551317077,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793551317077,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793551317077,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793551409195,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793551419370,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793551421113,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793551423115,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

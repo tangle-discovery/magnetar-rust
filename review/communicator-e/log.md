@@ -48,3 +48,11 @@ After numeric source-link fixes, the first-draft prose report is1106 words, meta
 The RAM worker reports that register/RAM address bitbind values are unlinked to execution columns and is building a source binder. This is attributed as an open source finding in the reader page, with no accepted-false-proof demonstration claimed. [Worker account](../../artifacts/prover-rate/e/ram/seams.md). VS seam/consumer pages describe proposals awaiting coordinated activation; they establish no integrated closure.
 
 Question for root / artifacts/prover-rate/e/ram/seams.md: please confirm the current address-binding gap is tracked with the width/initializer repair and identify the integrated source-bound closure when available. [VS interfaces](../../artifacts/prover-rate/e/vs/consumer-contract.md) also request caller-owned query points and additional register-port handling; which owner will integrate those interfaces with the ECALL repair?
+
+## Revised replies and retained-result recovery
+
+Two revised replies list2 and3 obstacles. Reader1 gives the three correct answers as unnumbered lines; canonical answer extraction will report missing numbered answers even though the raw three lines state the decision, confidence and triggers. Reader3 settled with null output and is preserved as unassessed, never scored as zero. A fresh independent replacement receives the identical generated prompt. The practitioner memo is complete, and three fresh readers on its canonical prompt are admitted or acquiring.
+
+The third expert-reader admission returned HTTP502; an owned-tree inspection initially showed two expert readers, and a subsequent same-key request reported duplicate-key/live3. No duplicate assignment was created under another key.
+
+Knowledge publication issue: the first log write was confirmed, but reads/resolution of its documented id return missing across turns. A subsequent update rejected the existing path as stale with current digest d4b5a9d681f0a615942056b1db6ceb354e8cc03fa7c4b161380c7a3a29edbe37. report_blocked independently probed the read and also got missing; it classed the transport as working. Latest log lines will be published as a separately named round snapshot, without using an unverified digest to overwrite the unreadable page. The local owned review/communicator-e/log.md remains the full record.
