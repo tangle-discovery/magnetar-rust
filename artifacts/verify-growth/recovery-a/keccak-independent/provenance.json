@@ -1,0 +1,180 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T03:47:15.300309+00:00",
+  "host": "0a2c9d0ca406",
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "source_commit": "d8297f19ddfc6a97950639dfe19418a21e58ded6",
+  "worker_candidate": "fc40b042adda6422714b62203b9837d33a95c95f",
+  "files": [
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/target-install.log",
+      "sha256": "831ad8906cd548d1be0b512110752469e0a5b4f23e8ea459eb4bf438761bef31",
+      "bytes": 37
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/run.log",
+      "sha256": "7eeaf48e03e562d25217e2224ee7a5119e5567882434e500daa07ce2a4c88deb",
+      "bytes": 96
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/receipt.json",
+      "sha256": "a3627b952d072314d7123bb24caec35ac9eb1b37a225cc77e18cdff2a3e1e4e1",
+      "bytes": 224025
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/rebuilt-raw.elf",
+      "sha256": "84a4a23c80768acb59f6eb1ceb94cffb86ca4bfe7e22b00849527b907b032d08",
+      "bytes": 25560
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/rebuilt.elf",
+      "sha256": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+      "bytes": 24768
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/fresh-seeds.json",
+      "sha256": "f5d0d00e5ace022394a4ede9d5e1e78a6a0752c21445649fb14c4c84df5b7ba5",
+      "bytes": 639
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-zero.jsonl",
+      "sha256": "ca5c001d278795ced913df208aa1203d9e2c1848e93c75e8eee1b73b3de25f4e",
+      "bytes": 127397
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-zero.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-ff.jsonl",
+      "sha256": "3ba291a663b624fdc61c5a47677df45725fc7004ec016e7240a21b520ade10bf",
+      "bytes": 127528
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-ff.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-seq.jsonl",
+      "sha256": "79316d2dac6b292cd0369fd921484a4a520239da5ab98e41842cc456cc9f6702",
+      "bytes": 127521
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-seq.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-0.jsonl",
+      "sha256": "dce378d6cc2b777c46c9f0f98a2a6b38e00209832d173e6fd3bcda41ae76e070",
+      "bytes": 127528
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-0.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-1.jsonl",
+      "sha256": "1f13890279dfc865f23a050299e36970479f4915add1b97478b0df52104a629f",
+      "bytes": 127529
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-1.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-2.jsonl",
+      "sha256": "c5ac9081faa1c3fd4983db077e7136caf47c2f6208ff3df9a7ad535e42543647",
+      "bytes": 127524
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-2.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-3.jsonl",
+      "sha256": "df0e7fe846baf59a71eec56b144e624464b330d5554ee2f5aaf2768202b85f9e",
+      "bytes": 127521
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-3.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-4.jsonl",
+      "sha256": "b310aef2d63bcaef5d1483b4f5158c304ef0d4a987d6b97fcfae94d3fea4eaac",
+      "bytes": 127530
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-4.jsonl.stderr",
+      "sha256": "a73309b502eef65fa7eeda2ad214f8bc0c1e41f14c194ce0e4c27c6890b74bd0",
+      "bytes": 140
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/candidate.vk",
+      "sha256": "00fd2bb0db8a4add19df3c3f37afb771159eccce92bcd9b24334988efc471a3b",
+      "bytes": 155
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/wrong-program.json",
+      "sha256": "4723dac393be1a523fc5ed9e6734a1015b8a497de08783f90cfea08692ac4b02",
+      "bytes": 571
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/keccak-independent/fips.json",
+      "sha256": "c0568b4e9e4ca030f3cfd052293a80a7f9db2cf90421a6a0c10248e570203ed2",
+      "bytes": 27496
+    },
+    {
+      "path": "artifacts/verify-growth/recovery-a/verify-keccak-candidate.py",
+      "sha256": "d3f0a49823afa80a86c253c491884fd265c9807601b41ccc1368b547cc8bb1c5",
+      "bytes": 9085
+    },
+    {
+      "path": "artifacts/reference-rv64i/qemu_abi.py",
+      "sha256": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+      "bytes": 9413
+    },
+    {
+      "path": "artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+      "sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f",
+      "bytes": 18111592
+    },
+    {
+      "path": "artifacts/reference-rv64i/frozen/models.py",
+      "sha256": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+      "bytes": 4937
+    },
+    {
+      "path": "docs/sources/reference-vectors/fips.json",
+      "sha256": "5c3c21b81fd78aaab966ad97fb474feae9478592684514432280f7f44fb1d1b1",
+      "bytes": 1249
+    },
+    {
+      "path": "guests/tools/normalize/src/bin/rvrun.rs",
+      "sha256": "4997bb8ac4613f868c9f876490df1690f4564e85a36f1fe9fc3780c7ab78a7fc",
+      "bytes": 2161
+    }
+  ],
+  "scope": "Post-run artifact and hardware observation; exact source/ELF rebuild and retired-count comparison, no cross-host performance claim."
+}

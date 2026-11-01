@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "row": 13,
+      "seq": 13,
+      "at": 1793504486341,
+      "priority": 0,
+      "event": {
+        "type": "acknowledgement",
+        "acknowledgement": {
+          "seqs": [
+            11
+          ],
+          "by": "turn-completed",
+          "attempt": 5
+        }
+      }
+    },
+    {
+      "row": 14,
+      "seq": 14,
+      "at": 1793504489588,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101a:s6:s0",
+          "assignmentId": "key:verify-recovery-a-keccak-route",
+          "identity": {
+            "profileDigest": "sha256:b32498584da2dbe96383372ba01aada4da5f20323b0376df756854cc8d3a1ba5",
+            "taskDigest": "sha256:dbe194b7e9bd0a522a76ad6bed8495cd70fabe67e3b24b216b16d3b403f08685"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:b32498584da2dbe96383372ba01aada4da5f20323b0376df756854cc8d3a1ba5",
+            "effectiveProfileDigest": "sha256:5b20ab7070e42197aa738467f0711fbbc41e6528f8ba1456d0ff1aeca7954387",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-1eb949bf80b9"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101a:s6:s0:attempt:8fc515ed-fb1a-4cf5-bfb6-c8c55622cb9b",
+              "materializationReceiptDigest": "sha256:0894537acc3dd8a32b529edab50e264cb19451c2d1cab43768eb280032026a22",
+              "bindingDigest": "sha256:e3e39b1b48ea33da90dfdbf1c39d5110373a79c91a3402e1840d2f1aacda293c",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793504486688,
+          "budgetViolation": {
+            "overspent": [
+              {
+                "channel": "tokens",
+                "reserved": 60000,
+                "spent": 144032
+              }
+            ]
+          },
+          "budgetStop": "tokens 144,032 of 60,000",
+          "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    }
+  ],
+  "nextRow": 15,
+  "remaining": 0,
+  "truncated": false,
+  "bounds": {
+    "sinceRow": 13,
+    "limit": 10,
+    "maxBytes": 8000,
+    "usedBytes": 2152
+  },
+  "priorRows": 0
+}

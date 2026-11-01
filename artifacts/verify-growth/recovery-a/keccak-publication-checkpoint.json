@@ -1,0 +1,88 @@
+{
+  "kind": "process",
+  "candidateCommit": "d8297f1",
+  "workerSource": "fc40b042adda6422714b62203b9837d33a95c95f",
+  "independentCheck": "PASS count5081; strict4096 FAIL; full release/native/QEMU/FIPS/rejection/selfcheck gates passed",
+  "publication": "PENDING; publisher stopped after it continued past pending replies",
+  "knownPendingReceipts": [
+    "knowledge_record#3",
+    "knowledge_record#4"
+  ],
+  "possibleInFlightGroup": 2,
+  "groups": [
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/candidate.vk",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/fips.json",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/fresh-seeds.json",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/provenance.json"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-ff.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-ff.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-0.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-0.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-1.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-1.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-2.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-2.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-3.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-3.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-4.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-fresh-4.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-seq.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-seq.jsonl.stderr"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-zero.jsonl"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/qemu-zero.jsonl.stderr",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/rebuilt-raw.elf",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/rebuilt.elf"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/receipt.json"
+    ],
+    [
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/run.log",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/target-install.log",
+      "repo/artifacts/verify-growth/recovery-a/keccak-independent/wrong-program.json",
+      "repo/artifacts/verify-growth/recovery-a/verify-keccak-candidate.py",
+      "repo/artifacts/verify-growth/recovery-a/keccak-budget-settlement.json"
+    ]
+  ],
+  "rule": "Drain pending outcomes and knowledge_read every page before retry. Never duplicate a pending record. Earlier groups may be written even when their returned receipt is pending.",
+  "currentWorkers": "Merkle only running; Keccak/growth budget-stopped; caller budget needed for concurrent recovery",
+  "termination": "Only local publication orchestration stopped; no Runtime worker cancelled.",
+  "page_update": "NOT CONFIRMED: knowledge_read pageId magnetar-rust-sandbox-work-verify-growth-recovery-a returned no usable resolved page in wrapper; own code then raised TypeError reading pageDigest. Drain delayed outcomes before re-reading/retrying.",
+  "known_pending_receipts": [
+    "knowledge_record#3",
+    "knowledge_record#4"
+  ]
+}
