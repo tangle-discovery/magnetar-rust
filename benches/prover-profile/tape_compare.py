@@ -8,6 +8,7 @@ UNKNOWN; timing never supplies field multiplication/allocation counts.
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -36,26 +37,92 @@ def validate_freeze(receipt, bins):
 
 def tape_wall(log):
     total = 0.0
+    labels = []
     for line in log.splitlines():
         fields = line.split()
         if line.startswith('[c3-timing]') and (fields[1].startswith('tp:') or fields[1] == 'tape'):
-            total += float(fields[2])
+            value = float(fields[2])
+            assert math.isfinite(value) and value >= 0
+            total += value
+            labels.append(fields[1])
+    assert sum(label.startswith("tp:") for label in labels) == 9, "missing tape substage markers"
+    assert labels.count("tape") == 1, "missing tape terminal marker"
     return total
+
+
+
+def assess(out, freeze):
+    """Read a finished raw run. No compilation, prove or verification is launched."""
+    identity = json.loads((out/'identity.json').read_text())
+    receipt = json.loads(freeze.read_text())
+    assert sha(freeze) == identity['freeze_sha256']
+    assert receipt['source'] == identity['source']
+    assert receipt['crates_tree'] == identity['crates_tree']
+    for name, digest in identity['binary_sha256'].items():
+        assert sha(out/'frozen-bin'/name) == digest, 'frozen binary changed'
+    for name in NAMES:
+        assert identity['binary_sha256'][name] == receipt['frozen_binaries'][name]
+    assert identity['binary_sha256']['trace-receipt'] == receipt['probe']['binary_sha256']
+    assert sha(out/'program.elf') == identity['elf_sha256']
+    assert sha(out/'input.bin') == identity['seed_sha256']
+    trace = json.loads((out/'trace.json').read_text())
+    budget = identity['cycles_request']
+    if identity['scope'] == 'diagnostic-small':
+        assert budget == 4096 and 0 < trace['records'] <= 8192
+    else:
+        assert identity['scope'] in ['diagnostic16','paper-scale20']
+        assert budget == (65536 if identity['scope']=='diagnostic16' else 1048576)
+        assert trace['records'] == budget and trace['active_micro_rows'] > budget//2
+    rows = json.loads((out/'commands.json').read_text())
+    records = {r['name']:r for r in rows}
+    assert len(records) == len(rows), 'duplicate command receipt'
+    results = {}
+    for mode in ['legacy','candidate']:
+        run = records[mode].copy()
+        assert run['exit'] == 0
+        assert Path(run['argv'][0]).name == 'magnetar-prove'
+        assert int(run['argv'][run['argv'].index('--cycles')+1]) == budget
+        for name in ['wall_s','cpu_s']:
+            assert type(run[name]) in [float,int] and math.isfinite(run[name]) and run[name] >= 0
+        assert type(run['maxrss_kib']) is int and run['maxrss_kib'] > 0
+        assert records[mode+'-honest']['exit'] == 0
+        for suffix in ['changed-proof','changed-request','changed-output']:
+            assert records[mode+'-'+suffix]['exit'] > 0
+        proof, public = out/(mode+'.proof'), out/(mode+'.json')
+        run['proof_bytes'] = proof.stat().st_size
+        run['proof_sha256'] = sha(proof)
+        run['vk_bytes'] = (out/'vk.bin').stat().st_size
+        assert run['vk_bytes'] <= 4096
+        run['tape_wall_markers_s'] = tape_wall((out/(mode+'.log')).read_text())
+        instance = json.loads(public.read_text())
+        assert bytes.fromhex(instance['input']) == (out/'input.bin').read_bytes()
+        results[mode] = run
+    assert (out/'legacy.proof').read_bytes() == (out/'candidate.proof').read_bytes()
+    assert (out/'legacy.json').read_bytes() == (out/'candidate.json').read_bytes()
+    return {'identity':identity,'trace':trace,'byte_identical':True,'runs':results,
+        'interpretation':'single matched diagnostic; no independent speedup or field-count claim'}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--program', type=Path, required=True)
-    ap.add_argument('--input', type=Path, required=True)
-    ap.add_argument('--probe', type=Path, required=True)
-    ap.add_argument('--bin-dir', type=Path, required=True)
-    ap.add_argument('--freeze', type=Path, required=True)
-    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--program', type=Path)
+    ap.add_argument('--input', type=Path)
+    ap.add_argument('--probe', type=Path)
+    ap.add_argument('--bin-dir', type=Path)
+    ap.add_argument('--freeze', type=Path)
+    ap.add_argument('--out', type=Path)
     ap.add_argument('--threads', type=int, default=8)
     scope = ap.add_mutually_exclusive_group()
     scope.add_argument('--diagnostic16', action='store_true')
     scope.add_argument('--diagnostic-small', action='store_true')
+    ap.add_argument('--assess', type=Path, help='assess a completed directory without another native run')
     args = ap.parse_args()
+    if args.assess is not None:
+        assert args.freeze is not None, '--assess requires its exact --freeze receipt'
+        print(json.dumps(assess(args.assess.resolve(),args.freeze.resolve()),indent=2))
+        return
+    for name in ['program','input','probe','bin_dir','freeze','out']:
+        if getattr(args,name) is None: ap.error('missing --'+name.replace('_','-'))
     assert args.threads > 0
     budget = 4096 if args.diagnostic_small else (65536 if args.diagnostic16 else 1048576)
     label = 'diagnostic-small' if args.diagnostic_small else ('diagnostic16' if args.diagnostic16 else 'paper-scale20')
@@ -152,8 +219,7 @@ def main():
     assert (out/'legacy.json').read_bytes() == (out/'candidate.json').read_bytes(), 'public bytes differ'
     validate_freeze(receipt, bins)
     for name, digest in identity['binary_sha256'].items(): assert sha(frozen/name) == digest
-    result = {'identity': identity, 'trace': trace, 'byte_identical': True, 'runs': results,
-        'interpretation': 'single matched diagnostic; no independent speedup or field-count claim'}
+    result = assess(out,args.freeze.resolve())
     (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     print('TAPE_NATIVE_COMPARISON_PASS', label)
 
