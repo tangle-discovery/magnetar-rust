@@ -1,0 +1,49 @@
+{
+  "phase": "terminal-v4 frozen final; separate from upcoming jointPCS-v5",
+  "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "child_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a",
+  "child_commit": "1dc3be4180a789766c34284ded2738703703e6f7",
+  "parent_native_audit_commit": "54fcc652e6da43a9fcbe6cd99db785dc8012cc9c",
+  "published_result_ref": "0b38e6190c3b9133e19b0e41f337b0174910ff99",
+  "canonical_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d.md",
+  "wall_growth": 1.6973046045917235,
+  "cpu_growth": 1.711477193255109,
+  "trace_growth": 256.0,
+  "max_4x_proof_ratio": 1.2777128779028806,
+  "vk_bytes_each": 155,
+  "e20": {
+    "T": 1048576,
+    "retired": 1048572,
+    "halted_rows": 4,
+    "proof_bytes": 1111412,
+    "proof_sha256": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf",
+    "verify_median": {
+      "k": 20,
+      "wall_s": 0.066187184,
+      "cpu_s": 0.066075,
+      "rss_kib": 16716
+    },
+    "prove": {
+      "wall_s": 513.031299883,
+      "user_s": 1776.501315,
+      "system_s": 61.77486,
+      "cpu_s": 1838.276175,
+      "rss_kib": 6841836
+    }
+  },
+  "validation": "Parent fresh5honest/20rejections;105childwait4/Landlocklogs;missing-logreject;offline/selfcheck/current-binding/FIPS/QEMU retained",
+  "internal_repeat_ms_first_last": [
+    15.85,
+    18.45
+  ],
+  "internal_repeat_scope": "Auxiliary warmup+3 repeated-process core timer; different boundary from process wall. No speedup claim.",
+  "full_system_established_bits": 0,
+  "keccak_baseline": {
+    "source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+    "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+    "retired": 4759,
+    "strict4096fit": false
+  },
+  "v5": "Root directive f5bf423c-f7cb-45cf-8fd8-e0a6c762b8c2: resume retained ladder context for source-bound v5 ladder and actual compact Rust verifier bench; root integrating gated c040dc1. Do not mix cohorts or re-prove v4."
+}

@@ -1,0 +1,196 @@
+{
+  "profile": {
+    "name": "verify-growth-ladder-d",
+    "description": "Own the current-source RouteA tensor-basis true-trace verifier growth ladder and honest/rejection receipts.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth ladder-d worker: Own the current-source RouteA tensor-basis true-trace verifier growth ladder and honest/rejection receipts.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        },
+        {
+          "path": "inputs/terminal-v4-complete.json",
+          "resource": {
+            "kind": "inline",
+            "name": "terminal-v4-complete.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/staffing/ladder-complete-settlement.json"
+          }
+        },
+        {
+          "path": "inputs/joint-v5-root-directive.json",
+          "resource": {
+            "kind": "inline",
+            "name": "joint-v5-root-directive.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/staffing/joint-v5-root-directive.json"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Resume the exact retained ladder context s3:s7, preserving terminal-v4 result/source and no additional v4 proving. Read full mounted inputs/terminal-v4-complete.json and inputs/joint-v5-root-directive.json, plus canonical full commission/previous/claims/plan. Fetch prior checked source/evidence1dc3be4180a789766c34284ded2738703703e6f7 on refs/disco/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a. Parent independent native5honest/20rejections and105rawlogs passed at54fcc652e6da43a9fcbe6cd99db785dc8012cc9c. New root-assigned phase: jointPCS-v5 verifier ladder plus compact in-process verification analysis. Root is integrating gated c040dc1; inspect exact pushed root integration, source/binary/parameter gates before calling an arm current-v5. Do actual Rust benchmark/helper changes now, owning new files under benches/verify-growth-v5/ or a new verifier benchmark bin that uses existing public APIs. Avoid repeated publication bookkeeping. Measure proof/public/VK parsing separately from the decoded in-process verification call with input loading outside timing; expose wall and CPU per warmup+three trials and honest/rejection results, report whole-process RSS with correct high-water scope. Preserve and compare the existing process-level metric; do not present timer-boundary changes as a speedup. Keep both same-source whole-process and compact-core tables; no hardware normalization. Root owns NI, PCS, codecs and shared interfaces; do not edit their primitives or tune q/k/mu/security parameters. Use an isolated minimal build seam if necessary and declare exact file ownership before any shared-manifest changes. Check release --offline --locked, selfcheck/current-binding/FIPS; keep Landlock program-read denial and independent QEMU output evidence. New v5 source must have fresh matched proof/public/VK controls, including wrong proof/public/key/request and v4-proof rejection; use genuine2^12/14/16/18/20 retired occupancy, warmup+median3, bytes/VK, actual source/ELF/seed/binaries/compiler/quota. Publish proposed v5 e20 exact identity early for root/prover reuse; root assigns you the verifier-ladder role, do not duplicate any matching existing e20 prove and do not serialqueue behind a different profile. Lower-rung/code work proceeds while integrated source/ownership identity is settled. The v4 ownership receipt is source-specific and cannot authorize a different v5 source. Never change the strict guest4096 ceiling or use halted-padding substitutes. Terminal-v4 stays frozen; no second v4 prove, no mixed v4/v5 growth ratios. Required regime gaps gate protocol tuning; full-system bits remain0. Own pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-v5.md plus code/evidence under pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/joint-v5/. Initial literal 'Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.' Scope a pass only to matched measured source after receipts. Initial check: inspect existing MAGNETAR_VERIFY_REPEAT implementation and restored v4 compact warmup controls; build your helper with locked offline dependencies and require known-good acceptance plus degraded/proof/statement rejection. Record exact command/error/next test if blocked; report_blocked only after real repeated failures, never on a running receipt, and continue independent code work. At30min record a short durable code/evidence check-in then continue; do not stop at a partial submission. Commit/push actual checked crate/bench steps only current d restricted ref, exactSHA. Root alone monitors. Report your actual Sandbox/native/materialization identity early; exact Codex gpt-6.1-sol/xhigh/subscription and canonical skills carry through every depth. Your outputs leave as bounded Knowledge code/evidence pages; do not spend the phase on publishing retries.",
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101d:s3:s7",
+  "label": "JointPCS-v5 ladder and compact verifier bench continuation",
+  "budget": {
+    "deadlineMs": 7200000,
+    "maxIterations": 150,
+    "maxTokens": 3000000
+  }
+}
