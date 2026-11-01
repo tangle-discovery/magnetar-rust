@@ -349,15 +349,6 @@ pub(super) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> (ScProof, 
                     }
                 }
             }
-            let eq = if let Some(ref point) = cycle_eq {
-                mpoly::eq_table256(&point[1..])
-            } else {
-                vec![F256::ONE; half]
-            };
-            let mut prefix = vec![F256::ZERO];
-            for v in eq {
-                prefix.push(prefix.last().unwrap().add(v));
-            }
             let mut groups: HashMap<Vec<usize>, F256> = HashMap::new();
             for l in 0..16 {
                 let e = l << (start + lt);
@@ -387,11 +378,25 @@ pub(super) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> (ScProof, 
                     .and_modify(|v| *v = v.add(weight))
                     .or_insert(weight);
             }
+            let boundaries = groups
+                .keys()
+                .map(|ids| {
+                    ids.iter()
+                        .map(|&id| pair_columns[id].len())
+                        .sum::<usize>()
+                        .max(1)
+                })
+                .sum();
+            let weights = super::intervals::Intervals::new(
+                cycle_eq.as_ref().map(|p| &p[1..]),
+                half,
+                boundaries,
+            );
             for (ids, weight) in groups {
                 if weight == F256::ZERO {
                     continue;
                 }
-                let partial = integrate(&ids, &pair_columns, &prefix);
+                let partial = integrate(&ids, &pair_columns, &weights);
                 for (i, value) in partial.into_iter().enumerate() {
                     if let Some(ref p) = cycle_eq {
                         polynomial[i] =

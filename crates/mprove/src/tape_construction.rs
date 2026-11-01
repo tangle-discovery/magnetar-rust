@@ -14,6 +14,7 @@ use msumcheck::CFactor;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+mod intervals;
 mod routed;
 mod suffix;
 #[cfg(test)]
@@ -308,11 +309,11 @@ fn prepare(spec: &ScSpec, lt: usize) -> Option<Prepared> {
 /// Integrate a product of affine pair values against the remaining cycle
 /// equality. Interval sums read an O(T) prefix; no small-selector Cartesian
 /// product is evaluated at each cycle row.
-fn integrate(ids: &[usize], pairs: &[PairRuns], prefix: &[F256]) -> Vec<F256> {
+fn integrate(ids: &[usize], pairs: &[PairRuns], weights: &intervals::Intervals) -> Vec<F256> {
     let mut out = vec![F256::ZERO; ids.len() + 1];
     let mut at = vec![0; ids.len()];
     let mut start = 0;
-    let half = prefix.len() - 1;
+    let half = weights.len();
     while start < half {
         let mut end = half;
         let mut polynomial = vec![F256::ONE];
@@ -327,7 +328,7 @@ fn integrate(ids: &[usize], pairs: &[PairRuns], prefix: &[F256]) -> Vec<F256> {
             }
             polynomial = next;
         }
-        let weight = prefix[start].add(prefix[end]);
+        let weight = weights.weight(start, end);
         for (dst, value) in out.iter_mut().zip(polynomial) {
             *dst = dst.add(value.mul(weight));
         }
@@ -363,17 +364,26 @@ pub(crate) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> Option<(Sc
             .iter()
             .map(|c| pairs(c, 1 << (lt - r)))
             .collect();
-        let eq = mpoly::eq_table256(&prepared.cycle_point[r + 1..]);
-        let mut prefix = Vec::with_capacity(eq.len() + 1);
-        prefix.push(F256::ZERO);
-        for v in eq {
-            prefix.push(prefix.last().unwrap().add(v));
-        }
+        let boundaries = prepared
+            .groups
+            .iter()
+            .map(|(ids, _)| {
+                ids.iter()
+                    .map(|&id| pair_runs[id].len())
+                    .sum::<usize>()
+                    .max(1)
+            })
+            .sum();
+        let weights = intervals::Intervals::new(
+            Some(&prepared.cycle_point[r + 1..]),
+            1 << (lt - r - 1),
+            boundaries,
+        );
         let dr = prepared.degrees[r];
         let mut polynomial = vec![F256::ZERO; dr + 1];
         let e0 = F256::ONE.add(prepared.cycle_point[r]);
         for (ids, weight) in &prepared.groups {
-            let partial = integrate(ids, &pair_runs, &prefix);
+            let partial = integrate(ids, &pair_runs, &weights);
             let w = weight.mul(equality_bound);
             for (i, value) in partial.into_iter().enumerate() {
                 polynomial[i] = polynomial[i].add(value.mul(w).mul(e0));
