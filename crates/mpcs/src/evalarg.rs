@@ -217,6 +217,29 @@ fn add_lagrange_terms(g: &mut [F256], xs: &[K], alpha: F256, weight: F256, basis
     }
 }
 
+/// Generator-row contraction at native domain indices. Tensor rows are
+/// contracted by the transposed encoder with one message-sized scratch vector;
+/// the Lagrange preprocessing basis retains its independent row evaluator.
+/// This is an exact change of representation, with no transcript operations.
+fn add_query_terms(g: &mut [F256], queries: &[usize], log_inv_rate: u32,
+    alpha: F256, weight: F256, basis: PcsBasis) {
+    let mu = g.len().trailing_zeros();
+    if basis == PcsBasis::Tensor && mu <= 32 && mu + log_inv_rate <= 33 {
+        let mut power = F256::ONE;
+        let weights: Vec<_> = queries.iter().map(|_| {
+            let value = weight.mul(power);
+            power = power.mul(alpha);
+            value
+        }).collect();
+        crate::rs::transpose::add_query_rows(g, log_inv_rate, queries, &weights)
+            .expect("validated PCS query domain");
+    } else {
+        let xs: Vec<_> = queries.iter().map(|&q|
+            tower::point(mu + log_inv_rate, q as u64)).collect();
+        add_lagrange_terms(g, &xs, alpha, weight, basis);
+    }
+}
+
 /// Prover holding the table; caches the top-level encoded matrix across opens.
 pub struct LigeritoProver {
     params: LigeritoParams,
@@ -381,11 +404,7 @@ impl LigeritoProver {
         for gb in g.iter_mut() {
             *gb = lambda.mul(*gb);
         }
-        let xs0: Vec<K> = q0
-            .iter()
-            .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
-            .collect();
-        add_lagrange_terms(&mut g, &xs0, alpha0, F256::ONE, params.basis);
+        add_query_terms(&mut g, &q0, params.log_inv_rate, alpha0, F256::ONE, params.basis);
         crate::commit::batch_rmark("lig:lag0-done");
         let enforced0 = enforced_from_rows(&rows_out[0], &eqfold, alpha0);
         let mut claim = lambda.mul(v).add(enforced0);
@@ -453,11 +472,7 @@ impl LigeritoProver {
             let beta = tr.challenge_field256(dom::PCS);
             let rsi = eq_table256(&challenges[challenges.len() - nui as usize..]);
             let enforced = enforced_from_rows_paired(&rows, &rsi, alpha);
-            let xs: Vec<K> = qi
-                .iter()
-                .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
-                .collect();
-            add_lagrange_terms(&mut g, &xs, alpha, beta, params.basis);
+            add_query_terms(&mut g, &qi, params.log_inv_rate, alpha, beta, params.basis);
             claim = claim.add(beta.mul(enforced));
             #[cfg(debug_assertions)]
             {

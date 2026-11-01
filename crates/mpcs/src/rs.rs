@@ -19,6 +19,8 @@ use std::sync::OnceLock;
 
 use crate::tower;
 
+pub mod transpose;
+
 // ---------------- constant multiplication ----------------
 
 /// [verify-time] c * b for the FIXED tower constants (g_sparse correction

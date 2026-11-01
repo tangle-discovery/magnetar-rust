@@ -42,6 +42,7 @@ mod lagbench;
 pub mod mosaic;
 pub mod params;
 pub mod preprocess;
+pub mod proximity;
 pub mod prof;
 pub mod ringswitch;
 pub mod rs;
