@@ -1,0 +1,13 @@
+{
+  "source_checked_commit": "83bac0e3e9f2fe2323bd5e02e6306493e1073b9b",
+  "canonical_page": "pages/magnetar-rust-sandbox/work/proof-size-d-ledger.md",
+  "inherited_CAS_digest": "sha256:fe953610ef2e3f8be3c0d0381f22d5332493e291bc94fa9c8a32625d27b18090",
+  "CAS_note": "inherited recorded digest; stale edit must reject atomically; read#7 remains pending",
+  "payload_sha256": "9d2799867ceb85b55aa98592588c41504a94edab0dd8d96f50bfc145b7272413",
+  "payload_characters": 6283088,
+  "file_blocks": 106,
+  "expected_stdout": "CURRENT_CONTROLS_PASS; positive=1; require_full_exit=1; real_input_degraded_rejected=6; fresh_receipt_checked=1; fake_report_rejected=1",
+  "delivery_state": "prepared; not submitted yet",
+  "protocol_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "next_route": "single canonical Knowledge record; if CAS stale read its current page and update only expected digest; no duplicate pending submission"
+}
