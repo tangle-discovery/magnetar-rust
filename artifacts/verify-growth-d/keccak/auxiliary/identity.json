@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-01T15:37:38.786171+00:00",
+  "runtime_checkpoint": {
+    "node": "magnetar-rust-sandbox-20261101d:s3:s13",
+    "checkpoint": "owner-checkpoint-7",
+    "at": "2026-11-01T15:36:46.574Z"
+  },
+  "native_session": {
+    "id": "retained-session-f3994c10a1c784a42b331d1322bdaea5a909e85a4e4b51e42ba8625cc61048e6",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T15:34:01.719Z",
+    "lastAccessedAt": "2026-11-01T15:34:02.619Z",
+    "providerSessionId": "01a197bf-0a92-78d2-9179-d4f32db5c05c",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/e0de4fda42f7ef52ef725f2052365df9e15736b71399cb5a496ee59ac4e1bad5"
+  },
+  "local_branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-d883dd3b088e",
+  "restricted_push_refspec": "refs/heads/runs/magnetar-rust-sandbox-20261101d/sandbox-d883dd3b088e:refs/disco/magnetar-rust-sandbox-20261101d/sandbox-d883dd3b088e",
+  "sandbox_id_from_branch_only": "sandbox-d883dd3b088e",
+  "actual_new_materialization_receipt": "UNKNOWN; no new Runtime receipt exposed; retained s9 receipt is a different execution",
+  "requested_model": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "new_model_materialization_receipt": "UNKNOWN",
+  "mounted_inputs": {
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/keccak-s9-deadline-settlement.json": "7914fe6e11b4eade35e9bd88010c793abffb466b84f647f9be01d68fd2efeeb0",
+    "/home/agent/inputs/keccak-s9-final-state.json": "c23c63498a50dfcdfe9384d8ecd4b65c8112ab2789fd4bacf871d899b88e6ee2",
+    "/home/agent/inputs/keccak-parent-4712.json": "7f27e64c22be7ef024f75247ecbbbbd78c2d4be515863e12d9fc77d78f6e94fc"
+  },
+  "mounted_canonical_skills": {
+    "../.codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "../.codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "../.codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "../.codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "retained_source_commit": "c38a91d9864d995b66b9dfce41add4f6fda1da1b",
+  "retained_evidence_commit": "09ac33bada7344fb48fcadd2f787edcb4bb571af",
+  "retained_final_commit": "3a3b3964a1dd11ea4768c8c19d46780cde270091",
+  "old_publication_calls": "PRESERVED; no retry",
+  "new_reads_pending": "functions.exec cell4: guessed input Knowledge IDs and own journal; not retried, local mounted files found and read instead",
+  "literal": "Keccak retired=4712; strict4096fit=FAIL; universal_feasibility=UNKNOWN"
+}

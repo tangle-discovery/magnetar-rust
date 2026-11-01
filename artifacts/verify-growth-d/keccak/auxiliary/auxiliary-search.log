@@ -1,0 +1,20 @@
+AUXILIARY_CALIBRATION_PASS linear=137 emitted=193 corrupted=REJECT rank2forms=155 new_bases=200
+AUXILIARY_BEST {"instructions": 251, "base_ops": 233, "spill_stores": 9, "reloads": 9, "peak_registers": 31} cell=0
+AUXILIARY_BEST {"instructions": 246, "base_ops": 232, "spill_stores": 7, "reloads": 7, "peak_registers": 31} cell=16
+AUXILIARY_BEST {"instructions": 245, "base_ops": 231, "spill_stores": 7, "reloads": 7, "peak_registers": 31} cell=22
+AUXILIARY_BEST {"instructions": 242, "base_ops": 226, "spill_stores": 8, "reloads": 8, "peak_registers": 31} cell=37
+AUXILIARY_BEST {"instructions": 240, "base_ops": 226, "spill_stores": 7, "reloads": 7, "peak_registers": 31} cell=46
+AUXILIARY_BEST {"instructions": 239, "base_ops": 225, "spill_stores": 7, "reloads": 7, "peak_registers": 31} cell=48
+AUXILIARY_PROGRESS cells=100 best=239 control=193
+AUXILIARY_PROGRESS cells=200 best=239 control=193
+AUXILIARY_PROGRESS cells=300 best=239 control=193
+AUXILIARY_PROGRESS cells=400 best=239 control=193
+AUXILIARY_PROGRESS cells=500 best=239 control=193
+AUXILIARY_PROGRESS cells=600 best=239 control=193
+AUXILIARY_PROGRESS cells=700 best=239 control=193
+AUXILIARY_PROGRESS cells=800 best=239 control=193
+AUXILIARY_PROGRESS cells=900 best=239 control=193
+AUXILIARY_PROGRESS cells=1000 best=239 control=193
+AUXILIARY_PROGRESS cells=1100 best=239 control=193
+AUXILIARY_PROGRESS cells=1200 best=239 control=193
+AUXILIARY_SEARCH_PASS cells=1256 best=239 emitted_control=193 incumbent_retired=4712 universal_feasibility=UNKNOWN
