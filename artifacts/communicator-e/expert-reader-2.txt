@@ -1,0 +1,4 @@
+1. Keep Magnetar in research, repair security gaps before tuning, withhold production and 120-bit claims, and name the reference machine.
+2. High confidence in holding approval; eventual feasibility and current performance at scale are unknown.
+3. Complete repairs, independent whole-system security review and the external check with no required gaps; performance also needs repeated current-source measurements at scale.
+Stuck on: 120-bit security; derived values; combined proof; ECALL’s third register read; Keccak; SHA-256 Merkle-path execution; packed prover; matched 65,536-row control; proof and key; root-host; EPYC-Genoa; public input/output checks; terminal-v4; 2^20/2^22 rows; matched scaling; paper parity; unchanged external acceptance check; noninteractive specialist; guest instruction fit.

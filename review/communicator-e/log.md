@@ -56,3 +56,11 @@ Two revised replies list2 and3 obstacles. Reader1 gives the three correct answer
 The third expert-reader admission returned HTTP502; an owned-tree inspection initially showed two expert readers, and a subsequent same-key request reported duplicate-key/live3. No duplicate assignment was created under another key.
 
 Knowledge publication issue: the first log write was confirmed, but reads/resolution of its documented id return missing across turns. A subsequent update rejected the existing path as stale with current digest d4b5a9d681f0a615942056b1db6ceb354e8cc03fa7c4b161380c7a3a29edbe37. report_blocked independently probed the read and also got missing; it classed the transport as working. Latest log lines will be published as a separately named round snapshot, without using an unverified digest to overwrite the unreadable page. The local owned review/communicator-e/log.md remains the full record.
+
+## Final opening and reference scores
+
+The practitioner reference scored20/0/21 quoted obstacles. Supplemental semicolon-entry counts are19/19/23: reader1 quotes proof and key separately within one entry, reader2 omitted all quotes, and reader3 includes some unquoted entries. These differences are retained; no canonical zero is interpreted as no difficulty. All reference readers state decision, confidence and triggers.
+
+The remaining repeated revised-reader terms were security bits and construction claims/changes. The final opening explains what the bit count means and calls the requirements execution and proof-method checks. A fresh trio receives only the newly generated final prompt. Its profile strengthens retained-result delivery after two null settlements; model, effort, subscription, role and canonical skill bytes are unchanged. Final reader counts remain pending.
+
+Final prose before reader settlement:1160words, meta0, negations2, listedjargon0/unexplained0, slop0, debris1(M4 Max), all37/37numbers traced. Final render audit exited2 because Chromium is absent; defects remain UNKNOWN. Largest remaining numeric hill is reader obstacle count; the two recurring terms were rewritten before this final measurement. The single Markdown source/template remains handoff.md.

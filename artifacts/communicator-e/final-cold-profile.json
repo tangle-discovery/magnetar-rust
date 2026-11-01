@@ -1,0 +1,63 @@
+{
+  "name": "communicator-e-cold-reader",
+  "description": "Fresh first-screen reader; return only the requested answers",
+  "harness": "codex",
+  "model": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "prompt": {
+    "instructions": [
+      "You are the fresh cold reader described by the task. Answer only from its report text.",
+      "Successful delivery requires calling submit_result with your unedited four-line response as the result string. The platform retains that submitted string. A final message alone can settle without retaining your reply. Preserve the task's answer numbering, submit the reply, then end your turn."
+    ]
+  },
+  "tools": {
+    "web_search": false,
+    "agent_runtime_coordination_submit_result": true
+  },
+  "resources": {
+    "failOnError": true,
+    "skills": [
+      {
+        "kind": "inline",
+        "name": "reader-quality",
+        "path": "skills/reader-quality/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "profile-authoring",
+        "path": "skills/profile-authoring/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "be-ambitious",
+        "path": "skills/be-ambitious/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "research-director",
+        "path": "skills/research-director/SKILL.md"
+      }
+    ]
+  },
+  "metadata": {
+    "role": "cold-reader",
+    "release": "communicator-e-final",
+    "profileReason": "Two independent settled readers returned null because they never called submit_result; use an explicit retained-delivery contract. No page facts or expected answers are supplied in the profile."
+  },
+  "seats": [
+    {
+      "harness": "codex",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "selector": {
+        "kind": "all-eligible"
+      }
+    }
+  ]
+}

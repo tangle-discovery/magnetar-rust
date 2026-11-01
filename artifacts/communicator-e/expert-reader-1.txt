@@ -1,0 +1,4 @@
+1. Keep Magnetar in research; fix the gaps before tuning, withhold production approval and 120-bit claims, and name the reference machine.
+2. Confidence in holding approval is high; eventual feasibility and current performance at scale are unknown.
+3. Repairs, independent whole-system security review, and the unchanged acceptance check passing without gaps; performance approval also needs repeated current-source measurements at scale.
+Stuck on: “construction and assurance repairs”; “120-bit security”; “passing controls”; “declared security”; “prescribed checks for derived values”; “combined proof”; “authenticate the ECALL system call’s third register read”; “Keccak”; “SHA-256 Merkle-path execution”; “packed-prover”; “matched 65,536-row control”; “proof” and “key”; “root-host”; “2^20/2^22” rows; “matched scaling”; “paper parity”; “unchanged external acceptance check”; “noninteractive specialist”; “guest instruction fit”.

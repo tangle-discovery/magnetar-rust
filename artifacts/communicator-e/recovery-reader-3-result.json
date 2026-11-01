@@ -1,0 +1,86 @@
+{
+  "id": "magnetar-rust-sandbox-20261101e:s1:s10",
+  "status": "done",
+  "assignmentId": "key:communicator-e-revised-reader-3-recovery",
+  "identity": {
+    "profileDigest": "sha256:3915dc250a16c81ebf57ab7a7ba43064566d139f0e604daddddba6cb64c06db3",
+    "taskDigest": "sha256:efe894f9772bbc571e263c821c078b712fa03fdf4423c06d9a9765a5898cd3bf"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:3915dc250a16c81ebf57ab7a7ba43064566d139f0e604daddddba6cb64c06db3",
+    "effectiveProfileDigest": "sha256:33574bc396acf1a34f7bbca35f5c33ea5a09252237541a2af311cfc5d7b9fdbb",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-311c7a0da4c3"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101e:s1:s10:attempt:c09556ac-327c-4c29-96af-9a048babf3a4",
+      "materializationReceiptDigest": "sha256:8d6376ca20f18f380f3ebacc4862fdfe1fe65f2e3bbb12de199df1304369b13c",
+      "bindingDigest": "sha256:e9b1fd2e1edc7c49f74b4ea9f467e2b1b3331df7e0df1b86e397c2a44b674ea8",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793552018301,
+  "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": null,
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101e:s1:s10",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793551888936,
+    "lastActivityAt": 1793551960131,
+    "idleMs": 104669,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793551956153,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

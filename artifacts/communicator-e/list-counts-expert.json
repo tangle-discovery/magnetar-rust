@@ -1,0 +1,13 @@
+{
+  "canonical": [
+    20,
+    0,
+    21
+  ],
+  "semicolon_entries": [
+    19,
+    19,
+    23
+  ],
+  "method": "Split each raw Stuck on line on semicolons; retain quotation and grouping differences. Canonical zero for reader two reflects missing quotes."
+}

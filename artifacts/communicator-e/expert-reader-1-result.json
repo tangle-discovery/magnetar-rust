@@ -1,0 +1,97 @@
+{
+  "id": "magnetar-rust-sandbox-20261101e:s1:s7",
+  "status": "done",
+  "assignmentId": "key:communicator-e-expert-reader-1",
+  "identity": {
+    "profileDigest": "sha256:eda13a41828d3c907cadafc11625376495564c8fe095f940f7101732727070bf",
+    "taskDigest": "sha256:031f37172944e030d1bef500cc8e6ddee16768df70dbc9bdc40591e1db04b563"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:eda13a41828d3c907cadafc11625376495564c8fe095f940f7101732727070bf",
+    "effectiveProfileDigest": "sha256:57ec69aef8416dabe7ee41b0676e059b95cabf93749984095db0fb53fb6c465a",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-0a3d919e0558"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101e:s1:s7:attempt:88f10cab-908d-46aa-9097-5adb3d53c3ea",
+      "materializationReceiptDigest": "sha256:8ca95da314593eb2b78bd3f44078f7a735b3f5536a718955126a4c7c4c911919",
+      "bindingDigest": "sha256:798d5080689c55aa0a2a1a72384434aa9b991a73228a27e63b219012448c2e80",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793552013404,
+  "outRef": "sha256:eebdae0620f68c3c80c4d3f0fe484546d3c561446d17508cf58938f4cae60121",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": "1. Keep Magnetar in research; fix the gaps before tuning, withhold production approval and 120-bit claims, and name the reference machine.\n2. Confidence in holding approval is high; eventual feasibility and current performance at scale are unknown.\n3. Repairs, independent whole-system security review, and the unchanged acceptance check passing without gaps; performance approval also needs repeated current-source measurements at scale.\nStuck on: “construction and assurance repairs”; “120-bit security”; “passing controls”; “declared security”; “prescribed checks for derived values”; “combined proof”; “authenticate the ECALL system call’s third register read”; “Keccak”; “SHA-256 Merkle-path execution”; “packed-prover”; “matched 65,536-row control”; “proof” and “key”; “root-host”; “2^20/2^22” rows; “matched scaling”; “paper parity”; “unchanged external acceptance check”; “noninteractive specialist”; “guest instruction fit”.",
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101e:s1:s7",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793551764247,
+    "lastActivityAt": 1793551911559,
+    "idleMs": 152664,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793551899443,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793551902514,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793551904013,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}
