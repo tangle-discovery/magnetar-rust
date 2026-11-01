@@ -1,0 +1,16 @@
+{
+  "tool": "agent-runtime-coordination/knowledge_record",
+  "status": "PUBLICATION_UNCONFIRMED_AFTER_TIMEOUT",
+  "error": "tool call error: tool call failed for `agent-runtime-coordination/knowledge_record`\n\nCaused by:\n    timed out awaiting tools/call after 300s",
+  "attempts": 1,
+  "pages": 35,
+  "request_sha256": "f5a0557e91e23fd83c21fb6c1a78f0ba45ba84b636c9e32d533c4fa68bdd58d3",
+  "request_bytes": 7294335,
+  "initial_partial_publication": "CONFIRMED: 16 pages including owned state, identity, freeze summary, part gates and profiler code",
+  "final_publication": "UNKNOWN; timeout does not prove rollback or commit",
+  "instruction": "Do not repeat this mutation while its server-side outcome is unresolved. Root can reconcile the owned state page and archived request.",
+  "checked_evidence_commit": "6828f11c4cf8039813bff9b8538c14ca970046f2",
+  "source_commit": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "native_validity": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+  "security_bits_established": 0
+}

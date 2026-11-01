@@ -1,0 +1,24 @@
+{
+  "checked_evidence_commit": "6828f11c4cf8039813bff9b8538c14ca970046f2",
+  "completion_commit": "206904184ea61a0e672b46a41de4b199521aad79",
+  "source_commit": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "repair_commit": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "worker_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-ad267f829855",
+  "restore": [
+    "python3",
+    "artifacts/prover-rate/d/profile/repaired-442edfa/archive_repaired.py",
+    "restore"
+  ],
+  "assess": [
+    "python3",
+    "benches/prover-profile/assess_d.py",
+    "--out",
+    "artifacts/prover-rate/d/profile/repaired-442edfa",
+    "--no-overlap",
+    "--host-continuity-unverified"
+  ],
+  "wire_check": [
+    "python3",
+    "artifacts/prover-rate/d/profile/repaired-442edfa/report_repaired.py"
+  ]
+}
