@@ -1,0 +1,171 @@
+== building normalize + rvrun ==
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around function argument
+   --> guests/tools/normalize/src/rvc.rs:353:21
+    |
+353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+    |                     ^                                                        ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
+    |
+
+warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.01s
+== fibonacci-scale: calibrating (probes 64/192 iterations, env: none) ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   c0=-361 c1=7.015625 cycles/iter (rvrun probes: 88 @ 64, 986 @ 192)
+== fibonacci-scale e12: ITERS=623 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   retired=3141 (bucket 2^12: ok)
+== fibonacci-scale e14: ITERS=2340 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   retired=11727 (bucket 2^14: ok)
+== fibonacci-scale e16: ITERS=9206 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   retired=46057 (bucket 2^16: ok)
+== fibonacci-scale e18: ITERS=36669 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   retired=183372 (bucket 2^18: ok)
+== fibonacci-scale e20: ITERS=146525 ==
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 4 warnings emitted
+
+   retired=732652 (bucket 2^20: ok)
+== scale guests built: guests/scale/bin/*.elf ; calibration in guests/scale/calib.csv ==

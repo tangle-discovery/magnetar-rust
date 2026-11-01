@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/other-program-vk.bin"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "wall_s": 0.012062634,
+  "user_s": 0.005121,
+  "system_s": 0.012804,
+  "cpu_s": 0.017925,
+  "rss_kib": 42660,
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "environment": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_VERIFY_REPEAT": "1",
+    "MAGNETAR_TIMING": null
+  },
+  "landlock": false
+}

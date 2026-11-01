@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/guest.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/public.json"
+  ],
+  "launcher_pid": 850,
+  "unix_time": 1793534168.4802456,
+  "identity_sha256": "8b771b0385cef45c9c79927cda52a57c0def9f65f5f81a9970f8f62a26b84396",
+  "ownership_receipt_sha256": "409082d99f8b79fb526620e702084bfcbd89be234bd0c94d87b8de638ba54763"
+}

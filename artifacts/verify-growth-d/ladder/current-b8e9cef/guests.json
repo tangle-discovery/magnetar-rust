@@ -1,0 +1,217 @@
+[
+  {
+    "k": 12,
+    "iters": 813,
+    "elf_sha256": "b9f92916b8551b3de8c3b20d29c6afac547be7db72f426ced713cbfb4a924971",
+    "trace": {
+      "requested_cycles": 4096,
+      "T": 4096,
+      "retired": 4091,
+      "active_micro_rows": 4091,
+      "halted_rows": 5,
+      "occupancy": 0.998779296875,
+      "a_rom": 6,
+      "output": "73b6bcb27291f042"
+    },
+    "calibration_trials": [
+      {
+        "iters": 813,
+        "retired": 4091,
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+          "-C",
+          "panic=abort",
+          "-C",
+          "code-model=small",
+          "--target",
+          "riscv64imac-unknown-none-elf",
+          "-C",
+          "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+          "-C",
+          "link-arg=--build-id=none",
+          "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+          "-o",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e12/guest.raw.elf"
+        ]
+      }
+    ],
+    "output_reference": "independent integer recurrence PASS"
+  },
+  {
+    "k": 14,
+    "iters": 3271,
+    "elf_sha256": "bf41134406f625fee4e6e4d485803b70203193776522274ff9b9f509564b1656",
+    "trace": {
+      "requested_cycles": 16384,
+      "T": 16384,
+      "retired": 16382,
+      "active_micro_rows": 16382,
+      "halted_rows": 2,
+      "occupancy": 0.9998779296875,
+      "a_rom": 6,
+      "output": "d35c7559245398e6"
+    },
+    "calibration_trials": [
+      {
+        "iters": 3271,
+        "retired": 16382,
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+          "-C",
+          "panic=abort",
+          "-C",
+          "code-model=small",
+          "--target",
+          "riscv64imac-unknown-none-elf",
+          "-C",
+          "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+          "-C",
+          "link-arg=--build-id=none",
+          "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+          "-o",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e14/guest.raw.elf"
+        ]
+      }
+    ],
+    "output_reference": "independent integer recurrence PASS"
+  },
+  {
+    "k": 16,
+    "iters": 13101,
+    "elf_sha256": "349ce1214d6739d1ff7339721396ca501483c2e7f76016efde3abbb6e210093d",
+    "trace": {
+      "requested_cycles": 65536,
+      "T": 65536,
+      "retired": 65532,
+      "active_micro_rows": 65532,
+      "halted_rows": 4,
+      "occupancy": 0.99993896484375,
+      "a_rom": 6,
+      "output": "73168cae5694daf1"
+    },
+    "calibration_trials": [
+      {
+        "iters": 13101,
+        "retired": 65532,
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+          "-C",
+          "panic=abort",
+          "-C",
+          "code-model=small",
+          "--target",
+          "riscv64imac-unknown-none-elf",
+          "-C",
+          "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+          "-C",
+          "link-arg=--build-id=none",
+          "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+          "-o",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e16/guest.raw.elf"
+        ]
+      }
+    ],
+    "output_reference": "independent integer recurrence PASS"
+  },
+  {
+    "k": 18,
+    "iters": 52423,
+    "elf_sha256": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+    "trace": {
+      "requested_cycles": 262144,
+      "T": 262144,
+      "retired": 262142,
+      "active_micro_rows": 262142,
+      "halted_rows": 2,
+      "occupancy": 0.9999923706054688,
+      "a_rom": 6,
+      "output": "d3dcc7951f4a9a36"
+    },
+    "calibration_trials": [
+      {
+        "iters": 52423,
+        "retired": 262142,
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+          "-C",
+          "panic=abort",
+          "-C",
+          "code-model=small",
+          "--target",
+          "riscv64imac-unknown-none-elf",
+          "-C",
+          "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+          "-C",
+          "link-arg=--build-id=none",
+          "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+          "-o",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/guest.raw.elf"
+        ]
+      }
+    ],
+    "output_reference": "independent integer recurrence PASS"
+  },
+  {
+    "k": 20,
+    "iters": 209709,
+    "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+    "trace": {
+      "requested_cycles": 1048576,
+      "T": 1048576,
+      "retired": 1048572,
+      "active_micro_rows": 1048572,
+      "halted_rows": 4,
+      "occupancy": 0.9999961853027344,
+      "a_rom": 6,
+      "output": "7316824b2a5a3330"
+    },
+    "calibration_trials": [
+      {
+        "iters": 209709,
+        "retired": 1048572,
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+          "-C",
+          "panic=abort",
+          "-C",
+          "code-model=small",
+          "--target",
+          "riscv64imac-unknown-none-elf",
+          "-C",
+          "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+          "-C",
+          "link-arg=--build-id=none",
+          "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+          "-o",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e20/guest.raw.elf"
+        ]
+      }
+    ],
+    "output_reference": "independent integer recurrence PASS"
+  }
+]

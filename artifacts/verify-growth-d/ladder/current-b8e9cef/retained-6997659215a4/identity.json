@@ -1,0 +1,271 @@
+{
+  "kind": "process",
+  "utc": "2026-11-01T11:02:49.667494+00:00",
+  "source_commit": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "source_tree": "b991cad3e0090cef8876af3102c825b348f714f1",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-ba34b4fbd79c",
+  "sandbox_identity_evidence": "configured branch suffix sandbox-ba34b4fbd79c; separate materialization receipt UNKNOWN",
+  "native_hostname": "6997659215a4",
+  "uname": [
+    "Linux",
+    "6997659215a4",
+    "6.8.0-147-generic",
+    "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "retained_native_session": {
+    "id": "retained-session-86af1b68c039ca8c53c0bd1cf98742dd22bbd6b8145ce51248bbc5650b954773",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T10:59:16.045Z",
+    "lastAccessedAt": "2026-11-01T10:59:16.904Z",
+    "providerSessionId": "01a196c3-7d7f-7573-83ff-508460f59712",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/50f344c8d13087afc696413f254aef240256ed6a284122c643fd34ce5da6206c"
+  },
+  "declared_model": "Codex openai/gpt-6.1-sol xhigh subscription; effective served model/credential receipt UNKNOWN",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "mount_hashes": {
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/directors/communicator.json": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "/home/agent/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "/home/agent/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "/home/agent/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "/home/agent/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "/home/agent/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "../.codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "../.codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "../.codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "../.codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "tools": {
+    "cargo": "command not found",
+    "rustc": "command not found",
+    "qemu-riscv64": "not on PATH",
+    "clang": "not on PATH"
+  },
+  "first_evidence": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+  "e20_owner": "PENDING root/prover coordination; no e20 proving launched",
+  "proposed_seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "proposed_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "proposed_elf": "genuine Fibonacci scale e20; exact bytes to be published before e20 prove",
+  "mount_receipts": [
+    {
+      "mountPath": "inputs/claims.json",
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "mode": 420,
+      "target": "inputs/claims.json",
+      "delivered": true,
+      "actual_sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/commission.md",
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "mode": 420,
+      "target": "inputs/commission.md",
+      "delivered": true,
+      "actual_sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/directors/communicator.json",
+      "sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "mode": 420,
+      "target": "inputs/directors/communicator.json",
+      "delivered": true,
+      "actual_sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/plan.md",
+      "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "mode": 420,
+      "target": "inputs/plan.md",
+      "delivered": true,
+      "actual_sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/previous.md",
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "mode": 420,
+      "target": "inputs/previous.md",
+      "delivered": true,
+      "actual_sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/profile-examples/codex.json",
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "mode": 420,
+      "target": "inputs/profile-examples/codex.json",
+      "delivered": true,
+      "actual_sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/reader-standard.json",
+      "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "mode": 420,
+      "target": "inputs/reader-standard.json",
+      "delivered": true,
+      "actual_sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/repository.md",
+      "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "mode": 420,
+      "target": "inputs/repository.md",
+      "delivered": true,
+      "actual_sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/gaps.json.md",
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "mode": 420,
+      "target": "inputs/sources/gaps.json.md",
+      "delivered": true,
+      "actual_sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/handoff.md",
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "mode": 420,
+      "target": "inputs/sources/handoff.md",
+      "delivered": true,
+      "actual_sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/magnetar-2026-2423.txt",
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "mode": 420,
+      "target": "inputs/sources/magnetar-2026-2423.txt",
+      "delivered": true,
+      "actual_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/open-blockers.md",
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "mode": 420,
+      "target": "inputs/sources/open-blockers.md",
+      "delivered": true,
+      "actual_sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/provenance.json",
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "mode": 420,
+      "target": "inputs/sources/provenance.json",
+      "delivered": true,
+      "actual_sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/v6-battery.md",
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "mode": 420,
+      "target": "inputs/sources/v6-battery.md",
+      "delivered": true,
+      "actual_sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "mode": 420,
+      "target": "skills/be-ambitious/SKILL.md",
+      "delivered": true,
+      "actual_sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/acceptance-examples.md",
+      "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/acceptance-examples.md",
+      "delivered": true,
+      "actual_sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/execution-and-credentials.md",
+      "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/execution-and-credentials.md",
+      "delivered": true,
+      "actual_sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/research-directors.md",
+      "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/research-directors.md",
+      "delivered": true,
+      "actual_sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/audit.mjs",
+      "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "mode": 420,
+      "target": "skills/reader-quality/audit.mjs",
+      "delivered": true,
+      "actual_sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/coldread.mjs",
+      "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "mode": 420,
+      "target": "skills/reader-quality/coldread.mjs",
+      "delivered": true,
+      "actual_sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/prose.mjs",
+      "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "mode": 420,
+      "target": "skills/reader-quality/prose.mjs",
+      "delivered": true,
+      "actual_sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "matches": true
+    }
+  ]
+}

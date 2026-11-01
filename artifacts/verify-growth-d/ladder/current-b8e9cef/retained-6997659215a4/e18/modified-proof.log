@@ -1,0 +1,4 @@
+LANDLOCK_PROGRAM_READ_DENIED
+[verify-warm] run 1/1 27.96 ms REJECT
+magnetar-verify: REJECT — Ligerito eval argument rejected
+NATIVE_WAIT4 wall_ns=30364696 user_s=0.022000 system_s=0.008000 rss_kib=9020

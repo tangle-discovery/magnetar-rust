@@ -1,0 +1,31 @@
+{
+  "kind": "process",
+  "utc": "2026-11-01T11:57:19.119577+00:00",
+  "status": "STARTED_ONCE_NOT_COMPLETE",
+  "literal": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+  "identity": "identity.json",
+  "prior_handoff": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
+  "authorized_command": [
+    "python3",
+    "artifacts/verify-growth-d/ladder/current-b8e9cef/run_ladder.py",
+    "--points",
+    "20",
+    "--ownership-receipt",
+    "/home/agent/inputs/ladder-e20-ownership.json"
+  ],
+  "e20_start_receipt": "e20/prove-started.json",
+  "binary_checks": "PASS matches ownership; CURRENT_SOURCE_BINARY_FREEZE_PASS",
+  "cli_check": "--points nargs +; --points 20 inspected",
+  "rival": "apparent growth gain caused by halted padding or mixed hardware",
+  "decisive_test": "five native honest/rejection rungs, same new physical environment, independent QEMU/FIPS",
+  "pending_publication": [
+    "knowledge_record#1 identity; not failed or resubmitted"
+  ],
+  "old_pending": "prior #7/#9/#11 owned by prior runtime session; current own journal has zero priorRows. Read/CAS pages; do not repeat proposals.",
+  "tool_failure": {
+    "command": "cargo build --release --offline --locked",
+    "error": "could not execute sccache rustc -vV: No such file or directory",
+    "next_test": "unset RUSTC_WRAPPER; cargo build --release --offline --locked (running)"
+  },
+  "scope": "diagnostics; no production tuning; full-system established bits0"
+}
