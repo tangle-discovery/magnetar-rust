@@ -18,6 +18,34 @@ use std::{
     sync::Arc,
 };
 
+pub trait TraceBits {
+    fn rows(&self) -> usize;
+    fn w_vars(&self) -> usize;
+    fn bit(&self, row: usize, column: usize) -> u8;
+}
+impl TraceBits for PackedBits {
+    fn rows(&self) -> usize {
+        self.rows()
+    }
+    fn w_vars(&self) -> usize {
+        self.w_vars()
+    }
+    fn bit(&self, row: usize, column: usize) -> u8 {
+        self.bit(row, column)
+    }
+}
+impl TraceBits for mspartan::WitnessBits {
+    fn rows(&self) -> usize {
+        self.rows()
+    }
+    fn w_vars(&self) -> usize {
+        self.w_vars()
+    }
+    fn bit(&self, row: usize, column: usize) -> u8 {
+        self.bit(row, column)
+    }
+}
+
 fn field(x: usize) -> F {
     F::from_k(K(x as u128))
 }
@@ -204,7 +232,7 @@ fn claim(q: &AddressQuery) -> F {
 /// Prove the port-selection relation at the address argument's own query.
 pub fn prove(
     layout: &Layout,
-    trace: &PackedBits,
+    trace: &impl TraceBits,
     query: &AddressQuery,
     ts: &mut Transcript,
 ) -> Result<(AddressProof, Vec<(u32, Vec<F>, F)>), String> {
