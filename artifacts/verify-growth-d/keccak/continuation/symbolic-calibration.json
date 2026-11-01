@@ -1,0 +1,14 @@
+{
+  "degraded_command": [
+    "python3",
+    "artifacts/verify-growth-d/keccak/continuation/check-symbolic.py",
+    "--after",
+    "artifacts/verify-growth-d/keccak/continuation/degraded-main.rs",
+    "--out",
+    "artifacts/verify-growth-d/keccak/continuation/degraded-symbolic.json"
+  ],
+  "degraded_exit": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/continuation/check-symbolic.py\", line 71, in <module>\n    assert a==b and ac==bc\n           ^^^^^^^^^^^^^^^\nAssertionError\n",
+  "expected": "reject one wrong round-constant basis",
+  "accepted": false
+}

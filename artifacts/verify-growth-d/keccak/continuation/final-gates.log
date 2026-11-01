@@ -1,0 +1,5 @@
+{"argv": ["cargo", "build", "--release", "--offline", "--locked"], "exit": 0, "elapsed_seconds": 0.05167905200141831, "log": "gate-0.log"}
+{"argv": ["bash", "scripts/selfcheck.sh"], "exit": 0, "elapsed_seconds": 4.698600228999567, "log": "gate-1.log"}
+{"argv": ["python3", "scripts/check-current-binding.py", "--out", "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/continuation/final-gates/current-binding"], "exit": 0, "elapsed_seconds": 3.5466163550008787, "log": "gate-2.log"}
+{"argv": ["python3", "scripts/reference-fips.py", "--out", "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/continuation/final-gates/fips.json"], "exit": 0, "elapsed_seconds": 0.19441902600010508, "log": "gate-3.log"}
+NATIVE_RELEASE_CONTROLS_PASS

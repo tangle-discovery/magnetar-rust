@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/measure-fresh.py", line 41, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/measure-fresh.py", line 38, in main
+    report={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'source_sha256':sha(args.source),'elf_sha256':sha(image),'runner_sha256':sha(ROOT/'target/release/rvrun'),'helper_sha256':sha(ROOT/'target/keccak-native-d'),'seed_sha256':shaargs.seeds,'counts':sorted(set(counts)),'strict4096fit':all(n<=4096 for n in counts),'qemu_version':subprocess.check_output([str(engine_path()),'--version'],env=engine_env(),text=True).splitlines()[0] if args.qemu else None,'scope':'This worker remeasurement with independent QEMU engine and frozen output model; finite seeds do not prove universal equivalence; no universal lower bound. Larger budget is diagnostic only.','rows':rows}
+                                                                                                                                                                                                                                                                                      ^^^^^^^
+NameError: name 'shaargs' is not defined

@@ -1,0 +1,3 @@
+VERIFIED: 5169 logical emission steps (native retirement required), 5169 asm lines
+wrote /home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/basis-main.rs
+{"basis": "column-parity replacement", "row": 4, "columns": 31, "logical": 5169, "inverse_omitted": false, "source": "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/basis-main.rs"}

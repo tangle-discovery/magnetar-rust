@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/gen-order.py", line 291, in <module>
+    check(0, state)
+    ~~~~~^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/gen-order.py", line 145, in check
+    assert want == got, f'round {rnd}: ' + '; '.join(
+           ^^^^^^^^^^^
+AssertionError: round 0: lane 20 want de21459d5107f101 got 21deba62aef80efe; lane 23 want a1e35c7609ab9592 got 1142ab978eb93d8e; lane 24 want 4e5c2a3c7c8d5127 got 4d7e4d0a78ea36e3

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/basis-s6/basis-parity.py", line 98, in <module>
+    exec(compile(text, 'generated-parity-generator', 'exec'), ns)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "generated-parity-generator", line 369, in <module>
+  File "generated-parity-generator", line 149, in check
+AssertionError: round 1: lane 2 want c96ea0d3a7aabcaf got 4d4e6843862eb4cb; lane 3 want e85212c3b8488426 got 68d01a2098eaa642; lane 4 want 3062ec4b8ec499d8 got dc8024b8b76233bc; lane 7 want 2252113d2880ba1a got 6652109db8b2ff1a; lane 8 want bbcb65405aea5094 got f84960d0ce58b494; lane 9 want 4b8ba4cfa9d505f5 got 0c08c17f3f67e0f5; lane 12 want 79f8b6b70c40afd6 got 38fb15a7c450a7f2; lane 13 want 39fc102d3fa52183 got 3cac10e1b3a522bb; lane 14 want d2fc171ef78bf566 got b7abb4e32b3bfe5a; lane 17 want 73b44fea5abd100b got 725643ea5ef5044f; lane 18 want 7cb8d9662da5e323 got 6c1a657e2be5e32f; lane 19 want b402d6e040f01355 got a5e86ad86eb80718; lane 22 want c1e2bd4e88021ea6 got d9eab95e81461dae; lane 23 want 60eb5886d639e8e4 got 70f3588edf3cf9e4; lane 24 want 1460d4f3c90d6946 got 6c7880e9c040722e

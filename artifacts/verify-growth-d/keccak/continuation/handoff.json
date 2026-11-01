@@ -1,0 +1,83 @@
+{
+  "scope": "Checked partial guest repair; strict4096 remains failed. Not a whole-system soundness or universal impossibility result.",
+  "retired": 4759,
+  "strict4096fit": false,
+  "remaining_instructions": 663,
+  "universal_feasibility": "UNKNOWN",
+  "source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "seed_sha256": "1a9b65dcdf85ca3891ab44d7f3cd1458b50d8842bdcbe679c11e7caf82c3bc53",
+  "before_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "prior_worker_source": "07bc8ce73fc5304c58bf431abf6af5552c89d06b",
+  "all_initial_data_bytes": 0,
+  "zero_RAM_addresses": [
+    1024,
+    1032,
+    1040,
+    1048,
+    1056,
+    1064,
+    1072
+  ],
+  "request_cycles": 8192,
+  "true_retired": 4759,
+  "halted_rows": 3433,
+  "before_true_retired": 5135,
+  "before_halted_rows": 3057,
+  "matched_proof_bytes": {
+    "incumbent": 935480,
+    "previous": 935480,
+    "final": 935480
+  },
+  "vk_bytes": 155,
+  "fresh_qemu_cases": 9,
+  "extra_native_cases": 332,
+  "full_output_bytes": 200,
+  "ecalls_counted": 30,
+  "relative_all_seed_source_equivalence": "PASS canonical bitvector DAG; source level only",
+  "release_gates": "PASS offline release/selfcheck14/current-binding/FIPS34/workload4",
+  "root_qemu_script": "Frozen fixture mismatch AssertionError: keccak-f1600; original adapter directly rerun successfully on current ELFs",
+  "approach_ledger": [
+    {
+      "route": "prior25-register/cache/round0 scheduling",
+      "count": 4781,
+      "status": "remeasured"
+    },
+    {
+      "route": "runtime RC base words in initially-zero RAM",
+      "count": 4761,
+      "proof_bytes": 935480,
+      "status": "checked"
+    },
+    {
+      "route": "share high31 to high63 shift",
+      "count": 4760,
+      "proof_bytes": 935480,
+      "status": "checked"
+    },
+    {
+      "route": "reuse low-byte1 on three high31 RCs",
+      "count": 4759,
+      "proof_bytes": 935480,
+      "status": "retained"
+    },
+    {
+      "route": "alias seed c directly as D3",
+      "status": "failed per-round symbolic simulation: complementing D3 corrupts still-live seed; no gain claimed"
+    },
+    {
+      "route": "arbitrary 10-gate chi-row synthesis",
+      "status": "10-gate integer-selector circuit search timeout60000ms;11-gate known circuit verified; optimized bitvector selector search running240000ms"
+    },
+    {
+      "route": "persistent row orientation with globally aligned theta",
+      "status": "Finite64-cell factorized cost model checked all64^5 row orientations per cell: minimum72 instructions equals baseline72; this assumes explicit aligned-theta restoration."
+    },
+    {
+      "route": "general cross-round linear basis changes",
+      "status": "untried; next high-leverage representation route"
+    }
+  ],
+  "checked_source_commit": "pending first checked commit"
+}

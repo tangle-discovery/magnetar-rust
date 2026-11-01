@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/scripts/reference-rv64i-root.py", line 59, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/scripts/reference-rv64i-root.py", line 31, in main
+    assert actual.hex() == item["elf_hex"], guest
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: keccak-f1600
