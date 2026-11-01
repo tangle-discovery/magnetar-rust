@@ -14,7 +14,8 @@ import types
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--knowledge',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--knowledge',action='store_true')
+    p.add_argument('--full',action='store_true');a=p.parse_args()
     prefix=Path('pages/magnetar-rust-sandbox/benches/keccak-e-algebra') if a.knowledge else Path(__file__).resolve().parent
     def source(name,lang='python'):
         path=prefix/(name+'.md' if a.knowledge else name)
@@ -49,14 +50,15 @@ def main():
     cal=orb.Orbit();x,y=cal.var(0),cal.var(1);xy=cal.product(x,y)
     assert cal.product(cal.rot(x,7),cal.rot(y,7))==cal.rot(xy,7)
     assert cal.hits['product_orbit_cse']==1
-    g,roots,rows=orb.build(4);assert len(g.products)==100 and not g.hits['product_orbit_cse']
+    rounds=24 if a.full else 4
+    g,roots,rows=orb.build(rounds);assert len(g.products)==25*rounds and not g.hits['product_orbit_cse']
     rng=random.Random(0xA20261101)
     for words in [[0]*4,[alg.MASK]*4]+[[rng.getrandbits(64) for _ in range(4)] for _ in range(64)]:
-        assert g.evaluate(roots,words)==alg.reference(words+[0]*21,4)
+        assert g.evaluate(roots,words)==alg.reference(words+[0]*21,rounds)
     _,candidate=source('candidate.rs','rust')
     assert hashlib.sha256(candidate.encode()).hexdigest()=='44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215'
     result,report=rew.transform(candidate);assert result==candidate and report['changes']==[]
-    print('DIAGNOSTIC_REPLAY_PASS cse_replacements=0 theta=65 quadratic_rank=1600 orbit_shared4=0 global_frame=24')
+    print(f'DIAGNOSTIC_REPLAY_PASS cse_replacements=0 theta=65 quadratic_rank=1600 orbit_shared{rounds}=0 global_frame=24')
 
 
 if __name__=='__main__':main()

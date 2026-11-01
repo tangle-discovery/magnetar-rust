@@ -1,0 +1,5 @@
+__pycache__/
+baseline/
+candidate/
+*.json
+*.raw.elf
