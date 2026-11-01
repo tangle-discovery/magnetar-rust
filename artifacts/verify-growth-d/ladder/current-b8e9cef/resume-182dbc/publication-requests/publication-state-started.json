@@ -1,0 +1,12 @@
+{
+  "tool": "knowledge_record",
+  "pages": [
+    "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc-publication.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/publication-state.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/mcp_call.py.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/publish_bounded.py.md"
+  ],
+  "argument_sha256": "43b3a68a7113ee1e2e99120d1bf4aa6c7ac28a02bbaea97a0cb40b6e95c453cd",
+  "proposal_bytes": 10828,
+  "never_repeat": "A pending receipt or transport failure does not authorize reissue; read/resolve first."
+}

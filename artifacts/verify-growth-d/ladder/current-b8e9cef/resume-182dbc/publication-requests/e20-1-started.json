@@ -1,0 +1,9 @@
+{
+  "tool": "knowledge_record",
+  "pages": [
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/e20-packet.part001.b64.md"
+  ],
+  "argument_sha256": "4f4a54c7c19eeebe04e9dc27d7297b57a56f63ff700bddf71931bbd87bfb16c6",
+  "proposal_bytes": 350158,
+  "never_repeat": "A pending receipt or transport failure does not authorize reissue; read/resolve first."
+}

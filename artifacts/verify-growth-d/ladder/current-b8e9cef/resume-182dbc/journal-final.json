@@ -1,0 +1,43 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"entries\":[{\"row\":4,\"seq\":4,\"at\":1793535253458,\"priority\":0,\"event\":{\"type\":\"tool-outcome\",\"outcome\":{\"receipt\":\"knowledge_record#4\",\"tool\":\"knowledge_record\",\"ok\":false,\"error\":\"knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 11 writer(s) still queued\",\"elapsedMs\":857424}}}],\"nextRow\":5,\"remaining\":0,\"truncated\":false,\"bounds\":{\"sinceRow\":4,\"limit\":50,\"maxBytes\":18000,\"usedBytes\":432},\"priorRows\":0}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "entries": [
+        {
+          "row": 4,
+          "seq": 4,
+          "at": 1793535253458,
+          "priority": 0,
+          "event": {
+            "type": "tool-outcome",
+            "outcome": {
+              "receipt": "knowledge_record#4",
+              "tool": "knowledge_record",
+              "ok": false,
+              "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 11 writer(s) still queued",
+              "elapsedMs": 857424
+            }
+          }
+        }
+      ],
+      "nextRow": 5,
+      "remaining": 0,
+      "truncated": false,
+      "bounds": {
+        "sinceRow": 4,
+        "limit": 50,
+        "maxBytes": 18000,
+        "usedBytes": 432
+      },
+      "priorRows": 0
+    }
+  }
+}

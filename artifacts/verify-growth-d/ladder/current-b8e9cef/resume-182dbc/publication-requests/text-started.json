@@ -1,0 +1,19 @@
+{
+  "tool": "knowledge_record",
+  "pages": [
+    "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/packet-manifest.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/native-result.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/knowledge-blocker.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/final-check.log.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/replay.log.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/recheck.py.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/snapshot-check.py.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/snapshot-run_ladder.py.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/snapshot-jailer.c.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/snapshot-restore_binaries.py.md"
+  ],
+  "argument_sha256": "3212bed3cce9b58fdbbf6b46e251ab5d694f696c8dc819ff6fd185d8402c270c",
+  "proposal_bytes": 56550,
+  "never_repeat": "A pending receipt or transport failure does not authorize reissue; read/resolve first."
+}

@@ -1,0 +1,10 @@
+---
+kind: process
+---
+The native exact-source ladder is complete5/5 and meets its measured targets. Native evidence commit c4ccd6d372863e0fadaff206558af0b60fd3fe3b is pushed only to refs/disco/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a. All five honest cases and20 rejection cases passed;105 native Landlock denial logs and15 degraded receipts were checked. Established full-system bits remain0.
+
+Publication remains UNCONFIRMED. This updates the publication state printed in the earlier pending text proposal; never resend that pending proposal. Terminal failures: current-session knowledge_record#1 and#4 each waited900s behind a reader; knowledge_read#2 and knowledge_resolve#3 failed120s stable-epoch waits behind the retained256-page writer. Exact errors and arguments are in publication-state.json and the checked Git artifacts. Both repeated failure routes were sent through report_blocked. The coordinator admitted retry resolve#5 and identity-record#8; those admissions are pending, not a retrieval or write acknowledgement.
+
+New bounded requests are pending: knowledge_record#6 (11 text/code pages,56,550B), #7 (120,390B exact compressed receipts/raw logs), #9/#10/#11 (three e20 binary chunks, each <=350,158B). No uncertain or pending write was repeated. Earlier original-lineage pending#7/#9/#11 are separate operations; preserve them too. The archive/ELF/proof hashes are in packet-manifest.json. The canonical ladder-d.md was not overwritten because its digest could not be read. This new state page and the complete proposed reader page are recoverable for a later CAS update.
+
+Continue by draining terminal receipts and repairing the external store lock, then CAS-update the canonical page and finish only the inherited base chunks shown to be unsubmitted. No further proving is needed. Further native inspection must reuse the existing exact e20 proof through --verify-only. A30-minute check-in is not a scientific-completion criterion; this handoff follows the completed native experiment and a concrete repeated external publication failure.

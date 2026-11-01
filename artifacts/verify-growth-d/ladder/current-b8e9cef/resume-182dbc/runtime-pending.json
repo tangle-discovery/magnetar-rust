@@ -1,45 +1,75 @@
 {
   "kind": "process",
-  "status": "NATIVE_WORK_CONTINUES_KNOWLEDGE_RECEIPTS_PENDING",
-  "native_prove_started": {
-    "argv": [
-      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-prove",
-      "--program",
-      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/guest.elf",
-      "--input",
-      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/input.bin",
-      "--cycles",
-      "1048576",
-      "--proof",
-      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/proof.bin",
-      "--public",
-      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/public.json"
-    ],
-    "launcher_pid": 850,
-    "unix_time": 1793534168.4802456,
-    "identity_sha256": "8b771b0385cef45c9c79927cda52a57c0def9f65f5f81a9970f8f62a26b84396",
-    "ownership_receipt_sha256": "409082d99f8b79fb526620e702084bfcbd89be234bd0c94d87b8de638ba54763"
-  },
-  "current_knowledge_pending": [
+  "failures": [
+    {
+      "receipt": "knowledge_read#2",
+      "tool": "knowledge_read",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2385 s); 9 writer(s) still queued",
+      "elapsedMs": 98791
+    },
+    {
+      "receipt": "knowledge_resolve#3",
+      "tool": "knowledge_resolve",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2507 s); 10 writer(s) still queued",
+      "elapsedMs": 93310
+    },
     {
       "receipt": "knowledge_record#1",
       "tool": "knowledge_record",
-      "scope": "new identity page",
-      "arguments_file": "resume-182dbc/identity-record-args.json"
+      "ok": false,
+      "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 6 writer(s) still queued",
+      "elapsedMs": 855347
     },
     {
       "receipt": "knowledge_record#4",
       "tool": "knowledge_record",
-      "scope": "new early checkpoint page",
-      "arguments_file": "resume-182dbc/early-record-args.json"
+      "ok": false,
+      "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 11 writer(s) still queued",
+      "elapsedMs": 857424
     }
   ],
-  "rule": "All calls admitted as running, not failed; do not repeat writes or pending reads. Receipt waiter not served. Own journal so far empty. Consume runtime-delivered terminal outcomes when available.",
-  "prior_publication": "Preserved settlement and original encoded packet; never regenerate/overwrite old pending encoded paths.",
-  "native_status": "NATIVE_HONEST_AND_REJECTION_LADDER_COMPLETE",
-  "terminal_failures": "knowledge-blocker.json",
-  "coordinator_retry": {
-    "receipt": "knowledge_resolve#5",
-    "state": "PENDING; report_blocked returned blocked:false and admitted retry; no terminal read result yet"
-  }
+  "pending_writes": [
+    "knowledge_record#4",
+    "bounded text proposal pending; see publication-requests/text-result.json"
+  ],
+  "command": "knowledge_read(pageId=magnetar-rust-sandbox-work-verify-growth-ladder-d); knowledge_resolve(exact references in resolve-args.json)",
+  "next_test": "coordinator must settle retry#5; writer#1 terminal failed after900s behind reader. No pending writes repeated.",
+  "scientific_status": "COMPLETE native5/5; all target ratios pass; established bits0",
+  "text_record_receipt": "knowledge_record#6",
+  "raw_receipts_record_receipt": "knowledge_record#7",
+  "native_evidence_sha": "c4ccd6d372863e0fadaff206558af0b60fd3fe3b",
+  "publication": "UNCONFIRMED. Failed and pending states listed separately. No pending writes repeated. Canonical CAS blocked by absent digest; repeated lock failures reported through report_blocked.",
+  "failed_receipts": [
+    "knowledge_record#1",
+    "knowledge_read#2",
+    "knowledge_resolve#3",
+    "knowledge_record#4"
+  ],
+  "pending_receipts": [
+    "knowledge_resolve#5",
+    "knowledge_record#6",
+    "knowledge_record#7",
+    "knowledge_record#8",
+    "knowledge_record#9",
+    "knowledge_record#10",
+    "knowledge_record#11",
+    "knowledge_record#12"
+  ],
+  "utc": "2026-11-01T12:16:41.095169+00:00",
+  "next": [
+    "Drain each pending receipt; no duplicate pending writes.",
+    "Obtain canonical ladder-d page digest after stable retrieval returns; CAS update with complete native evidence.",
+    "Finish only genuinely unsubmitted inherited binary packet chunks after resolving their current state.",
+    "Use --verify-only for any further e20 inspection; retain proof SHA256b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf."
+  ],
+  "native_provider_session": "01a196f4-fdb9-7572-b49c-93836e98373f",
+  "previous_native_provider_session": "01a196c3-7d7f-7573-83ff-508460f59712",
+  "status": "NATIVE_LADDER_COMPLETE_PUBLICATION_UNCONFIRMED",
+  "page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc.md",
+  "publication_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc-publication.md",
+  "canonical_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d.md",
+  "original_epoch_pending": "Prior original-lineage knowledge_record#7/#9/#11 remain separately unresolved per mounted settlement. They are not the current native session #7/#9/#11.",
+  "instruction": "Native experiment is complete. Await external Knowledge settlement, consume pending receipts without duplicates, CAS-update canonical page only after its digest is known. No further e20 prove; use --verify-only. Root alone monitors."
 }
