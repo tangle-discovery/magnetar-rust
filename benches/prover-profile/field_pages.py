@@ -31,7 +31,8 @@ def main():
     for p in sorted(OUT.rglob('*')):
         if not p.is_file():continue
         rel=p.relative_to(OUT)
-        if ('knowledge-packets' in rel.parts or p.name.startswith('knowledge-proposal') or
+        if ('knowledge-packets' in rel.parts or p.name.startswith('knowledge-proposal') or p.name=='knowledge-packet-final.json' or
+            p.name=='pages.log' or p.name.startswith(('commit-','push-')) or
             str(rel) in encoded or str(rel).startswith('lead-cpu-budget-2e20.')):continue
         data=p.read_bytes()
         try:data.decode('utf-8')

@@ -105,6 +105,61 @@ fn main() {
 }
 ```
 ---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/cold-pages-recheck-final.err.md---
+---
+kind: evidence
+file_bytes: 0
+file_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+file_trailing_newline: false
+---
+```text
+
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/cold-pages-recheck-final.json.md---
+---
+kind: evidence
+file_bytes: 1170
+file_sha256: 7509b84128c1b2f2d39ec23f0e756370992a92cffe1031e5efc10da8933c9e0e
+file_trailing_newline: true
+---
+```json
+{
+  "status": "FIELD_ACCOUNTING_RECHECK_PASS",
+  "raw_count_metrics": 40,
+  "whole_F256_calls": 2465166897,
+  "inclusive_K_calls": 7860866573,
+  "marith_calls": 0,
+  "release_wall_s": 40.31041991600068,
+  "release_CPU_s": 130.666582,
+  "proof_bytes": 957404,
+  "archived_files_verified": 31,
+  "native_controls": [
+    {
+      "control": "honest",
+      "exit_code": 0,
+      "stderr": "[verify-warm] run 1/1 48.84 ms ACCEPT\n"
+    },
+    {
+      "control": "changed-proof",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 42.27 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    },
+    {
+      "control": "changed-public",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 7.14 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "control": "changed-request",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 5.88 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65537\n"
+    }
+  ],
+  "scope": "checked diagnostic; full selfcheck UNKNOWN at e20 guard; established bits0, target120; required claims OPEN"
+}
+```
+---END FILE---
 ---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/cold-pages-recheck.err.md---
 ---
 kind: evidence
@@ -186,184 +241,6 @@ file_trailing_newline: true
 {"argv": ["/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify", "--vk", "vk.bin", "--cycles", "65536", "--proof", "changed-proof.bin", "--public", "public.json"], "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs", "log": "release/changed-proof.log", "exit_code": 1, "start_unix": 1793537747.3709192, "end_unix": 1793537747.4136446}
 {"argv": ["/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify", "--vk", "vk.bin", "--cycles", "65536", "--proof", "proof.bin", "--public", "changed-public.json"], "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs", "log": "release/changed-public.log", "exit_code": 1, "start_unix": 1793537747.414058, "end_unix": 1793537747.4368846}
 {"argv": ["/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify", "--vk", "vk.bin", "--cycles", "65537", "--proof", "proof.bin", "--public", "public.json"], "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs", "log": "release/changed-request.log", "exit_code": 1, "start_unix": 1793537747.4371023, "end_unix": 1793537747.445638}
-```
----END FILE---
----FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/commit-002.log.md---
----
-kind: evidence
-file_bytes: 14753
-file_sha256: 2e802d06b3616b0c5f0adad515cdb5f482cbbfea306b0e2da2040dbab54b36f8
-file_trailing_newline: true
----
-```text
-[runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb 0b9c5cb2] Measure inclusive field work and freeze checked current-source e16 release receipt
- 166 files changed, 22117 insertions(+)
- create mode 100644 artifacts/prover-rate/d/field-accounting/arith-control-assessed.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/arith-control-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/arith-control-counts.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/arith-control.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/arith-controls.rs
- create mode 100644 artifacts/prover-rate/d/field-accounting/commands.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/control-complete-counts.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/control-counts.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/controls.rs
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete-checkout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete-run.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/assessment.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/changed-proof.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/changed-public.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/changed-request.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/collector.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/honest.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/partial.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/native/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/verify-inputs/changed-public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-complete/verify-inputs/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-control-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-controls-assessed.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-controls-complete-assessed.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-controls-complete-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-controls-complete.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-controls.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-coverage-comparison.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count-run.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/assessment.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/changed-proof.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/changed-public.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/changed-request.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/collector.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/honest.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/partial.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/native/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/verify-inputs/changed-public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/count/verify-inputs/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/counter-complete.rs
- create mode 100644 artifacts/prover-rate/d/field-accounting/counter.rs
- create mode 100644 artifacts/prover-rate/d/field-accounting/cpu-budget-2e20.csv
- create mode 100644 artifacts/prover-rate/d/field-accounting/cpu-budget-2e20.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-0.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-1.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-2.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-3.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-4.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/command-5.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/current-binding/receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/field-accounting.md
- create mode 100644 artifacts/prover-rate/d/field-accounting/field_count_assess.py
- create mode 100644 artifacts/prover-rate/d/field-accounting/first-failures.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/freeze-count-complete.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/freeze-count-complete.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/freeze.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/freeze.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/e20/assessment.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/e20/stages.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/freeze.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/identity.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/paper-model.md
- create mode 100644 artifacts/prover-rate/d/field-accounting/inherited/profile-report.md
- create mode 100644 artifacts/prover-rate/d/field-accounting/knowledge-record-002-receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/lead-cpu-budget-2e20.csv
- create mode 100644 artifacts/prover-rate/d/field-accounting/lead-cpu-budget-2e20.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/samples.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/samples.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/samples.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls-retry.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-collector-controls.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/native-j-calibration.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/nonoverlap.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/overflow-control-assessed.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/overflow-control.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/overflow-counts.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/overlay-complete.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/overlay-complete.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/overlay.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/pack.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/preprocess.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/probe-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/publication-state.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/push-001.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/quick_e16_assess.py
- create mode 100644 artifacts/prover-rate/d/field-accounting/reader-audit.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/reader-prose.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/recheck.err
- create mode 100644 artifacts/prover-rate/d/field-accounting/recheck.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/recheck.py
- create mode 100644 artifacts/prover-rate/d/field-accounting/release-assessment.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release-build-retry.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release-build.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release-run.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/assessment.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/changed-proof.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/changed-public.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/changed-request.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/collector.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/honest.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/events.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/final.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/meta.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/partial.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/samples.jsonl
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/stderr.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/native/stdout.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/receipt.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/verify-inputs/changed-public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/release/verify-inputs/public.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/report.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/selfcheck-e20-guard.sh
- create mode 100644 artifacts/prover-rate/d/field-accounting/selfcheck.exit
- create mode 100644 artifacts/prover-rate/d/field-accounting/selfcheck.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/source-diff-from-repaired.patch
- create mode 100644 artifacts/prover-rate/d/field-accounting/stage-counts.csv
- create mode 100644 artifacts/prover-rate/d/field-accounting/summary.json
- create mode 100644 artifacts/prover-rate/d/field-accounting/toolchain-install.log
- create mode 100644 artifacts/prover-rate/d/field-accounting/trace-work.txt
- create mode 100644 artifacts/prover-rate/d/field-accounting/trace.json
- create mode 100644 benches/prover-profile/field_accounting.py
- create mode 100644 benches/prover-profile/field_count_assess.py
- create mode 100644 benches/prover-profile/field_count_controls.rs
- create mode 100644 benches/prover-profile/field_counter.rs
- create mode 100644 benches/prover-profile/field_pack.py
- create mode 100644 benches/prover-profile/field_recheck.py
- create mode 100644 benches/prover-profile/field_report.py
- create mode 100644 benches/prover-profile/quick_e16.py
- create mode 100644 benches/prover-profile/quick_e16_assess.py
 ```
 ---END FILE---
 ---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/control-complete-counts.jsonl.md---
@@ -219737,282 +219614,43 @@ S149/rho1/8 arithmetic remains conditional, established full-system bits 0. Requ
 Rerun from repo: `python3 benches/prover-profile/assess_d.py --out artifacts/prover-rate/d/profile/repaired-442edfa --no-overlap --host-continuity-unverified`, then `python3 artifacts/prover-rate/d/profile/repaired-442edfa/report_repaired.py`. Expected SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID and REPAIRED_WIRE_ACCOUNTING_PASS. Restore encoded immutable artifacts first if absent.
 ```
 ---END FILE---
----FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/knowledge-packet-final.json.md---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/knowledge-field-page-read-receipt.json.md---
 ---
 kind: evidence
-file_bytes: 29203
-file_sha256: 3b5bcfa2c23318ffd9e9f882ec1204fde2160668256ac606ff1e0fd81d24dcd5
+file_bytes: 5268
+file_sha256: 37a028de09b99063bed9ef76b30f9f75a4d39b599445058d513d915f0b571cd9
 file_trailing_newline: true
 ---
 ```json
 {
-  "pages": 259,
-  "proposal_bytes": 17973790,
-  "proposal_sha256": "f8815e3343d9737a7d865a6f8d6e2f1069eb097104ddae8818829b982caa7ac6",
-  "canonical_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md",
-  "artifact_pages": [
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/arith-control-assessed.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/arith-control-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/arith-control-counts.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/arith-control.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/arith-controls.rs.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/commands.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/commit-002.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/control-complete-counts.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/control-counts.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/controls.rs.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/assessment.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/changed-proof.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/changed-public.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/changed-request.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/collector.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/honest.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/partial.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/native/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/verify-inputs/changed-public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count/verify-inputs/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-checkout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/assessment.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/changed-proof.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/changed-public.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/changed-request.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/collector.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/honest.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/partial.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/native/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/verify-inputs/changed-public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete/verify-inputs/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete-checkout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-complete-run.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-control-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-controls-assessed.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-controls-complete-assessed.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-controls-complete-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-controls-complete.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-controls.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-coverage-comparison.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/count-run.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/counter-complete.rs.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/counter.rs.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/cpu-budget-2e20.csv.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/cpu-budget-2e20.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-0.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-1.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-2.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-3.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-4.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/command-5.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding/receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/current-binding.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/arith-controls.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-bin__magnetar-prove.part007.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete-bin__magnetar-prove.part007.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete__counts.jsonl.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete__counts.jsonl.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count-complete__native__samples.jsonl.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__counts.jsonl.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__counts.jsonl.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__native__samples.jsonl.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__proof.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__proof.bin.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__proof.bin.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__proof.bin.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__verify-inputs__changed-proof.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__verify-inputs__changed-proof.bin.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__verify-inputs__changed-proof.bin.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__verify-inputs__changed-proof.bin.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/count__verify-inputs__vk.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part007.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__check-binding.part008.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__input.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__modified.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__modified.bin.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__modified.bin.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__proof.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__proof.bin.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__proof.bin.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/current-binding__vk.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/manifest.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/program.elf.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-preprocess.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-preprocess.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-preprocess.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-prove.part007.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-verify.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-verify.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-verify.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__magnetar-verify.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part001.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part002.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part003.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part004.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part005.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/release-bin__trace-receipt.part006.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/encoded/seed.bin.part000.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/fetch.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/field-accounting.md.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/field_count_assess.py.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/first-failures.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/freeze-count-complete.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/freeze-count-complete.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/freeze.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/freeze.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/identity.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/e20/assessment.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/e20/stages.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/freeze.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/identity.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/lead-cpu-budget-2e20.csv.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/lead-cpu-budget-2e20.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/paper-model.md.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/inherited/profile-report.md.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/knowledge-record-002-receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/samples.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/samples.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/samples.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls-retry.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-collector-controls.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/native-j-calibration.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/nonoverlap.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overflow-control-assessed.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overflow-control.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overflow-counts.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overlay-complete.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overlay-complete.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/overlay.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/pack.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/pages.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/partial.md.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/preprocess.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/probe-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/publication-state.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/push-001.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/push-002.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/quick_e16_assess.py.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/reader-audit.err.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/reader-audit.exit.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/reader-audit.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/reader-prose.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/recheck.err.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/recheck.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/recheck.py.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/assessment.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/changed-proof.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/changed-public.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/changed-request.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/collector.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/honest.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/events.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/final.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/meta.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/partial.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/samples.jsonl.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/stderr.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/native/stdout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/receipt.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/verify-inputs/changed-public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release/verify-inputs/public.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release-assessment.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release-build-retry.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release-checkout.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/release-run.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/report.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/selfcheck-build.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/selfcheck-e20-guard.sh.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/selfcheck.exit.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/selfcheck.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/source-diff-from-repaired.patch.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/stage-counts.csv.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/summary.json.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/toolchain-install.log.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/trace-work.txt.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/trace.json.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_accounting.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_count_assess.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_count_controls.rs.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_counter.rs.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_pack.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_pages.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_recheck.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/field_report.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/quick_e16.py.md",
-    "pages/magnetar-rust-sandbox/benches/prover-profile/quick_e16_assess.py.md"
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"resolved\",\"page\":{\"pageId\":\"magnetar-rust-sandbox-work-prover-rate-d-field-accounting\",\"origin\":\"here\",\"path\":\"pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md\",\"title\":\"Field accounting in progress\",\"pageDigest\":\"sha256:ee06105544c4579ddb7767606655019a29805add2dab80883a943382bd575c3e\",\"text\":\"# Field accounting in progress\\n\\nCurrent root source `e928eeb78f175168a0f96ca89fbf824ccdee9c03` includes joint PCS. Separate detached checkouts `rate-release` and `rate-count` share that frozen source; release and count target directories are separate. No new 2^20 run is authorized or planned. The completed repaired 521.621s profile remains inherited evidence, not a matched-host comparator.\\n\\nRetained actor requested: s0:s3. Actual branch suffix: sandbox-cebb62e1d5cb; native hostname: 49dfdd150094. Complete materialization/provider actor receipt is unavailable. Canonical commission, previous, claims, plan, approaches and three skills were read and their hashes recorded in identity.json.\\n\\nOwn benches/prover-profile and diagnostic counter support. Feature-gated field overlay modifies no production arithmetic; stage kernels, C3 integration and RAM address repair remain with their owners. Source has three base K calls and one mul_pow_x(121) per F256::mul; the zero/one operand classes currently execute the same generic body. Inclusive backend counters will include FFT batched paths bypassing K::mul.\\n\\nHypothesis: dynamic field counts expose the macro work responsible for VS and tape cost. Rival: representation and memory work dominates independently of multiplication. Pass: small independent known-count controls, nonoverflow, exact per-stage/whole conservation, honest release verification plus modified proof/public/request rejection, frozen source/compiler/binary/ELF/seed/worker count. Counts and instrumented times will never be reported as clean release speed.\\n\\nKnowledge read#1 is pending. Exact proposal batches/raw receipts are retained in restricted Git; no blind duplicate writes. Full selfcheck contains a 2^20 launch exceeding this assignment's authorization; record the guard and partial gate rather than launch it. All required claims, dispute c309bb08b9af and 0 established/120 target bits remain open.\\n\"},\"candidates\":[{\"pageId\":\"magnetar-rust-sandbox-work-prover-rate-d-field-accounting\",\"origin\":\"here\",\"path\":\"pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md\"}],\"timing\":{\"viewMs\":22772}}"
+    }
   ],
-  "expectedPageDigests": {
-    "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md": "sha256:ee06105544c4579ddb7767606655019a29805add2dab80883a943382bd575c3e"
-  }
+  "structuredContent": {
+    "status": "resolved",
+    "page": {
+      "pageId": "magnetar-rust-sandbox-work-prover-rate-d-field-accounting",
+      "origin": "here",
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md",
+      "title": "Field accounting in progress",
+      "pageDigest": "sha256:ee06105544c4579ddb7767606655019a29805add2dab80883a943382bd575c3e",
+      "text": "# Field accounting in progress\n\nCurrent root source `e928eeb78f175168a0f96ca89fbf824ccdee9c03` includes joint PCS. Separate detached checkouts `rate-release` and `rate-count` share that frozen source; release and count target directories are separate. No new 2^20 run is authorized or planned. The completed repaired 521.621s profile remains inherited evidence, not a matched-host comparator.\n\nRetained actor requested: s0:s3. Actual branch suffix: sandbox-cebb62e1d5cb; native hostname: 49dfdd150094. Complete materialization/provider actor receipt is unavailable. Canonical commission, previous, claims, plan, approaches and three skills were read and their hashes recorded in identity.json.\n\nOwn benches/prover-profile and diagnostic counter support. Feature-gated field overlay modifies no production arithmetic; stage kernels, C3 integration and RAM address repair remain with their owners. Source has three base K calls and one mul_pow_x(121) per F256::mul; the zero/one operand classes currently execute the same generic body. Inclusive backend counters will include FFT batched paths bypassing K::mul.\n\nHypothesis: dynamic field counts expose the macro work responsible for VS and tape cost. Rival: representation and memory work dominates independently of multiplication. Pass: small independent known-count controls, nonoverflow, exact per-stage/whole conservation, honest release verification plus modified proof/public/request rejection, frozen source/compiler/binary/ELF/seed/worker count. Counts and instrumented times will never be reported as clean release speed.\n\nKnowledge read#1 is pending. Exact proposal batches/raw receipts are retained in restricted Git; no blind duplicate writes. Full selfcheck contains a 2^20 launch exceeding this assignment's authorization; record the guard and partial gate rather than launch it. All required claims, dispute c309bb08b9af and 0 established/120 target bits remain open.\n"
+    },
+    "candidates": [
+      {
+        "pageId": "magnetar-rust-sandbox-work-prover-rate-d-field-accounting",
+        "origin": "here",
+        "path": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md"
+      }
+    ],
+    "timing": {
+      "viewMs": 22772
+    }
+  },
+  "isError": false
 }
 ```
 ---END FILE---
@@ -221310,17 +220948,6 @@ file_trailing_newline: true
 FIELD_ARCHIVE_ROUNDTRIP_PASS 31
 ```
 ---END FILE---
----FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/pages.log.md---
----
-kind: evidence
-file_bytes: 0
-file_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-file_trailing_newline: false
----
-```text
-
-```
----END FILE---
 ---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/partial.md.md---
 ---
 kind: evidence
@@ -221395,30 +221022,6 @@ file_trailing_newline: true
   "durability": "exact proposal and raw receipts in the restricted d-run Git branch; Knowledge delivery is not yet confirmed",
   "canonical_page_digest": "sha256:ee06105544c4579ddb7767606655019a29805add2dab80883a943382bd575c3e"
 }
-```
----END FILE---
----FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/push-001.log.md---
----
-kind: evidence
-file_bytes: 205
-file_sha256: 5bb7eb289106f56cc943fcaba3e11b03ccce98d0312d3b1bd5e22198fb0d7142
-file_trailing_newline: true
----
-```text
-To https://github.com/tangle-discovery/magnetar-rust.git
- * [new reference]     runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb
-```
----END FILE---
----FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/push-002.log.md---
----
-kind: evidence
-file_bytes: 205
-file_sha256: 8833c0148d53bd87ff69133f931749ffbfe6099fd4d5b90edb8591166830a3fd
-file_trailing_newline: true
----
-```text
-To https://github.com/tangle-discovery/magnetar-rust.git
-   6fc6adb1..0b9c5cb2  runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb
 ```
 ---END FILE---
 ---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/quick_e16_assess.py.md---
@@ -232003,8 +231606,8 @@ if __name__=='__main__':main()
 ---FILE: pages/magnetar-rust-sandbox/benches/prover-profile/field_pages.py.md---
 ---
 kind: evidence
-file_bytes: 3118
-file_sha256: f285445abbac8476379ccc41f2e88c488a6a4315bd3298e11ecf360523948ea3
+file_bytes: 3236
+file_sha256: 781ccaa29f533667faf2ea665e8e30f370c9ece85780bb4fbb6f5f5a2228016b
 file_trailing_newline: true
 ---
 ```python
@@ -232041,7 +231644,8 @@ def main():
     for p in sorted(OUT.rglob('*')):
         if not p.is_file():continue
         rel=p.relative_to(OUT)
-        if ('knowledge-packets' in rel.parts or p.name.startswith('knowledge-proposal') or
+        if ('knowledge-packets' in rel.parts or p.name.startswith('knowledge-proposal') or p.name=='knowledge-packet-final.json' or
+            p.name=='pages.log' or p.name.startswith(('commit-','push-')) or
             str(rel) in encoded or str(rel).startswith('lead-cpu-budget-2e20.')):continue
         data=p.read_bytes()
         try:data.decode('utf-8')
