@@ -26,7 +26,7 @@ def page_bytes(p):
     return payload
 
 
-def pack(root, encoded):
+def pack(root, encoded, base_root=None):
     files = []
     for p in root.rglob('*'):
         if not p.is_file() or any(n.startswith('encoded') or n in
@@ -42,7 +42,9 @@ def pack(root, encoded):
             continue
         b = p.read_bytes()
         item = {'path': rel, 'sha256': digest(b), 'bytes': len(b), 'mode': p.stat().st_mode & 0o777}
-        if p.name == 'wrong-proof.bin':
+        if base_root and p.suffix in ['.bin', '.elf'] and (base_root / rel).is_file() and digest((base_root / rel).read_bytes()) == item['sha256']:
+            item['external_base_path'] = rel
+        elif p.name == 'wrong-proof.bin':
             base = (p.parent / 'proof.bin').read_bytes()
             assert len(base) == len(b)
             patch = [[i, y] for i, (x, y) in enumerate(zip(base, b)) if x != y]
@@ -60,7 +62,7 @@ def pack(root, encoded):
             info = tarfile.TarInfo(name); info.size = len(data); archive.addfile(info, io.BytesIO(data))
         add('manifest.json', json.dumps(manifest, sort_keys=True).encode())
         for item in files:
-            if 'patch' in item:
+            if 'patch' in item or 'external_base_path' in item:
                 continue
             if item['sha256'] in seen:
                 continue
@@ -73,12 +75,17 @@ def pack(root, encoded):
         (encoded / name).write_text(payload)
         chunks.append({'path': name, 'sha256': digest(payload.encode()), 'bytes': len(payload)})
     outer = {'schema': 1, 'archive_sha256': digest(compressed), 'archive_bytes': len(compressed), 'chunks': chunks, 'files': len(files)}
+    if base_root:
+        outer['base_identity_sha256'] = digest((base_root / 'identity.json').read_bytes())
     (encoded / 'manifest.json').write_text(json.dumps(outer, indent=2) + '\n')
     print('V5_PACKET_PACK_PASS ' + json.dumps({'files': len(files), 'chunks': len(chunks), 'bytes': len(compressed)}))
 
 
-def restore(encoded, root):
+def restore(encoded, root, base_root=None):
     outer = json.loads(page_bytes(encoded / 'manifest.json')); pieces = []
+    if 'base_identity_sha256' in outer:
+        assert base_root is not None, 'this packet requires --base-root'
+        assert digest((base_root / 'identity.json').read_bytes()) == outer['base_identity_sha256']
     for item in outer['chunks']:
         payload = page_bytes(encoded / item['path'])
         assert digest(payload) == item['sha256'] and len(payload) == item['bytes']; pieces.append(payload.strip())
@@ -88,7 +95,11 @@ def restore(encoded, root):
         manifest = json.load(archive.extractfile('manifest.json'))
         for item in manifest['files']:
             rel = Path(item['path']); assert not rel.is_absolute() and '..' not in rel.parts
-            if 'patch' in item:
+            if 'external_base_path' in item:
+                external = Path(item['external_base_path'])
+                assert base_root is not None and not external.is_absolute() and '..' not in external.parts
+                payload = (base_root / external).read_bytes()
+            elif 'patch' in item:
                 payload = bytearray(archive.extractfile('objects/' + item['base_sha256']).read())
                 assert digest(payload) == item['base_sha256']
                 for i, value in item['patch']: payload[i] = value
@@ -103,6 +114,7 @@ def restore(encoded, root):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['pack', 'restore'])
     ap.add_argument('--root', type=Path, required=True); ap.add_argument('--encoded', type=Path, required=True)
+    ap.add_argument('--base-root', type=Path)
     a = ap.parse_args()
-    if a.mode == 'pack': pack(a.root, a.encoded)
-    else: restore(a.encoded, a.root)
+    if a.mode == 'pack': pack(a.root, a.encoded, a.base_root)
+    else: restore(a.encoded, a.root, a.base_root)

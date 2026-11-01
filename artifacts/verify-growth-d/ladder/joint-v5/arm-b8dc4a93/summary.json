@@ -1,0 +1,189 @@
+{
+  "source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "identity_sha256": "74bbbf66eac071d796e04021d54b4647bf9f31bff10f44196796060df2c6c5f4",
+  "full_system_bits": 0,
+  "status": "UNKNOWN",
+  "rows": [
+    {
+      "k": 12,
+      "retired": 4091,
+      "halted_rows": 5,
+      "proof_bytes": 750556,
+      "vk_bytes": 155,
+      "whole_process": {
+        "wall_s": 0.06311511,
+        "cpu_s": 0.062995,
+        "rss_kib": 15316
+      },
+      "parsing_and_api": {
+        "vk_parse": {
+          "wall_ns": 40,
+          "cpu_ns": 1102
+        },
+        "public_json_parse": {
+          "wall_ns": 1292,
+          "cpu_ns": 2354
+        },
+        "proof_envelope_parse": {
+          "wall_ns": 28413,
+          "cpu_ns": 29785
+        },
+        "proof_full_parse": {
+          "wall_ns": 1771480,
+          "cpu_ns": 1773612
+        },
+        "verify_api_including_proof_decode": {
+          "wall_ns": 18039109,
+          "cpu_ns": 18041778
+        }
+      },
+      "helper_lifetime_rss_kib": 15256,
+      "honest": true,
+      "rejections": {
+        "wrong-proof": true,
+        "wrong-public": true,
+        "wrong-key": true,
+        "wrong-request": true,
+        "v4-proof": true
+      },
+      "raw_native_logs_replayed": 30
+    },
+    {
+      "k": 14,
+      "retired": 16382,
+      "halted_rows": 2,
+      "proof_bytes": 817116,
+      "vk_bytes": 155,
+      "whole_process": {
+        "wall_s": 0.046137913,
+        "cpu_s": 0.045934,
+        "rss_kib": 15576
+      },
+      "parsing_and_api": {
+        "vk_parse": {
+          "wall_ns": 40,
+          "cpu_ns": 1091
+        },
+        "public_json_parse": {
+          "wall_ns": 1352,
+          "cpu_ns": 2434
+        },
+        "proof_envelope_parse": {
+          "wall_ns": 19680,
+          "cpu_ns": 20982
+        },
+        "proof_full_parse": {
+          "wall_ns": 1683208,
+          "cpu_ns": 1684899
+        },
+        "verify_api_including_proof_decode": {
+          "wall_ns": 17236697,
+          "cpu_ns": 17239253
+        }
+      },
+      "helper_lifetime_rss_kib": 15484,
+      "honest": true,
+      "rejections": {
+        "wrong-proof": true,
+        "wrong-public": true,
+        "wrong-key": true,
+        "wrong-request": true,
+        "v4-proof": true
+      },
+      "raw_native_logs_replayed": 30
+    },
+    {
+      "k": 16,
+      "retired": 65532,
+      "halted_rows": 4,
+      "proof_bytes": 957404,
+      "vk_bytes": 155,
+      "whole_process": {
+        "wall_s": 0.040473452,
+        "cpu_s": 0.040190000000000003,
+        "rss_kib": 16060
+      },
+      "parsing_and_api": {
+        "vk_parse": {
+          "wall_ns": 90,
+          "cpu_ns": 2734
+        },
+        "public_json_parse": {
+          "wall_ns": 2624,
+          "cpu_ns": 5268
+        },
+        "proof_envelope_parse": {
+          "wall_ns": 54932,
+          "cpu_ns": 57957
+        },
+        "proof_full_parse": {
+          "wall_ns": 4063576,
+          "cpu_ns": 4067564
+        },
+        "verify_api_including_proof_decode": {
+          "wall_ns": 17821569,
+          "cpu_ns": 17823871
+        }
+      },
+      "helper_lifetime_rss_kib": 15996,
+      "honest": true,
+      "rejections": {
+        "wrong-proof": true,
+        "wrong-public": true,
+        "wrong-key": true,
+        "wrong-request": true,
+        "v4-proof": true
+      },
+      "raw_native_logs_replayed": 30
+    },
+    {
+      "k": 18,
+      "retired": 262142,
+      "halted_rows": 2,
+      "proof_bytes": 1038780,
+      "vk_bytes": 155,
+      "whole_process": {
+        "wall_s": 0.054590232,
+        "cpu_s": 0.054401,
+        "rss_kib": 16248
+      },
+      "parsing_and_api": {
+        "vk_parse": {
+          "wall_ns": 50,
+          "cpu_ns": 1142
+        },
+        "public_json_parse": {
+          "wall_ns": 1473,
+          "cpu_ns": 2564
+        },
+        "proof_envelope_parse": {
+          "wall_ns": 25949,
+          "cpu_ns": 27281
+        },
+        "proof_full_parse": {
+          "wall_ns": 1669947,
+          "cpu_ns": 1671749
+        },
+        "verify_api_including_proof_decode": {
+          "wall_ns": 18886594,
+          "cpu_ns": 18889940
+        }
+      },
+      "helper_lifetime_rss_kib": 16364,
+      "honest": true,
+      "rejections": {
+        "wrong-proof": true,
+        "wrong-public": true,
+        "wrong-key": true,
+        "wrong-request": true,
+        "v4-proof": true
+      },
+      "raw_native_logs_replayed": 30
+    }
+  ],
+  "missing_rungs": [
+    20
+  ],
+  "compact_decoded_core": "UNKNOWN: current public C3 verifier decodes proof bytes internally",
+  "scope": "same-source native whole-process table and separate in-process API/parsing table; no subtraction or hardware normalization"
+}

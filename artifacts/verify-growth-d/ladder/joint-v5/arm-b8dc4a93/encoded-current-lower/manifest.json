@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "archive_sha256": "c22989dd86139af632c037f3474b723dc0d8d60d01166ad16b38da6849c7a01e",
+  "archive_bytes": 161408,
+  "chunks": [
+    {
+      "path": "packet.part000.b64",
+      "sha256": "a0fb7ee237fb34e3863d2859f403c8a5fb3f126e3c672d964d2f93f9dd323dae",
+      "bytes": 64001
+    },
+    {
+      "path": "packet.part001.b64",
+      "sha256": "5af15e32fe9478b56442004f1ea3f23f022a2c8d23856c9b87293bc2b8aeec33",
+      "bytes": 64001
+    },
+    {
+      "path": "packet.part002.b64",
+      "sha256": "79a720784aa1d40abcf2197270a5f5e34716c8a72b0550f9bed4b29f8b2b4f45",
+      "bytes": 64001
+    },
+    {
+      "path": "packet.part003.b64",
+      "sha256": "913604015efee61bc5dc2eedc5306dda7d32887ca11a14f5b85db204caaba8c4",
+      "bytes": 23213
+    }
+  ],
+  "files": 370,
+  "base_identity_sha256": "32ddfdfae346ab157c36a598eb51d6decc8394aceae58f37ed5059c462d32ef4"
+}
