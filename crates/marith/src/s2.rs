@@ -272,9 +272,9 @@ pub fn build_s2(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S2 {
     );
     b.row(
         "store.wa",
-        "class[STORE]·(Σβ_{3≤i<30}(ram_wa_i ⊕ SUM_i)) = 0",
+        "class[STORE]·(Σβ_{3≤i<32}(ram_wa_i ⊕ SUM_i)) = 0",
         vec![(c.fclass(class::STORE), 1)],
-        (3..30u32)
+        (3..32u32)
             .flat_map(|i| vec![(c.ram_wa as u32 + i, beta(i)), (c.a(ab::SUM, i), beta(i))])
             .collect(),
         vec![],

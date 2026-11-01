@@ -6,12 +6,12 @@
 //!   padded bit-column count next_pow2(width_bits) and minimum 2^13 bits.
 //!   Packing uses 128 consecutive row bits per K, with the canonical
 //!   subspace-Lagrange encoder; log_rows_rom=a_rom and cols_rom=logical width.
-//! - cm_RAM0: the initial DMEM bit table indexed bit + 64*word, two u64
-//!   words per K, minimum 128 words, using the same Lagrange encoder.
-//!   log_words_ram is the logical word count, not the packed K table length.
+//! - cm_RAM0: canonical sparse 128-bit (value, actual word address) records
+//!   from ram_init, minimum64slots, using the same Lagrange encoder.
+//!   log_words_ram is the sparse slot-count logarithm (packed K length).
 //! - Returned tables are EXACTLY those committed above. The standalone
 //!   rom_table/ram0_table helpers retain their historical logical views.
-//! Addresses beyond RAM0 use the existing zero-tail identity at proof time.
+//! Sparse initialization queries prove the full-address MLE by sumcheck.
 
 use crate::wire::Vk;
 use mfield::K;
@@ -152,8 +152,8 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
         // vk bytes must not move across the tensor landing.
         &mpcs::params::params_for_log_len_lagrange(rom_log - 7),
     );
-    let ram0_words = ram0_word_list(prog)?;
-    let ram0_bits = ram0_bit_table(&ram0_words);
+    let ram0 = crate::ram_init::SparseRam0::from_program(prog)?;
+    let ram0_bits = ram0.bit_table();
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let atable = mpcs::ringswitch::pack_bits(&ram0_bits);
     let (cm_ram0, _mat) = mpcs::commit::commit(
@@ -170,7 +170,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
             log_rows_rom: rom.a_rom,
             cols_rom: width_bits as u32,
             cm_ram0,
-            log_words_ram: ram0_words.len().trailing_zeros(),
+            log_words_ram: ram0.log_slots() as u32,
             entry_micro_pc,
             machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
         },
