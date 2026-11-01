@@ -1,0 +1,59 @@
+{
+  "kind": "infrastructure-continuation-checkpoint",
+  "liveWorkersConfirmed": 0,
+  "knownNativeEnvironments": {
+    "bytes": "sandbox-b9e7c48ba4d1",
+    "ledger": "sandbox-00f2243fea8c",
+    "shout": "sandbox-fe6434786a4f"
+  },
+  "savedWork": {
+    "bytes": "1c590ad5e690b4aba93538600bed2119819caccc",
+    "ledger": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+    "shout": "9d1cb9050207811afa97adc128d01c4132b2c537"
+  },
+  "failures": [
+    {
+      "request": "spawn_worker#7",
+      "error": "invalid-profile resources.files[15].resource: environment sandbox-842a85c41f5b: Failed to connect to Sandbox API: fetch failed",
+      "elapsedMs": 120762
+    },
+    {
+      "request": "spawn_worker#8",
+      "error": "invalid-profile resources.skills[2]: environment sandbox-842a85c41f5b: Failed to connect to Sandbox API: fetch failed",
+      "elapsedMs": 2955
+    },
+    {
+      "request": "coordinator retry of ledger#8",
+      "error": "key-conflict: key recorded for a different profile or task"
+    }
+  ],
+  "repair": {
+    "action": "Recovered original assignment strings from own retained custom_tool_call input, rather than retyping. SHA256(JSON task string) exactly matches all original Runtime taskDigests.",
+    "originalTasksFile": "artifacts/proof-size-d/staffing/original-tasks.json",
+    "taskDigests": {
+      "bytes": "sha256:0cd798b18eaa3e06031d29b5804817c022b40d949adcbbdaaedaa0546fb5a1ce",
+      "ledger": "sha256:7bb7884e7647e6bc276dab732804980b6be384ac539ecd8e4bb97af344508b6b",
+      "shout": "sha256:4f01b93d6b8411025dbcba62aca3a4f696cae88a06080387d8be82dd677ab303"
+    },
+    "profiles": "Unchanged committed canonical profiles; budget-only change7200000ms; no explicit continuity with semantic key"
+  },
+  "pending": {
+    "ledger": "spawn_worker#12, exact original task/profile",
+    "bytes": "spawn_worker#13, exact original task/profile",
+    "shout": "spawn_worker#11 coordinator retry, must await outcome before resubmitting original task"
+  },
+  "knowledge": {
+    "failedAudit": "knowledge_record#4: waited900s behind1reader of sameprocess;10writersqueued",
+    "failedProbe": "knowledge_read#9: waited120s behinds2:s0 occupied-4096/flipped.bin.md;9writersqueued",
+    "pending": [
+      "knowledge_record#6",
+      "knowledge_record#10"
+    ],
+    "action": "No duplicate pending writes or reads. Preserve exact local payloads/checked refs while store recovers."
+  },
+  "next": "Consume pending admissions. If Shout#11 rejects changedtask, resubmit exact recovered originaltask/profile with budgetonly change. After retained-session admission, steer repaired-source priorities separately. Root resolves parentSandboxAPI/storelocking blockers before any concurrency claim.",
+  "scope": "No cold replacement, no check relaxation, no full certificate, no codec gain. Source/native work and independent byte coverage remain valid in stated scopes.",
+  "establishedBits": 0,
+  "targetBits": 120,
+  "openDispute": "c309bb08b9af"
+}
