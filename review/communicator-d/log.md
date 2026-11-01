@@ -34,3 +34,15 @@ Independent expert memo writer s1:s0 received current technical page ids and no 
 - Verifier owner / [budget assessment](../../docs/SOUNDNESS-CURRENT.md): provide current native strict4096 results for Keccak and Merkle, distinguishing seed counts from any all-input ceiling proof. No new success inferred from the older 5,135 count.
 - Root / [native scope](../../artifacts/root-c/baseline/gates-receipt.json): provide this release's native gate and outside-check receipts after integration. The inherited baseline supports only its recorded source/binary.
 - Root / render audit: Chromium and a hosted-Markdown audit path are unavailable here. Render numbers remain UNKNOWN; reader-wording pass will be assessed independently.
+
+## Durable partial checkpoint
+
+First working step committed as 634b5dc and pushed through the configured d restricted ref refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b0e9fef67e28. Initial commit failed because author identity was unset; configured this repository only as Codex <codex@openai.com>, matching its existing author, then committed and pushed. No release candidate or public tag submitted by this worker.
+
+[Independent expert memo](expert-memo.md) has been recorded by s1:s0 at digest sha256:6225d85f8538722dcb6509162987f7a8f2571bea845adc1ffb03f675a160a616. Three fresh comparison readers s1:s4/s5/s6 received only its generated prompt with the identical model and cold-reader metadata/skill propagation. Their replies and reference stuck counts remain pending; the memo alone supplies no pass band. All seven admissions remain distinct from native turns and physical boxes.
+
+First-screen reader prompt is unchanged by the subsequent technical wording correction that explicitly excludes all nine tape sumchecks. Knowledge artifact pages for the prompt, profiles, admission receipts and page-level prose are recorded beneath pages/magnetar-rust-sandbox/artifacts/communicator-d/. A source-page issue found during review: ABI-TEST-MATRIX.md retains historical virtual-budget semantics and an unproved impossibility assertion. It is not used to relax the fixed budget or claim a check dispute. Question for its VM owner: replace that stale account through the normal source-bound review; this communicator leaves the page theirs.
+
+Additional question for measurement owners / review/plan.md: where is the current per-workload matrix of rate/proof bytes/key bytes/verify time/RSS at the strict check length and largest genuinely executed trace? The handoff links the retained small matched key/proof measurement and older stage profile; missing current rows remain UNKNOWN.
+
+Concrete completion blockers: handoff readers 1/2/3 replies pending; expert readers 1/2/3 replies pending; render audit unavailable; current native release/source-bound measurement and theorem receipts await their owners. No COLD READER PASSED line exists.

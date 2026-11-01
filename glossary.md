@@ -28,7 +28,7 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | Release candidate | An immutable version submitted for checking. |
 | Checker | The program running the correctness checks. |
 
-The current [parameter audit](docs/noninteractive-security-a.md) distinguishes a conditional bound for part of a proof from a bound for the complete system. A query is a sampled proximity check; rate 1/8 describes the code expansion used by those checks. A union bound adds failure bounds across levels. These calculations still depend on the surrounding protocol premises.
+The current [parameter plan](review/plan.md) distinguishes a conditional bound for part of a proof from a bound for the complete system. A query is a sampled proximity check; rate 1/8 describes the code expansion used by those checks. A union bound adds failure bounds across levels. These calculations still depend on the surrounding protocol premises.
 
 | Additional term | Meaning here |
 |---|---|
