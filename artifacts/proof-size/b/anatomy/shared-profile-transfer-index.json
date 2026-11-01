@@ -1,0 +1,149 @@
+[
+  {
+    "relative_path": "bind_profile.py",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/bind_profile.py.md",
+    "encoding": "utf8",
+    "sha256": "ee9b9005c095d7e790dc389607bc76efa7bd33bfb53dfbaee4a19227f6a07b7c",
+    "bytes": 7326
+  },
+  {
+    "relative_path": "runtime-acknowledgements.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/runtime-acknowledgements.json.md",
+    "encoding": "utf8",
+    "sha256": "edcfdb4617b6490881103240d5700986aaebecbdc515f016473b6d126e8fe437",
+    "bytes": 1656
+  },
+  {
+    "relative_path": "shared-profile-check.md",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/shared-profile-check.md",
+    "encoding": "markdown",
+    "sha256": "9c0bd0687dcbdfa7aabddbb536cb42710d4e5425b3f3329c5fc27b845f9864b1",
+    "bytes": 2737
+  },
+  {
+    "relative_path": "prover-rate-calibration/calibration.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/calibration.json.md",
+    "encoding": "utf8",
+    "sha256": "f40a32dc44f17311a00a6a4e5390d9a44791b18be006c033a5dc39b8a17a0dc8",
+    "bytes": 1606
+  },
+  {
+    "relative_path": "prover-rate-calibration/changed-proof.bin",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/changed-proof.bin.md",
+    "encoding": "gzip+base64",
+    "sha256": "6c9bd5b43029039073d9971a5b45d736780a52ee3bd5ed6419319ef8374f5c74",
+    "bytes": 537860
+  },
+  {
+    "relative_path": "prover-rate-calibration/changed-proof.log",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/changed-proof.log.md",
+    "encoding": "utf8",
+    "sha256": "5339fb61014a658e8ee8f1b41aaf3df9378d5b2c7e2ca85569b765ab257e4f2b",
+    "bytes": 103
+  },
+  {
+    "relative_path": "prover-rate-calibration/frozen.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/frozen.json.md",
+    "encoding": "utf8",
+    "sha256": "c0924580757e4375495934ab651e171cd45f8efe36461287138169eaf310f923",
+    "bytes": 27402
+  },
+  {
+    "relative_path": "prover-rate-calibration/guest.elf",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/guest.elf.md",
+    "encoding": "gzip+base64",
+    "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "bytes": 4224
+  },
+  {
+    "relative_path": "prover-rate-calibration/honest.log",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/honest.log.md",
+    "encoding": "utf8",
+    "sha256": "30cf619fcbea9804506b4da84374f6184d2fe9c254488568294f8b6bf4958ec6",
+    "bytes": 38
+  },
+  {
+    "relative_path": "prover-rate-calibration/input.bin",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/input.bin.md",
+    "encoding": "gzip+base64",
+    "sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+    "bytes": 32
+  },
+  {
+    "relative_path": "prover-rate-calibration/launch.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/launch.json.md",
+    "encoding": "utf8",
+    "sha256": "8500fe295bc9a4d9c9486ea0d65e0bef1d6be8a67adfc81a46a0f543a2d09d5a",
+    "bytes": 1691
+  },
+  {
+    "relative_path": "prover-rate-calibration/ledger.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/ledger.json.md",
+    "encoding": "gzip+base64",
+    "sha256": "23d65a156542c763757fdcdbac7d90f46301c3a4ed1ebecf6dd0a1b3d6cddc25",
+    "bytes": 570075
+  },
+  {
+    "relative_path": "prover-rate-calibration/proof.bin",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/proof.bin.md",
+    "encoding": "gzip+base64",
+    "sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+    "bytes": 537860
+  },
+  {
+    "relative_path": "prover-rate-calibration/public.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/public.json.md",
+    "encoding": "utf8",
+    "sha256": "fbf6155ba07fdb7ab299e7fdcd769b061aff69fdbc4bbd0525c1084619dbad59",
+    "bytes": 187
+  },
+  {
+    "relative_path": "prover-rate-calibration/receipt.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/receipt.json.md",
+    "encoding": "utf8",
+    "sha256": "a814a2406d03f1ecc01633fde474bf31a2ae79660f1fa94cc93a7716592cdb43",
+    "bytes": 4598
+  },
+  {
+    "relative_path": "prover-rate-calibration/trace.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/trace.json.md",
+    "encoding": "utf8",
+    "sha256": "51f2de1cf690f7df2efaf1cce37a35f8576918497481ec4cb029654952699a84",
+    "bytes": 252
+  },
+  {
+    "relative_path": "prover-rate-calibration/vk.bin",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-calibration/vk.bin.md",
+    "encoding": "gzip+base64",
+    "sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "bytes": 155
+  },
+  {
+    "relative_path": "prover-rate-e20-snapshot/frozen.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-e20-snapshot/frozen.json.md",
+    "encoding": "utf8",
+    "sha256": "c0924580757e4375495934ab651e171cd45f8efe36461287138169eaf310f923",
+    "bytes": 27402
+  },
+  {
+    "relative_path": "prover-rate-e20-snapshot/launch.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-e20-snapshot/launch.json.md",
+    "encoding": "utf8",
+    "sha256": "f0ce68ed60007b79148e595bdabae5cd2f3fa0824ff4500d6e2ff9a87097c487",
+    "bytes": 1637
+  },
+  {
+    "relative_path": "prover-rate-e20-snapshot/receipt.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-e20-snapshot/receipt.json.md",
+    "encoding": "utf8",
+    "sha256": "7736c7d39355535c270669a92d703bfc3368ebe7d08ce844697a618a3bc8c132",
+    "bytes": 3288
+  },
+  {
+    "relative_path": "prover-rate-e20-snapshot/trace.json",
+    "page": "pages/magnetar-rust-sandbox/artifacts/proof-size/b/anatomy/prover-rate-e20-snapshot/trace.json.md",
+    "encoding": "utf8",
+    "sha256": "a5e673178396537ab6df49907e0d053a61982b5ac319fb9db69cacd197762090",
+    "bytes": 268
+  }
+]
