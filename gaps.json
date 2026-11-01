@@ -89,5 +89,16 @@
       "reference-rv64i"
     ],
     "evidence": "Source audit at442edfa: commission ABI admits byte addresses below2^32; mvm Mem keys areu32, but memwire256 RAM_A27 and ram_word_addr/load_word_addr mask word addresses to27bits (30bytebits), marith trace masks addresses to30bits, and s2 store.wa constrains bits3..<30 only. Global32bit memory semantics are not established by this projection. RAM0_MAX_WORDS2^25 also rejects otherwise ABI-allowed sparse high-address nonzero images. No invalid-accepted-proof demonstration is produced. Restore faithful32bit byte/29bit word addressing and initializer coverage without lowering ABI; derive new geometry/error/claim mappings and rerun native/reference gates. Existing15guest evidence and performance profiles retain their narrow source/workload scope."
+  },
+  {
+    "id": "ecall-a1-register-binding",
+    "state": "open",
+    "claims": [
+      "reference-rv64i",
+      "correctness-stream-copy",
+      "twist-registers",
+      "virtual-spartan"
+    ],
+    "evidence": "Independent source-bound endpoint audit237d6908 and root source recheck find alu EC_A1 filled from shadow register11 in marith trace, with only low4 s1 tape.len constraints and no s2 reference; active register checks cover Rs1v/Rs2v/Rdv. The full64bit third ECALL register read and1..8 output-length range require source-level cryptographic discharge. Host checks and endpoint labels do not close this gap. Proof-size tape-consumer engineer owns a faithful third-read/virtual-expansion repair coordinated through root; no ABI narrowing or accepted false-proof workflow. Whole security stays0target120. Tape contraction source61bb34e1 preserves the incumbent messages and does not fix this inherited binding seam."
   }
 ]
