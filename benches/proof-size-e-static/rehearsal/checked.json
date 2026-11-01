@@ -1,0 +1,263 @@
+{
+  "cases": {
+    "small": {
+      "before": {
+        "proof_B": 610556,
+        "key_B": 155,
+        "public_B": 187,
+        "sections": {
+          "VS": 8620,
+          "registers": 54532,
+          "RAM": 78176,
+          "tape": 26060,
+          "scan": 24144,
+          "state": 2424,
+          "shift": 5588,
+          "store": 4640,
+          "Shout": 4436,
+          "Mosaic": 401872
+        },
+        "mosaic": {
+          "cm_G_and_version": 40,
+          "disclosure_codewords": 0,
+          "disclosure_metadata": 0,
+          "reductions": 33216,
+          "joint_framing": 40,
+          "source_codeword_rows": 177152,
+          "source_authentication_paths": 53984,
+          "joint_rounds": 864,
+          "joint_value": 32,
+          "terminal_roots": 0,
+          "terminal_codeword_rows": 131072,
+          "terminal_authentication_paths": 5120,
+          "terminal_rounds": 192,
+          "terminal_bottom_vector": 128,
+          "terminal_w": 32,
+          "dictionary": 0
+        },
+        "terminal_dims": [
+          [
+            2,
+            8
+          ]
+        ],
+        "source_dims": [
+          [
+            [
+              8,
+              6
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ]
+          ]
+        ],
+        "sha256": {
+          "proof.bin": "8eb6ecef488988a28dc7b945b8b8638229618e3999c7b268eb51e380e377c0b7",
+          "vk.bin": "bdf9ee46f04a906c3c4a927e7e3bc0b21d73d8c05a55d11fae852548382c02f0",
+          "public.json": "ab4c29761c8280b819632fe89bff0649b61a3e0269bd1cd1024dcb484de38377",
+          "joint.bin": "cf177238da4676c133b0cf7ba852fe1bb3b8b6bbebda385264ea13444e83c0ae"
+        }
+      },
+      "after": {
+        "proof_B": 519176,
+        "key_B": 155,
+        "public_B": 187,
+        "sections": {
+          "VS": 8620,
+          "registers": 54532,
+          "RAM": 78176,
+          "tape": 26060,
+          "scan": 24144,
+          "state": 2424,
+          "shift": 5588,
+          "store": 4640,
+          "Shout": 4436,
+          "Mosaic": 310492
+        },
+        "mosaic": {
+          "cm_G_and_version": 40,
+          "disclosure_codewords": 24576,
+          "disclosure_metadata": 44,
+          "reductions": 12192,
+          "joint_framing": 40,
+          "source_codeword_rows": 152576,
+          "source_authentication_paths": 52448,
+          "joint_rounds": 768,
+          "joint_value": 32,
+          "terminal_roots": 0,
+          "terminal_codeword_rows": 65536,
+          "terminal_authentication_paths": 2048,
+          "terminal_rounds": 96,
+          "terminal_bottom_vector": 64,
+          "terminal_w": 32,
+          "dictionary": 0
+        },
+        "terminal_dims": [
+          [
+            1,
+            8
+          ]
+        ],
+        "source_dims": [
+          [
+            [
+              8,
+              6
+            ]
+          ]
+        ],
+        "sha256": {
+          "proof.bin": "31d557f707fbc3497c92d9e53f58ec71b5351b006c095d79efc1becb360ca3c4",
+          "vk.bin": "bdf9ee46f04a906c3c4a927e7e3bc0b21d73d8c05a55d11fae852548382c02f0",
+          "public.json": "ab4c29761c8280b819632fe89bff0649b61a3e0269bd1cd1024dcb484de38377",
+          "joint.bin": "a31418f0bd62561a438ad5955cf499d1cee273affcb404e1046c33975ab16d6c"
+        }
+      },
+      "saved_B": 91380
+    },
+    "e16": {
+      "before": {
+        "proof_B": 960668,
+        "key_B": 155,
+        "public_B": 187,
+        "sections": {
+          "VS": 10732,
+          "registers": 85156,
+          "RAM": 104864,
+          "tape": 35564,
+          "scan": 37264,
+          "state": 3704,
+          "shift": 7156,
+          "store": 7232,
+          "Shout": 6548,
+          "Mosaic": 662384
+        },
+        "mosaic": {
+          "cm_G_and_version": 40,
+          "disclosure_codewords": 0,
+          "disclosure_metadata": 0,
+          "reductions": 35008,
+          "joint_framing": 40,
+          "source_codeword_rows": 177152,
+          "source_authentication_paths": 92128,
+          "joint_rounds": 1632,
+          "joint_value": 32,
+          "terminal_roots": 0,
+          "terminal_codeword_rows": 152576,
+          "terminal_authentication_paths": 71520,
+          "terminal_rounds": 1152,
+          "terminal_bottom_vector": 131072,
+          "terminal_w": 32,
+          "dictionary": 0
+        },
+        "terminal_dims": [
+          [
+            12,
+            6
+          ]
+        ],
+        "source_dims": [
+          [
+            [
+              16,
+              6
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ]
+          ]
+        ],
+        "sha256": {
+          "proof.bin": "5230411226b50addabe03fae7d5541b1b173411ce8bf09ad6fa93647feb63d61",
+          "vk.bin": "27976c65be0729f22ae482746431be4377640752437f6694d88fef6d8277f5da",
+          "public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+          "joint.bin": "db2872cb27c54b4c5d3ab5bd679a58f964e987e765a5ae29903658164a03fa68"
+        }
+      },
+      "after": {
+        "proof_B": 867656,
+        "key_B": 155,
+        "public_B": 187,
+        "sections": {
+          "VS": 10732,
+          "registers": 85156,
+          "RAM": 104864,
+          "tape": 35564,
+          "scan": 37264,
+          "state": 3704,
+          "shift": 7156,
+          "store": 7232,
+          "Shout": 6548,
+          "Mosaic": 569372
+        },
+        "mosaic": {
+          "cm_G_and_version": 40,
+          "disclosure_codewords": 24576,
+          "disclosure_metadata": 44,
+          "reductions": 13984,
+          "joint_framing": 40,
+          "source_codeword_rows": 152576,
+          "source_authentication_paths": 90592,
+          "joint_rounds": 1536,
+          "joint_value": 32,
+          "terminal_roots": 0,
+          "terminal_codeword_rows": 152576,
+          "terminal_authentication_paths": 66752,
+          "terminal_rounds": 1056,
+          "terminal_bottom_vector": 65536,
+          "terminal_w": 32,
+          "dictionary": 0
+        },
+        "terminal_dims": [
+          [
+            11,
+            6
+          ]
+        ],
+        "source_dims": [
+          [
+            [
+              16,
+              6
+            ],
+            [
+              12,
+              4
+            ]
+          ]
+        ],
+        "sha256": {
+          "proof.bin": "80607ca3d6cc72b8ad2902450d93ec37d871139da585486d7fc78aa3ffaca6c2",
+          "vk.bin": "27976c65be0729f22ae482746431be4377640752437f6694d88fef6d8277f5da",
+          "public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+          "joint.bin": "e9f294888691835febe1ee60c2f3436f4a0fc1679e9a5b64fa6d47693210d4c3"
+        }
+      },
+      "saved_B": 93012
+    }
+  },
+  "calibration_rejected": 24
+}

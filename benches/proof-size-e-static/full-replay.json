@@ -1,0 +1,17 @@
+{
+  "bytes": 2031316,
+  "sha256": "2936ea7712033cce01ad29fd933cbf8822326ce98ec43fcfd3ced12d244b7a0d",
+  "source": "a43adda4cc51f7e4ffef9c5739b6efa2f3ed4d03",
+  "base": "33d3221b32481b217ee610cfb70eba684faaf28f",
+  "patch_sha256": "3122dce30b99770ead6d027ed6d6abc8d839791e0865e711e448a9ce04c8de1a",
+  "parts": [
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part00.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part01.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part02.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part03.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part04.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part05.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/full-replay.tar.xz.part06.base64.md"
+  ],
+  "scope": "native diagnostic evidence only; core owner activation and independent review pending"
+}

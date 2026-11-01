@@ -1,0 +1,926 @@
+[
+  {
+    "argv": [
+      "python3",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/make_prepared_patch.py"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.02969341800780967,
+    "log": "render.log"
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/prepared-c3-owner.patch"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.0023796510067768395,
+    "log": "apply-check.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 24.436384146974888,
+    "log": "baseline-build.log"
+  },
+  {
+    "argv": [
+      "git",
+      "worktree",
+      "add",
+      "--detach",
+      "/home/agent/workspace/static-native-check",
+      "33d3221b32481b217ee610cfb70eba684faaf28f"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.6161303829867393,
+    "log": "worktree.log"
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/prepared-c3-owner.patch"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.0026856450131163,
+    "log": "apply.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 37.1075018250267,
+    "log": "rehearsal-build.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--example",
+      "prepared_full_native"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 3.538167432998307,
+    "log": "analyzer-build.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "static_opening",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 29.96549515501829,
+    "log": "focused.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.006960392987821251,
+    "log": "small/before/preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.6797954409848899,
+    "log": "small/before/prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/examples/prepared_full_native",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.0058750720345415175,
+    "log": "small/before/account.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.03814710699953139,
+    "log": "small/before/honest.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.02739983203355223,
+    "log": "small/before/modified-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "modified-public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009347470942884684,
+    "log": "small/before/modified-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "modified-rom-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009717186039779335,
+    "log": "small/before/modified-rom-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "modified-ram0-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.012784437043592334,
+    "log": "small/before/modified-ram0-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4097"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.0059645650326274335,
+    "log": "small/before/modified-request.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-terminal.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.04559639503713697,
+    "log": "small/before/modified-terminal.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/static-native-check/guests/fibonacci.elf",
+      "--vk",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.007417983957566321,
+    "log": "small/after/preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/static-native-check/guests/fibonacci.elf",
+      "--input",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after/public.json"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.6909265310387127,
+    "log": "small/after/prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/examples/prepared_full_native",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.007385132019408047,
+    "log": "small/after/account.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.044332919002044946,
+    "log": "small/after/honest.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.04585295298602432,
+    "log": "small/after/modified-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "modified-public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.019451534026302397,
+    "log": "small/after/modified-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "modified-rom-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.008952350006438792,
+    "log": "small/after/modified-rom-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "modified-ram0-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009251176961697638,
+    "log": "small/after/modified-ram0-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4097"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.004260351997800171,
+    "log": "small/after/modified-request.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-terminal.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.04468529700534418,
+    "log": "small/after/modified-terminal.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-disclosure.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.010385987989138812,
+    "log": "small/after/modified-disclosure.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-prefix.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/small/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.008162058016750962,
+    "log": "small/after/modified-prefix.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "every_actual_native_static_consumer",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.690057447005529,
+    "log": "small/after/all-claims.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+      "--vk",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.006573311053216457,
+    "log": "e16/before/preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+      "--input",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before/input.bin",
+      "--cycles",
+      "65536",
+      "--proof",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 26.32530805404531,
+    "log": "e16/before/prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/examples/prepared_full_native",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.006071474985219538,
+    "log": "e16/before/account.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.042207661957945675,
+    "log": "e16/before/honest.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.03167166101047769,
+    "log": "e16/before/modified-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "modified-public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009582071972545236,
+    "log": "e16/before/modified-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "modified-rom-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009585821011569351,
+    "log": "e16/before/modified-rom-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "modified-ram0-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009870453970506787,
+    "log": "e16/before/modified-ram0-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65537"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.0046226539998315275,
+    "log": "e16/before/modified-request.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-terminal.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/before",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.04038018605206162,
+    "log": "e16/before/modified-terminal.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/static-native-check/guests/scale/bin/fibonacci-scale.e16.elf",
+      "--vk",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.006293277023360133,
+    "log": "e16/after/preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/static-native-check/guests/scale/bin/fibonacci-scale.e16.elf",
+      "--input",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after/input.bin",
+      "--cycles",
+      "65536",
+      "--proof",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after/public.json"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 25.46482275298331,
+    "log": "e16/after/prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/examples/prepared_full_native",
+      "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.010142430022824556,
+    "log": "e16/after/account.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.05313463497441262,
+    "log": "e16/after/honest.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.04055103595601395,
+    "log": "e16/after/modified-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "modified-public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.018091275996994227,
+    "log": "e16/after/modified-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "modified-rom-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.00875596096739173,
+    "log": "e16/after/modified-rom-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "modified-ram0-key.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009865937987342477,
+    "log": "e16/after/modified-ram0-key.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "proof.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65537"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.005401420989073813,
+    "log": "e16/after/modified-request.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-terminal.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.047499620995949954,
+    "log": "e16/after/modified-terminal.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-disclosure.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.009104505006689578,
+    "log": "e16/after/modified-disclosure.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/static-native-check/target/release/magnetar-verify",
+      "--vk",
+      "vk.bin",
+      "--proof",
+      "modified-prefix.bin",
+      "--public",
+      "public.json",
+      "--cycles",
+      "65536"
+    ],
+    "cwd": "/home/agent/workspace/repo/benches/proof-size-e-static/rehearsal/e16/after",
+    "exit_code": 1,
+    "expected": 1,
+    "elapsed_s": 0.008008313016034663,
+    "log": "e16/after/modified-prefix.log"
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--lib",
+      "every_actual_native_static_consumer",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 0.7465543039725162,
+    "log": "e16/after/all-claims.log"
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    "cwd": "/home/agent/workspace/static-native-check",
+    "exit_code": 0,
+    "expected": 0,
+    "elapsed_s": 2.538441617973149,
+    "log": "selfcheck.log"
+  }
+]
