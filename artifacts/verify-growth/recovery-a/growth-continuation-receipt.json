@@ -1,0 +1,382 @@
+{
+  "arguments": {
+    "key": "verify-recovery-a-growth",
+    "label": "True-trace growth evidence recovery",
+    "continuity": "fresh",
+    "budget": {
+      "maxTokens": 200000,
+      "maxIterations": 50
+    },
+    "profile": {
+      "name": "verify-recovery-a-growth",
+      "description": "Recover retained native true-trace prove and measure verifier growth and rejections",
+      "harness": "codex",
+      "model": {
+        "provider": "openai",
+        "default": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh",
+        "metadata": {
+          "credentialSource": "subscription"
+        }
+      },
+      "prompt": {
+        "instructions": [
+          "You are the growth recovery worker: Recover retained native true-trace prove and measure verifier growth and rejections.",
+          "Do the work your spawn task names.",
+          "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+          "Read and apply the exact mounted research-director, be-ambitious and profile-authoring skills. Use mounted canonical codex gpt-6.1-sol/xhigh/subscription profile at every depth. Root alone monitors Runtime. Own your sandbox and branch; publish working steps via configured git -C repo push in refs/disco only. Record every code/evidence artifact as a Knowledge page under pages/magnetar-rust-sandbox/; source file pages contain one fenced block. Keep shared field/hash/transcript/PCS canonical; c3.rs changes go through root. Required security claims remain open and gate speed tuning; this work is correctness repair and diagnostics. Retain partial progress, exact receipts, source and native session identities before every check-in. When a source/session tool fails, preserve exact call and error, report_blocked and continue independent eligible repair. Operator controls deadline; end turns to wait while experiments remain active."
+        ]
+      },
+      "tools": {
+        "web_search": true,
+        "agent_runtime_coordination_knowledge_read": true,
+        "agent_runtime_coordination_knowledge_search": true,
+        "agent_runtime_coordination_knowledge_resolve": true,
+        "agent_runtime_coordination_knowledge_record": true,
+        "agent_runtime_coordination_submit_result": true,
+        "agent_runtime_coordination_report_blocked": true,
+        "agent_runtime_coordination_read_journal": true
+      },
+      "resources": {
+        "failOnError": true,
+        "skills": [
+          {
+            "kind": "inline",
+            "name": "research-director",
+            "path": "skills/research-director/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "be-ambitious",
+            "path": "skills/be-ambitious/SKILL.md"
+          },
+          {
+            "kind": "inline",
+            "name": "profile-authoring",
+            "path": "skills/profile-authoring/SKILL.md"
+          }
+        ],
+        "files": [
+          {
+            "path": "inputs/commission.md",
+            "resource": {
+              "kind": "inline",
+              "name": "commission.md",
+              "path": "inputs/commission.md"
+            }
+          },
+          {
+            "path": "inputs/claims.json",
+            "resource": {
+              "kind": "inline",
+              "name": "claims.json",
+              "path": "inputs/claims.json"
+            }
+          },
+          {
+            "path": "inputs/previous.md",
+            "resource": {
+              "kind": "inline",
+              "name": "previous.md",
+              "path": "inputs/previous.md"
+            }
+          },
+          {
+            "path": "inputs/repository.md",
+            "resource": {
+              "kind": "inline",
+              "name": "repository.md",
+              "path": "inputs/repository.md"
+            }
+          },
+          {
+            "path": "inputs/profile-examples/codex.json",
+            "resource": {
+              "kind": "inline",
+              "name": "profile-examples/codex.json",
+              "path": "inputs/profile-examples/codex.json"
+            }
+          },
+          {
+            "path": "inputs/sources/magnetar-2026-2423.txt",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/magnetar-2026-2423.txt",
+              "path": "inputs/sources/magnetar-2026-2423.txt"
+            }
+          },
+          {
+            "path": "inputs/sources/handoff.md",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/handoff.md",
+              "path": "inputs/sources/handoff.md"
+            }
+          },
+          {
+            "path": "inputs/sources/v6-battery.md",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/v6-battery.md",
+              "path": "inputs/sources/v6-battery.md"
+            }
+          },
+          {
+            "path": "inputs/sources/gaps.json.md",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/gaps.json.md",
+              "path": "inputs/sources/gaps.json.md"
+            }
+          },
+          {
+            "path": "inputs/sources/open-blockers.md",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/open-blockers.md",
+              "path": "inputs/sources/open-blockers.md"
+            }
+          },
+          {
+            "path": "inputs/sources/provenance.json",
+            "resource": {
+              "kind": "inline",
+              "name": "sources/provenance.json",
+              "path": "inputs/sources/provenance.json"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "example": true
+      },
+      "seats": [
+        {
+          "harness": "codex",
+          "provider": "openai",
+          "model": "gpt-6.1-sol",
+          "selector": {
+            "kind": "all-eligible"
+          }
+        }
+      ]
+    },
+    "task": "SUPPORTED SESSION RECOVERY RESULT: explicit continuity resume with successorOf magnetar-rust-sandbox-20261101a:s3:s0 was refused resume-with-key, then without key resume-no-prior; report_blocked replay retained. You are a fresh sibling evidence worker, not a resumed old node. Preserve/account exact old native prove via authorized tangle exec/fs for sandbox-990aee1cd701 before duplicating; preserve tool receipts and report_blocked failure. Recover the settled original growth worker s3:s0 native work through supported successor/session mechanism before any new prove. Original sandbox-990aee1cd701; ref refs/disco/magnetar-rust-sandbox-20261101a/sandbox-990aee1cd701 currently329b086; 07ebbc0 implementation, e12 emitted, e20 process was still running. Read Knowledge work/verify-growth/growth-a and run-a, source run-pair.py, paired/proofs-receipt.json and native session receipts. Preserve original source/session/prove receipts. This spawn is an explicit successor/session recovery attempt; record exact admission/native session identities and whether SAME native session actually resumed. If failed, exact call/error + report_blocked, independent eligible repair, never duplicate unaccounted live prove. If fresh sandbox, use supported tangle exec/fs against authorized exact old sandbox to preserve/account existing prove before reexecution; recover completed proof if available. Own pages/magnetar-rust-sandbox/work/verify-growth/recovery-a-growth.md and artifacts/verify-growth/recovery-a/growth/, literal 'growth=UNKNOWN pending paired true traces'. Actual true retired2^12 and2^20, <=8x verify growth, VK<=4096bytes, honest accept, wrong-output/input/key/proof/request reject, program denied/absent from verifier. Retain RouteA22a source/input/hardware caveats, rc2 historical11.51x and unresolved c309bb08b9af. Existing measurements at07ebbc0 stay bound to it; changes at root e51a5ba mean a distinct regime, no mislabeled speedup. Source/binary/ELF/seed/input/hardware/quota argv receipts and honest/rejection outputs. Shared primitives canonical; c3.rs repairs via root. Required security gates remain open; diagnostic measurement only. Root alone monitors Runtime. Every artifact Knowledge-recorded as one fenced file page and committed/pushed configured refs/disco only; end turns to wait while work active. Check recovered pair using python3 artifacts/verify-growth/growth-a/run-pair.py --phase verify after actual e20 exists; offline locked release/native scenarios/selfcheck gate integration. Start partial evidence check-in before60000tokens/40iterations; operator controls deadline. Preserve s3 manager LIVE/no-inbox/resume-while-live contradiction; this is supported parallel sibling recovery, never claim old manager resumed."
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"running\":true,\"receipt\":\"spawn_worker#1\",\"tool\":\"spawn_worker\",\"elapsedMs\":45348,\"instruction\":\"spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#1 when you are next woken. Continue other work, or end your turn to wait.\"}"
+      }
+    ],
+    "structuredContent": {
+      "running": true,
+      "receipt": "spawn_worker#1",
+      "tool": "spawn_worker",
+      "elapsedMs": 45348,
+      "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#1 when you are next woken. Continue other work, or end your turn to wait."
+    },
+    "isError": false
+  },
+  "priorSettlement": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"entries\":[{\"row\":2,\"seq\":2,\"at\":1793503593576,\"priority\":0,\"event\":{\"type\":\"lead-message\",\"message\":{\"messageId\":\"910bcdec-4368-4eff-a189-94ee0a9f1a2b\",\"kind\":\"steer\",\"text\":\"Old verify-growth manager s3 has settled now (all3 children terminal); its ineffective steers were never read. Recover its committed refs/artifacts rather than duplicate the old native proof. Binding4be2541 is already integrated/root-validated onrc2; keep guest/native/reference and growth workers independent. Root rc2 outside check03:19:58.733Z repeats Keccak4096 did not halt; allpaper metrics unmeasured. Your3workers report working; root needs actual sandbox/native check-ins for census, not just admissions. Continue Keccak/Merkle algorithmic routes and strict rvrun halt exit repair, with FIPS/QEMU source-matched honest outputs and all rejection probes. Proof-size s7 and communicator s8 retained resumes acquiring; security s9 acquiring following capacityfailures. Root main22dd98c; crypto unchanged07ebbc0.\",\"interrupt\":false}}},{\"row\":3,\"seq\":3,\"at\":1793503683527,\"priority\":0,\"event\":{\"type\":\"instruction\",\"instruction\":{\"receiptId\":\"b4b6077b-420d-411e-b8ff-0625fd036142\",\"kind\":\"steer\",\"toWorker\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"instruction\":\"Your missing exact parent successor/admission receipts are already recorded at page id magnetar-rust-sandbox-artifacts-verify-growth-recovery-a-runtime-admissions-json (dots in filenames slug to hyphens). The page has both exact failed resume calls, full arguments and results; use that page rather than a dot-containing id. Read your recovery-a-growth page: old sandbox access403 remains unresolved and old e20 state UNKNOWN; preserve it and continue independent wrong-input rejection/accounting repair without another prove. Root has independently validated recovered rvrun/QEMU/FIPS; checked ref20448cd available. Current rc2 still fails genuine Keccak4096. Record partial state then end turn for reentry if a Knowledge read remains stalled.\",\"instructionDigest\":\"sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0\",\"workerIdentity\":{\"profileDigest\":\"sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3\",\"taskDigest\":\"sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14\"},\"interrupt\":false}}},{\"row\":4,\"seq\":4,\"at\":1793503683858,\"priority\":0,\"event\":{\"type\":\"delivery-attempt\",\"attempt\":{\"receiptId\":\"b4b6077b-420d-411e-b8ff-0625fd036142\",\"kind\":\"steer\",\"toWorker\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"instructionDigest\":\"sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0\",\"interrupt\":false}}},{\"row\":5,\"seq\":5,\"at\":1793503684354,\"priority\":0,\"event\":{\"type\":\"steer\",\"down\":{\"receiptId\":\"b4b6077b-420d-411e-b8ff-0625fd036142\",\"toWorker\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"instruction\":\"Your missing exact parent successor/admission receipts are already recorded at page id magnetar-rust-sandbox-artifacts-verify-growth-recovery-a-runtime-admissions-json (dots in filenames slug to hyphens). The page has both exact failed resume calls, full arguments and results; use that page rather than a dot-containing id. Read your recovery-a-growth page: old sandbox access403 remains unresolved and old e20 state UNKNOWN; preserve it and continue independent wrong-input rejection/accounting repair without another prove. Root has independently validated recovered rvrun/QEMU/FIPS; checked ref20448cd available. Current rc2 still fails genuine Keccak4096. Record partial state then end turn for reentry if a Knowledge read remains stalled.\",\"instructionDigest\":\"sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0\",\"delivered\":true,\"outcome\":\"delivered\"}}},{\"row\":6,\"seq\":6,\"at\":1793503734145,\"priority\":0,\"event\":{\"type\":\"acknowledgement\",\"acknowledgement\":{\"seqs\":[],\"by\":\"failed\",\"messageId\":\"b4b6077b-420d-411e-b8ff-0625fd036142\",\"reason\":\"the manager finished before a turn read the message\"}}},{\"row\":7,\"seq\":7,\"at\":1793503801056,\"priority\":0,\"event\":{\"type\":\"acknowledgement\",\"acknowledgement\":{\"seqs\":[0,1],\"by\":\"turn-completed\",\"attempt\":2}}},{\"row\":8,\"seq\":8,\"at\":1793503802706,\"priority\":0,\"event\":{\"type\":\"settled\",\"worker\":{\"id\":\"magnetar-rust-sandbox-20261101a:s6:s2\",\"assignmentId\":\"key:verify-recovery-a-growth\",\"identity\":{\"profileDigest\":\"sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3\",\"taskDigest\":\"sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14\"},\"materialization\":{\"status\":\"known\",\"authoredProfileDigest\":\"sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3\",\"effectiveProfileDigest\":\"sha256:a1538d86fab9fd90691cfcfcda31e3a420dd263629b97f94e83092abd1ccfe34\",\"materializationPlanDigest\":\"sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a\",\"platformAttachmentsDigest\":\"sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4\",\"runtime\":\"tangle-sandbox\",\"backend\":\"tangle-sandbox\",\"model\":{\"status\":\"known\",\"id\":\"gpt-6.1-sol\"},\"execution\":{\"kind\":\"environment\",\"id\":\"sandbox-17077dc1a00c\"},\"materializer\":\"environment-provider-create\"},\"executionBindings\":[{\"status\":\"known\",\"attemptId\":\"magnetar-rust-sandbox-20261101a:s6:s2:attempt:8ce376b4-bdbb-41aa-a46d-b73b761d9100\",\"materializationReceiptDigest\":\"sha256:3cb5409fef15cbf2cf98ef7845341d8114e4730308256c724f66dcd6153de37a\",\"bindingDigest\":\"sha256:acfa0de949aff56a590e6571ea4f3633926bf0b0d01d1bb19cd0eb3189578fe2\",\"descriptor\":{\"kind\":\"agent-environment\",\"transport\":\"provider\",\"backend\":\"tangle-sandbox\",\"coordination\":true}}],\"settledAt\":1793503801696,\"budgetViolation\":{\"overspent\":[{\"channel\":\"tokens\",\"reserved\":60000,\"spent\":140664}]},\"budgetStop\":\"tokens 140,664 of 60,000\",\"budgetStopNext\":\"spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it\",\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"status\":\"done\",\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"outRef\":\"sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}}}],\"nextRow\":9,\"remaining\":0,\"truncated\":false,\"bounds\":{\"sinceRow\":2,\"limit\":30,\"maxBytes\":24000,\"usedBytes\":6080},\"priorRows\":0}"
+      }
+    ],
+    "structuredContent": {
+      "entries": [
+        {
+          "row": 2,
+          "seq": 2,
+          "at": 1793503593576,
+          "priority": 0,
+          "event": {
+            "type": "lead-message",
+            "message": {
+              "messageId": "910bcdec-4368-4eff-a189-94ee0a9f1a2b",
+              "kind": "steer",
+              "text": "Old verify-growth manager s3 has settled now (all3 children terminal); its ineffective steers were never read. Recover its committed refs/artifacts rather than duplicate the old native proof. Binding4be2541 is already integrated/root-validated onrc2; keep guest/native/reference and growth workers independent. Root rc2 outside check03:19:58.733Z repeats Keccak4096 did not halt; allpaper metrics unmeasured. Your3workers report working; root needs actual sandbox/native check-ins for census, not just admissions. Continue Keccak/Merkle algorithmic routes and strict rvrun halt exit repair, with FIPS/QEMU source-matched honest outputs and all rejection probes. Proof-size s7 and communicator s8 retained resumes acquiring; security s9 acquiring following capacityfailures. Root main22dd98c; crypto unchanged07ebbc0.",
+              "interrupt": false
+            }
+          }
+        },
+        {
+          "row": 3,
+          "seq": 3,
+          "at": 1793503683527,
+          "priority": 0,
+          "event": {
+            "type": "instruction",
+            "instruction": {
+              "receiptId": "b4b6077b-420d-411e-b8ff-0625fd036142",
+              "kind": "steer",
+              "toWorker": "magnetar-rust-sandbox-20261101a:s6:s2",
+              "instruction": "Your missing exact parent successor/admission receipts are already recorded at page id magnetar-rust-sandbox-artifacts-verify-growth-recovery-a-runtime-admissions-json (dots in filenames slug to hyphens). The page has both exact failed resume calls, full arguments and results; use that page rather than a dot-containing id. Read your recovery-a-growth page: old sandbox access403 remains unresolved and old e20 state UNKNOWN; preserve it and continue independent wrong-input rejection/accounting repair without another prove. Root has independently validated recovered rvrun/QEMU/FIPS; checked ref20448cd available. Current rc2 still fails genuine Keccak4096. Record partial state then end turn for reentry if a Knowledge read remains stalled.",
+              "instructionDigest": "sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0",
+              "workerIdentity": {
+                "profileDigest": "sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3",
+                "taskDigest": "sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14"
+              },
+              "interrupt": false
+            }
+          }
+        },
+        {
+          "row": 4,
+          "seq": 4,
+          "at": 1793503683858,
+          "priority": 0,
+          "event": {
+            "type": "delivery-attempt",
+            "attempt": {
+              "receiptId": "b4b6077b-420d-411e-b8ff-0625fd036142",
+              "kind": "steer",
+              "toWorker": "magnetar-rust-sandbox-20261101a:s6:s2",
+              "instructionDigest": "sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0",
+              "interrupt": false
+            }
+          }
+        },
+        {
+          "row": 5,
+          "seq": 5,
+          "at": 1793503684354,
+          "priority": 0,
+          "event": {
+            "type": "steer",
+            "down": {
+              "receiptId": "b4b6077b-420d-411e-b8ff-0625fd036142",
+              "toWorker": "magnetar-rust-sandbox-20261101a:s6:s2",
+              "instruction": "Your missing exact parent successor/admission receipts are already recorded at page id magnetar-rust-sandbox-artifacts-verify-growth-recovery-a-runtime-admissions-json (dots in filenames slug to hyphens). The page has both exact failed resume calls, full arguments and results; use that page rather than a dot-containing id. Read your recovery-a-growth page: old sandbox access403 remains unresolved and old e20 state UNKNOWN; preserve it and continue independent wrong-input rejection/accounting repair without another prove. Root has independently validated recovered rvrun/QEMU/FIPS; checked ref20448cd available. Current rc2 still fails genuine Keccak4096. Record partial state then end turn for reentry if a Knowledge read remains stalled.",
+              "instructionDigest": "sha256:68b8ae5eb2e41e5c3caa0baf3bfdd0da1132bca9add3eb5b2c03f04dfd737ef0",
+              "delivered": true,
+              "outcome": "delivered"
+            }
+          }
+        },
+        {
+          "row": 6,
+          "seq": 6,
+          "at": 1793503734145,
+          "priority": 0,
+          "event": {
+            "type": "acknowledgement",
+            "acknowledgement": {
+              "seqs": [],
+              "by": "failed",
+              "messageId": "b4b6077b-420d-411e-b8ff-0625fd036142",
+              "reason": "the manager finished before a turn read the message"
+            }
+          }
+        },
+        {
+          "row": 7,
+          "seq": 7,
+          "at": 1793503801056,
+          "priority": 0,
+          "event": {
+            "type": "acknowledgement",
+            "acknowledgement": {
+              "seqs": [
+                0,
+                1
+              ],
+              "by": "turn-completed",
+              "attempt": 2
+            }
+          }
+        },
+        {
+          "row": 8,
+          "seq": 8,
+          "at": 1793503802706,
+          "priority": 0,
+          "event": {
+            "type": "settled",
+            "worker": {
+              "id": "magnetar-rust-sandbox-20261101a:s6:s2",
+              "assignmentId": "key:verify-recovery-a-growth",
+              "identity": {
+                "profileDigest": "sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3",
+                "taskDigest": "sha256:dab14c700bbf470c62e37c826b0875b0a90f58527d0dbb5a183e2bce4fb67a14"
+              },
+              "materialization": {
+                "status": "known",
+                "authoredProfileDigest": "sha256:2eeb790b35b06583f1eb9fe48773b551c086bc9b9d79ea0e0591b0aec8c30fe3",
+                "effectiveProfileDigest": "sha256:a1538d86fab9fd90691cfcfcda31e3a420dd263629b97f94e83092abd1ccfe34",
+                "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+                "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+                "runtime": "tangle-sandbox",
+                "backend": "tangle-sandbox",
+                "model": {
+                  "status": "known",
+                  "id": "gpt-6.1-sol"
+                },
+                "execution": {
+                  "kind": "environment",
+                  "id": "sandbox-17077dc1a00c"
+                },
+                "materializer": "environment-provider-create"
+              },
+              "executionBindings": [
+                {
+                  "status": "known",
+                  "attemptId": "magnetar-rust-sandbox-20261101a:s6:s2:attempt:8ce376b4-bdbb-41aa-a46d-b73b761d9100",
+                  "materializationReceiptDigest": "sha256:3cb5409fef15cbf2cf98ef7845341d8114e4730308256c724f66dcd6153de37a",
+                  "bindingDigest": "sha256:acfa0de949aff56a590e6571ea4f3633926bf0b0d01d1bb19cd0eb3189578fe2",
+                  "descriptor": {
+                    "kind": "agent-environment",
+                    "transport": "provider",
+                    "backend": "tangle-sandbox",
+                    "coordination": true
+                  }
+                }
+              ],
+              "settledAt": 1793503801696,
+              "budgetViolation": {
+                "overspent": [
+                  {
+                    "channel": "tokens",
+                    "reserved": 60000,
+                    "spent": 140664
+                  }
+                ]
+              },
+              "budgetStop": "tokens 140,664 of 60,000",
+              "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+              "trace": {
+                "status": "unavailable",
+                "reason": "trace-source-unavailable"
+              },
+              "status": "done",
+              "spent": {
+                "iterations": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0
+                },
+                "usd": 0,
+                "ms": 0
+              },
+              "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+            }
+          }
+        }
+      ],
+      "nextRow": 9,
+      "remaining": 0,
+      "truncated": false,
+      "bounds": {
+        "sinceRow": 2,
+        "limit": 30,
+        "maxBytes": 24000,
+        "usedBytes": 6080
+      },
+      "priorRows": 0
+    },
+    "isError": false
+  }
+}

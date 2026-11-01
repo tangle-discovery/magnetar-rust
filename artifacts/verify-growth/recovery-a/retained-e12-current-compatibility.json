@@ -1,0 +1,28 @@
+{
+  "kind": "check",
+  "source_commit": "b42f3eddb24623e29d97c77a9f4da26b49a3bcd5",
+  "retained_proof_source": "07ebbc0 / sandbox-990aee1cd701 / ref329b086",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e12/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e12/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e12",
+  "exit": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 62.44 ms ACCEPT\n",
+  "wall_ns": 72014193,
+  "binary_sha256": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d",
+  "hashes": {
+    "vk.bin": "cbc6fd0dee8f8f08e83826f8f19ac12f7d1cc3c2f0312a5cda066c89e44685f8",
+    "proof.bin": "a1a77be3b65319f48f89a2d95ce8330def16742ceadaa2fc5e3fdf589a52d51f",
+    "public.json": "f7d86f3b2d526ee1e85f3c9f03cf7bfe46ae048dc0bea94972dd980a87f47864"
+  },
+  "scope": "Existing e12 proof native compatibility check on current recovery implementation; no new prove, no true-trace growth measurement, no program-denial assertion, no security certificate."
+}
