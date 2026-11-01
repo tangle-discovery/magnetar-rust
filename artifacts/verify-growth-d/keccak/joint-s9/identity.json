@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-01T12:59:02.749510+00:00",
+  "sandbox_id": "sandbox-80972be4243b",
+  "sandbox_identity_source": "configured restricted branch; provider confirmation pending",
+  "native_session": {
+    "id": "retained-session-fc75fedb8e2e5e722f443e9b14eeaf587b9f97039158bf9e37fcafd682f4be3e",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T12:56:21.982Z",
+    "lastAccessedAt": "2026-11-01T12:56:23.106Z",
+    "providerSessionId": "01a1972e-b31f-7043-b406-9c0cb3adc6d7",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/da2789f052abfb2e1477ec0561426270288f484b23ea0c89a77ac01ce6726ae6"
+  },
+  "runtime_checkpoint": {
+    "node": "magnetar-rust-sandbox-20261101d:s3:s9",
+    "checkpoint": "owner-checkpoint-5",
+    "at": "2026-11-01T12:56:40.719Z"
+  },
+  "requested_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "actual_provider_model_receipt": "UNKNOWN; native session id proves session only, not model or workload execution",
+  "retained_session": "magnetar-rust-sandbox-20261101d:s3:s6",
+  "retained_checked_commit": "214bce7e16f85ae1a292905e355005f6fe8d6f35",
+  "mounts": {
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/keccak-s6-settlement.json": "474e9e46fa4c1aad1f6cd146d4304c4ff609aaa27338a10bb8e4b4fe7bd908f8"
+  },
+  "skills": {
+    "../.codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "../.codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "../.codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "../.codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "host": "ea82c06d21e3",
+  "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.42",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "production_source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "production_elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+  "production_result": "Keccak retired=4759; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "knowledge_pending_current": [
+    "knowledge_read#1"
+  ],
+  "knowledge_pending_inherited": [
+    "knowledge_record#4",
+    "#6",
+    "#7",
+    "#8",
+    "#9",
+    "#11",
+    "#12",
+    "#13",
+    "#14",
+    "knowledge_read#5",
+    "#10"
+  ],
+  "next_test": "Reproduce explicit137 then joint nonlinear/rotated-linear search with real allocator cost; no lower-bound claim"
+}

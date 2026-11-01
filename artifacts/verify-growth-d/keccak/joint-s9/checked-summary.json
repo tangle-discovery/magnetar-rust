@@ -1,0 +1,175 @@
+{
+  "source_start": "214bce7e16f85ae1a292905e355005f6fe8d6f35",
+  "production_previous_source": "8914de6586a06378e81ec6a91c0cf7daefda96ab",
+  "candidate_source_sha256": "45688c22b366fc24c035b7aabbf6612d5cc04e20cf97224c5cf1f1f7971c9aca",
+  "candidate_elf_sha256": "4cbeaa7e8dd598c0ee2990682d8ff71461e808ee7c7e4ed4ad6994effb454d17",
+  "retired_before": 4759,
+  "retired_after": 4715,
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "rows": {
+    "requested": 8192,
+    "retired_active_before": 4759,
+    "halted_before": 3433,
+    "retired_active_after": 4715,
+    "halted_after": 3477
+  },
+  "proof_bytes": {
+    "before": 935480,
+    "after": 935480
+  },
+  "calibration137": {
+    "xor": 50,
+    "rotations": 29,
+    "ops": 137
+  },
+  "frozen_exact_replay": true,
+  "search_cells": 6001,
+  "search_resources": {
+    "wall_seconds": 318.1827427929966,
+    "cpu_user_seconds": 261.072744,
+    "cpu_system_seconds": 0.270079,
+    "peak_rss_kib": 28112
+  },
+  "controls": {
+    "QEMU": "PASS18seeds version10.2.4 directcurrentELF rv64i",
+    "FIPS": "PASS34",
+    "all_seed_source": "PASS compositional ANF actualassembly",
+    "degraded_sources": "REJECT2",
+    "wrong_inverse": "REJECT boundary0",
+    "honest_native": "PASS",
+    "modified_proof": "REJECT",
+    "wrong_input": "REJECT",
+    "wrong_output": "REJECT",
+    "wrong_key": "REJECT",
+    "wrong_request": "REJECT",
+    "strict4096_prove": "REJECT no proof/public emitted",
+    "root_qemu_fixture": "FAIL exactAssertionError keccak-f1600; frozenfixturestale; fallbackunmodifieddirectQEMUadapteroncurrentbytes"
+  },
+  "native_resources": {
+    "before": {
+      "preprocess": {
+        "wall_seconds": 0.3324440830037929,
+        "cpu_user_seconds": 0.197203,
+        "cpu_system_seconds": 0.014685,
+        "peak_rss_kib": 19200
+      },
+      "prove8192": {
+        "wall_seconds": 39.41601536900271,
+        "cpu_user_seconds": 55.525378,
+        "cpu_system_seconds": 2.735539,
+        "peak_rss_kib": 1288824
+      },
+      "honest": {
+        "wall_seconds": 0.09224557102425024,
+        "cpu_user_seconds": 0.073656,
+        "cpu_system_seconds": 0.013934,
+        "peak_rss_kib": 22920
+      },
+      "wrong-input": {
+        "wall_seconds": 0.037419221946038306,
+        "cpu_user_seconds": 0.015888,
+        "cpu_system_seconds": 0.005958,
+        "peak_rss_kib": 22920
+      },
+      "wrong-output": {
+        "wall_seconds": 0.033970965014304966,
+        "cpu_user_seconds": 0.017206,
+        "cpu_system_seconds": 0.005059999999999999,
+        "peak_rss_kib": 22920
+      },
+      "modified-proof": {
+        "wall_seconds": 0.10907365201273933,
+        "cpu_user_seconds": 0.060981999999999995,
+        "cpu_system_seconds": 0.009996999999999999,
+        "peak_rss_kib": 22920
+      },
+      "wrong-request": {
+        "wall_seconds": 0.016082211979664862,
+        "cpu_user_seconds": 0.006222999999999999,
+        "cpu_system_seconds": 0.003111,
+        "peak_rss_kib": 24712
+      },
+      "other-preprocess": {
+        "wall_seconds": 0.038921202009078115,
+        "cpu_user_seconds": 0.012112,
+        "cpu_system_seconds": 0.004542,
+        "peak_rss_kib": 24712
+      },
+      "wrong-key": {
+        "wall_seconds": 0.002988004998769611,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.00227,
+        "peak_rss_kib": 24712
+      },
+      "strict4096": {
+        "wall_seconds": 0.22823507897555828,
+        "cpu_user_seconds": 0.188639,
+        "cpu_system_seconds": 0.021647,
+        "peak_rss_kib": 24712
+      }
+    },
+    "after": {
+      "preprocess": {
+        "wall_seconds": 0.2404029549797997,
+        "cpu_user_seconds": 0.206028,
+        "cpu_system_seconds": 0.009316999999999999,
+        "peak_rss_kib": 19200
+      },
+      "prove8192": {
+        "wall_seconds": 41.21806853800081,
+        "cpu_user_seconds": 55.374983,
+        "cpu_system_seconds": 2.838859,
+        "peak_rss_kib": 1288476
+      },
+      "honest": {
+        "wall_seconds": 0.12529872899176553,
+        "cpu_user_seconds": 0.079234,
+        "cpu_system_seconds": 0.009026,
+        "peak_rss_kib": 22916
+      },
+      "wrong-input": {
+        "wall_seconds": 0.032086061022710055,
+        "cpu_user_seconds": 0.013838,
+        "cpu_system_seconds": 0.0059299999999999995,
+        "peak_rss_kib": 22916
+      },
+      "wrong-output": {
+        "wall_seconds": 0.02602776204003021,
+        "cpu_user_seconds": 0.01679,
+        "cpu_system_seconds": 0.0039499999999999995,
+        "peak_rss_kib": 22916
+      },
+      "modified-proof": {
+        "wall_seconds": 0.08250887395115569,
+        "cpu_user_seconds": 0.061335999999999995,
+        "cpu_system_seconds": 0.009892,
+        "peak_rss_kib": 22916
+      },
+      "wrong-request": {
+        "wall_seconds": 0.008443247992545366,
+        "cpu_user_seconds": 0.003835,
+        "cpu_system_seconds": 0.003835,
+        "peak_rss_kib": 24708
+      },
+      "other-preprocess": {
+        "wall_seconds": 0.0470337420119904,
+        "cpu_user_seconds": 0.007776,
+        "cpu_system_seconds": 0.007776,
+        "peak_rss_kib": 24708
+      },
+      "wrong-key": {
+        "wall_seconds": 0.003266022016759962,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.002003,
+        "peak_rss_kib": 24708
+      },
+      "strict4096": {
+        "wall_seconds": 0.2924174860236235,
+        "cpu_user_seconds": 0.193908,
+        "cpu_system_seconds": 0.018084,
+        "peak_rss_kib": 24708
+      }
+    }
+  }
+}
