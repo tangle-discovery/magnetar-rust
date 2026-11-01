@@ -23,11 +23,24 @@ const fn padding_schedule() -> [u32;64] {
     w
 }
 const PAD: [u32;64] = padding_schedule();
+// A duplicated32-bit input permits right-rotation results to be read from
+// the low32 bits of a single64-bit logical shift. The upper result bits are
+// deliberately unspecified: every consumer casts back to a FIPS u32 word.
+#[inline(always)]
+fn wide(x:u32)->u64 {(x as u64)|((x as u64)<<32)}
+#[inline(always)]
+fn big0(x:u32)->u32 {let d=wide(x);((d>>2)^(d>>13)^(d>>22)) as u32}
+#[inline(always)]
+fn big1(x:u32)->u32 {let d=wide(x);((d>>6)^(d>>11)^(d>>25)) as u32}
+#[inline(always)]
+fn small0(x:u32)->u32 {let d=wide(x);((d>>7)^(d>>18)^((x>>3) as u64)) as u32}
+#[inline(always)]
+fn small1(x:u32)->u32 {let d=wide(x);((d>>17)^(d>>19)^((x>>10) as u64)) as u32}
 macro_rules! round {
     ($a:ident,$b:ident,$c:ident,$d:ident,$e:ident,$f:ident,$g:ident,$h:ident,$kw:expr) => {{
-        let t1=$h.wrapping_add($e.rotate_right(6)^$e.rotate_right(11)^$e.rotate_right(25))
+        let t1=$h.wrapping_add(big1($e))
             .wrapping_add($g^($e&($f^$g))).wrapping_add($kw);
-        let t2=($a.rotate_right(2)^$a.rotate_right(13)^$a.rotate_right(22))
+        let t2=(big0($a))
             .wrapping_add(($a&$b)^($c&($a^$b)));
         $d=$d.wrapping_add(t1);
         $h=t1.wrapping_add(t2);
@@ -37,9 +50,9 @@ macro_rules! extend {
     ($w:ident,$i:literal) => {{
         let x=$w[($i+1)&15]; let y=$w[($i+14)&15];
         $w[$i&15]=$w[$i&15]
-            .wrapping_add(x.rotate_right(7)^x.rotate_right(18)^(x>>3))
+            .wrapping_add(small0(x))
             .wrapping_add($w[($i+9)&15])
-            .wrapping_add(y.rotate_right(17)^y.rotate_right(19)^(y>>10));
+            .wrapping_add(small1(y));
     }};
 }
 
