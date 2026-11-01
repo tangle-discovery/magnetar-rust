@@ -1,0 +1,201 @@
+{
+  "key": "verify-growth-b-keccak-budget-recovery",
+  "label": "Faithful Keccak RV64I algorithm and 4096 instruction feasibility",
+  "profile": {
+    "name": "verify-growth-b-keccak",
+    "description": "Faithful Keccak RV64I algorithm and 4096 instruction feasibility",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the Keccak guest researcher: own faithful standard Keccak-f1600 computation within the fixed 4096 retired RV64I instruction ceiling.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Apply canonical mounted research-director, be-ambitious and profile-authoring and commission/previous/claims/review/plan before work. Carry their exact bytes and mounted Codex subscription gpt-6.1-sol/xhigh example to every descendant. Root alone monitors; report partials early and end turns to wait. One owner per artifact. Shared c3.rs and build.py changes go through root. Preserve S149/rho1/8 and manifest established security0. No speed tuning while required regime/parameter gaps remain."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "review/plan.md",
+            "path": "review/plan.md"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/research-directors.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/research-directors.md",
+            "path": "skills/profile-authoring/references/research-directors.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/execution-and-credentials.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/execution-and-credentials.md",
+            "path": "skills/profile-authoring/references/execution-and-credentials.md"
+          }
+        },
+        {
+          "path": "skills/profile-authoring/references/acceptance-examples.md",
+          "resource": {
+            "kind": "inline",
+            "name": "skills/profile-authoring/references/acceptance-examples.md",
+            "path": "skills/profile-authoring/references/acceptance-examples.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": {
+    "instruction": "Start f1b9fcf3122136e84f94ad21f80607b042316412, no regressions. Own separate Keccak source/generator files and pages/magnetar-rust-sandbox/work/verify-growth/b-keccak.md plus artifacts/verify-growth/b-keccak/. Shared guests/build.py edits via lead/root only. Read inherited artifacts/verify-growth/recovery-a/keccak-immediate-controls, immediate mapped complement generator, independent receipts and native counter before extending. Current candidate is 5135 retired instructions and fails4096; preserve strict binding reject. Resume algorithmic approaches and explicit budget tools, not broad restart. Goal faithful raw Keccak-f[1600], all24rounds, full25lane200byte output, mandated fresh32byte seed lanes [a,b,c,d,0...], plain RV64I <=4096. Source assembly/generator permitted; no extra ISA/precompile/host answer/cyclefloor/check changes. Work first on high-leverage representation/rotation/theta-chi fusion or algebraic scheduling. Quantify source count floor by stage; no universal impossibility claim from one implementation. Verify FIPS202 known answers, native interpreter plus independently instrumented RV64I QEMU counts/outputs, boundary/fresh/all seed axes. Every count claim includes exact ELF SHA256, seed hex, retired count and independently computed full outputs. Execute N/N-1 and4096 binding controls. Literal example 'current f1b9fcf 2^20 verify growth = UNKNOWN; Keccak 5135 > 4096 remains open'. Required regime/parameter gaps gate speed tuning; guest feasibility/diagnostics are authorized. Native checks cargo build --release --offline --locked; scripts/selfcheck.sh; inherited verify-keccak-immediate.py adapted only in your distinct artifact path; FIPS/native/QEMU reference controls. Commit/push each workingstep using configured git -C repo push disco ref only; publish full source/code/artifacts via knowledge_record fencedfile pages, preserve partials early. Knowledge read120s lock currently; use existing git source while delayed publication drains. If tools lock/fail record exacterror and immediately use next viable route, never foreignboxexec or seat changes. If rigorous faithful impossibility established, follow exact CHECK-DISPUTE.md headings with executable certificate; never lower check. First checkin now with Runtime/native sandbox/provider/model/action receipts, then first algorithm count/result. 40min is checktimeout, operator owns deadline. Submit assessed evidence/ref/page after concrete milestone, keep partials recoverable throughout. Recovery: prior queued execution s3:s1 never started, settled down budget-exhausted because requested500000 exceeded free371739. This retry reserves100000 so three independent lanes fit concurrently. Do direct native feasibility work immediately, with early partials and concise context. Root independently rechecked currentELF51b523bf count5135 across8seeds using inherited independentPython; exact sameguestcounts and outputs recorded at disco sandbox-7f32f2389808 commit35d5a71. Recover next algorithm route; do not duplicate knownbaseline. Root-owned cheap counttool is separate diagnostics. Original inherited native count/FIPS/QEMU artifacts remain required evidence. Fixed gate6539be1 at05:10:25Z rejects Keccak4096. Root owns deadline. Workuntil assessed concretepartial; preserve newgenerator, ELF and exact nativecounts early."
+  },
+  "budget": {
+    "maxTokens": 100000,
+    "maxIterations": 32
+  }
+}
