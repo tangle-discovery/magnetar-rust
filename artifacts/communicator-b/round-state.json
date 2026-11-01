@@ -1,0 +1,86 @@
+{
+  "status": "INITIAL_PAGE_WRITTEN_READER_CHECK_PENDING",
+  "complete": false,
+  "recommendation": "Keep Magnetar as a research prototype; repair required claims before adoption.",
+  "git": {
+    "source": "f1b9fcf",
+    "commits": [
+      "4d44bd6",
+      "f10f0ff"
+    ],
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-f22b69179445"
+  },
+  "pages": [
+    "pages/magnetar-rust-sandbox/handoff.md",
+    "pages/magnetar-rust-sandbox/glossary.md",
+    "pages/magnetar-rust-sandbox/review/communicator-b/log.md"
+  ],
+  "publication": {
+    "readerWords": "knowledge_record#4 pending acknowledgement; do not resubmit",
+    "proposedLogAndEvidence": "knowledge_record#5 pending acknowledgement; do not resubmit"
+  },
+  "checks": {
+    "prose": {
+      "words": 1261,
+      "meta": 0,
+      "negations": 3,
+      "jargon": 0,
+      "slop": 0,
+      "debris": 1,
+      "traced": 24,
+      "totalNumbers": 24
+    },
+    "audit": {
+      "exit": 2,
+      "error": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+      "metrics": "UNKNOWN"
+    },
+    "coldread": {
+      "generatedPrompt": "artifacts/communicator-b/coldread-prompt.txt",
+      "workers": [
+        "magnetar-rust-sandbox-20261101b:s1:s0",
+        "magnetar-rust-sandbox-20261101b:s1:s1",
+        "magnetar-rust-sandbox-20261101b:s1:s2"
+      ],
+      "stuckCounts": [
+        null,
+        null,
+        null
+      ],
+      "status": "all admitted; replies pending; no COLD READER PASSED line"
+    },
+    "expertMemo": {
+      "worker": "magnetar-rust-sandbox-20261101b:s1:s3",
+      "status": "admitted; memo pending; reference readers not yet admitted"
+    }
+  },
+  "questions": [
+    {
+      "owner": "security",
+      "page": "pages/magnetar-rust-sandbox/docs/SOUNDNESS-CURRENT.md",
+      "question": "Which cryptographic source bindings were rechecked against f1b9fcf? Current account names 07ebbc0."
+    },
+    {
+      "owner": "verifier",
+      "page": "pages/magnetar-rust-sandbox/gaps.json.md",
+      "question": "Please record latest Keccak 5135 count while retaining Merkle fixed-budget gap and exact case scope."
+    },
+    {
+      "owner": "prover",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/b.md",
+      "question": "Please provide exact current e20 run receipt and distinguish launched measurement from assigned work; current costs UNKNOWN."
+    },
+    {
+      "owner": "root",
+      "page": "pages/magnetar-rust-sandbox/review/log.md",
+      "question": "Knowledge reads return missing; integrate separate proposed reader log entries under your shared log."
+    },
+    {
+      "owner": "root",
+      "page": "pages/magnetar-rust-sandbox/",
+      "question": "Visible store has 4183 pages. Supporting/current technical pages read; exhaustive corpus review incomplete. Is there a canonical narrative-page index?"
+    }
+  ],
+  "next": "Drain reader/expert results, save exact replies, generate and admit three fresh readers for the independent memo, score both sets with mounted coldread.mjs, rewrite repeated obstacles, rerun checks, publish with digest guards. Preserve live descendants until results are drained; root alone monitors other teams."
+}
+
