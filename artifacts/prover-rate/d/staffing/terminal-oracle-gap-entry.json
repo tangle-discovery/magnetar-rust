@@ -1,0 +1,14 @@
+{
+  "id": "terminal-oracle-binding",
+  "claims": [
+    "security-bits",
+    "mosaic-pcs",
+    "ligerito-evaluation"
+  ],
+  "status": "OPEN",
+  "evidence": "Run root reports missing independent authenticated binding of late terminal proof.w. Lead confirmed current source line675 ends proof.w.mul(g_final)==claim. Root owns authenticated terminal and codec/parameter repair; prior native passes do not close this gap.",
+  "source_file": "crates/mpcs/src/evalarg.rs",
+  "source_sha256": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+  "proposal_scope": "recorded gap entry; run root owns integration into global gaps.json",
+  "established_full_system_bits": 0
+}

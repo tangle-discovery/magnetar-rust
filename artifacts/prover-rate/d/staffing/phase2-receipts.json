@@ -1,0 +1,99 @@
+{
+  "status": "partial; three workers executing, no qualified performance or full-system soundness result",
+  "parent_messages": [
+    "c46c058f-b9ea-461e-8d0c-423ea8b30054",
+    "0c440bbe-ac91-4583-b28b-b7bdbbf11f4b"
+  ],
+  "children": [
+    {
+      "route": "profile",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-785827e1fc42",
+      "sandbox_label": "sandbox-785827e1fc42",
+      "sandbox_identity_scope": "branch-derived label; independent platform API receipt UNKNOWN",
+      "native_hostname": "f2169e384587",
+      "identity_page": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/profile/identity.json.md",
+      "identity_page_digest": "sha256:e9aadf0c74354c1b781efac7dbdb1dec7f6a2f2ea330723d6d44c842498b5075",
+      "materialization_files": 25,
+      "matching_files": 25,
+      "declared_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+      "effective_model_turn_count": "UNKNOWN",
+      "execution": "native commands in child plus root reported worker execution"
+    },
+    {
+      "route": "virtual",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-6b6505751e5d",
+      "sandbox_label": "sandbox-6b6505751e5d",
+      "sandbox_identity_scope": "branch-derived label; independent platform API receipt UNKNOWN",
+      "native_hostname": "bebf36d7ef1e",
+      "identity_page": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/identity.json.md",
+      "identity_page_digest": "sha256:9d12b379d48b58b4017bf51fd5b74e35eb1b57cc12cef6306d88ff4e16ec14f6",
+      "materialization_files": 25,
+      "matching_files": 25,
+      "declared_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+      "effective_model_turn_count": "UNKNOWN",
+      "execution": "native commands in child plus root reported worker execution"
+    },
+    {
+      "route": "pcs",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-09668c5f2177",
+      "sandbox_label": "sandbox-09668c5f2177",
+      "sandbox_identity_scope": "branch-derived label; independent platform API receipt UNKNOWN",
+      "native_hostname": "b282603797a4",
+      "identity_page": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/identity.json.md",
+      "identity_page_digest": "sha256:d8234b27ac43a29a1ef40a821a491b4a06943500f316acbcf805014b3498d905",
+      "materialization_files": 25,
+      "matching_files": 25,
+      "declared_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+      "effective_model_turn_count": "UNKNOWN",
+      "execution": "native commands in child plus root reported worker execution"
+    }
+  ],
+  "root_reservation": [
+    "crates/mpcs/src/evalarg.rs",
+    "required terminal codec/parameter seam",
+    "crates/mprove/src/c3.rs integration"
+  ],
+  "shared_statement": "mpcs::evalarg::total::Statement { label:u32, params:LigeritoParams, root:[u8;32], point:Vec<F256>, value:F256 }; ordered labels0=WITNESS,1=ROM,2=RAM0",
+  "steers": [
+    {
+      "route": "profile",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+      "delivered": true,
+      "recipient_acknowledgement": "pending worker page update/settlement",
+      "subject": "terminal binding/root ownership and role-specific continuation"
+    },
+    {
+      "route": "virtual",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+      "delivered": true,
+      "recipient_acknowledgement": "pending worker page update/settlement",
+      "subject": "terminal binding/root ownership and role-specific continuation"
+    },
+    {
+      "route": "pcs",
+      "workerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+      "delivered": true,
+      "recipient_acknowledgement": "pending worker page update/settlement",
+      "subject": "terminal binding/root ownership and role-specific continuation"
+    }
+  ],
+  "profile": {
+    "status": "running; UNKNOWN until final receipt plus honest verify",
+    "source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+    "production_base": "3d17c0b",
+    "plan_base": "fcb98c5",
+    "crates_tree": "5d8a9daad3a4860177f9655170b4601b4c5e56e9",
+    "prover_sha256": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "native_pid": 11205,
+    "native_exec_session": 55328,
+    "start_utc": "2026-11-01T10:04:32Z",
+    "trace_rows": 1048576,
+    "retired": 732652,
+    "halted": 315924,
+    "contention": "selfcheck overlapped initial profile stages; retain caveat",
+    "scope": "unsafe baseline diagnostic; execution/end-to-end vs proving-only and paper guest vs contracted seed expansion kept distinct"
+  }
+}
