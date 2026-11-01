@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-01T11:41:54.636317+00:00",
+  "driver_attempt": 2,
+  "session": {
+    "id": "retained-session-8c48ca8c806d138e4e3d55066146f8dc8c4b6b63a43ba7bd86e4638a1ad2d609",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T11:10:48.718Z",
+    "lastAccessedAt": "2026-11-01T11:40:02.074Z",
+    "providerSessionId": "01a196ce-0ec7-75b3-814d-4c4d0028180c",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/f38bd6b492ba681b991e1215c5423def1eed8cd81dd7739bc6bc8d420eb893f7"
+  },
+  "hostname": "fcf4dd2fc3b4",
+  "source_checkpoint": "954732445ac0c32376ec75790c2b5bc522607d13",
+  "same_as_previous_driver_turn_native_and_provider_session": true,
+  "same_as_historical_8b06cd3_session": false,
+  "frozen_native_hashes_match_checked_manifest": {
+    "before/magnetar-preprocess": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc",
+    "before/magnetar-prove": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca",
+    "before/magnetar-verify": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+    "after/magnetar-preprocess": "1019ea690cb3b4d9f6452ea2eaa908345ccdd1118c2383b70d05956b0dd67570",
+    "after/magnetar-prove": "3def87d93ece5642634fc0e90bf81d737ed774e272c6eb0840dbe92eca95a8ea",
+    "after/magnetar-verify": "98c3ffa3b78558c0f553a2a969fa36693481a6f4fbd93c093d2306eee2e75798"
+  },
+  "required_skills_and_inputs": "Already read and applied on retained session; no cold restart/reinstallation/rebuild",
+  "workers_running": 0,
+  "knowledge_read_receipt": "knowledge_read#1",
+  "knowledge_read_status": "FAILED stable mutation epoch; exact error in knowledge-blocker.json",
+  "full_system_bits": 0
+}

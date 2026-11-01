@@ -63,11 +63,16 @@
     "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/proof.bin.gz.b64.md",
     "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/vk.bin.gz.b64.md",
     "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/native-after/verifier/vk.bin.gz.b64.md",
-    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/native-after/prove.stderr.gz.b64.md"
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/native-after/prove.stderr.gz.b64.md",
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/continuation-receipt.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/knowledge-blocker.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/external-check.json.md"
   ],
-  "page_count": 64,
-  "proposal_bytes": 1526129,
+  "page_count": 67,
+  "proposal_bytes": 1531029,
   "code_files": 17,
-  "pending_owned_page_read_receipt": "knowledge_read#1",
-  "state_digest_must_come_from_pending_read": true
+  "pending_owned_page_read_receipt": "knowledge_read#2",
+  "state_digest_must_come_from_pending_read": true,
+  "failed_owned_page_read_receipt": "knowledge_read#1",
+  "reported_via_report_blocked": true
 }

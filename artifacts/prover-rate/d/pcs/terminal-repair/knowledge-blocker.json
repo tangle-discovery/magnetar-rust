@@ -1,0 +1,18 @@
+{
+  "tool": "knowledge_read",
+  "arguments": {
+    "pageId": "magnetar-rust-sandbox-work-prover-rate-d-pcs"
+  },
+  "receipt": "knowledge_read#1",
+  "status": "failed",
+  "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 730 s); 11 writer(s) still queued",
+  "elapsed_ms": 118536,
+  "action": "Reported failed tool through report_blocked once; no pending read duplicated. Prepared consolidated publication remains saved in restricted git ref.",
+  "coordinator_retry": {
+    "tool": "report_blocked",
+    "result": "blocked=false; probe returned pending read receipt",
+    "pending_receipt": "knowledge_read#2",
+    "elapsed_ms": 46153,
+    "action": "Await result; no duplicate pending read or publication submitted."
+  }
+}

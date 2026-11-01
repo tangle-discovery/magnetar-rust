@@ -1,0 +1,8 @@
+{
+  "source": "Runtime read_journal row1 lead-message b3c8f928-da0f-4409-814c-a8f599d79648",
+  "release": "magnetar-rust-sandbox-20261101d/rc4",
+  "commit": "3834738947a32bc34fa090731e4a78c4624b8d14",
+  "check_time": "2026-11-01T11:31:10.121Z",
+  "line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+  "scope": "Root release failure retained. This PCS packet is not that release and does not repair the separately owned Keccak guest. Required gaps remain open."
+}

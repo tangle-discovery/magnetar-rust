@@ -25,6 +25,10 @@ This worker owns joint modules/adapters. Root owns evalarg export, terminal serd
 API Sandbox sandbox-13b4e49251ff, host fcf4dd2fc3b4, 8-CPU quota/16 GiB; native/provider IDs differ from history. Saved-source continuity is verified; same-session continuity is false. Codex gpt-6.1-sol/xhigh flags observed; openai/subscription declared; admission/seat/turn counts UNKNOWN; API profile reports bare Sandbox. All 25 canonical mount hashes match; required inputs/skills were read/applied. [Exact session/materialization receipt](../../artifacts/prover-rate/d/pcs/terminal-repair/identity.json.md).
 
 No active binary rebuild, tuning or promotion. Historical rc3opt3/1.92x/1000x remain unvalidated; c309bb08b9af stays open. Target: 7.2M cycles/s with all soundness premises. [Failed paths/resolutions](../../artifacts/prover-rate/d/pcs/terminal-repair/failed-paths.json.md).
+
+Driver attempt 2 retains the same native/provider session as the preceding turn; frozen binary digests match. Final Knowledge publication is blocked by the failed mutation-epoch read, reported once through report_blocked; its consolidated packet is durable in git. Root rc4 still fails Keccak at 4096 cycles. [Continuation](../../artifacts/prover-rate/d/pcs/terminal-repair/continuation-receipt.json.md), [store blocker](../../artifacts/prover-rate/d/pcs/terminal-repair/knowledge-blocker.json.md), [outside check](../../artifacts/prover-rate/d/pcs/terminal-repair/external-check.json.md).
+
+The coordinator retry is pending as knowledge_read#2; the worker has not duplicated that read or submitted a second publication batch.
 ---END FILE---
 ---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/assess-native.py.md---
 ```python
@@ -21267,5 +21271,84 @@ QL167xkkLGyMH1ub6bu1GXjvtMpRAbDe0NSIfj6W4HYYQSRm/JgXwH+GA/xG7ACSkcBKef7P1+bPlfdu
 uD1ThxTHN21eph5vuR69Qcl6DLKNl8k36YG2bSCE1dMeT0xOPKoVpvrx9GS+GyP6/MGsvJXqTjEirxEMJD7i10SRlFYVwOoQ0TjO
 TlUCdx83hvI1I9DmfLlkrC+sgSFPPAXRBH00qTQvurZ3M93O+1swb+aqlpgWUnG3uH7oqwLlnvkYNNUqWsQiEipB23nXAka9J1M3
 qzTrmr08Zyn97b5QZtxzWIFsc+efi1H9O+RNwmF5SwcA
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/continuation-receipt.json.md---
+---
+kind: evidence
+---
+
+```json
+{
+  "utc": "2026-11-01T11:41:54.636317+00:00",
+  "driver_attempt": 2,
+  "session": {
+    "id": "retained-session-8c48ca8c806d138e4e3d55066146f8dc8c4b6b63a43ba7bd86e4638a1ad2d609",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T11:10:48.718Z",
+    "lastAccessedAt": "2026-11-01T11:40:02.074Z",
+    "providerSessionId": "01a196ce-0ec7-75b3-814d-4c4d0028180c",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/f38bd6b492ba681b991e1215c5423def1eed8cd81dd7739bc6bc8d420eb893f7"
+  },
+  "hostname": "fcf4dd2fc3b4",
+  "source_checkpoint": "954732445ac0c32376ec75790c2b5bc522607d13",
+  "same_as_previous_driver_turn_native_and_provider_session": true,
+  "same_as_historical_8b06cd3_session": false,
+  "frozen_native_hashes_match_checked_manifest": {
+    "before/magnetar-preprocess": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc",
+    "before/magnetar-prove": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca",
+    "before/magnetar-verify": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+    "after/magnetar-preprocess": "1019ea690cb3b4d9f6452ea2eaa908345ccdd1118c2383b70d05956b0dd67570",
+    "after/magnetar-prove": "3def87d93ece5642634fc0e90bf81d737ed774e272c6eb0840dbe92eca95a8ea",
+    "after/magnetar-verify": "98c3ffa3b78558c0f553a2a969fa36693481a6f4fbd93c093d2306eee2e75798"
+  },
+  "required_skills_and_inputs": "Already read and applied on retained session; no cold restart/reinstallation/rebuild",
+  "workers_running": 0,
+  "knowledge_read_receipt": "knowledge_read#1",
+  "knowledge_read_status": "FAILED stable mutation epoch; exact error in knowledge-blocker.json",
+  "full_system_bits": 0
+}
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/knowledge-blocker.json.md---
+---
+kind: evidence
+---
+
+```json
+{
+  "tool": "knowledge_read",
+  "arguments": {
+    "pageId": "magnetar-rust-sandbox-work-prover-rate-d-pcs"
+  },
+  "receipt": "knowledge_read#1",
+  "status": "failed",
+  "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 730 s); 11 writer(s) still queued",
+  "elapsed_ms": 118536,
+  "action": "Reported failed tool through report_blocked once; no pending read duplicated. Prepared consolidated publication remains saved in restricted git ref.",
+  "coordinator_retry": {
+    "tool": "report_blocked",
+    "result": "blocked=false; probe returned pending read receipt",
+    "pending_receipt": "knowledge_read#2",
+    "elapsed_ms": 46153,
+    "action": "Await result; no duplicate pending read or publication submitted."
+  }
+}
+```
+---END FILE---
+---FILE: pages/magnetar-rust-sandbox/artifacts/prover-rate/d/pcs/terminal-repair/external-check.json.md---
+---
+kind: evidence
+---
+
+```json
+{
+  "source": "Runtime read_journal row1 lead-message b3c8f928-da0f-4409-814c-a8f599d79648",
+  "release": "magnetar-rust-sandbox-20261101d/rc4",
+  "commit": "3834738947a32bc34fa090731e4a78c4624b8d14",
+  "check_time": "2026-11-01T11:31:10.121Z",
+  "line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+  "scope": "Root release failure retained. This PCS packet is not that release and does not repair the separately owned Keccak guest. Required gaps remain open."
+}
 ```
 ---END FILE---
