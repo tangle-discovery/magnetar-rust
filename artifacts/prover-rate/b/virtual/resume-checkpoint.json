@@ -1,0 +1,51 @@
+{
+  "status": "CHECKED_PARTIAL_BUDGET_REDISTRIBUTION",
+  "same_sandbox": "sandbox-92d5fe0215eb",
+  "runtime_role": "s0:s1",
+  "native_session": "retained-session-5b3cacfaa9105cb540b0506a0ac2ccf4e1b395003156fc8dd98655f3d6ba3ea8",
+  "provider_session": "01a1957f-c0c8-7fb1-b1f6-589952e549de",
+  "requested_resume_tokens": 150000,
+  "checked_source_commit": "36496cdd92070d0801838669bcd9f436bc701499",
+  "source_ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-92d5fe0215eb",
+  "active_native_build_test_proof_processes": [],
+  "native_checks_complete": true,
+  "tests": {
+    "mprove": 112,
+    "jointPCS": 132,
+    "jointPCS_preexisting_ignored": 1,
+    "mspartan": 39,
+    "focused_consumers": 7,
+    "selfcheck_pass": 14,
+    "selfcheck_fail": 0,
+    "selfcheck_skip": 0,
+    "native_rejections": 17,
+    "VS_honest": 44,
+    "VS_modified_values_rejected": 44
+  },
+  "security_bits": 0,
+  "full_interactive_NI_bound": "UNKNOWN",
+  "production_c3_unchanged": true,
+  "patch_sha256": "800746055a2c0612dc2d38a769e05e11a5624a63e8a7e6190d79dd3e1fee146f",
+  "native_proof_bytes": 3727688,
+  "native_queue_steps": 1059,
+  "publication": {
+    "work_update_receipt": "knowledge_record#4",
+    "source_batch_receipts": {
+      "0": "knowledge_record#5",
+      "1": "knowledge_record#6",
+      "2": "knowledge_record#7",
+      "3": "knowledge_record#8"
+    },
+    "receipt_status": "RUNNING; await outcomes, do not replay acknowledged requests",
+    "next_batch": 4,
+    "last_batch": 13,
+    "staged_proposals": "/home/agent/workspace/knowledge-virtual/proposal-NNN.txt",
+    "staged_summary": "/home/agent/workspace/knowledge-virtual/summary.json",
+    "pages_in_staged_packet": 174,
+    "lossless_native_capsule_bytes": 4351836,
+    "local_materialization": "MATERIALIZED_NATIVE_AND_SOURCE_BYTES_PASS",
+    "lost_bulk_request": "functions.wait({cell_id:74,max_tokens:2000,yield_time_ms:1000}) -> exec cell 74 not found; artifact page read was missing; use smaller batches"
+  },
+  "next_action": "Consume pending Knowledge outcomes; continue smaller proposals4..13; update work page using returned digest; reconcile canonical PCS interfaces with root before applying integration patch. Do not rerun native experiments to recover transport state. Root alone integrates c3.rs.",
+  "release_feedback": "Keccak4096 and other reported required release gaps remain open; no SOLVED/security/performance promotion asserted."
+}
