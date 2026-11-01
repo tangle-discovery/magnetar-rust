@@ -55,21 +55,24 @@ def assessment(rows, commit):
             raise ValueError("source or genuine retirement mismatch")
         if not math.isfinite(r["verify_ms"]) or r["verify_ms"] <= 0:
             raise ValueError("missing/nonfinite timing")
-        if not r["honest_accept"] or not r["output_matches_reference"] or not all(r["rejections"].values()) or len(r["rejections"]) < 4:
+        rejections = r["rejections"]
+        if not r["honest_accept"] or not r["output_matches_reference"] or not all(rejections.values()) or not {"output", "cross-key", "request"} <= rejections.keys() or not any(k.startswith("proof-") for k in rejections):
             raise ValueError("native control failure")
     verify_ratio = rows[-1]["verify_ms"] / rows[0]["verify_ms"]
     proof_ratios = [b["proof_bytes"] / a["proof_bytes"] for a, b in zip(rows, rows[1:])]
-    return dict(verify_ratio=verify_ratio, actual_retirement_ratio=rows[-1]["retired"]/rows[0]["retired"],
+    actual_ratio = rows[-1]["retired"]/rows[0]["retired"]
+    return dict(verify_ratio=verify_ratio, actual_retirement_ratio=actual_ratio,
                 proof_ratios_4x_requested=proof_ratios,
                 passes_requested_bars=verify_ratio <= 8 and max(proof_ratios) <= 2 and max(r["vk_bytes"] for r in rows) <= 4096,
+                passes_genuine_256x_bars=actual_ratio >= 256 and verify_ratio <= 8 and max(proof_ratios) <= 2 and max(r["vk_bytes"] for r in rows) <= 4096,
                 exact_commit=commit)
 
 def self_test():
     rows = [dict(exponent=e, source_commit="test", retired=2**e-1, requested=2**e,
                  verify_ms=10, honest_accept=True, output_matches_reference=True,
-                 rejections=dict(proof=True, output=True, key=True, request=True),
+                 rejections={"proof-0":True, "output":True, "cross-key":True, "request":True},
                  proof_bytes=1000, vk_bytes=155) for e in [12,14,16,18,20]]
-    assert assessment(rows, "test")["passes_requested_bars"]
+    assert assessment(rows, "test")["passes_genuine_256x_bars"]
     degraded = [rows[:-1]]
     for field, value in [("verify_ms", float("nan")), ("retired", 12), ("source_commit", "stale"), ("honest_accept", False)]:
         copy = [dict(r) for r in rows]; copy[-1][field] = value; degraded.append(copy)

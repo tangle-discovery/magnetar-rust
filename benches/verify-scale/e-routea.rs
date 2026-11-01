@@ -3,8 +3,8 @@
 use std::{env, fs};
 use mpcs::{commit::LigeritoParams, params, rs::PcsBasis};
 
-fn schedule(label: &str, p: &LigeritoParams) {
-    for (i, &(mu, nu)) in p.dims.iter().enumerate() {
+fn schedule(label: &str, p: &LigeritoParams, top_only: bool) {
+    for (i, &(mu, nu)) in p.dims.iter().take(if top_only { 1 } else { p.dims.len() }).enumerate() {
         let s = p.queries.min(1usize << (mu + p.log_inv_rate));
         let width = 1usize << (nu + usize::from(i != 0) as u32);
         println!("level\t{label}\t{i}\tmu={mu}\tnu={nu}\tqueries={s}\twidth={width}\trow_bytes={}\tpath_hashes={}\tdot_products={}\ttensor_factors={}",
@@ -12,6 +12,7 @@ fn schedule(label: &str, p: &LigeritoParams) {
             s*(1usize << nu),
             if p.basis == PcsBasis::Tensor { s*mu as usize } else { 0 });
     }
+    if top_only { return; }
     let bottom = 1usize << p.dims.last().unwrap().0;
     println!("terminal\t{label}\tentries={bottom}\tbytes={}\tfold_products={}\tmodeled_proof_bytes={}",
         bottom*32, bottom-1, params::modeled_bytes_per_opening(p));
@@ -30,10 +31,10 @@ fn main() {
     let ram_n = vk.log_words_ram-1;
     println!("geometry\tlog_t={log_t}\tlog_g={l}\tcomponents={}\trom_n={rom_n}\tram_n={ram_n}\tvk_bytes={}",
         layout.n_components(), vk.to_bytes().len());
-    schedule("witness", &params::params_for_log_len((l-7) as u32));
-    schedule("rom", &params::params_for_log_len_lagrange(rom_n));
-    schedule("ram0", &params::params_for_log_len_lagrange(ram_n));
-    schedule("joint", &mprove::pcs::total::terminal_parameters(vk.log_rows_rom, log_t, &extra, rom_n, ram_n).unwrap());
+    schedule("witness", &params::params_for_log_len((l-7) as u32), true);
+    schedule("rom", &params::params_for_log_len_lagrange(rom_n), true);
+    schedule("ram0", &params::params_for_log_len_lagrange(ram_n), true);
+    schedule("joint", &mprove::pcs::total::terminal_parameters(vk.log_rows_rom, log_t, &extra, rom_n, ram_n).unwrap(), false);
     if let Some(path) = args.get(4) {
         let p = mprove::c3::c3_from_bytes(&fs::read(path).unwrap()).unwrap();
         println!("proof\tretired={}\trequested={}\tlog_t={}\toutput_bytes={}",
