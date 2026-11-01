@@ -1,0 +1,1 @@
+["python3", "-c", "from pathlib import Path; p=Path('pages/magnetar-rust-sandbox/artifacts/proof-size-d/ecout-bytes/recheck.py.md'); exec(compile(p.read_text().split('```python\\n',1)[1].rsplit('```',1)[0],str(p),'exec'))"]
