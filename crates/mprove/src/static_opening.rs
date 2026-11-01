@@ -124,6 +124,48 @@ mod tests {
     use super::*;
 
     #[test]
+    fn nonconstant_systematic_codewords_reject_duplicate_and_reordered_rows() {
+        for n in 8..=10 {
+            let (_, _, width) = geometry(n).expect("canonical fully opened regime");
+            let table: Vec<K> = (0..1usize << n)
+                .map(|j| K((j as u128 + 37).wrapping_mul(0x9e3779b97f4a7c15)))
+                .collect();
+            let params = params_for_log_len_lagrange(n);
+            let (root, _) = commit(&table, &params);
+            let bits: Vec<K> = mpcs::ringswitch::unpack_bits(&table)
+                .into_iter()
+                .map(|b| K(b as u128))
+                .collect();
+            let point = vec![F256::from_k(K(41)); n as usize + 7];
+            let claims = vec![(point.clone(), mpoly::mle_eval256(&bits, &point))];
+            let wire = open(&table, n).unwrap().to_bytes(n).unwrap();
+            assert!(verify(
+                &root,
+                n,
+                &claims,
+                &DirectStaticOpening::from_bytes(&wire, n).unwrap()
+            ));
+            let mut bad = wire.clone();
+            bad[8 + width..8 + 2 * width].copy_from_slice(&wire[8..8 + width]);
+            assert!(!verify(
+                &root,
+                n,
+                &claims,
+                &DirectStaticOpening::from_bytes(&bad, n).unwrap()
+            ));
+            bad = wire.clone();
+            bad[8..8 + width].copy_from_slice(&wire[8 + width..8 + 2 * width]);
+            bad[8 + width..8 + 2 * width].copy_from_slice(&wire[8..8 + width]);
+            assert!(!verify(
+                &root,
+                n,
+                &claims,
+                &DirectStaticOpening::from_bytes(&bad, n).unwrap()
+            ));
+        }
+    }
+
+    #[test]
     fn native_preprocessed_static_consumers_and_malformed_rejections() {
         let bytes = std::fs::read(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../guests/fibonacci.elf"),
