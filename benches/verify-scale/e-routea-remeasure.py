@@ -19,6 +19,7 @@ spec.loader.exec_module(routea)
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cohort", type=Path)
+    ap.add_argument("--readbarrier", type=Path, help="Linux Landlock helper for program-free native controls")
     args = ap.parse_args()
     cohort = args.cohort.resolve()
     meta = json.loads((cohort/"cohort.json").read_text())
@@ -36,6 +37,9 @@ def main():
               "cpu":routea.shell(["lscpu"]), "uname":uname, "cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text(),
               "memory_max":Path("/sys/fs/cgroup/memory.max").read_text(), "cpu_stat_before":Path("/sys/fs/cgroup/cpu.stat").read_text(),
               "cpu_pressure_before":Path("/proc/pressure/cpu").read_text(), "rows":[]}
+    if args.readbarrier:
+        args.readbarrier = args.readbarrier.resolve()
+        report["readbarrier_sha256"] = routea.sha(args.readbarrier)
     for row in rows:
         rung = cohort/f"e{row['exponent']}"
         for file, key in [("proof.bin","proof_sha256"),("vk.bin","vk_sha256"),("public.json","public_sha256"),("seed.bin","input_sha256")]:
@@ -67,6 +71,42 @@ def main():
                     verify_core_ms=statistics.median((r["user_s"]+r["system_s"])*1000 for r in process),
                     peak_rss_kib=max(r["peak_rss_kib"] for r in process),
                     cross_key_core_rejected=True)
+        if args.readbarrier:
+            guest = row["prove"]["argv"][row["prove"]["argv"].index("--program")+1]
+            controls = {}
+            def restricted(label, command, accept=False):
+                rec = routea.execute([args.readbarrier, guest] + command, rung/("barrier-"+label), cwd=rung, env=env)
+                stderr = (rung/("barrier-"+label+".stderr")).read_text()
+                if "PROGRAM_READ_DENIED" not in stderr or rec["returncode"] == 125:
+                    raise RuntimeError("program-free restriction did not execute: "+label)
+                if (rec["returncode"] == 0) != accept:
+                    raise RuntimeError("program-free control failed: "+label)
+                controls[label] = rec
+            restricted("honest", vf, accept=True)
+            data = bytearray((rung/"proof.bin").read_bytes())
+            magic = data.index(b"A1R25601")
+            blocks = int.from_bytes(data[magic+12:magic+16], "little")
+            positions = sorted(set([0, len(data)//2, len(data)-1,
+                magic+32, magic+64, magic+48+32*blocks+16,
+                magic+48+32*blocks+160*row["proof_log_t"]+16]))
+            for pos in positions:
+                bad = data.copy(); bad[pos] ^= 1
+                (rung/"barrier-bad-proof.bin").write_bytes(bad)
+                command = vf.copy(); command[command.index("proof.bin")] = "barrier-bad-proof.bin"
+                restricted("proof-"+str(pos), command)
+            public = json.loads((rung/"public.json").read_text())
+            for field in ["input", "output"]:
+                bad = dict(public); value=bytearray.fromhex(bad[field]); value[0] ^= 1; bad[field]=value.hex()
+                (rung/("barrier-bad-"+field+".json")).write_text(json.dumps(bad))
+                command=vf.copy(); command[command.index("public.json")]="barrier-bad-"+field+".json"
+                restricted(field, command)
+            command=vf.copy(); command[command.index("vk.bin")]="other-vk.bin"
+            restricted("key", command)
+            command[command.index("public.json")]="other-program-public.json"
+            restricted("key-core", command)
+            command=vf.copy(); command[command.index(str(row["requested"]))]=str(row["requested"]+1)
+            restricted("request", command)
+            result["program_free_controls"] = controls
         report["rows"].append(result)
     first,last=report["rows"][0],report["rows"][-1]
     report["warm_growth"]=last["verify_warm_ms"]/first["verify_warm_ms"]
