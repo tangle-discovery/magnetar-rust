@@ -20,6 +20,8 @@ PREFIX = "pages/magnetar-rust-sandbox/artifacts/prover-rate/recovery-b/profile/"
 def main():
     dest = OUT / "knowledge-export"
     dest.mkdir(exist_ok=True)
+    for stale in dest.glob("packet-*.txt"):
+        stale.unlink()
     # Freeze executable bytes as well as their exact rerun identities.
     archive = OUT / "frozen-native-binaries.tar.gz"
     if not archive.exists():
