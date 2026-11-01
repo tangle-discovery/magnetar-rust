@@ -1,0 +1,57 @@
+{
+  "status": "ACTIVE_NATIVE_JOINT_V5_E20",
+  "utc": "2026-11-01T14:05:38Z",
+  "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "crates_tree": "36f3fe2b8932ceaf181920702fc5c860c89d2282",
+  "prover_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+  "pid": 70466,
+  "native_start_utc": "2026-11-01T14:04:42Z",
+  "host": "49dfdd150094",
+  "Sandbox": "sandbox-cebb62e1d5cb",
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/e20/frozen-bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/joint-v5-e20-src/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/e20/public.json"
+  ],
+  "native_meta": "e20/native/meta.json",
+  "once_launch_sha256": "ace8c7731c9dda99cbffabbcdf24437fb9729ab8aea4ad1f986cdda2ee2f8cc4",
+  "freeze_sha256": "81451d7ed9b33d2cf391dd417071dc58f0786728d6e806999882348d0c9a2cfa",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "workers": 8,
+  "required_gates": "fullselfcheck14PASS/0FAIL/0SKIP and currentbinding plus joint source/terminal rejection gates passed before timing",
+  "last_native_partial": {
+    "complete": false,
+    "latest": {
+      "wall_s": 50.04459348599994,
+      "cpu_s": 178.12,
+      "rss_kib": 2849188,
+      "hwm_kib": 6842068,
+      "threads": 9,
+      "state": "S"
+    },
+    "samples": 2350,
+    "sampled_peak_rss_kib": 6842516,
+    "max_threads": 17
+  },
+  "resume_rule": "If once-launch.json exists NEVER invoke run again. Wait for native/final.json and use finalize only; resume quick_release --resume only for completed native postprocessing, never reproving.",
+  "security": "established0 target120; currente20 performance UNKNOWN until complete receipt+honest verification"
+}

@@ -1,0 +1,28 @@
+{
+  "status": "LAUNCH_AUTHORIZATION_CONSUMED",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/joint-v5-e20-src/benches/prover-profile/quick_release.py",
+    "--program",
+    "/home/agent/workspace/joint-v5-e20-src/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/input.bin",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/e20",
+    "--bin-dir",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/frozen-bin",
+    "--probe",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/tools/trace-receipt",
+    "--freeze",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/joint-v5-e20/freeze.json",
+    "--cycles",
+    "1048576",
+    "--protocol",
+    "totalpcs-v5"
+  ],
+  "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "prover_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+  "start_unix": 1793541881.951149,
+  "owner_sandbox": "sandbox-cebb62e1d5cb",
+  "host": "49dfdd150094"
+}
