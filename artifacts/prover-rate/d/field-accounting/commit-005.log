@@ -1,0 +1,5 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb 1b7fa49c] Retain exact pending final Knowledge mutation without retrying delivery
+ 3 files changed, 26 insertions(+)
+ create mode 100644 artifacts/prover-rate/d/field-accounting/commit-004.log
+ create mode 100644 artifacts/prover-rate/d/field-accounting/publication-final-request.json
+ create mode 100644 artifacts/prover-rate/d/field-accounting/push-004.log

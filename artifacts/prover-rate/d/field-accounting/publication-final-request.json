@@ -1,5 +1,5 @@
 {
-  "status": "KNOWLEDGE_FINAL_MUTATION_AWAITING_REPLY",
+  "status": "KNOWLEDGE_FINAL_MUTATION_UNCONFIRMED_TIMEOUT",
   "utc": "2026-11-01T13:16:06.039683+00:00",
   "tool": "mcp__agent_runtime_coordination__knowledge_record",
   "function_cell": "66",
@@ -15,5 +15,9 @@
   "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb",
   "checked_code_commit": "4acca47a",
   "raw_recheck": "artifacts/prover-rate/d/field-accounting/recheck.json",
-  "cold_page_recheck": "artifacts/prover-rate/d/field-accounting/cold-pages-recheck-final.json"
+  "cold_page_recheck": "artifacts/prover-rate/d/field-accounting/cold-pages-recheck-final.json",
+  "last_observed_utc": "2026-11-01T13:17:32.621664+00:00",
+  "error": "timed out awaiting tools/call after300s",
+  "receipt": "knowledge-final-timeout-receipt.json",
+  "next": "One read-only canonical-page reconciliation; no duplicate mutation or blind retry"
 }
