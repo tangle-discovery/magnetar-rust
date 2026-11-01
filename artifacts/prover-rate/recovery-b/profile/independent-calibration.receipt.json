@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/independent-profile-calibration.py",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-packet.json",
+    "--source",
+    "78ae09dd3286bb623dd6389ac119350f58335773",
+    "--prover-hash",
+    "696bef0a540a342019058203133054d95c594cc5ea74bac2323c330740338b26"
+  ],
+  "exit": 0,
+  "prior_failures": [
+    "wrong --prover-hash selected verify binary by array index; source/prover mismatch correctly rejected; corrected by binary name",
+    "rerun script had duplicate repo prefix in cwd=repo; FileNotFoundError; corrected to absolute path"
+  ]
+}

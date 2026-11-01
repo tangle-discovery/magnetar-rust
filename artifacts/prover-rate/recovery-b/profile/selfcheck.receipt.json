@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "bash",
+    "/home/agent/workspace/frozen-78ae09d/scripts/selfcheck.sh"
+  ],
+  "cwd": "/home/agent/workspace/frozen-78ae09d",
+  "exit_code": 0,
+  "elapsed_s_controller": 4.93933946199968,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/selfcheck.stdout.log",
+    "bytes": 795,
+    "sha256": "068673fd9ad06551e967855d7177bd12a834e7228854460bf966b21a3bd2f3d7"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/selfcheck.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

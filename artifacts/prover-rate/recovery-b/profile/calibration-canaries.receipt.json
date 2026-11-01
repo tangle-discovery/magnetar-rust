@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibrate.py",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/native",
+    "--trace",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/trace.json",
+    "--source",
+    "78ae09dd3286bb623dd6389ac119350f58335773",
+    "--target-log",
+    "12"
+  ],
+  "cwd": "/home/agent/workspace/frozen-78ae09d",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.29220344200030013,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-canaries.stdout.log",
+    "bytes": 4835,
+    "sha256": "c4cdcff35df92bedc1391d3ca3f735449b29dbacb567ae069fc5afba7dfab034"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-canaries.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

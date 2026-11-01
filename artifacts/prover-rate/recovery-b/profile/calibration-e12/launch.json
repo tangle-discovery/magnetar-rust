@@ -1,0 +1,42 @@
+{
+  "native_argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/frozen-78ae09d/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/public.json"
+  ],
+  "controller_argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/native-j.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/native",
+    "--identity",
+    "/home/agent/workspace/frozen-78ae09d/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--identity",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/input.bin",
+    "--",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/frozen-78ae09d/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/calibration-e12/public.json"
+  ],
+  "harness_source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "baseline_source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "start_utc": "2026-11-01T03:59:47Z",
+  "operator_stop_only": true,
+  "no_timeout": true
+}
