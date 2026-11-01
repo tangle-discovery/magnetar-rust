@@ -26,6 +26,7 @@ def page(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', choices=['e16', 'e20'], default='e16')
+    parser.add_argument('--composition', action='store_true')
     args = parser.parse_args()
     data = PREFIX / ('artifacts/proof-size/e/native-' + args.run)
     code = page(PREFIX / 'benches/proof-size-e/account.py.md')
@@ -50,6 +51,30 @@ def main():
     else:
         raise ValueError('missing bottom oracle was accepted')
     print(f'{args.run.upper()}_NATIVE_ARTIFACT_BYTE_CONSERVATION_PASS total={len(proof)} mosaic={report["sections"][-1]["bytes"]} key={len(key)} public={len(public)}')
+    if args.composition:
+        codec = {'__name__': 'composition_artifact'}
+        exec(compile(page(PREFIX / 'benches/proof-size-e/compose.py.md'), 'compose.py', 'exec'), codec)
+        measured = json.loads(page(data / 'composition/account.json.md'))
+        if measured['original_sha256'] != report['proof_sha256']:
+            raise ValueError('composition source mismatch')
+        flags = {'baseline': (False, False), 'shout': (True, False),
+                 'merkle': (False, True), 'both': (True, True)}
+        if [r['name'] for r in measured['variants']] != list(flags):
+            raise ValueError('missing or reordered composition arm')
+        for row in measured['variants']:
+            shout, merkle = flags[row['name']]
+            encoded = codec['transform'](proof, report, shout, merkle)
+            restored = codec['transform'](encoded, report, shout, merkle, decode=True)
+            if restored != proof or len(encoded) != row['proof_bytes']:
+                raise ValueError('composition byte identity')
+            if namespace['sha'](encoded) != row['sha256']:
+                raise ValueError('composition output digest')
+            _, sections = codec['outer'](encoded)
+            if row['sections'] != {n: len(v) for n, v in sections.items()}:
+                raise ValueError('composition section accounting')
+            if sum(map(len, sections.values())) + 60 != len(encoded):
+                raise ValueError('composition full-file accounting')
+        print(f'{args.run.upper()}_LOSSLESS_COMPOSITION_ARTIFACT_PASS total={measured["variants"][-1]["proof_bytes"]}')
 
 
 if __name__ == '__main__':
