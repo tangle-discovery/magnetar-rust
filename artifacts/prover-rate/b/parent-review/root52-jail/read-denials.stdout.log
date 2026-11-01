@@ -1,0 +1,3 @@
+read_error_kind=PermissionDenied errno=Some(13) path=/home/agent/workspace/audit/guests/committed/fibonacci.elf
+read_error_kind=PermissionDenied errno=Some(13) path=/home/agent/workspace/audit-target/release/magnetar-prove
+read_error_kind=PermissionDenied errno=Some(13) path=/home/agent/workspace/audit/crates/mprove/src/c3.rs

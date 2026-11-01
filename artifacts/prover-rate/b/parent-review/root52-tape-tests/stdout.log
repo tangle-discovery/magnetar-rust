@@ -1,0 +1,8 @@
+
+running 3 tests
+test memstages::tape_f256_tests::tape_f256_codec_retains_high_limbs_and_refuses_legacy_d4_width ... ok
+test memstages::tape_f256_tests::tape_f256_streaming_bits_and_public_output_match_dense_mle ... ok
+test memstages::tape_f256_tests::tape_f256_eq_matches_dense_rounds_including_high_lut_coordinates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.05s
+

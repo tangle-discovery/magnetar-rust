@@ -1,0 +1,18 @@
+{
+  "kind": "evidence",
+  "restored_native_files": 15,
+  "restored4k_proof_native_verifier_exit": 0,
+  "degraded_first_part_rejected": true,
+  "degraded_error": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/reconstruct-native.py\", line 43, in <module>\n    raise ValueError(\"part bytes/hash mismatch: \" + part[\"path\"])\nValueError: part bytes/hash mismatch: artifacts/prover-rate/b/parent-review/native-capsule/part-000.b64\n",
+  "degraded_argv": [
+    "python3",
+    "repo/artifacts/prover-rate/b/parent-review/reconstruct-native.py",
+    "--manifest",
+    "repo/artifacts/prover-rate/b/parent-review/native-capsule/manifest.json",
+    "--parts-dir",
+    "audit-capsule-degraded",
+    "--out",
+    "audit-degraded-restore"
+  ],
+  "source_control": "one base64byte changed without changing expected digest"
+}

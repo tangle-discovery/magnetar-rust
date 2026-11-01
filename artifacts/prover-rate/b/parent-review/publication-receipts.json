@@ -1,0 +1,434 @@
+{
+  "kind": "evidence",
+  "summary": {
+    "pages": 177,
+    "batches": 20,
+    "capsule_bytes": 4353564,
+    "objects": 9,
+    "files": 15,
+    "batch_chars": [
+      444158,
+      494716,
+      451400,
+      380287,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      350052,
+      436838
+    ],
+    "batch_sha256": [
+      "d98d9a7454235609fa112976e7458f6dad34e538afd67bc87a27961b8d39fcd2",
+      "b3e3b804a8205c2c50450a9744f1116b1a7e1acd2be3db27bd4b3177c4fdcb78",
+      "cea67db1f5651d4bb273f3fc91f3de0da0c3650a7e70cd4df94f2ede164ba4c2",
+      "0f54786a70c7d9984a93b45065469a52ceb7c61de992d42363131a217b420391",
+      "8b2499f9f40a2265a7e191dc9b1c73d398de9e2ea9dd56f1a3b1a3be4fc90123",
+      "27a73de5b57b33376fd76a442928574f86bb897dfeec02559e9e7ac4e2311bb3",
+      "dbb98899fcf33c0a72ec2b412caf80bfe8f7d0b932ea4eb65500a6126657ba95",
+      "92cbfff907680ae04178f1f8ec6b89654e6d5bab7126e9562d5f083147ea742a",
+      "41c486879bcec5ba51e522b14cd786a209da9813ad6638ad6fc8bdd955a39033",
+      "ddadc47e542aeac0469ce83a38f1859b673c3b83ee654d7d61b847d4f83c85d8",
+      "96931be2b0a4652c2c5883df462ae0074be71a74ff64521e9a37d56c2f5c8094",
+      "09ec7e5b65361bc7df642db23c05b2205331ea4025c99b437c361307bfa13ba9",
+      "1092d46c99745da60cd570e3347c0e873b2734190de302523c1df0c1b1b7333a",
+      "32999d9dc7c71b7a48e4c701e69f1cfa72b9c10bf63d24f08f669c3f26ac549d",
+      "daed0087f2fb0da6fee0238b032160e215e1a4e43ddeaa0da497e58b804262ed",
+      "86883293759619c1d2f48b12bf3723fbb471887729e8132ba778d13eaa1ebd1e",
+      "304a69a00d0cdb5186862592e36f94b4d2312772ac4590e24b85a2fbc11667f5",
+      "b59676f6e2f4b2af306b71b403886e663f4a3a9d422ed109ffd953b38418be84",
+      "0bc749e19a6a96d264769a067af81b33e6ed8bc03902229da75fa3bd9399e434",
+      "bb561c1ca67904655ebd6b9d4b61d213679833dd5ad9498ccdfab5242f5b35bd"
+    ]
+  },
+  "batches": [
+    {
+      "batch": 0,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/capsule-check.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/jail-native.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/latest-source-match.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/missing-manifest-failure.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-rejections.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/read-canary.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/reconstruct-native.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root-tape-canonical.patch.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-binding-data/command-3.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-binding-data/command-4.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-binding-data/command-5.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-binding-data/public.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-binding-data/receipt.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-check-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-current-binding-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-gates-summary.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/byteflip.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/cross-program.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/hashes.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/honest.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/observations.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/read-denials.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/stale-ram0-root.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/stale-rom-root.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/verifier/public.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/verifier/wrong-output.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-jail/wrong-output.stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/direct_as_virtual_consumer.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/exact_one_terminal_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/extra_consumer.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/honest.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/input_substitution.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/input_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/joint_terminal_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/key_root_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/missing_consumer.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/online_root_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/output_substitution.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/output_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/public.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/queue_count_bound.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/queue_trailing.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/queue_truncated.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/queue_version.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/rejections.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/reordered_consumers.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/requested_cycles_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/terminal_high_limb_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native/terminal_low_limb_substitution.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-binding.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-prove/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-prove/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-prove/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-prove-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-native-prove-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-rebase-checkpoint.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-release-build-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-selfcheck-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-size-ledger.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mpcs/src/evalarg/total/tests.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mpcs/src/evalarg/total.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mpcs/src/evalarg.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/examples/direct-layout-probe.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/examples/virtual-consumer-probe.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/examples/virtual-queue-probe.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/examples/virtual-trace-probe.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/examples/virtual-vs-probe.rs.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 419,
+        "lockHoldMs": 20272
+      }
+    },
+    {
+      "batch": 1,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/c3.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/lib.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/memwire256.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/memwire_stages256.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/pcs/total/tests.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/pcs/total.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/pcs/virtual_boundary.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/pcs.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/preprocess.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/virtual_discharge.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/virtual_pullback.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/crates/mprove/src/virtual_queue.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-source/scripts/check-current-binding.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-tape-tests-launch.json.stdout.log.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 1269,
+        "lockHoldMs": 8471
+      }
+    },
+    {
+      "batch": 2,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-virtual-proposal.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-virtual-proposal.patch.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/root52-workspace-tests-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/run-guarded.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/stage-publication.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/start-detached.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/targeted-test/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/targeted-test-cleanenv/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/targeted-test-cleanenv/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/terminal-budget-and-retention.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/toolchain-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/virtual-final-checkpoint.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-test-summary.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs/running.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 129,
+        "lockHoldMs": 5036
+      }
+    },
+    {
+      "batch": 3,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-complete-inputs-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached/final.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached/launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached/running.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached/stderr.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached/stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached-launch.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/workspace-tests-detached-launch.json.stdout.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-000.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 127,
+        "lockHoldMs": 3397
+      }
+    },
+    {
+      "batch": 4,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-001.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-002.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 128,
+        "lockHoldMs": 1449
+      }
+    },
+    {
+      "batch": 5,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-003.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-004.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 147,
+        "lockHoldMs": 894
+      }
+    },
+    {
+      "batch": 6,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-005.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-006.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 152,
+        "lockHoldMs": 977
+      }
+    },
+    {
+      "batch": 7,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-007.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-008.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 130,
+        "lockHoldMs": 1445
+      }
+    },
+    {
+      "batch": 8,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-009.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-010.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 178,
+        "lockHoldMs": 2021
+      }
+    },
+    {
+      "batch": 9,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-011.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-012.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 161,
+        "lockHoldMs": 1597
+      }
+    },
+    {
+      "batch": 10,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-013.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-014.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 62,
+        "lockHoldMs": 560
+      }
+    },
+    {
+      "batch": 11,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-015.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-016.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 104,
+        "lockHoldMs": 952
+      }
+    },
+    {
+      "batch": 12,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-017.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-018.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 152,
+        "lockHoldMs": 796
+      }
+    },
+    {
+      "batch": 13,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-019.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-020.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 1408,
+        "lockHoldMs": 932
+      }
+    },
+    {
+      "batch": 14,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-021.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-022.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 153,
+        "lockHoldMs": 1739
+      }
+    },
+    {
+      "batch": 15,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-023.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-024.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 106,
+        "lockHoldMs": 744
+      }
+    },
+    {
+      "batch": 16,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-025.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-026.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 96,
+        "lockHoldMs": 814
+      }
+    },
+    {
+      "batch": 17,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-027.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-028.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 122,
+        "lockHoldMs": 958
+      }
+    },
+    {
+      "batch": 18,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-029.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-030.b64.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 169,
+        "lockHoldMs": 1492
+      }
+    },
+    {
+      "batch": 19,
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-031.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-032.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/part-033.b64.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/native-capsule/manifest.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/prover-rate/b/parent-review/publication-files.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 114,
+        "lockHoldMs": 2057
+      }
+    }
+  ],
+  "scope": "177 Knowledge delivery pages confirmed written; immutable source, patch, native receipts and lossless capsule. Does not certify cryptographic soundness or f1 e20 completion."
+}

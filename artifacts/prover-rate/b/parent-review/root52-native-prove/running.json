@@ -1,0 +1,19 @@
+{
+  "complete": false,
+  "controller_pid": 2442807,
+  "child_pid": 2442819,
+  "argv": [
+    "/home/agent/workspace/audit-target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/audit/guests/fibonacci.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+  ],
+  "reason": "source check active"
+}

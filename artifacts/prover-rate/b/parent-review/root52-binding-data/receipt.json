@@ -1,0 +1,117 @@
+{
+  "source_commit": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/audit-target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/audit-target/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/audit-target/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/audit-target/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/audit-target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/audit-target/release/libmhash.rlib",
+        "/home/agent/workspace/audit/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/audit-target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/audit/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/audit-target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/audit/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/audit-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/check-binding",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/vk.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/public.json",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/proof.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/audit-target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "b5d7e70f6d98a301121d5b03d2243c10193adedeecb003a5b02c0378225169b5",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "e335099a99ad7c952683ea99a874256689910441b162e886de3da4752546f45e",
+    "public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78",
+    "command-3.log": "85ebb21a3859addcbee233913b99e46b6e1390981679b147ea20231b7b9488c0",
+    "command-4.log": "2b74b34be920e169d07e074bed33cab48e310b94b4996c8440f5620f386f2af9",
+    "modified.bin": "5d3f5d12f48d97d300a270659cc8692c0cc4a1eb82f4994115f74b5e10f4e794",
+    "command-5.log": "9396495b292681da7a3b250086443dffff4d9e0038fac0026db6440a5dc1d616",
+    "magnetar-preprocess": "1f60687fd512b70cb641e10448b987fd772838ff5acd23a894533eb00cce65a6",
+    "magnetar-prove": "e9fc3fd5d0dcf2f4654b5ef4f1f9df70afb94614663e6aa293a12255da1195d6",
+    "magnetar-verify": "4d473fbbe652f76c70e3bf5e31652b7ccaacc7fb7c3622d0f752d307e87fd664",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "c40bbec876beb75e79083be0debe3c0818ffbb9f4c9109300c3e6ae190a9220f"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}

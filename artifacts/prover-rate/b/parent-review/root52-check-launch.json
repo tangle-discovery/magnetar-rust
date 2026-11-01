@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-01T06:18:02Z",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/run-guarded.py",
+    "--cwd",
+    "/home/agent/workspace/audit",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-check",
+    "--",
+    "/home/agent/.cargo/bin/cargo",
+    "check",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mprove",
+    "--lib"
+  ],
+  "cwd": "/home/agent/workspace",
+  "start_new_session": true,
+  "status": "launch intent, completion requires guard final.json",
+  "controller_pid": 2441767,
+  "session_id": 2441767
+}

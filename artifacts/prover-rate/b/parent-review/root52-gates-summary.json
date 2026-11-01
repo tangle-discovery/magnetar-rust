@@ -1,0 +1,79 @@
+{
+  "kind": "evidence",
+  "candidate": "52c1519+virtual36496cdd+combined-domain-v5",
+  "base": "52c15195",
+  "workspace": {
+    "passed": 568,
+    "failed": 0,
+    "ignored": 2
+  },
+  "locked_offline_release": true,
+  "selfcheck": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tape_tests": 3,
+  "current_binding": "PASS, unsatisfiable and adaptive modified polynomial reject,63edits",
+  "native_serialized_controls": {
+    "honest": 1,
+    "modified_rejected": 17
+  },
+  "kernel_jail": {
+    "honest": 1,
+    "modified_rejected": 5,
+    "read_denials": 3,
+    "ABI": 4
+  },
+  "size_ledger": {
+    "scope": "matched4k size comparison only, no time/rate gain",
+    "old_source": "36496cdd",
+    "new_source": "root52+virtual36496+combineddomain-v5",
+    "same_public": true,
+    "same_vk": true,
+    "vk_bytes": 155,
+    "old_proof_bytes": 3727688,
+    "new_proof_bytes": 3727704,
+    "delta": 16,
+    "old_sections": [
+      4,
+      8356,
+      48880,
+      74840,
+      24856,
+      22504,
+      2264,
+      5392,
+      4316,
+      3196552,
+      339664
+    ],
+    "new_sections": [
+      4,
+      8356,
+      48880,
+      74840,
+      24872,
+      22504,
+      2264,
+      5392,
+      4316,
+      3196552,
+      339664
+    ],
+    "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "new_proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+    "old_proof_sha256": "3610debafc5ff80a21ddd577eeba851ac9f0136f949030cf9305c3c5c94d15f7"
+  },
+  "complete_interactive_NI_bound": "UNKNOWN",
+  "security_bits": 0,
+  "production_C3_changed": false,
+  "f1_e20_wall_CPU_RSS": "UNKNOWN; retainedcollector neverexecuted; no second f1measurement",
+  "runtime_worker_pool": {
+    "free_tokens": 0,
+    "working_children": 0,
+    "three_concurrent_workers": "NOT ACHIEVED"
+  },
+  "resources_scope": "all parent checkcommand lifetime CPU/RSS is NOT a proverstage profile",
+  "workspace_complete": true
+}

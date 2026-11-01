@@ -1,0 +1,138 @@
+{
+  "landlock_abi": 4,
+  "commands": [
+    {
+      "label": "canary-build",
+      "argv": [
+        "/home/agent/.cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/read-canary.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/read-canary"
+      ],
+      "exit": 0,
+      "landlock": false
+    },
+    {
+      "label": "read-denials",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/read-canary",
+        "/home/agent/workspace/audit/guests/committed/fibonacci.elf",
+        "/home/agent/workspace/audit-target/release/magnetar-prove",
+        "/home/agent/workspace/audit/crates/mprove/src/c3.rs"
+      ],
+      "exit": 0,
+      "landlock": true
+    },
+    {
+      "label": "other-key",
+      "argv": [
+        "/home/agent/workspace/audit-target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/audit/guests/committed/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/other-vk.bin"
+      ],
+      "exit": 0,
+      "landlock": false
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 0,
+      "landlock": true
+    },
+    {
+      "label": "byteflip",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "byteflip.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "landlock": true
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "wrong-output.json"
+      ],
+      "exit": 1,
+      "landlock": true
+    },
+    {
+      "label": "cross-program",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "landlock": true
+    },
+    {
+      "label": "stale-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "stale-rom-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "landlock": true
+    },
+    {
+      "label": "stale-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-jail/verifier/magnetar-verify",
+        "--vk",
+        "stale-ram0-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "exit": 1,
+      "landlock": true
+    }
+  ]
+}

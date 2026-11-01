@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-01T06:23:40Z",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/run-guarded.py",
+    "--cwd",
+    "/home/agent/workspace/audit",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native-prove",
+    "--",
+    "/home/agent/workspace/audit-target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/audit/guests/fibonacci.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+  ],
+  "cwd": "/home/agent/workspace",
+  "start_new_session": true,
+  "status": "launch intent, completion requires guard final.json",
+  "controller_pid": 2442807,
+  "session_id": 2442807
+}

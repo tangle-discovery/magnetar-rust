@@ -1,0 +1,10 @@
+{
+  "complete": false,
+  "controller_pid": 2472244,
+  "child_pid": 2472269,
+  "argv": [
+    "/bin/bash",
+    "/home/agent/workspace/audit/scripts/selfcheck.sh"
+  ],
+  "reason": "source check active"
+}

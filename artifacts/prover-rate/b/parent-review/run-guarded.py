@@ -32,12 +32,13 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((cwd / "integration-source.json").read_text())
     sources = sorted(set(manifest["sources"]) | {
-        "crates/mprove/src/preprocess.rs", "Cargo.toml", "Cargo.lock"})
+        "crates/mprove/src/preprocess.rs", "Cargo.toml", "Cargo.lock", "magnetar.json"})
     meta = {"kind": "evidence", "scope": "isolated candidate validation; no e20 run",
             "argv": cmd, "cwd": str(cwd), "controller_pid": os.getpid(),
             "utc": time.strftime("%FT%TZ", time.gmtime()),
             "hostname": platform.node(), "affinity": sorted(os.sched_getaffinity(0)),
-            "base": manifest["patch_base"], "candidate": "6cf2b71c",
+            "base": manifest["patch_base"],
+            "candidate": manifest.get("candidate", "6cf2b71c"),
             "runner": sha(__file__),
             "sources": {p: sha(cwd / p) for p in sources},
             "candidate_patch": sha(cwd / "integration.patch"),

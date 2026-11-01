@@ -1,0 +1,14 @@
+{
+  "kind": "evidence",
+  "scope": "independent old-base candidate36496cdd validation; NOT root52c1519; NOT an e20profile",
+  "complete": true,
+  "exit_code": 0,
+  "groups": 61,
+  "passed": 565,
+  "failed": 0,
+  "ignored": 2,
+  "stdout_sha256": "0ae7e3d1e9cc5e9226918531203c18e8ed72afc71b20d3078bb2768091d5bdea",
+  "source_match": "17/17 parent audited source files match36496cdd",
+  "followup": "rebase on52c1519 and root ownsC3/NI/PCSreview; actualtokenpool0",
+  "measurement_scope": "Cargo checkcommand lifetime only; never substitute wall/CPU/RSS for f1prove"
+}

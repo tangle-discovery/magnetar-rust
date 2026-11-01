@@ -1,0 +1,52 @@
+{
+  "kind": "process",
+  "cause": "budget-exhausted",
+  "free_tokens": 0,
+  "working_Runtime_children": 0,
+  "queue_terminals": [
+    {
+      "worker": "s0:s3",
+      "tokens_requested": 100000,
+      "execution": "did-not-start"
+    },
+    {
+      "worker": "s0:s4",
+      "tokens_requested": 100000,
+      "execution": "did-not-start"
+    },
+    {
+      "worker": "s0:s5",
+      "tokens_requested": 150000,
+      "execution": "did-not-start"
+    }
+  ],
+  "virtual_budget": {
+    "reserved": 500000,
+    "spent": 743600,
+    "overspent": 243600,
+    "returned_output": null,
+    "durable_checkpoint_commit": "8898945c",
+    "checked_source_commit": "36496cdd92070d0801838669bcd9f436bc701499",
+    "patch_sha256": "800746055a2c0612dc2d38a769e05e11a5624a63e8a7e6190d79dd3e1fee146f",
+    "same_sandbox": "sandbox-92d5fe0215eb"
+  },
+  "actual_native_boxes_ever_identified": [
+    "sandbox-e3694fcbdad7",
+    "sandbox-92d5fe0215eb"
+  ],
+  "required_three_concurrent_workers": "NOT ACHIEVED",
+  "f1_e20": "UNKNOWN; retainedcollector neverexecuted; no secondlaunch",
+  "new_root_baseline": "52c15195; rootseparateprofileauthorized; not substituted for f1",
+  "shared_rebase": "CFactor::Eq.pt now Vec<F256>; eq(K,..) compatibility; eq256(full,..); tapeD4domainv3; noforkprimitives",
+  "publication_remaining": "virtual batches4..13 of174pages; awaitpriorreceipt#4..#8; no duplicate native experiments",
+  "parent_questions": [
+    "s0:q0",
+    "s0:q1",
+    "s0:q2"
+  ],
+  "own_native_check": {
+    "first_full_workspace": "INCOMPLETE; execsession91871 unknown, PIDs5257/5268 dead,no final,OOM0",
+    "retry": "genuinely detached controller12351/session12351; launchonce; finalpending; not an e20run"
+  },
+  "next_admission": "root must replenishthismanagerpool before workers; same-key virtual budgetStop resume must have larger cumulativebudget than743600, not a150000 totalcap"
+}

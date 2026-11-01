@@ -1,0 +1,24 @@
+{
+  "kind": "evidence",
+  "route": "Knowledge read of manifest and all34 part pages -> sole fence extraction -> hash-checked capsule reconstruction -> native verification",
+  "restored_files": 15,
+  "part_count": 34,
+  "argv": [
+    "/home/agent/workspace/audit-target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/knowledge-store-restored/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/knowledge-store-restored/artifacts/prover-rate/b/parent-review/root52-native/honest.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 111.29 ms ACCEPT\n",
+  "wall_seconds": 0.11666369438171387,
+  "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+  "proof_bytes": 3727704,
+  "scope": "Uploaded native artifact roundtrip; not an e20 measurement or cryptographic bound"
+}

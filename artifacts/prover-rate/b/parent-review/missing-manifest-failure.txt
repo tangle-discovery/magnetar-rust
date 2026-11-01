@@ -1,0 +1,15 @@
+
+failures:
+
+---- pcs::params_declaration_tests::magnetar_json_parameters_match_engine stdout ----
+
+thread 'pcs::params_declaration_tests::magnetar_json_parameters_match_engine' panicked at crates/mprove/src/pcs.rs:1818:50:
+magnetar.json readable: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pcs::params_declaration_tests::magnetar_json_parameters_match_engine
+
+test result: FAILED. 77 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 152.36s
+

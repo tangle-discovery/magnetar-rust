@@ -1,0 +1,19 @@
+{
+  "complete": false,
+  "controller_pid": 2672,
+  "child_pid": 2683,
+  "argv": [
+    "/home/agent/.cargo/bin/cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mprove",
+    "--lib",
+    "pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument",
+    "--",
+    "--exact"
+  ],
+  "reason": "source check active"
+}

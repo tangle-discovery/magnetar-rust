@@ -1,0 +1,1 @@
+{"complete": true, "exit_code": 0, "elapsed_s": 10.283948451999095, "wait4_cpu_s": 9.129033999999999, "wait4_maxrss_kib": 375284, "scope": "complete check command, not a prover-stage measurement"}

@@ -1,0 +1,14 @@
+{
+  "complete": false,
+  "controller_pid": 2472230,
+  "child_pid": 2472243,
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/audit/scripts/check-current-binding.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data",
+    "--seed",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  ],
+  "reason": "source check active"
+}

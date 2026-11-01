@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-01T06:27:33Z",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/run-guarded.py",
+    "--cwd",
+    "/home/agent/workspace/audit",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-current-binding",
+    "--",
+    "/usr/bin/python3",
+    "/home/agent/workspace/audit/scripts/check-current-binding.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data",
+    "--seed",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  ],
+  "cwd": "/home/agent/workspace",
+  "start_new_session": true,
+  "status": "launch intent, completion requires guard final.json",
+  "controller_pid": 2472230,
+  "session_id": 2472230
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "process",
+  "base": "52c15195",
+  "candidate": "52c1519+virtual36496+combined-domain-v5",
+  "production_C3_changed": false,
+  "files_in_patch": 21,
+  "root_shared_files_exact": 4,
+  "checks": {
+    "cargo_check_release_offline_locked": "PASS",
+    "cargo_build_release_offline_locked": "PASS",
+    "root_tape_f256_tests": "3PASS",
+    "native4k": "1honestPASS/17modifiedREJECT",
+    "old_candidate_workspace": "565PASS/0FAIL/2IGNORED; not a root52 result",
+    "current_binding": "ACTIVE",
+    "selfcheck": "ACTIVE"
+  },
+  "size_scope": "matched4k input/public/key; +16onlyTape; no gain",
+  "f1_e20": "UNKNOWN; no second f1measurement",
+  "Runtime_workers": 0,
+  "conserved_tokens_free": 0,
+  "needs": "parent funded continuation; complete interactivePCS/NI review; drain174page virtualexports"
+}

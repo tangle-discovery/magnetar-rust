@@ -1,0 +1,885 @@
+
+running 18 tests
+test boundary::tests::tape_fold_matches_direct_evaluation ... ok
+test kfield::tests::field_axioms_smoke ... ok
+test constraints::tests::registry_ids_and_lookup ... ok
+test kfield::tests::frobenius_linearity_and_multiplicativity ... ok
+test r1cs::tests::build_z_contents ... ok
+test kfield::tests::pentanomial_identity ... ok
+test kfield::tests::mul_against_naive_255_random ... ok
+test kfield::tests::pow_is_mul_chain ... ok
+test boundary::tests::boundary_forms_initial_final ... ok
+test kfield::tests::serialization_round_trip ... ok
+test r1cs::tests::toy_k_select ... ok
+test s2::tests::beta_helpers ... ok
+test visa::tests::class_lanes_match_mvm ... ok
+test visa::tests::alu_blocks_disjoint_and_tight ... ok
+test visa::tests::fetch_offsets_match_spec ... ok
+test r1cs::tests::toy_f2_row ... ok
+test r1cs::tests::zcols_layout ... ok
+test kfield::tests::inverse_property_100_random ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 11 tests
+test gate_detects_tampering ... ok
+test gate_fibonacci ... ok
+test gate_hot_cell_increment ... ok
+test trace_deterministic ... ok
+test gate_coverage_extra ... ok
+test gate_pointer_chase ... ok
+test gate_input_read ... ok
+test gate_stream_copy ... ok
+test gate_long_loop ... ok
+test gate_scale_16k ... ok
+test gate_all_15_workloads has been running for over 60 seconds
+test gate_all_15_workloads ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 82.86s
+
+
+running 3 tests
+test naive_reference_agrees ... ok
+test vectors_are_reproducible ... ok
+test vectors_match_kfield ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test parse_rejects_garbage ... ok
+test public_input_poly_layout ... ok
+test invariants_across_shapes ... ok
+test a_ram_is_pinned_to_30 ... ok
+test segid_auxid_codes_round_trip ... ok
+test serialization_round_trip ... ok
+test boundary_forms ... ok
+test documented_total_for_reference_shape ... ok
+test s1_s2_matrices_deterministic ... ok
+test s1_s2_registries_dense_and_documented ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 32 tests
+test intrinsics::tests::clmul64_instr_matches_portable ... ok
+test intrinsics::tests::clmul_wide_matches_portable ... ok
+test intrinsics::tests::bf_pair4_matches_elementwise ... ok
+test frobenius::tests::square_lut_matches_mul ... ok
+test perf_probe::mul_throughput ... ignored
+test naive::tests::naive_frob_matches_public ... ok
+test frobenius::tests::frob_matches_pow ... ok
+test tests::basics ... ok
+test tests::addmul_slice_matches_elementwise ... ok
+test tests::clmul64_reference ... ok
+test tests::field_axioms_random ... ok
+test tests::clmul_dispatch_matches_portable ... ok
+test tests::frobenius_is_field_hom ... ok
+test tests::mul_pow_x_matches_general_mul ... ok
+test intrinsics::tests::mul_native_matches_portable ... ok
+test tests::mul_x_and_mul_small_match_full_mul ... ok
+test tests::serialization_roundtrip ... ok
+test tower256::tests::basics_and_y_relation ... ok
+test intrinsics::tests::pmull_shape_matches_reference ... ok
+test tower256::tests::field_axioms_random ... ok
+test tower256::tests::frobenius_consistency ... ok
+test naive::tests::naive_own_axioms ... ok
+test tests::inv_roundtrip ... ok
+test tower256::tests::inv_roundtrip ... ok
+test frobenius::tests::chain_frob_matches_frob ... ok
+test tests::itoh_tsujii_matches_pow ... ok
+test tower256::tests::embedding_homomorphism ... ok
+test tower256::tests::serialization_roundtrip ... ok
+test tower256::tests::mu_irreducible_half_trace_trace_test ... ok
+test tower256::tests::mul_square_inv_vs_naive ... ok
+test tower256::tests::pow_bits_matches_naive_and_inv_identity ... ok
+test naive::tests::naive_cross_checks_public_api ... ok
+
+test result: ok. 31 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 38 tests
+test keccak::tests::shake256_kat_empty ... ok
+test keccak::tests::sha3_256_kat_empty ... ok
+test keccak::tests::shake256_abc_cross_checked ... ok
+test keccak::tests::sha3_256_kat_abc ... ok
+test dom::tests::registry_values_are_pairwise_distinct ... ok
+test keccak::tests::sha3_256_kat_200xa3 ... ok
+test keccak::tests::shake256_more_independent_crosschecks ... ok
+test keccak::tests::shake256_multi_absorb_matches_single ... ok
+test merkle::tests::merkle_rejects_wrong_path_lengths ... ok
+test merkle::tests::merkle_node_x4_matches_merkle_node ... ok
+test keccak::tests::shake256_squeeze_continuation ... ok
+test merkle::tests::merkle_leaf_x4_matches_merkle_leaf ... ok
+test merkle::tests::merkle_rejects_tampering ... ok
+test merkle::tests::merkle_encoding_pins ... ok
+test sha2::tests::sha256_kat_abc ... ok
+test sha2::tests::sha256_kat_empty ... ok
+test sha2::tests::leaf_midstate_matches_merkle_leaf ... ok
+test sha2::tests::sha256_kat_two_block ... ok
+test transcript::tests::absorb_field256_participates_and_framing_golden_vector ... ok
+test shani::tests::compress_x2_x4_match_sequential ... ok
+test transcript::tests::field256_1024_challenges_pairwise_distinct ... ok
+test transcript::tests::field256_corresponds_to_field_challenge_same_digest ... ok
+test transcript::tests::transcript_1024_challenges_pairwise_distinct ... ok
+test transcript::tests::transcript_all_absorb_kinds_participate ... ok
+test sha2::tests::sha256_kat_million_a ... ok
+test transcript::tests::transcript_challenges_do_not_mutate_state ... ok
+test transcript::tests::transcript_challenge_u32_bounds ... ok
+test transcript::tests::transcript_domain_separation ... ok
+test transcript::tests::transcript_framing_golden_vectors ... ok
+test transcript::tests::transcript_determinism_100_random_sequences ... ok
+test transcript::tests::u64_query_rejection_matches_framed_sha256_and_counter ... ok
+test transcript::tests::transcript_genesis_is_domain_seeded ... ok
+test merkle::tests::merkle_roundtrip_1_to_32_leaves_all_indices ... ok
+test merkle::tests::merkle_two_leaf_root_expression ... ok
+test sha2::tests::absorb_group_x4_matches_sequential ... ok
+test transcript::tests::field256_determinism_and_domain_separation ... ok
+test sha2::tests::sha256_incremental_matches_oneshot ... ok
+test merkle::tests::merkle_4096_leaf_property ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 38 tests
+test claims::integration_tests::virtual_claim_mapping ... ok
+test claims::integration_tests::stub_mle_matches_mpoly ... ok
+test addr::tests::virtualization_roundtrip_and_tamper ... ok
+test dep::field::speed_tests::mul_matches_schoolbook ... ok
+test dep::field::tests::frobenius_is_field_hom ... ok
+test dep::mle::tests::eq_is_delta_on_booleans ... ok
+test addr::tests::bitbind_roundtrip_and_lie ... ok
+test dep::mle::tests::eq_table_matches_eq ... ok
+test dep::mle::tests::eval_mle_matches_direct_sum ... ok
+test dep::sumcheck::tests::interpolate_matches_polynomials ... ok
+test dep::mle::tests::lt_closed_form_matches_table_mle ... ok
+test dep::sumcheck::tests::late_start_tables_do_not_duplicate ... ok
+test dep::sumcheck::tests::repeated_factor_cubed ... ok
+test dep::sumcheck::two_eq_tests::two_eq_blocks_suffix ... ok
+test dep::sumcheck::tests::roundtrip_and_tamper ... ok
+test onehot::tests::nonempty_honest_and_holes ... ok
+test onehot::tests::delta_star_honest_and_tampered ... ok
+test onehot::tests::frobenius_and_eq_cube_identity ... ok
+test dep::field::tests::inv_roundtrip ... ok
+test dep::field::tests::monomials_reduce_exactly ... ok
+test dep::field::tests::mul_is_commutative_associative_distributive ... ok
+test router::tests::rst_support_matches_store_inc ... ok
+test dep::sumcheck::tests::eq_factor_spanning_a_suffix ... ok
+test tape::state_tape_tests::state_tape_roundtrip_and_tamper ... ok
+test shout::tests::shout_roundtrip_alpha0_and_tamper ... ok
+test router::closed_form_tests::eval_rst_composed_matches_manual_sum ... ok
+test tape::tests::tape_append_semantics_consistent ... ok
+test tape::tests::final_binding_roundtrip_and_tamper ... ok
+test tape::tests::placing_roundtrip ... ok
+test twist::tests::m0_regs_closed_form_matches_table ... ok
+test twist::tests::zero_tail_matches_full_table_mle ... ok
+test shout::gated_tests::gated_roundtrip_and_tamper ... ok
+test claims::integration_tests::stub_field_matches_mfield ... ok
+test router::tests::rsh_support_matches_apply_shift ... ok
+test twist::tests::identities_roundtrip_and_tamper ... ok
+test router::tests::stores_roundtrip_and_tamper ... ok
+test twist::m2_sweep_tests::twist_scale_sweep_2p8_to_2p12 ... ok
+test router::tests::shifts_roundtrip_and_tamper ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.18s
+
+
+running 130 tests
+test commit::tests::params_validation ... ok
+test commit::tests::chop_layout ... ok
+test evalarg::deep_schedule_tests::params_schedule_respects_window ... ok
+test commit::tests::row_opening_and_verification ... ok
+test commit::tests::commit_deterministic_same_input ... ok
+test commit::tests::encode_rows_are_rs_codewords ... ok
+test commit::tests::commit_deterministic_across_thread_counts ... ok
+test evalarg::mosaic_end_to_end::mosaic_batch_then_single_ligerito_open ... ok
+test evalarg::more_tests::verify_rejects_cross_statement_proof ... ok
+test evalarg::query_index_envelope::existing_small_query_stream_and_following_challenges_are_unchanged ... ok
+test evalarg::query_index_envelope::malformed_proof_at_every_advertised_shape_returns_false_without_abort ... ok
+test evalarg::query_index_envelope::wide_queries_are_distinct_sorted_full_width_and_replayable ... ok
+test evalarg::more_tests::prover_reuse_two_statements ... ok
+test evalarg::gtable_scaling::gtable_scaling_evidence ... ok
+test evalarg::size_and_ser_tests::proof_size_matches_design_model ... ok
+test evalarg::tests::batch_invert_exact_on_both_branches ... ok
+test evalarg::mosaic_end_to_end::measured_proof_bytes_match_model ... ok
+test evalarg::size_and_ser_tests::truncated_and_extended_serializations_rejected ... ok
+test commit::tests::streaming_encode_matches_materialized ... ok
+test commit::tests::wave_width_byte_identical ... ok
+test evalarg::tests::identity_level0_row_fold_and_sum ... ok
+test evalarg::tests::identity_paired_row_fold_levels_ge_1 ... ok
+test evalarg::tests::invert_slice_chunked_exact ... ok
+test evalarg::tests::lag_fused_matches_naive ... ok
+test evalarg::tests::lag_obstruction_our_rows_are_not_rank1 ... ok
+test evalarg::tests::lag_tensor_identity_holds_for_rank1_rows ... ok
+test evalarg::tests::g_closed_form_matches_materialized ... ok
+test evalarg::tests::roundtrip_k_image_points ... ok
+test evalarg::tests::determinism_across_runs_and_threads ... ok
+test evalarg::tests::roundtrip_single_level_and_edge_dims ... ok
+test evalarg::tests::wrong_v_and_wrong_r_rejected ... ok
+test evalarg::total::tests::independent_fold_subcube_and_coefficient_identities ... ok
+test evalarg::tests::roundtrip_all_sizes ... ok
+test evalarg::total::tests::malformed_geometry_rejects_without_large_allocation ... ok
+test evalarg::total::tests::mixed_bases_sizes_joint_roundtrip_and_rejections ... ok
+test evalarg::tests::lag_fused_matches_materialized ... ok
+test lagbench::lagbench_constant_weights ... ok
+test lagbench::lagbench_coset_step ... ok
+test lagbench::lagbench_gamma_bit_positions ... ok
+test lagbench::lagbench_gtau_inverse_weights ... ok
+test lagbench::lagbench_square_vs_mul ... ok
+test evalarg::tests::flip_any_byte_rejected ... ok
+test mosaic::tests::batch_roundtrip_and_tamper ... ok
+test evalarg::w3_schedule_tests::w3_params_schedule_roundtrip ... ok
+test evalarg::tests::streaming_open_proof_bytes_identical ... ok
+test mosaic::tests::batch_and_ringswitch_deterministic_across_threads ... ok
+test mosaic::tests::build_g_matches_registry ... ok
+test mosaic::tests::end_to_end_mosaic_then_ringswitch ... ok
+test mosaic::tests::eqfac_matches_eq_table ... ok
+test mosaic::tests::first_free_matches_brute_force ... ok
+test mosaic::tests::layout_disjoint_canonical ... ok
+test mosaic::tests::lift_exactness ... ok
+test mosaic::tests::overlap_predicate_matches_block_intersection ... ok
+test params::tests::chosen_schedule_minimizes_modeled_bytes ... ok
+test params::tests::envelope_rejects_beyond_max_log_len ... ok
+test params::tests::extended_corner_schedules_and_frozen_below ... ok
+test params::tests::growth_12_to_14_under_1_5x ... ok
+test params::tests::per_level_minimums_by_rate ... ok
+test params::tests::provable_bits_matches_exact_integer_comparison ... ok
+test params::tests::proven_window_at_deployed_s ... ok
+test params::tests::queries_meet_derived_minimum ... ok
+test params::tests::row15_union_at_extended_corner ... ok
+test params::tests::schedule_constraints_hold_for_8_to_36 ... ok
+test params::tests::size_table_matches_doc_comment ... ok
+test params::tests::worst_size_is_single_level ... ok
+test preprocess::tests::packing_matches_field_element_convention ... ok
+test mosaic::tests::blockwise_big_factorized_match_eager ... ok
+test preprocess::tests::ram0_pack_roundtrip ... ok
+test preprocess::tests::ram0_commit_and_open ... ok
+test preprocess::tests::rom_pack_roundtrip ... ok
+test preprocess::tests::rom_shape_math ... ok
+test preprocess::tests::vk_wire_len ... ok
+test ringswitch::tests::fast_transpose_matches_reference ... ok
+test ringswitch::tests::packing_roundtrip_and_convention ... ok
+test mosaic::tests::blockwise_capped_tabs_match_eager ... ok
+test ringswitch::tests::proofs_are_deterministic ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test ringswitch::tests::rs_debug_round0 ... ok
+test preprocess::tests::rom_opening_flow_end_to_end ... ok
+test ringswitch::tests::s_u_identity ... ok
+test evalarg::multilevel_tamper::flip_any_byte_rejected_multilevel ... ok
+test ringswitch::tests::transposition_matches_naive ... ok
+test rs::bench_ext::bench_extend_mu20_e3 ... ok
+test rs::tests::eval_positions_matches_eval_into ... ok
+test rs::tests::eval_positions_twisted_dense_matches_butterfly ... ok
+test rs::tests::eval3_matches_single ... ok
+test rs::tests::eval_positions_twisted_matches_eval_positions ... ok
+test rs::tests::fft_eval_matches_naive ... ok
+test rs::tests::fft_eval_padding_and_bound ... ok
+test ringswitch::tests::pair_selection_identity ... ok
+test ringswitch::tests::tamper_every_byte_rejected ... ok
+test rs::tests::frobenius_permutation_agrees_with_values ... ok
+test rs::tests::gt_w_matches_direct_g_eval ... ok
+test rs::tests::interp_eval_roundtrip ... ok
+test rs::tests::lagrange_row_codeword_property ... ok
+test rs::tests::gsplit_matches_reference_implementations ... ok
+test rs::tests::poly_shift_is_involution_and_correct ... ok
+test rs::tests::rs_extend_is_linear ... ok
+test rs::tests::lagrange_row_matches_naive ... ok
+test rs::tests::rs_extend_matches_naive_lagrange_eval ... ok
+test rs::tests::rs_extend_rate_message_block_preserved_and_naive ... ok
+test rs::tests::shift3_matches_single ... ok
+test rs::tests::shift_butterfly_matches_rec ... ok
+test rs::tests::sks_consts_all_single_bit ... ok
+test rs::tests::tensor_basis_matches_naive_monomial ... ok
+test rs::tests::tensor_bf_pass_group4_matches_scalar ... ok
+test rs::tests::tensor_butterfly_matches_old_path ... ok
+test rs::tests::tensor_butterfly_mul_model ... ok
+test rs::tests::fft_interp_matches_naive_lagrange ... ok
+test rs::tests::tensor_encode_matches_naive_eval ... ok
+test rs::tests::tensor_row_matches_encoder ... ok
+test rs::tests::tensor_same_code_as_lagrange ... ok
+test tower::gen_tool::gen_tower_snapshot ... ignored
+test tower::tests::first_fit_matches_literal_brute_force ... ok
+test tower::tests::g_and_w_match_products ... ok
+test tower::tests::g_is_linearized ... ok
+test tower::tests::pi_is_permutation_and_squares_correctly ... ok
+test tower::tests::point_is_bijective_on_small_k ... ok
+test tower::tests::tau_not_in_vk ... ok
+test tower::tests::tower_constants_match_algorithm ... ok
+test tower::tests::trace_functional_matches_definition ... ok
+test tower::tests::vk_closed_under_squaring_and_distinct ... ok
+test rs::tests::rs_extend_rate_into_par_matches_sequential ... ok
+test mosaic::tests::blockwise_matches_materialized ... ok
+test rs::tests::eval_subspace_parallel_matches_tree ... ok
+test rs::tests::tensor_butterfly_par_matches_sequential ... ok
+test evalarg::total::tests::joint_terminal_uses_canonical_recursion ... ok
+test evalarg::tests::honest_accepted_100_instances ... ok
+test evalarg::deep_schedule_tests::roundtrip_r3_deep_schedule ... ok
+
+test result: ok. 129 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.72s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test tampered_component_rejected_end_to_end ... ok
+test full_pipeline_determinism ... ok
+test mosaic_ringswitch_single_argument_e2e ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 14 tests
+test tests::eq_ab_and_eq_points_match_eq_table_and_eq_eval ... ok
+test tests::eq_bind_folds_the_eq_multilinear ... ok
+test tests::eq_table256_edge_points_and_embedding ... ok
+test tests::eq_bind256_and_eq_points256_consistency ... ok
+test tests::bind_layout_sanity ... ok
+test tests::eq_table_edge_points ... ok
+test tests::from_entries_matches_add_sequence_and_matvec_dense ... ok
+test tests::mle_bind_consistent_with_mle_eval ... ok
+test tests::sparse_matrix_matches_dense ... ok
+test tests::mle_eval256_matches_naive_lagrange_and_embedding ... ok
+test tests::sparse_matrix256_matches_dense_and_embedding ... ok
+test tests::mle_eval_matches_naive_lagrange_up_to_10_vars ... ok
+test tests::eq_table256_matches_eq_eval256_up_to_16_vars ... ok
+test tests::eq_table_matches_eq_eval_up_to_16_vars ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 81 tests
+test audit::tests::step_encoding_roundtrip ... ok
+test audit::tests::tree_paths_verify_and_reject_flips ... ok
+test audit::tests::requested_budget_rejects_non_halting_guest ... ok
+test audit::tests::requested_budget_exact_non_power_of_two_and_changed_rejection ... ok
+test c3::lz4_rowdiff::lz4_regs_witness_vs_sim_rowdiff ... ok
+test c3::tests::c3_battery_hot_cell_increment ... ok
+test c3::tests::c3_battery_binary_search ... ok
+test c3::tests::c3_battery_binary_search_seed_sweep has been running for over 60 seconds
+test c3::tests::c3_battery_erc20_transfer has been running for over 60 seconds
+test c3::tests::c3_battery_fibonacci has been running for over 60 seconds
+test c3::tests::c3_battery_lz4_decode has been running for over 60 seconds
+test c3::tests::c3_battery_pointer_chase has been running for over 60 seconds
+test c3::tests::c3_battery_radix_sort_u64 has been running for over 60 seconds
+test c3::tests::c3_battery_radix_sort_u64 ... ok
+test c3::tests::c3_battery_erc20_transfer ... ok
+test c3::tests::c3_battery_pointer_chase ... ok
+test c3::tests::c3_battery_fibonacci ... ok
+test c3::tests::c3_battery_stream_copy ... ok
+test c3::tests::c3_second_guest_roundtrip ... ok
+test c3::tests::c3_small_arom_ar3 ... ok
+test c3::tests::c3_small_arom_ar4 ... ok
+test c3::tests::c3_battery_lz4_decode ... ok
+test c3::tests::c3_small_arom_ar5 ... ok
+test c3::tests::continuity_claims_match_committed_g_and_reject_broken_edges ... ok
+test c3::tests::deterministic_twist_aux_matches_boolean_trace_tables ... ok
+test c3::tests::early_prefix_binds_key_header_input_output_and_commitment ... ok
+test c3::tests::c3_battery_varint_decode has been running for over 60 seconds
+test c3::tests::c3_roundtrip_wire_and_tamper ... ok
+test c3::tests::c3_small_arom_tiny3_exit ... ok
+test c3::tests::c3_small_arom_tiny4_shift ... ok
+test engine::tests::gate_selects_by_flags ... ok
+test ledger::tests::ledger_flags_undischarged ... ok
+test c3::tests::c3_small_arom_ar6 ... ok
+test memstages::embed_tests::expanded_factor_final_is_source_mle_at_mapped_point ... ok
+test memstages::pubtab_tests::eqm_tables_match_bit_definition ... ok
+test memstages::pubtab_tests::pubtab_shapes_match_materialized ... ok
+test c3::tests::c3_small_arom_tiny5_seedcmp ... ok
+test memstages::shout_j_tests::shout_j_exact_one_and_metadata_controls ... ok
+test memstages::shout_j_tests::shout_j_high_limbs_and_codec_framing ... ok
+test memstages::shout_j_tests::shout_j_malformed_support_and_geometry ... ok
+test memstages::shout_j_tests::shout_j_refinement_is_iff_at_most_one_exhaustive_four_rows ... ok
+test memstages::shout_j_tests::shout_j_split_witness_requires_common_commitment ... ok
+test memstages::tape_f256_tests::tape_f256_codec_retains_high_limbs_and_refuses_legacy_d4_width ... ok
+test memstages::tape_f256_tests::tape_f256_eq_matches_dense_rounds_including_high_lut_coordinates ... ok
+test memstages::tape_f256_tests::tape_f256_streaming_bits_and_public_output_match_dense_mle ... ok
+test memstages::tape_tests::carry_residual_identity_exact ... ok
+test memstages::tape_tests::tape_round_degree_schedules_pinned ... ok
+test memstages::pubtab_tests::tape_stage_long_output_roundtrip ... ok
+test memstages::tape_tests::tape_stage_rejects_short_output ... ok
+test memstages::tape_tests::tape_stage_carried_additions_roundtrip ... ok
+test memwire_stages256::tests::store_xfold_half_lazy_matches_materialized ... ok
+test memwire_stages::tests::store_xfold_half_lazy_matches_materialized ... ok
+test pcs::bit_table_tests::bit_table_opening_roundtrip_and_tamper ... ok
+test pcs::bit_table_tests::bit_table_opening_short_claims_zero_extend ... ok
+test pcs::params_declaration_tests::derived_union_verdicts_at_envelope_shapes ... ok
+test pcs::params_declaration_tests::magnetar_json_parameters_match_engine ... ok
+test memstages::tape_tests::tape_stage_roundtrip_and_tamper ... ok
+test pcs::tests::component_geometry_matches_vs_claims ... ok
+test pcs::tests::fibonacci_vs_pcs_roundtrip_and_tamper ... ok
+test pcs::tests::prepared_pcs_reports_bad_shape_and_short_vs_point ... ok
+test pcs::tests::prepared_pcs_wrapper_bytes_and_determinism ... ok
+test pcs::tests::prepared_pcs_early_vs_roundtrip_and_rejections ... ok
+test preprocess::tests::preprocess_commits_and_vk_shape ... ok
+test preprocess::tests::ram0_table_layout ... ok
+test preprocess::tests::rom_table_packing_roundtrip ... ok
+test protocol3::hash_tests::machine_constraint_hash_is_log_t_independent_and_a_rom_sensitive ... ok
+test protocol3::tests::bin_relation_is_full_s1 ... ok
+test protocol3::tests::converter_remap_preserves_satisfaction ... ok
+test protocol3::tests::gate_rejects_next_rows_and_bc_refs ... ok
+test protocol3::tests::real_guest_micro_pipeline_smoke ... ok
+test protocol3::tests::v22_gate_reports_current_marith_state ... ok
+test protocol3::vs_tests::dual_relation_is_log_t_independent ... ok
+test protocol3::vs_tests::dual_sats_over_real_witness ... ok
+test protocol3::vs_tests::dual_sats_over_real_witness_hot_cell ... ok
+test protocol3::vs_tests::fibonacci_vs_roundtrip_and_tamper ... ok
+test protocol::tests::sections_match_stage_order ... ok
+test state_continuity::tests::honest_chains_bind_both_components_and_full_field_codec ... ok
+test state_continuity::tests::successor_kernel_matches_independent_cube_sum ... ok
+test wire::tests::proof_roundtrip ... ok
+test wire::tests::public_json_roundtrip ... ok
+test wire::tests::vk_roundtrip ... ok
+test pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument ... ok
+test memstages::diet7_eval_bits::mle_eval_bits_matches_mle_eval_as_k ... ok
+test c3::tests::forged_entry_rejected has been running for over 60 seconds
+test c3::tests::forged_entry_rejected ... ok
+test c3::tests::records_counter_splice_preserving_xor_is_rejected_by_continuity has been running for over 60 seconds
+test c3::tests::records_counter_splice_preserving_xor_is_rejected_by_continuity ... ok
+test c3::tests::vk_mutations_never_panic_and_reject ... ok
+test c3::tests::c3_battery_varint_decode ... ok
+test c3::tests::c3_battery_binary_search_seed_sweep ... ok
+
+test result: ok. 81 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 308.88s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test pass_rows_satisfy ... ok
+test slti_negative_immediate_rows_satisfy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test driver_equivalence_with_mmem_engine ... ok
+test shout_roundtrip_and_tamper ... ok
+test twist_state_bindings_and_tamper ... ok
+test twist_tape_roundtrip_and_tamper ... ok
+test stage_proofs_wire_roundtrip_and_tamper ... ok
+test mosaic_standalone_roundtrip_and_tamper ... ok
+test router_store_consumes_fresh_claim_and_tamper ... ok
+test twist_ram_roundtrip_and_tamper ... ok
+test twist_regs_roundtrip_and_full_tamper ... ok
+test router_shift_roundtrip_and_tamper ... ok
+test full_pipeline_stage_order_ledger_and_determinism ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.12s
+
+
+running 4 tests
+test sparse_stage_claims_match_verifier ... ok
+test all_twist_geometries_use_high_limbs_and_bind_auxiliary_claims ... ok
+test regs_roundtrip_and_full_tamper ... ok
+test ram_roundtrip_and_full_tamper ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+
+running 13 tests
+test g_table_closed_form_equivalence ... ok
+test onehot_nonempty_sparse_matches_materialized ... ok
+test sparse_matches_dense_driver ... ok
+test regs_roundtrip_and_full_tamper ... ok
+test state_roundtrip_and_full_tamper ... ok
+test store_roundtrip_and_full_tamper ... ok
+test store_sparse_matches_dense ... ok
+test fibonacci_witness_roundtrip ... ok
+test ram0_opening_binds_iota_claims ... ok
+test ram_roundtrip_and_full_tamper ... ok
+test routers_at_n10_roundtrip ... ok
+test shift_roundtrip_and_full_tamper ... ok
+test shift_sparse_matches_dense ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.29s
+
+
+running 3 tests
+test final_state_high_limb_column_binding_and_codec ... ok
+test store_high_limb_weights_claims_and_canonical_decode ... ok
+test shift_high_limb_claims_match_source_and_public_routes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 1 test
+test shift_out_segment_matches_router_for_every_guest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 31 tests
+test r1cs::tests::matrix_eval_matches_dense_tables ... ok
+test r1cs::tests::toy_rejects_unsat ... ok
+test r1cs::tests::shape_validation ... ok
+test simd::tests::shared_structure_identity ... ok
+test r1cs::tests::toy_roundtrip ... ok
+test r1cs::prop_tests::random_tampering_always_rejects ... ok
+test r1cs::tests::toy_tamper ... ok
+test r1cs::tests::random_instances_roundtrip_and_tamper ... ok
+test r1cs::tests::brute_force_round_one_and_terminals ... ok
+test simd::tests::simd_rejects_wrong_instances ... ok
+test simd::tests::simd_brute_force_round_one ... ok
+test simd::tests::simd_roundtrip_random_identical_instances ... ok
+test tests::layout_partition ... ok
+test tests::layout_rejects_bad ... ok
+test tests::eq_and_mle_helpers ... ok
+test virtual_spartan::prop_tests::segment_identity_random_points ... ok
+test simd::tests::simd_tamper ... ok
+test virtual_spartan::tests::layout_log_cols_check ... ok
+test simd::tests::simd_roundtrip_bit_structure ... ok
+test sparse_outer::tests::sparse_outer_lazy_bool_matches_flat ... ok
+test zbits::tests::fold_segment_matches_naive ... ok
+test zbits::tests::from_packed_matches_from_bits ... ok
+test zbits::tests::witness_bits_packing_and_surface ... ok
+test zbits::tests::zlazy_fold_matches_materialized_chain ... ok
+test virtual_spartan::tests::virtual_rejects_unsat ... ok
+test virtual_spartan::tests::dual_relations_sat_and_roundtrip ... ok
+test virtual_spartan::tests::virtual_tamper ... ok
+test sparse_outer::tests::sparse_outer_lazy_matches_flat ... ok
+test sparse_outer::tests::sparse_outer_fused_matches_separate ... ok
+test virtual_spartan::prop_tests::random_virtual_tampering_always_rejects ... ok
+test sparse_outer::tests::sparse_outer_matches_dense ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.10s
+
+
+running 1 test
+test stub_commitment_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 3 tests
+test base_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test simd_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 4 tests
+test mhash_transcript_roundtrip ... ok
+test public_api_r1cs_roundtrip_and_tamper ... ok
+test simd_public_roundtrip_with_random_structure ... ok
+test virtual_public_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 29 tests
+test compact::shape_tests::s3_shapes_match_materialized ... ok
+test compact::tests::bits_matches_materialized ... ok
+test compact::shape_tests::s3_exact_geometry ... ok
+test compact::tests::lazy_bind_chain_direct ... ok
+test compact::tests::compact_matches_materialized ... ok
+test compact::shape_tests::sparse_byte_matches_materialized ... ok
+test compact::shape_tests::scattered_tape_regression ... ok
+test compact::tests::hinted_driver_matches_dense_eqm_shape ... ok
+test compact::shape_tests::ref_engine_sanity ... ok
+test compact::shape_tests::ref_engine_s1v_shape ... ok
+test tests::bad_shape_rejected ... ok
+test tests::bind_layout_sanity ... ok
+test compact::tests::tab8_matches_tab ... ok
+test compact::tests::tab8_packed_matches_flat ... ok
+test compact::tests::lazy_byte_binds_match_eager ... ok
+test compact::tests::lazy_byte_h3_shape ... ok
+test tests::round_trip_native_f256_products ... ok
+test tests::eq_weighted_form_matches_brute_force ... ok
+test tests::degree_five_product ... ok
+test tests::vandermonde_recovers_known_polynomials ... ok
+test tests::tamper_detection_exhaustive ... ok
+test tests::zero_rounds_instance ... ok
+test tests::verify_sum_fold_matches_round_with ... ok
+test tests::multithreaded_prove_bit_identical ... ok
+test compact::tests::hinted_drivers_match_dense_scattered ... ok
+test tests::r1cs_eq_check_matches_generic ... ok
+test compact::tests::sparse_matches_materialized ... ok
+test tests::round_trip_random_products ... ok
+test compact::tests::sparse8_matches_tab8_onehot ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.35s
+
+
+running 3 tests
+test canonical_frame_exact_bytes_and_separation ... ok
+test generic_compact_fresh_transcript_and_adaptive_cubic_edit ... ok
+test compact_variable_degree_schedule_transcript_roundtrip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 21 tests
+test abi::tests::fault_display_is_loud_and_specific ... ok
+test abi::tests::outcome_accessors ... ok
+test decode::tests::every_base_opcode_decodes ... ok
+test decode::tests::immediates_sign_extend ... ok
+test decode::tests::rejects_all_nonbase ... ok
+test decode::tests::shifts_take_full_shamt ... ok
+test elf::tests::bss_tail_of_xseg_reads_zero_words ... ok
+test elf::tests::load_roundtrip ... ok
+test elf::tests::overlap_rejected ... ok
+test elf::tests::rejects_pt_note ... ok
+test elf::tests::zero_phnum_loads_but_fetch_faults_at_runtime ... ok
+test micro::tests::halt_and_padding ... ok
+test rom::tests::routing_encoding_is_frozen_pair ... ok
+test rom::tests::row_bit_layout_matches_spec_ranges ... ok
+test sha256::tests::fips_vectors ... ok
+test virt::tests::block_lengths_and_retire ... ok
+test virt::tests::invalid_word_rejected ... ok
+test virt::tests::determinism_same_bytes_same_rows ... ok
+test virt::tests::jalr_pair_rd_zero_uses_commit_add ... ok
+test rom::tests::diet2_predecode_is_exact_decode_of_serialized_fields ... ok
+test sha256::tests::million_a ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 27 tests
+test directed_auipc ... ok
+test directed_jal_jalr ... ok
+test directed_branches ... ok
+test differential_risky_fault_equality ... ok
+test directed_op_imm ... ok
+test directed_pc64_links_and_targets ... ok
+test directed_stores ... ok
+test directed_loads ... ok
+test directed_system_and_x0 ... ok
+test directed_w_ops ... ok
+test directed_op ... ok
+test directed_w_shifts_register_amount_mask ... ok
+test ecall2_read_offsets ... ok
+test ecall3_len_faults_and_values ... ok
+test ecall93_halts_before_tail ... ok
+test ecall_invalid_a7_and_exit_nonzero ... ok
+test fault_store_straddles_xseg_end ... ok
+test faults_fetch_decode ... ok
+test jalr_rd_equals_rs1 ... ok
+test faults_memory ... ok
+test loader_rejection_matrix ... ok
+test sp_is_initialized ... ok
+test whole_fibonacci ... ok
+test whole_hot_cell_increment ... ok
+test directed_lui ... ok
+test differential_safe_per_instruction ... ok
+test ecall3_output_cap ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 22 tests
+test gate_d5_block_head_and_eff_pc ... ok
+test gate_determinism ... ok
+test gate_edge_infinite_loop_budget ... ok
+test gate_edge_top_of_memory_store ... ok
+test gate_expansion_table_shape ... ok
+test gate_d4_tmp_cell_and_rd0_shifts ... ok
+test gate_halt_padding_records ... ok
+test gate_edge_partial_trailing_word ... ok
+test gate_lui_auipc_sign ... ok
+test gate_faults_agree ... ok
+test gate_rom_layout_invariants ... ok
+test gate_columns_and_layout ... ok
+test gate_pc64_targets_and_links ... ok
+test gate_w_shifts_big_amounts ... ok
+test gate_workloads_abi_conformance ... ok
+test gate_large_program_expansion ... ok
+test bench_micro_throughput ... ok
+test gate_fuzz_random_datapath ... ok
+test gate_v_bounds_measured ... ok
+test bench_micro_mem_throughput ... ok
+test gate_workloads_cross_validate ... ok
+test gate_boundary_immediates ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+
+running 3 tests
+test fresh_elf_raw_header_edges ... ok
+test fresh_elf_directed_layout_edges ... ok
+test fresh_elf_random_layouts_three_way ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+
+running 3 tests
+test fuzz_differential_more_seeds ... ok
+test fuzz_loader_never_panics ... ok
+test fuzz_decode_never_panics ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 1 test
+test micro_cycle_census ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test workloads_random_seed_fuzz ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test differential_vs_mvm ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 2 tests
+test workload_cycle_counts ... ok
+test workloads_via_reference_interpreter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test expansion_vectors ... ok
+test rejects_forbidden ... ok
+test relocation_preserves_targets ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test exhaustive_halfword_sweep ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

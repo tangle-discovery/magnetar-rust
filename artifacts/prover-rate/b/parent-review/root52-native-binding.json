@@ -1,0 +1,326 @@
+{
+  "candidate": "52c1519+virtual36496cdd+combined-domain-v5",
+  "hashes": {
+    "audit-target/release/magnetar-preprocess": "1f60687fd512b70cb641e10448b987fd772838ff5acd23a894533eb00cce65a6",
+    "audit-target/release/magnetar-prove": "e9fc3fd5d0dcf2f4654b5ef4f1f9df70afb94614663e6aa293a12255da1195d6",
+    "audit-target/release/magnetar-verify": "4d473fbbe652f76c70e3bf5e31652b7ccaacc7fb7c3622d0f752d307e87fd664",
+    "audit/guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "repo/artifacts/prover-rate/b/parent-review/root52-native/input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+  },
+  "controls": {
+    "honest": 1,
+    "rejected": 17,
+    "queue_steps": 1059,
+    "proof_bytes": 3727704,
+    "observations": [
+      {
+        "name": "honest",
+        "exit": 0,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/honest.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+        "stderr": "[verify-warm] run 1/1 106.79 ms ACCEPT\n"
+      },
+      {
+        "name": "missing_consumer",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/missing_consumer.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "263e69b69f112bbdde130ded10300d7c7aed99521fe4067da207f59dbcc74fac",
+        "stderr": "[verify-warm] run 1/1 81.60 ms REJECT\nmagnetar-verify: REJECT \u2014 missing virtual consumer proof\n"
+      },
+      {
+        "name": "extra_consumer",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/extra_consumer.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "2771831a87b7d184568677c38b43cd65b929e93b9deab7cceed361b57cd58467",
+        "stderr": "[verify-warm] run 1/1 74.61 ms REJECT\nmagnetar-verify: REJECT \u2014 unused virtual consumer proof\n"
+      },
+      {
+        "name": "reordered_consumers",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/reordered_consumers.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "8bd7aba9e72634e7b2cc9697fd9b4990dab7d620ad640f4047ba0c1dd21505ec",
+        "stderr": "[verify-warm] run 1/1 25.80 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue consumer substitution\n"
+      },
+      {
+        "name": "direct_as_virtual_consumer",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/direct_as_virtual_consumer.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "51878f6375d8092d8c642ea1e9f2678c0dd8b3a606187af41f98045c1d4aeb99",
+        "stderr": "[verify-warm] run 1/1 24.71 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec consumer\n"
+      },
+      {
+        "name": "terminal_high_limb_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/terminal_high_limb_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "473a0696ecac9d8f0d26214391180b1c9801c99f9b5ddb7f566117dd64f6535f",
+        "stderr": "[verify-warm] run 1/1 72.91 ms REJECT\nmagnetar-verify: REJECT \u2014 sumcheck: FinalMismatch\n"
+      },
+      {
+        "name": "terminal_low_limb_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/terminal_low_limb_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "c9056afff354179e0cac4d67845f71c9fa42379d6128f147095d0b19571540ec",
+        "stderr": "[verify-warm] run 1/1 76.92 ms REJECT\nmagnetar-verify: REJECT \u2014 sumcheck: FinalMismatch\n"
+      },
+      {
+        "name": "exact_one_terminal_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/exact_one_terminal_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "45bd6cb25265d7871851de456305186ef5ffb585ce24dc533936be68d5ed66f2",
+        "stderr": "[verify-warm] run 1/1 34.90 ms REJECT\nmagnetar-verify: REJECT \u2014 nonempty \u03c1* mismatch\n"
+      },
+      {
+        "name": "queue_truncated",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/queue_truncated.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "ea1b0629b8bc98500fa4456646063c325dd57fea7d13478b532377cf64109d95",
+        "stderr": "[verify-warm] run 1/1 26.65 ms REJECT\nmagnetar-verify: REJECT \u2014 truncated input\n"
+      },
+      {
+        "name": "queue_trailing",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/queue_trailing.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "39d056bbb1ada2bbd484c3f60f0884ba20ecc6311df95100466207467874f1b8",
+        "stderr": "[verify-warm] run 1/1 34.28 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue trailing bytes\n"
+      },
+      {
+        "name": "queue_version",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/queue_version.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "f30be2a911d441de5329c216a9290655da5e77f5bcf734d50c075e8bcf92fb51",
+        "stderr": "[verify-warm] run 1/1 24.99 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec version/size\n"
+      },
+      {
+        "name": "queue_count_bound",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/queue_count_bound.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "84814aa7843ee687a3cd571ab5d1da7d9467327fb47cbd338884f7faa31bf5dd",
+        "stderr": "[verify-warm] run 1/1 26.78 ms REJECT\nmagnetar-verify: REJECT \u2014 virtual queue codec count\n"
+      },
+      {
+        "name": "online_root_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/online_root_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "1bf7fc86d5f46af73589f6d6c25d5aa342286e39e76520c16fa0e29560498f8f",
+        "stderr": "[verify-warm] run 1/1 9.18 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+      },
+      {
+        "name": "joint_terminal_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/joint_terminal_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "89a04935ed77ab3de2c4851dbd297190890b6b7e70e2ffe1180b15fb2f0ea517",
+        "stderr": "[verify-warm] run 1/1 93.05 ms REJECT\nmagnetar-verify: REJECT \u2014 joint direct PCS evaluation rejected\n"
+      },
+      {
+        "name": "input_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/input_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/input_substitution.json"
+        ],
+        "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+        "stderr": "[verify-warm] run 1/1 10.23 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+      },
+      {
+        "name": "output_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/output_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/output_substitution.json"
+        ],
+        "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+        "stderr": "[verify-warm] run 1/1 10.15 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+      },
+      {
+        "name": "requested_cycles_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/vk.bin",
+          "--cycles",
+          "8192",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/requested_cycles_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+        "stderr": "[verify-warm] run 1/1 4.75 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 8192\n"
+      },
+      {
+        "name": "key_root_substitution",
+        "exit": 1,
+        "argv": [
+          "/home/agent/workspace/audit-target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/substituted-key.bin",
+          "--cycles",
+          "4096",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/key_root_substitution.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-native/public.json"
+        ],
+        "proof_sha256": "70c4adadc91b882432c0035de0031dc44383a1e1583376054ed136f90493cc87",
+        "stderr": "[verify-warm] run 1/1 9.59 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+      }
+    ],
+    "scope": "native integrated uncommitted queue with direct G and one canonical joint PCS; not full NI/security theorem"
+  },
+  "scope": "native4k prototype checks; verifiercwd containsno program but OSread-denial not asserted; fullNI and paperperformance unknown"
+}

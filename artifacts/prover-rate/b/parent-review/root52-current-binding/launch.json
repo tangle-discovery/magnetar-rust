@@ -1,0 +1,156 @@
+{
+  "kind": "evidence",
+  "scope": "isolated candidate validation; no e20 run",
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/audit/scripts/check-current-binding.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/parent-review/root52-binding-data",
+    "--seed",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  ],
+  "cwd": "/home/agent/workspace/audit",
+  "controller_pid": 2472230,
+  "utc": "2026-11-01T06:27:33Z",
+  "hostname": "eb4cc0adc7a2",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "base": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "candidate": "52c1519+virtual36496cdd+combined-domain-v5",
+  "runner": {
+    "bytes": 3287,
+    "sha256": "abd497d4dd13f9572ddd3917158e7cd5c6901f89fcb63a87d13eea8eaf4deef0"
+  },
+  "sources": {
+    "Cargo.lock": {
+      "bytes": 3266,
+      "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+    },
+    "Cargo.toml": {
+      "bytes": 733,
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+    },
+    "crates/mpcs/src/evalarg.rs": {
+      "bytes": 117751,
+      "sha256": "c71fffd573ce6517c1c3df86d1eb4a4bb9f70513d2557b0ffff0a7aaba52f374"
+    },
+    "crates/mpcs/src/evalarg/total.rs": {
+      "bytes": 17121,
+      "sha256": "cfa4e5668eeaa4b898bd2142017efa2c689b821a62c0181c1feb9b6fc4c6a3d0"
+    },
+    "crates/mpcs/src/evalarg/total/tests.rs": {
+      "bytes": 11498,
+      "sha256": "24cab6576b6c1ee87af37034e1ecf5b4103948ce6d2f1b9a0bb47d63c367a2c3"
+    },
+    "crates/mprove/examples/direct-layout-probe.rs": {
+      "bytes": 1919,
+      "sha256": "457661eaeda135b66c32453ae30c3b6081743b23c7797f6ee2b81c1adddaad8b"
+    },
+    "crates/mprove/examples/virtual-consumer-probe.rs": {
+      "bytes": 27681,
+      "sha256": "e8a667a984df529fa80d01eed970c7c3cfa3eef8de64cd25ab83be2d3fe68632"
+    },
+    "crates/mprove/examples/virtual-queue-probe.rs": {
+      "bytes": 7615,
+      "sha256": "a2775e01d3b28ad86edfe21f1ab340c49886d50add9631204ffc3efc537b2b13"
+    },
+    "crates/mprove/examples/virtual-trace-probe.rs": {
+      "bytes": 6307,
+      "sha256": "ebef3aae18d4c38934337a74f0b696c2a63bc430181704ac245362c6822e2b5e"
+    },
+    "crates/mprove/examples/virtual-vs-probe.rs": {
+      "bytes": 11904,
+      "sha256": "23307c559f08ea2d50d83e3ad89d9d179672a48042401290a66295b3cb943475"
+    },
+    "crates/mprove/src/c3.rs": {
+      "bytes": 110172,
+      "sha256": "4856c52bd76739112d81d8e8ce4330a8d6dad352e130d72912a04bfc0d0b4f07"
+    },
+    "crates/mprove/src/lib.rs": {
+      "bytes": 2400,
+      "sha256": "6e8bd3858c1cb9caadb0a4134490fc4f141211fdf48d6e8270c9ad95c5669488"
+    },
+    "crates/mprove/src/memwire256.rs": {
+      "bytes": 92714,
+      "sha256": "1a0beb70fe7c639ac2c77f0fd67cef16a93e61d25294117f3de0b057cece602f"
+    },
+    "crates/mprove/src/memwire_stages256.rs": {
+      "bytes": 68717,
+      "sha256": "7f1986637c251fa7e3326b9d88c15e8c7b544e2c0d3ee46dc5b017688809fcfd"
+    },
+    "crates/mprove/src/pcs.rs": {
+      "bytes": 74036,
+      "sha256": "2e2046ff9b83f2cfaa8187d1612340bf09aa15e82861cd8790f90e0f175f1d27"
+    },
+    "crates/mprove/src/pcs/total.rs": {
+      "bytes": 11317,
+      "sha256": "57ff0773f2e0ce867fc81a4352efb43c8c51ee3bfb186edc72bc4e4306e07e03"
+    },
+    "crates/mprove/src/pcs/total/tests.rs": {
+      "bytes": 5836,
+      "sha256": "32e8e452f07f9fe84430e6ab04b4f0beb607fb81c3c5ed1293928064286d60ec"
+    },
+    "crates/mprove/src/pcs/virtual_boundary.rs": {
+      "bytes": 7057,
+      "sha256": "298fc448d3a6fe94ca808cf680b7a59084f0926aeb07f0280490dac8f843892e"
+    },
+    "crates/mprove/src/preprocess.rs": {
+      "bytes": 10636,
+      "sha256": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb"
+    },
+    "crates/mprove/src/virtual_discharge.rs": {
+      "bytes": 15647,
+      "sha256": "2284b0322289b948a7ade76e126e7e2bd66018517e53f2614777d0c4c0accd3b"
+    },
+    "crates/mprove/src/virtual_pullback.rs": {
+      "bytes": 25121,
+      "sha256": "a59ec6325fc763dab3c51c2d2003d535196cb4f79add2c99aaaaf298ddfaae61"
+    },
+    "crates/mprove/src/virtual_queue.rs": {
+      "bytes": 16002,
+      "sha256": "77a89610dbc9a67979628d4d3d247cd16216ca60fd796ea2cb3970841540f9c6"
+    },
+    "magnetar.json": {
+      "bytes": 1831,
+      "sha256": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+    },
+    "scripts/check-current-binding.rs": {
+      "bytes": 5633,
+      "sha256": "c40bbec876beb75e79083be0debe3c0818ffbb9f4c9109300c3e6ae190a9220f"
+    }
+  },
+  "candidate_patch": {
+    "bytes": 211420,
+    "sha256": "606756fd5d9b198d1449c3a09cfa982be7fe5d8251381fbfa6b688700ada81cb"
+  },
+  "env": {
+    "CARGO_HOME": "/home/agent/.cargo",
+    "RUSTUP_HOME": "/home/agent/.rustup",
+    "RUSTUP_TOOLCHAIN": "1.90.0",
+    "CARGO_TARGET_DIR": "/home/agent/workspace/audit-target",
+    "CARGO_BUILD_JOBS": "2",
+    "RAYON_NUM_THREADS": null,
+    "RUSTFLAGS": null,
+    "RUSTC_WRAPPER": "",
+    "RUSTC_WORKSPACE_WRAPPER": ""
+  },
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n"
+}
