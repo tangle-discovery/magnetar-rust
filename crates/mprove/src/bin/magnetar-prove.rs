@@ -80,13 +80,13 @@ fn main() -> ExitCode {
 fn run(program: &str, input: &str, cycles: u32, proof: &str, public: &str) -> Result<(), String> {
     let prog = std::fs::read(program).map_err(|e| format!("read {program}: {e}"))?;
     let inp = std::fs::read(input).map_err(|e| format!("read {input}: {e}"))?;
-    if inp.len() > 32 {
-        return Err("input longer than 32 bytes".into());
+    if inp.len() != 32 {
+        return Err("input must be exactly 32 bytes".into());
     }
     if cycles == 0 {
         return Err("--cycles must be a positive integer".into());
     }
-    let seed = mprove::audit::pad_input(&inp);
+    let seed: [u8; 32] = inp.try_into().expect("input length checked");
     match mprove::engine::Scheme::active() {
         mprove::engine::Scheme::Audit => {
             let out = mprove::audit::prove(&prog, &seed, cycles)?;

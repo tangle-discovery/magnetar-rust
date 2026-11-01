@@ -1,0 +1,221 @@
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+warning: method `name` is never used
+  --> crates/mvm/tests/../../../guests/tests/workloads.rs:34:8
+   |
+33 | pub trait Engine {
+   |           ------ method in this trait
+34 |     fn name(&self) -> &'static str;
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `test_seeds` is never used
+  --> crates/mvm/tests/../../../guests/tests/workloads.rs:39:8
+   |
+39 | pub fn test_seeds() -> Vec<(&'static str, [u8; 32])> {
+   |        ^^^^^^^^^^
+
+warning: function `sha256_selfcheck` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:183:8
+    |
+183 | pub fn sha256_selfcheck() {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `sha3_256` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:274:8
+    |
+274 | pub fn sha3_256(data: &[u8]) -> [u8; 32] {
+    |        ^^^^^^^^
+
+warning: function `keccak_selfcheck` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:298:8
+    |
+298 | pub fn keccak_selfcheck() {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `run_all` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:585:8
+    |
+585 | pub fn run_all(engine: &dyn Engine, max_cycles: u64) {
+    |        ^^^^^^^
+
+warning: `mvm` (test "workloads_fuzz") generated 6 warnings
+warning: unused variable: `sd`
+    --> crates/mvm/tests/expansion.rs:2372:22
+     |
+2372 |     let (sa, sb, sc, sd) = (
+     |                      ^^ help: if this is intentional, prefix it with an underscore: `_sd`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: `mvm` (lib test) generated 1 warning (1 duplicate)
+warning: `mvm` (test "expansion") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 12.90s
+     Running unittests src/lib.rs (target/release/deps/mvm-89d77f90cfc623c1)
+
+running 21 tests
+test abi::tests::fault_display_is_loud_and_specific ... ok
+test decode::tests::every_base_opcode_decodes ... ok
+test abi::tests::outcome_accessors ... ok
+test decode::tests::rejects_all_nonbase ... ok
+test decode::tests::immediates_sign_extend ... ok
+test decode::tests::shifts_take_full_shamt ... ok
+test elf::tests::bss_tail_of_xseg_reads_zero_words ... ok
+test elf::tests::load_roundtrip ... ok
+test elf::tests::overlap_rejected ... ok
+test elf::tests::rejects_pt_note ... ok
+test elf::tests::zero_phnum_loads_but_fetch_faults_at_runtime ... ok
+test micro::tests::halt_and_padding ... ok
+test rom::tests::routing_encoding_is_frozen_pair ... ok
+test rom::tests::row_bit_layout_matches_spec_ranges ... ok
+test sha256::tests::fips_vectors ... ok
+test virt::tests::block_lengths_and_retire ... ok
+test virt::tests::determinism_same_bytes_same_rows ... ok
+test virt::tests::invalid_word_rejected ... ok
+test virt::tests::jalr_pair_rd_zero_uses_commit_add ... ok
+test sha256::tests::million_a ... ok
+test rom::tests::diet2_predecode_is_exact_decode_of_serialized_fields ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/mkguest.rs (target/release/deps/mkguest-c404c1ca6a536823)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/mvmbench.rs (target/release/deps/mvmbench-176628d09bf9b2a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conformance.rs (target/release/deps/conformance-b1888a322fd74411)
+
+running 27 tests
+test directed_auipc ... ok
+test directed_branches ... ok
+test directed_jal_jalr ... ok
+test directed_loads ... ok
+test directed_lui ... ok
+test directed_op ... ok
+test directed_op_imm ... ok
+test directed_system_and_x0 ... ok
+test directed_stores ... ok
+test directed_pc64_links_and_targets ... ok
+test directed_w_ops ... ok
+test directed_w_shifts_register_amount_mask ... ok
+test ecall2_read_offsets ... ok
+test ecall3_len_faults_and_values ... ok
+test ecall93_halts_before_tail ... ok
+test ecall_invalid_a7_and_exit_nonzero ... ok
+test fault_store_straddles_xseg_end ... ok
+test faults_fetch_decode ... ok
+test faults_memory ... ok
+test jalr_rd_equals_rs1 ... ok
+test loader_rejection_matrix ... ok
+test sp_is_initialized ... ok
+test whole_fibonacci ... ok
+test whole_hot_cell_increment ... ok
+test differential_risky_fault_equality ... ok
+test ecall3_output_cap ... ok
+test differential_safe_per_instruction ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/expansion.rs (target/release/deps/expansion-12c0e46bb4d57c5d)
+
+running 22 tests
+test gate_columns_and_layout ... ok
+test gate_edge_partial_trailing_word ... ok
+test gate_d5_block_head_and_eff_pc ... ok
+test gate_edge_infinite_loop_budget ... ok
+test gate_expansion_table_shape ... ok
+test gate_edge_top_of_memory_store ... ok
+test gate_faults_agree ... ok
+test gate_halt_padding_records ... ok
+test gate_lui_auipc_sign ... ok
+test gate_d4_tmp_cell_and_rd0_shifts ... ok
+test gate_pc64_targets_and_links ... ok
+test gate_rom_layout_invariants ... ok
+test gate_w_shifts_big_amounts ... ok
+test gate_determinism ... ok
+test gate_workloads_abi_conformance ... ok
+test gate_large_program_expansion ... ok
+test bench_micro_throughput ... ok
+test gate_v_bounds_measured ... ok
+test gate_fuzz_random_datapath ... ok
+test gate_workloads_cross_validate ... ok
+test bench_micro_mem_throughput ... ok
+test gate_boundary_immediates ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/fresh_elf_layouts.rs (target/release/deps/fresh_elf_layouts-24ce08fa27865bb1)
+
+running 3 tests
+test fresh_elf_raw_header_edges ... ok
+test fresh_elf_directed_layout_edges ... ok
+test fresh_elf_random_layouts_three_way ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+
+     Running tests/fuzz.rs (target/release/deps/fuzz-46367fba150e3283)
+
+running 3 tests
+test fuzz_differential_more_seeds ... ok
+test fuzz_loader_never_panics ... ok
+test fuzz_decode_never_panics ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/micro_census.rs (target/release/deps/micro_census-a53e68d87f22164b)
+
+running 1 test
+test micro_cycle_census ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests/refvm.rs (target/release/deps/refvm-1533d38b1749db61)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vectors.rs (target/release/deps/vectors-3c6b7d42ce08609a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/workloads.rs (target/release/deps/workloads-ddda4061629b9323)
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/workloads_fuzz.rs (target/release/deps/workloads_fuzz-9f7d5e1717fc750a)
+
+running 1 test
+test workloads_random_seed_fuzz ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+   Doc-tests mvm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

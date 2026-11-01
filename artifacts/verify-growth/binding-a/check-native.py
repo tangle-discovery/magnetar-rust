@@ -104,7 +104,8 @@ def main():
                    binary_hashes={n: digest(bins / n) for n in ['magnetar-preprocess', 'magnetar-prove', 'magnetar-verify']},
                    guest_hashes={n: digest(root / 'guests' / (n + '.elf')) for n in ['fibonacci', 'stream-copy']},
                    source_hashes={n: digest(root / n) for n in ['crates/mprove/src/wire.rs', 'crates/mprove/src/c3.rs',
-                       'crates/mprove/src/bin/magnetar-prove.rs', 'crates/mprove/src/bin/magnetar-verify.rs']},
+                       'crates/mprove/src/lib.rs', 'crates/mprove/src/public_json.rs',
+                       'crates/mprove/src/bin/magnetar-prove.rs', 'crates/mprove/src/bin/magnetar-verify.rs'] if (root / n).exists()},
                    driver_sha256=digest(Path(__file__)),
                    hashes={str(x.relative_to(dest)): digest(x) for x in dest.iterdir() if x.is_file()},
                    scope='Local defensive native controls; program absent from cwd; no OS jail or hidden acceptance claim')
