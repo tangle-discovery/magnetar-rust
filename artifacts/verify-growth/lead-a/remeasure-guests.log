@@ -1,0 +1,3 @@
+keccak-f1600: retired=5535..5535 within4096=False
+sha256-merkle-path: retired=23415..23417 within4096=False
+GUEST_REMEASUREMENT_MATCH=True cases=10 budget_eligible=False

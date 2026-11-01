@@ -1,0 +1,400 @@
+{
+  "candidate_commit": "da8358f50f449ea9436e8987d30bc8712126dbec",
+  "lead_commit": "3dd59d536de6d275db1f483c1e18da1320380733",
+  "source_hashes": {
+    "keccak-f1600": {
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "source_sha256": "3ff35d4344cbbdfbfc21b738619d9949f664486cbca670fe546b5d81e1eaf6ea"
+    },
+    "sha256-merkle-path": {
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "source_sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3"
+    }
+  },
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "script_sha256": "57c270c60e957d86c05dc87ad7118e9b962278f519f3f4529811852c0fe697b6",
+  "host": {
+    "system": "Linux",
+    "node": "c186cf3ce455",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_label": "zero",
+      "baseline_retired": 7038,
+      "candidate_retired": 5535,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5535\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_label": "sequential",
+      "baseline_retired": 7038,
+      "candidate_retired": 5535,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5535\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "seed_label": "ones",
+      "baseline_retired": 7038,
+      "candidate_retired": 5535,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+          "stderr": "cycles: 5535\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "seed_label": "alternating",
+      "baseline_retired": 7038,
+      "candidate_retired": 5535,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5\n",
+          "stderr": "cycles: 5535\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+      "seed_label": "fresh0",
+      "baseline_retired": 7038,
+      "candidate_retired": 5535,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/keccak-f1600.elf",
+            "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "2617596230aafeced0750837ed35c38d73d7a249f5db2e374751160144506933c6893201f1fd44294c9400c2d47a26741605b25239b9bb4f0a5e4d048e3046fee17c7420dbe1446ee24639fe43c4b3206e5a17fc9635ca6b124386eca13f5ae59b02d83540a2fa98181598a7066f8a25a8aa921d6f885e50c7b36f74dd56f362671628784739e582bc8c23623faad793e3ed4fdf075f4a80d21c662f7e968e70c04ceb9f2602ab0f9386bc5c954127baa6f6a0fd22b3d785f9da3ba4dedd3d647d283cdac2df1a39\n",
+          "stderr": "cycles: 5535\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seed_label": "zero",
+      "baseline_retired": 32651,
+      "candidate_retired": 23417,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23417\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "seed_label": "sequential",
+      "baseline_retired": 32651,
+      "candidate_retired": 23417,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23417\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "seed_label": "ones",
+      "baseline_retired": 32653,
+      "candidate_retired": 23415,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+          "stderr": "cycles: 23415\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "seed_label": "alternating",
+      "baseline_retired": 32651,
+      "candidate_retired": 23416,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774\n",
+          "stderr": "cycles: 23416\n",
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+      "seed_label": "fresh0",
+      "baseline_retired": 32653,
+      "candidate_retired": 23415,
+      "within4096": false,
+      "output_matches": true,
+      "cases": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "match": true
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth/lead-a/candidate-da8358f/sha256-merkle-path.elf",
+            "d32312b99860471530c77fc421c04ef97f0207e71e438fca134ae625f7dd75dc",
+            "--cycles",
+            "4194304"
+          ],
+          "exit": 0,
+          "stdout": "2ddea6070184847e7574364239dcc4ee1024d8b298fa45db7e67d87bbcbad9f2\n",
+          "stderr": "cycles: 23415\n",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "scope": "Same-host independent count/output remeasurement of worker candidate; partial progress, no hidden acceptance, QEMU rerun, or ISA lower-bound claim."
+}
