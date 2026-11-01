@@ -1,0 +1,87 @@
+{
+  "phase": "BEFORE",
+  "source_code_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "artifact_commit": "1a29d1e4a98bf2e46f4ffb84a83004efbfcb9862",
+  "host": "745eec56e9e5",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "cpuset": "0-15",
+  "threads": 8,
+  "binaries_sha256": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magnetar-stage-bench": "1fd0a40636d83b4e420248a57880b6068c851194a12f57fefb1500557cb4b291",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  },
+  "e12": {
+    "total_bytes": 537860,
+    "Mosaic_bytes": 287016,
+    "log_t": 12,
+    "retired": 3141,
+    "sections": {
+      "requested_cycles": {
+        "offset": 20,
+        "bytes": 4
+      },
+      "VS": {
+        "offset": 28,
+        "bytes": 9676
+      },
+      "registers": {
+        "offset": 9708,
+        "bytes": 67220
+      },
+      "RAM": {
+        "offset": 76932,
+        "bytes": 91520
+      },
+      "tape": {
+        "offset": 168456,
+        "bytes": 30796
+      },
+      "scan": {
+        "offset": 199256,
+        "bytes": 30704
+      },
+      "state": {
+        "offset": 229964,
+        "bytes": 3064
+      },
+      "shift": {
+        "offset": 233032,
+        "bytes": 6372
+      },
+      "store": {
+        "offset": 239408,
+        "bytes": 5936
+      },
+      "Shout": {
+        "offset": 245348,
+        "bytes": 5492
+      },
+      "Mosaic": {
+        "offset": 250844,
+        "bytes": 287016
+      }
+    },
+    "proof_sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+    "elf": "guests/scale/bin/fibonacci-scale.e12.elf",
+    "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "input_sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+    "input_hex": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+    "honest_verify_exit": 0
+  },
+  "e20": {
+    "total_bytes": "UNKNOWN",
+    "Mosaic_bytes": "UNKNOWN",
+    "state": "native prove running; same input, fibonacci-scale.e20.elf"
+  },
+  "security": {
+    "established_bits": 0,
+    "queries": 149,
+    "rate": 0.125,
+    "scope": "diagnostic; required whole-system premises open"
+  },
+  "source_hashes_file": "source-hashes.json"
+}

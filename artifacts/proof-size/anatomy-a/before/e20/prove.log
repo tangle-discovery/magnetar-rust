@@ -1,0 +1,9 @@
+[c3-timing]       guest_exec     start 
+[c3-timing]         build_vs    10.852 s
+[c3-timing]      pcs:build_g    17.459 s
+[c3-timing]         pcs:pack     0.000 s
+[mpcs-timing]            enc:wave-geom wave=16x1 of 64 cols (per-col 256 MiB, per-leaf-thread 96 MiB)
+[mpcs-timing]         enc:stream-split     6.641 s (groups=16 extend=5924549us absorb=716579us)
+[c3-timing]       pcs:commit     9.952 s
+[c3-timing]      prepare_pcs     0.000 s
+[c3-timing]      vs:z_tables     start 
