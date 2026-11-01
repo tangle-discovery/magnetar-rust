@@ -1,0 +1,15 @@
+{
+  "old_ref": "76169aad42fc3afd950be216d127d87fe631fd06",
+  "joint_profile": {
+    "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+    "commit": "005231c6",
+    "independent_review": "b4467cf1983b9c96b271a5f2a189748fb429a165",
+    "knowledge": "work/prover-rate-d/joint-e20-independent-review #28"
+  },
+  "completed_packed_vs_pair": {
+    "base": "86f390bf07225840b4fa70e6985431fddb2fab26",
+    "candidate": "3e0f34ec0496178c0e060a452ba9029037cdb5ae",
+    "scope": "VS-only E16; preserves previous count comparison, not current full E20 counts"
+  },
+  "scope": "Historical results preserved exactly. Different source/binary/host from RC5; no reproof or timing gain attribution."
+}

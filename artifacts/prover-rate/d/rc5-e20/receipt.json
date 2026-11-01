@@ -1,0 +1,325 @@
+{
+  "status": "RC5_EXACT_E20_NATIVE_AND_FRESH_NINE_REJECTIONS_PASS",
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "binary_sha256": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+  "proof_sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d",
+  "proof_bytes": 1189212,
+  "vk_bytes": 155,
+  "native": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 400.28319382399786,
+    "cpu_user_s": 1521.779765,
+    "cpu_system_s": 58.746654,
+    "cpu_s": 1580.526419,
+    "average_parallelism": 3.948520555911593,
+    "rss_kib_lifetime_peak": 6842724,
+    "samples": 19503,
+    "sampled_peak_rss_kib": 6843120,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 400.27464466299716,
+      "cpu_s": 1580.51,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 1,
+      "state": "R"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.016419000000041706,
+    "minor_faults": 23330908,
+    "major_faults": 0,
+    "voluntary_switches": 28520,
+    "involuntary_switches": 66829,
+    "sampler_cpu_s": 10.429006349,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 1667442717\nuser_usec 1572532731\nsystem_usec 94909986\ncore_sched.force_idle_usec 0\nnr_periods 6127\nnr_throttled 1095\nthrottled_usec 50739953\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "scalar_fibonacci_iterations": 146525,
+  "framing_bytes": 60,
+  "sections": [
+    {
+      "name": "request",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 11788
+    },
+    {
+      "name": "registers",
+      "offset": 11820,
+      "bytes": 96564
+    },
+    {
+      "name": "RAM",
+      "offset": 108388,
+      "bytes": 118208
+    },
+    {
+      "name": "tape",
+      "offset": 226600,
+      "bytes": 40316
+    },
+    {
+      "name": "scan",
+      "offset": 266920,
+      "bytes": 43824
+    },
+    {
+      "name": "state",
+      "offset": 310748,
+      "bytes": 4344
+    },
+    {
+      "name": "shift",
+      "offset": 315096,
+      "bytes": 7940
+    },
+    {
+      "name": "store",
+      "offset": 323040,
+      "bytes": 8528
+    },
+    {
+      "name": "Shout",
+      "offset": 331572,
+      "bytes": 7604
+    },
+    {
+      "name": "Mosaic",
+      "offset": 339180,
+      "bytes": 850032
+    }
+  ],
+  "geometry": {
+    "protocol": "totalpcs-v5",
+    "log_t": 20,
+    "a_rom": 6,
+    "G_log_bits": 33,
+    "G_log_packed_F128": 26,
+    "G_components": 59,
+    "ROM_log_packed_F128": 7,
+    "RAM0_log_packed_F128": 6,
+    "joint_rounds": 21,
+    "terminal_queries": 149,
+    "terminal_log_inv_rate": 3,
+    "terminal_basis": "Tensor",
+    "terminal_dims": [
+      [
+        16,
+        6
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "top_query_counts": [
+      149,
+      8,
+      8
+    ],
+    "terminal_bottom_fields": 4096,
+    "mosaic_bytes": 850032
+  },
+  "controls": [
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "geometry",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20-counts/joint-controls",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cross-key-preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/rc5-source/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/cross-key.bin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "byteflip",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/byteflip.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "changed-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/changed-output.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "changed-input",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/changed-input.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "changed-request",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048575",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "cross-key",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/cross-key.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "source-G",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/source-G.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "source-ROM",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/source-ROM.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "source-RAM0",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/source-RAM0.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "shared-terminal",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/run/frozen-bin/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/shared-terminal.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/rc5-e20/fresh-controls/public.json"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "source_files_checked": 1082,
+  "codec_control_source_sha256": "c1bf1d0ff2dd54ac6bb47e362474b034c01174f980f178c482b146d43f6317c3",
+  "codec_control_binary_sha256": "b07ed7ed039339d55503fec51579be83fd688c02d8e90506860bdb121c298a68",
+  "verifier_scope": "No guest input or program argument. Working directory contains key/proof/public/control files; no OS read-denial jail.",
+  "limits": [
+    "One diagnostic sample, no cross-host or paper speedup claim.",
+    "Nested printed clocks overlap; top-level arrival windows and sampled stage CPU/RSS only.",
+    "Full-system established security 0; target120; all inherited required gaps and c309bb08b9af OPEN."
+  ]
+}
