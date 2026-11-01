@@ -1,0 +1,16 @@
+{
+  "registration_utc": "2026-11-01T10:07:33Z",
+  "native_exec_session": 55328,
+  "native_child_pid": 11205,
+  "tracked_runner": "benches/prover-profile/route_d.py run --label e20 --program guests/scale/bin/fibonacci-scale.e20.elf --cycles 1048576",
+  "frozen_source": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+  "resume": "Use write_stdin session 55328; inspect e20/native/partial.json and final.json. Runner verifies and reconciles automatically after success. Never rerun before inspecting PID/receipts; never rebuild frozen-bin.",
+  "check_results": {
+    "offline_release": "PASS",
+    "selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "accounting_calibration": "19 degraded controls rejected",
+    "native_collector_calibration": "full accepted, nonzero and child verdict rejected"
+  },
+  "scope": "partial native receipt; final totals UNKNOWN"
+}
