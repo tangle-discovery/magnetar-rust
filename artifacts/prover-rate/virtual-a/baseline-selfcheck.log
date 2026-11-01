@@ -1,0 +1,2 @@
+magnetar-prove: unknown flag selfcheck
+usage: magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json

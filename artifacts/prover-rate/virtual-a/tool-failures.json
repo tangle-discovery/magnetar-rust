@@ -1,0 +1,31 @@
+[
+  {
+    "tool": "agent_runtime_coordination_knowledge_read",
+    "args": {
+      "page_id": "magnetar-rust-sandbox-approaches"
+    },
+    "error": "TypeError: tools[name] is not a function"
+  },
+  {
+    "tool": "agent_runtime_coordination_knowledge_read",
+    "args": {
+      "page_id": "magnetar-rust-sandbox-work-prover-rate-virtual-a"
+    },
+    "error": "TypeError: tools[name] is not a function"
+  },
+  {
+    "tool": "agent_runtime_coordination_knowledge_read",
+    "args": {
+      "page_id": "magnetar-rust-sandbox-work-prover-rate-totalpcs-a"
+    },
+    "error": "TypeError: tools[name] is not a function"
+  },
+  {
+    "tool": "agent_runtime_coordination_report_blocked",
+    "args": {
+      "reason": "Runtime Knowledge read/record and report_blocked tools are not exposed; cannot read parent/totalpcs-a current pages, preserve digest concurrency, or publish the required check-in.",
+      "continuation": "Independent local source and consumer audit continues in allocated repo."
+    },
+    "error": "TypeError: tools[name] is not a function"
+  }
+]

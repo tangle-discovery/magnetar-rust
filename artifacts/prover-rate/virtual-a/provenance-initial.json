@@ -1,0 +1,188 @@
+{
+  "utc": "2026-11-01T02:35:38Z",
+  "hostname": "546583d83e7f",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-f22a43e3f3f5",
+  "source": "e27d918fae675e5794d26de878e31abd314c167a",
+  "sandbox_control_plane_id": "UNKNOWN",
+  "effective_profile": "UNKNOWN",
+  "materialization_receipt": "UNKNOWN",
+  "declared_example_profile": {
+    "name": "example-codex-worker",
+    "description": "an example child profile",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are <role>: <one sentence>.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "mounted_hashes": [
+    {
+      "path": "/home/agent/inputs/claims.json",
+      "bytes": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    {
+      "path": "/home/agent/inputs/commission.md",
+      "bytes": 37640,
+      "sha256": "bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94"
+    },
+    {
+      "path": "/home/agent/inputs/previous.md",
+      "bytes": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    {
+      "path": "/home/agent/inputs/reader-standard.json",
+      "bytes": 381,
+      "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6"
+    },
+    {
+      "path": "/home/agent/inputs/repository.md",
+      "bytes": 1583,
+      "sha256": "63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb"
+    },
+    {
+      "path": "/home/agent/inputs/directors/communicator.json",
+      "bytes": 4017,
+      "sha256": "0fcc3713d0d0e9b2705293f6afdff62957fb8d50d857a00aa2630d024a14b390"
+    },
+    {
+      "path": "/home/agent/inputs/profile-examples/codex.json",
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    {
+      "path": "/home/agent/inputs/sources/gaps.json.md",
+      "bytes": 2955,
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+    },
+    {
+      "path": "/home/agent/inputs/sources/handoff.md",
+      "bytes": 17921,
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+    },
+    {
+      "path": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+      "bytes": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    },
+    {
+      "path": "/home/agent/inputs/sources/open-blockers.md",
+      "bytes": 1905,
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+    },
+    {
+      "path": "/home/agent/inputs/sources/provenance.json",
+      "bytes": 1007,
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+    },
+    {
+      "path": "/home/agent/inputs/sources/v6-battery.md",
+      "bytes": 5265,
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+    },
+    {
+      "path": "/home/agent/workspace/.codex/skills/be-ambitious/SKILL.md",
+      "bytes": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    {
+      "path": "/home/agent/workspace/.codex/skills/profile-authoring/SKILL.md",
+      "bytes": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    {
+      "path": "/home/agent/workspace/.codex/skills/research-director/SKILL.md",
+      "bytes": 17314,
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+    },
+    {
+      "path": "/home/agent/workspace/repo/docs/sources/binius-pcs-2024-504.txt",
+      "bytes": 307982,
+      "sha256": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
+    },
+    {
+      "path": "/home/agent/workspace/repo/docs/sources/ligerito-2025-1187.txt",
+      "bytes": 134310,
+      "sha256": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2"
+    },
+    {
+      "path": "/home/agent/workspace/repo/docs/sources/magnetar-2026-2423.txt",
+      "bytes": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    }
+  ],
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "binaries": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-stage-bench": "1fd0a40636d83b4e420248a57880b6068c851194a12f57fefb1500557cb4b291",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  },
+  "c3_sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "security_bits_established": 0,
+  "source_premise": "EXISTS; active consumer APIs need repair",
+  "open_dispute": "c309bb08b9af"
+}
