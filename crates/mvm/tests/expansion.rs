@@ -487,7 +487,9 @@ impl<'a> RefVm<'a> {
                 }
             }
             0x03 => {
-                let addr = self.rd(rs1).wrapping_add(iimm as u64) as u32;
+                let full = self.rd(rs1).wrapping_add(iimm as u64);
+                if full > u32::MAX as u64 { return Err(Fault::DataAddressOutOfRange { addr: full }); }
+                let addr = full as u32;
                 let (width, signed) = match f3 {
                     0 => (1u32, true),
                     1 => (2, true),
@@ -521,7 +523,9 @@ impl<'a> RefVm<'a> {
                 self.wr(rd, v);
             }
             0x23 => {
-                let addr = self.rd(rs1).wrapping_add(simm as u64) as u32;
+                let full = self.rd(rs1).wrapping_add(simm as u64);
+                if full > u32::MAX as u64 { return Err(Fault::DataAddressOutOfRange { addr: full }); }
+                let addr = full as u32;
                 let width = 1u32 << f3;
                 if addr % width != 0 {
                     return Err(Fault::StoreMisaligned {
@@ -1937,8 +1941,9 @@ fn gate_large_program_expansion() {
 fn gate_edge_top_of_memory_store() {
     // SD/LD at 0xffff_fff8 (the last aligned word below 2^32).
     let mut a = asm::Asm::new(0x1000);
-    a.lui(T0, 0xfffff); // 0xffff_f000
-    a.addi(T0, T0, -8); // 0xffff_fff8
+    a.addi(T0, ZERO, -8); // RV64 -8, then explicitly zero-extend to u32.
+    a.slli(T0, T0, 32);
+    a.srli(T0, T0, 32); // actual full RV64 address 0x00000000_fffffff8
     a.li(T1, 0x77);
     a.sd(T1, T0, 0);
     a.ld(T2, T0, 0);
@@ -1951,8 +1956,15 @@ fn gate_edge_top_of_memory_store() {
         input: [0x0a; 32],
     };
     let (i, v) = cross_check(&w, 10_000);
-    assert_eq!(i, 12);
-    assert_eq!(v, 12);
+    assert_eq!(i, 13);
+    assert_eq!(v, 13);
+    // The formerly implicit truncation is a fault, not another spelling
+    // of the last word. All three engines must reject the signed address.
+    let mut a=asm::Asm::new(0x1000);
+    a.addi(T0,ZERO,-8);a.sd(ZERO,T0,0);halt(&mut a);
+    let (_,code)=a.fini();
+    assert_eq!(cross_fault("signed-top-address",&make_elf(&code,&[]),[0;32]),
+        Fault::DataAddressOutOfRange{addr:u64::MAX-7});
 }
 
 #[test]
