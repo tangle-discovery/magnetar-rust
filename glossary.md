@@ -44,6 +44,6 @@ The [current assessment](docs/SOUNDNESS-CURRENT.md) and [compiler audit](docs/no
 
 | Term | Meaning here |
 |---|---|
-| Terminal binding | Authenticating the final evaluation value to the committed oracle. The [new required repair](work/proof-size-d-terminal-gap.md) remains open. |
+| Terminal binding | Authenticating the final evaluation value to the committed oracle. A [source repair](docs/noninteractive-security-d.md) has local supporting controls; command gates and full composition remain open. |
 | Root | The lead engineer coordinating shared changes and final integration. See the [plan](review/plan.md). |
 | Verifying key | The compact program commitment and public parameters needed to check a proof without receiving the program. See the [architecture](docs/ARCHITECTURE.md). |

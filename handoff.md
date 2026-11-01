@@ -4,13 +4,15 @@
 
 **Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).
 
+The latest source repair checks the final proof value against data fixed earlier in the proof. Local tests pass; checks of the compiled commands and the exact increase in proof size remain pending. [Repair and limits](docs/noninteractive-security-d.md).
+
 A complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).
 
 **Reconsider adoption after** the current compiled build passes its build, valid-proof and changed-proof checks; all [36 required claims](review/plan.md) about execution, proof construction and security are settled; the complete security argument is established; and the independent correctness check passes. Two required programs must still finish within the fixed [4,096-instruction budget](docs/SOUNDNESS-CURRENT.md). An adoption decision also needs measurements of proving cost, proof size, verification time and memory on the workloads and machine you plan to use. Current costs for long executions remain **UNKNOWN**. [Measurement requirements](review/plan.md).
 
-Magnetar aims to let someone check a program's execution from a compact proof and key, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).
+Magnetar aims to let someone check a program's execution from a compact proof and a small verification key identifying the program, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).
 
-The next work has clear owners. The proving team measures current costs and repairs how proof checks connect. The proof-size team completes the arithmetic and error accounting. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. Root completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).
+The next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).
 
 The latest retained independent correctness check **failed** because one required program did not finish within its instruction budget. It reported no performance measurements. A new successful independent verdict is **UNKNOWN**. [Outside-check receipt](artifacts/root-c/contract-feedback-rc2.txt.md).
 
@@ -25,10 +27,12 @@ BinarySpartan and Virtual Spartan check execution arithmetic; BinaryTwist checks
 | Required construction or security obligation | Current position |
 |---|---|
 | Virtual Spartan | Virtual segments are still committed. The required construction must discharge their values through the arguments that produce them, without those commitments. |
-| PCS terminal binding | The final value needs authentication to the committed oracle before it can justify evaluation claims. This is a newly required repair; root owns it. [Source confirmation](work/proof-size-d-terminal-gap.md). |
+| PCS terminal binding | A new source repair authenticates the final value to data fixed before the final queries and checks its evaluation independently. Local controls pass; compiled-command gates, exact full-proof byte cost and full extraction remain to establish. [Repair account](docs/noninteractive-security-d.md). |
 | One total PCS evaluation argument | Production opens the witness, program table and initial memory separately. The isolated joint construction has development evidence; production integration and its theorem remain open. |
 | Active fields and reduction errors | The public I/O tape now uses full F256 points, weights, equality factors and encoding. Complete active-support, reduction-error and consumer composition accounting remains open, including BinaryShout's exact-one selection. |
 | Extraction and Fiat–Shamir | Conditional row recovery has supporting native tests. The actual folded PCS oracles, protocol prefixes, terminal consumers and hash interface still need a source-compatible knowledge argument. |
+
+The terminal repair changes proof encodings and advances the transcript domain; existing proofs are incompatible. Its parameter and byte model includes the revealed final vector. [Source and cost model](docs/noninteractive-security-d.md).
 
 These positions follow the [current source assessment](docs/SOUNDNESS-CURRENT.md), [declared gaps](gaps.json.md), [isolated joint-construction receipt](artifacts/root-a/totalpcs/receipt.json.md) and [compiler-premise audit](docs/noninteractive-security-c.md). Each reduction's complete knowledge error and the composed interactive/noninteractive error remain **UNKNOWN**.
 
