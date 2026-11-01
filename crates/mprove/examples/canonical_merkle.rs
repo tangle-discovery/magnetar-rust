@@ -153,6 +153,12 @@ fn run() -> Result<(), String> {
         .map(|(name, n)| format!("{{\"name\":\"{name}\",\"before\":{n},\"after\":{n}}}"))
         .collect::<Vec<_>>()
         .join(",");
+    let source_dims = ss.iter().map(|s| {
+        let (mu,nu) = s.params.dims[0]; format!("[{mu},{nu}]")
+    }).collect::<Vec<_>>().join(",");
+    let terminal_dims = terminal_params.dims.iter().map(|(mu,nu)|
+        format!("[{mu},{nu}]")
+    ).collect::<Vec<_>>().join(",");
     let report = format!(concat!("{{\"scope\":\"lossless alternate codec, parent integration pending\",",
         "\"before_bytes\":{},\"after_bytes\":{},\"vk_bytes_before\":{},\"vk_bytes_after\":{},\"public_bytes_before\":{},\"public_bytes_after\":{},",
         "\"framing\":60,\"requested_cycles_bytes\":4,\"sections\":[{},{{\"name\":\"Mosaic\",\"before\":{},\"after\":{}}}],",
@@ -160,10 +166,12 @@ fn run() -> Result<(), String> {
         "\"joint_source_rows\":{},\"joint_source_paths\":{},\"joint_rounds\":{},\"joint_value\":{},\"joint_framing\":{},",
         "\"terminal_roots\":{},\"terminal_codeword_rows\":{},\"terminal_paths\":{},\"terminal_rounds\":{},\"terminal_bottom_vector\":{},\"terminal_w\":32,",
         "\"codec_literal\":{},\"codec_dictionary\":{},\"codec_indices\":{},\"codec_framing\":{},",
+        "\"codec_index_bits\":{},\"codec_padding_bits\":{},\"source_dims\":[{}],\"terminal_dims\":[{}],\"queries\":149,\"log_inv_rate\":3,",
         "\"native_paths\":{},\"retired\":{},\"trace_rows\":{},\"requested_cycles\":{},\"native_controls\":\"PASS\"}}\n"),
         native.len(),compact_full.len(),key.len(),key.len(),public.len(),public.len(),row_json,before_mosaic,after_mosaic,reductions,
         account.native_bytes,account.encoded_bytes,breakdown.source_rows,breakdown.source_paths,breakdown.joint_rounds,breakdown.joint_value,breakdown.framing,
         terminal_roots,terminal_rows,terminal_paths,terminal_rounds,terminal_bottom,account.literal_bytes,account.dictionary_bytes,account.index_bytes,account.framing_bytes,
+        account.index_bits,account.index_padding_bits,source_dims,terminal_dims,
         account.native_path_bytes,p.retired,1u64<<p.log2_t,request);
     fs::write(dir.join("codec-accounting.json"), &report).map_err(|e| e.to_string())?;
     println!("CANONICAL_NATIVE_PASS {} -> {} bytes; key={} public={} bytes; one total argument, exact native expansion",native.len(),compact_full.len(),key.len(),public.len());

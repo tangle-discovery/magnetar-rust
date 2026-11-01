@@ -4,14 +4,16 @@
 //! It restores the exact native `TotalProof` encoding before its existing parser
 //! and verifier run. All non-path bytes (including every disclosed codeword and
 //! the repaired bottom vector) remain literal. The dictionary is strictly sorted,
-//! unique and fully used; reference width is determined by dictionary cardinality.
+//! unique and fully used; indices use the minimum fixed bit width determined by
+//! dictionary cardinality. Bits are little-endian within each byte, and final
+//! padding bits must be zero. There is exactly one encoding of a native proof.
 //! Geometry comes only from verifier-owned statements, never wire allocations.
 
 use mpcs::commit::LigeritoParams;
 use mpcs::evalarg::total::{self, Statement, TotalProof};
 use std::ops::Range;
 
-const MAGIC: &[u8; 8] = b"MPCSD001";
+const MAGIC: &[u8; 8] = b"MPCSD002";
 const HEADER: usize = 12;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -21,6 +23,8 @@ pub struct Accounting {
     pub literal_bytes: usize,
     pub dictionary_bytes: usize,
     pub index_bytes: usize,
+    pub index_bits: usize,
+    pub index_padding_bits: usize,
     pub framing_bytes: usize,
     pub encoded_bytes: usize,
 }
@@ -109,20 +113,39 @@ fn layout(statements: &[Statement]) -> Option<Layout> {
 }
 
 fn index_width(count: usize) -> usize {
-    if count <= 256 {
-        1
-    } else if count <= 65536 {
-        2
+    if count <= 1 {
+        0
     } else {
-        4
+        (usize::BITS - (count - 1).leading_zeros()) as usize
     }
+}
+
+// Both helpers use the same fixed low-bit-first wire convention. Geometry and
+// dictionary cardinality determine the total bit count before they are called.
+fn put_index(bytes: &mut [u8], bit: &mut usize, width: usize, index: u32) -> Option<()> {
+    for j in 0..width {
+        *bytes.get_mut(*bit / 8)? |= (((index >> j) & 1) as u8) << (*bit % 8);
+        *bit = bit.checked_add(1)?;
+    }
+    Some(())
+}
+
+fn get_index(bytes: &[u8], bit: &mut usize, width: usize) -> Option<usize> {
+    let mut index = 0usize;
+    for j in 0..width {
+        index |= (((*bytes.get(*bit / 8)? >> (*bit % 8)) & 1) as usize) << j;
+        *bit = bit.checked_add(1)?;
+    }
+    Some(index)
 }
 
 fn accounting(l: &Layout, count: usize) -> Option<Accounting> {
     let native_path_bytes = l.nodes.checked_mul(32)?;
     let literal_bytes = l.native_bytes.checked_sub(native_path_bytes)?;
     let dictionary_bytes = count.checked_mul(32)?;
-    let index_bytes = l.nodes.checked_mul(index_width(count))?;
+    let index_bits = l.nodes.checked_mul(index_width(count))?;
+    let index_bytes = index_bits.checked_add(7)? / 8;
+    let index_padding_bits = index_bytes.checked_mul(8)?.checked_sub(index_bits)?;
     let encoded_bytes = HEADER
         .checked_add(dictionary_bytes)?
         .checked_add(index_bytes)?
@@ -133,6 +156,8 @@ fn accounting(l: &Layout, count: usize) -> Option<Accounting> {
         literal_bytes,
         dictionary_bytes,
         index_bytes,
+        index_bits,
+        index_padding_bits,
         framing_bytes: HEADER,
         encoded_bytes,
     })
@@ -168,12 +193,18 @@ pub fn encode_native(native: &[u8], statements: &[Statement]) -> Option<(Vec<u8>
     for d in &dict {
         out.extend_from_slice(d);
     }
+    let index_start = out.len();
+    out.resize(index_start.checked_add(sizes.index_bytes)?, 0);
+    let mut bit = 0;
     for r in &l.paths {
         for b in native[r.clone()].chunks_exact(32) {
             let key: &[u8; 32] = b.try_into().unwrap();
             let i = u32::try_from(dict.binary_search(key).ok()?).ok()?;
-            out.extend_from_slice(&i.to_le_bytes()[..width]);
+            put_index(&mut out[index_start..], &mut bit, width, i)?;
         }
+    }
+    if bit != sizes.index_bits {
+        return None;
     }
     let mut previous = 0;
     for r in &l.paths {
@@ -188,7 +219,8 @@ pub fn encode_native(native: &[u8], statements: &[Statement]) -> Option<(Vec<u8>
 }
 
 /// Restore exact native bytes. Rejects noncanonical dictionaries, bad indices,
-/// unused entries, unsupported geometry, truncation, and every trailing byte.
+/// unused entries, nonzero padding, unsupported geometry, truncation, and every
+/// trailing byte. The v1 byte-aligned format has a different magic and rejects.
 pub fn decode_native(bytes: &[u8], statements: &[Statement]) -> Option<Vec<u8>> {
     if bytes.get(..8)? != MAGIC {
         return None;
@@ -214,7 +246,12 @@ pub fn decode_native(bytes: &[u8], statements: &[Statement]) -> Option<Vec<u8>> 
     }
     let width = index_width(count);
     let refs_end = dict_end.checked_add(sizes.index_bytes)?;
-    let mut refs = bytes.get(dict_end..refs_end)?.chunks_exact(width);
+    let refs = bytes.get(dict_end..refs_end)?;
+    let remaining = sizes.index_bits % 8;
+    if remaining != 0 && (*refs.last()? >> remaining) != 0 {
+        return None;
+    }
+    let mut bit = 0;
     let mut literal = refs_end;
     let mut native = Vec::with_capacity(l.native_bytes);
     let mut used = vec![false; count];
@@ -223,16 +260,14 @@ pub fn decode_native(bytes: &[u8], statements: &[Statement]) -> Option<Vec<u8>> 
         native.extend_from_slice(bytes.get(literal..end)?);
         literal = end;
         for _ in 0..r.len() / 32 {
-            let mut raw = [0u8; 4];
-            raw[..width].copy_from_slice(refs.next()?);
-            let i = u32::from_le_bytes(raw) as usize;
+            let i = get_index(refs, &mut bit, width)?;
             *used.get_mut(i)? = true;
             native.extend_from_slice(
                 dict.get(i.checked_mul(32)?..i.checked_add(1)?.checked_mul(32)?)?,
             );
         }
     }
-    if refs.next().is_some() || used.iter().any(|x| !x) {
+    if bit != sizes.index_bits || used.iter().any(|x| !x) {
         return None;
     }
     native.extend_from_slice(bytes.get(literal..)?);
