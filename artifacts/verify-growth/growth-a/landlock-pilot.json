@@ -1,0 +1,17 @@
+{
+  "guest_open": "EACCES",
+  "verifier_exit": 0,
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/landlock-pilot/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json",
+    "--cycles",
+    "4096"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/landlock-pilot",
+  "scope": "OS Landlock read and execute allowlist, no program permitted; pilot e12; larger controls pending"
+}

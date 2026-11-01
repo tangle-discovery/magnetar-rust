@@ -1,0 +1,23 @@
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3540 KiB VmHWM 3540 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3604 KiB VmHWM 3604 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3764 KiB VmHWM 3764 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3768 KiB VmHWM 3768 KiB
+[c3-timing]       guest_exec     start 
+[c3-rss]       guest_exec VmRSS 299120 KiB VmHWM 299296 KiB
+[c3-mall]       guest_exec arena 0 MiB mmap 288 MiB inuse 0 MiB free 0 MiB
+[c3-top]       guest_exec anon_regions 1 total 288 MiB top: 288M
+[c3-timing]         build_vs    19.567 s
+[c3-rss]         build_vs VmRSS 1348712 KiB VmHWM 1460100 KiB
+[c3-mall]         build_vs arena 2 MiB mmap 1312 MiB inuse 0 MiB free 1 MiB
+[c3-top]         build_vs anon_regions 2 total 1312 MiB top: 1024M 288M
+[c3-geom] log_t=21 w_vars=4096 total_cols=4096 a_rom=5 sizeof(StepRecord)=144
+[c3-rss]   packed_witness VmRSS 1348712 KiB VmHWM 1460100 KiB
+[c3-mall]   packed_witness arena 2 MiB mmap 1312 MiB inuse 0 MiB free 1 MiB
+[c3-top]   packed_witness anon_regions 2 total 1312 MiB top: 1024M 288M
+[c3-rss]      tape_tables VmRSS 1962212 KiB VmHWM 2043924 KiB
+[c3-mall]      tape_tables arena 2 MiB mmap 2064 MiB inuse 0 MiB free 1 MiB
+[c3-top]      tape_tables anon_regions 5 total 1908 MiB top: 1312M 288M 208M 50M 50M
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3452412 KiB VmHWM 3452412 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3452412 KiB VmHWM 3452412 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3452448 KiB VmHWM 3452448 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 3452448 KiB VmHWM 3452448 KiB
