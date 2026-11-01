@@ -1,0 +1,175 @@
+{
+  "kind": "settled-runtime-shout-receipt",
+  "id": "magnetar-rust-sandbox-20261101d:s2:s3",
+  "status": "done",
+  "identity": {
+    "profileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "taskDigest": "sha256:4f01b93d6b8411025dbcba62aca3a4f696cae88a06080387d8be82dd677ab303"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "effectiveProfileDigest": "sha256:648fb47b42b290273352c7a7d83e77fed20099f854458b48b0305730dd70c7fa",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-1e8409a7bfb0"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:8e030ccc-539f-4c19-b919-de05c3f9b31b",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:f79f32a7176a348ae4f179d159628eb1cb5a9d2b6a9d69d3a07187d92221e004",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:8d32fb58-8a2b-455b-93d7-7dd9ea62c281",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:8ed50d6948547ca900951e1f480c9428d64c6bf37e30707694216c4d29121069",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:c661cce9-8abf-4e7d-902a-8ad82a04047e",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:4186c8438ea5e5884d4e73714c9023bf71726f3225698b09f75a45ff5dc482c6",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:922cd6a8-9e86-49b1-8ca0-3d762c00608b",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:59ff5ebd91d93153f060383b1d820a43393044a53a0a443646079328fa7acc30",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:58aea2b8-ad7c-4e09-8819-883fbddd9d39",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:aeabe72f0e9dd4fab434a4441b65361efdebac527d353ddc57cc70a2385c1e09",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:a7678ff7-fefd-4d3c-a56d-f0dbd05a92f6",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:f9562b4a84589991e93cd82bb101ac7497e9336ab62d7cedf18a42ff424ef825",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    },
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s2:s3:attempt:ed4b410c-7231-4e7d-b763-91375e03b6c9",
+      "materializationReceiptDigest": "sha256:6c6d4ef500acf8d224fda893d79ac865526afa1d1405211bba8a6afcf5367de1",
+      "bindingDigest": "sha256:c1b5dc4539835743a27a1744f9781851d13e5bf654c9b0e36617a81b9d7968b7",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "output": {
+    "page": "pages/magnetar-rust-sandbox/work/proof-size-d-terminal-review.md",
+    "route_page": "pages/magnetar-rust-sandbox/work/proof-size-d-shout.md",
+    "evidence_prefix": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/shout/terminal-review/",
+    "outcome": "checked independent local terminal repair review",
+    "reviewed_source_sha": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "prior_shout_sha": "9d1cb9050207811afa97adc128d01c4132b2c537",
+    "counts": {
+      "independent_honest": 20,
+      "independent_modified_rejected": 200,
+      "wire_length_rejected": 140,
+      "direct_mle_matches": 20,
+      "absorption_order_controls": 24,
+      "native_honest": 6,
+      "native_modified_rejected": 30,
+      "model_shapes": 31,
+      "selfcheck_pass": 14,
+      "selfcheck_fail": 0,
+      "selfcheck_skip": 0
+    },
+    "gates": [
+      "cargo build --release --offline --locked",
+      "cargo test --release --offline --locked -p mpcs --test terminal_binding_d -- --nocapture",
+      "python3 scripts/check-terminal-model.py",
+      "independent raw transcript and direct MLE diagnostic",
+      "bash scripts/selfcheck.sh",
+      "python3 scripts/check-current-binding.py --out <fresh-dir> --seed 4391b7e529d16fa38420c6de0b753fa9d1284769e3a0bc51f70d82c496b5a1e3",
+      "executed exact Knowledge-frontmatter rerun",
+      "retained proof/mutant/key/input/ELF binary evidence verification"
+    ],
+    "git": {
+      "checked_commit": "ee91bd9c1a9354ecd046fbe91723398d8d4b3f2d",
+      "evidence_followup": "e320bc3c7a10c9377d3b84a86d9ee7f6b075df9d",
+      "final_pushed_checkpoint": "394adf607e2644f580d00e46f3074f8835101c0a",
+      "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0",
+      "push_receipt": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/shout/terminal-review/final-push-receipt.json.md"
+    },
+    "publication_receipts": [
+      "knowledge_record#9:47 pages written",
+      "knowledge_record#11:requested report and settlement written"
+    ],
+    "production_source_edits": false,
+    "proof_byte_improvement_claim": false,
+    "scope": "Canonical bottom-vector encoding/length, absorption before last queries and independent terminal MLE verified on exact target. Shared-witness/consumer production equality, one total PCS integration, extractor and NI compiler remain assigned root/prover obligations.",
+    "full_system_security_bits": 0,
+    "target_security_bits": 120,
+    "required_gaps_preserved": true,
+    "open_dispute": "c309bb08b9af",
+    "latest_external_gate": "rc4 NOT SOLVED: Keccak does not halt at strict4096; preserved separately from this local review",
+    "literal": "Shout exact-one is necessary; shared commitment and consumer discharge still require composition evidence."
+  },
+  "scope": "Read only after settlement; root alone monitors live descendants. Previous terminal review is accepted within its local scope; no120bit/full-system conclusion.",
+  "retained_field_error": {
+    "arguments": {
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s3",
+      "outputPath": [
+        "output"
+      ]
+    },
+    "error": "observe_agent outputPath does not identify a retained field",
+    "next_eligible_route": "Omit outputPath for settled receipt; full retained result successfully read."
+  }
+}
