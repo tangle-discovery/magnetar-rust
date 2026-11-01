@@ -1,0 +1,12 @@
+{
+  "source": "112c26573e242ca91f60ab1f885e1ca956c6faac",
+  "Cargo.toml_sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+  "release_settings": {
+    "opt-level": 3,
+    "lto": "thin",
+    "codegen-units": 4,
+    "panic": "abort"
+  },
+  "confirmation": "Read from committed historical Cargo.toml. No old executable launched.",
+  "historical_ratios": "1.92x and roughly1000x remain historical, no current matched ladder; c309bb08b9af OPEN."
+}

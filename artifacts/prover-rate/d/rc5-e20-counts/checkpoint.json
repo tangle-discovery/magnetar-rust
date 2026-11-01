@@ -1,0 +1,34 @@
+{
+  "status": "SEPARATE_EXACT_SOURCE_E20_COUNTS_ACTIVE",
+  "native_pid": 10590,
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "partial": {
+    "complete": false,
+    "latest": {
+      "wall_s": 740.8465995119986,
+      "cpu_s": 2245.6,
+      "rss_kib": 3609460,
+      "hwm_kib": 6842132,
+      "threads": 14,
+      "state": "S"
+    },
+    "samples": 35338,
+    "sampled_peak_rss_kib": 6842656,
+    "max_threads": 17
+  },
+  "complete_boundaries": [
+    "guest_exec",
+    "build_vs",
+    "prepare_pcs",
+    "prove_vs",
+    "twist_regs",
+    "twist_ram",
+    "tape",
+    "scan",
+    "state",
+    "shift",
+    "store"
+  ],
+  "next": "preserve current native process; driver auto-finalizes counts and honest verification, no new proof launch",
+  "utc": "2026-11-01T15:37:45.709750+00:00"
+}

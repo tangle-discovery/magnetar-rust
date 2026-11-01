@@ -1,0 +1,61 @@
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+  --> crates/mfield/src/field_counter.rs:36:10
+   |
+36 |     if a.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |x| x.checked_add(n)).is_err() {
+   |          ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+   |
+36 -     if a.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |x| x.checked_add(n)).is_err() {
+36 +     if a.try_update(Ordering::Relaxed, Ordering::Relaxed, |x| x.checked_add(n)).is_err() {
+   |
+
+warning: unreachable statement
+   --> crates/mfield/src/intrinsics.rs:273:5
+    |
+267 |         panic!("field-accounting does not cover VPCL pair backend");
+    |         ----------------------------------------------------------- any code following this expression is unreachable
+...
+273 |     let n = src.len();
+    |     ^^^^^^^^^^^^^^^^^^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `s`
+   --> crates/mfield/src/intrinsics.rs:265:40
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                        ^ help: if this is intentional, prefix it with an underscore: `_s`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `src`
+   --> crates/mfield/src/intrinsics.rs:265:49
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                                 ^^^ help: if this is intentional, prefix it with an underscore: `_src`
+
+warning: unused variable: `dst`
+   --> crates/mfield/src/intrinsics.rs:265:67
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                                                   ^^^ help: if this is intentional, prefix it with an underscore: `_dst`
+
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:265:22
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 7 warnings (run `cargo fix --lib -p mfield` to apply 4 suggestions)
+   Compiling mfield v0.1.0 (/home/agent/workspace/rc5-count-source/crates/mfield)
+    Finished `release` profile [optimized] target(s) in 2.42s
