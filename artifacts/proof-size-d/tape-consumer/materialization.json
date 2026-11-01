@@ -1,0 +1,42 @@
+{
+  "kind": "process",
+  "nativeSandboxID": "sandbox-7b0b05739945",
+  "identity_basis": "configured current branch; no separate provisioning receipt exposed",
+  "runtime_actor": "magnetar-rust-sandbox-20261101d:s2:s6",
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "mounts": {
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "/home/agent/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "/home/agent/inputs/sources/handoff.md": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+    "/home/agent/inputs/sources/v6-battery.md": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+    "/home/agent/inputs/sources/gaps.json.md": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+    "/home/agent/inputs/sources/open-blockers.md": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+    "/home/agent/inputs/sources/provenance.json": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "repo/review/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+  },
+  "active_command": [
+    "source inspection; no prove launched"
+  ],
+  "prior_terminal_review_target": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "prior_terminal_counts": "retained in prior Knowledge; not rerun; retrieval pending",
+  "constraints": [
+    "target120 established0",
+    "c309bb08b9af remains open",
+    "no production edits",
+    "no duplicate e20 proves"
+  ]
+}
