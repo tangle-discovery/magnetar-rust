@@ -1,0 +1,346 @@
+{
+  "source": "0fb7afaef8b22e9123cf0b42d64f23c1dcfb3ff8",
+  "machine": {
+    "system": "Linux",
+    "node": "4b7ee4795e55",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "runner_sha256": "ea6ad5c828ff73ba4ad319ec6e00aa06da7a1fb199bdce5a48dacba15c4e44cb",
+  "cpu_max": "800000 100000",
+  "cpuset": "0-15",
+  "memory_max": "17179869184",
+  "scope": "native existing-ELF output/count diagnostics; strict4096 separate from large-budget correctness; no ISA independence, impossibility, or verifier-growth acceptance",
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.00311711600079434,
+        "cpu_user_s": 0.0016489999999999999,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+        "stderr": "cycles: 5135\n"
+      },
+      "retired": 5135,
+      "output_bytes": 200,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0019652180017146748,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.00147,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 3057
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.0036846240000159014,
+        "cpu_user_s": 0.0017189999999999998,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+        "stderr": "cycles: 5135\n"
+      },
+      "retired": 5135,
+      "output_bytes": 200,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0019247260024712887,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.0016339999999999998,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 3057
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.0048598979992675595,
+        "cpu_user_s": 0.001756,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+        "stderr": "cycles: 5135\n"
+      },
+      "retired": 5135,
+      "output_bytes": 200,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0017042629988281988,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.001531,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 3057
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.0019316060024721082,
+        "cpu_user_s": 0.001658,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "ac023041fa30f4843407c247ca22a36361c0a7668cad61e0e37cffb70100d24f042926b3d7ba931c719884e057d73e985b0455456492939b2cc26a93a92498efe38978588bf5076fbf609d5cda794f9d85f9619f88c7fa85a8b65091775c0bda283f6e568b533055a284585b54c29e9cbc32d9bb10e47c4a4cd534b87e48fc06d8850c52619aab2c2ef95d562e4316a44ff59c7d2595ef7181308b5e57f3980836ed478e965a9a21295fe3c70cdb26b921d306484045de59f7e93fa9c513d30f59a2df7e799b22d3\n",
+        "stderr": "cycles: 5135\n"
+      },
+      "retired": 5135,
+      "output_bytes": 200,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+          "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.00196185200184118,
+        "cpu_user_s": 0.001723,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 3057
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.0030085319995123427,
+        "cpu_user_s": 0.001878,
+        "cpu_system_s": 0.000939,
+        "max_rss_kib": 17792,
+        "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+        "stderr": "cycles: 32651\n"
+      },
+      "retired": 32651,
+      "output_bytes": 32,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0015967700019245967,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.001414,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 117
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.0065775309994933195,
+        "cpu_user_s": 0.002604,
+        "cpu_system_s": 0.0,
+        "max_rss_kib": 17792,
+        "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+        "stderr": "cycles: 32653\n"
+      },
+      "retired": 32653,
+      "output_bytes": 32,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0026605169987306,
+        "cpu_user_s": 0.000761,
+        "cpu_system_s": 0.000761,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 115
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.003107962998910807,
+        "cpu_user_s": 0.001444,
+        "cpu_system_s": 0.001444,
+        "max_rss_kib": 17792,
+        "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+        "stderr": "cycles: 32651\n"
+      },
+      "retired": 32651,
+      "output_bytes": 32,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0040109350011334755,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.001544,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 117
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "large_budget": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "wall_s": 0.006201403000886785,
+        "cpu_user_s": 0.001464,
+        "cpu_system_s": 0.001464,
+        "max_rss_kib": 17792,
+        "stdout": "43aea34d503ec2f7d0489502c56ed4f94f193ee6950232376e88d851925e8e16\n",
+        "stderr": "cycles: 32651\n"
+      },
+      "retired": 32651,
+      "output_bytes": 32,
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+          "2c7af0e9efcd4906172f149250bdcd1cce7bd15bbe0818dad7ea2f7da3eaf3d5",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "wall_s": 0.0017326660017715767,
+        "cpu_user_s": 0.0,
+        "cpu_system_s": 0.001549,
+        "max_rss_kib": 17792,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+      },
+      "strict4096_fit": false,
+      "halted_padding_at_next_power_of_two": 117
+    }
+  ]
+}

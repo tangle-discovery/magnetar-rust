@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "source": "0fb7afaef8b22e9123cf0b42d64f23c1dcfb3ff8",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "exit": 0,
+  "wall_s": 39.27372399700107,
+  "cpu_user_s": 122.335789,
+  "cpu_system_s": 8.141302,
+  "ru_maxrss_kib": 610468,
+  "scope": "diagnostic local Rust1.99.1; root Rust1.90.0 comparator distinct; child aggregate CPU and lifetime maxRSS"
+}
