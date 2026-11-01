@@ -1,0 +1,912 @@
+{
+  "commit": "c4dc84fdcdb4b49bfd0351ed7226e0ebd54abfac",
+  "elf_sha256": "fae1c259f275b4743f5e48bc8862c6e92fb6a9d315ff0f0b61e30664ad446097",
+  "raw_sha256": "737db2e9d4f1e07eb5c3b8fb66c2b7a3c9835f9856f2ae564e1616c9fa82fd27",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "source_sha256": {
+    "benches/merkle-e/whole-graph/clean/graph.rs": "435efb1f6e7f2d5df79ceee156d64d32a7f4d1041da6cb91cb21360b915590f0",
+    "benches/merkle-e/whole-graph/clean/main.rs": "52697ae5b964fb589d1af0740421a30d83eb13a9ccb28f806f5b35e67e201249"
+  },
+  "host": "9b39631b84e3",
+  "cpu_model": "model name\t: Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "cpu_max": "800000 100000",
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "rows": [
+    {
+      "name": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "expected_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 19080,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "native_stderr": "cycles: 19080\n",
+      "function_retired": {
+        "_start": 352,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 676,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 48,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 547,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1143,
+        "33/7": 1314,
+        "33/6": 1159,
+        "23/2": 129,
+        "6f/0": 6,
+        "03/2": 139,
+        "03/6": 41,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-zero.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "input_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "output_hex": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "expected_hex": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "retired": 19086,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+      "native_stderr": "cycles: 19086\n",
+      "function_retired": {
+        "_start": 358,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 668,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 40,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 555,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1151,
+        "33/7": 1314,
+        "33/6": 1167,
+        "23/2": 113,
+        "6f/0": 4,
+        "03/2": 123,
+        "03/6": 57,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-ff.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "output_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "expected_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "retired": 19080,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "native_stderr": "cycles: 19080\n",
+      "function_retired": {
+        "_start": 352,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 676,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 48,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 547,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1143,
+        "33/7": 1314,
+        "33/6": 1159,
+        "23/2": 129,
+        "6f/0": 6,
+        "03/2": 139,
+        "03/6": 41,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-seq.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "alt",
+      "seed_hex": "55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa",
+      "input_sha256": "291f6bb98d3fa955d8212c01d925fbee9064b498f62c9438958f6da7f65a8d11",
+      "output_hex": "809e2acc95d777524e73938af32ca5de25179ac425810b19f8d93d130986c457",
+      "expected_hex": "809e2acc95d777524e73938af32ca5de25179ac425810b19f8d93d130986c457",
+      "retired": 19083,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "809e2acc95d777524e73938af32ca5de25179ac425810b19f8d93d130986c457\n",
+      "native_stderr": "cycles: 19083\n",
+      "function_retired": {
+        "_start": 355,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 672,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 44,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 551,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1147,
+        "33/7": 1314,
+        "33/6": 1163,
+        "23/2": 121,
+        "6f/0": 5,
+        "03/2": 131,
+        "03/6": 49,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "809e2acc95d777524e73938af32ca5de25179ac425810b19f8d93d130986c457",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-alt.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "fresh-bits-0",
+      "seed_hex": "f49c19f988910fa29db4968f5300b647581bdca1b00a892fae0c7381d6069015",
+      "input_sha256": "ec5bf921e8e7b2cf2b74a240887629a0d8fafccbf3581c7148a0733f25da5a24",
+      "output_hex": "1330c22f4f4030955c422c313481c291a591ba043d4be69c7dc7d4d27fccdac1",
+      "expected_hex": "1330c22f4f4030955c422c313481c291a591ba043d4be69c7dc7d4d27fccdac1",
+      "retired": 19080,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "f49c19f988910fa29db4968f5300b647581bdca1b00a892fae0c7381d6069015",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "1330c22f4f4030955c422c313481c291a591ba043d4be69c7dc7d4d27fccdac1\n",
+      "native_stderr": "cycles: 19080\n",
+      "function_retired": {
+        "_start": 352,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 676,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 48,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 547,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1143,
+        "33/7": 1314,
+        "33/6": 1159,
+        "23/2": 129,
+        "6f/0": 6,
+        "03/2": 139,
+        "03/6": 41,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "1330c22f4f4030955c422c313481c291a591ba043d4be69c7dc7d4d27fccdac1",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "f49c19f988910fa29db4968f5300b647581bdca1b00a892fae0c7381d6069015",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-fresh-bits-0.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "fresh-bits-1",
+      "seed_hex": "e1881afe05a2a00fd3195a26b1fa1243f2d1d9ada152a6f53ff568fde2618626",
+      "input_sha256": "0c23df62510e8c9546b21d04b0be671f8cf8c7af8223c90dc50dee79830acf06",
+      "output_hex": "87a5b84c400eda5ad7cb678d79ad74001ab54909c0c87c00742344f2f497cb7f",
+      "expected_hex": "87a5b84c400eda5ad7cb678d79ad74001ab54909c0c87c00742344f2f497cb7f",
+      "retired": 19083,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "e1881afe05a2a00fd3195a26b1fa1243f2d1d9ada152a6f53ff568fde2618626",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "87a5b84c400eda5ad7cb678d79ad74001ab54909c0c87c00742344f2f497cb7f\n",
+      "native_stderr": "cycles: 19083\n",
+      "function_retired": {
+        "_start": 355,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 672,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 44,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 551,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1147,
+        "33/7": 1314,
+        "33/6": 1163,
+        "23/2": 121,
+        "6f/0": 5,
+        "03/2": 131,
+        "03/6": 49,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "87a5b84c400eda5ad7cb678d79ad74001ab54909c0c87c00742344f2f497cb7f",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "e1881afe05a2a00fd3195a26b1fa1243f2d1d9ada152a6f53ff568fde2618626",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-fresh-bits-1.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "fresh-bits-2",
+      "seed_hex": "366a61f150d524a5480cabeb2cc9e4c01dad8431be2d7f47f3ece2b3ee0249bd",
+      "input_sha256": "fde081cef373f2605bdc3d976516914af77c03bee3c340716f486015be91f21c",
+      "output_hex": "3427bc0934601e694831d986604967a08b4693163d387ce3ea38c05ad6efb142",
+      "expected_hex": "3427bc0934601e694831d986604967a08b4693163d387ce3ea38c05ad6efb142",
+      "retired": 19083,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "366a61f150d524a5480cabeb2cc9e4c01dad8431be2d7f47f3ece2b3ee0249bd",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "3427bc0934601e694831d986604967a08b4693163d387ce3ea38c05ad6efb142\n",
+      "native_stderr": "cycles: 19083\n",
+      "function_retired": {
+        "_start": 355,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 672,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 44,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 551,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1147,
+        "33/7": 1314,
+        "33/6": 1163,
+        "23/2": 121,
+        "6f/0": 5,
+        "03/2": 131,
+        "03/6": 49,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "3427bc0934601e694831d986604967a08b4693163d387ce3ea38c05ad6efb142",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "366a61f150d524a5480cabeb2cc9e4c01dad8431be2d7f47f3ece2b3ee0249bd",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-fresh-bits-2.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    },
+    {
+      "name": "fresh-bits-3",
+      "seed_hex": "93f40057b27cc91370359d2bd4b7d357140b4ddc2980685928b356a177c384ef",
+      "input_sha256": "672619fbbed7e7a1f2410b6a64e0184294368e6c2b83fea4883ad22fdcce79b6",
+      "output_hex": "9cac40f91b52c67c48033e84dae73a48de9ee71ac805c625e35beb94c4f6444d",
+      "expected_hex": "9cac40f91b52c67c48033e84dae73a48de9ee71ac805c625e35beb94c4f6444d",
+      "retired": 19086,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "93f40057b27cc91370359d2bd4b7d357140b4ddc2980685928b356a177c384ef",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "9cac40f91b52c67c48033e84dae73a48de9ee71ac805c625e35beb94c4f6444d\n",
+      "native_stderr": "cycles: 19086\n",
+      "function_retired": {
+        "_start": 358,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 495,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 2622,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 2593,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 2586,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 6374,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 4058
+      },
+      "function_entry_segments": {
+        "_start": 9,
+        "_ZN4main5graph6shared17hbcc998c64e209321E": 1,
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": 1,
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": 1,
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": 1,
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": 2,
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 668,
+        "load/stack_window": 846
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 40,
+          "load/stack_window": 40
+        },
+        "_ZN4main5graph6shared17hbcc998c64e209321E": {
+          "store/stack_window": 48,
+          "load/stack_window": 23
+        },
+        "_ZN4main5graph5lane017he3dcd6a545cad3f6E": {
+          "store/stack_window": 85,
+          "load/stack_window": 120
+        },
+        "_ZN4main5graph5lane117h7caafa6b9abe39a4E": {
+          "store/stack_window": 92,
+          "load/stack_window": 135
+        },
+        "_ZN4main5graph5lane217hb156c9beeaa9ae37E": {
+          "store/stack_window": 93,
+          "load/stack_window": 134
+        },
+        "_ZN4main5graph10data_block17hc5914d18ddbabf7dE": {
+          "store/stack_window": 274,
+          "load/stack_window": 358
+        },
+        "_ZN4main5graph13padding_block17hc4c81cf842e920c5E": {
+          "store/stack_window": 36,
+          "load/stack_window": 36
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 694,
+        "23/3": 555,
+        "37/0": 96,
+        "73/0": 13,
+        "13/5": 4537,
+        "1b/0": 2,
+        "1b/5": 387,
+        "13/1": 1151,
+        "33/7": 1314,
+        "33/6": 1167,
+        "23/2": 113,
+        "6f/0": 4,
+        "03/2": 123,
+        "03/6": 57,
+        "37/6": 61,
+        "37/4": 48,
+        "37/7": 84,
+        "37/1": 67,
+        "37/5": 42,
+        "33/0": 3542,
+        "33/4": 4237,
+        "03/3": 666,
+        "37/3": 64,
+        "37/2": 46,
+        "67/0": 8,
+        "6f/3": 3,
+        "6f/5": 1,
+        "13/7": 2,
+        "63/1": 2
+      },
+      "qemu_output_hex": "9cac40f91b52c67c48033e84dae73a48de9ee71ac805c625e35beb94c4f6444d",
+      "qemu_ecalls": 13,
+      "qemu_adapter_command": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/reference-rv64i/qemu_abi.py",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/build/guest.elf",
+        "93f40057b27cc91370359d2bd4b7d357140b4ddc2980685928b356a177c384ef",
+        "/home/agent/workspace/repo/benches/merkle-e/whole-graph/clean/matched8/qemu-fresh-bits-3.jsonl"
+      ],
+      "qemu_adapter_optimized": false
+    }
+  ]
+}
