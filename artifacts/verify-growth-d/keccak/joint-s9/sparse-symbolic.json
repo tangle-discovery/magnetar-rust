@@ -1,0 +1,23 @@
+{
+  "prefix_seed_bits": 256,
+  "boundary_arbitrary_state_bits": 1600,
+  "boundaries": 22,
+  "rounds": 24,
+  "output_bytes": 200,
+  "ecalls": 30,
+  "source_steps": 4711,
+  "all_seed_source_equivalence": true,
+  "scope": "Compositional exact Boolean ANF certificate on actual assembly source. Every arbitrary seed,arbitrary1600-bit boundaries with independently arbitrary scratch registers and the sparse first-round prefix,last chi and200outputbytes; ISA decode/rebuild/QEMU remain separate; no lower-bound claim.",
+  "controls": [
+    "wrong-dependency REJECT",
+    "wrong-output REJECT"
+  ],
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "checker_sha256": "01e3c5bd27c8a776d433c9194be0d5b23f40c790f4a9b396586450747e4f5018",
+  "wall_seconds": 3.0801186739699915,
+  "cpu_user_seconds": 3.129061,
+  "cpu_system_seconds": 0.024,
+  "peak_rss_kib": 35040,
+  "wrapper_sha256": "9d56769954caad2c774442190c19b18e3e52feb09d5dc88c9b063fc3380183a9",
+  "scratch_registers_independently_quantified": true
+}

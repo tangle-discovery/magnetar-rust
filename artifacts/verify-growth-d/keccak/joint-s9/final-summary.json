@@ -1,0 +1,234 @@
+{
+  "status": "CHECKED_PARTIAL_NOT_COMPLETE",
+  "retired_before": 4759,
+  "retired_after": 4712,
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "remaining_to4096": 616,
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "proof_bytes": {
+    "before": 935480,
+    "after": 935480
+  },
+  "matched_seed": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+  "matched_binary_sha256": {
+    "magnetar-prove": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca",
+    "magnetar-verify": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+    "magnetar-preprocess": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc"
+  },
+  "requested_T": 8192,
+  "active_retired": 4712,
+  "halted_rows": 3480,
+  "before_active_retired": 4759,
+  "before_halted_rows": 3433,
+  "all_seed_source_equivalence": "PASS sourceANF; independentarbitraryscratchregisters quantified; prefixall256seedbits +22arbitrary1600bitboundaries +finalchi+200outputbytes",
+  "native_QEMU_cases": 18,
+  "FIPS_cases": 34,
+  "selfcheck": "14PASS0FAIL0SKIP",
+  "current_binding": "PASS",
+  "native_rejections": "modifiedproof,input,output,key,requestREJECT;4096proveREJECTnoartifacts",
+  "gates": "lockedoffline release,workloads,workloadfuzzPASS",
+  "scope": "FaithfulKeccakguestimprovementonly; no proofsystemsoundness/theorem/ISA/ceilingrelaxation; no globalminimum/lowerboundclaim",
+  "resources": {
+    "before": [
+      {
+        "label": "preprocess",
+        "wall_seconds": 0.3324440830037929,
+        "cpu_user_seconds": 0.197203,
+        "cpu_system_seconds": 0.014685,
+        "peak_rss_kib": 19200
+      },
+      {
+        "label": "prove8192",
+        "wall_seconds": 39.41601536900271,
+        "cpu_user_seconds": 55.525378,
+        "cpu_system_seconds": 2.735539,
+        "peak_rss_kib": 1288824
+      },
+      {
+        "label": "honest",
+        "wall_seconds": 0.09224557102425024,
+        "cpu_user_seconds": 0.073656,
+        "cpu_system_seconds": 0.013934,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-input",
+        "wall_seconds": 0.037419221946038306,
+        "cpu_user_seconds": 0.015888,
+        "cpu_system_seconds": 0.005958,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-output",
+        "wall_seconds": 0.033970965014304966,
+        "cpu_user_seconds": 0.017206,
+        "cpu_system_seconds": 0.005059999999999999,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "modified-proof",
+        "wall_seconds": 0.10907365201273933,
+        "cpu_user_seconds": 0.060981999999999995,
+        "cpu_system_seconds": 0.009996999999999999,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-request",
+        "wall_seconds": 0.016082211979664862,
+        "cpu_user_seconds": 0.006222999999999999,
+        "cpu_system_seconds": 0.003111,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "other-preprocess",
+        "wall_seconds": 0.038921202009078115,
+        "cpu_user_seconds": 0.012112,
+        "cpu_system_seconds": 0.004542,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "wrong-key",
+        "wall_seconds": 0.002988004998769611,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.00227,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "strict4096",
+        "wall_seconds": 0.22823507897555828,
+        "cpu_user_seconds": 0.188639,
+        "cpu_system_seconds": 0.021647,
+        "peak_rss_kib": 24712
+      }
+    ],
+    "after": [
+      {
+        "label": "preprocess",
+        "wall_seconds": 0.16378303297096863,
+        "cpu_user_seconds": 0.19377,
+        "cpu_system_seconds": 0.016063,
+        "peak_rss_kib": 19200
+      },
+      {
+        "label": "prove8192",
+        "wall_seconds": 20.701080592989456,
+        "cpu_user_seconds": 55.230826,
+        "cpu_system_seconds": 3.096122,
+        "peak_rss_kib": 1289076
+      },
+      {
+        "label": "honest",
+        "wall_seconds": 0.09170748799806461,
+        "cpu_user_seconds": 0.08156,
+        "cpu_system_seconds": 0.010069,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-input",
+        "wall_seconds": 0.020001884025987238,
+        "cpu_user_seconds": 0.012636,
+        "cpu_system_seconds": 0.006803999999999999,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-output",
+        "wall_seconds": 0.020600371004547924,
+        "cpu_user_seconds": 0.014983999999999999,
+        "cpu_system_seconds": 0.004994,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "modified-proof",
+        "wall_seconds": 0.07448617304908112,
+        "cpu_user_seconds": 0.064896,
+        "cpu_system_seconds": 0.008985,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-request",
+        "wall_seconds": 0.008216174028348178,
+        "cpu_user_seconds": 0.004751,
+        "cpu_system_seconds": 0.0028499999999999997,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "other-preprocess",
+        "wall_seconds": 0.011772060010116547,
+        "cpu_user_seconds": 0.007486,
+        "cpu_system_seconds": 0.006653999999999999,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "wrong-key",
+        "wall_seconds": 0.002514427003916353,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.001941,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "strict4096",
+        "wall_seconds": 0.16580809804145247,
+        "cpu_user_seconds": 0.19094699999999998,
+        "cpu_system_seconds": 0.022407,
+        "peak_rss_kib": 24832
+      }
+    ]
+  },
+  "searches": {
+    "search-frozen.json": {
+      "script_sha256": "b9e91ee3e26b37c8715bed5e0eabab971725d557ce7ade2995e1ba672976bcf2",
+      "cells": 6001,
+      "wall_seconds": 318.1827427929966,
+      "cpu_user_seconds": 261.072744,
+      "cpu_system_seconds": 0.270079,
+      "peak_rss_kib": 28112,
+      "best": 193
+    },
+    "sparse-search.json": {
+      "script_sha256": "1dd2d8db168d5f5f26ad167b5e25f796344e2d5c3f6478c08bd262111fb2f817",
+      "iterations": 8000,
+      "wall_seconds": 379.8677733099903,
+      "cpu_user_seconds": 351.694838,
+      "cpu_system_seconds": 0.20829199999999998,
+      "peak_rss_kib": 29468,
+      "best": 298
+    },
+    "sparse-rotated-search.json": {
+      "script_sha256": "1dd2d8db168d5f5f26ad167b5e25f796344e2d5c3f6478c08bd262111fb2f817",
+      "iterations": 6000,
+      "wall_seconds": 277.43153738003457,
+      "cpu_user_seconds": 257.440585,
+      "cpu_system_seconds": 0.365307,
+      "peak_rss_kib": 29184,
+      "best": 291
+    },
+    "sparse-calibrated-search.json": {
+      "script_sha256": "097f25f4c48c4430bb533959330f0a14349bad5eb7cfea8d86c14c4b7d56f9ba",
+      "cells": 12000,
+      "wall_seconds": 398.9762487100088,
+      "cpu_user_seconds": 398.042277,
+      "cpu_system_seconds": 0.12997899999999998,
+      "peak_rss_kib": 41352,
+      "best": 288
+    }
+  },
+  "hardware": {
+    "host": "ea82c06d21e3",
+    "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.42",
+    "cpu": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "normalization": "NONE"
+  },
+  "elf_audit": {
+    "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+    "entry": 65536,
+    "text_instructions": 4712,
+    "ecalls": 30,
+    "branch_jump_count": 0,
+    "initialized_data_bytes": 0,
+    "scope": "StaticstraightlineELFcountplusallseedsourceABIcertificate makes retiredcount inputindependent. StrictRV64Idecodeis separatelycheckedbyrvrun/QEMU; no universalminimum/lowerbound."
+  }
+}

@@ -1,0 +1,2302 @@
+{
+  "source_commit": "72be4a6fb5bce6f192e0b859a038231e8a50ad71",
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "runner_sha256": "685091fcfa7d10516fa88abb99f123a9990570bae174a4e2f51fb9e770e962d7",
+  "helper_sha256": "a0818aef4ce1ffe068d99189ae02706b7becd5b28d94c654cac7567ec317a943",
+  "seed_sha256": "b78cd82a5d1b237851cbfddc3b6d31328d26f10adabe011e9aa26aa46222d969",
+  "counts": [
+    4712
+  ],
+  "strict4096fit": false,
+  "qemu_version": "QEMU emulator version 10.2.4",
+  "scope": "This worker remeasurement with independent QEMU engine and frozen output model; finite seeds do not prove universal equivalence; no universal lower bound. Larger budget is diagnostic only.",
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected_hex": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "alt",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "expected_hex": "7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "7efc0e9a07a05d141f4b469e13abf0a1e3386db8d154c8e5293e30b86efdbc48f04ede3f50135c7b7abfbde8b098c5b2468249e58bde487545e629dc6fd8744cfe430d67ba28d39f4577b96f0b4b7654dead5115d553248d7cdfe3594041564056837786e7f8db14bc24d40401db0849fe436fc4d2075c2510ea699ee6a38924cb8ad3250a078eddc43592500ade39cd7dedbd396f4d9f3528d37b75c51281f0b0802cba8eef698347f78b23d634f473070e2b195acbc2f127b62d7bf9e6fd8747e3efd877e3dec5",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "expected_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w0-bit0",
+      "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+      "expected_hex": "c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0100000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0100000000000000000000000000000000000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "c6130b6f3944a9e2c4060beb6cc0fe70427af21850fc1d7296709f1457afa264e6e212273f0bbcd3748bea0a4d44b8255cbef13081ef96932c54adb6128fa987f7634f1f047870724af7d67431eccb92670772ed32edfb23760db193d62923ac26201b947a4a3d496cf8e297b76900708c4bfce6aee3d895fc820d9d8d1bca0b634c476d9233ade2fe8dedeba415546a62accbfee4866aed37a145b9c1736ed804018452c2563233e5d2086aaa1f119feb6f914f876a1f6d067fa5d369ae16f7af74535d7543a8f5",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w0-bit63",
+      "seed_hex": "0000000000000080000000000000000000000000000000000000000000000000",
+      "expected_hex": "90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000080000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000080000000000000000000000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "90d61d7ee7707a7b918c831aaac2de8f1869c375e39c9ed3134ecf15430006657c0ba004d1f4e4fd29aa1a27d54373390ad842a87090e8add2f17a9f8fa8740463a4a2c95fc452c05d05246b6faa6633bc1ad065485e0b9163532bd1b8261b2762e6b6243ba4880384a304c90cff7fc62eb3bced31ee4f7a1cea9b4f32ca8c8fccc0d2e262cb34aa5df83115307f9eadd4e6da6e5b2ebec74e8f9bdc3b9f80e7c997a8a6f9d36d362be5c9a383a6a875a90f904ea85d408b48635d9a95d9147cdc34c88692cb89b2",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w1-bit0",
+      "seed_hex": "0000000000000000010000000000000000000000000000000000000000000000",
+      "expected_hex": "5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000010000000000000000000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000010000000000000000000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "5f400190dfbbbbfd48107dc3cf448d24aa452c4cf3f17fc57e3952609247a64834b92d54e78829f33dc16ab6dfe1d9ed5cf2459d1cdb805696279d76226d135c44139ed67a7ba86d41156d9ba197adc355792c459eba47077f632628f02b35c7e1c5021e023297ef6679a8cfba70b495e70309a9ab151c091bddb60c558e15e04ed5fd02b4ac04f784074388e485b6552b03e488fa70187861eb5cb7fdf7fe26daa3e326989730a8ce882fc6da223fdc318df91e9422df3d6e8f31b9f7ef103e35eb4d6606f0c9ea",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w1-bit63",
+      "seed_hex": "0000000000000000000000000000008000000000000000000000000000000000",
+      "expected_hex": "7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000008000000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000008000000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "7ebf286f9d1b34c48c58c3ed6a4234e4c1650c1b2304cc0f745fcd049e3f162669151d1fccb542821393f84a6b666ca697df342293359eaf8bbd7ed753e3f4594d829182baafef70af240653dc532bc1ab3dfa212077c9fa8d25707355ede90181188f378710841c4044e8c378720545cb63f157a05d3f827a56c0fefcb252e7119a4393e1dcbf07b036691708fa6f90358bb1736850c931c8ba299d1f06a0b2bd0e50b63cf95c3dc4ae904775f3fec75f0ea8d52b7917d736e1fc666473603a41e577511d3bfef1",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w2-bit0",
+      "seed_hex": "0000000000000000000000000000000001000000000000000000000000000000",
+      "expected_hex": "fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000000001000000000000000000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000001000000000000000000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "fb42e7296618e9598c9671e8ea4e5e35635e3c89be1a2975f2a83758445f19a11f935e0ab2991e37f93557986ac945a0f115612f0a222fbc9fbf75dad1b36c4d4414d9567797afe7e2ea811dc3636f076138da500f36f163e62452957d7b0197919f79cea73b33f6dfd1b6d1279ec115f45a6d1802e3d257e8d37a0d999c8cb91923e9bf94e3ba1a202da4c19764397788167404571ca97a920dd7f401a4534b7db938d3329928fef0a02bd1902c36619ced30cdf318fce1bc3d4001c2e71ab87227852b60884616",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w2-bit63",
+      "seed_hex": "0000000000000000000000000000000000000000000000800000000000000000",
+      "expected_hex": "b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000000000000000000000800000000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000800000000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "b246e6a783dbe182a0635a1c8911b16bf9ad6247354695378128658d67525e0a0dd15ea424861023c9479127095b2a03407d1843a1b34842af6b5ecae395a7be1d11aded45aa7fa4b843baf88bc849df94bcd56791b13b3ffde9987be8e708761151f0ba6ab7aab7a3459e44152ae96a9737267c870fa72778d27caab61e4c1729e17e03ee2924d2d8fbbcd9f0ea55379a75076c432330aeb44f1b089b2756ac55204a5607d6b2ba285bcf9dcb59f75912bfb16c01c930dee384d3159baffb2318889fa3fae6a541",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w3-bit0",
+      "seed_hex": "0000000000000000000000000000000000000000000000000100000000000000",
+      "expected_hex": "777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000000000000000000000000100000000000000",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000100000000000000",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "777bfa5cbf6dc7948d2df9fe8abfccfa3061e5768fd889f85ae6ef30c4ffc9f4b3be3490021dbb604c38fc333b2d7941968ae494ec74b3dc88a59f356a75e67c7a605e790a38a905d0c4a5cd31ee06104a4f8fd70d092b6a3542037585fe270336133440de8f815fede841681e05d08ebfe800d9985c2fdfa7ef1f31445c624c94737a7a2fa652e52bdcfd0ab33b71f9efb8e1c8b3c2e322fd718250749467fe0c2e0003b679e93160132d16ffad732ece09cfdc239ad1154259ba414855594f8f344b6759643b3b",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "w3-bit63",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000080",
+      "expected_hex": "0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "0000000000000000000000000000000000000000000000000000000000000080",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "0000000000000000000000000000000000000000000000000000000000000080",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "0a6ed5c9c52eebb71ee487aa75b483d735e3daf142b5474074f49ec1d4b80596c60126df40dccd47de436e30c7d4b53483237518c6470dbc004917c34c58ba6892f2cff0d4c9375ff807702cfb2acecd1c5c0c5d1e7173d639cfb5a0076dcf01b9821f373401cf1acb2494e94c19d319c6a165021de065e6610a66d5c31c32a48433bd119d306b3228b2f9dc8e407bea38ba4bb12e75f6a867b1bb8a892611cac19ee1fe2ea44ca1faac9aa25579603dd7dc3263153c3bfb34023f26127d53995a2ecf21156d8402",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-0",
+      "seed_hex": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+      "expected_hex": "543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "543599527f7da8311179cbfb8194c69060805ec190c2bca4df4c6353667cb8cc983af084556cbffd5772fb37164411ed330e64e963f329bbafcffcbc3ebe8b0d3b38999537017aa9758be483fd0247af1ecdec09f022ee16b4ad3ba9b39df382848e17803c0d0ab16e3d0f68cc7b1aafb0bba6263a86fe103fd1db71eb3e4300c012c960f1034472c402c3f7772983abe4611e227544a80b994756616e4178781f29f11daaa30963ac53cf96c1afa11847f164e71d55e046a6e198a4c16c3f067b6ec319c870e801",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-1",
+      "seed_hex": "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+      "expected_hex": "e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "9add1a2de530631009eab8afbc10744fd27c6c66d0261feffbe64f4c8c1f3087",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "e2246dd85c3453236af3cab297d55ce6e90c5a0249575e34ba6dd5dc64b74228a81f43441e90262e8279f1ff51d72d6959b23925bb47ac802a763ecba077a43e4201aa9d17bc195b2a83b13e5ed96a279cb45671656fdfd85030db37a1c5bce72b6ac3defcf976d5ab8dc53c24d1fa18ac834740b02aab93cb2eb1a20d16279d55f56fb9af0755991328cbcc2cf90ed05a2f76cb58a43c2a4a90a52cafd4af5d4233b265366aa1d9d6f21ebf9968a15367c4dd4adb5f0deda80fab6353e1b0a5bba20e7ad1acf1c8",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-2",
+      "seed_hex": "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+      "expected_hex": "c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "cba9f52565e895cb671b006b1320364d7c8a0a1a698185dfba088b4062d36690",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "c5278710acff254d2df655c6a722e19da9226409cd7b7b4f73ed57606cc5a8fe5dc3da7d8593eeaedd839fa3ad9b9fb18e7077ed4b4cc140d95c6b7c28434f251da18d6ac506609c05be8668b9e3c70568dbb3d56ad71eb2e2ab8ac5bdc66f30b191e0ee5ea125d2b720e076968157b0f2cd36a075cb6f6f72697260a4524173c4fd93c70c130f53a9e9655b1080bca361d3b28629d73e5e3c11380b7a82acfc53b1b0b5d8553e2c92094627bacef4ffa06de465d8870b49ad82cec3b830c5be704298d81447ad18",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-3",
+      "seed_hex": "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+      "expected_hex": "475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "7894c03fb87872889606fe591678ed0dbf5bee41d25edb86e41ebe873654d6a2",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "475ab0fccbed446a9a272fd89f4a0e3f6b0076eb5edf05fd88e3ab0e06e64dde5e35325296ab51850d847df0858cb6f4e0d33c377841b8a2918b4c6c21267dda4a8f5c741ec111fc34c81c72828273652f6a0547cc7911219cbec81253bf6217b6882a8505aac16ade68e544f21337ee97de09ce29963f66b68264048f02e4131d8f7c78ef060ff31a6b300b3031a2c4e6ea035dc1c4cddf074ae5e8207748bddb41988707dcd4a0e71c7433fce7ba8923e0e8cbd4076e9803f22c6c59faf786949a1283b2808a64",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-4",
+      "seed_hex": "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+      "expected_hex": "572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "071e3e99644aa63ff03a8b258750a68686230473233b6a0b56d7e8aeee836eea",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "572563a324582a96a114b07abc8747243946dde1663904ecc96dd6ffa57492cbadc8cbb6bcd9a1f527786b57828af8477788d7dfe47fb62fdf00a05183ac2497fb7afbbc5d799e96c26f5b72f24406f1b22d59350aaca5e290b97b29c5060bff411b821a11473d372af06ebdad0cdf1e62906e3325bcbf2be08eedb0abc6f0e13297f35bcb17ab36eb1872c410d8ea52b165ba0f409ab2089ef2fe5d52080ea6eaffb0f195918a24ef220e5d993b6b038067caeaad9cbb05a1a281d9cf22758e79cdbcdd49b0838f",
+        "ecalls": 30
+      }
+    },
+    {
+      "label": "fresh-5",
+      "seed_hex": "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+      "expected_hex": "1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596",
+      "full": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+          "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+          "--cycles",
+          "8192"
+        ],
+        "exit": 0,
+        "stdout": "1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596\n",
+        "stderr": "cycles: 4712\n"
+      },
+      "checks": [
+        {
+          "cap": 4712,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "--cycles",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596\n",
+            "stderr": "cycles: 4712\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "4712"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":true,\"retired\":4712,\"output\":\"1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4711,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "--cycles",
+              "4711"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4711 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "4711"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4711,\"output\":\"1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 4096,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "--cycles",
+              "4096"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 4096 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "4096"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "cap": 0,
+          "rvrun": {
+            "argv": [
+              "/home/agent/workspace/repo/target/release/rvrun",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "--cycles",
+              "0"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "rvrun: guest did not halt within 0 instructions\n"
+          },
+          "native": {
+            "argv": [
+              "/home/agent/workspace/repo/target/keccak-native-d",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+              "ea282d13dededbe13059a4ca1d29250747c8c91ab21a4dc5a259de9a2d185006",
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "qemu": {
+        "output_hex": "1927f2d062da262bac06beae32c02e0ff88d7e40c3054ea4e10a4fbad99d844870124b4be74b2b2d2d1a30a9a05713db1f3b6c81f9848b77911d0285ec96c5446d548a1a8e7c5d65466f5a8a373ad4108463a79e308641b7f53b90732cd45b76ff326ec9f7eb6c8666257361582706fdea0db2a45a3f1ce73e31d8cbcc56fd9ab486414b88453901e0ef094f06314df5ec3218c92e5fce33d08bff207eaee3c3ef6c175d236ac981f73be017b52db09f3ea051de33bd4652a915c278e59c32670fc12009e9fb9596",
+        "ecalls": 30
+      }
+    }
+  ]
+}

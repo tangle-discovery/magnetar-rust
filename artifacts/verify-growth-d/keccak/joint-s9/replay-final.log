@@ -1,0 +1,5 @@
+VERIFIED: 4711 logical emission steps (native retirement required), 4711 asm lines
+JOINT_GUEST_GENERATED arm=best steps=4711 boundary0=195 source=artifacts/verify-growth-d/keccak/joint-s9/replay-final/main.rs
+KECCAK_JOINT_SYMBOLIC_PASS all_seeds=True rounds=24 output_bytes=200 degraded=2REJECT
+KECCAK_MEASURE_PASS retired=[4712] strict4096fit=False inputs=18 independent_qemu=True
+KECCAK_S9_REPLAY_PASS retired=4712 strict4096fit=FAIL universal_feasibility=UNKNOWN

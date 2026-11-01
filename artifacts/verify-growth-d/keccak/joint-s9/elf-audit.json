@@ -1,0 +1,9 @@
+{
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "entry": 65536,
+  "text_instructions": 4712,
+  "ecalls": 30,
+  "branch_jump_count": 0,
+  "initialized_data_bytes": 0,
+  "scope": "StaticstraightlineELFcountplusallseedsourceABIcertificate makes retiredcount inputindependent. StrictRV64Idecodeis separatelycheckedbyrvrun/QEMU; no universalminimum/lowerbound."
+}

@@ -1,0 +1,67 @@
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+warning: method `name` is never used
+  --> crates/mvm/tests/../../../guests/tests/workloads.rs:34:8
+   |
+33 | pub trait Engine {
+   |           ------ method in this trait
+34 |     fn name(&self) -> &'static str;
+   |        ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_seeds` is never used
+  --> crates/mvm/tests/../../../guests/tests/workloads.rs:39:8
+   |
+39 | pub fn test_seeds() -> Vec<(&'static str, [u8; 32])> {
+   |        ^^^^^^^^^^
+
+warning: function `sha256_selfcheck` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:183:8
+    |
+183 | pub fn sha256_selfcheck() {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `sha3_256` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:274:8
+    |
+274 | pub fn sha3_256(data: &[u8]) -> [u8; 32] {
+    |        ^^^^^^^^
+
+warning: function `keccak_selfcheck` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:298:8
+    |
+298 | pub fn keccak_selfcheck() {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `run_all` is never used
+   --> crates/mvm/tests/../../../guests/tests/workloads.rs:585:8
+    |
+585 | pub fn run_all(engine: &dyn Engine, max_cycles: u64) {
+    |        ^^^^^^^
+
+warning: `mvm` (test "workloads_fuzz") generated 6 warnings
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/workloads.rs (target/release/deps/workloads-6068aa42cd567d54)
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/workloads_fuzz.rs (target/release/deps/workloads_fuzz-dac5ab35d0e494db)
+
+running 1 test
+test workloads_random_seed_fuzz ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+

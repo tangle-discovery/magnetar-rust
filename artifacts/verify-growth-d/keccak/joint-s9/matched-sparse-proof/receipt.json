@@ -1,0 +1,251 @@
+{
+  "source_commit": "72be4a6fb5bce6f192e0b859a038231e8a50ad71",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "seed": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+  "requested_cycles": 8192,
+  "strict4096fit": false,
+  "scope": "Matched diagnostic8192 proof; not strict4096 acceptance or full-system soundness.",
+  "binary_sha256": {
+    "magnetar-prove": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca",
+    "magnetar-verify": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+    "magnetar-preprocess": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc"
+  },
+  "calls": [
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.16378303297096863,
+      "cpu_user_seconds": 0.19377,
+      "cpu_system_seconds": 0.016063,
+      "peak_rss_kib": 19200
+    },
+    {
+      "label": "prove8192",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/seed.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 20.701080592989456,
+      "cpu_user_seconds": 55.230826,
+      "cpu_system_seconds": 3.096122,
+      "peak_rss_kib": 1289076
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 87.91 ms ACCEPT\n",
+      "wall_seconds": 0.09170748799806461,
+      "cpu_user_seconds": 0.08156,
+      "cpu_system_seconds": 0.010069,
+      "peak_rss_kib": 23040
+    },
+    {
+      "label": "wrong-input",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/wrong-input.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 16.79 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "wall_seconds": 0.020001884025987238,
+      "cpu_user_seconds": 0.012636,
+      "cpu_system_seconds": 0.006803999999999999,
+      "peak_rss_kib": 23040
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/wrong-output.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 17.30 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "wall_seconds": 0.020600371004547924,
+      "cpu_user_seconds": 0.014983999999999999,
+      "cpu_system_seconds": 0.004994,
+      "peak_rss_kib": 23040
+    },
+    {
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 70.78 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "wall_seconds": 0.07448617304908112,
+      "cpu_user_seconds": 0.064896,
+      "cpu_system_seconds": 0.008985,
+      "peak_rss_kib": 23040
+    },
+    {
+      "label": "wrong-request",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 5.47 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 4096\n",
+      "wall_seconds": 0.008216174028348178,
+      "cpu_user_seconds": 0.004751,
+      "cpu_system_seconds": 0.0028499999999999997,
+      "peak_rss_kib": 24832
+    },
+    {
+      "label": "other-preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/other.vk"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.011772060010116547,
+      "cpu_user_seconds": 0.007486,
+      "cpu_system_seconds": 0.006653999999999999,
+      "peak_rss_kib": 24832
+    },
+    {
+      "label": "wrong-key",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/other.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "wall_seconds": 0.002514427003916353,
+      "cpu_user_seconds": 0.0,
+      "cpu_system_seconds": 0.001941,
+      "peak_rss_kib": 24832
+    },
+    {
+      "label": "strict4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/sparse.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/budget.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/joint-s9/matched-sparse-proof/budget.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+      "wall_seconds": 0.16580809804145247,
+      "cpu_user_seconds": 0.19094699999999998,
+      "cpu_system_seconds": 0.022407,
+      "peak_rss_kib": 24832
+    }
+  ],
+  "file_bytes": {
+    "seed.bin": 32,
+    "preprocess.stdout": 0,
+    "preprocess.stderr": 0,
+    "vk.bin": 155,
+    "prove8192.stdout": 0,
+    "prove8192.stderr": 0,
+    "proof.bin": 935480,
+    "public.json": 571,
+    "honest.stdout": 0,
+    "honest.stderr": 38,
+    "wrong-input.json": 570,
+    "wrong-input.stdout": 0,
+    "wrong-input.stderr": 94,
+    "wrong-output.json": 570,
+    "wrong-output.stdout": 0,
+    "wrong-output.stderr": 94,
+    "modified.bin": 935480,
+    "modified-proof.stdout": 0,
+    "modified-proof.stderr": 98,
+    "wrong-request.stdout": 0,
+    "wrong-request.stderr": 120,
+    "other-preprocess.stdout": 0,
+    "other-preprocess.stderr": 0,
+    "other.vk": 155,
+    "wrong-key.stdout": 0,
+    "wrong-key.stderr": 85,
+    "strict4096.stdout": 0,
+    "strict4096.stderr": 114
+  }
+}
