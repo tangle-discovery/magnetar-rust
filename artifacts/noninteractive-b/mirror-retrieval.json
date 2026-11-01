@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://infoscience.epfl.ch/entities/publication/029a1aad-a83a-4e7a-bbf7-03819bb7dd4b",
+    "resolved": "https://infoscience.epfl.ch/entities/publication/029a1aad-a83a-4e7a-bbf7-03819bb7dd4b",
+    "bytes": 763580,
+    "sha256": "4aa13a61d773a1b20d640db6f008bec100745e8bfe71a941a6b6107be8d284c6",
+    "file": "repo/artifacts/noninteractive-b/mirror-0.html"
+  },
+  {
+    "url": "https://zihanhu.cn/",
+    "resolved": "https://zihanhu.cn/",
+    "bytes": 21416,
+    "sha256": "5d645006a1c54d6cd332f8fae56653daa936bfd8f7f105934bcbe5f45f1ea07f",
+    "file": "repo/artifacts/noninteractive-b/mirror-1.html"
+  },
+  {
+    "url": "https://yuxi-zheng.github.io/",
+    "resolved": "https://yuxi-zheng.github.io/",
+    "bytes": 6440,
+    "sha256": "2ac45eaca85ad26bcb9769870c6a8553365e0abe21ab8d7e0979b2afe04646dd",
+    "file": "repo/artifacts/noninteractive-b/mirror-2.html"
+  },
+  {
+    "url": "https://eprint.iacr.org/archive/2025/2166/20260302:111032",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-25336-1_14.pdf",
+    "resolved": "https://link.springer.com/chapter/10.1007/978-3-032-25336-1_14?error=cookies_not_supported&code=f172533c-5836-402a-b275-46b521409733",
+    "bytes": 347551,
+    "sha256": "343ed11e5d2fef5e411dda6039b9c45abf9f7648ce7da9e7efd1c037b1dc91db",
+    "file": "repo/artifacts/noninteractive-b/mirror-4.html"
+  }
+]

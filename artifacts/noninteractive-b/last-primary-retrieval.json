@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://eprint.iacr.org/2025/2166.pdf?download=1",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://eprint.iacr.org/2025/2166.pdf?cache=20261101",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://iacr.org/archive/eurocrypt2026/2025-2166.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://ic-people.epfl.ch/~achiesa/papers/CDHZ26.pdf",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://zihanhu.cn/assets/pdf/pq-bcs-paper.pdf",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

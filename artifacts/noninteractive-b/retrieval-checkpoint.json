@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://ic-people.epfl.ch/~achiesa/",
+    "status": 200,
+    "bytes": 300382,
+    "sha256": "297f2fcc226d3cfa501f51eaa5982fdeb580a6f4af973705aeef2eb3d25f7a02",
+    "file": "repo/artifacts/noninteractive-b/download-0.html",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://eprint.iacr.org/2025/2166.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://files01.core.ac.uk/download/690750245.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]
