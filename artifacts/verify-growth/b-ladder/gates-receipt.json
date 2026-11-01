@@ -1,0 +1,42 @@
+{
+  "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "logs": [
+    {
+      "log": "f1b9-build.log",
+      "sha256": "9f943e1ba9dca4af7a314e265be45ff64d68e524584e5a64af087ffdeab9640d",
+      "last_lines": [
+        "   |",
+        "   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default",
+        "",
+        "warning: `mprove` (bin \"witness-check\") generated 1 warning",
+        "    Finished `release` profile [optimized] target(s) in 26.56s"
+      ]
+    },
+    {
+      "log": "selfcheck.log",
+      "sha256": "62e77b7080d29bc960d72422fab4c635ea2b7fa21341e0885577bed401311b6b",
+      "last_lines": [
+        "PASS prove 2^14",
+        "PASS proof growth 2^12->2^14 = 1.0x (<=2x)",
+        "PASS verify time 55ms -> 57ms (<=8x)",
+        "=== RESULT",
+        "PASS=14 FAIL=0 SKIP=0"
+      ]
+    },
+    {
+      "log": "current-binding-driver.log",
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+      "last_lines": [
+        "CURRENT_UNSAT_RELATION_REJECTED=true",
+        "CURRENT_PREFIX_ADAPTIVE_POLYNOMIAL edits=65 challenge_changed=true accepted=false",
+        "CURRENT_BINDING_REGRESSION_PASS",
+        "NATIVE_CURRENT_BINDING_PASS"
+      ]
+    }
+  ],
+  "selfcheck_pass": true,
+  "current_binding_pass": true,
+  "scope": "short halted selfcheck e20 is a development gate only; excluded from true-trace ladder",
+  "growth_status": "UNKNOWN",
+  "utc": "2026-11-01T05:09:27.180091+00:00"
+}

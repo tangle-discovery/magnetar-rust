@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-01T05:10:59.277640+00:00",
+  "native_effort_observed": "xhigh",
+  "evidence": "own native Codex process270 argv contains model_reasoning_effort=xhigh",
+  "model_observed": "gpt-6.1-sol",
+  "provider_declared": "openai",
+  "auth_mode_observed": "oauth",
+  "cost": "UNKNOWN",
+  "credentials": "not recorded"
+}

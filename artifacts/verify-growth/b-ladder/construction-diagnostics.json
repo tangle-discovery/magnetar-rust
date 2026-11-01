@@ -1,0 +1,235 @@
+{
+  "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "sources": {
+    "crates/mpcs/src/rs.rs": {
+      "sha256": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+      "anchors": [
+        {
+          "line": 1504,
+          "text": "pub fn lagrange_row(x: K, mu: u32) -> Vec<K> {"
+        },
+        {
+          "line": 1552,
+          "text": "pub enum PcsBasis {"
+        }
+      ]
+    },
+    "crates/mpcs/src/evalarg.rs": {
+      "sha256": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+      "anchors": [
+        {
+          "line": 1071,
+          "text": "fn lag_level_sum_tensor(lvl: &LagLevel, c: &[F256]) -> F256 {"
+        },
+        {
+          "line": 1113,
+          "text": "fn lag_level_sum_lagrange(lvl: &LagLevel, c: &[F256]) -> F256 {"
+        }
+      ]
+    },
+    "crates/mpcs/src/params.rs": {
+      "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+      "anchors": [
+        {
+          "line": 329,
+          "text": "pub fn params_for_log_len_lagrange(n: u32) -> LigeritoParams {"
+        }
+      ]
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+      "anchors": [
+        {
+          "line": 1136,
+          "text": "let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;"
+        },
+        {
+          "line": 1141,
+          "text": "crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;"
+        },
+        {
+          "line": 1156,
+          "text": "crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;"
+        },
+        {
+          "line": 1618,
+          "text": "crate::pcs::verify_bit_table_claims("
+        },
+        {
+          "line": 1641,
+          "text": "crate::pcs::verify_bit_table_claims("
+        }
+      ]
+    },
+    "crates/mprove/src/memstages.rs": {
+      "sha256": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+      "anchors": [
+        {
+          "line": 1239,
+          "text": "pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {"
+        }
+      ]
+    },
+    "crates/marith/src/layout.rs": {
+      "sha256": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+      "anchors": []
+    }
+  },
+  "proofs": {
+    "12": {
+      "bytes": 537860,
+      "sections": [
+        {
+          "name": "request",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 9676
+        },
+        {
+          "name": "registers",
+          "offset": 9708,
+          "bytes": 67220
+        },
+        {
+          "name": "RAM",
+          "offset": 76932,
+          "bytes": 91520
+        },
+        {
+          "name": "tape",
+          "offset": 168456,
+          "bytes": 30796
+        },
+        {
+          "name": "scan",
+          "offset": 199256,
+          "bytes": 30704
+        },
+        {
+          "name": "state",
+          "offset": 229964,
+          "bytes": 3064
+        },
+        {
+          "name": "shift",
+          "offset": 233032,
+          "bytes": 6372
+        },
+        {
+          "name": "store",
+          "offset": 239408,
+          "bytes": 5936
+        },
+        {
+          "name": "Shout",
+          "offset": 245348,
+          "bytes": 5492
+        },
+        {
+          "name": "Mosaic",
+          "offset": 250844,
+          "bytes": 287016
+        }
+      ]
+    },
+    "14": {
+      "bytes": 675044,
+      "sections": [
+        {
+          "name": "request",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 10204
+        },
+        {
+          "name": "registers",
+          "offset": 10236,
+          "bytes": 74556
+        },
+        {
+          "name": "RAM",
+          "offset": 84796,
+          "bytes": 98192
+        },
+        {
+          "name": "tape",
+          "offset": 182992,
+          "bytes": 33172
+        },
+        {
+          "name": "scan",
+          "offset": 216168,
+          "bytes": 33984
+        },
+        {
+          "name": "state",
+          "offset": 250156,
+          "bytes": 3384
+        },
+        {
+          "name": "shift",
+          "offset": 253544,
+          "bytes": 6764
+        },
+        {
+          "name": "store",
+          "offset": 260312,
+          "bytes": 6584
+        },
+        {
+          "name": "Shout",
+          "offset": 266900,
+          "bytes": 6020
+        },
+        {
+          "name": "Mosaic",
+          "offset": 272924,
+          "bytes": 402120
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Tensor terminal row contribution loops over queries and k factors; no 2^k row materialization in lag_level_sum_tensor.",
+    "The retained Lagrange path materializes a rational-fold domain; ROM/RAM0 commitments use that basis.",
+    "Production C3 separately calls one main opening and ROM plus RAM0 bit-table openings.",
+    "memstages fresh_point returns Vec<K> and draws challenge_field; F256 rounds alone do not establish full support.",
+    "The current committed virtual-segment discharge and single-total-evaluation construction obligations remain open."
+  ],
+  "interpretation": "Route A has a concrete factored algorithm for one formerly linear term. Whole verifier growth still requires the e20 endpoint and cannot be inferred from this source audit.",
+  "next_routes": [
+    {
+      "route": "same-binary e20 endpoint",
+      "state": "pending external capsule",
+      "action": "reuse prover-rate proof; no duplicate e20 prove"
+    },
+    {
+      "route": "single total evaluation argument",
+      "state": "required construction prerequisite",
+      "owner": "prover-rate/root; no shared edit here"
+    },
+    {
+      "route": "uncommitted virtual consumers",
+      "state": "required construction prerequisite",
+      "owner": "prover-rate/root"
+    },
+    {
+      "route": "full tape support and NI composition",
+      "state": "required security prerequisite",
+      "owner": "proof-size/root"
+    },
+    {
+      "route": "kernel microtuning",
+      "state": "skipped",
+      "reason": "required regime/parameter gaps remain"
+    }
+  ]
+}
