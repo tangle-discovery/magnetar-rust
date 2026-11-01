@@ -1,0 +1,19 @@
+{
+  "receipt": "knowledge_record#21",
+  "tool": "knowledge_record",
+  "ok": true,
+  "value": {
+    "written": [
+      "pages/magnetar-rust-sandbox/work/prover-rate-d/macro-phase-operator146.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/field-accounting/lead-cpu-budget-2e20.json.md"
+    ],
+    "warnings": [],
+    "timing": {
+      "lockWaitMs": 334724,
+      "lockHoldMs": 8049
+    }
+  },
+  "elapsedMs": 297485,
+  "eventSeq": 96,
+  "scope": "Authoritative publication acknowledgment, not inferred from async launch. New22page CAS handoff/review batch is separately pending#22."
+}

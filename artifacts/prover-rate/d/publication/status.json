@@ -4,16 +4,18 @@
     "knowledge_record#16",
     "knowledge_record#18"
   ],
-  "running": null,
-  "recovery": "Maintained retry#18 failed900s behind1reader/13queuedwriters. No further mutation queued; root global-store intervention needed.",
+  "running": "knowledge_record#22",
+  "recovery": "Unique compact macro phase/budget publication21acknowledged. Following fresh CAS-read of main,22page consolidated review/main/archive request is pending22; no duplicate mutation.",
   "next_proposal": "independent-reviews-next-args.json",
-  "next_page_count": 20,
-  "next_submitted": false,
+  "next_page_count": 22,
+  "next_submitted": true,
   "worker_publications_unknown": [
     "profile35-page batch",
     "virtual22-page batch",
     "PCS67-page batch"
   ],
-  "instructions": "Resolve global store reader/writer locking and original worker mutation outcomes before replay. The exact failed request and unsubmitted20page follow-up remain in this directory. Root alone monitors; virtuals0:s6 remains live.",
-  "full_established_security_bits": 0
+  "instructions": "Consume knowledge_record#22 outcome before retry. Original worker35/22/67page mutation outcomes remain separate and are not blindly replayed. Root alone monitors3active routes s6/s7/s8.",
+  "full_established_security_bits": 0,
+  "confirmed_success": "knowledge_record#21",
+  "next_payload": "after21-consolidated-args.json"
 }
