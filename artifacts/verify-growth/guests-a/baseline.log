@@ -1,0 +1,15 @@
+keccak-f1600 zero retired=7038 output=True budget=False
+keccak-f1600 ff retired=7038 output=True budget=False
+keccak-f1600 seq retired=7038 output=True budget=False
+keccak-f1600 fresh-order-0 retired=7038 output=True budget=False
+keccak-f1600 fresh-order-1 retired=7038 output=True budget=False
+keccak-f1600 fresh-order-2 retired=7038 output=True budget=False
+keccak-f1600 fresh-order-3 retired=7038 output=True budget=False
+sha256-merkle-path zero retired=32651 output=True budget=False
+sha256-merkle-path ff retired=32653 output=True budget=False
+sha256-merkle-path seq retired=32651 output=True budget=False
+sha256-merkle-path fresh-order-0 retired=32651 output=True budget=False
+sha256-merkle-path fresh-order-1 retired=32653 output=True budget=False
+sha256-merkle-path fresh-order-2 retired=32651 output=True budget=False
+sha256-merkle-path fresh-order-3 retired=32653 output=True budget=False
+GUEST_EXECUTION_PASS=True GUEST_BUDGET_PASS=False
