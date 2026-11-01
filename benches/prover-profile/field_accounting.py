@@ -12,7 +12,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 
-def install(dest):
+def install(dest, stage_layout='joint'):
     assert not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=dest), 'checkout must be clean'
     def change(file, old, new):
         p = dest/file
@@ -49,7 +49,10 @@ def install(dest):
     # VPCL path is not selected in production; refuse it rather than silently
     # undercount an uninstrumented backend if a future source selects it.
     hook(f,'pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {','panic!("field-accounting does not cover VPCL pair backend");')
-    stages='guest_exec build_vs prepare_pcs prove_vs twist_regs twist_ram tape scan state shift store shout assemble pcs_total serialize'.split()
+    prefix='guest_exec build_vs prepare_pcs prove_vs twist_regs twist_ram tape scan state shift store shout assemble '
+    stages=(prefix+('pcs_total serialize' if stage_layout=='joint' else 'pcs rom_open ram0_open serialize')).split()
+    source_c3=(dest/'crates/mprove/src/c3.rs').read_text()
+    assert all('tmark("'+label+'")' in source_c3 for label in stages), 'wrong source stage layout'
     f='crates/mprove/src/c3.rs'
     sig='pub(crate) fn tmark(label: &str) {'
     hook(f,sig,'if '+repr(stages).replace("'",'"')+'.contains(&label) { mfield::field_counter::snapshot(label); }')
@@ -64,6 +67,7 @@ def install(dest):
     subprocess.run(['cargo','generate-lockfile','--offline'],cwd=dest,env=env,check=True)
     diff=subprocess.check_output(['git','diff','--','crates','Cargo.lock'],cwd=dest)
     return {'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=dest,text=True).strip(),
+            'stage_layout':stage_layout,'stage_labels':stages,
             'patch_sha256':hashlib.sha256(diff).hexdigest(),'patch':diff.decode(),
             'counter_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
             'coverage':'F256/K entry calls; PCLMUL backend incl batched bypasses; scalar specialized products; all registered threads',
@@ -73,6 +77,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('checkout',type=Path)
     p.add_argument('--receipt',required=True,type=Path)
+    p.add_argument('--stage-layout',choices=['joint','separate-openings'],default='joint')
     a=p.parse_args()
-    a.receipt.write_text(json.dumps(install(a.checkout.resolve()),indent=2)+'\n')
+    a.receipt.write_text(json.dumps(install(a.checkout.resolve(),a.stage_layout),indent=2)+'\n')
     print('FIELD_ACCOUNTING_OVERLAY_INSTALLED')
