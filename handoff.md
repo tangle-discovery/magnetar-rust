@@ -6,6 +6,8 @@ The goal is a compact proof that lets someone check a program's execution withou
 
 **Confidence is high in keeping it in research. Confidence that it will meet the security and performance targets remains limited.** Successful examples and rejection tests support further engineering; the missing mathematical arguments and implementation requirements still need to be settled. [Required gaps](gaps.json.md).
 
+The latest outside check still stops at the fixed Keccak instruction limit and reports no paper-scale measurements. [Pilot feedback relayed by root](artifacts/communicator-b/postpilot-journal.json.md).
+
 **What would change the recommendation:** close the required construction and security claims, establish the complete [120-bit security bound](review/plan.md), fit both over-budget programs inside the fixed instruction ceiling, and pass the withheld correctness check. An adoption decision also needs measured costs for the workloads and machine being considered. The current build's [stage profile at roughly a million execution rows is UNKNOWN and underway](work/prover-rate/b.md); older timings cannot fill that gap.
 
 The next work has assigned owners in the [dependency plan](review/plan.md):
@@ -15,13 +17,13 @@ The next work has assigned owners in the [dependency plan](review/plan.md):
 | Proving team | Measure each stage of the current build; finish checking intermediate values through the arguments that produce them; combine the separate proof checks into the single evaluation argument the paper requires. |
 | Proof-size team | Finish checking the public input/output arithmetic and encodings, and how the instruction lookup connects to the rest of the proof. |
 | Verifier team | Measure verification on longer executions; make the Keccak and SHA-256 Merkle-path programs fit the fixed instruction ceiling. |
-| Root | Complete the security argument for deriving challenges from a standard digest, account for all losses, and integrate independently checked repairs. |
+| Integration lead | Complete the security argument for deriving challenges from a standard hash function, account for all losses, and integrate independently checked repairs. |
 
 The teams are staffing concurrent work. Actual running sandbox and worker counts remain **UNKNOWN pending receipts**; requested capacity is no count of running machines. [Current staffing record](work/prover-rate/b.md).
 
 ## Latest execution repair
 
-The current source is `f1b9fcf`, identified in the [run plan](review/plan.md). Its Keccak guest now uses [5,135 retired instructions, down from 7,038](artifacts/verify-growth/recovery-a/root-immediate-summary.json.md). That remains above the [4,096-instruction ceiling](gaps.json.md). The strict request still rejects and produces no proof. The preceding candidate failed the outside check because Keccak failed to halt within that limit. [Outside-check receipt](artifacts/root-a/contract-feedback-rc3.txt.md).
+This run began from `f1b9fcf`, identified in the [run plan](review/plan.md). Its retained Keccak guest uses [5,135 retired instructions, down from 7,038](artifacts/verify-growth/recovery-a/root-immediate-summary.json.md). That remains above the [4,096-instruction ceiling](gaps.json.md). The strict request still rejects and produces no proof. The preceding run failed the outside check on that limit. The new pilot candidate `6539be1` failed the same requirement at the next outside check. [Earlier receipt](artifacts/root-a/contract-feedback-rc3.txt.md), [new pilot feedback](artifacts/communicator-b/postpilot-journal.json.md).
 
 The retained guest change kept [861,704 proof bytes at an 8,192-instruction request](artifacts/verify-growth/recovery-a/root-immediate-summary.json.md). This is a matched small-case byte comparison, with native output and rejection checks; it supplies neither a passing fixed-budget result nor a new large-run performance measurement. The SHA-256 Merkle-path budget gap also remains open. [Guest evidence and scope](artifacts/verify-growth/recovery-a/root-immediate-summary.json.md), [remaining obligations](gaps.json.md).
 
@@ -46,7 +48,7 @@ SHA-256 supplies the standard digest for transcripts and Merkle commitments. The
 
 ## Measurements: current costs remain unknown
 
-The [current profiling assignment](work/prover-rate/b.md) binds the exact source, binary, guest, input and host before reporting elapsed time, CPU time, resident memory, work and observed parallelism. A longer instruction ceiling on a short halted guest supplies padding, so it cannot establish performance on a genuinely longer execution. [Measurement rules](review/plan.md).
+The [current profiling assignment](work/prover-rate/b.md) requires the exact source, binary, guest, input and host before reporting elapsed time, CPU time, resident memory, work and observed parallelism. Root confirms the proof measurement was launched on the frozen starting build; its latest durable checkpoint is still pending a completed proof. [Launch confirmation and limits](artifacts/communicator-b/postpilot-journal.json.md). A longer instruction ceiling on a short halted guest supplies padding, so it cannot establish performance on a genuinely longer execution. [Measurement rules](review/plan.md).
 
 | Scale | Current build: proving rate / proof bytes / verification time / peak memory |
 |---|---|
@@ -61,7 +63,7 @@ The paper comparison remains [7.2–8.7 million cycles/s, about 599 KiB proof si
 
 ## Rebuild and review the supporting evidence
 
-Vendored dependencies support the locked offline build. The inherited [baseline receipt](artifacts/root-j/gates-receipt.json.md) binds its own source, binaries and hardware; its successful examples and rejection checks support that source. This writing round has performed no new protocol build or security validation.
+Vendored dependencies support the locked offline build. The current run reproduced the offline build, native acceptance/rejection controls and guest-output checks on the source in its [baseline receipt](artifacts/root-b/baseline/gates-receipt.json.md). The receipt states their limits: short halted guests leave true-trace growth open, and a program-free directory leaves the external operating-system jail untested. Root also rechecked the security audit’s bound protocol files: the partial audit passes while full certification remains open. [Source-binding confirmation](artifacts/communicator-b/postpilot-journal.json.md). This writing round has performed no new protocol build or security validation.
 
 ```sh
 cargo build --release --offline --locked

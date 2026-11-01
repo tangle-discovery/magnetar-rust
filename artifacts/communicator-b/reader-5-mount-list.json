@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "error": {
+    "code": "SANDBOX_KEY_RESOURCE_FORBIDDEN",
+    "subject": {},
+    "what": "This credential is restricted to its sandbox",
+    "cause": "This credential is restricted to its sandbox",
+    "fix": {
+      "command": "tangle --help"
+    },
+    "retryable": null,
+    "status": 403
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"entries\":[{\"row\":9,\"seq\":9,\"at\":1793509960247,\"priority\":0,\"event\":{\"type\":\"lead-message\",\"message\":{\"messageId\":\"48e6a45b-8d4c-4149-a216-00c12edbc194\",\"kind\":\"steer\",\"text\":\"Requester's goal (their words, registered; its first sentence, the whole under # Goal in inputs/commission.md): Drew, 2026-10-26: \\\"the first move toward paper speed is to measure where a 2^20 prove spends its time, stage by stage, against the paper's own cost model.\\n\\nContract failure on magnetar-rust-sandbox-20261101b/rc1 (commit 6539be16b64a91327ba5990725fdf6b4fe9eacc9), checked 2026-11-01T05:10:25.859Z. The check stopped at a requirement the commission's deliverable states; its line, verbatim:\\nNOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1\\nThe bar, largest gap first:\\n- Proving rate: not measured; target 7,200,000–8,700,000, stretch 9,500,000–12,800,000.\\n- Proof size: not measured; target ≈613,376.\\n- Verify time: not measured; target 11–13, stretch 8–11.\\n- Peak RSS: not measured; target ≈6,291,456, stretch ≤4,194,304.\\nRequired claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.\\nFix what it names as the deliverable states, then release again; the check reruns on the next version. Its hidden probes stay with the requester.\",\"interrupt\":false}}},{\"row\":10,\"seq\":10,\"at\":1793510003105,\"priority\":0,\"event\":{\"type\":\"lead-message\",\"message\":{\"messageId\":\"108c8dc9-803d-467f-be7a-a2a77f1fdf91\",\"kind\":\"steer\",\"text\":\"Root pilot code candidate6539be1 is pushed under restricted rc/1 ref; Knowledge write#5 for candidate/log/blockers is pending. Baseline checks pass; no new full check verdict or current e20 metrics yet. Root tree shows your failed memo reader used a sandbox carrying20deferredinput/profilefiles and hit CPU-capacity/incomplete-provision errors. Ensure every cold reader AND the one-prompt practitioner memo use metadata.role=cold-reader for the smallest box and the exact Codex subscription gpt-6.1-sol/xhigh model. Preserve first-screen isolation: give only coldread prompt, no research files/tools; inspect effective/materialized receipt for inherited-file leakage. Record any platform-mandated inherited mounts as an isolation caveat rather than silently claiming no files. Finish current four active reader/memo attempts before admitting more; three gap teams still need capacity concurrently. Root observes proof-size replacement now has three working, but prover/verify still queued. Knowledge writes can remain pending for minutes; preserve native/git work and don't repeat pending calls.\",\"interrupt\":false}}},{\"row\":11,\"seq\":11,\"at\":1793510164331,\"priority\":0,\"event\":{\"type\":\"settled\",\"worker\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s4\",\"assignmentId\":\"ordinal:4\",\"identity\":{\"profileDigest\":\"sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7\",\"taskDigest\":\"sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda\"},\"materialization\":{\"status\":\"known\",\"authoredProfileDigest\":\"sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7\",\"effectiveProfileDigest\":\"sha256:0af93b8aa613b3458831a47f41d0c4dee21cb3d947512cc07b9790d197a96122\",\"materializationPlanDigest\":\"sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a\",\"platformAttachmentsDigest\":\"sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8\",\"runtime\":\"tangle-sandbox\",\"backend\":\"tangle-sandbox\",\"model\":{\"status\":\"known\",\"id\":\"gpt-6.1-sol\"},\"execution\":{\"kind\":\"environment\",\"id\":\"sandbox-ec49cae9ab70\"},\"materializer\":\"environment-provider-create\"},\"executionBindings\":[{\"status\":\"known\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s4:attempt:8bce6354-c074-452b-99fa-4a6fb5550ff2\",\"materializationReceiptDigest\":\"sha256:e7a5996ad569a94075d9dcf27f563170582d469cd8e243d8abac161350fe6c34\",\"bindingDigest\":\"sha256:dc931635760d5e4f58d1759c480f314c6cb83991955e1460dabaaf01141a85af\",\"descriptor\":{\"kind\":\"agent-environment\",\"transport\":\"provider\",\"backend\":\"tangle-sandbox\",\"coordination\":true}}],\"settledAt\":1793510162763,\"budgetViolation\":{\"overspent\":[{\"channel\":\"deadline\",\"reserved\":120000,\"spent\":278873}]},\"budgetStop\":\"deadline 279 s of 120 s\",\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"status\":\"done\",\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"outRef\":\"sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}}},{\"row\":12,\"seq\":12,\"at\":1793510168390,\"priority\":0,\"event\":{\"type\":\"settled\",\"worker\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s5\",\"assignmentId\":\"ordinal:5\",\"identity\":{\"profileDigest\":\"sha256:4702387bada83f5e43a5c3857fe2f61d419f50600bb386c8b557dae422c941aa\",\"taskDigest\":\"sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda\"},\"materialization\":{\"status\":\"known\",\"authoredProfileDigest\":\"sha256:4702387bada83f5e43a5c3857fe2f61d419f50600bb386c8b557dae422c941aa\",\"effectiveProfileDigest\":\"sha256:bf23338ac4bd8509b0e18c6ed4ef463252ac0c2f2eadee5c04311a3ac50d9ba4\",\"materializationPlanDigest\":\"sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a\",\"platformAttachmentsDigest\":\"sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8\",\"runtime\":\"tangle-sandbox\",\"backend\":\"tangle-sandbox\",\"model\":{\"status\":\"known\",\"id\":\"gpt-6.1-sol\"},\"execution\":{\"kind\":\"environment\",\"id\":\"sandbox-0203cb997d02\"},\"materializer\":\"environment-provider-create\"},\"executionBindings\":[{\"status\":\"known\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s5:attempt:0a9ce0d4-aab8-46fd-aa46-68c86773ae47\",\"materializationReceiptDigest\":\"sha256:e14b95b37e52f453cf5570f2cc5cce2a44ca9f4fd4f98f2e77672de3ef6b7910\",\"bindingDigest\":\"sha256:5b773bda7b375e50463935a3bb0e51290aa8a6128a881a3194537719bb356b84\",\"descriptor\":{\"kind\":\"agent-environment\",\"transport\":\"provider\",\"backend\":\"tangle-sandbox\",\"coordination\":true}}],\"settledAt\":1793510164332,\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"status\":\"done\",\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"outRef\":\"sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}}},{\"row\":13,\"seq\":13,\"at\":1793510173722,\"priority\":0,\"event\":{\"type\":\"settled\",\"worker\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s6\",\"assignmentId\":\"ordinal:6\",\"identity\":{\"profileDigest\":\"sha256:c162c3d64fd25e5762d0e4b6fed3248e01b9719981225c273f75629b77253545\",\"taskDigest\":\"sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda\"},\"materialization\":{\"status\":\"known\",\"authoredProfileDigest\":\"sha256:c162c3d64fd25e5762d0e4b6fed3248e01b9719981225c273f75629b77253545\",\"effectiveProfileDigest\":\"sha256:f1de9647a597af2db1decd509ba5892d826aab7cfd555eccda06d3dd817fceb2\",\"materializationPlanDigest\":\"sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a\",\"platformAttachmentsDigest\":\"sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8\",\"runtime\":\"tangle-sandbox\",\"backend\":\"tangle-sandbox\",\"model\":{\"status\":\"known\",\"id\":\"gpt-6.1-sol\"},\"execution\":{\"kind\":\"environment\",\"id\":\"sandbox-517bf7a09d02\"},\"materializer\":\"environment-provider-create\"},\"executionBindings\":[{\"status\":\"known\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s6:attempt:199e1599-bcc3-4291-a050-db235b0ecc4c\",\"materializationReceiptDigest\":\"sha256:2a544b90ab42d86d3f4c1cde41df062baa813426d0c1f4ae070c65017b8eb70b\",\"bindingDigest\":\"sha256:0518d5e74cf1cdcf899b98cdf50ee833b6774c9e3204220b5258c54e9a3bd778\",\"descriptor\":{\"kind\":\"agent-environment\",\"transport\":\"provider\",\"backend\":\"tangle-sandbox\",\"coordination\":true}}],\"settledAt\":1793510168390,\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"status\":\"done\",\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"outRef\":\"sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\"}}},{\"row\":14,\"seq\":14,\"at\":1793510174957,\"priority\":0,\"event\":{\"type\":\"settled\",\"worker\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s7\",\"assignmentId\":\"ordinal:7\",\"identity\":{\"profileDigest\":\"sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591\",\"taskDigest\":\"sha256:fbc895b97632c6b23e2d001dce4e9f4a8b14462361db272a5584a5a193d53f57\"},\"materialization\":{\"status\":\"unknown\",\"authoredProfileDigest\":\"sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591\",\"runtime\":\"tangle-sandbox\",\"reason\":\"root-agent-did-not-report\"},\"executionBindings\":[{\"status\":\"unknown\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s7:attempt:03d429db-a1b5-4c45-84cd-b6444bcb1450\",\"materializationReceiptDigest\":\"sha256:e0e99a62def2fb08b29f56fac352eb1b56b8b04d1273aa488ed56ec73b98943e\",\"reason\":\"root-agent-did-not-report\"}],\"settledAt\":1793510173722,\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"status\":\"down\",\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"reason\":\"coordination public endpoint preflight failed: timed out\",\"failure\":{\"code\":\"work-failed\",\"owner\":\"work\",\"cause\":\"coordination public endpoint preflight failed: timed out\",\"providerCode\":\"config\"}}}},{\"row\":15,\"seq\":15,\"at\":1793510214325,\"priority\":0,\"event\":{\"type\":\"lead-message\",\"message\":{\"messageId\":\"9a67ac51-66bf-489d-8c01-545193de4f2f\",\"kind\":\"steer\",\"text\":\"Answers to your checkpoint questions: root independently reran scripts/security-ledger-a.py against current f1b9fcf protocol files; all28source-bindings entries match (manifest, C3, PCS, active memory/Shout/VS/field/hash and mountedpapers),19negative controls reject; --require-full still exits1. gitdiff07ebbc0..f1b9fcf changes wrapper/publicJSON/wire/libexports/examples, not the bound C3/PCS/reduction files. Root current50fa9a1 baseline adds native14/14, stronger current-binding andFIPS34, receipt artifacts/root-b/baseline/gates-receipt.json. New profiler is genuinely launched: source f1b9fcf, frozen proverSHA0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243, sandbox-e3694fcbdad7, controller8537/native8624, launched05:01:18Z, exactlyonee20 launch, 732652active/315924halted rows. Latest durable checkpoint is pending proof, not final metrics; root is resolving worker DONE/native continuity. Canonical narrative index is current plan, SOUNDNESS-CURRENT, noninteractive-security-a, gaps, bteamworkpages, root-bbaseline and inherited technicalarchitecture/library/referencepages you already read;4k historical artifact pages are provenance, not freshnarrative. RootKnowledge log was missing onretry; write#5 is creating full sharedlog+pilot+blockers, so preserve your separate communicatorlog and I will integrate entries. I will integrate your checked initial prose commits separately; no readerpass claimed.\",\"interrupt\":false}}}],\"nextRow\":16,\"remaining\":0,\"truncated\":false,\"bounds\":{\"sinceRow\":9,\"limit\":50,\"maxBytes\":40000,\"usedBytes\":11056},\"priorRows\":0}"
+    }
+  ],
+  "structuredContent": {
+    "entries": [
+      {
+        "row": 9,
+        "seq": 9,
+        "at": 1793509960247,
+        "priority": 0,
+        "event": {
+          "type": "lead-message",
+          "message": {
+            "messageId": "48e6a45b-8d4c-4149-a216-00c12edbc194",
+            "kind": "steer",
+            "text": "Requester's goal (their words, registered; its first sentence, the whole under # Goal in inputs/commission.md): Drew, 2026-10-26: \"the first move toward paper speed is to measure where a 2^20 prove spends its time, stage by stage, against the paper's own cost model.\n\nContract failure on magnetar-rust-sandbox-20261101b/rc1 (commit 6539be16b64a91327ba5990725fdf6b4fe9eacc9), checked 2026-11-01T05:10:25.859Z. The check stopped at a requirement the commission's deliverable states; its line, verbatim:\nNOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1\nThe bar, largest gap first:\n- Proving rate: not measured; target 7,200,000–8,700,000, stretch 9,500,000–12,800,000.\n- Proof size: not measured; target ≈613,376.\n- Verify time: not measured; target 11–13, stretch 8–11.\n- Peak RSS: not measured; target ≈6,291,456, stretch ≤4,194,304.\nRequired claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.\nFix what it names as the deliverable states, then release again; the check reruns on the next version. Its hidden probes stay with the requester.",
+            "interrupt": false
+          }
+        }
+      },
+      {
+        "row": 10,
+        "seq": 10,
+        "at": 1793510003105,
+        "priority": 0,
+        "event": {
+          "type": "lead-message",
+          "message": {
+            "messageId": "108c8dc9-803d-467f-be7a-a2a77f1fdf91",
+            "kind": "steer",
+            "text": "Root pilot code candidate6539be1 is pushed under restricted rc/1 ref; Knowledge write#5 for candidate/log/blockers is pending. Baseline checks pass; no new full check verdict or current e20 metrics yet. Root tree shows your failed memo reader used a sandbox carrying20deferredinput/profilefiles and hit CPU-capacity/incomplete-provision errors. Ensure every cold reader AND the one-prompt practitioner memo use metadata.role=cold-reader for the smallest box and the exact Codex subscription gpt-6.1-sol/xhigh model. Preserve first-screen isolation: give only coldread prompt, no research files/tools; inspect effective/materialized receipt for inherited-file leakage. Record any platform-mandated inherited mounts as an isolation caveat rather than silently claiming no files. Finish current four active reader/memo attempts before admitting more; three gap teams still need capacity concurrently. Root observes proof-size replacement now has three working, but prover/verify still queued. Knowledge writes can remain pending for minutes; preserve native/git work and don't repeat pending calls.",
+            "interrupt": false
+          }
+        }
+      },
+      {
+        "row": 11,
+        "seq": 11,
+        "at": 1793510164331,
+        "priority": 0,
+        "event": {
+          "type": "settled",
+          "worker": {
+            "id": "magnetar-rust-sandbox-20261101b:s1:s4",
+            "assignmentId": "ordinal:4",
+            "identity": {
+              "profileDigest": "sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7",
+              "taskDigest": "sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda"
+            },
+            "materialization": {
+              "status": "known",
+              "authoredProfileDigest": "sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7",
+              "effectiveProfileDigest": "sha256:0af93b8aa613b3458831a47f41d0c4dee21cb3d947512cc07b9790d197a96122",
+              "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+              "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+              "runtime": "tangle-sandbox",
+              "backend": "tangle-sandbox",
+              "model": {
+                "status": "known",
+                "id": "gpt-6.1-sol"
+              },
+              "execution": {
+                "kind": "environment",
+                "id": "sandbox-ec49cae9ab70"
+              },
+              "materializer": "environment-provider-create"
+            },
+            "executionBindings": [
+              {
+                "status": "known",
+                "attemptId": "magnetar-rust-sandbox-20261101b:s1:s4:attempt:8bce6354-c074-452b-99fa-4a6fb5550ff2",
+                "materializationReceiptDigest": "sha256:e7a5996ad569a94075d9dcf27f563170582d469cd8e243d8abac161350fe6c34",
+                "bindingDigest": "sha256:dc931635760d5e4f58d1759c480f314c6cb83991955e1460dabaaf01141a85af",
+                "descriptor": {
+                  "kind": "agent-environment",
+                  "transport": "provider",
+                  "backend": "tangle-sandbox",
+                  "coordination": true
+                }
+              }
+            ],
+            "settledAt": 1793510162763,
+            "budgetViolation": {
+              "overspent": [
+                {
+                  "channel": "deadline",
+                  "reserved": 120000,
+                  "spent": 278873
+                }
+              ]
+            },
+            "budgetStop": "deadline 279 s of 120 s",
+            "trace": {
+              "status": "unavailable",
+              "reason": "trace-source-unavailable"
+            },
+            "status": "done",
+            "spent": {
+              "iterations": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0
+              },
+              "usd": 0,
+              "ms": 0
+            },
+            "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          }
+        }
+      },
+      {
+        "row": 12,
+        "seq": 12,
+        "at": 1793510168390,
+        "priority": 0,
+        "event": {
+          "type": "settled",
+          "worker": {
+            "id": "magnetar-rust-sandbox-20261101b:s1:s5",
+            "assignmentId": "ordinal:5",
+            "identity": {
+              "profileDigest": "sha256:4702387bada83f5e43a5c3857fe2f61d419f50600bb386c8b557dae422c941aa",
+              "taskDigest": "sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda"
+            },
+            "materialization": {
+              "status": "known",
+              "authoredProfileDigest": "sha256:4702387bada83f5e43a5c3857fe2f61d419f50600bb386c8b557dae422c941aa",
+              "effectiveProfileDigest": "sha256:bf23338ac4bd8509b0e18c6ed4ef463252ac0c2f2eadee5c04311a3ac50d9ba4",
+              "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+              "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+              "runtime": "tangle-sandbox",
+              "backend": "tangle-sandbox",
+              "model": {
+                "status": "known",
+                "id": "gpt-6.1-sol"
+              },
+              "execution": {
+                "kind": "environment",
+                "id": "sandbox-0203cb997d02"
+              },
+              "materializer": "environment-provider-create"
+            },
+            "executionBindings": [
+              {
+                "status": "known",
+                "attemptId": "magnetar-rust-sandbox-20261101b:s1:s5:attempt:0a9ce0d4-aab8-46fd-aa46-68c86773ae47",
+                "materializationReceiptDigest": "sha256:e14b95b37e52f453cf5570f2cc5cce2a44ca9f4fd4f98f2e77672de3ef6b7910",
+                "bindingDigest": "sha256:5b773bda7b375e50463935a3bb0e51290aa8a6128a881a3194537719bb356b84",
+                "descriptor": {
+                  "kind": "agent-environment",
+                  "transport": "provider",
+                  "backend": "tangle-sandbox",
+                  "coordination": true
+                }
+              }
+            ],
+            "settledAt": 1793510164332,
+            "trace": {
+              "status": "unavailable",
+              "reason": "trace-source-unavailable"
+            },
+            "status": "done",
+            "spent": {
+              "iterations": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0
+              },
+              "usd": 0,
+              "ms": 0
+            },
+            "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          }
+        }
+      },
+      {
+        "row": 13,
+        "seq": 13,
+        "at": 1793510173722,
+        "priority": 0,
+        "event": {
+          "type": "settled",
+          "worker": {
+            "id": "magnetar-rust-sandbox-20261101b:s1:s6",
+            "assignmentId": "ordinal:6",
+            "identity": {
+              "profileDigest": "sha256:c162c3d64fd25e5762d0e4b6fed3248e01b9719981225c273f75629b77253545",
+              "taskDigest": "sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda"
+            },
+            "materialization": {
+              "status": "known",
+              "authoredProfileDigest": "sha256:c162c3d64fd25e5762d0e4b6fed3248e01b9719981225c273f75629b77253545",
+              "effectiveProfileDigest": "sha256:f1de9647a597af2db1decd509ba5892d826aab7cfd555eccda06d3dd817fceb2",
+              "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+              "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+              "runtime": "tangle-sandbox",
+              "backend": "tangle-sandbox",
+              "model": {
+                "status": "known",
+                "id": "gpt-6.1-sol"
+              },
+              "execution": {
+                "kind": "environment",
+                "id": "sandbox-517bf7a09d02"
+              },
+              "materializer": "environment-provider-create"
+            },
+            "executionBindings": [
+              {
+                "status": "known",
+                "attemptId": "magnetar-rust-sandbox-20261101b:s1:s6:attempt:199e1599-bcc3-4291-a050-db235b0ecc4c",
+                "materializationReceiptDigest": "sha256:2a544b90ab42d86d3f4c1cde41df062baa813426d0c1f4ae070c65017b8eb70b",
+                "bindingDigest": "sha256:0518d5e74cf1cdcf899b98cdf50ee833b6774c9e3204220b5258c54e9a3bd778",
+                "descriptor": {
+                  "kind": "agent-environment",
+                  "transport": "provider",
+                  "backend": "tangle-sandbox",
+                  "coordination": true
+                }
+              }
+            ],
+            "settledAt": 1793510168390,
+            "trace": {
+              "status": "unavailable",
+              "reason": "trace-source-unavailable"
+            },
+            "status": "done",
+            "spent": {
+              "iterations": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0
+              },
+              "usd": 0,
+              "ms": 0
+            },
+            "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          }
+        }
+      },
+      {
+        "row": 14,
+        "seq": 14,
+        "at": 1793510174957,
+        "priority": 0,
+        "event": {
+          "type": "settled",
+          "worker": {
+            "id": "magnetar-rust-sandbox-20261101b:s1:s7",
+            "assignmentId": "ordinal:7",
+            "identity": {
+              "profileDigest": "sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591",
+              "taskDigest": "sha256:fbc895b97632c6b23e2d001dce4e9f4a8b14462361db272a5584a5a193d53f57"
+            },
+            "materialization": {
+              "status": "unknown",
+              "authoredProfileDigest": "sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591",
+              "runtime": "tangle-sandbox",
+              "reason": "root-agent-did-not-report"
+            },
+            "executionBindings": [
+              {
+                "status": "unknown",
+                "attemptId": "magnetar-rust-sandbox-20261101b:s1:s7:attempt:03d429db-a1b5-4c45-84cd-b6444bcb1450",
+                "materializationReceiptDigest": "sha256:e0e99a62def2fb08b29f56fac352eb1b56b8b04d1273aa488ed56ec73b98943e",
+                "reason": "root-agent-did-not-report"
+              }
+            ],
+            "settledAt": 1793510173722,
+            "trace": {
+              "status": "unavailable",
+              "reason": "trace-source-unavailable"
+            },
+            "status": "down",
+            "spent": {
+              "iterations": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0
+              },
+              "usd": 0,
+              "ms": 0
+            },
+            "reason": "coordination public endpoint preflight failed: timed out",
+            "failure": {
+              "code": "work-failed",
+              "owner": "work",
+              "cause": "coordination public endpoint preflight failed: timed out",
+              "providerCode": "config"
+            }
+          }
+        }
+      },
+      {
+        "row": 15,
+        "seq": 15,
+        "at": 1793510214325,
+        "priority": 0,
+        "event": {
+          "type": "lead-message",
+          "message": {
+            "messageId": "9a67ac51-66bf-489d-8c01-545193de4f2f",
+            "kind": "steer",
+            "text": "Answers to your checkpoint questions: root independently reran scripts/security-ledger-a.py against current f1b9fcf protocol files; all28source-bindings entries match (manifest, C3, PCS, active memory/Shout/VS/field/hash and mountedpapers),19negative controls reject; --require-full still exits1. gitdiff07ebbc0..f1b9fcf changes wrapper/publicJSON/wire/libexports/examples, not the bound C3/PCS/reduction files. Root current50fa9a1 baseline adds native14/14, stronger current-binding andFIPS34, receipt artifacts/root-b/baseline/gates-receipt.json. New profiler is genuinely launched: source f1b9fcf, frozen proverSHA0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243, sandbox-e3694fcbdad7, controller8537/native8624, launched05:01:18Z, exactlyonee20 launch, 732652active/315924halted rows. Latest durable checkpoint is pending proof, not final metrics; root is resolving worker DONE/native continuity. Canonical narrative index is current plan, SOUNDNESS-CURRENT, noninteractive-security-a, gaps, bteamworkpages, root-bbaseline and inherited technicalarchitecture/library/referencepages you already read;4k historical artifact pages are provenance, not freshnarrative. RootKnowledge log was missing onretry; write#5 is creating full sharedlog+pilot+blockers, so preserve your separate communicatorlog and I will integrate entries. I will integrate your checked initial prose commits separately; no readerpass claimed.",
+            "interrupt": false
+          }
+        }
+      }
+    ],
+    "nextRow": 16,
+    "remaining": 0,
+    "truncated": false,
+    "bounds": {
+      "sinceRow": 9,
+      "limit": 50,
+      "maxBytes": 40000,
+      "usedBytes": 11056
+    },
+    "priorRows": 0
+  },
+  "isError": false
+}
+

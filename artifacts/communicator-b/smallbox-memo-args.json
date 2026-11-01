@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "name": "magnetar-b-practitioner-memo-smallbox",
+    "description": "One-prompt practitioner memo; cold-reader role after oversized expert provisioning failures",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": []
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_submit_result": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "cold-reader",
+      "purpose": "expert-memo",
+      "release": "run-b-pilot"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "You are an independent zkVM practitioner writing a memo for Drew, who is not a specialist in binary fields and must decide what to do next. Use only the facts below. Write the memo you would send in at most 400 words, making your recommendation, confidence, and what would change it clear. Return only the memo as your final answer. No research, files or tools are needed.\n\nFACTS:\nMagnetar is intended to produce a compact proof of a program's execution that a verifier can check without receiving or rerunning the program. The Rust implementation has native honest acceptance, modified-proof/public-output/key rejection controls, and guest-output reference checks. These are finite development controls, and their short halted guests do not establish performance on longer actual executions.\nThe target is 120 bits of complete security assurance. The manifest records zero established bits because no complete bound has been justified; this is missing assurance, not measured attack strength. Actual parameters are 149 proximity queries at rate1/8, giving123.681 conditional bits per partial level and120.359 across ten levels. Those calculations do not establish complete system security.\nRequired obligations remain: virtual intermediate values must be checked through the arguments that produce them without committing those virtual segments; production must replace separate witness/program-table/initial-memory evaluation proofs with the required single total evaluation argument; public input/output points, weights and encodings need consistent arithmetic; instruction lookup needs composition review; and a source-compatible noninteractive knowledge theorem must state all adversary/query assumptions, extraction premises and losses.\nThe latest retained Keccak guest uses5,135 retired instructions, improved from7,038, still above the fixed4,096 limit. Small matched proof bytes stayed861,704 at an8,192-instruction request. The latest outside pilot check again failed because Keccak did not halt within4,096. SHA-256 Merkle-path instruction fit also remains open.\nAn exact starting-build stage profile at2^20 rows was launched. Root confirms732,652 active instructions and315,924 halted rows; no completed current-profile timings, proof size, verification time or peak memory have yet been reported. Current2^22 metrics are also unknown. Historical measurements belong to older source and hardware and cannot substitute. The plan requires measuring stage wall/CPU/memory/work/parallelism beside the paper cost model before redesigning dominant stages, then smaller kernel tuning.\nTeams own proving/construction, proof size/arithmetic, verifier growth/guest budgets; integration owns security composition. Actual fleet counts require receipts. The historical ratio dispute remains unresolved.",
+  "budget": {
+    "maxTokens": 18000,
+    "maxIterations": 4,
+    "deadlineMs": 600000
+  },
+  "label": "handoff-b-practitioner-memo-smallbox"
+}
+

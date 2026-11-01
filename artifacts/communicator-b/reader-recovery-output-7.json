@@ -1,0 +1,78 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s7\",\"status\":\"failed\",\"failure\":{\"code\":\"unknown\",\"owner\":\"unknown\",\"cause\":\"coordination public endpoint preflight failed: timed out\",\"providerCode\":\"config\"},\"assignmentId\":\"ordinal:7\",\"identity\":{\"profileDigest\":\"sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591\",\"taskDigest\":\"sha256:fbc895b97632c6b23e2d001dce4e9f4a8b14462361db272a5584a5a193d53f57\"},\"materialization\":{\"status\":\"unknown\",\"authoredProfileDigest\":\"sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591\",\"runtime\":\"tangle-sandbox\",\"reason\":\"root-agent-did-not-report\"},\"executionBindings\":[{\"status\":\"unknown\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s7:attempt:03d429db-a1b5-4c45-84cd-b6444bcb1450\",\"materializationReceiptDigest\":\"sha256:e0e99a62def2fb08b29f56fac352eb1b56b8b04d1273aa488ed56ec73b98943e\",\"reason\":\"root-agent-did-not-report\"}],\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"settledAt\":1793510173722,\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"events\":{\"status\":\"unavailable\",\"reason\":\"not-captured\"},\"outRef\":null,\"output\":null,\"progress\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s7\",\"status\":\"failed\",\"live\":false,\"steerable\":false,\"startedAt\":1793509911977,\"lastActivityAt\":1793509911977,\"idleMs\":320244,\"stalled\":false,\"stallAfterMs\":180000,\"turns\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[]}}"
+    }
+  ],
+  "structuredContent": {
+    "id": "magnetar-rust-sandbox-20261101b:s1:s7",
+    "status": "failed",
+    "failure": {
+      "code": "unknown",
+      "owner": "unknown",
+      "cause": "coordination public endpoint preflight failed: timed out",
+      "providerCode": "config"
+    },
+    "assignmentId": "ordinal:7",
+    "identity": {
+      "profileDigest": "sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591",
+      "taskDigest": "sha256:fbc895b97632c6b23e2d001dce4e9f4a8b14462361db272a5584a5a193d53f57"
+    },
+    "materialization": {
+      "status": "unknown",
+      "authoredProfileDigest": "sha256:01a4a20c1e61738131eea5274c4eac517c5ec66b3935560177fa1d8fb2dce591",
+      "runtime": "tangle-sandbox",
+      "reason": "root-agent-did-not-report"
+    },
+    "executionBindings": [
+      {
+        "status": "unknown",
+        "attemptId": "magnetar-rust-sandbox-20261101b:s1:s7:attempt:03d429db-a1b5-4c45-84cd-b6444bcb1450",
+        "materializationReceiptDigest": "sha256:e0e99a62def2fb08b29f56fac352eb1b56b8b04d1273aa488ed56ec73b98943e",
+        "reason": "root-agent-did-not-report"
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793510173722,
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101b:s1:s7",
+      "status": "failed",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793509911977,
+      "lastActivityAt": 1793509911977,
+      "idleMs": 320244,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": []
+    }
+  },
+  "isError": false
+}
+

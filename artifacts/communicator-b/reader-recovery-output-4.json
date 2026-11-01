@@ -1,0 +1,96 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s4\",\"status\":\"done\",\"assignmentId\":\"ordinal:4\",\"identity\":{\"profileDigest\":\"sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7\",\"taskDigest\":\"sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda\"},\"materialization\":{\"status\":\"known\",\"authoredProfileDigest\":\"sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7\",\"effectiveProfileDigest\":\"sha256:0af93b8aa613b3458831a47f41d0c4dee21cb3d947512cc07b9790d197a96122\",\"materializationPlanDigest\":\"sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a\",\"platformAttachmentsDigest\":\"sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8\",\"runtime\":\"tangle-sandbox\",\"backend\":\"tangle-sandbox\",\"model\":{\"status\":\"known\",\"id\":\"gpt-6.1-sol\"},\"execution\":{\"kind\":\"environment\",\"id\":\"sandbox-ec49cae9ab70\"},\"materializer\":\"environment-provider-create\"},\"executionBindings\":[{\"status\":\"known\",\"attemptId\":\"magnetar-rust-sandbox-20261101b:s1:s4:attempt:8bce6354-c074-452b-99fa-4a6fb5550ff2\",\"materializationReceiptDigest\":\"sha256:e7a5996ad569a94075d9dcf27f563170582d469cd8e243d8abac161350fe6c34\",\"bindingDigest\":\"sha256:dc931635760d5e4f58d1759c480f314c6cb83991955e1460dabaaf01141a85af\",\"descriptor\":{\"kind\":\"agent-environment\",\"transport\":\"provider\",\"backend\":\"tangle-sandbox\",\"coordination\":true}}],\"spent\":{\"iterations\":0,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"ms\":0},\"settledAt\":1793510162763,\"outRef\":\"sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\",\"trace\":{\"status\":\"unavailable\",\"reason\":\"trace-source-unavailable\"},\"events\":{\"status\":\"unavailable\",\"reason\":\"not-captured\"},\"output\":null,\"progress\":{\"id\":\"magnetar-rust-sandbox-20261101b:s1:s4\",\"status\":\"done\",\"live\":false,\"steerable\":false,\"startedAt\":1793509789799,\"lastActivityAt\":1793509969583,\"idleMs\":260986,\"stalled\":false,\"stallAfterMs\":180000,\"turns\":1,\"tokens\":{\"input\":0,\"output\":0},\"usd\":0,\"pendingMessages\":0,\"recentActivity\":[{\"at\":1793509901265,\"kind\":\"turn\",\"label\":\"model output\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "id": "magnetar-rust-sandbox-20261101b:s1:s4",
+    "status": "done",
+    "assignmentId": "ordinal:4",
+    "identity": {
+      "profileDigest": "sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7",
+      "taskDigest": "sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:a944110cb7ff1957dc7bdb90a1a787f631e7226b3f82cb3cf98d6e68482819d7",
+      "effectiveProfileDigest": "sha256:0af93b8aa613b3458831a47f41d0c4dee21cb3d947512cc07b9790d197a96122",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-ec49cae9ab70"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101b:s1:s4:attempt:8bce6354-c074-452b-99fa-4a6fb5550ff2",
+        "materializationReceiptDigest": "sha256:e7a5996ad569a94075d9dcf27f563170582d469cd8e243d8abac161350fe6c34",
+        "bindingDigest": "sha256:dc931635760d5e4f58d1759c480f314c6cb83991955e1460dabaaf01141a85af",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793510162763,
+    "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101b:s1:s4",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793509789799,
+      "lastActivityAt": 1793509969583,
+      "idleMs": 260986,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793509901265,
+          "kind": "turn",
+          "label": "model output"
+        }
+      ]
+    }
+  },
+  "isError": false
+}
+

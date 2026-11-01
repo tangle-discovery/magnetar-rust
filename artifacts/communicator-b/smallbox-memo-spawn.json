@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"error\":\"budget-exhausted\",\"reason\":\"the run pool refused this spawn: tokens has nothing free and none held by your running workers (this spawn asked for budget.maxTokens 18000); or ask the caller for a larger root budget\",\"shortfalls\":[{\"channel\":\"tokens\",\"requested\":18000,\"free\":0}],\"live\":0,\"freeSlots\":8}"
+    }
+  ],
+  "structuredContent": {
+    "error": "budget-exhausted",
+    "reason": "the run pool refused this spawn: tokens has nothing free and none held by your running workers (this spawn asked for budget.maxTokens 18000); or ask the caller for a larger root budget",
+    "shortfalls": [
+      {
+        "channel": "tokens",
+        "requested": 18000,
+        "free": 0
+      }
+    ],
+    "live": 0,
+    "freeSlots": 8
+  },
+  "isError": false
+}
+
