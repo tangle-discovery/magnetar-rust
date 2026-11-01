@@ -1,0 +1,51 @@
+{
+  "status": "OPEN; no host check or hypothetical predicate is accepted as cryptographic evidence",
+  "actual": {
+    "register_claim_occurrences": 43,
+    "register_G_lifts": 43,
+    "EC_A1_direct_G_columns": 64,
+    "Tape_G_columns": 128,
+    "new_repair_local_predicates_implemented": 0,
+    "new_read_adapter_claims_implemented": 0
+  },
+  "a1": {
+    "required": "all64 bits equal authenticated architectural register11 BEFORE the ECALL write; full-width unsigned 1<=a1<=8",
+    "current": "EC_A1 is committed in Alu but only low4 enter tape.len; no authenticated-register equality",
+    "row_path": "crates/marith/src/s1.rs::tape.len",
+    "range_path": null,
+    "read_adapter_path": null
+  },
+  "tape": {
+    "required": "consume complete incoming Tape69/alloc128 claim at its actual producer point: bytes64, len4, valid1, padding59=0",
+    "current_D4": "two same-value byte-block claims on AUX_PB8 and Tape at column high coordinates zero; this alone does not consume len/valid/padding",
+    "new_consumer": null
+  },
+  "affine": {
+    "required": "reconstruct each affine match as 1+rho_qk+A_final at the SAME final t,j point; A_final forwarded into common early G",
+    "current_new_consumer": null
+  },
+  "input": {
+    "required": "32-byte random access with repeated/backward offsets; range check unsigned64 offset BEFORE addition; preserve current off-read ECIN equations",
+    "actual_s1_window_rows": 2112,
+    "new_mask_bridge": null
+  },
+  "counter": {
+    "required": "sequential outputs, 21-bit integer counters, carry/no-wrap, exact initial0/final output length, inactive/halted row masking",
+    "successor_leaf_occurrences_if_added": 42,
+    "boundary_leaf_occurrences_if_added": 42,
+    "new_source_bound_predicates": null
+  },
+  "register_and_CPU": {
+    "required": "same authenticated W, ROM decode, ECALL selector, a0/a1/result aliases; full32bit HarvardABI and exact retired ceiling/faults",
+    "new_bridge": null
+  },
+  "composition": {
+    "required": "every adapter/local/register/CPU leaf has unique code, exact point, source evaluation, deterministic early G identity and one actual residual route into joint PCS",
+    "actual_current_register_leaf_file": "native.stdout",
+    "new_repair_complete_inventory": null
+  },
+  "regimes": {
+    "p3": "fixed-n hypothetical only; source rejects parameter3",
+    "p2_expansion": "actual expanded row count, ROM, bridges, matrices and every affected reduction/PCS must be measured from final implementation; no p3 delta is added"
+  }
+}

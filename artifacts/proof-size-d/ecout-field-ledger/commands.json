@@ -1,6 +1,21 @@
 [
   {
     "argv": [
+      "/opt/cache/cargo/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "build.stdout",
+    "stderr": "build.stderr"
+  },
+  {
+    "argv": [
       "/opt/cache/cargo/bin/rustc",
       "--edition=2021",
       "-C",
@@ -159,6 +174,132 @@
     "exit": 0,
     "stdout": "fault-unknown-ecall.stdout",
     "stderr": "fault-unknown-ecall.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "6",
+      "6",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-0.stdout",
+    "stderr": "geometry-0.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "6",
+      "12",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-1.stdout",
+    "stderr": "geometry-1.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "6",
+      "20",
+      "3",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-2.stdout",
+    "stderr": "geometry-2.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "6",
+      "20",
+      "20",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-3.stdout",
+    "stderr": "geometry-3.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "16",
+      "20",
+      "20",
+      "15"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-4.stdout",
+    "stderr": "geometry-4.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "16",
+      "24",
+      "20",
+      "15"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-5.stdout",
+    "stderr": "geometry-5.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "6",
+      "20",
+      "0",
+      "6"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-6.stdout",
+    "stderr": "geometry-6.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "15",
+      "12",
+      "7",
+      "19"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-7.stdout",
+    "stderr": "geometry-7.stderr"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/ecout-field-ledger/native.bin",
+      "--geometry",
+      "30",
+      "12",
+      "20",
+      "33"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "stdout": "geometry-8.stdout",
+    "stderr": "geometry-8.stderr"
   },
   {
     "argv": [

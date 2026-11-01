@@ -1,0 +1,64 @@
+{"type":"joint_top","oracle":0,"packed_log":12,"dims":[[6, 6]],"queries":149,"log_inv_rate":3}
+{"type":"joint_top","oracle":1,"packed_log":7,"dims":[[0, 7]],"queries":149,"log_inv_rate":3}
+{"type":"joint_top","oracle":2,"packed_log":6,"dims":[[0, 6]],"queries":149,"log_inv_rate":3}
+{"type":"joint_terminal","dims":[[0, 8]],"queries":149,"log_inv_rate":3,"partial_levels_total":1}
+{"type":"geometry","a_rom":6,"log_t":6,"log_output":3,"ram_packed_log":6,"G_vars":19,"G_components":59,"exact_joint_codec_model":255944,"scope":"current construction geometry; no prover timing or measured proof"}
+{"type":"G_component","index":0,"code":0,"log_len":9,"suffix":858,"suffix_len":10}
+{"type":"G_component","index":1,"code":1,"log_len":14,"suffix":16,"suffix_len":5}
+{"type":"G_component","index":2,"code":2,"log_len":12,"suffix":86,"suffix_len":7}
+{"type":"G_component","index":3,"code":3,"log_len":12,"suffix":87,"suffix_len":7}
+{"type":"G_component","index":4,"code":4,"log_len":12,"suffix":88,"suffix_len":7}
+{"type":"G_component","index":5,"code":5,"log_len":12,"suffix":89,"suffix_len":7}
+{"type":"G_component","index":6,"code":6,"log_len":11,"suffix":206,"suffix_len":8}
+{"type":"G_component","index":7,"code":7,"log_len":12,"suffix":90,"suffix_len":7}
+{"type":"G_component","index":8,"code":8,"log_len":12,"suffix":91,"suffix_len":7}
+{"type":"G_component","index":9,"code":9,"log_len":12,"suffix":92,"suffix_len":7}
+{"type":"G_component","index":10,"code":10,"log_len":12,"suffix":93,"suffix_len":7}
+{"type":"G_component","index":11,"code":11,"log_len":13,"suffix":40,"suffix_len":6}
+{"type":"G_component","index":12,"code":11,"log_len":14,"suffix":17,"suffix_len":5}
+{"type":"G_component","index":13,"code":11,"log_len":15,"suffix":0,"suffix_len":4}
+{"type":"G_component","index":14,"code":11,"log_len":15,"suffix":1,"suffix_len":4}
+{"type":"G_component","index":15,"code":11,"log_len":14,"suffix":18,"suffix_len":5}
+{"type":"G_component","index":16,"code":11,"log_len":12,"suffix":94,"suffix_len":7}
+{"type":"G_component","index":17,"code":11,"log_len":9,"suffix":859,"suffix_len":10}
+{"type":"G_component","index":18,"code":11,"log_len":8,"suffix":1732,"suffix_len":11}
+{"type":"G_component","index":19,"code":11,"log_len":7,"suffix":3468,"suffix_len":12}
+{"type":"G_component","index":20,"code":11,"log_len":6,"suffix":6942,"suffix_len":13}
+{"type":"G_component","index":21,"code":12,"log_len":11,"suffix":207,"suffix_len":8}
+{"type":"G_component","index":22,"code":12,"log_len":10,"suffix":424,"suffix_len":9}
+{"type":"G_component","index":23,"code":13,"log_len":13,"suffix":41,"suffix_len":6}
+{"type":"G_component","index":24,"code":14,"log_len":8,"suffix":1733,"suffix_len":11}
+{"type":"G_component","index":25,"code":14,"log_len":6,"suffix":6943,"suffix_len":13}
+{"type":"G_component","index":26,"code":15,"log_len":13,"suffix":42,"suffix_len":6}
+{"type":"G_component","index":27,"code":16,"log_len":12,"suffix":95,"suffix_len":7}
+{"type":"G_component","index":28,"code":101,"log_len":11,"suffix":208,"suffix_len":8}
+{"type":"G_component","index":29,"code":102,"log_len":11,"suffix":209,"suffix_len":8}
+{"type":"G_component","index":30,"code":110,"log_len":11,"suffix":210,"suffix_len":8}
+{"type":"G_component","index":31,"code":111,"log_len":11,"suffix":211,"suffix_len":8}
+{"type":"G_component","index":32,"code":105,"log_len":12,"suffix":96,"suffix_len":7}
+{"type":"G_component","index":33,"code":106,"log_len":6,"suffix":6944,"suffix_len":13}
+{"type":"G_component","index":34,"code":108,"log_len":10,"suffix":425,"suffix_len":9}
+{"type":"G_component","index":35,"code":112,"log_len":14,"suffix":19,"suffix_len":5}
+{"type":"G_component","index":36,"code":113,"log_len":12,"suffix":97,"suffix_len":7}
+{"type":"G_component","index":37,"code":114,"log_len":12,"suffix":98,"suffix_len":7}
+{"type":"G_component","index":38,"code":120,"log_len":10,"suffix":426,"suffix_len":9}
+{"type":"G_component","index":39,"code":121,"log_len":10,"suffix":427,"suffix_len":9}
+{"type":"G_component","index":40,"code":122,"log_len":10,"suffix":428,"suffix_len":9}
+{"type":"G_component","index":41,"code":109,"log_len":12,"suffix":99,"suffix_len":7}
+{"type":"G_component","index":42,"code":110,"log_len":9,"suffix":860,"suffix_len":10}
+{"type":"G_component","index":43,"code":111,"log_len":9,"suffix":861,"suffix_len":10}
+{"type":"G_component","index":44,"code":112,"log_len":9,"suffix":862,"suffix_len":10}
+{"type":"G_component","index":45,"code":113,"log_len":9,"suffix":863,"suffix_len":10}
+{"type":"G_component","index":46,"code":114,"log_len":9,"suffix":864,"suffix_len":10}
+{"type":"G_component","index":47,"code":115,"log_len":9,"suffix":865,"suffix_len":10}
+{"type":"G_component","index":48,"code":122,"log_len":12,"suffix":100,"suffix_len":7}
+{"type":"G_component","index":49,"code":124,"log_len":15,"suffix":2,"suffix_len":4}
+{"type":"G_component","index":50,"code":125,"log_len":15,"suffix":3,"suffix_len":4}
+{"type":"G_component","index":51,"code":126,"log_len":15,"suffix":4,"suffix_len":4}
+{"type":"G_component","index":52,"code":127,"log_len":15,"suffix":5,"suffix_len":4}
+{"type":"G_component","index":53,"code":128,"log_len":15,"suffix":6,"suffix_len":4}
+{"type":"G_component","index":54,"code":129,"log_len":15,"suffix":7,"suffix_len":4}
+{"type":"G_component","index":55,"code":123,"log_len":12,"suffix":101,"suffix_len":7}
+{"type":"G_component","index":56,"code":124,"log_len":7,"suffix":3469,"suffix_len":12}
+{"type":"G_component","index":57,"code":125,"log_len":7,"suffix":3470,"suffix_len":12}
+{"type":"G_component","index":58,"code":150,"log_len":12,"suffix":102,"suffix_len":7}

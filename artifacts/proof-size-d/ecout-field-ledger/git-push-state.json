@@ -1,0 +1,27 @@
+{
+  "attempt1": {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "push"
+    ],
+    "sha": "2844c175",
+    "exit": 1,
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f",
+    "receipt": "REJECTED remote failed"
+  },
+  "read_only_remote_ref_check": {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "ls-remote",
+      "origin",
+      "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f"
+    ],
+    "exit": 0,
+    "stdout": ""
+  },
+  "next_route": "next distinct checked step on configured ref only; no scratch refs/tags; exact rejected receipt preserved"
+}

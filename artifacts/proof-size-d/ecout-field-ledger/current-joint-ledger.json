@@ -1,0 +1,5996 @@
+{
+  "geometries": [
+    {
+      "geometry": {
+        "log_t": 6,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 12,
+          "dims": [
+            [
+              6,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 7,
+          "dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              0,
+              8
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 1
+        },
+        {
+          "type": "geometry",
+          "a_rom": 6,
+          "log_t": 6,
+          "log_output": 3,
+          "ram_packed_log": 6,
+          "G_vars": 19,
+          "G_components": 59,
+          "exact_joint_codec_model": 255944,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 9,
+          "suffix": 858,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 14,
+          "suffix": 16,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 12,
+          "suffix": 86,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 12,
+          "suffix": 87,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 12,
+          "suffix": 88,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 12,
+          "suffix": 89,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 11,
+          "suffix": 206,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 12,
+          "suffix": 90,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 12,
+          "suffix": 91,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 12,
+          "suffix": 92,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 12,
+          "suffix": 93,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 13,
+          "suffix": 40,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 14,
+          "suffix": 17,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 15,
+          "suffix": 0,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 15,
+          "suffix": 1,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 14,
+          "suffix": 18,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 12,
+          "suffix": 94,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 9,
+          "suffix": 859,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 8,
+          "suffix": 1732,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 7,
+          "suffix": 3468,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 6,
+          "suffix": 6942,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 11,
+          "suffix": 207,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 10,
+          "suffix": 424,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 13,
+          "suffix": 41,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 8,
+          "suffix": 1733,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 6,
+          "suffix": 6943,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 13,
+          "suffix": 42,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 12,
+          "suffix": 95,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 11,
+          "suffix": 208,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 11,
+          "suffix": 209,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 11,
+          "suffix": 210,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 11,
+          "suffix": 211,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 12,
+          "suffix": 96,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 6,
+          "suffix": 6944,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 10,
+          "suffix": 425,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 14,
+          "suffix": 19,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 12,
+          "suffix": 97,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 12,
+          "suffix": 98,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 10,
+          "suffix": 426,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 10,
+          "suffix": 427,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 10,
+          "suffix": 428,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 109,
+          "log_len": 12,
+          "suffix": 99,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 110,
+          "log_len": 9,
+          "suffix": 860,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 111,
+          "log_len": 9,
+          "suffix": 861,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 112,
+          "log_len": 9,
+          "suffix": 862,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 113,
+          "log_len": 9,
+          "suffix": 863,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 114,
+          "log_len": 9,
+          "suffix": 864,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 115,
+          "log_len": 9,
+          "suffix": 865,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 122,
+          "log_len": 12,
+          "suffix": 100,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 124,
+          "log_len": 15,
+          "suffix": 2,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 125,
+          "log_len": 15,
+          "suffix": 3,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 126,
+          "log_len": 15,
+          "suffix": 4,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 127,
+          "log_len": 15,
+          "suffix": 5,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 128,
+          "log_len": 15,
+          "suffix": 6,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 129,
+          "log_len": 15,
+          "suffix": 7,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 123,
+          "log_len": 12,
+          "suffix": 101,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 124,
+          "log_len": 7,
+          "suffix": 3469,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 125,
+          "log_len": 7,
+          "suffix": 3470,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 150,
+          "log_len": 12,
+          "suffix": 102,
+          "suffix_len": 7
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "24938522749693230605207686496662873797111620426301851682565824285322481095936179104991003544764976218229005367142881519504860034238531936330556334995603983767",
+        "denominator": "776259046150354467574489744231251277628443008558348305569526019013025476343168331453544290518673877937746556579374317554354901431990821853556560991475480364929113913879370021204582603716427346606335534413204353978110780866528542720"
+      },
+      "query_partial_levels": 1,
+      "conditional_query_union": {
+        "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+        "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 162,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 14,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 0,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 7,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 12,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 18,
+          "dims": [
+            [
+              12,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 7,
+          "dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              8,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 2
+        },
+        {
+          "type": "geometry",
+          "a_rom": 6,
+          "log_t": 12,
+          "log_output": 3,
+          "ram_packed_log": 6,
+          "G_vars": 25,
+          "G_components": 59,
+          "exact_joint_codec_model": 465544,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 15,
+          "suffix": 858,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 20,
+          "suffix": 16,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 18,
+          "suffix": 86,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 18,
+          "suffix": 87,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 18,
+          "suffix": 88,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 18,
+          "suffix": 89,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 17,
+          "suffix": 206,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 18,
+          "suffix": 90,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 18,
+          "suffix": 91,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 18,
+          "suffix": 92,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 18,
+          "suffix": 93,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 19,
+          "suffix": 40,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 17,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 0,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 1,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 18,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 18,
+          "suffix": 94,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 15,
+          "suffix": 859,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 14,
+          "suffix": 1732,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 13,
+          "suffix": 3468,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 12,
+          "suffix": 6942,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 17,
+          "suffix": 207,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 16,
+          "suffix": 424,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 19,
+          "suffix": 41,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 14,
+          "suffix": 1733,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 12,
+          "suffix": 6943,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 19,
+          "suffix": 42,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 18,
+          "suffix": 95,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 17,
+          "suffix": 208,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 17,
+          "suffix": 209,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 17,
+          "suffix": 210,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 17,
+          "suffix": 211,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 18,
+          "suffix": 96,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 6,
+          "suffix": 444416,
+          "suffix_len": 19
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 16,
+          "suffix": 425,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 20,
+          "suffix": 19,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 18,
+          "suffix": 97,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 18,
+          "suffix": 98,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 16,
+          "suffix": 426,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 16,
+          "suffix": 427,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 16,
+          "suffix": 428,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 109,
+          "log_len": 18,
+          "suffix": 99,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 110,
+          "log_len": 15,
+          "suffix": 860,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 111,
+          "log_len": 15,
+          "suffix": 861,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 112,
+          "log_len": 15,
+          "suffix": 862,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 113,
+          "log_len": 15,
+          "suffix": 863,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 114,
+          "log_len": 15,
+          "suffix": 864,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 115,
+          "log_len": 15,
+          "suffix": 865,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 122,
+          "log_len": 18,
+          "suffix": 100,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 2,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 3,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 126,
+          "log_len": 21,
+          "suffix": 4,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 127,
+          "log_len": 21,
+          "suffix": 5,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 128,
+          "log_len": 21,
+          "suffix": 6,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 129,
+          "log_len": 21,
+          "suffix": 7,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 123,
+          "log_len": 18,
+          "suffix": 101,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 124,
+          "log_len": 13,
+          "suffix": 3469,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 125,
+          "log_len": 13,
+          "suffix": 3470,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 150,
+          "log_len": 18,
+          "suffix": 102,
+          "suffix_len": 7
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "18606685454777839124933853191260162963409489917527093909935872393524878032734096669640014587903022734284451585986845246524293766071867325431019303625058945631",
+        "denominator": "388129523075177233787244872115625638814221504279174152784763009506512738171584165726772145259336938968873278289687158777177450715995410926778280495737740182464556956939685010602291301858213673303167767206602176989055390433264271360"
+      },
+      "query_partial_levels": 2,
+      "conditional_query_union": {
+        "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 162,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 26,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 16,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 148,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 26,
+          "dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 7,
+          "dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              16,
+              6
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 3
+        },
+        {
+          "type": "geometry",
+          "a_rom": 6,
+          "log_t": 20,
+          "log_output": 3,
+          "ram_packed_log": 6,
+          "G_vars": 33,
+          "G_components": 59,
+          "exact_joint_codec_model": 814088,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 23,
+          "suffix": 858,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 28,
+          "suffix": 16,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 26,
+          "suffix": 86,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 26,
+          "suffix": 87,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 26,
+          "suffix": 88,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 26,
+          "suffix": 89,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 25,
+          "suffix": 206,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 26,
+          "suffix": 90,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 26,
+          "suffix": 91,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 26,
+          "suffix": 92,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 26,
+          "suffix": 93,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 27,
+          "suffix": 40,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 17,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 0,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 1,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 18,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 26,
+          "suffix": 94,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 23,
+          "suffix": 859,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 22,
+          "suffix": 1732,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 3468,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 6942,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 25,
+          "suffix": 207,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 24,
+          "suffix": 424,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 27,
+          "suffix": 41,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 22,
+          "suffix": 1733,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 20,
+          "suffix": 6943,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 27,
+          "suffix": 42,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 26,
+          "suffix": 95,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 25,
+          "suffix": 208,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 25,
+          "suffix": 209,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 25,
+          "suffix": 210,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 25,
+          "suffix": 211,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 26,
+          "suffix": 96,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 6,
+          "suffix": 113770496,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 24,
+          "suffix": 425,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 28,
+          "suffix": 19,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 26,
+          "suffix": 97,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 26,
+          "suffix": 98,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 24,
+          "suffix": 426,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 24,
+          "suffix": 427,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 24,
+          "suffix": 428,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 109,
+          "log_len": 26,
+          "suffix": 99,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 110,
+          "log_len": 23,
+          "suffix": 860,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 111,
+          "log_len": 23,
+          "suffix": 861,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 112,
+          "log_len": 23,
+          "suffix": 862,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 113,
+          "log_len": 23,
+          "suffix": 863,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 114,
+          "log_len": 23,
+          "suffix": 864,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 115,
+          "log_len": 23,
+          "suffix": 865,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 122,
+          "log_len": 26,
+          "suffix": 100,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 124,
+          "log_len": 29,
+          "suffix": 2,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 125,
+          "log_len": 29,
+          "suffix": 3,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 126,
+          "log_len": 29,
+          "suffix": 4,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 127,
+          "log_len": 29,
+          "suffix": 5,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 128,
+          "log_len": 29,
+          "suffix": 6,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 129,
+          "log_len": 29,
+          "suffix": 7,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 123,
+          "log_len": 26,
+          "suffix": 101,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 3469,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 3470,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 150,
+          "log_len": 26,
+          "suffix": 102,
+          "suffix_len": 7
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "53282628713591880873707175342870032510602999771034171283073433177350290255510923060520222751778433777178807616637507592766946250045848745199538883926289292827",
+        "denominator": "776259046150354467574489744231251277628443008558348305569526019013025476343168331453544290518673877937746556579374317554354901431990821853556560991475480364929113913879370021204582603716427346606335534413204353978110780866528542720"
+      },
+      "query_partial_levels": 3,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 162,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 42,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 32,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 296,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 2,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 20,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 26,
+          "dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 7,
+          "dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              16,
+              6
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 3
+        },
+        {
+          "type": "geometry",
+          "a_rom": 6,
+          "log_t": 20,
+          "log_output": 20,
+          "ram_packed_log": 6,
+          "G_vars": 33,
+          "G_components": 76,
+          "exact_joint_codec_model": 814088,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 23,
+          "suffix": 892,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 28,
+          "suffix": 16,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 26,
+          "suffix": 86,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 26,
+          "suffix": 87,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 26,
+          "suffix": 88,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 26,
+          "suffix": 89,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 25,
+          "suffix": 206,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 26,
+          "suffix": 90,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 26,
+          "suffix": 91,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 26,
+          "suffix": 92,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 26,
+          "suffix": 93,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 27,
+          "suffix": 40,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 17,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 0,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 1,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 18,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 26,
+          "suffix": 94,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 23,
+          "suffix": 893,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 22,
+          "suffix": 1802,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 3608,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 7222,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 25,
+          "suffix": 207,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 24,
+          "suffix": 424,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 27,
+          "suffix": 41,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 22,
+          "suffix": 1803,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 20,
+          "suffix": 7223,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 27,
+          "suffix": 42,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 26,
+          "suffix": 95,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 25,
+          "suffix": 208,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 25,
+          "suffix": 209,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 25,
+          "suffix": 210,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 25,
+          "suffix": 211,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 26,
+          "suffix": 96,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 23,
+          "suffix": 894,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 24,
+          "suffix": 425,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 28,
+          "suffix": 19,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 26,
+          "suffix": 97,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 26,
+          "suffix": 98,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 24,
+          "suffix": 426,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 24,
+          "suffix": 427,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 24,
+          "suffix": 428,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 123,
+          "log_len": 24,
+          "suffix": 429,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 124,
+          "log_len": 24,
+          "suffix": 430,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 125,
+          "log_len": 24,
+          "suffix": 431,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 126,
+          "log_len": 24,
+          "suffix": 432,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 127,
+          "log_len": 24,
+          "suffix": 433,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 128,
+          "log_len": 24,
+          "suffix": 434,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 129,
+          "log_len": 24,
+          "suffix": 435,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 130,
+          "log_len": 24,
+          "suffix": 436,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 131,
+          "log_len": 24,
+          "suffix": 437,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 132,
+          "log_len": 24,
+          "suffix": 438,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 133,
+          "log_len": 24,
+          "suffix": 439,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 134,
+          "log_len": 24,
+          "suffix": 440,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 135,
+          "log_len": 24,
+          "suffix": 441,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 136,
+          "log_len": 24,
+          "suffix": 442,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 137,
+          "log_len": 24,
+          "suffix": 443,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 138,
+          "log_len": 24,
+          "suffix": 444,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 139,
+          "log_len": 24,
+          "suffix": 445,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 109,
+          "log_len": 26,
+          "suffix": 99,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 59,
+          "code": 110,
+          "log_len": 23,
+          "suffix": 895,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 60,
+          "code": 111,
+          "log_len": 23,
+          "suffix": 896,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 61,
+          "code": 112,
+          "log_len": 23,
+          "suffix": 897,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 62,
+          "code": 113,
+          "log_len": 23,
+          "suffix": 898,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 63,
+          "code": 114,
+          "log_len": 23,
+          "suffix": 899,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 64,
+          "code": 115,
+          "log_len": 23,
+          "suffix": 900,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 65,
+          "code": 122,
+          "log_len": 26,
+          "suffix": 100,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 66,
+          "code": 124,
+          "log_len": 29,
+          "suffix": 2,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 67,
+          "code": 125,
+          "log_len": 29,
+          "suffix": 3,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 68,
+          "code": 126,
+          "log_len": 29,
+          "suffix": 4,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 69,
+          "code": 127,
+          "log_len": 29,
+          "suffix": 5,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 70,
+          "code": 128,
+          "log_len": 29,
+          "suffix": 6,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 71,
+          "code": 129,
+          "log_len": 29,
+          "suffix": 7,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 72,
+          "code": 123,
+          "log_len": 26,
+          "suffix": 101,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 73,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 3609,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 74,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 3610,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 75,
+          "code": 150,
+          "log_len": 26,
+          "suffix": 102,
+          "suffix_len": 7
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "59436812553435532942411652817046515883116028682686079843448547880018579945314521677165403270235944193242175276295990737339934695199849887711773032440567701937",
+        "denominator": "776259046150354467574489744231251277628443008558348305569526019013025476343168331453544290518673877937746556579374317554354901431990821853556560991475480364929113913879370021204582603716427346606335534413204353978110780866528542720"
+      },
+      "query_partial_levels": 3,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 162,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 42,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 32,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 296,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 2,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 20,
+        "a_rom": 16,
+        "log_words_ram": 16
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 30,
+          "dims": [
+            [
+              23,
+              7
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 17,
+          "dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 15,
+          "dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              19,
+              6
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 6
+        },
+        {
+          "type": "geometry",
+          "a_rom": 16,
+          "log_t": 20,
+          "log_output": 20,
+          "ram_packed_log": 15,
+          "G_vars": 37,
+          "G_components": 76,
+          "exact_joint_codec_model": 1527624,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 24,
+          "suffix": 4516,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 28,
+          "suffix": 272,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 26,
+          "suffix": 1110,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 26,
+          "suffix": 1111,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 26,
+          "suffix": 1112,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 26,
+          "suffix": 1113,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 25,
+          "suffix": 2252,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 26,
+          "suffix": 1114,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 26,
+          "suffix": 1115,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 26,
+          "suffix": 1116,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 26,
+          "suffix": 1117,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 27,
+          "suffix": 552,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 273,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 128,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 129,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 274,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 26,
+          "suffix": 1118,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 23,
+          "suffix": 9078,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 22,
+          "suffix": 18172,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 36348,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 72702,
+          "suffix_len": 17
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 25,
+          "suffix": 2253,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 24,
+          "suffix": 4517,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 27,
+          "suffix": 553,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 22,
+          "suffix": 18173,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 20,
+          "suffix": 72703,
+          "suffix_len": 17
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 27,
+          "suffix": 554,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 26,
+          "suffix": 1119,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 25,
+          "suffix": 2254,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 25,
+          "suffix": 2255,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 25,
+          "suffix": 2256,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 25,
+          "suffix": 2257,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 26,
+          "suffix": 1120,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 23,
+          "suffix": 9079,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 24,
+          "suffix": 4518,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 28,
+          "suffix": 275,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 26,
+          "suffix": 1121,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 26,
+          "suffix": 1122,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 24,
+          "suffix": 4519,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 24,
+          "suffix": 4520,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 24,
+          "suffix": 4521,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 123,
+          "log_len": 24,
+          "suffix": 4522,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 124,
+          "log_len": 24,
+          "suffix": 4523,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 125,
+          "log_len": 24,
+          "suffix": 4524,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 126,
+          "log_len": 24,
+          "suffix": 4525,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 127,
+          "log_len": 24,
+          "suffix": 4526,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 128,
+          "log_len": 24,
+          "suffix": 4527,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 129,
+          "log_len": 24,
+          "suffix": 4528,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 130,
+          "log_len": 24,
+          "suffix": 4529,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 131,
+          "log_len": 24,
+          "suffix": 4530,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 132,
+          "log_len": 24,
+          "suffix": 4531,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 133,
+          "log_len": 24,
+          "suffix": 4532,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 134,
+          "log_len": 24,
+          "suffix": 4533,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 135,
+          "log_len": 24,
+          "suffix": 4534,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 136,
+          "log_len": 24,
+          "suffix": 4535,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 137,
+          "log_len": 24,
+          "suffix": 4536,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 138,
+          "log_len": 24,
+          "suffix": 4537,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 139,
+          "log_len": 24,
+          "suffix": 4538,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 109,
+          "log_len": 36,
+          "suffix": 0,
+          "suffix_len": 1
+        },
+        {
+          "type": "G_component",
+          "index": 59,
+          "code": 110,
+          "log_len": 23,
+          "suffix": 9080,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 60,
+          "code": 111,
+          "log_len": 23,
+          "suffix": 9081,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 61,
+          "code": 112,
+          "log_len": 23,
+          "suffix": 9082,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 62,
+          "code": 113,
+          "log_len": 23,
+          "suffix": 9083,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 63,
+          "code": 114,
+          "log_len": 23,
+          "suffix": 9084,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 64,
+          "code": 115,
+          "log_len": 23,
+          "suffix": 9085,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 65,
+          "code": 122,
+          "log_len": 26,
+          "suffix": 1123,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 66,
+          "code": 124,
+          "log_len": 29,
+          "suffix": 130,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 67,
+          "code": 125,
+          "log_len": 29,
+          "suffix": 131,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 68,
+          "code": 126,
+          "log_len": 29,
+          "suffix": 132,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 69,
+          "code": 127,
+          "log_len": 29,
+          "suffix": 133,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 70,
+          "code": 128,
+          "log_len": 29,
+          "suffix": 134,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 71,
+          "code": 129,
+          "log_len": 29,
+          "suffix": 135,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 72,
+          "code": 123,
+          "log_len": 26,
+          "suffix": 1124,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 73,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 36349,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 74,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 36350,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 75,
+          "code": 150,
+          "log_len": 26,
+          "suffix": 1125,
+          "suffix_len": 11
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "15839649093235935648509263782255431468850935796302338726608172400576798981027734008521080719243535492357928682953408065225663393886080204779664542099369363703",
+        "denominator": "194064761537588616893622436057812819407110752139587076392381504753256369085792082863386072629668469484436639144843579388588725357997705463389140247868870091232278478469842505301145650929106836651583883603301088494527695216632135680"
+      },
+      "query_partial_levels": 6,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 48,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 38,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 24,
+        "log_output": 20,
+        "a_rom": 16,
+        "log_words_ram": 16
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 34,
+          "dims": [
+            [
+              28,
+              6
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 17,
+          "dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 15,
+          "dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              23,
+              7
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 6
+        },
+        {
+          "type": "geometry",
+          "a_rom": 16,
+          "log_t": 24,
+          "log_output": 20,
+          "ram_packed_log": 15,
+          "G_vars": 41,
+          "G_components": 76,
+          "exact_joint_codec_model": 1907496,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 28,
+          "suffix": 4516,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 32,
+          "suffix": 272,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 30,
+          "suffix": 1110,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 30,
+          "suffix": 1111,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 30,
+          "suffix": 1112,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 30,
+          "suffix": 1113,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 29,
+          "suffix": 2252,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 30,
+          "suffix": 1114,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 30,
+          "suffix": 1115,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 30,
+          "suffix": 1116,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 30,
+          "suffix": 1117,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 31,
+          "suffix": 552,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 32,
+          "suffix": 273,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 33,
+          "suffix": 128,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 33,
+          "suffix": 129,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 32,
+          "suffix": 274,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 30,
+          "suffix": 1118,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 27,
+          "suffix": 9078,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 26,
+          "suffix": 18170,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 25,
+          "suffix": 36344,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 24,
+          "suffix": 72694,
+          "suffix_len": 17
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 29,
+          "suffix": 2253,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 28,
+          "suffix": 4517,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 31,
+          "suffix": 553,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 26,
+          "suffix": 18171,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 24,
+          "suffix": 72695,
+          "suffix_len": 17
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 31,
+          "suffix": 554,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 30,
+          "suffix": 1119,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 29,
+          "suffix": 2254,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 29,
+          "suffix": 2255,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 29,
+          "suffix": 2256,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 29,
+          "suffix": 2257,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 30,
+          "suffix": 1120,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 23,
+          "suffix": 145392,
+          "suffix_len": 18
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 28,
+          "suffix": 4518,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 32,
+          "suffix": 275,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 30,
+          "suffix": 1121,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 30,
+          "suffix": 1122,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 28,
+          "suffix": 4519,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 28,
+          "suffix": 4520,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 28,
+          "suffix": 4521,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 123,
+          "log_len": 28,
+          "suffix": 4522,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 124,
+          "log_len": 28,
+          "suffix": 4523,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 125,
+          "log_len": 28,
+          "suffix": 4524,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 126,
+          "log_len": 28,
+          "suffix": 4525,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 127,
+          "log_len": 28,
+          "suffix": 4526,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 128,
+          "log_len": 28,
+          "suffix": 4527,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 129,
+          "log_len": 28,
+          "suffix": 4528,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 130,
+          "log_len": 28,
+          "suffix": 4529,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 131,
+          "log_len": 28,
+          "suffix": 4530,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 132,
+          "log_len": 28,
+          "suffix": 4531,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 133,
+          "log_len": 28,
+          "suffix": 4532,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 134,
+          "log_len": 28,
+          "suffix": 4533,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 135,
+          "log_len": 28,
+          "suffix": 4534,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 136,
+          "log_len": 28,
+          "suffix": 4535,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 137,
+          "log_len": 28,
+          "suffix": 4536,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 138,
+          "log_len": 28,
+          "suffix": 4537,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 139,
+          "log_len": 28,
+          "suffix": 4538,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 109,
+          "log_len": 40,
+          "suffix": 0,
+          "suffix_len": 1
+        },
+        {
+          "type": "G_component",
+          "index": 59,
+          "code": 110,
+          "log_len": 27,
+          "suffix": 9079,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 60,
+          "code": 111,
+          "log_len": 27,
+          "suffix": 9080,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 61,
+          "code": 112,
+          "log_len": 27,
+          "suffix": 9081,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 62,
+          "code": 113,
+          "log_len": 27,
+          "suffix": 9082,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 63,
+          "code": 114,
+          "log_len": 27,
+          "suffix": 9083,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 64,
+          "code": 115,
+          "log_len": 27,
+          "suffix": 9084,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 65,
+          "code": 122,
+          "log_len": 30,
+          "suffix": 1123,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 66,
+          "code": 124,
+          "log_len": 33,
+          "suffix": 130,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 67,
+          "code": 125,
+          "log_len": 33,
+          "suffix": 131,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 68,
+          "code": 126,
+          "log_len": 33,
+          "suffix": 132,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 69,
+          "code": 127,
+          "log_len": 33,
+          "suffix": 133,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 70,
+          "code": 128,
+          "log_len": 33,
+          "suffix": 134,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 71,
+          "code": 129,
+          "log_len": 33,
+          "suffix": 135,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 72,
+          "code": 123,
+          "log_len": 30,
+          "suffix": 1124,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 73,
+          "code": 124,
+          "log_len": 25,
+          "suffix": 36345,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 74,
+          "code": 125,
+          "log_len": 25,
+          "suffix": 36346,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 75,
+          "code": 150,
+          "log_len": 30,
+          "suffix": 1125,
+          "suffix_len": 11
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "35909461588368760681934132451444807390921611509001577563888128436647814513543562491010689659779760606214751694059869359455200109005466205774165410682954060901",
+        "denominator": "388129523075177233787244872115625638814221504279174152784763009506512738171584165726772145259336938968873278289687158777177450715995410926778280495737740182464556956939685010602291301858213673303167767206602176989055390433264271360"
+      },
+      "query_partial_levels": 6,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 58,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 46,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 0,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 26,
+          "dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 7,
+          "dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 6,
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              16,
+              6
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 3
+        },
+        {
+          "type": "geometry",
+          "a_rom": 6,
+          "log_t": 20,
+          "log_output": 0,
+          "ram_packed_log": 6,
+          "G_vars": 33,
+          "G_components": 56,
+          "exact_joint_codec_model": 814088,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 23,
+          "suffix": 852,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 28,
+          "suffix": 16,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 26,
+          "suffix": 86,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 26,
+          "suffix": 87,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 26,
+          "suffix": 88,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 26,
+          "suffix": 89,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 25,
+          "suffix": 206,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 26,
+          "suffix": 90,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 26,
+          "suffix": 91,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 26,
+          "suffix": 92,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 26,
+          "suffix": 93,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 27,
+          "suffix": 40,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 17,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 0,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 29,
+          "suffix": 1,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 28,
+          "suffix": 18,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 26,
+          "suffix": 94,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 23,
+          "suffix": 853,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 22,
+          "suffix": 1720,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 3444,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 6894,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 25,
+          "suffix": 207,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 24,
+          "suffix": 424,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 27,
+          "suffix": 41,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 22,
+          "suffix": 1721,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 20,
+          "suffix": 6895,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 27,
+          "suffix": 42,
+          "suffix_len": 6
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 26,
+          "suffix": 95,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 25,
+          "suffix": 208,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 25,
+          "suffix": 209,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 25,
+          "suffix": 210,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 25,
+          "suffix": 211,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 26,
+          "suffix": 96,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 3,
+          "suffix": 903872512,
+          "suffix_len": 30
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 24,
+          "suffix": 425,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 28,
+          "suffix": 19,
+          "suffix_len": 5
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 26,
+          "suffix": 97,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 26,
+          "suffix": 98,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 109,
+          "log_len": 26,
+          "suffix": 99,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 110,
+          "log_len": 23,
+          "suffix": 854,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 111,
+          "log_len": 23,
+          "suffix": 855,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 112,
+          "log_len": 23,
+          "suffix": 856,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 113,
+          "log_len": 23,
+          "suffix": 857,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 114,
+          "log_len": 23,
+          "suffix": 858,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 115,
+          "log_len": 23,
+          "suffix": 859,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 122,
+          "log_len": 26,
+          "suffix": 100,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 124,
+          "log_len": 29,
+          "suffix": 2,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 125,
+          "log_len": 29,
+          "suffix": 3,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 126,
+          "log_len": 29,
+          "suffix": 4,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 127,
+          "log_len": 29,
+          "suffix": 5,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 128,
+          "log_len": 29,
+          "suffix": 6,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 129,
+          "log_len": 29,
+          "suffix": 7,
+          "suffix_len": 4
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 123,
+          "log_len": 26,
+          "suffix": 101,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 3445,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 3446,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 150,
+          "log_len": 26,
+          "suffix": 102,
+          "suffix_len": 7
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "6523736545912694901261486538189532006401678932081986402848620364960870810882494661634586065035951526365988080548597388016702007214322843391024309536561300399",
+        "denominator": "97032380768794308446811218028906409703555376069793538196190752376628184542896041431693036314834234742218319572421789694294362678998852731694570123934435045616139239234921252650572825464553418325791941801650544247263847608316067840"
+      },
+      "query_partial_levels": 3,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 162,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 42,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 32,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 296,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 2,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "log_t": 12,
+        "log_output": 7,
+        "a_rom": 15,
+        "log_words_ram": 20
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 21,
+          "dims": [
+            [
+              15,
+              6
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 16,
+          "dims": [
+            [
+              10,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 19,
+          "dims": [
+            [
+              13,
+              6
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 4
+        },
+        {
+          "type": "geometry",
+          "a_rom": 15,
+          "log_t": 12,
+          "log_output": 7,
+          "ram_packed_log": 19,
+          "G_vars": 28,
+          "G_components": 63,
+          "exact_joint_codec_model": 969384,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 16,
+          "suffix": 2468,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 20,
+          "suffix": 144,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 18,
+          "suffix": 598,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 18,
+          "suffix": 599,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 18,
+          "suffix": 600,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 18,
+          "suffix": 601,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 17,
+          "suffix": 1228,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 18,
+          "suffix": 602,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 18,
+          "suffix": 603,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 18,
+          "suffix": 604,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 18,
+          "suffix": 605,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 19,
+          "suffix": 296,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 145,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 64,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 21,
+          "suffix": 65,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 146,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 18,
+          "suffix": 606,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 15,
+          "suffix": 4956,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 14,
+          "suffix": 9926,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 13,
+          "suffix": 19856,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 11,
+          "log_len": 12,
+          "suffix": 39718,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 17,
+          "suffix": 1229,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 12,
+          "log_len": 16,
+          "suffix": 2469,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 13,
+          "log_len": 19,
+          "suffix": 297,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 14,
+          "suffix": 9927,
+          "suffix_len": 14
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 14,
+          "log_len": 12,
+          "suffix": 39719,
+          "suffix_len": 16
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 15,
+          "log_len": 19,
+          "suffix": 298,
+          "suffix_len": 9
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 16,
+          "log_len": 18,
+          "suffix": 607,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 101,
+          "log_len": 17,
+          "suffix": 1230,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 102,
+          "log_len": 17,
+          "suffix": 1231,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 110,
+          "log_len": 17,
+          "suffix": 1232,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 111,
+          "log_len": 17,
+          "suffix": 1233,
+          "suffix_len": 11
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 105,
+          "log_len": 18,
+          "suffix": 608,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 106,
+          "log_len": 10,
+          "suffix": 158880,
+          "suffix_len": 18
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 108,
+          "log_len": 16,
+          "suffix": 2470,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 112,
+          "log_len": 20,
+          "suffix": 147,
+          "suffix_len": 8
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 113,
+          "log_len": 18,
+          "suffix": 609,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 114,
+          "log_len": 18,
+          "suffix": 610,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 120,
+          "log_len": 16,
+          "suffix": 2471,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 121,
+          "log_len": 16,
+          "suffix": 2472,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 122,
+          "log_len": 16,
+          "suffix": 2473,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 123,
+          "log_len": 16,
+          "suffix": 2474,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 124,
+          "log_len": 16,
+          "suffix": 2475,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 125,
+          "log_len": 16,
+          "suffix": 2476,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 126,
+          "log_len": 16,
+          "suffix": 2477,
+          "suffix_len": 12
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 109,
+          "log_len": 27,
+          "suffix": 0,
+          "suffix_len": 1
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 110,
+          "log_len": 15,
+          "suffix": 4957,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 111,
+          "log_len": 15,
+          "suffix": 4958,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 112,
+          "log_len": 15,
+          "suffix": 4959,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 113,
+          "log_len": 15,
+          "suffix": 4960,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 114,
+          "log_len": 15,
+          "suffix": 4961,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 115,
+          "log_len": 15,
+          "suffix": 4962,
+          "suffix_len": 13
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 122,
+          "log_len": 18,
+          "suffix": 611,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 66,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 67,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 126,
+          "log_len": 21,
+          "suffix": 68,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 127,
+          "log_len": 21,
+          "suffix": 69,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 128,
+          "log_len": 21,
+          "suffix": 70,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 129,
+          "log_len": 21,
+          "suffix": 71,
+          "suffix_len": 7
+        },
+        {
+          "type": "G_component",
+          "index": 59,
+          "code": 123,
+          "log_len": 18,
+          "suffix": 612,
+          "suffix_len": 10
+        },
+        {
+          "type": "G_component",
+          "index": 60,
+          "code": 124,
+          "log_len": 13,
+          "suffix": 19857,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 61,
+          "code": 125,
+          "log_len": 13,
+          "suffix": 19858,
+          "suffix_len": 15
+        },
+        {
+          "type": "G_component",
+          "index": 62,
+          "code": 150,
+          "log_len": 18,
+          "suffix": 613,
+          "suffix_len": 10
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "20587689076426857846395915384745076728744566217519620031494528596834768668177413473812141778822199436094846309405498617762025843224936474243877474598245108601",
+        "denominator": "388129523075177233787244872115625638814221504279174152784763009506512738171584165726772145259336938968873278289687158777177450715995410926778280495737740182464556956939685010602291301858213673303167767206602176989055390433264271360"
+      },
+      "query_partial_levels": 4,
+      "conditional_query_union": {
+        "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+        "denominator": "64836180763765514976756372870174392984569472378788076562432145776416450178326689787495422639798496785753091978301574830974924235553308989185732419283030682610330965678148586307584"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 32,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 22,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 148,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    },
+    {
+      "geometry": {
+        "label": "new-current-envelope-corner",
+        "log_t": 12,
+        "log_output": 20,
+        "a_rom": 30,
+        "log_words_ram": 34
+      },
+      "actual_native_geometry": [
+        {
+          "type": "joint_top",
+          "oracle": 0,
+          "packed_log": 36,
+          "dims": [
+            [
+              29,
+              7
+            ],
+            [
+              24,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 1,
+          "packed_log": 32,
+          "dims": [
+            [
+              24,
+              8
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_top",
+          "oracle": 2,
+          "packed_log": 33,
+          "dims": [
+            [
+              25,
+              8
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3
+        },
+        {
+          "type": "joint_terminal",
+          "dims": [
+            [
+              24,
+              7
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "partial_levels_total": 6
+        },
+        {
+          "type": "geometry",
+          "a_rom": 30,
+          "log_t": 12,
+          "log_output": 20,
+          "ram_packed_log": 33,
+          "G_vars": 43,
+          "G_components": 75,
+          "exact_joint_codec_model": 3395208,
+          "scope": "current construction geometry; no prover timing or measured proof"
+        },
+        {
+          "type": "G_component",
+          "index": 0,
+          "code": 0,
+          "log_len": 17,
+          "suffix": 33554708,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 1,
+          "code": 1,
+          "log_len": 21,
+          "suffix": 2097158,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 2,
+          "code": 2,
+          "log_len": 18,
+          "suffix": 16777338,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 3,
+          "code": 3,
+          "log_len": 18,
+          "suffix": 16777339,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 4,
+          "code": 4,
+          "log_len": 18,
+          "suffix": 16777340,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 5,
+          "code": 5,
+          "log_len": 18,
+          "suffix": 16777341,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 6,
+          "code": 6,
+          "log_len": 17,
+          "suffix": 33554709,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 7,
+          "code": 7,
+          "log_len": 18,
+          "suffix": 16777342,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 8,
+          "code": 8,
+          "log_len": 18,
+          "suffix": 16777343,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 9,
+          "code": 9,
+          "log_len": 18,
+          "suffix": 16777344,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 10,
+          "code": 10,
+          "log_len": 18,
+          "suffix": 16777345,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 11,
+          "code": 11,
+          "log_len": 19,
+          "suffix": 8388666,
+          "suffix_len": 24
+        },
+        {
+          "type": "G_component",
+          "index": 12,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 4194330,
+          "suffix_len": 23
+        },
+        {
+          "type": "G_component",
+          "index": 13,
+          "code": 11,
+          "log_len": 22,
+          "suffix": 1048578,
+          "suffix_len": 21
+        },
+        {
+          "type": "G_component",
+          "index": 14,
+          "code": 11,
+          "log_len": 20,
+          "suffix": 4194331,
+          "suffix_len": 23
+        },
+        {
+          "type": "G_component",
+          "index": 15,
+          "code": 11,
+          "log_len": 18,
+          "suffix": 16777346,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 16,
+          "code": 11,
+          "log_len": 15,
+          "suffix": 134218904,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 17,
+          "code": 11,
+          "log_len": 14,
+          "suffix": 268437822,
+          "suffix_len": 29
+        },
+        {
+          "type": "G_component",
+          "index": 18,
+          "code": 11,
+          "log_len": 13,
+          "suffix": 536875648,
+          "suffix_len": 30
+        },
+        {
+          "type": "G_component",
+          "index": 19,
+          "code": 11,
+          "log_len": 12,
+          "suffix": 1073751302,
+          "suffix_len": 31
+        },
+        {
+          "type": "G_component",
+          "index": 20,
+          "code": 12,
+          "log_len": 17,
+          "suffix": 33554710,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 21,
+          "code": 12,
+          "log_len": 16,
+          "suffix": 67109430,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 22,
+          "code": 13,
+          "log_len": 19,
+          "suffix": 8388667,
+          "suffix_len": 24
+        },
+        {
+          "type": "G_component",
+          "index": 23,
+          "code": 14,
+          "log_len": 14,
+          "suffix": 268437823,
+          "suffix_len": 29
+        },
+        {
+          "type": "G_component",
+          "index": 24,
+          "code": 14,
+          "log_len": 12,
+          "suffix": 1073751303,
+          "suffix_len": 31
+        },
+        {
+          "type": "G_component",
+          "index": 25,
+          "code": 15,
+          "log_len": 19,
+          "suffix": 8388668,
+          "suffix_len": 24
+        },
+        {
+          "type": "G_component",
+          "index": 26,
+          "code": 16,
+          "log_len": 18,
+          "suffix": 16777347,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 27,
+          "code": 101,
+          "log_len": 17,
+          "suffix": 33554711,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 28,
+          "code": 102,
+          "log_len": 17,
+          "suffix": 33554712,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 29,
+          "code": 110,
+          "log_len": 17,
+          "suffix": 33554713,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 30,
+          "code": 111,
+          "log_len": 17,
+          "suffix": 33554714,
+          "suffix_len": 26
+        },
+        {
+          "type": "G_component",
+          "index": 31,
+          "code": 105,
+          "log_len": 18,
+          "suffix": 16777348,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 32,
+          "code": 106,
+          "log_len": 23,
+          "suffix": 524288,
+          "suffix_len": 20
+        },
+        {
+          "type": "G_component",
+          "index": 33,
+          "code": 108,
+          "log_len": 16,
+          "suffix": 67109431,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 34,
+          "code": 112,
+          "log_len": 20,
+          "suffix": 4194332,
+          "suffix_len": 23
+        },
+        {
+          "type": "G_component",
+          "index": 35,
+          "code": 113,
+          "log_len": 18,
+          "suffix": 16777349,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 36,
+          "code": 114,
+          "log_len": 18,
+          "suffix": 16777350,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 37,
+          "code": 120,
+          "log_len": 16,
+          "suffix": 67109432,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 38,
+          "code": 121,
+          "log_len": 16,
+          "suffix": 67109433,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 39,
+          "code": 122,
+          "log_len": 16,
+          "suffix": 67109434,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 40,
+          "code": 123,
+          "log_len": 16,
+          "suffix": 67109435,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 41,
+          "code": 124,
+          "log_len": 16,
+          "suffix": 67109436,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 42,
+          "code": 125,
+          "log_len": 16,
+          "suffix": 67109437,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 43,
+          "code": 126,
+          "log_len": 16,
+          "suffix": 67109438,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 44,
+          "code": 127,
+          "log_len": 16,
+          "suffix": 67109439,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 45,
+          "code": 128,
+          "log_len": 16,
+          "suffix": 67109440,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 46,
+          "code": 129,
+          "log_len": 16,
+          "suffix": 67109441,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 47,
+          "code": 130,
+          "log_len": 16,
+          "suffix": 67109442,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 48,
+          "code": 131,
+          "log_len": 16,
+          "suffix": 67109443,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 49,
+          "code": 132,
+          "log_len": 16,
+          "suffix": 67109444,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 50,
+          "code": 133,
+          "log_len": 16,
+          "suffix": 67109445,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 51,
+          "code": 134,
+          "log_len": 16,
+          "suffix": 67109446,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 52,
+          "code": 135,
+          "log_len": 16,
+          "suffix": 67109447,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 53,
+          "code": 136,
+          "log_len": 16,
+          "suffix": 67109448,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 54,
+          "code": 137,
+          "log_len": 16,
+          "suffix": 67109449,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 55,
+          "code": 138,
+          "log_len": 16,
+          "suffix": 67109450,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 56,
+          "code": 139,
+          "log_len": 16,
+          "suffix": 67109451,
+          "suffix_len": 27
+        },
+        {
+          "type": "G_component",
+          "index": 57,
+          "code": 109,
+          "log_len": 42,
+          "suffix": 0,
+          "suffix_len": 1
+        },
+        {
+          "type": "G_component",
+          "index": 58,
+          "code": 110,
+          "log_len": 15,
+          "suffix": 134218905,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 59,
+          "code": 111,
+          "log_len": 15,
+          "suffix": 134218906,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 60,
+          "code": 112,
+          "log_len": 15,
+          "suffix": 134218907,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 61,
+          "code": 113,
+          "log_len": 15,
+          "suffix": 134218908,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 62,
+          "code": 114,
+          "log_len": 15,
+          "suffix": 134218909,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 63,
+          "code": 115,
+          "log_len": 15,
+          "suffix": 134218910,
+          "suffix_len": 28
+        },
+        {
+          "type": "G_component",
+          "index": 64,
+          "code": 122,
+          "log_len": 18,
+          "suffix": 16777351,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 65,
+          "code": 124,
+          "log_len": 21,
+          "suffix": 2097159,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 66,
+          "code": 125,
+          "log_len": 21,
+          "suffix": 2097160,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 67,
+          "code": 126,
+          "log_len": 21,
+          "suffix": 2097161,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 68,
+          "code": 127,
+          "log_len": 21,
+          "suffix": 2097162,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 69,
+          "code": 128,
+          "log_len": 21,
+          "suffix": 2097163,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 70,
+          "code": 129,
+          "log_len": 21,
+          "suffix": 2097164,
+          "suffix_len": 22
+        },
+        {
+          "type": "G_component",
+          "index": 71,
+          "code": 123,
+          "log_len": 18,
+          "suffix": 16777352,
+          "suffix_len": 25
+        },
+        {
+          "type": "G_component",
+          "index": 72,
+          "code": 124,
+          "log_len": 13,
+          "suffix": 536875649,
+          "suffix_len": 30
+        },
+        {
+          "type": "G_component",
+          "index": 73,
+          "code": 125,
+          "log_len": 13,
+          "suffix": 536875650,
+          "suffix_len": 30
+        },
+        {
+          "type": "G_component",
+          "index": 74,
+          "code": 150,
+          "log_len": 18,
+          "suffix": 16777353,
+          "suffix_len": 25
+        }
+      ],
+      "current_known_local_algebra": {
+        "numerator": "12142446056554264498301726389000169399198500671273986252700900332470522549735050434490722443166727968765093426353288613632394401083209993707938092610297530053",
+        "denominator": "194064761537588616893622436057812819407110752139587076392381504753256369085792082863386072629668469484436639144843579388588725357997705463389140247868870091232278478469842505301145650929106836651583883603301088494527695216632135680"
+      },
+      "query_partial_levels": 6,
+      "conditional_query_union": {
+        "numerator": "45630493019529458663775342460696105322154565208445812157160063359456332392499692197933402051896313796083494813532664680937837577588565258188667",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+      },
+      "new_joint_rows": [
+        {
+          "id": "joint.top.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.top.lambda_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.independent_gamma_batch",
+          "degree": 1,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "joint.sumcheck",
+          "degree": 60,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.sumcheck",
+          "degree": 48,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.alpha_powers",
+          "degree": 444,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        },
+        {
+          "id": "shared_terminal.lambda_beta_glue",
+          "degree": 3,
+          "support": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+        }
+      ],
+      "retained_nonPCS_Mosaic_ring_scope": "source identical; all prior exclusions remain",
+      "complete_interactive_bound": null
+    }
+  ],
+  "source_continuity": "source-continuity.json",
+  "full_system": 0,
+  "target": 120
+}

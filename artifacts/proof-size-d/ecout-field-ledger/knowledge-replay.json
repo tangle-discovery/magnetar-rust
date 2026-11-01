@@ -1,0 +1,151 @@
+{
+  "result": "PASS extraction; REQUIRED authentication rejects",
+  "casecounts": {
+    "a1_bits": 64,
+    "matrix_rows": 4326,
+    "register_leaf_occurrences": 43,
+    "register_G_lifts": 43,
+    "CPU_G_columns": 192,
+    "register_sumchecks": 21,
+    "unsupported_p3_controls": 1,
+    "semantic_host_cases": 10,
+    "evidence_degradation_controls": 12,
+    "native_geometry_cases": 9
+  },
+  "fresh_receipt": {
+    "kind": "evidence",
+    "source_commit": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+    "configured_branch": "",
+    "original_native_sandbox": "sandbox-6d446924fa27",
+    "source_sha256": {
+      "crates/marith/src/s1.rs": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+      "crates/marith/src/s2.rs": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
+      "crates/marith/src/trace.rs": "2719ae41afebb9d24305c05f0ffdfa2a3426a451888f00816f45a20616bbd738",
+      "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+      "crates/marith/src/cols.rs": "8282b11b054ac6459e361980a07ee41f0bcf4933ed4bddc9c6712c8755df6f43",
+      "crates/marith/src/visa.rs": "3d7f64e5267baa091563f37f84b810f9a2ee17d1640f4811713f0de5e1947450",
+      "crates/marith/src/r1cs.rs": "5637fed7658f96c853f3da6459ac63090a01018de523686f59c02ec88c9eef10",
+      "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+      "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+      "crates/mvm/src/virt.rs": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8",
+      "crates/mvm/src/rom.rs": "9d57ca96697eb00e4e7cc15f5b76cb95df1eb0d874ab7369ac706b92140c6f82",
+      "crates/mvm/src/abi.rs": "0e85e79ab67f0e7abbc0c0d1e6ef129d04fca7504b96c2d802919c28057206c5",
+      "crates/mprove/src/memwire256.rs": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+      "crates/mprove/src/memshape256.rs": "ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3",
+      "crates/mprove/src/memstages.rs": "766396a3c09f7f57782058e5233cf68d71540e918fb0745405fd046788843a64",
+      "crates/mprove/src/c3.rs": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+      "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+      "crates/mprove/src/pcs.rs": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+      "crates/mprove/src/pcs/total.rs": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+      "crates/mprove/src/budget.rs": "9d15aa51bac9e751937e5ed63fcbf8e394cd04ee8afef78dbf27473347ceac8c",
+      "crates/mpcs/src/params.rs": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+      "crates/mpcs/src/evalarg.rs": "2d248412e9664043f22244e995779e66cdb569b0e7e82b15b4ef73fd2bfafdef",
+      "crates/mpcs/src/evalarg/total.rs": "c4f148b2359cb6b012dfbc2c26bdf76f9aad5fd2b288967cb59d0085e56a053f",
+      "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+      "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+      "crates/mspartan/src/virtual.rs": "a40b567c137fffc9028e6e1847ef93c246ced9ca7a7e2ecd12c2a923de3b334b",
+      "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+      "gaps.json": "d70221aee6a4112e52a865757ab04aed4b5855f0273c5bc0dc72642a38e12e66",
+      "benches/ecout-field-ledger.rs": "7dac94b5e772a3dd579862221aca053dedeb550b4bc5155defc6be88379728c9",
+      "benches/ecout-field-ledger.py": "ccdd3e4e946de96473d055699efa4e00347528e7807eb5610ebf5e795470eb90"
+    },
+    "native_binary_sha256": "e387e9d6c9c95a7d12c9d91f11eeb645d52823818f4715238755c3ebfd42b6e1",
+    "native_elf_machine": 62,
+    "rlibs": {
+      "marith": "fd226237cb1033e908b063d4d76ee649b7715b0ec89a8fedbdcef5b17dd6ec21",
+      "mvm": "7d08b842b189b3a1fcee533b9c48a80e9250563cf1a546d275c1188be8dbe272",
+      "mprove": "97a8adfd0b2034aec907c6cc1a295a5742fac603e55615eff5798c3523adecc3",
+      "mfield": "dfe7745f203b4261286a70a1136daf62eab618e7a63e38ff60e1ad5c94609ede",
+      "mhash": "102d367925d4587e4336c607723cc358b76590f83b43efbe7dd1e570f5bd121d",
+      "mpcs": "02f8f1802b9981848110e25305884383f2c702ce9df24ea30353e8219e7fd7ea"
+    },
+    "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+    "cpu_max": "800000 100000\n",
+    "summary": {
+      "type": "summary",
+      "retired": 73,
+      "virtual_cycles_before_padding": 74,
+      "trace_rows": 128,
+      "log_t": 7,
+      "a_rom": 7,
+      "rom_rows": 128,
+      "rom_width": 228,
+      "w_columns": 4096,
+      "s1_rows": 4296,
+      "s2_rows": 30,
+      "local_checks": 553728,
+      "register_p": 2,
+      "register_leaves": 43,
+      "output_hex": "08090a0b0c0d0e0f00010203040506071f000000000000000000000000000000000000000000000008090a0b0c0d0e0f222303240300250300002603000000270300000000280300000000002903000000000000",
+      "cryptographic_gate": "OPEN"
+    },
+    "native_casecounts": {
+      "a1_bits": 64,
+      "matrix_rows": 4326,
+      "register_leaf_occurrences": 43,
+      "register_G_lifts": 43,
+      "CPU_G_columns": 192,
+      "register_sumchecks": 21,
+      "unsupported_p3_controls": 1,
+      "semantic_host_cases": 10,
+      "evidence_degradation_controls": 12,
+      "native_geometry_cases": 9
+    },
+    "evidence_controls_rejected": [
+      "missing-a1-bit",
+      "missing-matrix-row",
+      "missing-register-leaf",
+      "missing-G-lift",
+      "missing-p3-control",
+      "missing-sumcheck",
+      "missing-nonSC",
+      "missing-EC_A1-G-column",
+      "missing-Tape128-G-column",
+      "wrong-field",
+      "wrong-degree",
+      "wrong-support"
+    ],
+    "cryptographic_gate": "OPEN",
+    "performance_measurements": null,
+    "proof_bytes_measured": null
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/agent/workspace/repo",
+        "worktree",
+        "add",
+        "--detach",
+        "/home/agent/workspace/.magnetar-ecout-ledger-apscjc3t/work",
+        "b8dc4a934c62acc9bc0d963743b202cfc35027ef"
+      ],
+      "exit": 0,
+      "stdout": "HEAD is now at b8dc4a93 Declare rc5 with measured macro repairs and unresolved acceptance gate\n",
+      "stderr": "Preparing worktree (detached HEAD b8dc4a93)\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "benches/ecout-field-ledger.py"
+      ],
+      "exit": 0,
+      "stdout": "ECOUT_FIELD_LEDGER_EXTRACTION_PASS a1_bits=64 current_bound_bits=0 register_leaves=43 semantic_host_cases=10 evidence_controls=12; cryptographic_gate=OPEN; full_system=0/120\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "benches/ecout-field-ledger.py",
+        "--require-authentication"
+      ],
+      "exit": 2,
+      "stdout": "ECOUT_FIELD_LEDGER_EXTRACTION_PASS a1_bits=64 current_bound_bits=0 register_leaves=43 semantic_host_cases=10 evidence_controls=12; cryptographic_gate=OPEN; full_system=0/120\nECOUT_AUTHENTICATION_REQUIRED_REJECT: full a1 prestate/range and source-bound repair absent\n",
+      "stderr": ""
+    }
+  ]
+}

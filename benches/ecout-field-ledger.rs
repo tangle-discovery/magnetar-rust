@@ -4,7 +4,10 @@ use marith::{cols::Cols, layout::{Layout, SegId}, r1cs::{self, ZCols}, visa::{al
 use mfield::tower256::F256;
 use mhash::Transcript;
 use mprove::memwire256::*;
+use mprove::memshape256::{Factor,Product,TableFactor,SumcheckInstance,OnehotSc};
 use std::{env, fs};
+type K=F256;
+include!("../artifacts/proof-size-d/ecout-field-ledger/source-registry.rs");
 
 fn field(v: F256) -> String {
     v.canonical_bytes().iter().map(|x| format!("{x:02x}")).collect()
@@ -21,12 +24,42 @@ fn rows<T: Copy + Into<u128>>(relation: &str, mats: &r1cs::SparseR1cs<T>, reg: &
         println!("{{\"type\":\"matrix_row\",\"relation\":\"{relation}\",\"id\":{},\"name\":{:?},\"a\":{},\"b\":{},\"c\":{}}}",r.id,info.name,entries(&r.a),entries(&r.b),entries(&r.c));
     }
 }
-fn schedule(name: &str, sc: &mprove::memshape256::SumcheckProof) {
-    let d:Vec<_>=sc.rounds.iter().map(|r|r.0.len()-1).collect();
-    println!("{{\"type\":\"register_sumcheck\",\"name\":{name:?},\"round_degrees\":{d:?}}}");
+fn schedule(name: &str, sc: &mprove::memshape256::SumcheckProof, inst: &SumcheckInstance) {
+    let honest:Vec<_>=sc.rounds.iter().map(|r|r.0.len()-1).collect();
+    let d:Vec<_>=(0..inst.num_vars).map(|v|round_degree(inst,v)).collect();
+    assert_eq!(honest.len(),d.len());
+    assert!(honest.iter().zip(&d).all(|(x,y)|x<=y));
+    println!("{{\"type\":\"register_sumcheck\",\"name\":{name:?},\"arithmetic_field\":\"GF(2^256)\",\"verifier_degree_caps\":{d:?},\"honest_coefficient_degrees\":{honest:?}}}");
+}
+fn geometry(a: u32,n: u32,h: u32,ramlog: u32) {
+    let extra=mprove::c3::stage_extra_lens(n,h,a);
+    let (ml,codes,l)=mprove::pcs::mosaic_layout_for(a,n,&extra).unwrap();
+    let width=marith::visa::FetchOfs::new(a).width_total;
+    let romlog=(a+width.next_power_of_two().trailing_zeros()).max(13)-7;
+    let mut statements=Vec::new();
+    for (i,log) in [l as u32-7,romlog,ramlog].iter().enumerate() {
+        let p=if i==0 {mpcs::params::params_for_log_len(*log)} else {mpcs::params::params_for_log_len_lagrange(*log)};
+        println!("{{\"type\":\"joint_top\",\"oracle\":{i},\"packed_log\":{log},\"dims\":{:?},\"queries\":{},\"log_inv_rate\":{}}}",p.dims.iter().map(|(a,b)|vec![*a,*b]).collect::<Vec<_>>(),p.queries,p.log_inv_rate);
+        statements.push(mpcs::evalarg::total::Statement{label:i as u32,point:vec![F256::ZERO;*log as usize],root:[0;32],value:F256::ZERO,params:p});
+    }
+    let terminal=mprove::pcs::total::terminal_parameters(a,n,&extra,romlog,ramlog).unwrap();
+    let levels=mprove::pcs::total::check_query_budget(a,n,&extra,romlog,ramlog).unwrap();
+    let codec=mpcs::evalarg::total::byte_breakdown(&statements).unwrap();
+    println!("{{\"type\":\"joint_terminal\",\"dims\":{:?},\"queries\":{},\"log_inv_rate\":{},\"partial_levels_total\":{levels}}}",terminal.dims.iter().map(|(a,b)|vec![*a,*b]).collect::<Vec<_>>(),terminal.queries,terminal.log_inv_rate);
+    println!("{{\"type\":\"geometry\",\"a_rom\":{a},\"log_t\":{n},\"log_output\":{h},\"ram_packed_log\":{ramlog},\"G_vars\":{l},\"G_components\":{},\"exact_joint_codec_model\":{},\"scope\":\"current construction geometry; no prover timing or measured proof\"}}",codes.len(),codec.total);
+    for (i,code) in codes.iter().enumerate() {
+        println!("{{\"type\":\"G_component\",\"index\":{i},\"code\":{code},\"log_len\":{},\"suffix\":{},\"suffix_len\":{}}}",ml.log_len(i),ml.suffix(i),ml.suffix_len(i));
+    }
+}
+fn charge(name: &str, degree: usize, multiplicity: usize, support_delta: usize) {
+    println!("{{\"type\":\"register_nonSC\",\"name\":{name:?},\"arithmetic_field\":\"GF(2^256)\",\"degree\":{degree},\"multiplicity\":{multiplicity},\"support_delta\":{support_delta},\"scope\":\"conditional fixed-polynomial public-coin charge\"}}");
 }
 fn main() {
     let arg: Vec<_>=env::args().collect();
+    if arg.get(1).map(String::as_str)==Some("--geometry") {
+        geometry(arg[2].parse().unwrap(),arg[3].parse().unwrap(),arg[4].parse().unwrap(),arg[5].parse().unwrap());
+        return;
+    }
     let bytes=fs::read(&arg[1]).unwrap();
     let prog=mvm::elf::load(&bytes).unwrap();
     let exp=mvm::virt::expand(&prog).unwrap();
@@ -86,12 +119,21 @@ fn main() {
     let proved=twist_stage_prove(&mut tp,&w.regs,&params,&[],codes.clone());
     let mut tv=Transcript::new("ECOUT/field-ledger/v1");
     let claims=twist_stage_verify(&mut tv,&params,&codes,&proved.proof).unwrap();
-    for (i,s) in proved.proof.i2.iter().enumerate(){schedule(&format!("I2/{i}"),&s.sc);}
-    schedule("I3",&proved.proof.i3.sc);
-    for (i,s) in proved.proof.i1.iter().enumerate(){schedule(&format!("I1/{i}"),&s.sc);}
-    for (i,v) in proved.proof.onehot.iter().enumerate(){for(j,s)in v.iter().enumerate(){schedule(&format!("onehot/{i}/{j}"),&s.sc.sc);}}
-    for (i,v) in proved.proof.nonempty.iter().enumerate(){for(j,s)in v.iter().enumerate(){schedule(&format!("nonempty/{i}/{j}"),&s.sc);}}
-    for (i,s) in proved.proof.bitbind.iter().enumerate(){schedule(&format!("bitbind/{i}"),&s.sc.sc);}
+    let (a,d,nn)=(params.a,params.d,params.n);let zero=vec![K::ZERO;nn];
+    for (i,s) in proved.proof.i2.iter().enumerate(){schedule(&format!("I2/{i}"),&s.sc,&i2_inst_v(a,d,nn,&zero,K::ZERO));}
+    schedule("I3",&proved.proof.i3.sc,&i3_inst_v(a,d,nn,&zero,K::ZERO));
+    for (i,s) in proved.proof.i1.iter().enumerate(){schedule(&format!("I1/{i}"),&s.sc,&i1_inst_v(a,d,nn,&vec![K::ZERO;a],K::ZERO));}
+    for (i,v) in proved.proof.onehot.iter().enumerate(){for(j,s)in v.iter().enumerate(){schedule(&format!("onehot/{i}/{j}"),&s.sc.sc,&onehot_spec(nn,s));}}
+    for (i,v) in proved.proof.nonempty.iter().enumerate(){for(j,s)in v.iter().enumerate(){schedule(&format!("nonempty/{i}/{j}"),&s.sc,&nonempty_spec(a/d,nn));}}
+    for (i,s) in proved.proof.bitbind.iter().enumerate(){schedule(&format!("bitbind/{i}"),&s.sc.sc,&bitbind_inst_v(a,d,nn,&zero,K::ZERO));}
+    charge("prior_weights",proved.proof.q.len()+proved.proof.r_j.len(),proved.proof.prior.len(),0);
+    let oh_count=proved.proof.onehot.iter().map(Vec::len).sum();
+    let collision_address:usize=proved.proof.onehot.iter().flatten().map(|s|3*s.r.len()).sum();
+    charge("collision_address",collision_address,1,2);
+    charge("collision_cycle",nn,oh_count,0);
+    charge("nonempty_cycle",nn,proved.proof.nonempty.iter().map(Vec::len).sum(),0);
+    charge("bitbind_cycle",nn,proved.proof.bitbind.len(),0);
+    charge("bitbind_independent_gamma",1,proved.proof.bitbind.len(),0);
     assert_eq!(claims.len(),proved.claims.len());
     for (i,c) in claims.iter().enumerate() {
         assert_eq!((c.code,&c.point,c.value),(proved.claims[i].code,&proved.claims[i].point,proved.claims[i].value));
@@ -110,6 +152,14 @@ fn main() {
     let ramlog=pp.vk.log_words_ram-1;
     let terminal=mprove::pcs::total::terminal_parameters(exp.a_rom,n,&extra,romlog,ramlog).unwrap();
     let levels=mprove::pcs::total::check_query_budget(exp.a_rom,n,&extra,romlog,ramlog).unwrap();
+    let subcubes=layout.seg_subcubes();
+    for (family,base,width) in [("EC_A1",cols.a(ab::EC_A1,0),64),("Tape128",cols.tape,128)] {
+        for bit in 0..width {
+            let col=base+bit;
+            let (ci,sc)=subcubes.iter().enumerate().find(|(_,sc)|(sc.start..sc.start+(1<<sc.log_len)).contains(&(col as u64))).unwrap();
+            println!("{{\"type\":\"CPU_G_column\",\"family\":\"{family}\",\"bit\":{bit},\"column\":{col},\"component\":{ci},\"component_code\":{},\"column_offset_in_subcube\":{},\"column_vars\":{},\"local_vars\":{},\"G_vars\":{l},\"suffix\":{},\"suffix_len\":{},\"scope\":\"deterministic committed placement; no register authentication implied\"}}",sc.id.unwrap().code(),col as u64-sc.start,sc.log_len,ml.log_len(ci),ml.suffix(ci),ml.suffix_len(ci));
+        }
+    }
     for (i,c) in claims.iter().enumerate() {
         let matches:Vec<_>=gcodes.iter().enumerate().filter(|(k,code)|**code==c.code && ml.log_len(*k)==c.point.len()).collect();
         assert_eq!(matches.len(),1,"ambiguous or absent register G leaf");

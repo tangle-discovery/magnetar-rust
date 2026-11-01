@@ -1,6 +1,8 @@
 {
   "kind": "evidence",
-  "source_commit": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "source_commit": "2844c17551fffef54f71b4b1152dbf074e6df051",
+  "configured_branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-c32710018e4f",
+  "original_native_sandbox": "sandbox-6d446924fa27",
   "source_sha256": {
     "crates/marith/src/s1.rs": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
     "crates/marith/src/s2.rs": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
@@ -31,10 +33,10 @@
     "crates/mspartan/src/virtual.rs": "a40b567c137fffc9028e6e1847ef93c246ced9ca7a7e2ecd12c2a923de3b334b",
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
     "gaps.json": "d70221aee6a4112e52a865757ab04aed4b5855f0273c5bc0dc72642a38e12e66",
-    "benches/ecout-field-ledger.rs": "3d7e8f5ed61f84a3898832ac58f9df187c70f51c3948ef406631a2fc9ff05c35",
-    "benches/ecout-field-ledger.py": "38373846b3df9b567f94769452a142e8143a31fb92f88d766ea720118ab56a4f"
+    "benches/ecout-field-ledger.rs": "7dac94b5e772a3dd579862221aca053dedeb550b4bc5155defc6be88379728c9",
+    "benches/ecout-field-ledger.py": "ccdd3e4e946de96473d055699efa4e00347528e7807eb5610ebf5e795470eb90"
   },
-  "native_binary_sha256": "c1a27732299ccc830ce7730240ff3cd002052df718a9490fb462f7b03bd2d848",
+  "native_binary_sha256": "ffb0c2e6389c6d8a8b942774d6b5a5bdc8ee5a3e971fe9408b769ad263c3833f",
   "native_elf_machine": 62,
   "rlibs": {
     "marith": "1fa50b503e737772204f8771a40de8873d0ddef1da09d5be13bb69126fe70d9e",
@@ -71,17 +73,26 @@
     "matrix_rows": 4326,
     "register_leaf_occurrences": 43,
     "register_G_lifts": 43,
+    "CPU_G_columns": 192,
     "register_sumchecks": 21,
     "unsupported_p3_controls": 1,
     "semantic_host_cases": 10,
-    "evidence_degradation_controls": 5
+    "evidence_degradation_controls": 12,
+    "native_geometry_cases": 9
   },
   "evidence_controls_rejected": [
     "missing-a1-bit",
     "missing-matrix-row",
     "missing-register-leaf",
     "missing-G-lift",
-    "missing-p3-control"
+    "missing-p3-control",
+    "missing-sumcheck",
+    "missing-nonSC",
+    "missing-EC_A1-G-column",
+    "missing-Tape128-G-column",
+    "wrong-field",
+    "wrong-degree",
+    "wrong-support"
   ],
   "cryptographic_gate": "OPEN",
   "performance_measurements": null,
