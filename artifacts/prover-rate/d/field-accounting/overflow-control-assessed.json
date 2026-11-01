@@ -1,0 +1,5 @@
+{
+  "status": "COUNTER_OVERFLOW_DETECTED",
+  "overflow": true,
+  "semantics": "u64 per-thread checked accumulation remains max; complete proof count must reject overflow"
+}

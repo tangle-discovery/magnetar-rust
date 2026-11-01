@@ -1,0 +1,6 @@
+{
+  "status": "COMPLETE_COVERAGE_MATCHES_FIRST_COUNT",
+  "common_metrics": 36,
+  "marith_reference_calls": 0,
+  "interpretation": "all original36 totals identical; extra production reference multiplier instrumented and measured zero"
+}

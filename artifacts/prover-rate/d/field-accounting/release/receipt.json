@@ -1,0 +1,116 @@
+{
+  "status": "EXACT_RECEIPT_HONEST_AND_THREE_REJECTIONS_PASS",
+  "source": "e928eeb78f175168a0f96ca89fbf824ccdee9c03",
+  "mode": "release",
+  "checks": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs",
+      "log": "release/honest.log",
+      "exit_code": 0,
+      "start_unix": 1793537747.304559,
+      "end_unix": 1793537747.370286
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "changed-proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs",
+      "log": "release/changed-proof.log",
+      "exit_code": 1,
+      "start_unix": 1793537747.3709192,
+      "end_unix": 1793537747.4136446
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "changed-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs",
+      "log": "release/changed-public.log",
+      "exit_code": 1,
+      "start_unix": 1793537747.414058,
+      "end_unix": 1793537747.4368846
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "65537",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/release/verify-inputs",
+      "log": "release/changed-request.log",
+      "exit_code": 1,
+      "start_unix": 1793537747.4371023,
+      "end_unix": 1793537747.445638
+    }
+  ],
+  "proof_bytes": 957404,
+  "proof_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+  "public_sha256": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+  "vk_bytes": 155,
+  "native": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 40.31041991600068,
+    "cpu_user_s": 121.218407,
+    "cpu_system_s": 9.448174999999999,
+    "cpu_s": 130.666582,
+    "average_parallelism": 3.2415088275509047,
+    "rss_kib_lifetime_peak": 1591776,
+    "samples": 2209,
+    "sampled_peak_rss_kib": 1593180,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 40.30837357600103,
+      "cpu_s": 130.65,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 2,
+      "state": "Z"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.016581999999999653,
+    "minor_faults": 2511732,
+    "major_faults": 0,
+    "voluntary_switches": 23091,
+    "involuntary_switches": 93240,
+    "sampler_cpu_s": 1.109191945,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 1307843974\nuser_usec 1155500043\nsystem_usec 152343931\ncore_sched.force_idle_usec 0\nnr_periods 8794\nnr_throttled 423\nthrottled_usec 5672696\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "timing_scope": "clean release diagnostic",
+  "verifier_scope": "working directory without program; not an OS denial jail"
+}

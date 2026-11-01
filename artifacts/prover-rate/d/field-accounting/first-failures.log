@@ -1,0 +1,14 @@
+2026-11-01 initial build: env -u RUSTC_WRAPPER CARGO_TARGET_DIR=/home/agent/workspace/rate-release-target cargo build --release --offline --locked
+exit127; env: ‘cargo’: No such file or directory
+Initial commit: git -C repo commit -m 'Register separate current-source field accounting and e16 release profile'
+exit128; Author identity unknown; fatal: unable to auto-detect email address (got agent@49dfdd150094.(none))
+Repaired local git identity to Codex/codex@openai.com, and pushed registration6fc6adb1 under configured d-run ref.
+Exploratory skill/cache listing: ls -la /home/agent/.sidecar
+exit2; Permission denied. No escalation attempted.
+Exploratory source lookup: git -C repo show -s --format=fuller 45ba178
+exit128; unknown revision. Root profile45ba178 receipt not present as Git commit; inherited exact receipt reused with its own identity.
+Initial assumed rustup home probe: ls -la /home/agent/.cargo/bin
+exit2; path absent. Installer used environment-provided CARGO_HOME=/opt/cache/cargo. Explicit /opt/cache/cargo/bin used for all following commands.
+Native collector first command was run from workspace instead of repo; exit1, Git128 not a repository. Output preserved in native-collector-controls.log. Next attempt reused its already-created output directory; exit1 FileExistsError. Output preserved in native-collector-controls-retry.log. Eligible path native-collector-controls-eligible succeeded.
+Exploratory VS file glob targeted vs.rs and outer*.rs before source file discovery: rg missing paths; actual files are virtual.rs, sparse_outer.rs and simd.rs. No source change.
+A short exploratory Python receipt probe had an unmatched closing parenthesis and exited1 SyntaxError. It was corrected immediately; no file changed.

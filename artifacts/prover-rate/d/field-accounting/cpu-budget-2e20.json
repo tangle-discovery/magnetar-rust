@@ -1,0 +1,119 @@
+{
+  "status": "INHERITED_E20_CPU_UNITS_CONSERVED",
+  "source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "rows": 1048576,
+  "paper_WHOLEcycle_core_us_budget": 1.5915119363395225,
+  "formula": "CPU_s*1e6/1048576; ratio divides by 12/7.54=1.5915119363395225 core_us",
+  "whole_CPU_us_per_tracecycle": 1978.2653074264526,
+  "stages": [
+    {
+      "stage": "guest_exec",
+      "CPU_s": 0.11,
+      "CPU_us_per_tracecycle": 0.1049041748046875,
+      "ratio_to_paper_WHOLEcycle_budget": 0.06591478983561198
+    },
+    {
+      "stage": "build_vs",
+      "CPU_s": 10.59,
+      "CPU_us_per_tracecycle": 10.099411010742188,
+      "ratio_to_paper_WHOLEcycle_budget": 6.345796585083008
+    },
+    {
+      "stage": "prepare_pcs",
+      "CPU_s": 69.38,
+      "CPU_us_per_tracecycle": 66.16592407226562,
+      "ratio_to_paper_WHOLEcycle_budget": 41.574255625406906
+    },
+    {
+      "stage": "prove_vs",
+      "CPU_s": 654.62,
+      "CPU_us_per_tracecycle": 624.2942810058594,
+      "ratio_to_paper_WHOLEcycle_budget": 392.2649065653483
+    },
+    {
+      "stage": "twist_regs",
+      "CPU_s": 97.2299999999999,
+      "CPU_us_per_tracecycle": 92.7257537841796,
+      "ratio_to_paper_WHOLEcycle_budget": 58.26268196105952
+    },
+    {
+      "stage": "twist_ram",
+      "CPU_s": 217.98000000000013,
+      "CPU_us_per_tracecycle": 207.8819274902345,
+      "ratio_to_paper_WHOLEcycle_budget": 130.61914443969735
+    },
+    {
+      "stage": "tape",
+      "CPU_s": 416.3499999999999,
+      "CPU_us_per_tracecycle": 397.0623016357421,
+      "ratio_to_paper_WHOLEcycle_budget": 249.4874795277913
+    },
+    {
+      "stage": "scan",
+      "CPU_s": 39.40000000000009,
+      "CPU_us_per_tracecycle": 37.574768066406335,
+      "ratio_to_paper_WHOLEcycle_budget": 23.609479268391983
+    },
+    {
+      "stage": "state",
+      "CPU_s": 3.8799999999998818,
+      "CPU_us_per_tracecycle": 3.700256347656137,
+      "ratio_to_paper_WHOLEcycle_budget": 2.324994405110606
+    },
+    {
+      "stage": "shift",
+      "CPU_s": 72.76999999999998,
+      "CPU_us_per_tracecycle": 69.3988800048828,
+      "ratio_to_paper_WHOLEcycle_budget": 43.605629603068024
+    },
+    {
+      "stage": "store",
+      "CPU_s": 43.01999999999998,
+      "CPU_us_per_tracecycle": 41.02706909179686,
+      "ratio_to_paper_WHOLEcycle_budget": 25.778675079345696
+    },
+    {
+      "stage": "shout",
+      "CPU_s": 315.03999999999996,
+      "CPU_us_per_tracecycle": 300.44555664062494,
+      "ratio_to_paper_WHOLEcycle_budget": 188.7799580891927
+    },
+    {
+      "stage": "assemble",
+      "CPU_s": 0.08000000000015461,
+      "CPU_us_per_tracecycle": 0.07629394531264745,
+      "ratio_to_paper_WHOLEcycle_budget": 0.04793802897144682
+    },
+    {
+      "stage": "pcs",
+      "CPU_s": 133.7299999999998,
+      "CPU_us_per_tracecycle": 127.53486633300761,
+      "ratio_to_paper_WHOLEcycle_budget": 80.13440767923979
+    },
+    {
+      "stage": "rom_open",
+      "CPU_s": 0.03999999999996362,
+      "CPU_us_per_tracecycle": 0.038146972656215306,
+      "ratio_to_paper_WHOLEcycle_budget": 0.023969014485655284
+    },
+    {
+      "stage": "ram0_open",
+      "CPU_s": 0.01999999999998181,
+      "CPU_us_per_tracecycle": 0.019073486328107653,
+      "ratio_to_paper_WHOLEcycle_budget": 0.011984507242827642
+    },
+    {
+      "stage": "serialize",
+      "CPU_s": 0.0,
+      "CPU_us_per_tracecycle": 0.0,
+      "ratio_to_paper_WHOLEcycle_budget": 0.0
+    },
+    {
+      "stage": "cli_tail_selfverify_io",
+      "CPU_s": 0.12152300000025207,
+      "CPU_us_per_tracecycle": 0.11589336395287711,
+      "ratio_to_paper_WHOLEcycle_budget": 0.07281966368372446
+    }
+  ],
+  "comparison": "conditional capacity budget; paper actual CPU and per-stage budgets UNKNOWN; not measured hardware normalization/speedup"
+}

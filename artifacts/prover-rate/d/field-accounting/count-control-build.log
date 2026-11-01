@@ -1,0 +1,48 @@
+warning: unreachable statement
+   --> crates/mfield/src/intrinsics.rs:273:5
+    |
+267 |         panic!("field-accounting does not cover VPCL pair backend");
+    |         ----------------------------------------------------------- any code following this expression is unreachable
+...
+273 |     let n = src.len();
+    |     ^^^^^^^^^^^^^^^^^^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` on by default
+
+warning: unused variable: `s`
+   --> crates/mfield/src/intrinsics.rs:265:40
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                        ^ help: if this is intentional, prefix it with an underscore: `_s`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `src`
+   --> crates/mfield/src/intrinsics.rs:265:49
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                                 ^^^ help: if this is intentional, prefix it with an underscore: `_src`
+
+warning: unused variable: `dst`
+   --> crates/mfield/src/intrinsics.rs:265:67
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                                                                   ^^^ help: if this is intentional, prefix it with an underscore: `_dst`
+
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:265:22
+    |
+265 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 6 warnings
+   Compiling mfield v0.1.0 (/home/agent/workspace/rate-count/crates/mfield)
+    Finished `release` profile [optimized] target(s) in 2.67s

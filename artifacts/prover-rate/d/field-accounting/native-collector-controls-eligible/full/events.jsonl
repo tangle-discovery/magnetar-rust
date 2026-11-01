@@ -1,0 +1,17 @@
+{"wall_s": 0.14527130299757118, "line": "[c3-timing] guest_exec 99999 s", "snapshot": {"wall_s": 0.14547849599694018, "cpu_s": 0.03, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.1848922009994567, "line": "[c3-timing] build_vs 99999 s", "snapshot": {"wall_s": 0.18514180700003635, "cpu_s": 0.03, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.21050090399876353, "line": "[c3-timing] prepare_pcs 99999 s", "snapshot": {"wall_s": 0.21092249999855994, "cpu_s": 0.03, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.24499336799999583, "line": "[c3-timing] prove_vs 99999 s", "snapshot": {"wall_s": 0.24523904899979243, "cpu_s": 0.04, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.27571280699703493, "line": "[c3-timing] twist_regs 99999 s", "snapshot": {"wall_s": 0.2759022529971844, "cpu_s": 0.04, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.3035257769988675, "line": "[c3-timing] twist_ram 99999 s", "snapshot": {"wall_s": 0.30368276399894967, "cpu_s": 0.04, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.33298564399956376, "line": "[c3-timing] tape 99999 s", "snapshot": {"wall_s": 0.3332078389976232, "cpu_s": 0.05, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.36059801199735375, "line": "[c3-timing] scan 99999 s", "snapshot": {"wall_s": 0.36082179000004544, "cpu_s": 0.05, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.38807460499810986, "line": "[c3-timing] state 99999 s", "snapshot": {"wall_s": 0.3882072749984218, "cpu_s": 0.05, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.41346920399882947, "line": "[c3-timing] shift 99999 s", "snapshot": {"wall_s": 0.4136203219968593, "cpu_s": 0.05, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.4407873269992706, "line": "[c3-timing] store 99999 s", "snapshot": {"wall_s": 0.44102738899891847, "cpu_s": 0.05, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.46897372099920176, "line": "[c3-timing] shout 99999 s", "snapshot": {"wall_s": 0.4691532119977637, "cpu_s": 0.06, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.509480385997449, "line": "[c3-timing] assemble 99999 s", "snapshot": {"wall_s": 0.5097311249992345, "cpu_s": 0.06, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.545494627996959, "line": "[c3-timing] pcs 99999 s", "snapshot": {"wall_s": 0.545749351997074, "cpu_s": 0.07, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.5696057899986045, "line": "[c3-timing] rom_open 99999 s", "snapshot": {"wall_s": 0.5697915299970191, "cpu_s": 0.07, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "S"}}
+{"wall_s": 0.6054935309985012, "line": "[c3-timing] ram0_open 99999 s", "snapshot": {"wall_s": 0.6057236889973865, "cpu_s": 0.07, "rss_kib": 16960, "hwm_kib": 16960, "threads": 1, "state": "R"}}
+{"wall_s": 0.6395394619976287, "line": "[c3-timing] serialize 99999 s", "snapshot": {"wall_s": 0.6397863349993713, "cpu_s": 0.07, "rss_kib": 12860, "hwm_kib": 16896, "threads": 1, "state": "R"}}

@@ -1,0 +1,7 @@
+{
+  "status": "UNCONFIRMED_PENDING_KNOWLEDGE_DELIVERY",
+  "knowledge_read": {"receipt": "knowledge_read#1", "running": true, "pageId": "magnetar-rust-sandbox-work-prover-rate-d-stage-profile", "duplicate_requests": 0},
+  "knowledge_record": {"receipt": "knowledge_record#2", "running": true, "proposal": "knowledge-proposal-001.txt", "expected_new_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md", "duplicate_requests": 0},
+  "retry_rule": "consume the original receipt; do not repeat a pending mutation; new artifact batches have distinct page paths",
+  "durability": "exact proposal and raw receipts in the restricted d-run Git branch; Knowledge delivery is not yet confirmed"
+}

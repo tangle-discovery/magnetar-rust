@@ -1,0 +1,153 @@
+{
+  "status": "DERIVED_SOURCE_BOUND_CPU_BUDGET_DIAGNOSTIC",
+  "profile_worker_commit": "7094e71f553194754c1783adeaabaefa8466b56a",
+  "profile_source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "root_reference": "root reports current profile45ba178 for same521.621352779s/2074.361523CPU receipt",
+  "trace_rows": 1048576,
+  "retired": 732652,
+  "paper_whole_cycle_core_us": 1.5915119363395225,
+  "paper_budget_derivation": "12performance cores /7.54M tracecycles per second *1e6 us/s; whole-prove total budget, not a per-stage paper measurement",
+  "whole_process_cpu_s": 2074.361523,
+  "whole_process_cpu_us_per_tracecycle": 1978.2653074264526,
+  "whole_process_ratio_to_paper_budget": 1243.0100348329545,
+  "rows": [
+    {
+      "stage": "guest_exec",
+      "cpu_s": 0.11,
+      "cpu_us_per_tracecycle": 0.1049041748046875,
+      "ratio_to_paper_whole_cycle_core_us": 0.06591478983561198,
+      "stage_wall_s_arrival": 0.1692501950019505
+    },
+    {
+      "stage": "build_vs",
+      "cpu_s": 10.59,
+      "cpu_us_per_tracecycle": 10.099411010742188,
+      "ratio_to_paper_whole_cycle_core_us": 6.345796585083008,
+      "stage_wall_s_arrival": 10.820711501000915
+    },
+    {
+      "stage": "prepare_pcs",
+      "cpu_s": 69.38,
+      "cpu_us_per_tracecycle": 66.16592407226562,
+      "ratio_to_paper_whole_cycle_core_us": 41.574255625406906,
+      "stage_wall_s_arrival": 28.06676988199979
+    },
+    {
+      "stage": "prove_vs",
+      "cpu_s": 654.62,
+      "cpu_us_per_tracecycle": 624.2942810058594,
+      "ratio_to_paper_whole_cycle_core_us": 392.2649065653483,
+      "stage_wall_s_arrival": 98.24675671699879
+    },
+    {
+      "stage": "twist_regs",
+      "cpu_s": 97.2299999999999,
+      "cpu_us_per_tracecycle": 92.7257537841796,
+      "ratio_to_paper_whole_cycle_core_us": 58.26268196105952,
+      "stage_wall_s_arrival": 43.24533692100158
+    },
+    {
+      "stage": "twist_ram",
+      "cpu_s": 217.98000000000013,
+      "cpu_us_per_tracecycle": 207.8819274902345,
+      "ratio_to_paper_whole_cycle_core_us": 130.61914443969735,
+      "stage_wall_s_arrival": 67.60074071700001
+    },
+    {
+      "stage": "tape",
+      "cpu_s": 416.3499999999999,
+      "cpu_us_per_tracecycle": 397.0623016357421,
+      "ratio_to_paper_whole_cycle_core_us": 249.4874795277913,
+      "stage_wall_s_arrival": 85.47757042000012
+    },
+    {
+      "stage": "scan",
+      "cpu_s": 39.40000000000009,
+      "cpu_us_per_tracecycle": 37.574768066406335,
+      "ratio_to_paper_whole_cycle_core_us": 23.609479268391983,
+      "stage_wall_s_arrival": 19.91077520899853
+    },
+    {
+      "stage": "state",
+      "cpu_s": 3.8799999999998818,
+      "cpu_us_per_tracecycle": 3.700256347656137,
+      "ratio_to_paper_whole_cycle_core_us": 2.324994405110606,
+      "stage_wall_s_arrival": 3.921954975998233
+    },
+    {
+      "stage": "shift",
+      "cpu_s": 72.76999999999998,
+      "cpu_us_per_tracecycle": 69.3988800048828,
+      "ratio_to_paper_whole_cycle_core_us": 43.605629603068024,
+      "stage_wall_s_arrival": 23.81107820000034
+    },
+    {
+      "stage": "store",
+      "cpu_s": 43.01999999999998,
+      "cpu_us_per_tracecycle": 41.02706909179686,
+      "ratio_to_paper_whole_cycle_core_us": 25.778675079345696,
+      "stage_wall_s_arrival": 43.105259623000165
+    },
+    {
+      "stage": "shout",
+      "cpu_s": 315.03999999999996,
+      "cpu_us_per_tracecycle": 300.44555664062494,
+      "ratio_to_paper_whole_cycle_core_us": 188.7799580891927,
+      "stage_wall_s_arrival": 56.896422355999675
+    },
+    {
+      "stage": "assemble",
+      "cpu_s": 0.08000000000015461,
+      "cpu_us_per_tracecycle": 0.07629394531264745,
+      "ratio_to_paper_whole_cycle_core_us": 0.04793802897144682,
+      "stage_wall_s_arrival": 0.07633559399982914
+    },
+    {
+      "stage": "pcs",
+      "cpu_s": 133.7299999999998,
+      "cpu_us_per_tracecycle": 127.53486633300761,
+      "ratio_to_paper_whole_cycle_core_us": 80.13440767923979,
+      "stage_wall_s_arrival": 40.09494168200035
+    },
+    {
+      "stage": "rom_open",
+      "cpu_s": 0.03999999999996362,
+      "cpu_us_per_tracecycle": 0.038146972656215306,
+      "ratio_to_paper_whole_cycle_core_us": 0.023969014485655284,
+      "stage_wall_s_arrival": 0.04467770500195911
+    },
+    {
+      "stage": "ram0_open",
+      "cpu_s": 0.01999999999998181,
+      "cpu_us_per_tracecycle": 0.019073486328107653,
+      "ratio_to_paper_whole_cycle_core_us": 0.011984507242827642,
+      "stage_wall_s_arrival": 0.012730972001008922
+    },
+    {
+      "stage": "serialize",
+      "cpu_s": 0.0,
+      "cpu_us_per_tracecycle": 0.0,
+      "ratio_to_paper_whole_cycle_core_us": 0.0,
+      "stage_wall_s_arrival": 0.0009527080001134891
+    },
+    {
+      "stage": "cli_tail_selfverify_io",
+      "cpu_s": 0.12152300000025207,
+      "cpu_us_per_tracecycle": 0.11589336395287711,
+      "ratio_to_paper_whole_cycle_core_us": 0.07281966368372446,
+      "stage_wall_s_arrival": 0.11908740099897841
+    }
+  ],
+  "units_scope": "Stage CPU sampled process-counter attribution; top-level marker-arrival windows reconcile with kernel lifetime. Stage wall/nested clocks are separate. Same lifetime and sampling caveats as original diagnostic.",
+  "operation_counts": {
+    "dynamic_full_f256": "UNKNOWN pending separately instrumented retained-author count run",
+    "dynamic_base_f128_inclusive": "UNKNOWN pending separately instrumented count run; do not infer fixed lowering multiplier",
+    "zero_one_fastpaths": "UNKNOWN pending instrumentation",
+    "exact_source_model_counts": "UNKNOWN pending exact loops/algebra audit",
+    "corresponding_paper_counts": "UNKNOWN where paper supplies no count; no fabricated mapping"
+  },
+  "hardware_caveat": "Paper12M4Max performance cores and128GiB versus x86_64EPYC-Genoa8CPU quota/16GiB. Workload, execution density and security premises differ. This ratio compares counted CPU work with a paper-derived budget; it does not normalize hardware or establish speedup.",
+  "repair_authorization": "Operator146/root event88: stage architecture and macro construction repairs proceed now alongsideKeccak; kernel tuning waits. Exact residual authentication remains required.",
+  "source_semantics_caveat": "Root RAM engineer addressesABI32/proof30; no full-address-semantics assumption.",
+  "full_established_security_bits": 0
+}

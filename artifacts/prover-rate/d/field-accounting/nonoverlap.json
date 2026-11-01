@@ -1,0 +1,122 @@
+{
+  "status": "NO_BUILD_SELFCHECK_COUNT_OVERLAP",
+  "release_start_unix": 1793537706.926256,
+  "release_end_unix": 1793537747.3023682,
+  "count_commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count/native",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/program.elf",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/seed.bin",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/freeze.json",
+        "--",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/program.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/seed.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count/public.json"
+      ],
+      "cwd": "/home/agent/workspace/rate-release",
+      "log": "count/collector.log",
+      "exit_code": 0,
+      "start_unix": 1793537396.823681,
+      "end_unix": 1793537472.8190594
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count-complete/native",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/program.elf",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/seed.bin",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/freeze.json",
+        "--",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count-complete-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/program.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/seed.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count-complete/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/count-complete/public.json"
+      ],
+      "cwd": "/home/agent/workspace/rate-release",
+      "log": "count-complete/collector.log",
+      "exit_code": 0,
+      "start_unix": 1793537587.5468497,
+      "end_unix": 1793537665.2114673
+    }
+  ],
+  "other_completed_logs": [
+    {
+      "log": "release-build-retry.log",
+      "mtime_unix": 1793537203.4989278,
+      "before_release": true
+    },
+    {
+      "log": "count-build.log",
+      "mtime_unix": 1793537225.2421408,
+      "before_release": true
+    },
+    {
+      "log": "count-complete-build.log",
+      "mtime_unix": 1793537551.2403233,
+      "before_release": true
+    },
+    {
+      "log": "count-control-build.log",
+      "mtime_unix": 1793537320.8520756,
+      "before_release": true
+    },
+    {
+      "log": "count-controls-complete-build.log",
+      "mtime_unix": 1793537588.6236875,
+      "before_release": true
+    },
+    {
+      "log": "arith-control-build.log",
+      "mtime_unix": 1793537615.2939472,
+      "before_release": true
+    },
+    {
+      "log": "selfcheck.log",
+      "mtime_unix": 1793537367.970536,
+      "before_release": true
+    },
+    {
+      "log": "selfcheck-build.log",
+      "mtime_unix": 1793537396.580815,
+      "before_release": true
+    },
+    {
+      "log": "current-binding.log",
+      "mtime_unix": 1793537322.9600964,
+      "before_release": true
+    },
+    {
+      "log": "native-collector-controls-eligible.log",
+      "mtime_unix": 1793537405.6269035,
+      "before_release": true
+    }
+  ],
+  "scope": "Sandbox-owned native jobs; no claim of host-wide CPU isolation"
+}

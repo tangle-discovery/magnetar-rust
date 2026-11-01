@@ -1,0 +1,162 @@
+{
+  "status": "NATIVE_COLLECTOR_CALIBRATION_PASS",
+  "scope": "synthetic measurement controls only; no RV64I/protocol claim",
+  "controls": [
+    {
+      "mode": "full",
+      "collector_exit": 0,
+      "rejected_by_accounting": false,
+      "reason": null,
+      "native_wait4": {
+        "complete": true,
+        "exit_code": 0,
+        "elapsed_s": 0.6445849789997737,
+        "cpu_user_s": 0.071077,
+        "cpu_system_s": 0.011845999999999999,
+        "cpu_s": 0.082923,
+        "average_parallelism": 0.12864556684003817,
+        "rss_kib_lifetime_peak": 24320,
+        "samples": 35,
+        "sampled_peak_rss_kib": 16960,
+        "max_threads": 1,
+        "last_proc": {
+          "wall_s": 0.6399201559979701,
+          "cpu_s": 0.07,
+          "rss_kib": 12860,
+          "hwm_kib": 16896,
+          "threads": 1,
+          "state": "R"
+        },
+        "wait4_minus_last_proc_cpu_s": 0.01292299999999999,
+        "minor_faults": 2719,
+        "major_faults": 0,
+        "voluntary_switches": 18,
+        "involuntary_switches": 34,
+        "sampler_cpu_s": 0.057364533,
+        "cgroup_final": {
+          "cpu.stat": "usage_usec 506837680\nuser_usec 434076024\nsystem_usec 72761656\ncore_sched.force_idle_usec 0\nnr_periods 5689\nnr_throttled 162\nthrottled_usec 2477892\nnr_bursts 0\nburst_usec 0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/full",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/reconcile_j.py",
+        "--",
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--child",
+        "full"
+      ]
+    },
+    {
+      "mode": "nonzero",
+      "collector_exit": 1,
+      "rejected_by_accounting": true,
+      "reason": "native child did not complete successfully",
+      "native_wait4": {
+        "complete": true,
+        "exit_code": 7,
+        "elapsed_s": 0.5865307599997323,
+        "cpu_user_s": 0.074257,
+        "cpu_system_s": 0.011724,
+        "cpu_s": 0.085981,
+        "average_parallelism": 0.14659248220850216,
+        "rss_kib_lifetime_peak": 24576,
+        "samples": 37,
+        "sampled_peak_rss_kib": 16812,
+        "max_threads": 1,
+        "last_proc": {
+          "wall_s": 0.5815579629997956,
+          "cpu_s": 0.08,
+          "rss_kib": 12712,
+          "hwm_kib": 16512,
+          "threads": 1,
+          "state": "R"
+        },
+        "wait4_minus_last_proc_cpu_s": 0.005981,
+        "minor_faults": 2714,
+        "major_faults": 0,
+        "voluntary_switches": 18,
+        "involuntary_switches": 33,
+        "sampler_cpu_s": 0.055337953,
+        "cgroup_final": {
+          "cpu.stat": "usage_usec 511839099\nuser_usec 438971735\nsystem_usec 72867364\ncore_sched.force_idle_usec 0\nnr_periods 5696\nnr_throttled 169\nthrottled_usec 2646662\nnr_bursts 0\nburst_usec 0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/nonzero",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/reconcile_j.py",
+        "--",
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--child",
+        "nonzero"
+      ]
+    },
+    {
+      "mode": "verdict",
+      "collector_exit": 0,
+      "rejected_by_accounting": true,
+      "reason": "missing, repeated, or out-of-order top-level stage",
+      "native_wait4": {
+        "complete": true,
+        "exit_code": 0,
+        "elapsed_s": 0.09501461800027755,
+        "cpu_user_s": 0.024121999999999998,
+        "cpu_system_s": 0.00603,
+        "cpu_s": 0.030151999999999998,
+        "average_parallelism": 0.31734064330934764,
+        "rss_kib_lifetime_peak": 24320,
+        "samples": 3,
+        "sampled_peak_rss_kib": 12748,
+        "max_threads": 1,
+        "last_proc": {
+          "wall_s": 0.09108652600116329,
+          "cpu_s": 0.02,
+          "rss_kib": 12748,
+          "hwm_kib": 12748,
+          "threads": 1,
+          "state": "R"
+        },
+        "wait4_minus_last_proc_cpu_s": 0.010151999999999998,
+        "minor_faults": 1690,
+        "major_faults": 0,
+        "voluntary_switches": 1,
+        "involuntary_switches": 2,
+        "sampler_cpu_s": 0.043204194,
+        "cgroup_final": {
+          "cpu.stat": "usage_usec 512445197\nuser_usec 439466066\nsystem_usec 72979131\ncore_sched.force_idle_usec 0\nnr_periods 5697\nnr_throttled 169\nthrottled_usec 2646662\nnr_bursts 0\nburst_usec 0",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/field-accounting/native-collector-controls-eligible/verdict",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--identity",
+        "/home/agent/workspace/repo/benches/prover-profile/reconcile_j.py",
+        "--",
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/collector_controls_d.py",
+        "--child",
+        "verdict"
+      ]
+    }
+  ]
+}
