@@ -14,7 +14,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "benches/proof-size-e-static/e16"
-ENV = dict(os.environ, RUSTC_WRAPPER="", MAGNETAR_THREADS="8")
+ENV = dict(os.environ, RUSTC_WRAPPER="", MAGNETAR_THREADS="8",
+           GUEST_ELF=str(ROOT / "guests/fibonacci.elf"),
+           GUEST_ELF2=str(ROOT / "guests/stream-copy.elf"))
 
 
 def run(argv, log):
@@ -41,6 +43,30 @@ def main():
     run(["target/release/magnetar-prove", "--program", str(elf), "--input", str(OUT / "input.bin"), "--cycles", "65536", "--proof", str(OUT / "proof.bin"), "--public", str(OUT / "public.json")], "prove.log")
     run(["target/release/examples/canonical_merkle", str(OUT)], "native-controls.log")
     run([sys.executable, "benches/proof-size-e-static/check.py", str(OUT)], "byte-conservation.log")
+    # The standalone native CLI sees only key/proof/public files in this cwd.
+    bad = bytearray((OUT / "proof.bin").read_bytes()); bad[len(bad)//2] ^= 1
+    (OUT / "modified-proof.bin").write_bytes(bad)
+    bad = bytearray((OUT / "vk.bin").read_bytes()); bad[43] ^= 1
+    (OUT / "modified-key.bin").write_bytes(bad)
+    public = json.loads((OUT / "public.json").read_text())
+    raw_output = bytearray.fromhex(public["output"]); raw_output[0] ^= 1
+    public["output"] = raw_output.hex()
+    (OUT / "modified-public.json").write_text(json.dumps(public) + "\n")
+    controls = []
+    for name, key, proof, public_file, cycles, expected in [
+        ("honest", "vk.bin", "proof.bin", "public.json", 65536, 0),
+        ("modified-proof", "vk.bin", "modified-proof.bin", "public.json", 65536, 1),
+        ("modified-output", "vk.bin", "proof.bin", "modified-public.json", 65536, 1),
+        ("modified-key", "modified-key.bin", "proof.bin", "public.json", 65536, 1),
+        ("modified-request", "vk.bin", "proof.bin", "public.json", 65537, 1)]:
+        argv = [str(ROOT / "target/release/magnetar-verify"), "--vk", key, "--proof", proof, "--public", public_file, "--cycles", str(cycles)]
+        p = subprocess.run(argv, cwd=OUT, env=ENV, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        (OUT / (name + ".log")).write_text(p.stdout)
+        controls.append(dict(name=name, argv=argv, exit_code=p.returncode))
+        if p.returncode != expected:
+            raise AssertionError(f"native {name}: exit{p.returncode}, expected{expected}")
+    (OUT / "cli-controls.json").write_text(json.dumps(controls, indent=2) + "\n")
+    run(["bash", "scripts/selfcheck.sh"], "selfcheck.log")
     report = json.loads((OUT / "codec-accounting.json").read_text())
     assert report["before_bytes"] == (OUT / "proof.bin").stat().st_size
     assert report["after_bytes"] == (OUT / "proof.dictionary.bin").stat().st_size
