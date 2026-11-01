@@ -1,0 +1,24 @@
+{
+  "rustup_installer_sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+  "rust_toolchain": "1.90.0-x86_64-unknown-linux-gnu",
+  "repair": "Local toolchain install; prepend /opt/cache/cargo/bin; unset nonexistent RUSTC_WRAPPER=sccache",
+  "build_argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "build_exit": 0,
+  "compile_profile": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 4,
+    "panic": "abort"
+  },
+  "report_blocked_receipt": {
+    "tool": "exec_command",
+    "error": "unknown-tool; no tool named exec_command served to Runtime; native exec_command exists in harness but cannot be reprobed by coordinator"
+  },
+  "toolchain_install_log": "toolchain-install.log"
+}
