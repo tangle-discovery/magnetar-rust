@@ -61,6 +61,7 @@ fn sparse_stage_claims_match_verifier() {
         n,
         p,
         log_words: 0,
+        sparse_initial: false,
         regs: true,
         inc_code: AUX_INC_REGS,
         prior_row_low: false,
@@ -97,6 +98,7 @@ fn regs_roundtrip_and_full_tamper() {
         n,
         p,
         log_words: 0,
+        sparse_initial: false,
         regs: true,
         inc_code: AUX_INC_REGS,
         prior_row_low: false,
@@ -121,7 +123,7 @@ fn regs_roundtrip_and_full_tamper() {
 
 #[test]
 fn ram_roundtrip_and_full_tamper() {
-    // a = 27: the wired RAM width — only the sparse driver can run here.
+    // Historical27-bit geometry: retain sparse-driver/codec coverage.
     let (a, d, n, p) = (27usize, 3usize, 3usize, 1usize);
     let log_words = 6usize;
     let words = synth_ram_words(log_words, 777);
@@ -134,6 +136,7 @@ fn ram_roundtrip_and_full_tamper() {
         n,
         p,
         log_words,
+        sparse_initial: false,
         regs: false,
         inc_code: AUX_INC_RAM,
         prior_row_low: false,
@@ -178,6 +181,7 @@ fn all_twist_geometries_use_high_limbs_and_bind_auxiliary_claims() {
             n,
             p,
             log_words: 1,
+            sparse_initial: false,
             regs,
             inc_code,
             prior_row_low: row_low,

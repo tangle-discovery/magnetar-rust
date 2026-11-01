@@ -655,6 +655,7 @@ pub fn prove_c3_with_records(
         n: log_t,
         p: 2,
         log_words: 0,
+        sparse_initial: false,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
         prior_row_low: false,
@@ -670,7 +671,8 @@ pub fn prove_c3_with_records(
         d: memwire::RAM_D,
         n: log_t,
         p: 1,
-        log_words: 0, // sparse real-address initial image
+        log_words: 0,
+        sparse_initial: true, // sparse real-address initial image
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
         prior_row_low: false,
@@ -720,6 +722,7 @@ pub fn prove_c3_with_records(
         n: sys.log_t as usize,
         p: 1,
         log_words: 0,
+        sparse_initial: false,
         regs: false,
         inc_code: memwire::AUX_INC_SCAN,
         // the wrappers are (u low n, i high 6) — the prior claim cites
@@ -1277,6 +1280,7 @@ fn verify_c3_inner(
         n: lt,
         p: 2,
         log_words: 0,
+        sparse_initial: false,
         regs: true,
         inc_code: memwire::AUX_INC_REGS,
         prior_row_low: false,
@@ -1296,7 +1300,8 @@ fn verify_c3_inner(
         d: memwire::RAM_D,
         n: lt,
         p: 1,
-        log_words: 0, // sparse real-address initial image
+        log_words: 0,
+        sparse_initial: true, // sparse real-address initial image
         regs: false,
         inc_code: memwire::AUX_INC_RAM,
         prior_row_low: false,
@@ -1333,12 +1338,18 @@ fn verify_c3_inner(
     tmark("v_tape");
     // ---- tape-scan (STAGE 4b) ----
     let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;
+    // The scan has a public zero initial state, not a RAM0 commitment.
+    // Every initial scalar must equal that verifier-owned constant.
+    if scan_proof.ram0_iota.iter().any(|v| *v != MEM_ZERO) {
+        return Err("tape-scan initial image must be zero".into());
+    }
     let scan_params = memwire::TwistStageParams {
         a: 1,
         d: 1,
         n: log_t as usize,
         p: 1,
         log_words: 0,
+        sparse_initial: false,
         regs: false,
         inc_code: memwire::AUX_INC_SCAN,
         // the wrappers are (u low n, i high 6) — the prior claim cites
@@ -1855,6 +1866,7 @@ mod tests {
                 n,
                 p,
                 log_words: 0,
+                sparse_initial: false,
                 regs,
                 inc_code,
                 prior_row_low: inc_code == memwire::AUX_INC_SCAN,

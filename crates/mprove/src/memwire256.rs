@@ -1376,6 +1376,9 @@ pub struct TwistStageParams {
     pub n: usize,
     pub p: usize,
     pub log_words: usize,
+    /// Explicit initializer geometry. Dense/zero instances retain their
+    /// original zero-tail rule; real-address RAM uses the full padded cube.
+    pub sparse_initial: bool,
     pub regs: bool,
     /// Increment-word aux component code. The increment tables of two
     /// twist-stage instances share the (6+n) geometry, so a THIRD instance
@@ -1482,7 +1485,7 @@ pub fn twist_stage_prove(
 }
 
 /// RAM driver for explicit initial word addresses. Production RAM passes
-/// log_words=0 to use the entire padded domain, with no dense zero tail.
+/// sparse_initial=true to use the entire padded domain, without a dense tail.
 /// The caller must authenticate the returned initial-image evaluations.
 pub fn twist_stage_prove_initial(
     tr: &mut Transcript,
@@ -1610,7 +1613,11 @@ pub fn twist_stage_prove_initial(
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
         } else {
-            let lw = if params.log_words == 0 { a } else { params.log_words.min(a) };
+            let lw = if params.sparse_initial {
+                a
+            } else {
+                params.log_words.min(a)
+            };
             let pt = r_k[..lw].to_vec();
             let mut iota: K = K::ZERO;
             for &(kw, word) in ram_words {
@@ -1940,6 +1947,11 @@ pub fn twist_stage_verify_with_ports(
     if d == 0 || a == 0 || a % d != 0 || a > 32 || n > 24 || p > 2 {
         return Err("unsupported Twist geometry".into());
     }
+    if params.sparse_initial
+        && (params.regs || a != RAM_A || d != RAM_D || p != 1 || params.log_words != 0)
+    {
+        return Err("unsupported sparse initial geometry".into());
+    }
     validate_shape(proof, a, d, n, p)?;
     let w = a / d;
     if proof.prior.len() != p + 1 || proof.i2.len() != p || proof.i1.len() != p + 1 {
@@ -2015,7 +2027,11 @@ pub fn twist_stage_verify_with_ports(
             let iota = proof.ram0_iota[iota_seen];
             iota_seen += 1;
             absorb_fld(tr, dom::TWIST, iota);
-            let lw = if params.log_words == 0 { a } else { params.log_words.min(a) };
+            let lw = if params.sparse_initial {
+                a
+            } else {
+                params.log_words.min(a)
+            };
             let mut tail: K = K::ONE;
             for i in lw..a {
                 tail = mul(tail, add(1, r_k[i]));

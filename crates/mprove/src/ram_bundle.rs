@@ -22,6 +22,7 @@ fn shape(params: &mw::TwistStageParams, layout: &Layout) -> Result<(), String> {
         || params.d != 4
         || params.p != 1
         || params.regs
+        || !params.sparse_initial
         || params.log_words != 0
         || params.n != layout.log_t as usize
         || layout.a_ram != 32
