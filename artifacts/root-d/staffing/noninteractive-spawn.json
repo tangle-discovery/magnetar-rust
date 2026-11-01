@@ -1,0 +1,7 @@
+{
+  "running": true,
+  "receipt": "spawn_worker#8",
+  "tool": "spawn_worker",
+  "elapsedMs": 45000,
+  "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#8 when you are next woken. Continue other work, or end your turn to wait."
+}

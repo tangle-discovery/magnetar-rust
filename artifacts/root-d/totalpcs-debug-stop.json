@@ -1,0 +1,9 @@
+{
+  "pid": 299225,
+  "cwd": "/home/agent/workspace/integration-total/crates/marith",
+  "exe": "/home/agent/workspace/integration-total/target/debug/deps/gate-0a3d8892418b6553",
+  "signal": "SIGINT",
+  "reason": "Unchanged arithmetic/guest debug suite took over15minutes. Retain partial log; complete full workspace under exact release configuration instead. The deliberate interruption is not a failed protocol check.",
+  "completed_modified_release_library_tests": 210,
+  "native_gates": "4pass"
+}
