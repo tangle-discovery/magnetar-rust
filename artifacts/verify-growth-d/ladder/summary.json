@@ -1,0 +1,182 @@
+{
+  "rungs": [
+    {
+      "point": 12,
+      "trace": {
+        "requested_cycles": 4096,
+        "T": 4096,
+        "log_t": 12,
+        "retired": 3141,
+        "active_rows": 3141,
+        "halted_rows": 955,
+        "active_fraction": 0.766845703125,
+        "output_hex": "40f131ecaebfef22",
+        "a_rom": 6
+      },
+      "proof_bytes": 537876,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "medians": {
+        "wall_seconds": 0.042815702,
+        "cpu_seconds": 0.040917999999999996,
+        "maxrss_bytes": 15081472
+      },
+      "warm_inprocess_wall_ms": [
+        35.77,
+        16.58,
+        16.32,
+        15.74
+      ],
+      "warm_inprocess_median3_ms": 16.32,
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+        "artifacts/verify-growth-d/ladder/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "artifacts/verify-growth-d/ladder/e12/proof.bin": "b98a1c87cec0f24260cc8522dfca6a2fb27bdc715a5046836d7a54e640859890",
+        "artifacts/verify-growth-d/ladder/e12/public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "artifacts/verify-growth-d/ladder/e12/vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "artifacts/verify-growth-d/ladder/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "artifacts/verify-growth-d/ladder/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+        "artifacts/verify-growth-d/ladder/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+      }
+    },
+    {
+      "point": 14,
+      "trace": {
+        "requested_cycles": 16384,
+        "T": 16384,
+        "log_t": 14,
+        "retired": 11727,
+        "active_rows": 11727,
+        "halted_rows": 4657,
+        "active_fraction": 0.71575927734375,
+        "output_hex": "c70f6feb17afe406",
+        "a_rom": 6
+      },
+      "proof_bytes": 675060,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "medians": {
+        "wall_seconds": 0.051797468,
+        "cpu_seconds": 0.049621,
+        "maxrss_bytes": 16175104
+      },
+      "warm_inprocess_wall_ms": [
+        34.96,
+        17.06,
+        15.96,
+        15.99
+      ],
+      "warm_inprocess_median3_ms": 15.99,
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+        "artifacts/verify-growth-d/ladder/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "artifacts/verify-growth-d/ladder/e14/proof.bin": "a93074a5bda2fe6fbd17987d28e81711d2c48dbae3a8c0d9e33f99c7d21d28f7",
+        "artifacts/verify-growth-d/ladder/e14/public.json": "ff785fc3dc64af64c5d8f9c2105d3a7b4754ceac65434901be040ec480cfb8b0",
+        "artifacts/verify-growth-d/ladder/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "artifacts/verify-growth-d/ladder/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "artifacts/verify-growth-d/ladder/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+        "artifacts/verify-growth-d/ladder/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+      }
+    },
+    {
+      "point": 16,
+      "trace": {
+        "requested_cycles": 65536,
+        "T": 65536,
+        "log_t": 16,
+        "retired": 46057,
+        "active_rows": 46057,
+        "halted_rows": 19479,
+        "active_fraction": 0.7027740478515625,
+        "output_hex": "decea9e602729941",
+        "a_rom": 6
+      },
+      "proof_bytes": 716852,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "medians": {
+        "wall_seconds": 0.044470608,
+        "cpu_seconds": 0.043003,
+        "maxrss_bytes": 18366464
+      },
+      "warm_inprocess_wall_ms": [
+        41.27,
+        21.38,
+        16.97,
+        16.66
+      ],
+      "warm_inprocess_median3_ms": 16.97,
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+        "artifacts/verify-growth-d/ladder/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "artifacts/verify-growth-d/ladder/e16/proof.bin": "a0a85966095406c5efa4de43653680af38e42d25c56c88c9b53ad46c0aaa6477",
+        "artifacts/verify-growth-d/ladder/e16/public.json": "d3cc93aeaabf918c0e8548e9b833844c89a3c6f3294e903464584e2f708d5110",
+        "artifacts/verify-growth-d/ladder/e16/vk.bin": "94c36bc8e1213c2953c726775e229a7e4f0fe5a09e8be9d8811ec82c2078e94a",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "artifacts/verify-growth-d/ladder/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "artifacts/verify-growth-d/ladder/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+        "artifacts/verify-growth-d/ladder/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+      }
+    },
+    {
+      "point": 18,
+      "trace": {
+        "requested_cycles": 262144,
+        "T": 262144,
+        "log_t": 18,
+        "retired": 183372,
+        "active_rows": 183372,
+        "halted_rows": 78772,
+        "active_fraction": 0.6995086669921875,
+        "output_hex": "413ca51c78049f99",
+        "a_rom": 6
+      },
+      "proof_bytes": 758644,
+      "vk_bytes": 155,
+      "honest": "ACCEPT",
+      "rejection": "REJECT_ALL_SIX",
+      "medians": {
+        "wall_seconds": 0.046425772,
+        "cpu_seconds": 0.044806,
+        "maxrss_bytes": 18472960
+      },
+      "warm_inprocess_wall_ms": [
+        49.84,
+        17.88,
+        17.18,
+        17.06
+      ],
+      "warm_inprocess_median3_ms": 17.18,
+      "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "hashes": {
+        "guests/scale/bin/fibonacci-scale.e18.elf": "94da02fbc8ec88584288297ff5441b58d87d1973a4facf85e1fc33f0e4c31fea",
+        "artifacts/verify-growth-d/ladder/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+        "artifacts/verify-growth-d/ladder/e18/proof.bin": "24a080fb86d0bc12c68d45272ae30a92f758666bcac1b835cf658fbe3de746cd",
+        "artifacts/verify-growth-d/ladder/e18/public.json": "5ea85bc311ff9fa00983741507f87fe1dbf20c155ed922ebfb82670268211722",
+        "artifacts/verify-growth-d/ladder/e18/vk.bin": "390ac7fbaef7134f4041428fa0a628fce374eba4cfa0adf1d6259609c729fef7",
+        "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+        "artifacts/verify-growth-d/ladder/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+        "artifacts/verify-growth-d/ladder/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+        "artifacts/verify-growth-d/ladder/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+      }
+    }
+  ],
+  "status": "UNKNOWN",
+  "explanation": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete."
+}

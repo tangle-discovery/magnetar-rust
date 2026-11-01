@@ -1,0 +1,5 @@
+LADDER_RUNG_PASS e12 retired=3141; T=4096; halted_rows=955; honest=ACCEPT; rejection=REJECT_ALL_SIX
+LADDER_RUNG_PASS e14 retired=11727; T=16384; halted_rows=4657; honest=ACCEPT; rejection=REJECT_ALL_SIX
+LADDER_RUNG_PASS e16 retired=46057; T=65536; halted_rows=19479; honest=ACCEPT; rejection=REJECT_ALL_SIX
+LADDER_RUNG_PASS e18 retired=183372; T=262144; halted_rows=78772; honest=ACCEPT; rejection=REJECT_ALL_SIX
+LADDER_SUMMARY UNKNOWN

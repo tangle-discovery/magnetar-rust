@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/run.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/run.py", line 184, in main
+    compile_trace()
+    ~~~~~~~~~~~~~^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/run.py", line 78, in compile_trace
+    measure('compile-trace', argv, HERE)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/run.py", line 65, in measure
+    assert proc.returncode == 0, receipt
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'label': 'compile-trace', 'argv': ['rustc', '--edition=2021', '-C', 'opt-level=3', '-C', 'panic=abort', '-L', 'dependency=/home/agent/workspace/repo/target/release/deps', '--extern', 'mprove=/home/agent/workspace/repo/target/release/libmprove.rlib', '--extern', 'mvm=/home/agent/workspace/repo/target/release/libmvm.rlib', '/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/trace.rs', '-o', '/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/trace'], 'cwd': '/home/agent/workspace/repo', 'exit': 1, 'wall_seconds': 0.070518374, 'cpu_user_seconds': 0.02685, 'cpu_system_seconds': 0.023014, 'cpu_seconds': 0.049864, 'maxrss_bytes': 215805952, 'voluntary_switches': 19, 'involuntary_switches': 55, 'jail': None, 'cgroup_before': {'cpu.stat': 'usage_usec 190715251\nuser_usec 161979085\nsystem_usec 28736166\ncore_sched.force_idle_usec 0\nnr_periods 3358\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n', 'cpu.pressure': 'some avg10=1.32 avg60=5.39 avg300=3.01 total=13862583\nfull avg10=0.08 avg60=1.84 avg300=1.11 total=5657229\n'}, 'cgroup_after': {'cpu.stat': 'usage_usec 190841315\nuser_usec 162054931\nsystem_usec 28786384\ncore_sched.force_idle_usec 0\nnr_periods 3358\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n', 'cpu.pressure': 'some avg10=1.32 avg60=5.39 avg300=3.01 total=13881155\nfull avg10=0.08 avg60=1.84 avg300=1.11 total=5662851\n'}}

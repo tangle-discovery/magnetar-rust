@@ -1,0 +1,53 @@
+{
+  "sandbox_branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-b73b9e6ed736",
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "source_tree": "c3cdc2b5d2a349872e8f5ca68b61a5c61c16fd4c",
+  "hostname": "566954d04422",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "seed_hex": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+  "declared_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "executed_model_billing_receipt": "UNKNOWN",
+  "provider_session_id": "01a1968e-ed8c-7a41-9b3b-f6581be0216c",
+  "runtime_actor": "magnetar-rust-sandbox-20261101d:s3:s0",
+  "full_materialization_receipt": "UNKNOWN; per-file mount manifests available",
+  "hashes": {
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "guests/scale/src/fibonacci-scale/main.rs": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+    "guests/scale/build.sh": "fe04ae3cfc1c05348a134ce442bfd5c5b763b217c393f71d4ea01d34b232bd31",
+    "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+    "guests/scale/bin/fibonacci-scale.e18.elf": "94da02fbc8ec88584288297ff5441b58d87d1973a4facf85e1fc33f0e4c31fea",
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  },
+  "cpu.max": "800000 100000",
+  "cpuset.cpus.effective": "0-15",
+  "memory.max": "17179869184",
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "mounted_inputs": {
+    "commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+  }
+}

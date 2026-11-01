@@ -1,0 +1,38 @@
+{
+  "label": "compile-trace",
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=/home/agent/workspace/repo/target/release/deps",
+    "--extern",
+    "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+    "--extern",
+    "mvm=/home/agent/workspace/repo/target/release/libmvm.rlib",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/trace.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/trace"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "wall_seconds": 0.54264162,
+  "cpu_user_seconds": 1.134978,
+  "cpu_system_seconds": 0.260978,
+  "cpu_seconds": 1.395956,
+  "maxrss_bytes": 256720896,
+  "voluntary_switches": 919,
+  "involuntary_switches": 707,
+  "jail": null,
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 195911486\nuser_usec 164845358\nsystem_usec 31066128\ncore_sched.force_idle_usec 0\nnr_periods 3503\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=1.32 avg60=4.46 avg300=2.94 total=14253988\nfull avg10=0.37 avg60=1.50 avg300=1.07 total=5824527\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 197377007\nuser_usec 166012846\nsystem_usec 31364160\ncore_sched.force_idle_usec 0\nnr_periods 3508\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=1.32 avg60=4.46 avg300=2.94 total=14324618\nfull avg10=0.37 avg60=1.50 avg300=1.07 total=5832589\n"
+  }
+}

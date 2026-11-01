@@ -1,0 +1,11 @@
+/trace
+/jail-native
+/current-binding/check-binding
+matched/trace
+matched/jail-native
+matched/*/jail/
+matched/*/native/jail/
+*/native/jail/
+__pycache__/
+*/jail/
+/rustup-init.sh

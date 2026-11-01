@@ -1,0 +1,28 @@
+{
+  "label": "other-key",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e14/jail/other.vk"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit": 0,
+  "wall_seconds": 0.013949007,
+  "cpu_user_seconds": 0.007737999999999999,
+  "cpu_system_seconds": 0.008843,
+  "cpu_seconds": 0.016581,
+  "maxrss_bytes": 25702400,
+  "voluntary_switches": 50,
+  "involuntary_switches": 1,
+  "jail": null,
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 264766222\nuser_usec 224765338\nsystem_usec 40000883\ncore_sched.force_idle_usec 0\nnr_periods 3764\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=6.67 avg60=6.39 avg300=3.58 total=17117701\nfull avg10=0.89 avg60=1.47 avg300=1.11 total=6330184\n"
+  },
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 264791714\nuser_usec 224781974\nsystem_usec 40009739\ncore_sched.force_idle_usec 0\nnr_periods 3764\nnr_throttled 1\nthrottled_usec 88826\nnr_bursts 0\nburst_usec 0\n",
+    "cpu.pressure": "some avg10=6.67 avg60=6.39 avg300=3.58 total=17119722\nfull avg10=0.89 avg60=1.47 avg300=1.11 total=6331847\n"
+  }
+}

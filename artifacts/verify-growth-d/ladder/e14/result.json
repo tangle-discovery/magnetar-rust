@@ -1,0 +1,44 @@
+{
+  "point": 14,
+  "trace": {
+    "requested_cycles": 16384,
+    "T": 16384,
+    "log_t": 14,
+    "retired": 11727,
+    "active_rows": 11727,
+    "halted_rows": 4657,
+    "active_fraction": 0.71575927734375,
+    "output_hex": "c70f6feb17afe406",
+    "a_rom": 6
+  },
+  "proof_bytes": 675060,
+  "vk_bytes": 155,
+  "honest": "ACCEPT",
+  "rejection": "REJECT_ALL_SIX",
+  "medians": {
+    "wall_seconds": 0.051797468,
+    "cpu_seconds": 0.049621,
+    "maxrss_bytes": 16175104
+  },
+  "warm_inprocess_wall_ms": [
+    34.96,
+    17.06,
+    15.96,
+    15.99
+  ],
+  "warm_inprocess_median3_ms": 15.99,
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "hashes": {
+    "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "artifacts/verify-growth-d/ladder/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "artifacts/verify-growth-d/ladder/e14/proof.bin": "a93074a5bda2fe6fbd17987d28e81711d2c48dbae3a8c0d9e33f99c7d21d28f7",
+    "artifacts/verify-growth-d/ladder/e14/public.json": "ff785fc3dc64af64c5d8f9c2105d3a7b4754ceac65434901be040ec480cfb8b0",
+    "artifacts/verify-growth-d/ladder/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+    "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+    "artifacts/verify-growth-d/ladder/trace.rs": "e85d1bdf922894c1ab07b8b6cbe3b706627c0433fdfd4df19c9a80afb2601504",
+    "artifacts/verify-growth-d/ladder/run.py": "bd6ce798894db31147f39beff23ab6ae824b4922d2256ad206c2c26719f4c88d",
+    "artifacts/verify-growth-d/ladder/jail.py": "fcd41deb4ee0b69435b117466469b30c80badfdbd0a4490387abfee5c2a05309"
+  }
+}
