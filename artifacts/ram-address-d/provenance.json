@@ -1,0 +1,17 @@
+{
+  "source_commit": "017746a9",
+  "sandbox_id": "sandbox-a766ca38d6a0",
+  "harness": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "credential_source": "subscription",
+  "basis": "assigned profile; materialization receipt unavailable",
+  "sha256": {
+    "/home/agent/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+  }
+}
