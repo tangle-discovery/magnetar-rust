@@ -1,0 +1,5 @@
+error: no matching package named `sha2` found
+location searched: `kellnr` index (which is replacing registry `crates-io`)
+required by package `mhash v0.1.0 (/home/agent/workspace/repo/crates/mhash)`
+note: offline mode (via `--offline`) can sometimes cause surprising resolution failures
+help: if this error is too confusing you may wish to retry without `--offline`

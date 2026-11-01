@@ -1,0 +1,3 @@
+C3_V4_EXACT_STORE_REPLAY_PASS log_t=5 payload_bytes=2816 leaves=7
+PARTIAL_UNCOMMITTED_PCS_PASS covered=RamWv,StateIn,StateOut erased_ones=350 leaves=9 all_leaf_changes_reject=9
+FULL_VIRTUAL_COVERAGE=MissingConsumer(0); all other virtual commitments retained; established_bits=0
