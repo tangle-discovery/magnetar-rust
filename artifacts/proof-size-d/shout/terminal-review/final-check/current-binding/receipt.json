@@ -1,0 +1,117 @@
+{
+  "source_commit": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "input_hex": "4391b7e529d16fa38420c6de0b753fa9d1284769e3a0bc51f70d82c496b5a1e3",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/terminal-review-src/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/terminal-review-src/target/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/terminal-review-src/target/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/terminal-review-src/target/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/terminal-review-src/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/terminal-review-src/target/release/libmhash.rlib",
+        "/home/agent/workspace/terminal-review-src/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/terminal-review-src/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/terminal-review-src/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/terminal-review-src/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/terminal-review-src/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/terminal-review-src/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/check-binding",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/vk.bin",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/public.json",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/proof.bin",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/terminal-review-src/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "df647c6250b77c7bb80642bb4e1cc57442dcc31ae8be29745b36f2a670ae40e2",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "e35387b5ce46638592f501283bf5406933aac48094c55f6599a971e2f3854929",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "167546e6b6c8ec11c6779000226de0492b41a33f7e2295896dabb0ef09373bca",
+    "public.json": "d186ea572bb2edcbac541db81bfd03ce00de12033f33c57c677b245ecfcc497e",
+    "command-3.log": "9807a013bad18af0a3ffb4fd47b5f6b314d0391317c7b176e76467b9fa7e36ef",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "39055d9f22822d3272c270f1953c74df3c5d683b4935da8eb7dae5625df4de03",
+    "command-5.log": "07fdcec2086ca5796ffad9a750ac8efa27ce16f9a41d29cbfc945d770e6ac653",
+    "magnetar-preprocess": "4a9032f8f63e5b69d1fc03b71bbb942e0f645cd90a23786f285b91b23006ac27",
+    "magnetar-prove": "c579e84d5b4201a97c93276c178868e674020c30d79ba258d1a1f075a8834465",
+    "magnetar-verify": "4528afaa35cbc101686067fa5890680fea15475c94a71fc80d5ebc9fc874ca24",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}

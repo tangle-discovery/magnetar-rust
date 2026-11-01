@@ -1,0 +1,26 @@
+{
+  "proof.bin": {
+    "sha256": "167546e6b6c8ec11c6779000226de0492b41a33f7e2295896dabb0ef09373bca",
+    "bytes": 460020,
+    "file": "proof.bin.zlib.b64",
+    "encoding": "base64(zlib(raw))"
+  },
+  "vk.bin": {
+    "sha256": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "bytes": 155,
+    "file": "vk.bin.zlib.b64",
+    "encoding": "base64(zlib(raw))"
+  },
+  "input.bin": {
+    "sha256": "df647c6250b77c7bb80642bb4e1cc57442dcc31ae8be29745b36f2a670ae40e2",
+    "bytes": 32,
+    "file": "input.bin.zlib.b64",
+    "encoding": "base64(zlib(raw))"
+  },
+  "fibonacci.elf": {
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "bytes": 4232,
+    "file": "fibonacci.elf.zlib.b64",
+    "encoding": "base64(zlib(raw))"
+  }
+}

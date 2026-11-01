@@ -1,0 +1,2 @@
+INDEPENDENT_TERMINAL_PASS honest=20 verification_rejects=200 wire_length_rejects=140 direct_mle=20 order_controls=24
+SHOUT_D_TERMINAL_REVIEW_PASS source=442edfac066b3a0321770fbd220f60770e9b51fd native_honest=6 native_rejected=30 model_shapes=31 selfcheck=14/14 current_binding=pass security=0 target=120

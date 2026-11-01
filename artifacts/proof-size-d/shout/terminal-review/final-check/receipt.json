@@ -1,0 +1,336 @@
+{
+  "source_commit": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "diagnostic_sha256": "3d257636ad83d2bfc23fcd655ece76006cdea7fe5113b2fcd923771adb122fba",
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cargo": "cargo 1.90.0 (840b83a10 2025-07-30)\n",
+  "hostname": "f4b138b016b0",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 16\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "build.log",
+      "elapsed_s": 0.04880546800268348,
+      "child_user_s": 0.020004,
+      "child_system_s": 0.030006
+    },
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--test",
+        "terminal_binding_d",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "native-terminal.log",
+      "elapsed_s": 0.19784040800004732,
+      "child_user_s": 0.10957999999999998,
+      "child_system_s": 0.16091299999999997
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-terminal-model.py"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "model.log",
+      "elapsed_s": 0.023688822002441157,
+      "child_user_s": 0.01613300000000001,
+      "child_system_s": 0.007058000000000009
+    },
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/terminal-review-src/target/release/deps",
+        "--extern",
+        "mpcs=/home/agent/workspace/terminal-review-src/target/release/libmpcs.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/terminal-review-src/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/terminal-review-src/target/release/libmhash.rlib",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "independent-compile.log",
+      "elapsed_s": 1.2251858609997726,
+      "child_user_s": 3.6220950000000003,
+      "child_system_s": 0.349021
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "independent.log",
+      "elapsed_s": 0.7621996189991478,
+      "child_user_s": 0.7419579999999999,
+      "child_system_s": 0.6502439999999999
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "selfcheck.log",
+      "elapsed_s": 4.1979832319993875,
+      "child_user_s": 3.5013179999999995,
+      "child_system_s": 2.399922
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding",
+        "--seed",
+        "4391b7e529d16fa38420c6de0b753fa9d1284769e3a0bc51f70d82c496b5a1e3"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "current-binding.log",
+      "elapsed_s": 2.9475765819988737,
+      "child_user_s": 8.291201000000001,
+      "child_system_s": 1.2644170000000003
+    },
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/terminal-review-src/target/release/deps",
+        "--extern",
+        "mvm=/home/agent/workspace/terminal-review-src/target/release/libmvm.rlib",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "cycles-compile.log",
+      "elapsed_s": 0.4076724929982447,
+      "child_user_s": 0.5244199999999992,
+      "child_system_s": 0.13234299999999966
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles",
+        "/home/agent/workspace/terminal-review-src/guests/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/input.bin"
+      ],
+      "cwd": "/home/agent/workspace/terminal-review-src",
+      "exit": 0,
+      "log": "cycles.log",
+      "elapsed_s": 0.003674798001156887,
+      "child_user_s": 0.0010229999999999961,
+      "child_system_s": 0.0020449999999998525
+    }
+  ],
+  "workload": "independent synthetic PCS contract plus native fibonacci current-binding; not paper performance",
+  "synthetic_seeds": [
+    67,
+    183
+  ],
+  "seed_hex": "4391b7e529d16fa38420c6de0b753fa9d1284769e3a0bc51f70d82c496b5a1e3",
+  "requested_cycles": 8192,
+  "native_retired": 123,
+  "padded_virtual_rows": 128,
+  "proof_bytes": 460020,
+  "cycle_receipt": "FIBONACCI_NATIVE_RETIRED=123 requested=8192 output_hex=c5d10507e7113546",
+  "nativeSandboxID": "sandbox-1e8409a7bfb0",
+  "native_identity_source": "configured branch suffix; no independent platform query",
+  "synthetic_cycles": "Boolean domains 2^6, 2^8, 2^10, 2^13; no retired RV64I count",
+  "full_system_security_bits": 0,
+  "target_security_bits": 120,
+  "scope": "terminal contract only; no extractor/NI/full-system conclusion",
+  "hashes": {
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent.rs": {
+      "sha256": "3d257636ad83d2bfc23fcd655ece76006cdea7fe5113b2fcd923771adb122fba",
+      "bytes": 7940
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent": {
+      "sha256": "93dadac2538c9d724f6fa81f4194fdc7e4191aff465f7e8c70de0ef0c6678fdd",
+      "bytes": 4898768
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles.rs": {
+      "sha256": "cb412944d8e5682462f2d04f35bdbd89ee3f0f2960ba6309aba72bdcaa575d53",
+      "bytes": 603
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles": {
+      "sha256": "354f3816b585de3174cee5d4d6ff9e852512720592d1777ca81de95b73da94f4",
+      "bytes": 3921888
+    },
+    "/home/agent/workspace/terminal-review-src/guests/fibonacci.elf": {
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "bytes": 4232
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/magnetar-preprocess": {
+      "sha256": "4a9032f8f63e5b69d1fc03b71bbb942e0f645cd90a23786f285b91b23006ac27",
+      "bytes": 1364744
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/magnetar-prove": {
+      "sha256": "c579e84d5b4201a97c93276c178868e674020c30d79ba258d1a1f075a8834465",
+      "bytes": 3839760
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/magnetar-verify": {
+      "sha256": "4528afaa35cbc101686067fa5890680fea15475c94a71fc80d5ebc9fc874ca24",
+      "bytes": 1972592
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/libmpcs.rlib": {
+      "sha256": "f914f1ffc2e8acebdb2b75c2194b63904dc13719d8c0b129701a68203f2ee782",
+      "bytes": 2563888
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/libmfield.rlib": {
+      "sha256": "abc65564ff2ed50b0ff4f857705bb43e82a6cc9375760f181f30139535afa38f",
+      "bytes": 666186
+    },
+    "/home/agent/workspace/terminal-review-src/target/release/libmhash.rlib": {
+      "sha256": "1d875452b7b3dd9ee9718bda9c42e722cbb896ec6de21a1c42768b6ef00c917c",
+      "bytes": 209464
+    },
+    "/home/agent/workspace/terminal-review-src/crates/mpcs/src/evalarg.rs": {
+      "sha256": "9ef1547cdd5ae992207300721b56ef885c9aa3351ddc5507369f394343ca19c1",
+      "bytes": 119500
+    },
+    "/home/agent/workspace/terminal-review-src/crates/mpcs/src/params.rs": {
+      "sha256": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+      "bytes": 32749
+    },
+    "/home/agent/workspace/terminal-review-src/crates/mhash/src/transcript.rs": {
+      "sha256": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+      "bytes": 23721
+    },
+    "/home/agent/workspace/terminal-review-src/crates/mpcs/src/ringswitch.rs": {
+      "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "bytes": 69964
+    },
+    "/home/agent/workspace/terminal-review-src/crates/mpcs/tests/terminal_binding_d.rs": {
+      "sha256": "e08c541c91302b0d9228796e8e6b645e4caaa589733bb3e6a00bcc5fe11ea9b0",
+      "bytes": 2992
+    },
+    "/home/agent/workspace/terminal-review-src/scripts/check-terminal-model.py": {
+      "sha256": "d5e248a44ab2b61345870be74a16ee06547d705a805f33fa4bc5acfa86a7b7f6",
+      "bytes": 1777
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/build.log": {
+      "sha256": "1797793ba81bd6ff75b8f77cc56148fb725c9c96e7d6dacde30c7f8f5180af07",
+      "bytes": 36131
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/native-terminal.log": {
+      "sha256": "d0ad45eee6b2e4e92cb63a3d7bb73c3f1ea57a10120f41faf49b1ea1a03070db",
+      "bytes": 11607
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/model.log": {
+      "sha256": "e1418e833037ff3686c08a48b8446cac5b4c82d27faaacd4173a56aa44a6372a",
+      "bytes": 66
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/independent.log": {
+      "sha256": "01000207ad5eeb89c89c8012e18a14a6c82ba26d73e19121e902ce890023c764",
+      "bytes": 2713
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/selfcheck.log": {
+      "sha256": "3d387b076b33c8835d07ca6fbfe03d466aedaa999a38112e49827a68f7d4117a",
+      "bytes": 795
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding.log": {
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+      "bytes": 179
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/cycles.log": {
+      "sha256": "72d10d208061053e4d57c48214de8285e30ed60ed32eb82990081fbb517d7631",
+      "bytes": 72
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/input.bin": {
+      "sha256": "df647c6250b77c7bb80642bb4e1cc57442dcc31ae8be29745b36f2a670ae40e2",
+      "bytes": 32
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-0.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-1.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/vk.bin": {
+      "sha256": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+      "bytes": 155
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-2.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/proof.bin": {
+      "sha256": "167546e6b6c8ec11c6779000226de0492b41a33f7e2295896dabb0ef09373bca",
+      "bytes": 460020
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/public.json": {
+      "sha256": "d186ea572bb2edcbac541db81bfd03ce00de12033f33c57c677b245ecfcc497e",
+      "bytes": 187
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-3.log": {
+      "sha256": "9807a013bad18af0a3ffb4fd47b5f6b314d0391317c7b176e76467b9fa7e36ef",
+      "bytes": 38
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-4.log": {
+      "sha256": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+      "bytes": 151
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/modified.bin": {
+      "sha256": "39055d9f22822d3272c270f1953c74df3c5d683b4935da8eb7dae5625df4de03",
+      "bytes": 460020
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/command-5.log": {
+      "sha256": "07fdcec2086ca5796ffad9a750ac8efa27ce16f9a41d29cbfc945d770e6ac653",
+      "bytes": 93
+    },
+    "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-review/final-check/current-binding/receipt.json": {
+      "sha256": "3aa6115008084c81fb069353161a60e2690bd10c0eff12e72c71f6b5f99f0a90",
+      "bytes": 5914
+    }
+  }
+}

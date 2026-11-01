@@ -1,0 +1,26 @@
+{
+  "crates/mpcs/src/evalarg.rs": {
+    "sha256": "9ef1547cdd5ae992207300721b56ef885c9aa3351ddc5507369f394343ca19c1",
+    "git_blob": "661f3520ac4983e48d5ad6e2eab63f7cf57a49a5"
+  },
+  "crates/mpcs/src/params.rs": {
+    "sha256": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+    "git_blob": "78586b48ee3a338c9a42b2c8b13bd547a136f4c9"
+  },
+  "crates/mpcs/src/ringswitch.rs": {
+    "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "git_blob": "cc2ada9f3a9e54c2ac343589a4d096d5bf0d2086"
+  },
+  "crates/mhash/src/transcript.rs": {
+    "sha256": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "git_blob": "cd67f36dbc14c8041b6c86e42371d3c2609cbda7"
+  },
+  "crates/mpcs/tests/terminal_binding_d.rs": {
+    "sha256": "e08c541c91302b0d9228796e8e6b645e4caaa589733bb3e6a00bcc5fe11ea9b0",
+    "git_blob": "611b63fa588d6d4665279248b666bc13e2e5c6ab"
+  },
+  "scripts/check-terminal-model.py": {
+    "sha256": "d5e248a44ab2b61345870be74a16ee06547d705a805f33fa4bc5acfa86a7b7f6",
+    "git_blob": "4b8a56f16eb0589d380966d7a761519893af3fec"
+  }
+}

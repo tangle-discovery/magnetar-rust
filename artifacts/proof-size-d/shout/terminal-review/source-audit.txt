@@ -1,0 +1,204 @@
+Exact 442edfac066b3a0321770fbd220f60770e9b51fd crates/mpcs/src/evalarg.rs
+
+331..365
+331:         let mut terminal = Vec::new();
+332:
+333:         // cm_1 (if levels follow), root absorbed before the level-0 queries.
+334:         // Levels >= 1 commit the component split (columns double).
+335:         // [scale-memory] a STREAMED level-i matrix (huge shapes / forced
+336:         // knob) re-extends its rows from the level's split table, so the
+337:         // split stays alive next to the matrix; materialized levels free it.
+338:         let mut mat: Option<EncodedMatrix> = None;
+339:         let mut mat_src: Option<Vec<K>> = None;
+340:         if rr >= 1 {
+341:             let (mu1, nu1) = dims[1];
+342:             let split = split_table(&v_cur);
+343:             let m = encode_matrix_basis(&split, mu1, nu1 + 1, params.log_inv_rate, params.basis);
+344:             if m.is_streamed() {
+345:                 mat_src = Some(split);
+346:             }
+347:             tr.absorb_bytes(dom::PCS, &m.root());
+348:             roots.push(m.root());
+349:             mat = Some(m);
+350:             crate::prof::mark("lig:cm1-encoded");
+351:         } else {
+352:             terminal = v_cur.clone();
+353:             tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+354:             absorb_f256s(tr, dom::PCS, &terminal);
+355:         }
+356:
+357:         // Q_0 on E_0.
+358:         let s0 = query_count(&params, 0);
+359:         let q0 = sample_queries(tr, e0.rows_total(), s0);
+360:         crate::prof::mark(&format!("lig:q0-open s={s0}"));
+361:         let opened0 = e0.open_rows(&q0, &self.t);
+362:         for (row, _) in &opened0 {
+363:             tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));
+364:         }
+365:         rows_out.push(opened0.iter().map(|(r, _)| r.clone()).collect());
+
+418..435
+418:             if i < rr {
+419:                 let (mun, nun) = dims[i + 1];
+420:                 let split = split_table(&v_cur);
+421:                 let m =
+422:                     encode_matrix_basis(&split, mun, nun + 1, params.log_inv_rate, params.basis);
+423:                 if m.is_streamed() {
+424:                     next_src = Some(split);
+425:                 }
+426:                 tr.absorb_bytes(dom::PCS, &m.root());
+427:                 roots.push(m.root());
+428:                 next_mat = Some(m);
+429:             } else {
+430:                 terminal = v_cur.clone();
+431:                 tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+432:                 absorb_f256s(tr, dom::PCS, &terminal);
+433:             }
+434:
+435:             let em = mat.as_ref().expect("E_i committed at a previous level");
+
+530..566
+530:     if params.validate().is_err() {
+531:         return false;
+532:     }
+533:     let dims = &params.dims;
+534:     let (mu0, nu0) = dims[0];
+535:     let n = (mu0 + nu0) as usize;
+536:     if r.len() != n {
+537:         return false;
+538:     }
+539:     let rr = params.r_levels();
+540:     let terminal_mu = dims[rr].0 as usize;
+541:     if proof.roots.len() != rr
+542:         || proof.rows.len() != rr + 1
+543:         || proof.paths.len() != rr + 1
+544:         || proof.rounds.len() != mu0 as usize
+545:         || proof.terminal.len() != 1usize << terminal_mu
+546:     {
+547:         return false;
+548:     }
+549:
+550:     // Level 0.
+551:     if rr >= 1 {
+552:         tr.absorb_bytes(dom::PCS, &proof.roots[0]);
+553:     } else {
+554:         tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+555:         absorb_f256s(tr, dom::PCS, &proof.terminal);
+556:     }
+557:     let s0 = query_count(params, 0);
+558:     let q0 = match sample_queries_capped(tr, codeword_rows(params, 0), s0) {
+559:         Some(q) => q,
+560:         None => return false,
+561:     };
+562:     crate::prof::mark(&format!("lig0:queries s={s0}"));
+563:     if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
+564:         return false;
+565:     }
+566:     for (t, &q) in q0.iter().enumerate() {
+
+619..632
+619:             challenges.push(c);
+620:             claim = round_eval(&rp, c);
+621:         }
+622:
+623:         if i < rr {
+624:             tr.absorb_bytes(dom::PCS, &proof.roots[i]);
+625:         } else {
+626:             tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+627:             absorb_f256s(tr, dom::PCS, &proof.terminal);
+628:         }
+629:         let em_rows = codeword_rows(params, i);
+630:         let si = query_count(params, i);
+631:         let qi = match sample_queries_capped(tr, em_rows, si) {
+632:             Some(q) => q,
+
+689..702
+689:     }
+690:     // Terminal: w * g == last round value at the last challenge, with the
+691:     // verifier's g evaluated in closed form (no materialized 2^mu0 table).
+692:     crate::prof::mark("lig:finalrounds");
+693:     let mut g_final = lambda.mul(eq_points256(&r[nu0 as usize..], &challenges));
+694:     for lvl in &lag_levels {
+695:         g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+696:         crate::prof::mark(&format!("lig:lag_sum k={}", lvl.k));
+697:     }
+698:     let mut terminal = proof.terminal.clone();
+699:     let terminal_value = fold_slice(&mut terminal, &challenges[mu0 as usize - terminal_mu..]);
+700:     proof.w == terminal_value && terminal_value.mul(g_final) == claim
+701: }
+702:
+
+1417..1465
+1417: impl LigeritoProof {
+1418:     /// Canonical byte serialization: roots | rows | paths | rounds | terminal | w.
+1419:     /// Rows are K (16B); rounds are 3 F256 (32B each) per round; w is F256.
+1420:     pub fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {
+1421:         let mut out = Vec::new();
+1422:         for root in &self.roots {
+1423:             out.extend_from_slice(root);
+1424:         }
+1425:         for level_rows in &self.rows {
+1426:             for row in level_rows {
+1427:                 for x in row {
+1428:                     out.extend_from_slice(&x.canonical_bytes());
+1429:                 }
+1430:             }
+1431:         }
+1432:         for level_paths in &self.paths {
+1433:             for paths in level_paths {
+1434:                 for p in paths {
+1435:                     out.extend_from_slice(p);
+1436:                 }
+1437:             }
+1438:         }
+1439:         for rp in &self.rounds {
+1440:             for x in rp {
+1441:                 out.extend_from_slice(&x.canonical_bytes());
+1442:             }
+1443:         }
+1444:         for x in &self.terminal {
+1445:             out.extend_from_slice(&x.canonical_bytes());
+1446:         }
+1447:         out.extend_from_slice(&self.w.canonical_bytes());
+1448:         let _ = params;
+1449:         out
+1450:     }
+1451:
+1452:     /// Inverse of `to_bytes` (sizes derived from params; level-0 rows have
+1453:     /// 2^{nu_0} K-entries, level-i (>= 1) rows have 2^{nu_i + 1}); structural
+1454:     /// checks happen in `verify`.
+1455:     pub fn from_bytes(bytes: &[u8], params: &LigeritoParams) -> Option<Self> {
+1456:         let dims = &params.dims;
+1457:         let (mu0, _nu0) = dims[0];
+1458:         let rr = params.r_levels();
+1459:         let mut off = 0usize;
+1460:         let take = |n: usize, off: &mut usize| -> Option<&[u8]> {
+1461:             if *off + n > bytes.len() {
+1462:                 return None;
+1463:             }
+1464:             let s = &bytes[*off..*off + n];
+1465:             *off += n;
+
+1514..1535
+1514:             rounds.push(rp);
+1515:         }
+1516:         let terminal_count = 1usize.checked_shl(dims[rr].0)?;
+1517:         let terminal_bytes = take(terminal_count.checked_mul(32)?, &mut off)?;
+1518:         let terminal = terminal_bytes.chunks_exact(32)
+1519:             .map(|b| F256::from_canonical_bytes(b.try_into().unwrap())).collect();
+1520:         let wb = take(32, &mut off)?;
+1521:         let w = F256::from_canonical_bytes(wb.try_into().ok()?);
+1522:         if off != bytes.len() {
+1523:             return None;
+1524:         }
+1525:         Some(LigeritoProof {
+1526:             roots,
+1527:             rows,
+1528:             paths,
+1529:             rounds,
+1530:             terminal,
+1531:             w,
+1532:         })
+1533:     }
+1534: }
+1535:

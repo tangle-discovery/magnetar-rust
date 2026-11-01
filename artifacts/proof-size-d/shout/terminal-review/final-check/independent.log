@@ -1,0 +1,22 @@
+CASE basis=Lagrange dims=[(6, 2)] seed=67 bytes=55104 bottom=64 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(6, 2)] seed=183 bytes=55104 bottom=64 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(8, 2), (5, 3)] seed=67 bytes=140128 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(8, 2), (5, 3)] seed=183 bytes=140128 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(11, 2), (8, 3), (5, 3)] seed=67 bytes=245344 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(11, 2), (8, 3), (5, 3)] seed=183 bytes=245344 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(4, 2), (0, 4)] seed=67 bytes=42208 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(4, 2), (0, 4)] seed=183 bytes=42208 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(0, 6)] seed=67 bytes=9024 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Lagrange dims=[(0, 6)] seed=183 bytes=9024 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(6, 2)] seed=67 bytes=55104 bottom=64 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(6, 2)] seed=183 bytes=55104 bottom=64 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(8, 2), (5, 3)] seed=67 bytes=140128 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(8, 2), (5, 3)] seed=183 bytes=140128 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(11, 2), (8, 3), (5, 3)] seed=67 bytes=245344 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(11, 2), (8, 3), (5, 3)] seed=183 bytes=245344 bottom=32 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(4, 2), (0, 4)] seed=67 bytes=42208 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(4, 2), (0, 4)] seed=183 bytes=42208 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(0, 6)] seed=67 bytes=9024 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+CASE basis=Tensor dims=[(0, 6)] seed=183 bytes=9024 bottom=1 honest=1 verification_rejects=10 wire_length_rejects=7
+INDEPENDENT_TERMINAL_PASS honest=20 verification_rejects=200 wire_length_rejects=140 direct_mle=20 order_controls=24
+SCOPE exact local PCS repair review; no extractor, NI compiler or full-system security conclusion
