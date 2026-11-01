@@ -25,6 +25,10 @@ def sha(path):
 
 
 def validate_freeze(receipt, bins):
+    tree = subprocess.check_output(['git','rev-parse','HEAD:crates'],cwd=ROOT,text=True).strip()
+    assert tree == receipt['crates_tree'], 'build receipt belongs to another crates tree'
+    dirty = subprocess.check_output(['git','status','--porcelain','--','crates','vendor','.cargo','Cargo.toml','Cargo.lock'],cwd=ROOT,text=True)
+    assert not dirty, 'production source has uncommitted changes'
     files = receipt['source_files']
     required = [str(p.relative_to(ROOT)) for p in (ROOT / 'crates').rglob('*.rs')]
     required += ['Cargo.toml', 'Cargo.lock', '.cargo/config.toml']
@@ -51,6 +55,24 @@ def tape_wall(log):
 
 
 
+
+def validate_trace(identity, trace):
+    rows, active = trace['records'], trace['active_micro_rows']
+    retired, halted = trace['retired_rv64i'], trace['halted_rows']
+    assert all(type(x) is int for x in [rows,active,retired,halted])
+    assert rows > 0 and rows & (rows-1) == 0
+    assert 0 < retired <= active < rows
+    assert active+halted == rows and trace['first_halt_index'] == active
+    budget = identity['cycles_request']
+    assert retired <= budget, 'retirements exceed requested instruction budget'
+    if identity['scope'] == 'diagnostic-small':
+        assert budget == 4096 and rows <= 8192
+    else:
+        assert identity['scope'] in ['diagnostic16','paper-scale20']
+        assert budget == (65536 if identity['scope']=='diagnostic16' else 1048576)
+        assert rows == budget and active > budget//2
+
+
 def assess(out, freeze):
     """Read a finished raw run. No compilation, prove or verification is launched."""
     identity = json.loads((out/'identity.json').read_text())
@@ -66,13 +88,8 @@ def assess(out, freeze):
     assert sha(out/'program.elf') == identity['elf_sha256']
     assert sha(out/'input.bin') == identity['seed_sha256']
     trace = json.loads((out/'trace.json').read_text())
-    budget = identity['cycles_request']
-    if identity['scope'] == 'diagnostic-small':
-        assert budget == 4096 and 0 < trace['records'] <= 8192
-    else:
-        assert identity['scope'] in ['diagnostic16','paper-scale20']
-        assert budget == (65536 if identity['scope']=='diagnostic16' else 1048576)
-        assert trace['records'] == budget and trace['active_micro_rows'] > budget//2
+    validate_trace(identity,trace)
+    budget=identity['cycles_request']
     rows = json.loads((out/'commands.json').read_text())
     records = {r['name']:r for r in rows}
     assert len(records) == len(rows), 'duplicate command receipt'
@@ -174,12 +191,7 @@ def main():
     run('trace', [frozen/'trace-receipt', out/'program.elf', out/'input.bin', budget],
         permit_count_failure=args.diagnostic_small)
     trace = json.loads(next(l for l in (out/'trace.log').read_text().splitlines() if l.startswith('{')))
-    assert trace['records'] > 0 and trace['records'] & (trace['records']-1) == 0
-    if args.diagnostic_small:
-        assert trace['records'] <= 8192, 'small diagnostic exceeds its stated scope'
-    else:
-        assert trace['records'] == budget, 'request does not produce a full trace bucket'
-        assert trace['active_micro_rows'] > budget//2, 'trace dominated by halted padding'
+    validate_trace(identity,trace)
     (out/'trace.json').write_text(json.dumps(trace, indent=2)+'\n')
     run('preprocess', [frozen/'magnetar-preprocess', '--program', out/'program.elf', '--vk', out/'vk.bin'])
     assert (out/'vk.bin').stat().st_size <= 4096

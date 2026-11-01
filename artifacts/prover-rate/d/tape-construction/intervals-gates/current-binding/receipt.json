@@ -1,0 +1,117 @@
+{
+  "source_commit": "98ed0011eebe35723d6ff6d83f1298c76129e56f",
+  "input_hex": "e5936177f5fc9321057c6db8db346a0356aee8c9cf57b3f5ae31af80ddcb088d",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target-tape-intervals/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/repo/target-tape-intervals/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/repo/target-tape-intervals/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/repo/target-tape-intervals/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/repo/target-tape-intervals/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/repo/target-tape-intervals/release/libmhash.rlib",
+        "/home/agent/workspace/repo/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/check-binding",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/vk.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/public.json",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/proof.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/current-binding/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "c5b8072f7724c580252b52a71ba6485a6b78908e04a3775a1e0a256fb876ecb0",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "d4bf46b0719f9a78bd68ef33763dbac4080ab2e32a23d9bc75ff516d42f6d50d",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "a5be65c5ed4eacd7b0ce5f3726fd7bb5f21db957449c63d763c763ec1a325e74",
+    "public.json": "5f16ac557aaa257fbbb658bb22bd36fc27dc44145799d34ffc24f3f69d38071c",
+    "command-3.log": "6a66107b344eaea0b7ff6afea83463363fc93fa9c346080906dbfd55e937a680",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "3a4a395a87199331530e0f2a2f77b836088d1d412545852868f023628dfe66b5",
+    "command-5.log": "e69541d2aa362adfa68eebadfb002b1da9bc7a857010a88692b0e5e6f56ed2ac",
+    "magnetar-preprocess": "682e6b3a4dad6e359539d564b63febc93fef6ac55112835a2f983da81b453613",
+    "magnetar-prove": "3b64663720be06a24cc576da760823c6aaf5ef5b0e61026e159435fd1402ef24",
+    "magnetar-verify": "49ccb7a4ddfa9f60b344e8a613c67940df3bb248c47e75b259a8bac30be1d4db",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "fd97e80f7b3700546e56c8ff68032cd22d32f9737ade2f4693594b44303d9982"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}

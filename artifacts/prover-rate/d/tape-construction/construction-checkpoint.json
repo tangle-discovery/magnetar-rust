@@ -1,0 +1,16 @@
+{
+  "source": "b78c9f02e9cb7b1f7e78d7812983131c7fd8b268",
+  "actor": "magnetar-rust-sandbox-20261101d:s0:s7",
+  "sandbox": "sandbox-cebffae7e3ae",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebffae7e3ae",
+  "ruler": "benches/prover-profile/tape_compare.py",
+  "result": "artifacts/prover-rate/d/tape-construction/intervals16/result.json",
+  "proof_identical": true,
+  "added_proof_bytes": 0,
+  "key_bytes": 155,
+  "field_counts": "UNKNOWN",
+  "full_e20_proves": 0,
+  "established_bits": 0,
+  "target_bits": 120,
+  "root_follow_up": "independent proof-size/math review, integration gate, same-workload confirmation; root alone chooses e20"
+}

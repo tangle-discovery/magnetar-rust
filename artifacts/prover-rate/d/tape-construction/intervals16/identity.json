@@ -1,0 +1,28 @@
+{
+  "source": "b78c9f02e9cb7b1f7e78d7812983131c7fd8b268",
+  "crates_tree": "fbd76b0c3fbdffa8bc77d5bf1db96a467dc1def1",
+  "freeze_sha256": "b2c5f4d8528206ee3949c60f3e4cbcb2f2bf4e9bec7fe574bb43b97cbe303424",
+  "driver_sha256": "0273ffb8f4174cc76989ea8fddcb2cfba0072247d7932d3bc5991d2eb4e1fa15",
+  "binary_sha256": {
+    "magnetar-preprocess": "682e6b3a4dad6e359539d564b63febc93fef6ac55112835a2f983da81b453613",
+    "magnetar-prove": "3b64663720be06a24cc576da760823c6aaf5ef5b0e61026e159435fd1402ef24",
+    "magnetar-verify": "49ccb7a4ddfa9f60b344e8a613c67940df3bb248c47e75b259a8bac30be1d4db",
+    "trace-receipt": "62e1ccbc95bfef2fc3053e72294cceb5a5fa7bc9ebab24a71c1797a4289c6cbd"
+  },
+  "elf_sha256": "ed6bb4fce3a670af6a15899a6b05048cb30d5c8c7d088ef4c635a2dd04873893",
+  "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+  "cycles_request": 65536,
+  "workers": 4,
+  "scope": "diagnostic16",
+  "host": {
+    "system": "Linux",
+    "node": "7830cc30fe1c",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_max": "800000 100000\n",
+  "cpuset": "0-15\n",
+  "field_counts": "UNKNOWN: separate exact instrumentation required"
+}

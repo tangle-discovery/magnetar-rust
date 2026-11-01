@@ -1,0 +1,293 @@
+[
+  {
+    "name": "no-io-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.01619284099797369,
+    "user_s": 0.004711,
+    "system_s": 0.015077,
+    "maxrss_kib": 16896
+  },
+  {
+    "name": "no-io-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.45502599400060717,
+    "user_s": 0.364114,
+    "system_s": 0.19567299999999999,
+    "maxrss_kib": 32312
+  },
+  {
+    "name": "no-io-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.06299697500071488,
+    "user_s": 0.048228,
+    "system_s": 0.014065999999999999,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "no-io-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.11848083499717177,
+    "user_s": 0.105945,
+    "system_s": 0.011993,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.008938295999541879,
+    "user_s": 0.003175,
+    "system_s": 0.009524999999999999,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.8944929440003762,
+    "user_s": 0.807333,
+    "system_s": 0.359834,
+    "maxrss_kib": 50324
+  },
+  {
+    "name": "read-boundaries-order-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.037205298998742364,
+    "user_s": 0.029449,
+    "system_s": 0.0068709999999999995,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/read-boundaries-order.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.10595516100147506,
+    "user_s": 0.09596199999999999,
+    "system_s": 0.008995999999999999,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.008653486998809967,
+    "user_s": 0.002389,
+    "system_s": 0.010354,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.7810240170001634,
+    "user_s": 0.68911,
+    "system_s": 0.359846,
+    "maxrss_kib": 50712
+  },
+  {
+    "name": "all-write-lengths-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.03742429100020672,
+    "user_s": 0.029498999999999997,
+    "system_s": 0.00712,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/all-write-lengths.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.10837119999996503,
+    "user_s": 0.09754,
+    "system_s": 0.010055,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-write-0",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid-write-0.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.009084477998840157,
+    "user_s": 0.004631,
+    "system_s": 0.009262,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-write-9",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid-write-9.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.014392924000276253,
+    "user_s": 0.003348,
+    "system_s": 0.014508,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-input-31",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input-31.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.004190798001218354,
+    "user_s": 0.0,
+    "system_s": 0.0035589999999999997,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-input-33",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-intervals/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/input-33.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.002607087000797037,
+    "user_s": 0.001017,
+    "system_s": 0.001017,
+    "maxrss_kib": 17408
+  }
+]

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/benches/prover-profile/tape_compare.py", line 231, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/home/agent/workspace/repo/benches/prover-profile/tape_compare.py", line 136, in main
+    validate_freeze(receipt, bins)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/benches/prover-profile/tape_compare.py", line 29, in validate_freeze
+    assert tree == receipt['crates_tree'], 'build receipt belongs to another crates tree'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: build receipt belongs to another crates tree

@@ -1,0 +1,6 @@
+{
+  "current_source_freeze_accepted": true,
+  "inconsistent_halt_tiling_rejected": true,
+  "wrong_source_tree_rejected": true,
+  "additional_proves": 0
+}

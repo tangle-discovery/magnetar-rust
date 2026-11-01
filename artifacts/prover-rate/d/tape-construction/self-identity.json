@@ -1,0 +1,15 @@
+{
+  "id": "sandbox-cebffae7e3ae",
+  "name": "sandbox-cebffae7e3ae",
+  "status": "running",
+  "createdAt": "2026-11-01T12:38:42.889Z",
+  "filesystemIncarnationId": "1c3f4b58-1fa6-4978-a2e2-64859e113901",
+  "filesystemIncarnationReadiness": "ready",
+  "runtime_actor_metadata": [
+    {
+      "actor": "magnetar-rust-sandbox-20261101d:s0:s7",
+      "metadata_field": "retainedIdempotencyKey"
+    }
+  ],
+  "assigned_predecessor": "magnetar-rust-sandbox-20261101d:s0:s5 / Sandbox13b4"
+}

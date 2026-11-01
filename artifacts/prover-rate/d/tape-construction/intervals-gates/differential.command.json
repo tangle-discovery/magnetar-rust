@@ -1,0 +1,1 @@
+["cargo", "test", "--release", "--offline", "--locked", "-p", "mprove", "tape_construction", "--", "--nocapture"]

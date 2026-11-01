@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "source": "b78c9f02e9cb7b1f7e78d7812983131c7fd8b268",
+    "crates_tree": "fbd76b0c3fbdffa8bc77d5bf1db96a467dc1def1",
+    "freeze_sha256": "b2c5f4d8528206ee3949c60f3e4cbcb2f2bf4e9bec7fe574bb43b97cbe303424",
+    "driver_sha256": "0273ffb8f4174cc76989ea8fddcb2cfba0072247d7932d3bc5991d2eb4e1fa15",
+    "binary_sha256": {
+      "magnetar-preprocess": "682e6b3a4dad6e359539d564b63febc93fef6ac55112835a2f983da81b453613",
+      "magnetar-prove": "3b64663720be06a24cc576da760823c6aaf5ef5b0e61026e159435fd1402ef24",
+      "magnetar-verify": "49ccb7a4ddfa9f60b344e8a613c67940df3bb248c47e75b259a8bac30be1d4db",
+      "trace-receipt": "62e1ccbc95bfef2fc3053e72294cceb5a5fa7bc9ebab24a71c1797a4289c6cbd"
+    },
+    "elf_sha256": "ed6bb4fce3a670af6a15899a6b05048cb30d5c8c7d088ef4c635a2dd04873893",
+    "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "cycles_request": 65536,
+    "workers": 4,
+    "scope": "diagnostic16",
+    "host": {
+      "system": "Linux",
+      "node": "7830cc30fe1c",
+      "release": "6.8.0-147-generic",
+      "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "cpu_max": "800000 100000\n",
+    "cpuset": "0-15\n",
+    "field_counts": "UNKNOWN: separate exact instrumentation required"
+  },
+  "trace": {
+    "records": 65536,
+    "log_t": 16,
+    "active_micro_rows": 42013,
+    "first_halt_index": 42013,
+    "halted_rows": 23523,
+    "retired_rv64i": 42013,
+    "active_fraction": 0.6410675048828125,
+    "a_rom": 5,
+    "step_record_bytes": 144,
+    "output": "b037020304050607"
+  },
+  "byte_identical": true,
+  "runs": {
+    "legacy": {
+      "name": "legacy",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/frozen-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/program.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/input.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/legacy.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/legacy.json"
+      ],
+      "exit": 0,
+      "wall_s": 50.448839446999045,
+      "cpu_s": 127.117009,
+      "maxrss_kib": 1586996,
+      "tape_wall_markers_s": 5.8260000000000005,
+      "proof_bytes": 948888,
+      "proof_sha256": "c162d85c215bd3b48b33da90833b06b265f3658edbda524367bf738b59f5a7ad",
+      "vk_bytes": 155
+    },
+    "candidate": {
+      "name": "candidate",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/frozen-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/program.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/input.bin",
+        "--cycles",
+        "65536",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/candidate.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/intervals16/candidate.json"
+      ],
+      "exit": 0,
+      "wall_s": 45.531892621002044,
+      "cpu_s": 111.610319,
+      "maxrss_kib": 1586476,
+      "tape_wall_markers_s": 0.3350000000000001,
+      "proof_bytes": 948888,
+      "proof_sha256": "c162d85c215bd3b48b33da90833b06b265f3658edbda524367bf738b59f5a7ad",
+      "vk_bytes": 155
+    }
+  },
+  "interpretation": "single matched diagnostic; no independent speedup or field-count claim"
+}

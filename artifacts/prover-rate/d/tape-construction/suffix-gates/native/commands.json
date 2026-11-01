@@ -1,0 +1,293 @@
+[
+  {
+    "name": "no-io-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.012959173000126611,
+    "user_s": 0.003297,
+    "system_s": 0.013191,
+    "maxrss_kib": 17024
+  },
+  {
+    "name": "no-io-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.5349980559985852,
+    "user_s": 0.414338,
+    "system_s": 0.250307,
+    "maxrss_kib": 32052
+  },
+  {
+    "name": "no-io-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.057392990001972066,
+    "user_s": 0.042816,
+    "system_s": 0.01394,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "no-io-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.12010883099719649,
+    "user_s": 0.107516,
+    "system_s": 0.012057,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.007948464000946842,
+    "user_s": 0.0018729999999999999,
+    "system_s": 0.009367,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.8757186260008893,
+    "user_s": 0.761863,
+    "system_s": 0.372805,
+    "maxrss_kib": 50072
+  },
+  {
+    "name": "read-boundaries-order-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.03699079799844185,
+    "user_s": 0.027242,
+    "system_s": 0.00908,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "read-boundaries-order-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/read-boundaries-order.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.10743493900008616,
+    "user_s": 0.096582,
+    "system_s": 0.01006,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-pp",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.vk"
+    ],
+    "exit": 0,
+    "wall_s": 0.011006373002601322,
+    "user_s": 0.005977,
+    "system_s": 0.006973999999999999,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-prove",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.791558058001101,
+    "user_s": 0.687507,
+    "system_s": 0.378972,
+    "maxrss_kib": 50596
+  },
+  {
+    "name": "all-write-lengths-verify",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.json"
+    ],
+    "exit": 0,
+    "wall_s": 0.045550112998171244,
+    "user_s": 0.037010999999999995,
+    "system_s": 0.008002,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "all-write-lengths-reductions",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/rejection-probe",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.vk",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.json",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/all-write-lengths.proof"
+    ],
+    "exit": 0,
+    "wall_s": 0.10590225299893063,
+    "user_s": 0.092264,
+    "system_s": 0.013037,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-write-0",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid-write-0.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.013649413998791715,
+    "user_s": 0.003312,
+    "system_s": 0.01325,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-write-9",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid-write-9.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.012003168001683662,
+    "user_s": 0.000932,
+    "system_s": 0.013992,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-input-31",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input-31.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.0036206780023348983,
+    "user_s": 0.0,
+    "system_s": 0.0029809999999999997,
+    "maxrss_kib": 17408
+  },
+  {
+    "name": "invalid-input-33",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-next/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/no-io.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/input-33.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-gates/native/invalid.json"
+    ],
+    "exit": 1,
+    "wall_s": 0.002349517999391537,
+    "user_s": 0.0,
+    "system_s": 0.001761,
+    "maxrss_kib": 17408
+  }
+]

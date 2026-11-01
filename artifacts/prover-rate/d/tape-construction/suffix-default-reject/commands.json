@@ -1,0 +1,15 @@
+[
+  {
+    "name": "trace",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-default-reject/frozen-bin/trace-receipt",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-default-reject/program.elf",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/suffix-default-reject/input.bin",
+      "1048576"
+    ],
+    "exit": 1,
+    "wall_s": 0.01219733000107226,
+    "cpu_s": 0.011665,
+    "maxrss_kib": 24484
+  }
+]

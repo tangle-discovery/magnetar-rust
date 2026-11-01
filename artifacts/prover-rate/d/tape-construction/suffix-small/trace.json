@@ -1,0 +1,12 @@
+{
+  "records": 8,
+  "log_t": 3,
+  "active_micro_rows": 3,
+  "first_halt_index": 3,
+  "halted_rows": 5,
+  "retired_rv64i": 3,
+  "active_fraction": 0.375,
+  "a_rom": 2,
+  "step_record_bytes": 144,
+  "output": ""
+}
