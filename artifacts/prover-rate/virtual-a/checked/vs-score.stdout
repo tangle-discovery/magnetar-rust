@@ -1,0 +1,1 @@
+{"actual_VS_virtual_instances_honest": 11, "changed_values_rejected": 11, "scope": "real execution, dual SIMD and VS -> consumers -> exact source residual checks; C3/PCS composition pending", "scorer_canaries_rejected": 4}

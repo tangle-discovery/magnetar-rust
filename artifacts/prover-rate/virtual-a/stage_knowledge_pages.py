@@ -16,7 +16,7 @@ DEST=ROOT.parent/'knowledge-proposals'
 code=[ROOT/p for p in ['crates/mprove/src/lib.rs','crates/mprove/src/memwire256.rs',
       'crates/mprove/src/memwire_stages256.rs','crates/mprove/src/virtual_discharge.rs',
       'crates/mprove/src/virtual_pullback.rs','crates/mprove/examples/virtual-consumer-probe.rs',
-      'crates/mprove/examples/virtual-trace-probe.rs']]
+      'crates/mprove/examples/virtual-trace-probe.rs','crates/mprove/examples/virtual-vs-probe.rs']]
 files=code+[p for p in OUT.iterdir() if p.is_file()]+[p for p in (OUT/'checked').iterdir() if p.is_file()]
 manifest=[]
 for p in sorted(files):

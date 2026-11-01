@@ -37,5 +37,8 @@ with tempfile.TemporaryDirectory(dir=OUT,prefix='frozen-recheck-') as directory:
             'native_c3':load('score_c3').assess(checked/'native-c3')}
     if 'PASS=14 FAIL=0 SKIP=0' not in (checked/'selfcheck.stdout').read_text():raise ValueError('selfcheck incomplete')
     result['selfcheck']={'pass':14,'fail':0,'skip':0}
+    if (checked/'vs-fibonacci.stdout').exists():
+        result['actual_vs_instances']={name:load('score_vs').assess((checked/('vs-'+name+'.stdout')).read_text())
+            for name in ['fibonacci','hot-cell-increment','shiftimm-64']}
     result['virtual_discharge']='UNKNOWN'
     print(json.dumps(result,sort_keys=True))

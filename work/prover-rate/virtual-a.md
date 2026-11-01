@@ -31,6 +31,24 @@ precede alpha, then one shared inner sumcheck yields per-segment claims. Input V
 point order is `[instance, local-column]`. Consumers prove that exact point and
 value, then return residual claims in each existing component's own order.
 
+Actual coupled VS/consumer parameters (requested RV64I ceiling4096, not a claim
+that the padded trace has4096rows):
+
+|Guest|a_rom|logT|T|log_m|segment subcubes|reduction field|
+|---|---:|---:|---:|---:|---:|---|
+|Fibonacci|6|7|128|13|48|F256|
+|hot-cell increment|5|5|32|13|48|F256|
+|64-bit immediate shifts|11|11|2048|13|47|F256|
+
+The coupled probe executes the real guest, builds both shared SIMD relations,
+verifies Virtual Spartan, then proves each of its11 virtual point/value
+instances using the new consumers. All33 honest instances pass exact residual
+checks against source tables; all33 changed-value instances reject. Shout,
+memory and state commitments are still simulated by exact source-data checks
+in this diagnostic: full C3/PCS composition remains pending. Exact argv,binary,
+ELF,seed and observed parameters are in
+[VS continuation provenance](../../artifacts/prover-rate/virtual-a/checked/vs-provenance.json).
+
 |Virtual segment|Implemented claim-taking consumer|Residual targets|
 |---|---|---|
 |Pc,Fetch|Shout linear lookup/address identities|existing OHF, key ROM|
@@ -77,6 +95,7 @@ Rerun from repo root:
 
 ```sh
 python3 artifacts/prover-rate/virtual-a/run_checks.py
+python3 artifacts/prover-rate/virtual-a/run_vs_checks.py
 ```
 
 The final source/binary/ELF/seed/argv/hardware/quota capsule is
@@ -96,3 +115,9 @@ C3 and selfcheck verdicts. The [frozen verdict](../../artifacts/prover-rate/virt
 does not run any delivered proof or report as code. Full modified Rust and
 scripts plus evidence pages are staged by `stage_knowledge_pages.py` under the
 workspace's `knowledge-proposals/`; no remote Knowledge write is claimed.
+
+Production consumer code and all157 checked source files match immutable code
+commit `b5348a3f7fe9bfa0079f92300e95832b37042682`, as recorded by
+[commit binding](../../artifacts/prover-rate/virtual-a/checked-commit-binding.json).
+The VS continuation changes only its native probe/checker and evidence; it
+asserts that every production source digest still matches that checked capsule.

@@ -130,6 +130,13 @@ Its helper proofs remain unintegrated into C3. Full completeness/composition,
 one total PCS argument, compact-key/program-free verification after integration,
 and the end-to-end soundness theorem remain root acceptance dependencies.
 
+Coupled compatibility check: `virtual-vs-probe` executes real Fibonacci,
+hot-cell-increment and64-bit immediate-shift guests, proves/verifies the actual
+dual-SIMD Virtual Spartan reduction, and feeds all11 emitted virtual point/value
+instances into their owners. All33 honest instances pass source-table residual
+checks; all33 changed values reject. ActualT128/32/2048,log_m13,F256. It sends no
+commitments and does not claim terminal PCS authentication or C3 closure.
+
 `c3-value-points.patch` is an unapplied, focused *intermediate* patch for root:
 it wires existing Twist/Shift instances to VS points and checks values, using a
 new transcript version. `git apply --check` passes. It has not been compiled or

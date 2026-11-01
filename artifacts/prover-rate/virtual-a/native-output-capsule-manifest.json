@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "4d573220457f837183ccca53e00c9ec8279abac09e26930b4a2c78a10d746079",
+  "archive_sha256": "2d28d2fbe7fb1f017ebacce1208897769b6519bf7030d07082064ef21e2c67a0",
   "files": [
     {
       "path": "artifacts/prover-rate/virtual-a/checked/build.stderr",
@@ -895,6 +895,101 @@
       "path": "artifacts/prover-rate/virtual-a/checked/trace-stream-copy.stdout",
       "bytes": 420,
       "sha256": "23ac4fe7311b113090a1febf86c20e4f39641dc8dc90acd2376911ec10cf205d"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-build.stderr",
+      "bytes": 36276,
+      "sha256": "168db7f1b002120f0ff28cb22d23209f9280ea1a2e47063e712f1d49aaa0305d"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-commands.json",
+      "bytes": 3969,
+      "sha256": "0a909d30dfc6c4c3c11953f2440e5c19411fbb9ce120ef04f4fb3ab852e55d5c"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-fibonacci-score.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-fibonacci-score.stdout",
+      "bytes": 223,
+      "sha256": "92e1ccbfe9bef5caedcb454238c6df07eed54d4cf4f373c627974dbca171509e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-fibonacci.stderr",
+      "bytes": 112,
+      "sha256": "1bf1a255dab83e88de819ab9eecb5b7f4dd888e368a9a8378fe645821fbe31b5"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-fibonacci.stdout",
+      "bytes": 581,
+      "sha256": "deddf6c100f743199ec48686a9c6a9aa38eed300724ffbe569c32b4eb47c7985"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-hot-cell-increment-score.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-hot-cell-increment-score.stdout",
+      "bytes": 223,
+      "sha256": "92e1ccbfe9bef5caedcb454238c6df07eed54d4cf4f373c627974dbca171509e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-hot-cell-increment.stderr",
+      "bytes": 111,
+      "sha256": "7c6b987ed3d8fe7aa031fed242ef5c72ffe1352a595374e532af7de9e239d229"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-hot-cell-increment.stdout",
+      "bytes": 581,
+      "sha256": "deddf6c100f743199ec48686a9c6a9aa38eed300724ffbe569c32b4eb47c7985"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-provenance.json",
+      "bytes": 5521,
+      "sha256": "386473c78d808c2422623564caebbd8dd6c4d569e76b0b02575f3d2d4aaea75e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-score.stdout",
+      "bytes": 223,
+      "sha256": "92e1ccbfe9bef5caedcb454238c6df07eed54d4cf4f373c627974dbca171509e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-shiftimm-64-score.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-shiftimm-64-score.stdout",
+      "bytes": 223,
+      "sha256": "92e1ccbfe9bef5caedcb454238c6df07eed54d4cf4f373c627974dbca171509e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-shiftimm-64.stderr",
+      "bytes": 115,
+      "sha256": "12c1ba0756928f1335107a5f99ca2eeb1f63e6bbc3f881bfa7a9332bcb11717a"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs-shiftimm-64.stdout",
+      "bytes": 581,
+      "sha256": "deddf6c100f743199ec48686a9c6a9aa38eed300724ffbe569c32b4eb47c7985"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs.stderr",
+      "bytes": 36412,
+      "sha256": "f5dff417668c93230977028b546cff2ccbaa0eb75f9909da3831b2b5030c533e"
+    },
+    {
+      "path": "artifacts/prover-rate/virtual-a/checked/vs.stdout",
+      "bytes": 581,
+      "sha256": "deddf6c100f743199ec48686a9c6a9aa38eed300724ffbe569c32b4eb47c7985"
     },
     {
       "path": "artifacts/prover-rate/virtual-a/native-c3/VS-round-message/proof.bin",
