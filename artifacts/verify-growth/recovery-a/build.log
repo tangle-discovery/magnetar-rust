@@ -1096,3 +1096,14 @@ warning: variable `r_G` should have a snake case name
 4020 |     let r_G = r.fields256(nrg)?;
      |         ^^^ help: convert the identifier to snake case: `r_g`
 
+warning: `mprove` (lib) generated 78 warnings (run `cargo fix --lib -p mprove` to apply 33 suggestions)
+warning: unused variable: `log_t`
+  --> crates/mprove/src/bin/witness-check.rs:36:13
+   |
+36 |         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
+   |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_log_t`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: `mprove` (bin "witness-check") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 20.16s

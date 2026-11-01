@@ -1,0 +1,1320 @@
+{
+  "source_commit": "eafbdcf1482683dd8ec95a84fa3b99bb358b410f",
+  "source_diff": "",
+  "recovery_base": "e51a5ba",
+  "guest_source": "da8358f",
+  "repair_source": "3dd59d5",
+  "host": "0a2c9d0ca406",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "compile_argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/rvrun-before.rs",
+    "--extern",
+    "normalize=/home/agent/workspace/repo/target/release/libnormalize.rlib",
+    "-L",
+    "dependency=/home/agent/workspace/repo/target/release/deps",
+    "-o",
+    "/home/agent/workspace/repo/target/recovery-rvrun-before"
+  ],
+  "before_binary_sha256": "a7be0147426484b2ab7deaf52e96a015120e2128ad7be6b6443037f1666bd8ce",
+  "fixed_binary_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "script_sha256": "d8696813b8428b6ef1e3ae5532ab97e6ce209f0d00dda79f1a9a9835ebeb0e6b",
+  "repair_source_sha256": "4997bb8ac4613f868c9f876490df1690f4564e85a36f1fe9fc3780c7ab78a7fc",
+  "qemu_version": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "qemu_binary_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f",
+  "before_mismatches": 15,
+  "fixed_mismatches": 0,
+  "qemu_mismatches": 0,
+  "rows": [
+    {
+      "guest": "fibonacci",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "retired": 108,
+      "expected_hex": "0000000000000000",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "107"
+          ],
+          "ceiling": 107,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 107\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "108"
+          ],
+          "ceiling": 108,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "109"
+          ],
+          "ceiling": 109,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "107"
+          ],
+          "ceiling": 107,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 107 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "108"
+          ],
+          "ceiling": 108,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "109"
+          ],
+          "ceiling": 109,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "0000000000000000\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "fibonacci",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "retired": 108,
+      "expected_hex": "c04d91d4175b9ee1",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "107"
+          ],
+          "ceiling": 107,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 107\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "108"
+          ],
+          "ceiling": 108,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "109"
+          ],
+          "ceiling": 109,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "107"
+          ],
+          "ceiling": 107,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 107 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "108"
+          ],
+          "ceiling": 108,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "109"
+          ],
+          "ceiling": 109,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "c04d91d4175b9ee1\n",
+          "stderr": "cycles: 108\n",
+          "should_halt": true,
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "fibonacci",
+      "seed_hex": "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "retired": 118,
+      "expected_hex": "01f250ac41e02779",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "117"
+          ],
+          "ceiling": 117,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 117\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "118"
+          ],
+          "ceiling": 118,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "119"
+          ],
+          "ceiling": 119,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "117"
+          ],
+          "ceiling": 117,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 117 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "118"
+          ],
+          "ceiling": 118,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "119"
+          ],
+          "ceiling": 119,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "01f250ac41e02779\n",
+          "stderr": "cycles: 118\n",
+          "should_halt": true,
+          "match": true
+        }
+      ]
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "retired": 5535,
+      "expected_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5534\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 5534 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/keccak-f1600.0.jsonl",
+        "observed_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+        "ecalls": 30,
+        "match": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "retired": 5535,
+      "expected_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5534\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 5534 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/keccak-f1600.1.jsonl",
+        "observed_hex": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+        "ecalls": 30,
+        "match": true
+      }
+    },
+    {
+      "guest": "keccak-f1600",
+      "seed_hex": "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "retired": 5535,
+      "expected_hex": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 0,
+          "stdout": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a\n",
+          "stderr": "cycles: 5534\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5534"
+          ],
+          "ceiling": 5534,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 5534 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5535"
+          ],
+          "ceiling": 5535,
+          "exit": 0,
+          "stdout": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "5536"
+          ],
+          "ceiling": 5536,
+          "exit": 0,
+          "stdout": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a\n",
+          "stderr": "cycles: 5535\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/keccak-f1600.2.jsonl",
+        "observed_hex": "05ce3113ad317271f606ecb87d12d2ae08471da15f88c7f82f9c1028c7659f1218c5323cd36e6cdd9ecfd305c3212a4cffa3facfa95855e81d1ad7870c8236790ad9d01ebe92981f011959fabdf639e4fd24113231ecd6a9f0bb835451bcb71e138e0748cd51f1c8be761f35c00b07559458a941b3d36b2bd876bedf80dbd0b8cf11828904c866bfbe522404871693f95996833210acc5f52fcfc70b10c3ec710a3ed5cb7f93cf138af2d4f7116ced1bc01bbf599668801d606bd081f2b0cc4736c7b991f23c247a",
+        "ecalls": 30,
+        "match": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "retired": 23417,
+      "expected_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23418"
+          ],
+          "ceiling": 23418,
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 23416 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "23418"
+          ],
+          "ceiling": 23418,
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/sha256-merkle-path.0.jsonl",
+        "observed_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+        "ecalls": 9,
+        "match": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "retired": 23417,
+      "expected_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23418"
+          ],
+          "ceiling": 23418,
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 23416 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "--cycles",
+            "23418"
+          ],
+          "ceiling": 23418,
+          "exit": 0,
+          "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+          "stderr": "cycles: 23417\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/sha256-merkle-path.1.jsonl",
+        "observed_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+        "ecalls": 9,
+        "match": true
+      }
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "seed_hex": "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "retired": 23416,
+      "expected_hex": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac",
+      "native": [
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 0,
+          "stdout": "\n",
+          "stderr": "cycles: 4096\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23415"
+          ],
+          "ceiling": 23415,
+          "exit": 0,
+          "stdout": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac\n",
+          "stderr": "cycles: 23415\n",
+          "should_halt": false,
+          "match": false
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 0,
+          "stdout": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "before",
+          "argv": [
+            "/home/agent/workspace/repo/target/recovery-rvrun-before",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "4096"
+          ],
+          "ceiling": 4096,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23415"
+          ],
+          "ceiling": 23415,
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 23415 instructions\n",
+          "should_halt": false,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23416"
+          ],
+          "ceiling": 23416,
+          "exit": 0,
+          "stdout": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": true,
+          "match": true
+        },
+        {
+          "binary": "fixed",
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+            "6216e0f12acaccd50dd740bf0e6def94fff9b58fd14334ee041089271ab7ff75",
+            "--cycles",
+            "23417"
+          ],
+          "ceiling": 23417,
+          "exit": 0,
+          "stdout": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac\n",
+          "stderr": "cycles: 23416\n",
+          "should_halt": true,
+          "match": true
+        }
+      ],
+      "qemu": {
+        "log": "artifacts/verify-growth/recovery-a/qemu/sha256-merkle-path.2.jsonl",
+        "observed_hex": "3c1c8b443a58d888cad89a603a172fe9c91e3a643bf3aed33a77af3bf2b21dac",
+        "ecalls": 9,
+        "match": true
+      }
+    }
+  ],
+  "scope": "Halt status, exact retirement and current guest output only; no budget pass, proof soundness or private acceptance claim."
+}
