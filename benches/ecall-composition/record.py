@@ -12,6 +12,9 @@ import subprocess
 import tarfile
 import zlib
 
+if not __debug__:
+    raise RuntimeError("evidence checks require assertions; run without python -O")
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def digest(data):

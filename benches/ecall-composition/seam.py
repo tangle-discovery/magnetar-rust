@@ -3,6 +3,9 @@
 import difflib
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("seam checks require assertions; run without python -O")
+
 ROOT = Path(__file__).resolve().parents[2]
 
 def replace(source, old, new):

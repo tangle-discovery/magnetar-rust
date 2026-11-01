@@ -14,6 +14,9 @@ from pathlib import Path
 import tarfile
 import zlib
 
+if not __debug__:
+    raise RuntimeError("evidence checks require assertions; run without python -O")
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
