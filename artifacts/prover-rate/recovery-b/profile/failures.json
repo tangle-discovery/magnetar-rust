@@ -34,5 +34,30 @@
     "exit": 128,
     "error": "Author identity unknown",
     "next": "set local repository Codex Worker identity"
+  },
+  {
+    "argv": [
+      "independent-profile-calibration.py",
+      "calibration-packet.json",
+      "--source",
+      "78ae09dd3286bb623dd6389ac119350f58335773",
+      "--prover-hash",
+      "7d31602c9e580564ce8b1184df8d7eaaaeed03bb7df77e8bac6a966a961acfcd"
+    ],
+    "error": "ValueError: frozen source/prover mismatch",
+    "next": "correct prover hash selected by name; independent rerun PASS"
+  },
+  {
+    "argv": [
+      "python3",
+      "-"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "error": "FileNotFoundError: /home/agent/workspace/repo/repo/artifacts/prover-rate/recovery-b/profile/frozen.json",
+    "next": "absolute path rerun PASS"
+  },
+  {
+    "kind": "freeze ordering limitation",
+    "detail": "frozen.json with source manifest, rustc -Vv, binary/seed/ELF hashes was written before first calibration proof; additional compiler executable byte hashes were written just after starting small calibration. All recorded identities were validated before e20 launch. No claim of pre-calibration executable-byte-hash capture."
   }
 ]

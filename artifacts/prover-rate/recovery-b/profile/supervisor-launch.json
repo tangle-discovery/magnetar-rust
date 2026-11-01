@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/driver.py",
+    "e20"
+  ],
+  "cwd": "/home/agent/workspace/frozen-78ae09d",
+  "supervisor_pid": 19519,
+  "controller_pid": 19543,
+  "utc": "2026-11-01T04:01:49Z",
+  "no_timeout": true,
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773"
+}
