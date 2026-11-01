@@ -1,0 +1,54 @@
+{
+  "kind": "process",
+  "source": "f1b9fcf",
+  "manager_sandbox": "sandbox-226ad8fdd930",
+  "model": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "workers": [
+    {
+      "lane": "anatomy",
+      "workerId": "magnetar-rust-sandbox-20261101b:s2:s0",
+      "state": "admitted/acquiring; native and sandbox identities awaiting worker evidence",
+      "profileDigest": "sha256:732ade4836c6af9aca5a68eeccbe5d1334980ac4f9ed856b55fdd766f7916460"
+    },
+    {
+      "lane": "tape",
+      "workerId": "magnetar-rust-sandbox-20261101b:s2:s1",
+      "state": "admitted/acquiring; native and sandbox identities awaiting worker evidence",
+      "profileDigest": "sha256:b74e2e2f9a4b666efc8eed899455f633ed2840f4dc862763a3f450e488dd870b"
+    },
+    {
+      "lane": "shout",
+      "workerId": "magnetar-rust-sandbox-20261101b:s2:s2",
+      "state": "down before first model action",
+      "profileDigest": "sha256:586e1a6a0118b48c9e9bea82cabd304c55ea59d57ffa96056d85871021566ac4",
+      "failure": "coordination public endpoint preflight failed: timed out",
+      "attemptId": "magnetar-rust-sandbox-20261101b:s2:s2:attempt:cf169f6d-1e7a-42f4-89c8-66d788b5ebd1",
+      "materializationReceiptDigest": "sha256:ff34cbf5e2f6a84a08f0d2081acfdff3ac9cf1cd7b1bf12dc50e8ccbb32bb6f0",
+      "trace": "unavailable: trace-source-unavailable",
+      "iterations": 0
+    }
+  ],
+  "admission_failures": [
+    {
+      "kind": "invalid-profile",
+      "reason": "resources.skills[0]: path must be relative to the manager workspace, not absolute (/home/agent/skills/research-director/SKILL.md)",
+      "repair": "copied exact canonical bytes to workspace relative paths; verified sha256 in accepted admission receipt"
+    },
+    {
+      "kind": "budget-exhausted",
+      "reason": "iterations has 30 free now and 160 held by your running workers; requested 200; at most190fits",
+      "repair": "tape and shout each admitted with15iterations/100000tokens; anatomy160iterations/300000tokens"
+    }
+  ],
+  "current_e20_bytes": "UNKNOWN",
+  "inherited_07_bytes": 905316,
+  "inherited_07_mosaic_bytes": 566152,
+  "target_security_bits": 120,
+  "established_security_bits": 0
+}
