@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://files01.core.ac.uk/download/690750245.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://dizidizidi.github.io/",
+    "resolved_url": "https://dizidizidi.github.io/",
+    "bytes": 15819,
+    "sha256": "e897cf25c17d55530b06cba9825c6db1f4886c729404585260bf2e3084d87300",
+    "file": "artifacts/noninteractive-b/late-primary-1.html",
+    "is_pdf": false
+  },
+  {
+    "url": "https://eprint.iacr.asia/2025/2166.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://eprint.iacr.asia/2025/2166",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

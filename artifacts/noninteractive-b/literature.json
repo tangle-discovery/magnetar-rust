@@ -36,6 +36,7 @@
       "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
       "pdf_pages": [
         5,
+        13,
         14
       ],
       "status": "raw bytes retrieved and read"
@@ -82,5 +83,7 @@
       "status": "HTTP403; no finite theorem constants imported",
       "sha256": "UNKNOWN"
     }
-  ]
+  ],
+  "late_full_paper_retrieval": "artifacts/noninteractive-b/late-primary-retrieval.json",
+  "late_full_paper_result": "Latest official revision still inaccessible; CORE indexed a January1,2026 paper but raw PDF403; no full-paper theorem/constant imported."
 }

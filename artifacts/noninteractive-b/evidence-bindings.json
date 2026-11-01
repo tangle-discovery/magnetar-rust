@@ -30,7 +30,7 @@
     "artifacts/noninteractive-b/last-primary-retrieval.json": "d055df09b8b39ae80ac91a1e6ea76f1b7c100a1c01a617e82465ff2f38f9905d",
     "artifacts/noninteractive-b/fallback-retrieval.json": "ebe38ff83cf909a457a0aea88e96f061f778513e4a8ae0fc9a8de54b8fc148a9",
     "artifacts/noninteractive-b/proximity-retrieval.json": "ed5573195b26a6007208afb4755f9a92e63a6343dea8cac36699a70beb4df885",
-    "artifacts/noninteractive-b/literature.json": "8372cb7a5aa21a44a772136a7b0dcacbf358c7a11c9c0ad982cd89059a79cec7",
+    "artifacts/noninteractive-b/literature.json": "44c9346e8aaddf9a82345aa9e074795dce72123734a496dda0d914cca9cb9841",
     "artifacts/noninteractive-b/reader-check.json": "3fd8b7efe3b29eb100ab1a961361f943b72fe955264edc8e6d58defbca80921d",
     "artifacts/noninteractive-b/method-log.json": "0181f71c2045dd7fedfda503b55d505a80eb056748a5e45e1a3c74ec82980f1b",
     "work/noninteractive/b.md": "91db5c9efba7f05477048ac85c790f5976c9023790391a4b29b35907873579dd",
@@ -48,7 +48,9 @@
     "artifacts/noninteractive-b/shared-source.stdout": "46223b3d53f8e988014a679cb02bb57063c4d27f7fbace44305c1d1fa6c3415e",
     "artifacts/noninteractive-b/terminal-exit-receipt.json": "e7d918a8d9554e5a05b80dad1a54aa3650aa07bae807bbd8536c62766451b167",
     "artifacts/noninteractive-b/terminal.stdout": "b5ae6af2cd1cc6cb622ce28d24c99a926e2bbdf7201f5c33caf8a9121f24cda9",
-    "artifacts/noninteractive-b/terminal-require.stdout": "b5ae6af2cd1cc6cb622ce28d24c99a926e2bbdf7201f5c33caf8a9121f24cda9"
+    "artifacts/noninteractive-b/terminal-require.stdout": "b5ae6af2cd1cc6cb622ce28d24c99a926e2bbdf7201f5c33caf8a9121f24cda9",
+    "work/noninteractive/b-root-handoff.md": "02ce7869d1b00e16020637a74d4268e4e83b0bd2a83e435da23bba6607debd24",
+    "artifacts/noninteractive-b/late-primary-retrieval.json": "b8185065cfeb885983585d278bbcea61bbeea2be144b324cf5b38ff018fdbdcf"
   },
   "production_crypto_sources_unchanged": true,
   "prior_native_session_continuity": "UNKNOWN",
