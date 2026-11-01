@@ -1,0 +1,4 @@
+{"wall_s": 0.07195987399973092, "cpu_s": 0.0, "rss_kib": 5228, "hwm_kib": 5228, "threads": 1, "state": "R"}
+{"wall_s": 0.09524701199916308, "cpu_s": 0.0, "rss_kib": 9972, "hwm_kib": 9972, "threads": 1, "state": "R"}
+{"wall_s": 0.11563148899949738, "cpu_s": 0.01, "rss_kib": 11832, "hwm_kib": 11832, "threads": 1, "state": "R"}
+{"wall_s": 0.12561973899937584, "cpu_s": 0.02, "rss_kib": 12744, "hwm_kib": 12744, "threads": 1, "state": "R"}
