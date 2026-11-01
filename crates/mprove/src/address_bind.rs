@@ -56,6 +56,9 @@ pub enum Port {
     RegisterWrite,
     RamRead,
     RamWrite,
+    /// Compressed byte-address query on virtual RamWa. `bits` contains
+    /// its single claimed value; gamma holds the 32 column weights.
+    RamWriteByte,
 }
 
 #[derive(Clone, Debug)]
@@ -129,7 +132,9 @@ fn expressions(layout: &Layout, query: &AddressQuery) -> Result<Vec<Vec<Expr>>, 
     let ecall = Expr::column(c.fclass(class::ECALL));
     let weff = Expr::column(c.fl(flags_bits::WEFF));
     let g = &query.gamma;
-    if query.point.len() != layout.log_t as usize || query.bits.len() != g.len() {
+    if query.point.len() != layout.log_t as usize
+        || if matches!(query.port, Port::RamWriteByte) { query.bits.len() != 1 }
+           else { query.bits.len() != g.len() } {
         return Err("address binding query shape".into());
     }
     match query.port {
@@ -172,17 +177,21 @@ fn expressions(layout: &Layout, query: &AddressQuery) -> Result<Vec<Vec<Expr>>, 
             };
             Ok(vec![
                 vec![load, weighted(c.a(alu_bits::SUM, 3), &g[..29])],
-                vec![store, weighted(c.ram_wa + 3, &g[..29])],
+                vec![store, weighted(c.a(alu_bits::SUM, 3), &g[..29])],
                 vec![idle, Expr::constant(g[29])],
             ])
         }
         Port::RamWrite if g.len() == crate::ram_init::SELECTOR_BITS => {
             let store = Expr::column(c.fl(flags_bits::STORE_EN));
             Ok(vec![
-                vec![store.clone(), weighted(c.ram_wa + 3, &g[..29])],
+                vec![store.clone(), weighted(c.a(alu_bits::SUM, 3), &g[..29])],
                 vec![store.complement(), Expr::constant(g[29])],
             ])
         }
+        Port::RamWriteByte if g.len() == 32 => Ok(vec![vec![
+            Expr::column(c.fclass(class::STORE)),
+            weighted(c.a(alu_bits::SUM, 3), &g[3..]),
+        ]]),
         _ => Err("unsupported address binding port or width".into()),
     }
 }
@@ -202,6 +211,7 @@ fn bind(ts: &mut Transcript, layout: &Layout, q: &AddressQuery) {
         Port::RegisterWrite => 3,
         Port::RamRead => 4,
         Port::RamWrite => 5,
+        Port::RamWriteByte => 6,
     };
     msumcheck::absorb_frame(
         ts,
@@ -223,10 +233,23 @@ fn absorb_final(ts: &mut Transcript, proof: &AddressProof) {
     );
 }
 fn claim(q: &AddressQuery) -> F {
+    if matches!(q.port, Port::RamWriteByte) { return q.bits[0]; }
     q.bits
         .iter()
         .zip(&q.gamma)
         .fold(F::ZERO, |s, (&b, &g)| s.add(b.mul(g)))
+}
+
+/// Convert a verifier-owned [cycle,byte-address-bit] query into the
+/// Store-gated, aligned 32-bit SUM projection. This discharges RamWa
+/// without citing RamWa again or committing a second copy of its bits.
+pub fn ram_write_byte_query(layout: &Layout, point: &[F], value: F)
+    -> Result<AddressQuery, String>
+{
+    let n = layout.log_t as usize;
+    if point.len() != n + 5 { return Err("RamWa query geometry".into()); }
+    Ok(AddressQuery { port: Port::RamWriteByte, point: point[..n].to_vec(),
+        bits: vec![value], gamma: mpoly::eq_table256(&point[n..]) })
 }
 
 /// Prove the port-selection relation at the address argument's own query.
@@ -369,10 +392,10 @@ fn column_claims(
     cols.iter()
         .zip(values)
         .map(|(&column, &value)| {
-            let cube = layout
+            let (index, cube) = layout
                 .seg_subcubes()
-                .into_iter()
-                .find(|sc| {
+                .into_iter().enumerate()
+                .find(|(_, sc)| {
                     sc.id.is_some()
                         && column as u64 >= sc.start
                         && (column as u64) < sc.start + (1 << sc.log_len)
@@ -383,7 +406,13 @@ fn column_claims(
                 .map(|i| field(((offset >> i) & 1) as usize))
                 .collect();
             point.extend_from_slice(rho);
-            Ok((cube.id.unwrap().code(), point, value))
+            // Preserve full-layout indices even if the eventual PCS omits
+            // virtual components. Its verifier must explicitly remap them.
+            // A segment id and local width cannot identify repeated Alu cubes.
+            Ok((EXACT_COMPONENT | index as u32, point, value))
         })
         .collect()
 }
+
+/// Shared with the root's already checked A1 component-selector ABI.
+pub const EXACT_COMPONENT: u32 = 0x8000_0000;

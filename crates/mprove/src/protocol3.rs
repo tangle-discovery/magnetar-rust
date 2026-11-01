@@ -640,22 +640,46 @@ pub fn prove_vs(
     ts: &mut Transcript,
 ) -> Result<(VirtualProof, Vec<VirtualClaim>), String> {
     absorb_vs_statement(ts, sys.a_rom, sys.log_t, input32);
-    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, ts, &sys.w_rows, &sys.x)
+    // Keep the actual points produced by the packed engine. The old API
+    // returned empty placeholder points and required a second VS verifier
+    // replay before any real consumer could run. This observer forwards
+    // every absorb/draw unchanged and stores only O(log T + log m) fields.
+    let mut observed=VsPoints{transcript:ts,instance:Vec::new(),inner:Vec::new()};
+    let proof = virtual_spartan_prove(&sys.dual, &sys.seg, &mut observed, &sys.w_rows, &sys.x)
         .map_err(|e| format!("vs prove: {e:?}"))?;
-    let claims = sys_claims(&sys.seg, &proof);
+    if observed.instance.len()!=sys.log_t as usize || observed.inner.len()!=sys.dual.log_m() {
+        return Err("VS prover claim challenge schedule".into());
+    }
+    let claims = sys_claims(&sys.seg, &proof, &observed.instance, &observed.inner[1..]);
     Ok((proof, claims))
+}
+
+struct VsPoints<'a> {
+    transcript: &'a mut Transcript,
+    instance: Vec<F256>,
+    inner: Vec<F256>,
+}
+impl mspartan::ChallengeSource for VsPoints<'_> {
+    fn absorb_bytes(&mut self,d:u32,bytes:&[u8]) {self.transcript.absorb_bytes(d,bytes);}
+    fn challenge_field(&mut self,d:u32)->K {self.transcript.challenge_field(d)}
+    fn challenge_field256(&mut self,d:u32)->F256 {
+        let r=self.transcript.challenge_field256(d);
+        if d==dom::VS_RINST {self.instance.push(r);}
+        if d==dom::VS_INNER {self.inner.push(r);}
+        r
+    }
 }
 
 /// Recompute the per-segment claims from a proof (layout order, padding
 /// segments skipped — mirrors virtual_spartan_verify's output).
-fn sys_claims(seg: &SegmentLayout, proof: &VirtualProof) -> Vec<VirtualClaim> {
+fn sys_claims(seg: &SegmentLayout, proof: &VirtualProof, instance: &[F256], column: &[F256]) -> Vec<VirtualClaim> {
     seg.segments
         .iter()
         .zip(proof.v_seg.iter())
         .filter(|(s, _)| !s.padding)
         .map(|(s, &v)| VirtualClaim {
             poly: s.id,
-            point: Vec::new(), // filled by verify (rinst||r_i); prover-side ledger rows use the verify output
+            point: instance.iter().chain(&column[..s.log_len]).copied().collect(),
             value: v,
         })
         .collect()

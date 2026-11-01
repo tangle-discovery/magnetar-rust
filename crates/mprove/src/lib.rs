@@ -79,3 +79,9 @@ pub mod address_bind;
 pub mod memory_construction;
 
 pub mod ram_init;
+
+pub mod virtual_memory;
+pub mod virtual_ram;
+pub mod virtual_bytecode;
+pub mod virtual_owners;
+mod virtual_owner_codec;
