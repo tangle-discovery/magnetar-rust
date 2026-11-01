@@ -1,5 +1,5 @@
 //! Current C3 tape reduction and residual authentication controls.
-use mfield::tower256::F256;
+use mfield::{tower256::F256, K};
 use mprove::{audit, c3, memstages as tape, wire};
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -33,6 +33,21 @@ fn main() {
         if reordered != output { assert!(c3::verify_c3(&vk, &input, &reordered, &bytes).is_err()); }
     }
     assert!(c3::verify_c3_for_cycles(&vk, &input, &output, &bytes, proof.requested_cycles as u64 + 1).is_err());
+    let mut extended=output.clone(); extended.push(0);
+    assert!(c3::verify_c3(&vk,&input,&extended,&bytes).is_err());
+    if !output.is_empty() { assert!(c3::verify_c3(&vk,&input,&output[..output.len()-1],&bytes).is_err()); }
+    for mode in [0,1,2] {
+        let mut p=c3::c3_from_bytes(&bytes).unwrap();
+        let mut t=tape::tape_stage_from_bytes(&p.tape_section).unwrap();
+        match mode {
+            0=>t.scs.swap(0,1),
+            1=>{t.scs.pop();},
+            _=>t.d4=t.d4.add(F256{lo:K::ZERO,hi:K::ONE}),
+        }
+        p.tape_section=tape::tape_stage_to_bytes(&t);
+        assert!(c3::verify_c3(&vk,&input,&output,&c3::c3_to_bytes(&p)).is_err());
+        println!("REJECT tape-order/length/high-residual mode={mode}");
+    }
     let mut invalid = proof.tape_section.clone(); invalid.push(0);
     assert!(tape::tape_stage_from_bytes(&invalid).is_err());
     println!("TAPE_NATIVE_REJECTION_PASS");

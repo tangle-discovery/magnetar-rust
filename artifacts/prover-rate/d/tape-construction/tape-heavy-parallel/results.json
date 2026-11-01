@@ -1,0 +1,48 @@
+{
+  "legacy": {
+    "name": "legacy",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-source/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/tape-heavy.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/native/input.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/legacy.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/legacy.json"
+    ],
+    "exit": 0,
+    "wall_s": 12.829003797000041,
+    "cpu_s": 30.174734,
+    "maxrss_kib": 321332,
+    "proof_bytes": 757732,
+    "vk_bytes": 155,
+    "tape_wall_markers_s": 6.492
+  },
+  "contracted": {
+    "name": "contracted",
+    "argv": [
+      "/home/agent/workspace/repo/target-tape-source/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/tape-heavy.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/native/input.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/contracted.proof",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/prover-rate/d/tape-construction/tape-heavy-parallel/contracted.json"
+    ],
+    "exit": 0,
+    "wall_s": 9.336730956001702,
+    "cpu_s": 18.084454,
+    "maxrss_kib": 320272,
+    "proof_bytes": 757732,
+    "vk_bytes": 155,
+    "tape_wall_markers_s": 2.753
+  }
+}

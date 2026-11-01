@@ -1,0 +1,56 @@
+{
+  "state": "READY_FOR_ROOT_INDEPENDENT_GATE",
+  "scope": "all nine tape prover constructions; C3/verifier/PCS/fields/VS engines unchanged",
+  "base": "d2b45fc3 (requested e928eeb7 merged with retained checkout)",
+  "measured_source": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "worker_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebffae7e3ae",
+  "knowledge_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/tape-construction.md",
+  "entry_patch": "artifacts/prover-rate/d/tape-construction/integration.patch",
+  "owned_sources": [
+    "crates/mprove/src/tape_construction.rs",
+    "crates/mprove/src/tape_construction/routed.rs"
+  ],
+  "checks": [
+    "locked offline release build",
+    "selfcheck 14 PASS,0 FAIL,0 SKIP",
+    "fresh current-binding",
+    "four dense/legacy differential properties",
+    "four full tape scenarios including 5000 output bytes",
+    "native I/O, malformed lengths, statement/order/reduction/residual rejection",
+    "fresh rerun.sh passes"
+  ],
+  "bytes_added": 0,
+  "key_bytes_added": 0,
+  "error_terms_added": 0,
+  "conditional_tape_degrees_measured": 677,
+  "conditional_tape_degrees_worst_pin": 1652,
+  "inherited_conditional_direct_terms": 309,
+  "established_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af OPEN",
+  "full_e20_launches": 0,
+  "independent_review_pending": [
+    "proof-size peer: exact suffix marginalization and individual finals",
+    "proof-size peer: prefix hint projection and empty-output pair-closure",
+    "root: replicate source gates and benchmark on matched native host",
+    "root: shared C3 and current terminal PCS integration",
+    "communicator: final page cold-reader check"
+  ],
+  "knowledge_delivery": "NOT_SENT: Runtime tools not served; exact proposal batches follow",
+  "descendants": [],
+  "utc": "2026-11-01T13:17:08.843932+00:00",
+  "final_gate_receipt": "rerun-parallel.log",
+  "final_matched_pair": "paired-final/results.json",
+  "tape_heavy_pair": "tape-heavy-parallel/results.json",
+  "serial_loser": "tape-heavy/results.json",
+  "small_case_caveat": "fixed overhead regresses the smallest trace cases",
+  "reader_review_status": "prose metrics recorded; render UNKNOWN (no Chromium), cold readers UNKNOWN (Runtime absent)",
+  "source_delta_files": [
+    "crates/mprove/src/lib.rs",
+    "crates/mprove/src/memstages.rs",
+    "crates/mprove/src/tape_construction.rs",
+    "crates/mprove/src/tape_construction/routed.rs"
+  ],
+  "current_source_clean": true,
+  "shared_source_import": "lib.rs and memstages.rs full files are artifact snapshots; apply integration.patch to root current shared files, retain root integration authority"
+}

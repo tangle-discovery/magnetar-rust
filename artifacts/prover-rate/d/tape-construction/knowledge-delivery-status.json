@@ -1,6 +1,9 @@
 {
-  "state": "NOT_ATTEMPTED",
-  "reason": "knowledge_record and ask_parent tools not served; no configured MCP servers",
-  "partial_proposal": "knowledge-routed-partial-proposal.json",
-  "utc": "2026-11-01T13:06:01.934267+00:00"
+  "state": "NOT_SENT",
+  "reason": "Runtime knowledge_record, knowledge_read and ask_parent tools not served; no configured MCP bridge; zero write calls, no duplicated unresolved write",
+  "final_batches": "knowledge-final-batches/manifest.json",
+  "canonical_work_page": "pages/magnetar-rust-sandbox/work/prover-rate-d/tape-construction.md",
+  "partial_snapshots": "earlier proposal JSON files are retained historical checkpoints; final_batches supersedes them",
+  "root_action": "submit exact final proposal batches once, consume receipts; independently gate scoped source before integration",
+  "utc": "2026-11-01T13:29:53.557293+00:00"
 }

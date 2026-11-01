@@ -1,0 +1,24 @@
+{
+  "prose": {
+    "words": 1313,
+    "meta": {
+      "sentences": 0,
+      "share": 0,
+      "selfReferences": {}
+    },
+    "slop": {
+      "count": 0,
+      "per100Words": 0,
+      "byWord": {}
+    },
+    "numbers": {
+      "total": 32,
+      "traced": 32,
+      "untraced": 0,
+      "share": 100
+    }
+  },
+  "render": "UNKNOWN: no Chromium",
+  "cold_readers": "UNKNOWN: Runtime spawn not served; root communicator owns reader review",
+  "cold_reader_pass_claimed": false
+}

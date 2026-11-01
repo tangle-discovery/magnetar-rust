@@ -5,10 +5,11 @@ ROOT=pathlib.Path(__file__).resolve().parents[4]
 HERE=pathlib.Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'scripts/referee'))
 from rvasm import asm,write_elf
-BIN=ROOT/'target-tape-source/release'
-ENV=os.environ|{'PATH':'/opt/cache/cargo/bin:'+os.environ['PATH'],'CARGO_TARGET_DIR':str(ROOT/'target-tape-source'),'MAGNETAR_THREADS':'4','MAGNETAR_TAPE_CONSTRUCTION_REPORT':'1'}
+TARGET=pathlib.Path(os.environ.get('TAPE_TARGET_DIR',ROOT/'target-tape-source')).resolve()
+BIN=TARGET/'release'
+ENV=os.environ|{'PATH':'/opt/cache/cargo/bin:'+os.environ['PATH'],'CARGO_TARGET_DIR':str(TARGET),'MAGNETAR_THREADS':'4','MAGNETAR_TAPE_CONSTRUCTION_REPORT':'1'}
 ENV.pop('RUSTC_WRAPPER',None)
-OUT=HERE/'native';OUT.mkdir(exist_ok=False)
+OUT=HERE/(sys.argv[1] if len(sys.argv)>1 else 'native');OUT.mkdir(exist_ok=False)
 receipts=[]
 def run(name,argv,success=True,env=ENV):
     begin=time.monotonic()
@@ -49,7 +50,9 @@ for name,words,expected in programs:
     run(name+'-verify',[BIN/'magnetar-verify','--vk',vk,'--cycles','4096','--proof',proof,'--public',public])
     actual=json.loads(public.read_text());assert bytes.fromhex(actual['output'])==expected,(name,actual,expected.hex())
     assert actual['input']==seed.hex();assert vk.stat().st_size<=4096
-    run(name+'-reductions',[HERE/'rejection-probe',vk,public,proof])
+    run(name+'-reductions',[pathlib.Path(os.environ.get('TAPE_REJECTION_PROBE',HERE/'rejection-probe')),vk,public,proof])
+    if OUT.name!='native':
+        assert proof.read_bytes()==(HERE/'native'/(name+'.proof')).read_bytes(),name+' differs from frozen incumbent'
 for length in [0,9]:
     program=elf('invalid-write-'+str(length),[asm('addi','a0','zero',1)]+emit(length)+exit0())
     run('invalid-write-'+str(length),[BIN/'magnetar-prove','--program',program,'--input',OUT/'input.bin','--cycles','4096','--proof',OUT/'invalid.proof','--public',OUT/'invalid.json'],False)

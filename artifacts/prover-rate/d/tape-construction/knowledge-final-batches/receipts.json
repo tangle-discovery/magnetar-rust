@@ -1,0 +1,92 @@
+[
+  {
+    "batch": "batch-000.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-001.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-002.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-003.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-004.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-005.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-006.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-007.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-008.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-009.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-010.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-011.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-012.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-013.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  },
+  {
+    "batch": "batch-014.json",
+    "state": "NOT_SENT",
+    "receipt": null,
+    "reason": "tool unavailable; exact proposal retained; root submits once"
+  }
+]

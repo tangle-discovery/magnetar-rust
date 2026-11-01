@@ -4,7 +4,7 @@ import hashlib,json,os,pathlib,platform,struct,subprocess,sys,time
 ROOT=pathlib.Path(__file__).resolve().parents[4];HERE=pathlib.Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'scripts/referee'))
 from rvasm import asm,write_elf
-OUT=HERE/'paired';OUT.mkdir(exist_ok=False)
+OUT=HERE/(sys.argv[1] if len(sys.argv)>1 else 'paired');OUT.mkdir(exist_ok=False)
 BIN=ROOT/'target-tape-source/release';COUNT=ROOT/'target-tape-count/trace-receipt'
 ENV=os.environ|{'PATH':'/opt/cache/cargo/bin:'+os.environ['PATH'],'MAGNETAR_THREADS':'4','MAGNETAR_TIMING':'1','MAGNETAR_TAPE_CONSTRUCTION_REPORT':'1'}
 ENV.pop('RUSTC_WRAPPER',None)

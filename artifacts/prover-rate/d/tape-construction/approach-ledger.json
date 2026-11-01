@@ -1,0 +1,40 @@
+[
+  {
+    "route": "seven cycle-first suffix contractions",
+    "state": "measured predecessor",
+    "source": "de724304",
+    "evidence": "paired/results.json",
+    "decision": "retained as checkpoint; extend routed checks"
+  },
+  {
+    "route": "all-nine run representation, serial prefix",
+    "state": "measured, superseded",
+    "source": "fefd3b8e",
+    "evidence": [
+      "paired-routed/results.json",
+      "tape-heavy/results.json"
+    ],
+    "decision": "CPU falls but tape-heavy wall time regresses; preserve result and fix stage parallelism"
+  },
+  {
+    "route": "all-nine runs with independent prefix chunks",
+    "state": "checked and measured; root review pending",
+    "source": "7a816239",
+    "evidence": [
+      "paired-final/results.json",
+      "tape-heavy-parallel/results.json",
+      "rerun-parallel.log"
+    ],
+    "decision": "root independently reviews and reproduces; choose any e20 follow-up"
+  },
+  {
+    "route": "field kernel tuning",
+    "state": "deferred",
+    "decision": "required regime/security claims remain OPEN; shared kernel owner untouched"
+  },
+  {
+    "route": "read-side input mux redesign",
+    "state": "existing uniform public input retained",
+    "decision": "VS live owner controls read-side arithmetization; fixed32 input boundary/zero-padding/order are native-tested here"
+  }
+]

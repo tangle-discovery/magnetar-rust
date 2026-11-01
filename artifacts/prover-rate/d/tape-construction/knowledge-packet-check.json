@@ -1,0 +1,11 @@
+{
+  "canonical_report_present": true,
+  "report_links_resolve": true,
+  "pages": 471,
+  "batches": 15,
+  "all_exact_prefix": true,
+  "unique_page_paths": true,
+  "batch_sha256_pass": true,
+  "shared_source_is_snapshot_only": true,
+  "delivery": "NOT_SENT: tools not served"
+}

@@ -1,0 +1,90 @@
+{
+  "unexpected_failures": [
+    {
+      "command": "cargo test --release --offline --locked -p mprove tape_f256",
+      "log": "first-build.log",
+      "cause": "cargo not on PATH; installed Rust1.90.0 using rustup to existing CARGO_HOME /opt/cache/cargo; compiler then invoked with PATH=/opt/cache/cargo/bin"
+    },
+    {
+      "command": "same initial test with /home/agent/.cargo/bin prepended",
+      "log": "compile-1.log",
+      "cause": "existing environment CARGO_HOME=/opt/cache/cargo differs from default; corrected PATH"
+    },
+    {
+      "command": "selfcheck with relative CARGO_TARGET_DIR=target-tape-source",
+      "log": "selfcheck.log",
+      "cause": "jail cd made BIN relative path invalid; unchanged script passes with absolute CARGO_TARGET_DIR"
+    },
+    {
+      "command": "rustc rejection_probe.rs (no panic flag)",
+      "log": "probe-build.log",
+      "cause": "u32 requested budget argument needed u64 conversion"
+    },
+    {
+      "command": "rustc rejection_probe.rs after cast (no panic flag)",
+      "log": "probe-build-2.log",
+      "cause": "standalone probe must match panic=abort release libraries"
+    }
+  ],
+  "resolved_by": [
+    "compile-2.log",
+    "selfcheck-absolute-target.log",
+    "probe-build-3.log",
+    "native-scenarios.log",
+    "selfcheck-routed-final.log",
+    "current-binding-routed.log",
+    "native-routed.log"
+  ],
+  "additional_shell_errors": [
+    {
+      "exit": 1,
+      "output": "/bin/bash: line 123: artifacts/prover-rate/d/tape-construction/construction-test-1.log: No such file or directory",
+      "cause": "wrong cwd; rerun in repo succeeded"
+    },
+    {
+      "exit": 127,
+      "output": "/bin/bash: line 1: rg: command not found",
+      "cause": "rg unavailable later in materialized session; used Python and grep"
+    },
+    {
+      "exit": 2,
+      "output": "artifacts/prover-rate/d/tape-construction/rust-install.log:14: trailing whitespace.",
+      "cause": "raw external installer log preserved exactly; source-only git diff --check passes"
+    }
+  ],
+  "expected_rejections": "commands.json explicitly marks nonzero invalid-input/write cases; count helper intentionally nonzero on small trace buckets while printing real geometry",
+  "utc": "2026-11-01T13:07:53.503890+00:00",
+  "corrected_diagnostics": [
+    {
+      "files": [
+        "audit-header-derived-legacy.json",
+        "audit-header-derived-contracted.json"
+      ],
+      "issue": "The legacy C3 wire header log_l2 is zero; it is not the output geometry. Actual lq=3 is derived from the public output, as the verifier does. Corrected audit-legacy.json and audit-contracted.json retain identical schedule/byte counts."
+    }
+  ],
+  "reader_unknowns": [
+    {
+      "command": "node canonical reader-quality/audit.mjs ... --only report.md --json",
+      "exit": 2,
+      "output": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+      "status": "render UNKNOWN"
+    },
+    {
+      "command": "node canonical reader-quality/coldread.mjs report.md (without --standard)",
+      "exit": 1,
+      "output": "coldread: usage: coldread.mjs PAGE [--standard FILE] (no inputs/reader-standard.json) | coldread.mjs --score REPLY... [--json]",
+      "resolution": "pass --standard /home/agent/inputs/reader-standard.json; prompt generated, fresh Runtime readers not served"
+    }
+  ],
+  "measured_loser": {
+    "source": "fefd3b8e",
+    "path": "tape-heavy/results.json",
+    "cause": "serial new routing prefix: CPU improves but wall regresses; fixed by independent fixed support chunks using existing rayon pool at 7a816239"
+  },
+  "skill_log": {
+    "exit": 127,
+    "log": "skill-run-log.log",
+    "reason": "skill-run-log command not installed; task status retained in root-handoff and approach ledger"
+  }
+}
