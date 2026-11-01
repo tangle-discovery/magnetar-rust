@@ -1,0 +1,3 @@
+usage: security-ledger-a.py [-h] [--root ROOT] [--receipt RECEIPT] [--json]
+                            [--require-full]
+security-ledger-a.py: error: unrecognized arguments: --out artifacts/proof-size/tape-a/before/security-ledger.json

@@ -1,0 +1,121 @@
+{
+  "kind": "evidence",
+  "source_commit": "375e97bb4c891cfa367f7de75d0212d9d2f76e89",
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "geometry": {
+    "guest": "guests/stream-copy.elf",
+    "cycles": 4096,
+    "seed": "00..1f"
+  },
+  "guest_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/vk.bin"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/stream-copy.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/public.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/tape-a/before/public.json"
+      ],
+      "returncode": 0
+    }
+  ],
+  "total_proof_bytes": 443476,
+  "sections": [
+    {
+      "index": 0,
+      "offset": 16,
+      "bytes": 4
+    },
+    {
+      "index": 1,
+      "offset": 24,
+      "bytes": 8092
+    },
+    {
+      "index": 2,
+      "offset": 8120,
+      "bytes": 45212
+    },
+    {
+      "index": 3,
+      "offset": 53336,
+      "bytes": 71504
+    },
+    {
+      "index": 4,
+      "offset": 124844,
+      "bytes": 26052
+    },
+    {
+      "index": 5,
+      "offset": 150900,
+      "bytes": 20864
+    },
+    {
+      "index": 6,
+      "offset": 171768,
+      "bytes": 2104
+    },
+    {
+      "index": 7,
+      "offset": 173876,
+      "bytes": 5196
+    },
+    {
+      "index": 8,
+      "offset": 179076,
+      "bytes": 3992
+    },
+    {
+      "index": 9,
+      "offset": 183072,
+      "bytes": 3908
+    },
+    {
+      "index": 10,
+      "offset": 186984,
+      "bytes": 256488
+    }
+  ],
+  "proof_sha256": "b69bfcda56b1da5b1ddcf4b0171df2f1aceba3c61ccff1018db1851c6baed47c",
+  "native_malformed_tape_returncode": 1,
+  "true_2pow20_repaired_bytes": "UNKNOWN",
+  "security_bits": 0
+}
