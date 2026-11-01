@@ -1,19 +1,24 @@
-# Magnetar Rust: keep research status; finish security and guest repairs
+# Magnetar: finish security and program repairs; measure before redesign
 
-**Keep Magnetar as research code. Finish the security arguments and make the two over-budget programs fit the fixed instruction limit. In parallel, measure the current release's proving stages, then use that breakdown to choose the major redesign.** The [engineering plan](review/plan.md) puts these repairs and measurements ahead of small-kernel tuning.
+**Keep Magnetar as research code. Finish the remaining security work and repair the two programs that exceed the fixed instruction limit. In parallel, measure how much time and memory each proving step takes on the current release. Use that evidence to choose the major redesign.** This is the work order in the [engineering plan](review/plan.md).
 
-Magnetar aims to let a verifier check a program's execution from a compact proof and key, without receiving or rerunning the program. The latest repair correctly handles the public JSON statement and requires an exact-length input. Its independent checks pass, but [release acceptance remains open](release/rc2.md). The manifest still declares [0 established security bits against a target of 120](magnetar.json): a complete security bound has yet to be established. Zero describes missing assurance, rather than an attack measured against the implementation.
+Magnetar aims to produce a compact proof that lets someone check a program's execution without receiving or rerunning the program. Whether engineers can build on it depends on correctness, a complete security argument, and measured costs. Those decisions remain open in the [current release](release/rc2.md).
 
-**Confidence is high in this work order. Confidence in eventual security and speed remains limited.** Honest proofs and rejection checks support the repaired code paths. The [security audit](docs/noninteractive-security-a.md) still leaves the complete mathematical argument open. The [current large-execution measurements](work/prover-rate/run-a.md) remain UNKNOWN.
+The latest repair fixes how the program identity, input and claimed output are read and checked. It also requires the input to have exactly the specified length. Independent tests pass, including checks that deliberately supply invalid statements. These results support keeping the repair. A complete mathematical argument for the security of the whole system is still [missing](docs/noninteractive-security-a.md).
 
-The [next work and owners](review/plan.md) are:
+**Confidence is high in this work order; confidence in eventual security and speed remains limited.** Passing examples and rejection tests give evidence about the paths they exercise. They leave the remaining construction arguments and the outside correctness decision open. The current release's costs on long executions are [UNKNOWN](work/prover-rate/run-a.md).
 
-- **Proving team:** repair how intermediate values and separate proof checks join; publish the current release's stage costs.
-- **Proof-size team:** finish the arithmetic and encoding audit, including public input/output, and check how instruction lookup joins the full proof.
-- **Verifier team:** improve the Keccak and SHA-256 Merkle-path programs to meet the [4,096-instruction ceiling](gaps.json); measure verification on genuinely longer executions.
-- **Root:** complete the security theorem, account for its losses, and independently check the integrated repairs.
+**What changes the decision:** finish the missing construction, support the complete security argument at the fixed target, make both programs fit the unchanged limit, and pass the outside correctness check. Those results would support building on the implementation. Independently reproduced measurements of that repaired version would identify where performance work should start. [Required evidence](review/plan.md).
 
-**What changes the decision:** a complete [120-bit security derivation](review/plan.md), both programs meeting the fixed ceiling, and a passing withheld correctness check would support building on the implementation. A measured breakdown of the current release would identify which stages to redesign. Successful local tests alone settle neither decision.
+The next steps have [named owners](review/plan.md):
+
+- **Proving team:** finish the missing links between proof checks and publish the time and memory taken by each proving step.
+- **Proof-size team:** finish the arithmetic checks for program input and output, and review the repaired instruction checks as part of the whole proof.
+- **Verifier team:** make both over-budget programs finish within [4,096 instructions](gaps.json), meaning that many executed program steps; measure the cost of checking genuinely longer executions.
+- **Coordinating engineer:** integrate independently checked repairs and complete the security argument, including every remaining source of error.
+
+Keep older timings attached to the version and program that produced them. A short program allowed a large instruction limit remains a short execution. The teams' [retained long-run results](work/verify-growth/recovery-a-growth.md) still need recovery before they can establish current costs. A missing result, or an agent finishing its assignment, supplies no measured speedup.
+
 
 ## Evidence and detail
 
