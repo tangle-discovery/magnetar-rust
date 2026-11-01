@@ -1,0 +1,20 @@
+{
+  "checked_code_commit": "e11ae64215a8af046d422127fe3d7365b09be412",
+  "production_source_files_verified": 157,
+  "additional_checked_vs_probe_source": {
+    "path": "crates/mprove/examples/virtual-vs-probe.rs",
+    "sha256": "5d10d5d804be4dfdc3f0eb274b029c3c8244e0663345f5bf1e71c4945108ca79"
+  },
+  "vs_probe_binary_sha256": "61bea0d5dd7d2e87dddb00be7a158bb0c4c9bdcbe160e3702d2253dee87d4228",
+  "c3_unchanged": true,
+  "frozen_capsule_sha256": "2d28d2fbe7fb1f017ebacce1208897769b6519bf7030d07082064ef21e2c67a0",
+  "development_checks": "PASS; see frozen-verdict.json",
+  "virtual_discharge": "UNKNOWN",
+  "remaining_dependencies": [
+    "upstream-root c3 proof-queue integration",
+    "totalpcs-a located residual and zero-virtual G layout",
+    "one total PCS evaluation argument",
+    "independent composition/soundness acceptance",
+    "Knowledge read/record/report tooling restoration"
+  ]
+}
