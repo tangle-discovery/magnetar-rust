@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--components", type=Path, required=True)
     ap.add_argument("--native", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--virtual", action="store_true")
     a = ap.parse_args()
     native = json.loads((a.native / "receipt.json").read_text())
     anatomy = native["anatomy"]
@@ -43,9 +44,14 @@ def main():
     for row in covered:
         assert row["value_F256_LE"] == row["source_F256_LE"]
         assert len(row["point_F256_LE"]) == 64 * int(row["variables"])
-        group = row["group"].split(":")[0]
+        group = "residuals" if a.virtual else row["group"].split(":")[0]
         groups[group] = groups.get(group, 0) + 1
-    assert groups == {"MEM4": 65, "A1": 19, "Tape": 73, "Scan": 18, "VS": 28}
+    assert groups == ({"residuals":230} if a.virtual else {"MEM4": 65, "A1": 19, "Tape": 73, "Scan": 18, "VS": 28})
+    if a.virtual:
+        requests=list(csv.DictReader(io.StringIO(components["requests.tsv"].decode()),delimiter="\t"))
+        assert len(requests)==4 and [r["origin"] for r in requests]==["VS","VS","VS","RouterShift"]
+        layout=list(csv.DictReader(io.StringIO(components["layout.tsv"].decode()),delimiter="\t"))
+        assert {r["segment"] for r in layout if r["retained_index"]=="UNCOMMITTED"}=={"Rs1v","Rs2v","Rdv"}
     spans = list(csv.DictReader(io.StringIO(components["mosaic-spans.tsv"].decode()), delimiter="\t"))
     pos = 0
     for span in spans:
@@ -58,11 +64,13 @@ def main():
         "crates", "benches/ecall-composition", "Cargo.toml", "Cargo.lock", ".cargo/config.toml"], cwd=ROOT, text=True).splitlines()
     sources = {p: digest((ROOT / p).read_bytes()) for p in sorted(set(files)) if (ROOT / p).is_file()}
     owners = {}
-    for name, rev in [("address_bind", "50831d9"), ("ram_init", "50831d9"),
-                      ("memory_construction", "50831d9"), ("memwire256", "50831d9"), ("ecall_a1", "95603f8")]:
+    mr="6eb2d5b" if a.virtual else "50831d9"
+    sources_to_read=[("address_bind",mr),("ram_init",mr),("memory_construction",mr),("memwire256",mr),("ecall_a1","95603f8")]
+    if a.virtual: sources_to_read += [(name,mr) for name in ["virtual_batch","virtual_consumer","virtual_memory"]]
+    for name, rev in sources_to_read:
         data = subprocess.check_output(["git", "show", f"{rev}:crates/mprove/src/{name}.rs"], cwd=ROOT)
         owners[name] = {"commit": subprocess.check_output(["git", "rev-parse", rev], cwd=ROOT, text=True).strip(), "sha256": digest(data)}
-    manifest = {"kind": "evidence", "scope": "isolated VS/MEM4/A1/Tape/Scan source composition; production activation pending",
+    manifest = {"kind": "evidence", "scope": "staged VS/RouterShift/VMEM/A1/Tape/Scan with uncommitted registers; other current sources retained" if a.virtual else "isolated VS/MEM4/A1/Tape/Scan source composition; production activation pending",
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "source_files": sources, "owner_sources": owners, "claims": groups,
         "files": {name: {"bytes": len(data), "sha256": digest(data)} for name, data in components.items()},
