@@ -1,7 +1,0 @@
-paper_per_level_bits=123.681174785095; ten_level_bits=120.359246690208
-geometry={"a_rom": 6, "label": "source-audit-4096-row-shape", "log_output": 3, "log_t": 12, "log_words_ram": 7}; tape_weight_degree=186; tape_sc=569; partial_levels=1; interactive=UNKNOWN
-geometry={"a_rom": 6, "label": "tape-inherited-audit-corner", "log_output": 20, "log_t": 20, "log_words_ram": 7}; tape_weight_degree=309; tape_sc=1652; partial_levels=3; interactive=UNKNOWN
-geometry={"a_rom": 6, "label": "maximum-request-example", "log_output": 20, "log_t": 24, "log_words_ram": 7}; tape_weight_degree=345; tape_sc=1896; partial_levels=3; interactive=UNKNOWN
-geometry={"a_rom": 30, "label": "envelope-PCS-and-ROM-corner", "log_output": 20, "log_t": 12, "log_words_ram": 34}; tape_weight_degree=237; tape_sc=1164; partial_levels=10; interactive=UNKNOWN
-Complete established security remains 0 bits; target 120 bits.
-LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN; controls=complete/degraded/missing-field

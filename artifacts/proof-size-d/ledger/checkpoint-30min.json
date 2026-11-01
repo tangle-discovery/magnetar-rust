@@ -1,0 +1,19 @@
+{
+  "kind": "process",
+  "at": "2026-11-01T12:08:15.978259+00:00",
+  "nativeSandboxID": "sandbox-935954559df4",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "checked_commit": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
+  "pushed_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "inherited_ledger": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+  "inherited_nativeSandboxID": "sandbox-00f2243fea8c",
+  "current_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "progress": "Nine current cases checked; all eight frozen native shapes/nonPCS error subtotals agree; exact without-replacement/full-row prices and terminal schedules repriced; native Sandbox ID confirmed by public API; all22protocolsourcefiles byte-identical to requested442edfa",
+  "knowledge_state": "initial write #2 failed after900s lock; search/read #1/#3/#4 failed behind same lock. Metadata write #5 and coordinator read #6 pending. Large source proposal preparation was interrupted before an acknowledged publication; exact original payload retained locally. No duplicate pending call made.",
+  "native_state": "Frozen sandbox-00f2243fea8c gates retained without relabelling. No protocol edit or new native performance claim.",
+  "next_route": "Receive pending Knowledge read#6 and metadata#5 outcomes, publish one current-442 evidence+result batch with live digest, then submit checked page",
+  "full_security": 0,
+  "target": 120,
+  "open_dispute": "c309bb08b9af",
+  "rc4_verdict": "NOT SOLVED: Keccak does not halt within4096; all13namedrequiredclaimsremainopen"
+}

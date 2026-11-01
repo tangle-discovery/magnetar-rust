@@ -1,0 +1,12 @@
+{
+  "checked_sha": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "receipt": "d35df12..c8a92e3 runs/magnetar-rust-sandbox-20261101d/sandbox-935954559df4 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "scope": "initial four-case audit, superseded by current-442 nine-case reconciliation; protocol files unchanged"
+}

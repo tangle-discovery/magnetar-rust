@@ -1,0 +1,32 @@
+{
+  "requested_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "audited_source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "files": [
+    "crates/marith/src/layout.rs",
+    "crates/mprove/src/c3.rs",
+    "crates/mprove/src/protocol3.rs",
+    "crates/mprove/src/pcs.rs",
+    "crates/mprove/src/memwire256.rs",
+    "crates/mprove/src/memshape256.rs",
+    "crates/mprove/src/memwire_stages256.rs",
+    "crates/mprove/src/memstages.rs",
+    "crates/mprove/src/shout_stage.rs",
+    "crates/mprove/src/state_continuity.rs",
+    "crates/mspartan/src/virtual.rs",
+    "crates/msumcheck/src/lib.rs",
+    "crates/mpcs/src/params.rs",
+    "crates/mpcs/src/mosaic.rs",
+    "crates/mpcs/src/ringswitch.rs",
+    "crates/mpcs/src/evalarg.rs",
+    "crates/mpcs/src/rs.rs",
+    "crates/mpcs/src/tower.rs",
+    "crates/mpcs/src/commit.rs",
+    "crates/mhash/src/transcript.rs",
+    "crates/mfield/src/tower256.rs",
+    "crates/mspartan/src/lib.rs"
+  ],
+  "predecessor_ledger": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+  "inherited_source": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "protocol_file_count": 22,
+  "all_protocol_files_byte_identical": true
+}

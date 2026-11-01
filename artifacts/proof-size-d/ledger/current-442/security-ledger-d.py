@@ -8,7 +8,7 @@ import argparse, ast, hashlib, json, math, re, sys
 from pathlib import Path
 from fractions import Fraction as F
 
-PREFIX = Path('artifacts/proof-size-d/ledger')
+PREFIX = Path('artifacts/proof-size-d/ledger/current-442')
 Q = 1 << 256
 TARGET = F(1, 1 << 120)
 UNRESOLVED = [
@@ -193,7 +193,7 @@ def twist_rows(name,a,d,n,p,regs):
     out.append(make_row(name+'.bitbind_cycle',degree=n,count=p+1))
     out.append(make_row(name+'.bitbind_gamma',degree=1,count=p+1,note='independent coefficients, not powers'))
     out.append(make_row(name+'.bitbind_sumcheck',[d+1]*(a+n),count=p+1))
-    if not regs: out.append(make_row(name+'.fresh_increment_link',degree=n+6,note='fixed increment/router residual; point shared with RouterStore for RAM'))
+    if not regs and name=='RAM': out.append(make_row(name+'.fresh_increment_link',degree=n+6,note='fixed increment/router residual; point shared with RouterStore for RAM'))
     return out
 
 def schedules(n):
@@ -224,15 +224,17 @@ def pcs_price(n,S,e,label):
     for i,(mu,nu) in enumerate(dims):
         N=1<<(mu+e); s=min(S,N); partial=s<N
         rows += [make_row(label+f'.level{i}.alpha_powers',degree=s-1),make_row(label+f'.level{i}.glue',degree=1)]
+        k=1<<mu; distance=N-k+1; radius=(N-k)//2; agreements=N-distance+radius
+        miss=F(math.comb(agreements,s), math.comb(N,s)) if s<=agreements else F(0)
         theta=nu if i else nu-1
-        levels.append({'far_oracle_formal_substitution_only':{'status':'UNRESOLVED applicability; excluded from known subtotal','theta':theta,'N':N,'full_E':exact(F(theta*N,Q)),'embedded_K':exact(F(theta*N,1<<128))},'level':i,'mu':mu,'nu':nu,'codeword_rows':N,'queries':s,'partial':partial,
+        levels.append({'far_oracle_formal_substitution_only':{'status':'UNRESOLVED applicability; excluded from known subtotal','theta':theta,'N':N,'full_E':exact(F(theta*N,Q)),'embedded_K':exact(F(theta*N,1<<128))},'conditional_near_oracle_without_replacement':{'message_dimension':k,'minimum_distance':distance,'unique_radius':radius,'max_agreements':agreements,'miss':exact(miss),'premise':'entire fixed oracle within unique radius of a recovered codeword and incorrect successor fixed before queries; not the far-oracle theorem'},'level':i,'mu':mu,'nu':nu,'codeword_rows':N,'queries':s,'partial':partial,
                        'query_support':'uniform distinct subset of row indices',
                        'RS_domain_field':'embedded GF(2^128)','query_error':exact(F((1<<e)+1,1<<(e+1))**S) if partial else exact(F(0)),
                        'alpha_support':str(Q),'alpha_degree':s-1,'tensor_fold_coordinates':nu if i else dims[0][1]-1,
                        'far_oracle_term':'UNKNOWN; theta*N/|E| only after root settles theorem mapping',
                        'fixed_pair_coordinate':'public c=1+tau/MU; injective pair map, zero random entropy'})
     return {'opening':label,'committed_table_log':n,'bit_cube_log':l,'dims':dims,'levels':levels,
-            'partial_levels':sum(x['partial'] for x in levels),'modeled_bytes':model(dims,S,e),
+            'conditional_near_oracle_hypergeometric_union':exact(sum((F(int(x['conditional_near_oracle_without_replacement']['miss']['numerator']),int(x['conditional_near_oracle_without_replacement']['miss']['denominator'])) for x in levels),F(0))),'partial_levels':sum(x['partial'] for x in levels),'modeled_bytes':model(dims,S,e),
             'rows':rows,'proximity':exact(sum((F(int(x['query_error']['numerator']),int(x['query_error']['denominator'])) for x in levels),F(0)))}
 
 def input_sources(bundle,root,data):
@@ -271,11 +273,17 @@ def row_sources(name,source):
     if family in ['regs','RAM','scan'] and ('collision' in name or 'nonempty' in name):
         p='crates/mprove/src/memshape256.rs'; f='delta_params' if 'collision' in name else 'nonempty_verify'
         m=re.search(r'\bfn '+f+r'\(',source[p]);refs.append({'file':p,'sha256':sha(source[p]),'line':source[p][:m.start()].count('\n')+1,'function':f})
+    if family=='VS':
+        p='crates/mspartan/src/lib.rs'
+        for marker in ['impl ChallengeSource for mhash::Transcript', 'impl<S: ChallengeSource + ?Sized> msumcheck::ChallengeSource for ScBridge']:
+            start=source[p].index(marker);refs.append({'file':p,'sha256':sha(source[p]),'line':source[p][:start].count('\n')+1,'function':marker})
     return refs
 
 def audit(bundle,root):
     data=json.loads(read(bundle/'inputs.json')); source=input_sources(bundle,root,data)
     ps=source['crates/mpcs/src/params.rs']; S=const(ps,'QUERIES'); e=const(ps,'LOG_INV_RATE')
+    adapter=source['crates/mspartan/src/lib.rs']
+    if 'mhash::Transcript::challenge_field256(self, dom)' not in adapter or 'self.inner.challenge_field256(dom)' not in adapter: raise ValueError('active Spartan adapter support drift')
     manifest=json.loads(source['magnetar.json'])
     if type(manifest['parameters']['queries']) is not int: raise ValueError('invalid query type')
     if S!=manifest['parameters']['queries'] or F(str(manifest['parameters']['rate']))!=F(1,1<<e): raise ValueError('parameter drift')
@@ -312,10 +320,10 @@ def audit(bundle,root):
         subtotal=sum((value(r) for r in rows),F(0)); prox=sum((F(int(o['proximity']['numerator']),int(o['proximity']['denominator'])) for o in openings),F(0))
         missing=[{'id':u,'arithmetic_field':None,'challenge_support':None,'error':None} for u in UNRESOLVED]
         composed=compose(rows+missing,[r['id'] for r in rows]+UNRESOLVED,{u:False for u in UNRESOLVED})
-        result.append({'geometry':geom,'derived_layout':g,'G_bit_cube_log':l,'tape_weighting':exact(sum((value(r) for r in weights),F(0))), 'tape_weight_degree':sum(r['degree'] for r in weights),
+        result.append({'geometry':geom,'derived_layout':g,'G_bit_cube_log':l, 'G_component_count':len(comp),'tape_weighting':exact(sum((value(r) for r in weights),F(0))), 'tape_weight_degree':sum(r['degree'] for r in weights),
                        'tape_sumcheck_degrees':[sum(x) for x in tds], 'tape_sumcheck_total':sum(map(sum,tds)),
                        'algebra_rows':rows,'algebra_subtotal_conditional':exact(subtotal), 'hypothetical_embedded_K_algebra':exact(sum((F(int(r['hypothetical_embedded_K_challenges']['numerator']),int(r['hypothetical_embedded_K_challenges']['denominator'])) for r in rows),F(0))), 'PCS_openings':openings,
-                       'PCS_proximity_union_conditional':exact(prox),'known_algebra_plus_proximity_conditional':exact(subtotal+prox),
+                       'PCS_near_oracle_hypergeometric_union_conditional':exact(sum((F(int(o['conditional_near_oracle_hypergeometric_union']['numerator']),int(o['conditional_near_oracle_hypergeometric_union']['denominator'])) for o in openings),F(0))), 'PCS_proximity_union_conditional':exact(prox),'known_algebra_plus_proximity_conditional':exact(subtotal+prox),
                        'interactive_composition':composed,'unresolved_terms':missing,
                        'symbolic_bound':'epsilon_I <= algebra + query_union + epsilon_far + epsilon_binding + epsilon_prefix; construction and extraction premises must hold',
                        'full_support_vs_embedded_tape_weight':{'actual_F256':exact(sum((value(r) for r in weights),F(0))), 'hypothetical_embedded_F128':exact(F(sum(r['degree'] for r in weights),1<<128))}})
@@ -326,7 +334,7 @@ def audit(bundle,root):
                             'minimum_queries_one_level':next(s for s in range(1,1000) if F((1<<e)+1,1<<(e+1))**s<=TARGET),
                             'minimum_queries_ten_levels':next(s for s in range(1,1000) if 10*F((1<<e)+1,1<<(e+1))**s<=TARGET)},
             'NI':{'status':'UNKNOWN','owner':'root','bound':'L_Theta(A, source, round_schedule)*epsilon_I + Delta_Theta(A, H, source); Theta/applicability/extractor unresolved',
-                  'adversary_query_ceiling':None,'scenarios':[{'label':'fixed-target independent digest guesses, not a proof-system or compiler bound','Q':str(t),'probability_union':exact(F(t,Q))} for t in [1,1<<32,1<<64]]},
+                  'adversary_query_ceiling':None,'concrete_adversary_status':'NOT_SPECIFIED; no finite noninteractive security claim','scenarios':[{'regime':regime,'Q_H':'symbolic input','time_A':'symbolic input','instance_adaptivity':'unresolved','compiler_loss':'UNKNOWN','extractor_guarantee':'UNKNOWN','finite_bound':'UNKNOWN'} for regime in ['classical oracle adversary','quantum oracle adversary','multiple adaptive proofs under one preprocessing key']]},
             'established_bits':0,'target_bits':120,'complete_system_bound':'UNKNOWN','open_dispute':'c309bb08b9af'}
 
 def calibrate(source):

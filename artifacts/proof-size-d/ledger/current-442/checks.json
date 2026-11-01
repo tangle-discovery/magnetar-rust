@@ -1,0 +1,31 @@
+{
+  "current_source_commit": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "audited_materialized_protocol": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "current_geometry_count": 9,
+  "frozen_native_cases_reused": 8,
+  "producer": "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
+  "independent_checker": "INDEPENDENT_RECEIPT_PASS; geometries=9; degraded_rejected=6",
+  "native_reconciliation": "NATIVE_RECONCILIATION_PASS; reused=8; nonPCS_shapes_and_algebra_match",
+  "current_input_controls": "positive=1,require-full=1,6degradedrejected",
+  "store_format_all_four_replays": true,
+  "python": "3.13.5",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "compiler": "current successor cargo/rustc UNAVAILABLE; no protocol edit",
+  "native_build_attempt": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 127,
+    "stderr": "/bin/bash: cargo: command not found"
+  },
+  "native_gates": "frozen predecessor only; see ../inherited-337/gates-receipt.json",
+  "workload": "source shapes; current dimensions rerun algebraically; no new performance measurements",
+  "source_archive_whitespace_exception": "verbatim state_continuity.rs contains inherited extra blank line at EOF; source hash preserved; own authored-code whitespace checks pass",
+  "open_dispute": "c309bb08b9af",
+  "established_bits": 0,
+  "target_bits": 120
+}

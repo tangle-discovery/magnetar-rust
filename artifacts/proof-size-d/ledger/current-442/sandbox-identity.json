@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-935954559df4",
+    "--json"
+  ],
+  "exit": 0,
+  "sanitized_identity": {
+    "id": "sandbox-935954559df4",
+    "name": "sandbox-935954559df4",
+    "status": "running"
+  },
+  "stderr": "",
+  "raw_stdout_sha256": "15290657c31f74ef71b70b890b8a998911b87c26c547a69dc898fdde68976c62"
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent receipt checker. Does not import the producing ledger."""
-import copy, json, re, sys
+import copy, json, math, re, sys
 from pathlib import Path
 from fractions import Fraction
 Q=1<<256
@@ -20,7 +20,7 @@ def check(data):
     if data['established_bits']!=0 or data['target_bits']!=120 or data['complete_system_bound']!='UNKNOWN': raise ValueError('global claim')
     for g in data['geometries']:
         rows=g['algebra_rows'];levels=sum(len(o['levels']) for o in g['PCS_openings'])
-        if len(rows)!=88+2*levels or len({r['id'] for r in rows})!=len(rows): raise ValueError('row count/identity')
+        if len(rows)!=87+2*levels or len({r['id'] for r in rows})!=len(rows): raise ValueError('row count/identity')
         total=Fraction(0)
         for r in rows:
             if r.get('arithmetic_field')!='GF(2^256)': raise ValueError('missing or changed field')
@@ -41,6 +41,9 @@ def check(data):
             for i,l in enumerate(o['levels']):
                 if l['codeword_rows']!=1<<(l['mu']+3) or l['queries']!=min(149,l['codeword_rows']): raise ValueError('query dimensions')
                 if l['alpha_degree']!=l['queries']-1 or l['alpha_support']!=str(Q): raise ValueError('powers batching')
+                near=l['conditional_near_oracle_without_replacement']; N=l['codeword_rows']; k=1<<l['mu']; t=(N-k)//2; agreements=k-1+t; sample=l['queries']
+                expected=Fraction(math.comb(agreements,sample),math.comb(N,sample)) if sample<=agreements else Fraction(0)
+                if fraction(near['miss'])!=expected or expected>Fraction(9,16)**sample: raise ValueError('without replacement arithmetic')
                 partial+=l['queries']<l['codeword_rows']
         if fraction(g['PCS_proximity_union_conditional'])!=partial*Fraction(9,16)**149: raise ValueError('proximity union')
         if g['interactive_composition']['status']!='UNKNOWN' or len(g['unresolved_terms'])!=6: raise ValueError('unknown propagation')

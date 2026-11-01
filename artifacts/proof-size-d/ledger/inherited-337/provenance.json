@@ -1,0 +1,22 @@
+{
+  "immutable_commit": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+  "nativeSandboxID": "sandbox-00f2243fea8c",
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "files": {
+    "input-data.json": "09ab22c2f1ff3f12f62a7bc204ce8e914a973a673b58ae5486b23ba8a01d39e0",
+    "native-shapes.json": "a750f1392c50855224f59108cf324802b9065661d7d65636cabdda384e0f2912",
+    "prices.json": "444611bc67ac6b3009b36e15cfea93b9b9d3811440a32dd065d1a04cb902f904",
+    "calibration-receipt.json": "91cda19248ebc9d4f52435e195c8ab931a3fb0aa787457d5490696256e21779d",
+    "measurement-metadata.json": "6167a19d76005ee4fbfaac6e987d04e191891bcfa3d9aa61720ecefe24d3b60a",
+    "gates-receipt.json": "42997b3c403aa0b8406c942c933c2a2f2b29de1eb0a93dce376617169dd3c492",
+    "artifact-index.json": "ca80e9d9a5c1c6e611a535436c0e3d4f0e0f0b882bad14b9fb05108c1d17487c",
+    "knowledge-proposal.json": "a6d2f28256d38b7a8a7923e74fe410caca6b9f7ec95870af70f946fba6453bf6",
+    "delivery-status.json": "d92f415cc7877e070afff307d52b8a9f6f108780140415fa76a7b969b25ed088",
+    "calibrate-current.py": "e9c3edada1675f46a77d9e411a2f8ef1586ebc2dcfe4b10ed2912570e77186f7",
+    "capture-input.py": "98398a68881f0a9689b28874e4cc93ca3f6553116b12b4de658ac76235e61b6b",
+    "collect-native.py": "aff7a4f19460423ee08180b978d2b02821a958947dab08137fb7a756e702e2f1",
+    "shape-probe.rs": "6da9d3ca0c6e560d0fdb70e8103b9af2d47ce76092307b6daa87e1e5bc26dd4f",
+    "diagnostic-errors.json": "89453e5cd38b979ddf3bb8d7ee6e12e6e0390ada44459b10b38ce2a1e7e42baf",
+    "security-ledger-d.py": "6f56831f617b81c9470afabb8075b131de06497776289cfbf8da988a8cef74b1"
+  }
+}

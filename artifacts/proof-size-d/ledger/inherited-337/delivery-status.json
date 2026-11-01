@@ -1,0 +1,23 @@
+{
+  "kind": "process",
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "checked_artifact_head": "16da9ac008ed86e932d5ebae9e1be84c0a638cdd",
+  "intended_result_page": "pages/magnetar-rust-sandbox/work/proof-size-d-ledger.md",
+  "delivery_state": "UNCONFIRMED",
+  "knowledge_record_error": "timed out awaiting tools/call after 300s",
+  "pending_receipts": [
+    "knowledge_read#2",
+    "knowledge_read#3",
+    "knowledge_record#4"
+  ],
+  "do_not_duplicate_pending": true,
+  "next_route": "receive pending receipts; inspect partial writes; smaller artifact batches using live digests; record complete work page; submit_result",
+  "checks": {
+    "arithmetic": "LEDGER_D_CHECKED",
+    "selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "current_binding": "NATIVE_CURRENT_BINDING_PASS",
+    "require_full_exit": 1
+  },
+  "required_gaps": "unchanged",
+  "open_dispute": "c309bb08b9af"
+}

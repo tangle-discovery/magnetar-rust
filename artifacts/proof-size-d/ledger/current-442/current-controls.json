@@ -1,0 +1,127 @@
+{
+  "source_input_controls": [
+    {
+      "id": "complete-current-bundle",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442"
+      ],
+      "exit": 0,
+      "expected": "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
+      "stdout_sha256": "1bda210890cef8413000839552c919f6af9075800954b63c997929fbeab8ef1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "require-full",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442",
+        "--require-full"
+      ],
+      "exit": 1,
+      "expected": "COMPLETE_SYSTEM_UNKNOWN",
+      "stdout_sha256": "1bda210890cef8413000839552c919f6af9075800954b63c997929fbeab8ef1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "empty-source-bindings",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "missing source bindings",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3fcda0ed8a39c84ba03e17b539983d0f161cb58ffc04348c2f80fa7f651f6d06"
+    },
+    {
+      "id": "empty-cases",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "missing geometry cases",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ec86484d02ccda8a772ceaa108ceee4236f8b33aa27baf8789a474bb9ac34e81"
+    },
+    {
+      "id": "missing-dimension",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "log_t",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "30cbd859e7ea096a7cefbb7e735323e3ffa04f54fff88a2a1783b699a4e1d5ad"
+    },
+    {
+      "id": "NaN-dimension",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "invalid integer",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "01ebb7b6188d815ff498da919cbfc2605f89cc0d223e28e6a2ab07efb85edb79"
+    },
+    {
+      "id": "boolean-dimension",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "invalid integer",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6b47e85fe5a757aae277f02cc40a61c6e92b9db8c3b9caef95344868d5bb7232"
+    },
+    {
+      "id": "source-drift",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpb3o1mj80",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
+      ],
+      "exit": 2,
+      "expected": "source drift",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f119d84b361aa337a89119646471fdf601a86f28aed9d4533da2e3431e5e549b"
+    }
+  ],
+  "scope": "current bundle, real input mutations; audit success leaves complete security UNKNOWN",
+  "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "protocol_source_442edfa_byte_identity": "terminal-source-continuity.json",
+  "native_current_execution": "UNKNOWN; prior8nativecapturesarefrozen",
+  "compiler": "not applicable to Python arithmetic audit; cargo/rustc absent in successor",
+  "python": "3.13.5"
+}

@@ -1,0 +1,48 @@
+{
+  "store_root_staged": "repo/artifacts/proof-size-d/ledger/.knowledge-stage-current",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import pathlib,sys; p=pathlib.Path(sys.argv[1]); c=p.read_text(); c=c[c.index('\\n')+1:c.rfind('\\n```')]; sys.argv=sys.argv[1:]; exec(compile(c,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py.md",
+        "--bundle",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442"
+      ],
+      "exit": 0,
+      "stdout": "paper_per_level_bits=123.681174785095; ten_level_bits=120.359246690208\ngeometry={\"a_rom\": 6, \"log_output\": 3, \"log_t\": 6, \"log_words_ram\": 7}; tape_weight_degree=132; tape_sc=407; partial_levels=1; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"log_output\": 3, \"log_t\": 12, \"log_words_ram\": 7}; tape_weight_degree=186; tape_sc=569; partial_levels=1; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"log_output\": 3, \"log_t\": 20, \"log_words_ram\": 7}; tape_weight_degree=258; tape_sc=785; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"log_output\": 20, \"log_t\": 20, \"log_words_ram\": 7}; tape_weight_degree=309; tape_sc=1652; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 16, \"log_output\": 20, \"log_t\": 20, \"log_words_ram\": 16}; tape_weight_degree=309; tape_sc=1652; partial_levels=5; interactive=UNKNOWN\ngeometry={\"a_rom\": 16, \"log_output\": 20, \"log_t\": 24, \"log_words_ram\": 16}; tape_weight_degree=345; tape_sc=1896; partial_levels=6; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"log_output\": 0, \"log_t\": 20, \"log_words_ram\": 7}; tape_weight_degree=249; tape_sc=631; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 15, \"log_output\": 7, \"log_t\": 12, \"log_words_ram\": 20}; tape_weight_degree=198; tape_sc=709; partial_levels=5; interactive=UNKNOWN\ngeometry={\"a_rom\": 30, \"label\": \"new-current-envelope-corner\", \"log_output\": 20, \"log_t\": 12, \"log_words_ram\": 34}; tape_weight_degree=237; tape_sc=1164; partial_levels=10; interactive=UNKNOWN\nComplete established security remains 0 bits; target 120 bits.\nLEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN; controls=complete/degraded/missing-field\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import pathlib,sys; p=pathlib.Path(sys.argv[1]); c=p.read_text(); c=c[c.index('\\n')+1:c.rfind('\\n```')]; sys.argv=sys.argv[1:]; exec(compile(c,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442/check-receipt.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442/receipt.json"
+      ],
+      "exit": 0,
+      "stdout": "INDEPENDENT_RECEIPT_PASS; geometries=9; degraded_rejected=6; complete_system=UNKNOWN\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import pathlib,sys; p=pathlib.Path(sys.argv[1]); c=p.read_text(); c=c[c.index('\\n')+1:c.rfind('\\n```')]; sys.argv=sys.argv[1:]; exec(compile(c,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442/reconcile-native.py.md"
+      ],
+      "exit": 0,
+      "stdout": "NATIVE_RECONCILIATION_PASS; reused=8; nonPCS_shapes_and_algebra_match; current_schedule_repriced; security=UNKNOWN\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "import pathlib,sys; p=pathlib.Path(sys.argv[1]); c=p.read_text(); c=c[c.index('\\n')+1:c.rfind('\\n```')]; sys.argv=sys.argv[1:]; exec(compile(c,str(p),'exec'), {'__name__':'__main__','__file__':str(p)})",
+        "pages/magnetar-rust-sandbox/artifacts/proof-size-d/ledger/current-442/verify-controls.py.md"
+      ],
+      "exit": 0,
+      "stdout": "CURRENT_CONTROLS_PASS; positive=1; require_full_exit=1; real_input_degraded_rejected=6; complete_security=UNKNOWN\n"
+    }
+  ]
+}

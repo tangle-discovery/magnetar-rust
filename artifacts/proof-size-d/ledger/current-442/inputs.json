@@ -26,32 +26,60 @@
     "crates/mpcs/src/tower.rs": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
     "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
     "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
-    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mspartan/src/lib.rs": "49698f76a0a4a7ae37fd20d8d9009162d1dc5a89d3b81306a4b0d3f7b56b008b"
   },
   "geometries": [
     {
-      "label": "source-audit-4096-row-shape",
+      "log_t": 6,
+      "log_output": 3,
+      "a_rom": 6,
+      "log_words_ram": 7
+    },
+    {
       "log_t": 12,
       "log_output": 3,
       "a_rom": 6,
       "log_words_ram": 7
     },
     {
-      "label": "tape-inherited-audit-corner",
+      "log_t": 20,
+      "log_output": 3,
+      "a_rom": 6,
+      "log_words_ram": 7
+    },
+    {
       "log_t": 20,
       "log_output": 20,
       "a_rom": 6,
       "log_words_ram": 7
     },
     {
-      "label": "maximum-request-example",
+      "log_t": 20,
+      "log_output": 20,
+      "a_rom": 16,
+      "log_words_ram": 16
+    },
+    {
       "log_t": 24,
       "log_output": 20,
+      "a_rom": 16,
+      "log_words_ram": 16
+    },
+    {
+      "log_t": 20,
+      "log_output": 0,
       "a_rom": 6,
       "log_words_ram": 7
     },
     {
-      "label": "envelope-PCS-and-ROM-corner",
+      "log_t": 12,
+      "log_output": 7,
+      "a_rom": 15,
+      "log_words_ram": 20
+    },
+    {
+      "label": "new-current-envelope-corner",
       "log_t": 12,
       "log_output": 20,
       "a_rom": 30,
@@ -66,5 +94,11 @@
     "proximity": "each partial level needs near/far tensor proximity and prefix extraction; query formula alone does not establish those premises",
     "noninteractive": "owned by root; no adversary-query ceiling asserted",
     "geometry": "synthetic public dimensions, not executed guest performance measurements"
+  },
+  "inherited_native_capture": {
+    "path": "../inherited-337/native-shapes.json",
+    "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+    "nativeSandboxID": "sandbox-00f2243fea8c",
+    "scope": "native capture is frozen; current arithmetic/dimensions separately recomputed"
   }
 }

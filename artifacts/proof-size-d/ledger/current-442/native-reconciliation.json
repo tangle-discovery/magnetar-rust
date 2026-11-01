@@ -1,0 +1,832 @@
+{
+  "frozen_native_source": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "frozen_ledger": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+  "current_protocol_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "native_cases_reused": 8,
+  "cases": [
+    {
+      "geometry": {
+        "log_t": 6,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 1,
+      "current_partial_levels": 1,
+      "old_proximity_bits": 123.68117478509544,
+      "current_proximity_bits": 123.68117478509544,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 12,
+          "frozen_dims": [
+            [
+              6,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              6,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 196096,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 196096,
+          "current_terminal_inclusive_model_bytes": 198144,
+          "modeled_delta_current_vs_frozen_clamped": 2048,
+          "terminal_bytes_on_frozen_schedule": 2048,
+          "current_terminal_bytes": 2048,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 7,
+          "frozen_dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 171776,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 18560,
+          "current_terminal_inclusive_model_bytes": 17216,
+          "modeled_delta_current_vs_frozen_clamped": -1344,
+          "terminal_bytes_on_frozen_schedule": 64,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 6,
+          "frozen_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 166912,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 8992,
+          "current_terminal_inclusive_model_bytes": 9024,
+          "modeled_delta_current_vs_frozen_clamped": 32,
+          "terminal_bytes_on_frozen_schedule": 32,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 12,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 1,
+      "current_partial_levels": 1,
+      "old_proximity_bits": 123.68117478509544,
+      "current_proximity_bits": 123.68117478509544,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 18,
+          "frozen_dims": [
+            [
+              12,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              12,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 225280,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 225280,
+          "current_terminal_inclusive_model_bytes": 356352,
+          "modeled_delta_current_vs_frozen_clamped": 131072,
+          "terminal_bytes_on_frozen_schedule": 131072,
+          "current_terminal_bytes": 131072,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 7,
+          "frozen_dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 171776,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 18560,
+          "current_terminal_inclusive_model_bytes": 17216,
+          "modeled_delta_current_vs_frozen_clamped": -1344,
+          "terminal_bytes_on_frozen_schedule": 64,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 6,
+          "frozen_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 166912,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 8992,
+          "current_terminal_inclusive_model_bytes": 9024,
+          "modeled_delta_current_vs_frozen_clamped": 32,
+          "terminal_bytes_on_frozen_schedule": 32,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 3,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 2,
+      "current_partial_levels": 3,
+      "old_proximity_bits": 122.68117478509544,
+      "current_proximity_bits": 122.0962122843743,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 26,
+          "frozen_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "current_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "old_partial_levels": 2,
+          "current_partial_levels": 3,
+          "frozen_historical_model_bytes": 502624,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 502624,
+          "current_terminal_inclusive_model_bytes": 710016,
+          "modeled_delta_current_vs_frozen_clamped": 207392,
+          "terminal_bytes_on_frozen_schedule": 1048576,
+          "current_terminal_bytes": 131072,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 7,
+          "frozen_dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 171776,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 18560,
+          "current_terminal_inclusive_model_bytes": 17216,
+          "modeled_delta_current_vs_frozen_clamped": -1344,
+          "terminal_bytes_on_frozen_schedule": 64,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 6,
+          "frozen_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 166912,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 8992,
+          "current_terminal_inclusive_model_bytes": 9024,
+          "modeled_delta_current_vs_frozen_clamped": 32,
+          "terminal_bytes_on_frozen_schedule": 32,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 20,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 2,
+      "current_partial_levels": 3,
+      "old_proximity_bits": 122.68117478509544,
+      "current_proximity_bits": 122.0962122843743,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 26,
+          "frozen_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "current_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "old_partial_levels": 2,
+          "current_partial_levels": 3,
+          "frozen_historical_model_bytes": 502624,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 502624,
+          "current_terminal_inclusive_model_bytes": 710016,
+          "modeled_delta_current_vs_frozen_clamped": 207392,
+          "terminal_bytes_on_frozen_schedule": 1048576,
+          "current_terminal_bytes": 131072,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 7,
+          "frozen_dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 171776,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 18560,
+          "current_terminal_inclusive_model_bytes": 17216,
+          "modeled_delta_current_vs_frozen_clamped": -1344,
+          "terminal_bytes_on_frozen_schedule": 64,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 6,
+          "frozen_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 166912,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 8992,
+          "current_terminal_inclusive_model_bytes": 9024,
+          "modeled_delta_current_vs_frozen_clamped": 32,
+          "terminal_bytes_on_frozen_schedule": 32,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 20,
+        "a_rom": 16,
+        "log_words_ram": 16
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 5,
+      "current_partial_levels": 5,
+      "old_proximity_bits": 121.35924669020807,
+      "current_proximity_bits": 121.35924669020807,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 30,
+          "frozen_dims": [
+            [
+              24,
+              6
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              15,
+              4
+            ]
+          ],
+          "current_dims": [
+            [
+              23,
+              7
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "old_partial_levels": 3,
+          "current_partial_levels": 3,
+          "frozen_historical_model_bytes": 703296,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 703296,
+          "current_terminal_inclusive_model_bytes": 1175136,
+          "modeled_delta_current_vs_frozen_clamped": 471840,
+          "terminal_bytes_on_frozen_schedule": 1048576,
+          "current_terminal_bytes": 262144,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 17,
+          "frozen_dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 220416,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 220416,
+          "current_terminal_inclusive_model_bytes": 285952,
+          "modeled_delta_current_vs_frozen_clamped": 65536,
+          "terminal_bytes_on_frozen_schedule": 65536,
+          "current_terminal_bytes": 65536,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 15,
+          "frozen_dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 210688,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 210688,
+          "current_terminal_inclusive_model_bytes": 227072,
+          "modeled_delta_current_vs_frozen_clamped": 16384,
+          "terminal_bytes_on_frozen_schedule": 16384,
+          "current_terminal_bytes": 16384,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 24,
+        "log_output": 20,
+        "a_rom": 16,
+        "log_words_ram": 16
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 6,
+      "current_partial_levels": 6,
+      "old_proximity_bits": 121.0962122843743,
+      "current_proximity_bits": 121.0962122843743,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 34,
+          "frozen_dims": [
+            [
+              28,
+              6
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              19,
+              4
+            ],
+            [
+              15,
+              4
+            ]
+          ],
+          "current_dims": [
+            [
+              28,
+              6
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ],
+          "old_partial_levels": 4,
+          "current_partial_levels": 4,
+          "frozen_historical_model_bytes": 923040,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 923040,
+          "current_terminal_inclusive_model_bytes": 1323456,
+          "modeled_delta_current_vs_frozen_clamped": 400416,
+          "terminal_bytes_on_frozen_schedule": 1048576,
+          "current_terminal_bytes": 262144,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 17,
+          "frozen_dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              11,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 220416,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 220416,
+          "current_terminal_inclusive_model_bytes": 285952,
+          "modeled_delta_current_vs_frozen_clamped": 65536,
+          "terminal_bytes_on_frozen_schedule": 65536,
+          "current_terminal_bytes": 65536,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 15,
+          "frozen_dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              9,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 210688,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 210688,
+          "current_terminal_inclusive_model_bytes": 227072,
+          "modeled_delta_current_vs_frozen_clamped": 16384,
+          "terminal_bytes_on_frozen_schedule": 16384,
+          "current_terminal_bytes": 16384,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 20,
+        "log_output": 0,
+        "a_rom": 6,
+        "log_words_ram": 7
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 2,
+      "current_partial_levels": 3,
+      "old_proximity_bits": 122.68117478509544,
+      "current_proximity_bits": 122.0962122843743,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 26,
+          "frozen_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "current_dims": [
+            [
+              20,
+              6
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "old_partial_levels": 2,
+          "current_partial_levels": 3,
+          "frozen_historical_model_bytes": 502624,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 502624,
+          "current_terminal_inclusive_model_bytes": 710016,
+          "modeled_delta_current_vs_frozen_clamped": 207392,
+          "terminal_bytes_on_frozen_schedule": 1048576,
+          "current_terminal_bytes": 131072,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 7,
+          "frozen_dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              7
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 171776,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 18560,
+          "current_terminal_inclusive_model_bytes": 17216,
+          "modeled_delta_current_vs_frozen_clamped": -1344,
+          "terminal_bytes_on_frozen_schedule": 64,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 6,
+          "frozen_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "old_partial_levels": 0,
+          "current_partial_levels": 0,
+          "frozen_historical_model_bytes": 166912,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 8992,
+          "current_terminal_inclusive_model_bytes": 9024,
+          "modeled_delta_current_vs_frozen_clamped": 32,
+          "terminal_bytes_on_frozen_schedule": 32,
+          "current_terminal_bytes": 32,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    },
+    {
+      "geometry": {
+        "log_t": 12,
+        "log_output": 7,
+        "a_rom": 15,
+        "log_words_ram": 20
+      },
+      "native_all_nonPCS_geometry_matches": true,
+      "nonPCS_algebra_identical": true,
+      "old_partial_levels": 5,
+      "current_partial_levels": 5,
+      "old_proximity_bits": 121.35924669020807,
+      "current_proximity_bits": 121.35924669020807,
+      "openings": [
+        {
+          "opening": "G",
+          "packed_n": 21,
+          "frozen_dims": [
+            [
+              15,
+              6
+            ],
+            [
+              12,
+              3
+            ]
+          ],
+          "current_dims": [
+            [
+              15,
+              6
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "old_partial_levels": 2,
+          "current_partial_levels": 2,
+          "frozen_historical_model_bytes": 349568,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 349568,
+          "current_terminal_inclusive_model_bytes": 448480,
+          "modeled_delta_current_vs_frozen_clamped": 98912,
+          "terminal_bytes_on_frozen_schedule": 131072,
+          "current_terminal_bytes": 65536,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "ROM",
+          "packed_n": 16,
+          "frozen_dims": [
+            [
+              10,
+              6
+            ]
+          ],
+          "current_dims": [
+            [
+              10,
+              6
+            ]
+          ],
+          "old_partial_levels": 1,
+          "current_partial_levels": 1,
+          "frozen_historical_model_bytes": 215552,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 215552,
+          "current_terminal_inclusive_model_bytes": 248320,
+          "modeled_delta_current_vs_frozen_clamped": 32768,
+          "terminal_bytes_on_frozen_schedule": 32768,
+          "current_terminal_bytes": 32768,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        },
+        {
+          "opening": "RAM0",
+          "packed_n": 19,
+          "frozen_dims": [
+            [
+              13,
+              6
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "current_dims": [
+            [
+              13,
+              6
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "old_partial_levels": 2,
+          "current_partial_levels": 2,
+          "frozen_historical_model_bytes": 330304,
+          "frozen_wire_formula_with_actual_query_clamp_bytes": 330304,
+          "current_terminal_inclusive_model_bytes": 363072,
+          "modeled_delta_current_vs_frozen_clamped": 32768,
+          "terminal_bytes_on_frozen_schedule": 32768,
+          "current_terminal_bytes": 32768,
+          "scope": "exact source formula, not an executed proof byte comparison or gain; actual query_count already clamped in frozen source"
+        }
+      ]
+    }
+  ],
+  "independent_current_native_execution": "UNKNOWN in successor; predecessor runs are not relabelled",
+  "complete_security": "UNKNOWN",
+  "established_bits": 0,
+  "target_bits": 120
+}
