@@ -1,6 +1,5 @@
 //! Native evidence for the conditional full-oracle extraction lemma.
-#[path = "../../../artifacts/noninteractive-b/extractor.rs"]
-mod extractor;
+use mpcs::proximity::recovery as extractor;
 
 use mfield::{K, tower256::F256};
 use mpcs::{commit::encode_matrix_basis, evalarg::split_table, rs::{self, PcsBasis}, tower};

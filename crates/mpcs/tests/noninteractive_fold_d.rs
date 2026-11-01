@@ -1,7 +1,6 @@
 //! Native evidence for the conditional near-oracle successor lemma.
 //! This does not establish far-oracle proximity or a Fiat-Shamir extractor.
-#[path = "../../../artifacts/noninteractive-b/extractor.rs"]
-mod extractor;
+use mpcs::proximity::recovery as extractor;
 
 use mfield::{tower256::F256, K};
 use mpcs::{commit::encode_matrix_basis, ringswitch::pair_fold_claim, rs::PcsBasis, tower};
