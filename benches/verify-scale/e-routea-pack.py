@@ -24,12 +24,15 @@ def main():
     data['guest_calibration']={str(e):json.loads((cohort/f'guests/e{e}.json').read_text()) for e in [12,14,16,18,20]}
     data['raw']={str(p.relative_to(cohort)):p.read_text() for p in sorted(cohort.rglob('*'))
         if p.is_file() and p.suffix in ['.stdout','.stderr','.json']}
+    data['verifier_inputs']={}
     data['final_elfs']={}
     data['proof_artifacts']={}
     for row in data['rows']:
         e=row['exponent']; argv=row['prove']['argv']; elf=Path(argv[argv.index('--program')+1])
         data['final_elfs'][str(e)]={'sha256':hashlib.sha256(elf.read_bytes()).hexdigest(),
             'base64':base64.b64encode(elf.read_bytes()).decode()}
+        rung=cohort/f'e{e}'
+        data['verifier_inputs'][str(e)]={name:base64.b64encode((rung/name).read_bytes()).decode() for name in ['vk.bin','seed.bin','public.json']}
         proof=cohort/f'e{e}/proof.bin'
         data['proof_artifacts'][str(e)]={'sha256':hashlib.sha256(proof.read_bytes()).hexdigest(),
             'bytes':proof.stat().st_size,'local_path':str(proof)}

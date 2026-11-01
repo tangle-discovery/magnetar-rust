@@ -18,6 +18,9 @@ def read_json(path):
     text = Path(path).read_text()
     if text.startswith('```json\n'):
         text = text.split('```json\n',1)[1].rsplit('\n```',1)[0]
+    if text.startswith('```base64\n'):
+        encoded=text.split('```base64\n',1)[1].rsplit('\n```',1)[0].strip()
+        text=gzip.decompress(base64.b64decode(encoded,validate=True)).decode()
     return json.loads(text)
 
 def audit(data):
@@ -96,10 +99,11 @@ def main():
             e=row['exponent']
             if e == 12:
                 names=[f'e{e}-proof.bin.b64.md']
-            elif e == 20:
-                names=[f'e{e}-proof.bin.gz.part{i}.b64.md' for i in range(2)]
-            else:
+            elif (directory/f'e{e}-proof.bin.gz.b64.md').exists():
                 names=[f'e{e}-proof.bin.gz.b64.md']
+            else:
+                names=sorted(p.name for p in directory.glob(f'e{e}-proof.bin.gz.part*.b64.md'))
+                assert names == [f'e{e}-proof.bin.gz.part{i}.b64.md' for i in range(len(names))] and names
             encoded=''.join((directory/name).read_text().split('```base64\n',1)[1].rsplit('\n```',1)[0].strip() for name in names)
             blob=base64.b64decode(encoded,validate=True)
             if e != 12: blob=gzip.decompress(blob)
