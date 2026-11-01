@@ -1,0 +1,22 @@
+{
+  "role": "independent technical evidence crosscheck",
+  "sandbox": "sandbox-16d8d5fa7bf4",
+  "hostname": "3bbf80d75dde",
+  "worker_runtime_id": "magnetar-rust-sandbox-20261031j:s1:s6",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-16d8d5fa7bf4",
+  "base": "3beff8e",
+  "predecessor": "s1:s3 / sandbox-b95e24b0dcb1 / e4b82d3 / valid outRef sha256:1ef4861c517fcd0095ca1f815a8d453a5e5527196cce316219fd378869fe9f2d",
+  "lead_evidence": "6b6971a89a47d5c9ec1d52821b55b3d1952e544a",
+  "published_page_digest": "sha256:dbe1959cace2502519f71eb65f8c64dbf548bf01daf67010a6b1dc77346c2734",
+  "hypothesis": "all published byte, source and regime claims are supported by existing linked artifacts",
+  "rival": "valid Git artifacts exist but published links or source identities are incomplete",
+  "decisive_check": "resolve every link, hash retained proof bytes, replay raw partition, compare source trees and conditional premises; no proving",
+  "target_bits": 120,
+  "manifest_security_bits": 0,
+  "status": "24 link destinations resolved; initial missing IDs were dot-normalization error in audit query, corrected using discovered canonical IDs",
+  "commands_executed": [
+    "git -C repo fetch origin '+refs/disco/magnetar-rust-sandbox-20261031j/*:refs/disco/magnetar-rust-sandbox-20261031j/*'",
+    "git -C repo worktree add --detach ../lead-audit 6b6971a",
+    "git -C repo worktree add --detach ../account-audit 8ac6c20"
+  ]
+}
