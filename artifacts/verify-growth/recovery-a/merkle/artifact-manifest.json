@@ -1,0 +1,353 @@
+{
+  "files": {
+    "artifacts/verify-growth/recovery-a/merkle/approach-ledger.json": {
+      "sha256": "0ffa90391d16b7f7139dfcda46813c7883fe9621b704788c773ee1d432e66613",
+      "bytes": 1898,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/approach-ledger.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/build-partial.log": {
+      "sha256": "821a0bb2ef645e40696773f66e1a44ef4730156a59bb158046b6d24991c8e00b",
+      "bytes": 175,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/build-partial.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/build-receipt.json": {
+      "sha256": "bebbf637a40d37c8bf1cc1ea10b148ec48cb27df76e56854c38b46740eb61983",
+      "bytes": 5729,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/build-receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/build-shared-receipt.json": {
+      "sha256": "f73fcca02a1bada65aa0990ec4814cc342da6be5874ff4be15af3af64c2862ba",
+      "bytes": 6804,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/build-shared-receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/build.log": {
+      "sha256": "8fa9ebe957f4dd5f26ef2897d14ed6ab6faa5bfcfaa9f544f606e36a66506a98",
+      "bytes": 242,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/build.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/build.py": {
+      "sha256": "df6f16eae54dae441ec68587c9912800b8647b11884d224deff56954eb816b17",
+      "bytes": 1760,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/build.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/cli-boundaries-receipt.json": {
+      "sha256": "ceac4d72c4d0deab1d69f90a5609b999f79a3718144e27025a1529a3e04ad2f0",
+      "bytes": 56636,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/cli-boundaries-receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/cli-boundaries.log": {
+      "sha256": "da8a26fc08bd19d556f2a42a479049163e9ae2c687b18b8d2822f4a8aeb71b83",
+      "bytes": 47,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/cli-boundaries.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/cli-boundaries.py": {
+      "sha256": "26574214851f5fe4d2025830d847a7dd03be3e17216e5d2fad25e6ce4ccd5da7",
+      "bytes": 2175,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/cli-boundaries.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/common/mod.rs": {
+      "sha256": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+      "bytes": 11936,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/common/mod.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/crosscheck-receipt.json": {
+      "sha256": "c11def8247fe7e429e82e206491cac84944b0bf7b62f32a7ee4b7457154b4293",
+      "bytes": 22742,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/crosscheck-receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/crosscheck.log": {
+      "sha256": "f17ad8e8970a0b802f6a52211881a90954c96802757b14e9dc1a130adca7d023",
+      "bytes": 61,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/crosscheck.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/crosscheck.py": {
+      "sha256": "91cdfb1628fc4951b790f76650287022177d3dd5481fc462b7f91b8d3b17ed4e",
+      "bytes": 1801,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/crosscheck.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/export-pages.py": {
+      "sha256": "d67c392920e89722ea763f9d7ad0a1127f46ff09241b489b2f6e97024b9ebbcd",
+      "bytes": 1473,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/export-pages.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/gen-partial.py": {
+      "sha256": "de353b09b0cf9cfe103d153ed96c47faa3625c7c2b3166d91936201fadc976ad",
+      "bytes": 2713,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/gen-partial.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/gen-shared.py": {
+      "sha256": "0d2bab2e5e8dc68cff94cdedc87bcdfa02c6255c8cc597b572142cf1dd7ee6ac",
+      "bytes": 6162,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/gen-shared.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/host-runtime-hashes.json": {
+      "sha256": "f885e68c8dcda5dc5a9dd1c93bb15a57c3fd3da0791b57ca032693fe4145f188",
+      "bytes": 1121,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/host-runtime-hashes.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/identity.json": {
+      "sha256": "4648db6817da9909863b6aef0fa8e0909a89fd649c584d0f07c683d49ac90a75",
+      "bytes": 2012,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/identity.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/built.elf": {
+      "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "bytes": 45464,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/built.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/committed-receipt.json": {
+      "sha256": "5a14ae505ad66f5cdad6c74f782fc6e0dfb61a74c745a75d319cc844dbeee386",
+      "bytes": 27084,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/committed-receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/gen-merkle.py": {
+      "sha256": "0c2868996008aaed1819a2ec24a3ee73930ce60eb107e3cb981f334d28deadd3",
+      "bytes": 4848,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/gen-merkle.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/main.rs": {
+      "sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
+      "bytes": 53505,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/main.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/measure.py": {
+      "sha256": "4a608584e2f5ba4e189d673710edd6f8b8b521fd0a074e86e803dacf63fbe9d2",
+      "bytes": 5435,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/measure.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/native-run.rs": {
+      "sha256": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7",
+      "bytes": 708,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/native-run.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/native-scenarios.json": {
+      "sha256": "a1ae83a3cc1b330f5060aeb2ec875069aa16ef78925bc750b5da528ec3519091",
+      "bytes": 92122,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/native-scenarios.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/raw.elf": {
+      "sha256": "87753932e535d0ab8170e3ed4354168d6914032f9e28705dd06a6565dbda2875",
+      "bytes": 46400,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/raw.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/rustup-init.sh": {
+      "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+      "bytes": 29915,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/rustup-init.sh.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/seeds.json": {
+      "sha256": "ffcff6d8c12a52383300679b9f03f0e7abbb905ed82729bfba6793d5ee4635cb",
+      "bytes": 582,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/seeds.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/sha256-merkle-path.elf": {
+      "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "bytes": 45464,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/sha256-merkle-path.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/inherited/source-manifest.json": {
+      "sha256": "2d3386b193c09291c674b834bc6e5ced423a8fb37c80a791a538a4abfa5155fc",
+      "bytes": 1942,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/inherited/source-manifest.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/matrix-partial/receipt.json": {
+      "sha256": "f14d086289319a6c35207002ac0597dfb33342a4300471e99aac9afb5ec1f789",
+      "bytes": 142633,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/matrix-partial/receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/matrix-partial.log": {
+      "sha256": "c622d258c004842f60dd373835c957b96bb8f9952d81c9c71729f38392e908c3",
+      "bytes": 3029,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/matrix-partial.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/matrix-shared/receipt.json": {
+      "sha256": "b6b9dc8bfcd5d896c9e62c3ca682b4744d20febc4a75e13ebaf59c8498426204",
+      "bytes": 141487,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/matrix-shared/receipt.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/matrix-shared.log": {
+      "sha256": "c61c6ffd62a1c31d41bd3ecf3a6bc43eef0ba21b144e4f5f6f17f2afd9c73f5a",
+      "bytes": 2901,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/matrix-shared.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/measure.py": {
+      "sha256": "750c2fa47b6ac7667e187ed292c9efc3d3674284cdecd7d878014713328b8449",
+      "bytes": 4907,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/measure.py.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/mounted-codex-profile.json": {
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "bytes": 1593,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/mounted-codex-profile.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/native-run": {
+      "sha256": "a6b5f7a4f8de9a3e553d030321c15581f0f40bf3bdf639c725added0f708faca",
+      "bytes": 412352,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/native-run.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/native-run.rs": {
+      "sha256": "dcf410e7fc3961f23bf5dd0338446777a9f7866e3ba21f104efe78c7eaa09887",
+      "bytes": 938,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/native-run.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf": {
+      "sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3",
+      "bytes": 71476,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/partial-shared/built.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/partial-shared/main.rs": {
+      "sha256": "f6a0b14c1f272579cafc50eb95528df61a833fbb1eed5ff404f5101235fdd97d",
+      "bytes": 88149,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/partial-shared/main.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/partial-shared/raw.elf": {
+      "sha256": "a63bd69511d19b0aba2d4127d9bd4eb2ee08357ed2c6d7e3490e95e61b92c857",
+      "bytes": 72696,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/partial-shared/raw.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/release-build.log": {
+      "sha256": "fd0a5b7a730da61a26567416cd16c096c2e484b828ab3df02bc144c987d2417c",
+      "bytes": 38496,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/release-build.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/rust-bootstrap.log": {
+      "sha256": "c2a150bbbaf93cbc196b03a820ce19fc7292043e4106ad210ba6c48e14902c90",
+      "bytes": 1518,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/rust-bootstrap.log.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed": {
+      "sha256": "1b01c486b5809b5304ae6cc9993aafd1ce0da5dee908ebcfd82e8c27fd45a80c",
+      "bytes": 412728,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/rvrun-fixed.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/rvrun-fixed.rs": {
+      "sha256": "4997bb8ac4613f868c9f876490df1690f4564e85a36f1fe9fc3780c7ab78a7fc",
+      "bytes": 2161,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/rvrun-fixed.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/seeds.json": {
+      "sha256": "80068cdb97b01f3accab4a3a1fdc7ff214ca3deeb64947ce1157bcd81b6c6066",
+      "bytes": 1366,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/seeds.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared/built.elf": {
+      "sha256": "57207292a89e082e4729c77ad878456920977b0be3ad076d6d92942d58dad3f9",
+      "bytes": 63512,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared/built.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared/dag.json": {
+      "sha256": "4898f5bdfaff517544825a4b686d8f3b5b7948ce1e7fb8c93bc3e79e5bf0d3da",
+      "bytes": 181,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared/dag.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared/main.rs": {
+      "sha256": "12d9203f58e929b74a3066425294e8f806eaa73a58f3032263f49cd15f51f289",
+      "bytes": 156343,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared/main.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared/raw.elf": {
+      "sha256": "e4d97290ee29eb85fe27bf4d4c972c66ee0f75004ad316c818c768e1eb2cae2d",
+      "bytes": 64544,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared/raw.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared-pair/built.elf": {
+      "sha256": "7742b5b1008e4181371135a7b3921f323efac1d19bb8825ad9321802ef89785e",
+      "bytes": 63212,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared-pair/built.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared-pair/dag.json": {
+      "sha256": "6939c5197f2d10b89b50250949c1d6cc304124a7bf4c51b25d42c28ece8a0dce",
+      "bytes": 185,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared-pair/dag.json.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared-pair/main.rs": {
+      "sha256": "8c24014747f4795667f7e52fe9ef4321a206ec6318d666bda8fd79bea4aaeb46",
+      "bytes": 157267,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared-pair/main.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/shared-pair/raw.elf": {
+      "sha256": "c2a02264b0f9c8ba57e701e0185c53c1d623a0af2f36d04d7d331b6b152b518f",
+      "bytes": 64344,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/shared-pair/raw.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/specialized/built.elf": {
+      "sha256": "e5c3ceac90e2a97df5c37ac42cfc041e1ad98cbb0020d98394c08e6684709f46",
+      "bytes": 72092,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/specialized/built.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/specialized/main.rs": {
+      "sha256": "2a8bbbd2f682ce99a1cadb26750cf3cb114cfe651acccfcf1ad79d55ff979dbf",
+      "bytes": 87970,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/specialized/main.rs.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/specialized/raw.elf": {
+      "sha256": "871a9a28e1b13fdc2aabdb3a0093cca4831b2665951d052ee416f5fc9c806c5c",
+      "bytes": 73216,
+      "encoding": "gzip+base64",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/specialized/raw.elf.md"
+    },
+    "artifacts/verify-growth/recovery-a/merkle/tooling-receipt.json": {
+      "sha256": "a72569e60b3640212732f9a4c60d92ddf51c37fde76a6cf3ca98e1692d3f791b",
+      "bytes": 1533,
+      "encoding": "utf-8",
+      "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-a/merkle/tooling-receipt.json.md"
+    }
+  },
+  "scope": "all delivered artifact bytes except this self-referential manifest; binary pages are gzip/base64, text pages contain UTF8 in one fenced block"
+}
