@@ -1,0 +1,11 @@
+---- pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument stdout ----
+
+thread 'pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument' panicked at crates/mprove/src/pcs/total/tests.rs:45:5:
+assertion `left == right` failed
+
+failures:
+    pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument
+
+test result: FAILED. 77 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 153.45s
+
+error: test failed, to rerun pass `-p mprove --lib`

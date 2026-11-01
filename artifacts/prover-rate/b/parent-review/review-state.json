@@ -1,0 +1,21 @@
+{
+  "kind": "process",
+  "candidate": "6cf2b71c",
+  "frozen_source_matched": 16,
+  "original_suite": "77passed,1failed",
+  "original_failure": "pp.rom_table equals packed canonical ROM table",
+  "diagnosis": "canonical02f274e preprocess returned-view fix omitted from candidate; original VK commitment tables already canonical",
+  "followup": "reuse exact canonical one-file diff without weakening test; native rerun pending",
+  "files": {
+    "repo/artifacts/prover-rate/b/parent-review/canonical-preprocess.patch": {
+      "bytes": 6037,
+      "sha256": "9012b63b12b6d50b7fc695fc2d198d4c0e13f79fc9a6b13f5769833187c288ad"
+    },
+    "audit/crates/mprove/src/preprocess.rs": {
+      "bytes": 10636,
+      "sha256": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb"
+    }
+  },
+  "production_c3_changed": false,
+  "e20_status": "UNKNOWN; this isolated library validation does not launch e20"
+}

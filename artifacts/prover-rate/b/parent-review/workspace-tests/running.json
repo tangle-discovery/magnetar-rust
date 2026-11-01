@@ -1,0 +1,14 @@
+{
+  "complete": false,
+  "controller_pid": 5257,
+  "child_pid": 5268,
+  "argv": [
+    "/home/agent/.cargo/bin/cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--workspace"
+  ],
+  "reason": "source check active"
+}
