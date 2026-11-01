@@ -14,7 +14,7 @@ Magnetar aims to let someone check a program's execution from a compact proof an
 
 The next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).
 
-The latest retained independent correctness check **failed** because one required program did not finish within its instruction budget. It reported no performance measurements. A new successful independent verdict is **UNKNOWN**. [Outside-check receipt](artifacts/root-c/contract-feedback-rc2.txt.md).
+The latest retained independent correctness check **failed** because one required program did not finish within its instruction budget. It reported no performance measurements. The current pilot failed at Keccak’s fixed budget. [Root’s retained outside-check feedback](artifacts/communicator-d/outside-feedback-rc3.txt.md). The [prior c failure](artifacts/root-c/contract-feedback-rc2.txt.md) remains retained separately.
 
 For the next engineering decision, require completed measurements tied to the exact source, compiled program, input and machine. Separate the instructions actually executed from repeated rows added after a program halts. Older measurements remain useful diagnostics; their costs belong to their recorded version. [Measurement rules](review/plan.md).
 

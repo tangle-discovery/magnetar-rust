@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"running\":true,\"receipt\":\"spawn_worker#10\",\"tool\":\"spawn_worker\",\"elapsedMs\":45693,\"instruction\":\"spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#10 when you are next woken. Continue other work, or end your turn to wait.\"}"
+    }
+  ],
+  "structuredContent": {
+    "running": true,
+    "receipt": "spawn_worker#10",
+    "tool": "spawn_worker",
+    "elapsedMs": 45693,
+    "instruction": "spawn_worker is still running; nothing failed. Do not call it again: its result arrives with receipt spawn_worker#10 when you are next woken. Continue other work, or end your turn to wait."
+  },
+  "isError": false
+}
