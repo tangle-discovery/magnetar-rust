@@ -32,6 +32,9 @@
   "new_proves": 0,
   "canonical_source_edits": 0,
   "lead_run_j_edits": 0,
-  "knowledge_congestion": "no tool failure in this audit; no recovery request needed",
-  "next": "lead review and integration of proposed evidence/code patches; no whole-system acceptance"
+  "knowledge_congestion": "root policy: stop new Knowledge reads/search/writes; pending knowledge_record#1 not retransmitted",
+  "next": "lead review and integration of proposed evidence/code patches; no whole-system acceptance",
+  "publication_receipt": "knowledge_record#1 running, unconfirmed",
+  "current_root_ref_observed": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "measurement_scope": "905316-byte proof from9a12003, not later root production revisions"
 }

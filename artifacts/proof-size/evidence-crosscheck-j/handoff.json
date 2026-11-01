@@ -55,5 +55,18 @@
     "hardware": "see state and fresh source-bound audit receipt",
     "money": "UNKNOWN",
     "elapsed_wall": "approximately15minutes at initial package preparation; not a benchmark"
-  }
+  },
+  "publication": {
+    "status": "UNCONFIRMED",
+    "receipt": "knowledge_record#1",
+    "policy": "root serializes; no new Knowledge read/record/search calls",
+    "proposal": "artifacts/proof-size/evidence-crosscheck-j/knowledge-proposal-pending.txt",
+    "inventory": "artifacts/proof-size/evidence-crosscheck-j/publication-inventory.json",
+    "sha256": "00357a7d35923eecd94316c0c31dabfc8eda9d331ed661c97919861d4918bed8",
+    "pages": 35,
+    "do_not_retransmit_pending": true
+  },
+  "current_root_ref_observed": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "isolated_repair_commit": "40d3de0b24b43ee4a44e4ea4206bbf0682798869",
+  "measurement_scope": "historical current-run9a12003 proof; no gain over later root revisions asserted"
 }

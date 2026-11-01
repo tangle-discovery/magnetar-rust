@@ -49,8 +49,12 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "handoff.json": {
-      "bytes": 2664,
-      "sha256": "13fc61706c4c7811a81a1eba3913890e506086c801d25e1891804de162e079e6"
+      "bytes": 3403,
+      "sha256": "ada97ede304acbb19d30e3ec1172a3b4f262c49acd4552f8b84f4350efe4acca"
+    },
+    "knowledge-proposal-pending.txt": {
+      "bytes": 414050,
+      "sha256": "00357a7d35923eecd94316c0c31dabfc8eda9d331ed661c97919861d4918bed8"
     },
     "linked-pages.json": {
       "bytes": 214815,
@@ -83,6 +87,10 @@
     "proposed-run-j.patch": {
       "bytes": 9990,
       "sha256": "cf0f97858e3a56132c3f951597086e696a777a54c363a3877153663df16ec8b7"
+    },
+    "publication-inventory.json": {
+      "bytes": 6994,
+      "sha256": "43ab9cc35e15519d072cf0fbc0a70c7432fbf74dbb503756fd0a321ab5f3cf7e"
     },
     "published-run-j.md": {
       "bytes": 20160,
@@ -129,9 +137,9 @@
       "sha256": "0794f777722e7edfd69d8425652f4609dcc5da4a408f98ecfb8f265333336d78"
     },
     "state.json": {
-      "bytes": 2178,
-      "sha256": "a2f1eb0b62c3df1e9ddaffc0dab884ed2eefe2555b06cf62fa4dc328a68713a0"
+      "bytes": 2454,
+      "sha256": "1fa75f1141e1d54062a88b0721550c2b1dbecefdc8d1df00476544ba54e1a90d"
     }
   },
-  "scope": "includes code, evidence, source-bound reports and proposed patches; decoder executable remains local; original proofs are retained at pinned worker refs"
+  "scope": "isolated audit plus exact pending proposal; root owns serialization; no new proofs/protocol changes"
 }
