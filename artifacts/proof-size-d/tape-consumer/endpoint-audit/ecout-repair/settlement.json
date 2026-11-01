@@ -1,0 +1,23 @@
+{
+  "code_sha": "47e56eb60f5b850d8df005cc36cc4950e3dde23f",
+  "initial_code_sha": "639e2c3ef5d939587879670f1eec17d82c9abce5",
+  "nativeSandboxID": "sandbox-63dcce7d571d",
+  "production_source": "61bb34e166db5547b8b552f0b1f8ac85460f258a",
+  "knowledge_pending": [
+    "knowledge_read#11",
+    "knowledge_record#12",
+    "knowledge_record#13"
+  ],
+  "knowledge_batch_bytes": [
+    78378,
+    63795
+  ],
+  "pending_calls_repeated": false,
+  "owned_result": "pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/result.md",
+  "root_C3_activation": "OPEN",
+  "next_eligible_route": "root canonical s1 and C3 hooks, explicit-index common PCS; then small production honest/rejection gate",
+  "established_bits": 0,
+  "target": 120,
+  "NI": "UNKNOWN",
+  "c309bb08b9af": "OPEN"
+}

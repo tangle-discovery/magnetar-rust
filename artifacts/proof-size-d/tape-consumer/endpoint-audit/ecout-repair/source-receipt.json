@@ -1,0 +1,39 @@
+{
+  "code_sha": "47e56eb60f5b850d8df005cc36cc4950e3dde23f",
+  "initial_code_sha": "639e2c3ef5d939587879670f1eec17d82c9abce5",
+  "nativeSandboxID": "sandbox-63dcce7d571d",
+  "production_source": "61bb34e166db5547b8b552f0b1f8ac85460f258a",
+  "git_blob_count": 1123,
+  "repair_source_hashes": {
+    "benches/tape-publicio-endpoints.rs": {
+      "sha256": "5248e34dfbc6779a6f05b62697322c1120c35cf0acfed526435b23101397eba3",
+      "bytes": 54457
+    },
+    "crates/marith/src/ecout_constraints.rs": {
+      "sha256": "13054cf92f9ee71a14834402d9a1b56391dd11b7aecb8cab74dc42d169f7c2a0",
+      "bytes": 2671
+    },
+    "crates/mprove/src/ecout_third_read.rs": {
+      "sha256": "8a61743c25c4f6319e0b3fe20c4a5a262a5b33ca506676e3ba6d86420eeb5afd",
+      "bytes": 13034
+    },
+    "artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/run_repair.py": {
+      "sha256": "24235c3d00d085087620a8f03d027b29b8f07bc4e756d2d149031e3e2e54c8b7",
+      "bytes": 8485
+    },
+    "artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/source-registry.rs": {
+      "sha256": "e7e373d296ddbf465649e262cc27eea4570c161f94c50cb6d103e48762bd26e6",
+      "bytes": 21096
+    }
+  },
+  "binary": {
+    "sha256": "d9898599ebfe2195504846e379a9312c1b75ba62de80060f31729867ab3fa8e9",
+    "bytes": 7253768
+  },
+  "push_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-63dcce7d571d",
+  "push_acknowledged": true,
+  "push_receipt": "To https://github.com/tangle-discovery/magnetar-rust.git\n   639e2c3e..47e56eb6  runs/magnetar-rust-sandbox-20261101d/sandbox-63dcce7d571d -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-63dcce7d571d\n",
+  "C3_activation": "OPEN",
+  "security_established_bits": 0,
+  "target_bits": 120
+}

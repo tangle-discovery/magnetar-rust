@@ -1,0 +1,17 @@
+{
+  "prose_words": 653,
+  "meta": 0,
+  "slop": 0,
+  "negations": 0,
+  "render": "UNKNOWN",
+  "render_command": [
+    "node",
+    "/home/agent/skills/reader-quality/audit.mjs",
+    "artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair",
+    "--json"
+  ],
+  "render_exit": 2,
+  "render_error": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+  "cold_readers": "not spawned: leaf, root owns staffing; no new Runtime worker admitted",
+  "next_route": "root native C3 registration and indexed common PCS integration"
+}
