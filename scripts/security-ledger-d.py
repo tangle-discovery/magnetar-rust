@@ -369,7 +369,7 @@ def main():
     args=ap.parse_args(); bundle=args.bundle or Path(__file__).resolve().parents[1]/PREFIX
     try:
         out=audit(bundle,args.root)
-        if args.receipt: args.receipt.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
+        if args.receipt: args.receipt.write_text(json.dumps(out,separators=(',',':'),allow_nan=False)+'\n')
         p=out['paper_target']; print('paper_per_level_bits=%.12f; ten_level_bits=%.12f'%(p['per_level']['bits'],p['ten_partial_levels']['bits']))
         for g in out['geometries']:
             print('geometry='+json.dumps(g['geometry'],sort_keys=True)+'; tape_weight_degree='+str(g['tape_weight_degree'])+'; tape_sc='+str(g['tape_sumcheck_total'])+'; partial_levels='+str(sum(o['partial_levels'] for o in g['PCS_openings']))+'; interactive=UNKNOWN')

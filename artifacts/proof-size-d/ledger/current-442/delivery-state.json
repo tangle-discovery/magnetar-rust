@@ -1,0 +1,34 @@
+{
+  "kind": "process",
+  "at": "2026-11-01T12:18:47.960448+00:00",
+  "latest_checked_push": "f72a55ccb1f5b415750059c79dffa36af165a728",
+  "root_protocol": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "baseline_ledger": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+  "canonical_work_page": "pages/magnetar-rust-sandbox/work/proof-size-d-ledger.md",
+  "publication": "UNCONFIRMED",
+  "failed_receipts": [
+    "knowledge_search#1",
+    "knowledge_record#2",
+    "knowledge_read#3",
+    "knowledge_read#4",
+    "knowledge_record#5",
+    "knowledge_read#6"
+  ],
+  "pending_receipts": [
+    "knowledge_read#7"
+  ],
+  "tool_failure": "stable mutation epoch unavailable; same foreign writer pid338326 held since2026-11-01T11:19:15.163Z; reads120s and writes900s expire; root alone monitors/repairs",
+  "next_route": "receive reader outcome/live digest; publish frozen current-442 packet once; if blocked preserve exact payload and checked Git ref for root replay",
+  "checks": [
+    "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
+    "INDEPENDENT_RECEIPT_PASS; geometries=9; degraded_rejected=6",
+    "NATIVE_RECONCILIATION_PASS; reused=8",
+    "CURRENT_CONTROLS_PASS; positive=1; require_full_exit=1; real_input_degraded_rejected=6",
+    "allfour exactKnowledgeformatreplayspasswith22sourcehashes"
+  ],
+  "protocol_edits": false,
+  "read_only_ledger_A_sha256": "aaabbb71771a43e5cfdca5972cffb8b90cc946c1a10c9157ac724a5453d1c845",
+  "established_bits": 0,
+  "target_bits": 120,
+  "open_dispute": "c309bb08b9af"
+}

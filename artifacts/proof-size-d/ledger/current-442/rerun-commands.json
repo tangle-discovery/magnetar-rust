@@ -1,5 +1,5 @@
 {
-  "store_root_staged": "repo/artifacts/proof-size-d/ledger/.knowledge-stage-current",
+  "store_root_staged": "repo/artifacts/proof-size-d/ledger/.knowledge-stage-final",
   "commands": [
     {
       "argv": [

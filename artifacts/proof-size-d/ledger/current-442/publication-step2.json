@@ -1,0 +1,12 @@
+{
+  "checked_sha": "f72a55ccb1f5b415750059c79dffa36af165a728",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "receipt": "c8a92e3c..f72a55cc runs/magnetar-rust-sandbox-20261101d/sandbox-935954559df4 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+  "scope": "current nine-case source reprice and frozen8native reconciliation, script/table/unknown controls checked; no protocol edit"
+}
