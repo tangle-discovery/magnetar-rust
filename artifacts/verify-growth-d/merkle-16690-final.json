@@ -1,0 +1,207 @@
+{
+  "status": "CHECKED_PARTIAL_NOT_STRICT4096",
+  "guest": "sha256-merkle-path",
+  "retired_min": 16690,
+  "retired_max": 16692,
+  "retired_gain_over_previous": 686,
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN; no rigorous universal lower bound or CHECK-DISPUTE",
+  "elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+  "production_source_commit": "71cf83fb126e7c09f6e11dce397f026906de35ba",
+  "evidence_commit": "387f3906c5a89391044d43e641ed2d7e99819f94",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7fb4d9f7ebd8",
+  "production_guest_files": [
+    "guests/src/sha256-merkle-path/main.rs",
+    "guests/src/sha256-merkle-path/words.rs",
+    "guests/src/sha256-merkle-path/pair.S",
+    "guests/src/sha256-merkle-path/link.ld",
+    "guests/src/sha256-merkle-path/build.sh"
+  ],
+  "candidate_path": "artifacts/verify-growth-d/merkle/joint-round/production-metadata-fold/candidate.elf",
+  "integration_seam": "Root/integrator selects owned guests/src/sha256-merkle-path/link.ld in shared guests/build.sh or invokes the owned build.sh; existing production ELFs remain unchanged until integration. Shared SHA/proof/codecs/build untouched by worker.",
+  "protocol": "terminal-v5",
+  "native_source_base": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+  "production_crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "exact_domain_line": "pub const C3_TRANSCRIPT: &str = \"magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5\";",
+  "source_label_correction": "The child states it did not merge terminal-v5. Actual inherited source already declares totalpcs-terminal-v5. Preserve the child report but use this exact source/tree/domain binding. This source differs from 6a125d0c and historical terminal-v4; no cross-source proof ratio or ladder claim.",
+  "parent_counts": "10 finite input/model cases all4directions for each of16690 and compact16722 alternatives; all strict4096 reject",
+  "parent_proof_controls": "4 honest/16 rejection fresh native calls, including wrong request32767 with unchanged trace bucket32768",
+  "parent_build": "Rust1.99.1 release/offline/locked verifier from b8dc source; separate compiler from child Rust1.90. Child timings not parent measurements.",
+  "matched_metrics": [
+    {
+      "case": "fold-proofs",
+      "arm": "before",
+      "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "child_receipt_sha256": "bab67dcff04dbcc3c0996578902a67a48b2247ec89bb05aa6753beb074290e1a",
+      "trace": {
+        "retired": 16770,
+        "micro_rows": 32768,
+        "active_micro_rows": 16776,
+        "halted_rows": 15992,
+        "halted_fraction": 0.488037109375,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1140008,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "2fadcae08024920e863b059efc22aa63b7fe1d5f9d7e6cf4f9e8876c901e95f3",
+        "vk.bin": "c31903a5ae5ac42c8f86237dcd49c6273b1be17994f0b451d93564f8d01713f9",
+        "public.json": "628b786b159f59e632b258a1a6afde42cebd1a2abd2d0c08bdf9e0c3033c4209"
+      },
+      "child_verify_medians": {
+        "wall_s": 0.11257356777787209,
+        "cpu_s": 0.096188,
+        "peak_rss_kib": 23372
+      },
+      "child_prove": {
+        "wall_s": 68.78606522083282,
+        "user_s": 132.740663,
+        "system_s": 5.247909,
+        "peak_rss_kib": 1769592
+      }
+    },
+    {
+      "case": "fold-proofs",
+      "arm": "after",
+      "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "child_receipt_sha256": "bab67dcff04dbcc3c0996578902a67a48b2247ec89bb05aa6753beb074290e1a",
+      "trace": {
+        "retired": 16690,
+        "micro_rows": 32768,
+        "active_micro_rows": 16696,
+        "halted_rows": 16072,
+        "halted_fraction": 0.490478515625,
+        "a_rom": 14,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1156908,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "1208f9781ab3d31ea641688ef49ccd75a1bd3dc04f9b3835eec45ac4b5216175",
+        "vk.bin": "c58d3c821d05333c7e0a1e824398783ca893214ebc852a82af657fb39f1c9962",
+        "public.json": "f100e0a7c3b44364814e77c9ea65a117ca85b6411c32f886388fbb31624719f2"
+      },
+      "child_verify_medians": {
+        "wall_s": 0.14922677353024483,
+        "cpu_s": 0.09660099999999999,
+        "peak_rss_kib": 23372
+      },
+      "child_prove": {
+        "wall_s": 119.38956082612276,
+        "user_s": 156.087007,
+        "system_s": 5.515578,
+        "peak_rss_kib": 2231708
+      }
+    },
+    {
+      "case": "table-proofs",
+      "arm": "before",
+      "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "child_receipt_sha256": "7037c87d36dc799290e59878dec7cc82b678415f623ea024a5e48d5e8f62f85f",
+      "trace": {
+        "retired": 16770,
+        "micro_rows": 32768,
+        "active_micro_rows": 16776,
+        "halted_rows": 15992,
+        "halted_fraction": 0.488037109375,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1140008,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "2fadcae08024920e863b059efc22aa63b7fe1d5f9d7e6cf4f9e8876c901e95f3",
+        "vk.bin": "c31903a5ae5ac42c8f86237dcd49c6273b1be17994f0b451d93564f8d01713f9",
+        "public.json": "628b786b159f59e632b258a1a6afde42cebd1a2abd2d0c08bdf9e0c3033c4209"
+      },
+      "child_verify_medians": {
+        "wall_s": 0.1314687691628933,
+        "cpu_s": 0.095215,
+        "peak_rss_kib": 23432
+      },
+      "child_prove": {
+        "wall_s": 68.13086896389723,
+        "user_s": 133.174461,
+        "system_s": 5.249378,
+        "peak_rss_kib": 1769296
+      }
+    },
+    {
+      "case": "table-proofs",
+      "arm": "after",
+      "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "child_receipt_sha256": "7037c87d36dc799290e59878dec7cc82b678415f623ea024a5e48d5e8f62f85f",
+      "trace": {
+        "retired": 16722,
+        "micro_rows": 32768,
+        "active_micro_rows": 16728,
+        "halted_rows": 16040,
+        "halted_fraction": 0.489501953125,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 1140008,
+      "vk_bytes": 155,
+      "hashes": {
+        "proof.bin": "3e3f18c24a4f6c3908ac8337e73baf20f6f98b9e110c697ba3cba896776f78ad",
+        "vk.bin": "ebc85c08d5db62208f8792491b4fb4711aac62a639232a75364bd5b9efe0c10b",
+        "public.json": "d63dc566e205a7bcfee1439bc1fe81e7b451c0acffb072b34325629436680a0a"
+      },
+      "child_verify_medians": {
+        "wall_s": 0.16592833027243614,
+        "cpu_s": 0.09304199999999999,
+        "peak_rss_kib": 23432
+      },
+      "child_prove": {
+        "wall_s": 108.27127819880843,
+        "user_s": 134.54117,
+        "system_s": 5.040513,
+        "peak_rss_kib": 1769716
+      }
+    }
+  ],
+  "compact_alternative": {
+    "retired": [
+      16722,
+      16724
+    ],
+    "retired_gain_from_retained": 654,
+    "elf_sha256": "5a18d364da8c0fbded0c8221757f8f0d25aacaaeed808d49693279e532c0cde7",
+    "proof_bytes": 1140008,
+    "vk_bytes": 155
+  },
+  "metrics_scope": "Concurrent child diagnostics on Intel i7-8700,8CPU quota/16GiB. Same-seed/source before/after only. No hardware normalization or speedup claim. Lowest-count variant increases a_rom13->14, proof+16900B and RSS; compact alternative preserves1140008B proof.",
+  "independent_validation": {
+    "QEMU_native_Python_hashlib_fresh": 8,
+    "QEMU_native_Python_hashlib_boundary": 278,
+    "direction_cells": 4,
+    "FIPS": "34/34",
+    "selfcheck": "14/14",
+    "current_binding": "PASS",
+    "metadata_canary": "corrupt fold/table constants rejected4 directions each",
+    "direct_output": "all96 bytes written exactly once in4 direction cells; no read before write",
+    "control_audit": "4 direction cells with254 unfixed bits; conditional on sound abstract transfers",
+    "native_proof_controls": "honest accepts; changed proof/output/key/request reject; strict4096 rejection and no proof; Landlock ABI4 denies program reads"
+  },
+  "actor": "magnetar-rust-sandbox-20261101d:s3:s11",
+  "sandbox": "sandbox-7fb4d9f7ebd8",
+  "native_provider_session": "01a19774-4ede-7322-864d-60556eb88b96",
+  "runtime_model": {
+    "status": "known",
+    "id": "gpt-6.1-sol"
+  },
+  "materialization_receipt": "sha256:ddc72d3682b53b3676fff475ab3c3595f1d88da79b8fd475e68bbfbdfc2b3b6a",
+  "configured_profile": "Codex/openai/gpt-6.1-sol/xhigh/subscription with canonical skills",
+  "executed_reasoning_billing_trace": "UNKNOWN",
+  "next_request": "Retained s3:s11 differential runtime sharing continuation; spawn_worker#29 pending, not retried. No physical continuity claim.",
+  "manager_knowledge": "Main read#30 pending; no Knowledge writer started behind it. Prior publication#28 acknowledged.",
+  "child_publication": "Worker reports unconfirmed knowledge writes#2-#7 and read#1; no duplicates or retries by this manager.",
+  "rerun_argv": [
+    "python3",
+    "artifacts/verify-growth-d/merkle-parent/recheck-joint.py",
+    "--out",
+    "NEW_OUTPUT_ROOT"
+  ]
+}

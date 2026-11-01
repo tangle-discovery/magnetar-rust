@@ -1,0 +1,348 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s11",
+  "status": "done",
+  "assignmentId": "ordinal:8",
+  "identity": {
+    "profileDigest": "sha256:545d3754634b02f4cc0781539944562dc5af0dbe0a111632718f44b09c6cbe10",
+    "taskDigest": "sha256:c097c9e6fad7628fe21cb51e5c19c75e53f6db71d9a351d43f823e95c62311af"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:545d3754634b02f4cc0781539944562dc5af0dbe0a111632718f44b09c6cbe10",
+    "effectiveProfileDigest": "sha256:8f3688be6ba8a9d292293b9131d37e9d1086a001daa4ce773d676ab580460d5f",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-7fb4d9f7ebd8"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s11:attempt:d6f173f5-694f-4b0d-be7e-0c32b542b756",
+      "materializationReceiptDigest": "sha256:ddc72d3682b53b3676fff475ab3c3595f1d88da79b8fd475e68bbfbdfc2b3b6a",
+      "bindingDigest": "sha256:ee9af6e629ef344da7eb563517050ef12f060796d99e8df45be323fee892c174",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793545940481,
+  "outRef": "sha256:a4a9cc4d9c8ee46350c9aef243e449acae998dfb40a1a78a55878a03fce4b3ed",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "checked partial source/dataflow improvement; strict4096 remains unmet",
+    "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/joint-round/final-checkpoint.md",
+    "summary_page": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/merkle/joint-round/final-evidence/final-summary.json.md",
+    "source_step": "71cf83fb126e7c09f6e11dce397f026906de35ba",
+    "evidence_commit": "387f3906c5a89391044d43e641ed2d7e99819f94",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7fb4d9f7ebd8",
+    "best_elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+    "retired": [
+      16690,
+      16692
+    ],
+    "retired_gain": 686,
+    "strict4096fit": false,
+    "universal_feasibility": "UNKNOWN; no rigorous universal lower bound or CHECK-DISPUTE",
+    "literal": "Merkle retired=16690-16692; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+    "retained_best": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+    "retained_evidence": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+    "production_source": "guests/src/sha256-merkle-path/; Rust1.90 baseline and promoted byte matches",
+    "changes": "Adjacent-round majority cache, shared-prefix majority identity, direct pair ingress, batched seed-tail frame/direct output, fixed metadata unrolling/folding. Actual guest code and ELFs, corrupted candidate calibration, full dynamic cost ledger. Retained a compact one-body metadata table alternative.",
+    "validation": {
+      "QEMU_native_Python_hashlib_fresh": 8,
+      "QEMU_native_Python_hashlib_boundary": 278,
+      "direction_cells": 4,
+      "FIPS": "34/34",
+      "selfcheck": "14/14",
+      "current_binding": "PASS",
+      "metadata_canary": "corrupt fold/table constants rejected4 directions each",
+      "direct_output": "all96 bytes written exactly once in4 direction cells; no read before write",
+      "control_audit": "4 direction cells with254 unfixed bits; conditional on sound abstract transfers",
+      "native_proof_controls": "honest accepts; changed proof/output/key/request reject; strict4096 rejection and no proof; Landlock ABI4 denies program reads"
+    },
+    "metrics": {
+      "fold": {
+        "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+        "native_binaries": {
+          "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+          "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+          "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+          "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+        },
+        "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "rows": {
+          "before": {
+            "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+            "T": 32768,
+            "retired": 16770,
+            "active_micro_rows": 16776,
+            "halted_rows": 15992,
+            "a_rom": 13,
+            "proof_bytes": 1140008,
+            "vk_bytes": 155,
+            "prove_wall_s": 68.78606522083282,
+            "prove_cpu_s": 137.988572,
+            "prove_peak_rss_kib": 1769592,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.11257356777787209,
+            "verify_median3_cpu_s": 0.096188,
+            "verify_median3_peak_rss_kib": 23372
+          },
+          "after": {
+            "elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+            "T": 32768,
+            "retired": 16690,
+            "active_micro_rows": 16696,
+            "halted_rows": 16072,
+            "a_rom": 14,
+            "proof_bytes": 1156908,
+            "vk_bytes": 155,
+            "prove_wall_s": 119.38956082612276,
+            "prove_cpu_s": 161.602585,
+            "prove_peak_rss_kib": 2231708,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.14922677353024483,
+            "verify_median3_cpu_s": 0.09660099999999999,
+            "verify_median3_peak_rss_kib": 23372
+          }
+        }
+      },
+      "table": {
+        "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+        "native_binaries": {
+          "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+          "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+          "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+          "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+        },
+        "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "rows": {
+          "before": {
+            "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+            "T": 32768,
+            "retired": 16770,
+            "active_micro_rows": 16776,
+            "halted_rows": 15992,
+            "a_rom": 13,
+            "proof_bytes": 1140008,
+            "vk_bytes": 155,
+            "prove_wall_s": 68.13086896389723,
+            "prove_cpu_s": 138.42383900000002,
+            "prove_peak_rss_kib": 1769296,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.1314687691628933,
+            "verify_median3_cpu_s": 0.095215,
+            "verify_median3_peak_rss_kib": 23432
+          },
+          "after": {
+            "elf_sha256": "5a18d364da8c0fbded0c8221757f8f0d25aacaaeed808d49693279e532c0cde7",
+            "T": 32768,
+            "retired": 16722,
+            "active_micro_rows": 16728,
+            "halted_rows": 16040,
+            "a_rom": 13,
+            "proof_bytes": 1140008,
+            "vk_bytes": 155,
+            "prove_wall_s": 108.27127819880843,
+            "prove_cpu_s": 139.581683,
+            "prove_peak_rss_kib": 1769716,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.16592833027243614,
+            "verify_median3_cpu_s": 0.09304199999999999,
+            "verify_median3_peak_rss_kib": 23432
+          }
+        }
+      },
+      "unrolled": {
+        "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+        "native_binaries": {
+          "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+          "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+          "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+          "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+        },
+        "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "rows": {
+          "before": {
+            "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+            "T": 32768,
+            "retired": 16770,
+            "active_micro_rows": 16776,
+            "halted_rows": 15992,
+            "a_rom": 13,
+            "proof_bytes": 1140008,
+            "vk_bytes": 155,
+            "prove_wall_s": 51.72384322807193,
+            "prove_cpu_s": 135.524653,
+            "prove_peak_rss_kib": 1769288,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.09280143305659294,
+            "verify_median3_cpu_s": 0.090473,
+            "verify_median3_peak_rss_kib": 23556
+          },
+          "after": {
+            "elf_sha256": "4043fe2342563756aef909da88aec46ebb5d27662e98b71b95a1fc75629beb50",
+            "T": 32768,
+            "retired": 16739,
+            "active_micro_rows": 16745,
+            "halted_rows": 16023,
+            "a_rom": 14,
+            "proof_bytes": 1156908,
+            "vk_bytes": 155,
+            "prove_wall_s": 50.63398173823953,
+            "prove_cpu_s": 156.156969,
+            "prove_peak_rss_kib": 2231016,
+            "verify_warmups": 1,
+            "verify_trials": 3,
+            "verify_median3_wall_s": 0.09935758635401726,
+            "verify_median3_cpu_s": 0.099511,
+            "verify_median3_peak_rss_kib": 23556
+          }
+        }
+      }
+    },
+    "compact_alternative": {
+      "retired": [
+        16722,
+        16724
+      ],
+      "retired_gain_from_retained": 654,
+      "elf_sha256": "5a18d364da8c0fbded0c8221757f8f0d25aacaaeed808d49693279e532c0cde7",
+      "proof_bytes": 1140008,
+      "vk_bytes": 155
+    },
+    "incumbents_preserved": true,
+    "integration_seam": "guests/build.sh root/integrator: select guests/src/sha256-merkle-path/link.ld or invoke owned build.sh. Shared build, SHA, proof, NI, PCS and profiles untouched.",
+    "native_source_scope": "Frozen inherited b8dc4a93 crate source; guest-source commits only. Root terminal-v5 c040dc1/6a125d0c not merged. No v4/v5 ratios or v5 byte claim. Historical matched1071520B terminal-v4 pair retained as that historical arm only.",
+    "hardware": "native-binding.json; Intel i7-8700, visible12 hardware threads/6 cores, CPUquota8, memoryquota16GiB. Raw concurrent local wall/CPU/RSS; no timing speedup or normalization.",
+    "rerun_command": [
+      "python3",
+      "artifacts/verify-growth-d/merkle/joint-round/verify-final.py",
+      "--out",
+      "artifacts/verify-growth-d/merkle/joint-round/NEW_PACKET_CHECK"
+    ],
+    "rerun_expect": "MERKLE_JOINT_FINAL_PARTIAL_PASS Merkle retired=16690-16692; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+    "identity": "Retained Runtime s3:s8; native provider session01a19774-4ede-7322-864d-60556eb88b96, configured branch sandbox-7fb4d9f7ebd8. New effective materialization receipt and physical continuity UNKNOWN. No descendants or worker polling.",
+    "knowledge": "knowledge_read#1 unresolved/no digest: no CAS work-page write. knowledge_record#2 early checkpoint, #3 baseline source, #4 joint source, #5 30-minute checkpoint/evidence, #6 metadata source, #7 final packet remain unconfirmed. No retries or duplicated pending page writes.",
+    "next": "Root can integrate owned files with the exact linker selection and independently rebuild on terminal-v5. Next untried guest route is joint differential state sharing across the fixed seed-tail offsets, scored including Ch/Maj, modular sums and all register/conversion costs. No general infeasibility claim."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s11",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793542295085,
+    "lastActivityAt": 1793545859861,
+    "idleMs": 192435,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793545692441,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793545692442,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793545692484,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793545692525,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793545738177,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793545750784,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793545750784,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793545785732,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793545785735,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793545785736,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793545787913,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793545813725,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

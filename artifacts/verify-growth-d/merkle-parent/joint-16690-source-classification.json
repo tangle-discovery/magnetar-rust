@@ -1,0 +1,13 @@
+{
+  "parent_scope": "Independent source classification, not a fresh proof/timing claim",
+  "child_evidence": "387f3906c5a89391044d43e641ed2d7e99819f94",
+  "native_source_base": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "proof_source": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+  "production_crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "c3_path": "crates/mprove/src/c3.rs",
+  "c3_sha256": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+  "exact_domain_line": "pub const C3_TRANSCRIPT: &str = \"magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5\";",
+  "protocol": "terminal-v5",
+  "correction": "The child states it did not merge terminal-v5. Actual inherited source already declares totalpcs-terminal-v5. Preserve the child report but use this exact source/tree/domain binding. This source differs from 6a125d0c and historical terminal-v4; no cross-source proof ratio or ladder claim.",
+  "metric_scope": "fresh matched Merkle before/after pairs on b6d4 only; not terminal-v4 and not an initial 6a125d0c ladder result"
+}

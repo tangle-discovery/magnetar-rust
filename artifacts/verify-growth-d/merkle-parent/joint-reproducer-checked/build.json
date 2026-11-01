@@ -1,0 +1,26 @@
+{
+  "source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "production_crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mprove",
+    "--bin",
+    "magnetar-verify"
+  ],
+  "cwd": "/home/agent/workspace/.audit-merkle-reproducer/source",
+  "target_dir": "/home/agent/workspace/.audit-merkle-reproducer/target",
+  "rustc_wrapper": "",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "exit": 0,
+  "wall_s": 13.242988227000751,
+  "user_s": 42.864991,
+  "system_s": 5.107192,
+  "peak_rss_kib": 635088,
+  "scope": "Isolated locked offline source build. Compiler recorded; no cross-build timing comparison.",
+  "verifier_sha256": "536d3796282e4fdfd68d5525f04c2765c8fb1fa565e9f6ce5a76ed6c9a3954df"
+}

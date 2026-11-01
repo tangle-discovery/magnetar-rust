@@ -1,0 +1,26 @@
+{
+  "source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "production_crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "argv": [
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mprove",
+    "--bin",
+    "magnetar-verify"
+  ],
+  "cwd": "/home/agent/workspace/.audit-merkle-b8dc",
+  "target_dir": "/home/agent/workspace/.audit-merkle-target",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "rustc_wrapper": "",
+  "exit": 0,
+  "wall_s": 13.389738648002094,
+  "user_s": 43.354086,
+  "system_s": 5.285202,
+  "peak_rss_kib": 634888,
+  "scope": "Parent isolated offline locked verifier build. Rust1.99.1 is distinct from child Rust1.90. No cross-build timing comparison.",
+  "verifier_sha256": "7b161bb1aab080084fb9a8d786a2d8f2d6c94171ed8521706ee6bf80da783425"
+}

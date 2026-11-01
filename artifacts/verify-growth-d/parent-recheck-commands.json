@@ -81,6 +81,35 @@
         "artifacts/verify-growth-d/merkle-parent/recheck-representation-proof"
       ],
       "expect": "PARENT_MERKLE_PROOF_CHECK_PASS honest=2 rejection=8 proofBytes1071520Both VK155 protocolTerminalV4"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/merkle-parent/check.py",
+        "--candidate-ref",
+        "387f3906c5a89391044d43e641ed2d7e99819f94",
+        "--candidate-path",
+        "artifacts/verify-growth-d/merkle/joint-round/production-metadata-fold/candidate.elf",
+        "--candidate-min",
+        "16690",
+        "--candidate-max",
+        "16692",
+        "--candidate-sha256",
+        "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+        "--direction-boundaries",
+        "--out",
+        "artifacts/verify-growth-d/merkle-parent/recheck-joint16690"
+      ],
+      "expect": "PARENT_MERKLE_CHECK_PASS seeds=10 arms=2 incumbent32651-32653 candidate16690-16692 strict4096rejects both"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/merkle-parent/recheck-joint.py",
+        "--out",
+        "NEW_OUTPUT_ROOT"
+      ],
+      "expect": "PARENT_MERKLE_JOINT_OFFLINE_REPRODUCER_PASS source=b8dc4a93 honest=4 rejection=16"
     }
   ],
   "historical_publication_recovery": {
