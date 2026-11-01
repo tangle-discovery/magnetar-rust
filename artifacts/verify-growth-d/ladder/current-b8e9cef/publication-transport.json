@@ -5,5 +5,10 @@
   "proposal_pages": 17,
   "error": "Transport send error, unexpected server response HTTP502",
   "state": "commit outcome UNKNOWN; resolve all17 paths before any retry",
-  "next_test": "send <=1.8MB batches only after absence resolved"
+  "next_test": "one600KB page; prior626KB text-page proposal admitted as pending knowledge_record#7",
+  "second_failure": {
+    "proposal_bytes": 1800441,
+    "proposal_pages": 3,
+    "error": "unexpected server response HTTP502"
+  }
 }
