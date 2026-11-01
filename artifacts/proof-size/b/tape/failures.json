@@ -1,0 +1,14 @@
+{
+  "kind": "evidence",
+  "failures": [
+    {"step": "initial commit", "error": "fatal: unable to auto-detect email address", "repair": "repo-local Codex worker identity configured; f448f88 pushed"},
+    {"step": "first mechanical write", "error": "repo/artifacts/proof-size/b/tape/lift.py: No such file or directory", "repair": "corrected cwd-relative path; no source changed on failed attempt"},
+    {"step": "first cargo attempt", "error": "cargo: command not found", "repair": "user-local stable Rust toolchain installed"},
+    {"step": "check-1", "error": "could not execute process sccache rustc -vV: No such file or directory", "repair": "unset unavailable RUSTC_WRAPPER"},
+    {"step": "check-2", "error": "E0277/E0308: seven F256-vs-K constant table errors", "repair": "public constant source tables remain K; all random coordinates stay F256"},
+    {"step": "native control first rustc", "error": "crate mfield requires panic strategy abort incompatible with unwind (25 dependency errors)", "repair": "compile standalone control with -C panic=abort; passed"},
+    {"step": "audit parser", "error": "AssertionError canonical signature; source method is canonical_bytes(self)", "repair": "parse exact existing canonical_bytes signature; passed"}
+  ],
+  "open": ["root-only C3 transcript domain patch and integrated rerun", "independent full-system certificate including PCS and Fiat-Shamir"],
+  "established_bits": 0
+}

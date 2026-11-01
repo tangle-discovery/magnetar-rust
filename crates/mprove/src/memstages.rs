@@ -551,10 +551,10 @@ pub fn bexp(
     }
 }
 
-/// Naive full-cube materialization of a compact factor onto the K lattice
+/// Naive full-cube materialization of a compact factor over canonical F256
 /// (diagnostic diff harness only): out[e] = value of the factor at cube
 /// point e, with bit k of the source index = cube variable pos[k].
-fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
+fn materialize256(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<F256> {
     use msumcheck::CFactor;
     let gather = |pos: &[usize], e: usize| -> usize {
         let mut idx = 0usize;
@@ -565,25 +565,25 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
     };
     let mut out = Vec::with_capacity(1usize << num_vars);
     for e in 0..(1usize << num_vars) {
-        let v: mfield::K = match cf {
-            CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),
-            CFactor::Tab8 { src, pos } => mfield::K(src[gather(pos, e)] as u128),
-            CFactor::Tab8p { src, pos } => mfield::K(src.bit(gather(pos, e)) as u128),
+        let v: F256 = match cf {
+            CFactor::Tab { src, pos } => src[gather(pos, e)],
+            CFactor::Tab8 { src, pos } => F256::from_k(K(src[gather(pos, e)] as u128)),
+            CFactor::Tab8p { src, pos } => F256::from_k(K(src.bit(gather(pos, e)) as u128)),
             CFactor::Sparse8 { sup, pos } => {
                 let idx = gather(pos, e) as u64;
                 match sup.binary_search_by_key(&idx, |(i, _)| *i) {
-                    Ok(k) => mfield::K(sup[k].1.lo.0 as u128),
-                    Err(_) => mfield::K::ZERO,
+                    Ok(k) => sup[k].1,
+                    Err(_) => F256::ZERO,
                 }
             }
             CFactor::Eq { pt, pos, scalar } => {
-                let mut v = mfield::K(scalar.lo.0 as u128);
+                let mut v = *scalar;
                 for (k, &p) in pos.iter().enumerate() {
                     let bit = (e >> p) & 1;
                     v = v * if bit == 1 {
-                        pt[k].to_k().expect("K-only diagnostic point")
+                        pt[k]
                     } else {
-                        mfield::K(1u128).add(pt[k].to_k().expect("K-only diagnostic point"))
+                        F256::ONE.add(pt[k])
                     };
                 }
                 v
@@ -593,15 +593,15 @@ fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
                 weights,
                 offset,
             } => {
-                let mut v = mfield::K(offset.lo.0 as u128);
+                let mut v = *offset;
                 for (k, &p) in pos.iter().enumerate() {
                     if (e >> p) & 1 == 1 {
-                        v = v + weights[k];
+                        v = v + F256::from_k(weights[k]);
                     }
                 }
                 v
             }
-            CFactor::Const { v } => mfield::K(v.lo.0 as u128),
+            CFactor::Const { v } => *v,
         };
         out.push(v);
     }
@@ -695,16 +695,16 @@ pub fn sc_prove(
     // same factors and diff every round polynomial. Localizes compact-
     // engine shape bugs without touching outputs.
     if std::env::var("MAGNETAR_DIFF_REF").is_ok() {
-        let mat: Vec<Vec<Vec<mfield::K>>> = spec
+        let mat: Vec<Vec<Vec<F256>>> = spec
             .products
             .iter()
             .map(|p| {
                 p.iter()
-                    .map(|f| materialize_k(&f.cf, spec.num_vars))
+                    .map(|f| materialize256(&f.cf, spec.num_vars))
                     .collect()
             })
             .collect();
-        let mut b = msumcheck::SumcheckBuilder::try_new(mat)
+        let mut b = msumcheck::SumcheckBuilder::try_new256(mat)
             .unwrap()
             .with_threads(1);
         let mut mismatched = false;
@@ -739,9 +739,9 @@ pub fn sc_prove(
                     let (er, _) =
                         msumcheck::prove_compact(cfs, spec.num_vars, &mut rp, spec.domv, 1)
                             .unwrap();
-                    let mut b2 = msumcheck::SumcheckBuilder::try_new(vec![prod
+                    let mut b2 = msumcheck::SumcheckBuilder::try_new256(vec![prod
                         .iter()
-                        .map(|f| materialize_k(&f.cf, spec.num_vars))
+                        .map(|f| materialize256(&f.cf, spec.num_vars))
                         .collect::<Vec<_>>()])
                     .unwrap()
                     .with_threads(1);
@@ -798,7 +798,7 @@ pub fn sc_prove(
                                 f.write_all(&[0u8]).unwrap();
                                 put_u64(&mut f, pt.len() as u64);
                                 for k in pt {
-                                    f.write_all(&k.0.to_le_bytes()).unwrap();
+                                    put_f256(&mut f, *k);
                                 }
                                 put_u64(&mut f, pos.len() as u64);
                                 for p in pos {
@@ -1233,8 +1233,8 @@ pub fn sc_verify(
 
 // ---------------- the tape stage ----------------
 
-/// Wire proof: sumchecks S1, S1a, S1b, S1c, S2a, S2b, S2c, S3, S4, S5 in
-/// this fixed order, plus the D4 prover values.
+/// Wire proof: nine sumchecks S1v, S1c, S1t, S2n, S3n, S4b, S4c, S6, S7,
+/// followed in the stage protocol by D1-D4 claims. D4 is full F256 on wire.
 pub struct TapeStageProof {
     pub scs: Vec<ScProof>,
     /// D4 paired-claim value (PB8 == tape bytes at the transcript point).
@@ -1428,7 +1428,7 @@ impl TapeStage {
 }
 
 /// Prover side. `tape_bits` = the W tape-ALLOC component bit table
-/// (idx = u + col<<lt, col in 0..128: bytes 0..64, len 64..68).
+/// (idx = col + (u << alloc_vars), col in 0..128: bytes 0..64, len 64..68).
 pub fn prove_tape(
     tt: &TapeTables,
     tape_code: u32,
@@ -1829,7 +1829,7 @@ pub fn prove_tape(
         let klt = fac_t(
             FacKind::Public,
             (0..32usize)
-                .map(|k| if k < st.lq { F256::ONE } else { F256::ZERO })
+                .map(|k| if k < st.lq { K::ONE } else { K::ZERO })
                 .collect(),
             kvars.clone(),
         );
@@ -1843,7 +1843,7 @@ pub fn prove_tape(
             let dk0 = fac_t(
                 FacKind::Public,
                 (0..32usize)
-                    .map(|k| if k == k0 { F256::ONE } else { F256::ZERO })
+                    .map(|k| if k == k0 { K::ONE } else { K::ZERO })
                     .collect(),
                 kvars.clone(),
             );
@@ -1859,7 +1859,7 @@ pub fn prove_tape(
             products.push(vec![
                 eqt.clone(),
                 dk0.clone(),
-                fac(FacKind::Public, msumcheck::CFactor::cst(F256::ONE)),
+                fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE)),
             ]);
             products.push(vec![
                 eqt.clone(),
@@ -2004,8 +2004,8 @@ pub fn prove_tape(
         let dl = fac_t(
             FacKind::Public,
             {
-                let mut v = vec![F256::ZERO; 16];
-                v[0] = F256::ONE;
+                let mut v = vec![K::ZERO; 16];
+                v[0] = K::ONE;
                 v
             },
             (st.lt..st.lt + 4).collect(),
@@ -2043,7 +2043,7 @@ pub fn prove_tape(
                     eqt.clone(),
                     dl.clone(),
                     d0i.clone(),
-                    fac(FacKind::Public, msumcheck::CFactor::cst(F256::ONE)),
+                    fac(FacKind::Public, msumcheck::CFactor::cst(K::ONE)),
                 ],
                 vec![
                     eqt.clone(),
@@ -2584,7 +2584,7 @@ fn tape_sc_tabs(
                 let dk0 = PubTab::Small {
                     vars: kv.clone(),
                     table: (0..32usize)
-                        .map(|k| if k == k0 { F256::ONE } else { F256::ZERO })
+                        .map(|k| if k == k0 { K::ONE } else { K::ZERO })
                         .collect(),
                 };
                 tabs.push(eq.clone());
@@ -2599,7 +2599,7 @@ fn tape_sc_tabs(
             let klt = PubTab::Small {
                 vars: kv.clone(),
                 table: (0..32usize)
-                    .map(|k| if k < lq { F256::ONE } else { F256::ZERO })
+                    .map(|k| if k < lq { K::ONE } else { K::ZERO })
                     .collect(),
             };
             let jb = PubTab::Small {
@@ -3045,9 +3045,9 @@ mod tape_tests {
             wire.len(),
             claims_p.len()
         );
-        // Tamper: flip a wire byte inside the second sumcheck's rounds.
+        // Tamper a high-limb byte of the first sumcheck coefficient.
         let mut bad = wire.clone();
-        let off = 4 + 4 + 4 + 16; // inside first round poly of S1
+        let off = 32 + 4 + 4 + 4 + 4 + 16; // first SC coefficient high limb
         bad[off] ^= 1;
         // A structural decode failure is also a rejection.
         let rejected = match tape_stage_from_bytes(&bad) {
@@ -3503,3 +3503,7 @@ pub fn mle_eval_bits256(table: &msumcheck::BitTab, point: &[F256]) -> F256 {
     }
     acc
 }
+
+#[cfg(test)]
+#[path = "tape_f256_tests.rs"]
+mod tape_f256_tests;

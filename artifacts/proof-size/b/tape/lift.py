@@ -1,4 +1,9 @@
-"""Mechanical source lift, archived for review; run from repository root once."""
+"""Historical initial mechanical lift; NOT a rerun script.
+
+Preserved to diagnose the initial E0277/E0308 compile failure. The final source
+repairs constant K tables and upgrades the diagnostic reference materializer.
+Use run.sh to rerun the final implementation.
+"""
 from pathlib import Path
 p = Path('crates/msumcheck/src/compact.rs')
 s = p.read_text()

@@ -1,7 +1,7 @@
 {
   "kind": "evidence",
   "utc": "2026-11-01T05:07:44.027215+00:00",
-  "runtime_identity": "UNKNOWN: no Runtime agent id in supplied task or empty own journal",
+  "runtime_identity": "s2:s1 per sandbox metadata retainedIdempotencyKey",
   "native_session": {
     "id": "retained-session-b19ca5598c3d8ab9b7ff5ab3cefe48ff4b2b679811660b62a757421d8263907f",
     "workspaceRoot": "/home/agent/workspace",
