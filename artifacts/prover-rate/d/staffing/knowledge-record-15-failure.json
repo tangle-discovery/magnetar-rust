@@ -1,0 +1,26 @@
+{
+  "receipt": "knowledge_record#15",
+  "tool": "knowledge_record",
+  "ok": false,
+  "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 900 s); 10 writer(s) still queued",
+  "elapsedMs": 854081,
+  "eventSeq": 62,
+  "effect": "Consolidated main-page, audit-resolution and continuation publication was not acknowledged. No success claimed.",
+  "fallback": "Machine evidence committed to current restricted d-run ref; acknowledged knowledge_record#11 remains available. A smaller consolidated replacement will be attempted after this failure; no duplicate pending write.",
+  "current_continuations": [
+    "magnetar-rust-sandbox-20261101d:s0:s3",
+    "magnetar-rust-sandbox-20261101d:s0:s4",
+    "magnetar-rust-sandbox-20261101d:s0:s5"
+  ],
+  "current_execution_scope": "Runtime reports workers active; successor materialization/physical execution not yet received. Original settled worker identities remain separately confirmed.",
+  "monitor": "Root alone monitors; manager consumes settlements and remains open.",
+  "recorded_utc": "2026-11-01T11:41:19.279881+00:00",
+  "contract_failure": {
+    "release": "rc4",
+    "commit": "3834738947a32bc34fa090731e4a78c4624b8d14",
+    "checked_utc": "2026-11-01T11:31:10.121Z",
+    "line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+    "owner": "Root and verifier/guest team; no check relaxation or unrelated guest edit by this team"
+  },
+  "full_established_security_bits": 0
+}
