@@ -1518,6 +1518,11 @@ pub fn twist_stage_prove_at(
     request: &TwistRequest,
 ) -> Result<TwistStageOut, String> {
     request_shape(request, params)?;
+    if prior_codes.len() != params.p + 1 || trace.a != params.a || trace.n != params.n
+        || trace.read_addrs.len() != params.p || trace.write_addrs.len() != 1 << params.n
+        || trace.incs.len() != 1 << params.n || trace.read_addrs.iter().any(|r| r.len() != 1 << params.n) {
+        return Err("Twist caller-owned trace geometry".into());
+    }
     let mut out = twist_stage_prove_inner(tr, trace, params, entries, prior_codes,
         sparse_initial, Some(request));
     if out.proof.prior != request.priors {
@@ -2376,6 +2381,10 @@ pub fn address_bits_prove_at(
     tr: &mut Transcript, trace: &TwistTrace, params: &TwistStageParams, request: &AddressBitsRequest,
 ) -> Result<(BitBindSp, Vec<StageClaim>, crate::address_bind::AddressQuery), String> {
     bind_address_request(tr, params, request)?;
+    if trace.a != params.a || trace.n != params.n || trace.read_addrs.len() != params.p
+        || trace.write_addrs.len() != 1 << params.n || trace.read_addrs.iter().any(|r| r.len() != 1 << params.n) {
+        return Err("Twist caller-owned address trace geometry".into());
+    }
     let seq = if request.sequence < params.p { &trace.read_addrs[request.sequence] } else { &trace.write_addrs };
     for bit in 0..params.a {
         let column: Vec<_> = seq.iter().map(|&address| field(((address >> bit) & 1) as u128)).collect();
