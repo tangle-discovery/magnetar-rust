@@ -1,0 +1,4 @@
+REJECT round: tape sc0 (8 vars): sumcheck: RoundSumMismatch
+REJECT public-final: tape sc0 (8 vars): public factor final mismatch (public #1, rho 8)
+REJECT residual-d4: mosaic batch: mosaic batch: round 0 sum check failed
+TAPE_NATIVE_REJECTION_PASS

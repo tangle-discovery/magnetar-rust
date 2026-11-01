@@ -10,7 +10,7 @@
 use crate::memstages::{FacKind, ScProof, ScSpec};
 use mfield::{tower256::F256, K};
 use mhash::Transcript;
-use msumcheck::{BitTab, CFactor};
+use msumcheck::CFactor;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -236,6 +236,9 @@ fn integrate(ids: &[usize], pairs: &[PairRuns], prefix: &[F256]) -> Vec<F256> {
 /// driver for those shapes. The returned proof uses the existing verifier.
 pub(crate) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> Option<(ScProof, Claims)> {
     let mut prepared = prepare(spec, lt)?;
+    if std::env::var_os("MAGNETAR_TAPE_CONSTRUCTION_REPORT").is_some() {
+        eprintln!("[tape-construction] lt={lt} suffix={} columns={} initial_runs={} groups={}", spec.num_vars-lt, prepared.columns.len(), prepared.columns.iter().map(Vec::len).sum::<usize>(), prepared.groups.len());
+    }
     let mut rho = Vec::with_capacity(spec.num_vars);
     let mut rounds = Vec::with_capacity(spec.num_vars);
     let mut equality_bound = F256::ONE;
@@ -305,4 +308,125 @@ pub(crate) fn prove_or_legacy(spec: &ScSpec, lt: usize,
         if let Some(result) = prove(spec, lt, ts) { return result; }
     }
     crate::memstages::sc_prove(spec, tape_map, ts)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::memstages::{fac, fac_eq256, fac_t, pref};
+    use mhash::dom;
+    use msumcheck::BitTab;
+
+    fn point(n: usize) -> Vec<F256> {
+        (0..n).map(|i| F256 { lo: K((i as u128 + 29).rotate_left(71)), hi: K((i as u128 + 43).rotate_left(97)) }).collect()
+    }
+
+    fn packed(t: usize, columns: usize, salt: usize, scattered: bool) -> Arc<BitTab> {
+        let mut bits = BitTab::zeroed(t * columns);
+        for u in 0..t { for c in 0..columns {
+            // Changes include odd run boundaries, non-emission rows, and
+            // arbitrary correlated columns (no honest tape premise).
+            if ((u.wrapping_mul(13) ^ c.wrapping_mul(7) ^ salt) % 11) < 5 {
+                bits.set_bit(if scattered { c + u * columns } else { u + c * t });
+            }
+        } }
+        Arc::new(bits)
+    }
+
+    fn differential(lt: usize, sv: usize, scattered: bool) {
+        let n = lt + sv;
+        let cols = 1 << sv;
+        let own_pos: Vec<usize> = if scattered { (lt..n).chain(0..lt).collect() } else { pref(n) };
+        let data = packed(1 << lt, cols, 1, scattered);
+        let second = packed(1 << lt, cols, 3, scattered);
+        let eq = fac_eq256(FacKind::Public, point(n), pref(n));
+        let a = fac(FacKind::Base(713, own_pos.clone()), CFactor::tab8p(data, own_pos.clone()));
+        let b = fac(FacKind::Base(714, own_pos.clone()), CFactor::tab8p(second, own_pos.clone()));
+        let public = fac_t(FacKind::Public, (0..cols).map(|i| K((i as u128).rotate_left(17))).collect(), (lt..n).collect());
+        let spec = ScSpec { num_vars: n, claim: K::ZERO, domv: dom::TWIST,
+            products: vec![vec![eq.clone(), public, a.clone(), b], vec![eq, a.clone(), a]],
+            public_tabs: vec![], drivers: vec![] };
+        let materialized = spec.products.iter().map(|p| p.iter().map(|f| {
+            (0..1usize << n).map(|i| boolean(&f.cf, i)).collect()
+        }).collect()).collect();
+        let mut reference = msumcheck::SumcheckBuilder::new256(materialized);
+        let degrees = prepare(&spec, lt).unwrap().degrees;
+        let mut ts = Transcript::new("tape-contraction-differential-v1");
+        let (proof, claims) = prove(&spec, lt, &mut ts).expect("eligible shape");
+        let mut tv = Transcript::new("tape-contraction-differential-v1");
+        let mut rho = Vec::new();
+        for r in 0..n {
+            let mut expected = reference.round_polynomial();
+            assert!(expected.iter().skip(degrees[r] + 1).all(|v| *v == F256::ZERO));
+            expected.resize(degrees[r] + 1, F256::ZERO);
+            assert_eq!(proof.rounds[r], expected, "lt={lt} sv={sv} scattered={scattered} round={r}");
+            msumcheck::absorb_round(&mut tv, spec.domv, n, r, degrees[r], &expected);
+            let challenge = tv.challenge_field256(spec.domv);
+            rho.push(challenge);
+            reference.bind(challenge);
+        }
+        assert_eq!(proof.finals, reference.finish().into_iter().flatten().collect::<Vec<_>>());
+        assert_eq!(ts.challenge_field256(781), tv.challenge_field256(781));
+        let base_positions: Vec<_> = spec.products.iter().flatten().enumerate().filter_map(|(i, f)| {
+            if let FacKind::Base(code, pos) = &f.kind {
+                Some((*code, pos.iter().map(|&p| rho[p]).collect::<Vec<_>>(), proof.finals[i]))
+            } else { None }
+        }).collect();
+        assert_eq!(claims, base_positions);
+        assert!(rho.iter().all(|r| r.hi != K::ZERO));
+    }
+
+    #[test]
+    fn contraction_matches_dense_on_arbitrary_correlated_columns_and_full_field_points() {
+        for lt in [0, 1, 3, 5] { for suffix in [1, 3, 5] { for scattered in [false, true] {
+            differential(lt, suffix, scattered);
+        } } }
+    }
+
+    #[test]
+    fn run_pair_folding_matches_dense_at_every_boundary_and_round() {
+        for n in 1..9 {
+            let len = 1usize << n;
+            for salt in 0..8 {
+                let mut dense: Vec<_> = (0..len).map(|i| if ((i * 13 + salt) % 17) < 5 { F256::ONE } else { F256::ZERO }).collect();
+                let mut runs = Vec::new();
+                for (i, &v) in dense.iter().enumerate() { append(&mut runs, i + 1, v); }
+                for challenge in point(n) {
+                    let p = pairs(&runs, dense.len());
+                    let mut next = Vec::new();
+                    for (end, lo, hi) in p { append(&mut next, end, lo.add(challenge.mul(lo.add(hi)))); }
+                    dense = dense.chunks_exact(2).map(|p| p[0].add(challenge.mul(p[0].add(p[1])))).collect();
+                    let expanded: Vec<_> = next.iter().scan(0usize, |start, &(end, v)| {
+                        let values = vec![v; end - *start]; *start = end; Some(values)
+                    }).flatten().collect();
+                    assert_eq!(expanded, dense);
+                    runs = next;
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn separated_selector_axes_contract_without_cartesian_execution_tables() {
+        let (lt, small) = (4, 5);
+        let n = lt + 2 * small;
+        let eq = fac_eq256(FacKind::Public, point(n), pref(n));
+        let pos: Vec<_> = (0..lt).chain(lt..lt + small).collect();
+        let a = fac(FacKind::Base(81, pos.clone()), CFactor::tab8p(packed(1 << lt, 1 << small, 1, false), pos));
+        let mut selector = vec![K::ZERO; 1 << (2 * small)];
+        for i in 0..31 { selector[i | ((i + 1) << small)] = K::ONE; }
+        let spec = ScSpec { num_vars: n, claim: K::ZERO, domv: dom::TWIST,
+            products: vec![vec![eq, fac_t(FacKind::Public, selector, (lt..n).collect()), a]],
+            public_tabs: vec![], drivers: vec![] };
+        let prepared = prepare(&spec, lt).unwrap();
+        assert!(prepared.groups.len() <= 32);
+        assert!(prepared.columns.len() <= 32);
+        let mut ts = Transcript::new("separated-tape-selectors");
+        let (fast, fc) = prove(&spec, lt, &mut ts).unwrap();
+        let mut tv = Transcript::new("separated-tape-selectors");
+        let (old, oc) = crate::memstages::sc_prove(&spec, None, &mut tv);
+        assert_eq!(fast.rounds, old.rounds);
+        assert_eq!(fast.finals, old.finals);
+        assert_eq!(fc, oc);
+    }
 }

@@ -1,0 +1,7 @@
+[tape-construction] lt=3 suffix=5 columns=1 initial_runs=1 groups=0
+[tape-construction] lt=3 suffix=10 columns=1 initial_runs=1 groups=2
+[tape-construction] lt=3 suffix=12 columns=1 initial_runs=1 groups=1
+[tape-construction] lt=3 suffix=9 columns=1 initial_runs=1 groups=0
+[tape-construction] lt=3 suffix=13 columns=1 initial_runs=1 groups=2
+[tape-construction] lt=3 suffix=9 columns=2 initial_runs=2 groups=4
+[tape-construction] lt=3 suffix=6 columns=1 initial_runs=1 groups=0

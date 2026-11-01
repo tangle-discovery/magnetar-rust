@@ -1,0 +1,7 @@
+[tape-construction] lt=6 suffix=5 columns=21 initial_runs=99 groups=21
+[tape-construction] lt=6 suffix=10 columns=15 initial_runs=77 groups=25
+[tape-construction] lt=6 suffix=12 columns=6 initial_runs=48 groups=1
+[tape-construction] lt=6 suffix=9 columns=53 initial_runs=228 groups=54
+[tape-construction] lt=6 suffix=13 columns=17 initial_runs=60 groups=37
+[tape-construction] lt=6 suffix=9 columns=13 initial_runs=69 groups=22
+[tape-construction] lt=6 suffix=6 columns=13 initial_runs=45 groups=0

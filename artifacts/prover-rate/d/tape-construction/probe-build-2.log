@@ -1,0 +1,52 @@
+error: the crate `mfield` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mprove` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mhash` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `sha2` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `digest` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `block_buffer` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `hybrid_array` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `typenum` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `crypto_common` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `cfg_if` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `cpufeatures` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mvm` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mpoly` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `msumcheck` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mmem` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mpcs` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `rayon` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `either` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `rayon_core` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `crossbeam_deque` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `crossbeam_epoch` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `crossbeam_utils` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `marith` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `mspartan` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: the crate `libc` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`
+
+error: aborting due to 25 previous errors
+
