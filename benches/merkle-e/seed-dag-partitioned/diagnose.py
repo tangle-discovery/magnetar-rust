@@ -86,7 +86,19 @@ for row in rows.values():
     row['stack_access_delta_from_joint_dag'] = stack - old_stack
     row['other_instruction_delta_from_joint_dag'] = row['retired_delta_from_joint_dag'] - (stack - old_stack)
 
+prices = Counter()
+for op, *args in nodes:
+    if op in ('add', 'xor', 'and'):
+        prices[op] += len(args)-1
+    elif op in ('small0', 'small1', 'big0', 'big1'):
+        # Wide-word Sigma: zero extension/duplication3, shifts3, XOR2.
+        # Small Sigma replaces one rotate shift by the logical shift.
+        prices[op] += 8
 out = {'graph_sha256': graph_sha, 'rows': rows,
+       'seed_expression_model': {'core_operations': sum(prices.values()),
+                                 'components': dict(prices),
+                                 'sigma_price': 8,
+                                 'scope': 'Named direct expressions before constant materialization, memory, ABI and scheduling. Not an ISA lower bound.'},
        'scope': 'Exact source graph identity, independent RV64I retired counts and address-window labels. No universal bound, cache-miss, host speed or strict4096 success claim.'}
 (HERE / 'diagnostics.json').write_text(json.dumps(out, indent=2) + '\n')
 print('DAG_STORAGE_DIAGNOSTICS_PASS nodes=2637 partition_frontier=33 strict4096=False')

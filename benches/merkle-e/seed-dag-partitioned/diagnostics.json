@@ -151,5 +151,19 @@
       "other_instruction_delta_from_joint_dag": 606
     }
   },
+  "seed_expression_model": {
+    "core_operations": 7347,
+    "components": {
+      "small0": 768,
+      "add": 1579,
+      "small1": 1024,
+      "and": 519,
+      "xor": 689,
+      "big1": 1384,
+      "big0": 1384
+    },
+    "sigma_price": 8,
+    "scope": "Named direct expressions before constant materialization, memory, ABI and scheduling. Not an ISA lower bound."
+  },
   "scope": "Exact source graph identity, independent RV64I retired counts and address-window labels. No universal bound, cache-miss, host speed or strict4096 success claim."
 }
