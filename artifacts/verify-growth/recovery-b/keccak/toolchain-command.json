@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "sh",
+    "repo/artifacts/verify-growth/recovery-b/keccak/rustup-init.sh",
+    "-y",
+    "--no-modify-path",
+    "--profile",
+    "minimal",
+    "--default-toolchain",
+    "1.90.0"
+  ],
+  "utc": "2026-11-01T04:11:31.365524+00:00"
+}

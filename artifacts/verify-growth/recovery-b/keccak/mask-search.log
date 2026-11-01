@@ -1,0 +1,4 @@
+MASK_SEARCH_BEST start=7 iter=72 score=1414 initial=1415 saving=1
+MASK_SEARCH_BEST start=15 iter=4 score=1413 initial=1415 saving=2
+MASK_SEARCH_BEST start=17 iter=86 score=1412 initial=1415 saving=3
+MASK_SEARCH_DONE baseline=1415 best=1412 saving=3 starts=20 steps=1500000
