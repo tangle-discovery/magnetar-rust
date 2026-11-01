@@ -1,0 +1,44 @@
+{
+  "readerContentCommit": "4c005be",
+  "workerRef": "refs/disco/magnetar-rust-sandbox-20261101e/sandbox-34f9006a435c",
+  "pages": [
+    {
+      "pageId": "magnetar-rust-sandbox-handoff",
+      "path": "pages/magnetar-rust-sandbox/handoff.md",
+      "pageDigest": "sha256:0257d50a5b489b0101d4fc7f2391d9a575ad8a85d3a7e81a57faec28dae9ac12"
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-glossary",
+      "path": "pages/magnetar-rust-sandbox/glossary.md",
+      "pageDigest": "sha256:07f7410c22f6cffaf0a46cea03f5dd944519c5b177f5662e86ebb61d8e8a6255"
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-review-communicator-e-reader-round-result",
+      "path": "pages/magnetar-rust-sandbox/review/communicator-e/reader-round-result.md",
+      "pageDigest": "sha256:17fae5ea58c4e07b720dadb947a14ff597ea913f161ca2551edaa72a2e59bf2d"
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-review-communicator-e-checkpoint",
+      "path": "pages/magnetar-rust-sandbox/review/communicator-e/checkpoint.md",
+      "pageDigest": "sha256:14de62c5f689b015e6ff3341c0a5049b2f424f372673a5df362236768bf15895"
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-review-communicator-e-root-log-lines",
+      "path": "pages/magnetar-rust-sandbox/review/communicator-e/root-log-lines.md",
+      "pageDigest": "sha256:f51f63edde1dff2954b1de607ea6b62ef2864b0317ad0a90f7afdc1026c1dceb"
+    }
+  ],
+  "firstScreenTaskDigest": "sha256:8e38cba803db66ec351f7faab0d0d0ae31ff32458ad5c50d5130dd8cbdf4c468",
+  "coldReaderStuck": [
+    3,
+    3,
+    3
+  ],
+  "proseWords": 1345,
+  "tracedNumbers": [
+    50,
+    50
+  ],
+  "render": "UNKNOWN: no Chromium",
+  "status": "reader round passed; overall delivery remains research prototype"
+}
