@@ -1,0 +1,134 @@
+{
+  "artifact_commit": "d9b1c2da27981f02695e9c9203371f27660f2082",
+  "point": "calibration-e12",
+  "source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "crates_tree": "50550b75be81f2eaaf34c9406df86b951e2d1cd4",
+  "frozen_binaries_checked": [
+    {
+      "name": "magnetar-preprocess",
+      "sha256": "a8070c0e6e31509bbffad037238148fd9f7d8a71bd38b8a29cc3dba01eb0e57e",
+      "local_native_identical": true
+    },
+    {
+      "name": "magnetar-prove",
+      "sha256": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243",
+      "local_native_identical": true
+    },
+    {
+      "name": "magnetar-verify",
+      "sha256": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d",
+      "local_native_identical": true
+    },
+    {
+      "name": "trace-receipt",
+      "sha256": "ea2d413948909877cdbf9f5a0116abc6d17f8226ad590f3a3968036760105c17",
+      "local_native_identical": null
+    }
+  ],
+  "seed_sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+  "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+  "trace": {
+    "records": 4096,
+    "log_t": 12,
+    "active_micro_rows": 3141,
+    "first_halt_index": 3141,
+    "halted_rows": 955,
+    "retired_rv64i": 3141,
+    "active_fraction": 0.766845703125,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "1b863bc200546cff"
+  },
+  "original_prove_argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/input.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/calibration-e12/public.json"
+  ],
+  "hardware": {
+    "uname": [
+      "Linux",
+      "06292a300179",
+      "6.8.0-147-generic",
+      "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "x86_64"
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cgroup": {
+      "cpu.max": "800000 100000\n",
+      "cpu.stat": "usage_usec 217249291\nuser_usec 178856649\nsystem_usec 38392641\ncore_sched.force_idle_usec 0\nnr_periods 2736\nnr_throttled 138\nthrottled_usec 1523346\nnr_bursts 0\nburst_usec 0\n",
+      "memory.max": "17179869184\n",
+      "memory.current": "3110998016\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "cpuset.cpus.effective": "0-15\n"
+    }
+  },
+  "frozen_manifest_sha256": "c0924580757e4375495934ab651e171cd45f8efe36461287138169eaf310f923",
+  "source_manifest_sha256": "c59001d3faa13210519f6ac783a7bed87261e6c64b9023d1c27c4c97b393dd20",
+  "bind_tool_sha256": "ee9b9005c095d7e790dc389607bc76efa7bd33bfb53dfbaee4a19227f6a07b7c",
+  "security_target_bits": 120,
+  "security_established_bits": 0,
+  "scope": "Committed artifact snapshot only; no live-process monitoring, no prove, no speed or security gain.",
+  "status": "FROZEN_PROFILE_LEDGER_PASS",
+  "proof_bytes": 537860,
+  "Mosaic_bytes": 287016,
+  "proof_sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+  "codec_calibration_negatives": 8,
+  "native_checks": [
+    {
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/public.json"
+      ],
+      "exit": 0,
+      "log": "honest.log"
+    },
+    {
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/changed-proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/anatomy/prover-rate-calibration/public.json"
+      ],
+      "exit": 1,
+      "log": "changed-proof.log"
+    }
+  ],
+  "local_small_identical": true
+}

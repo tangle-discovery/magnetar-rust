@@ -1,0 +1,36 @@
+{
+  "actual_runtime_actor": "magnetar-rust-sandbox-20261101b:s2:s0",
+  "identity_source": "knowledge_search#6 retrieval receipt.actorId",
+  "confirmed_written_receipts": [
+    "knowledge_record#4",
+    "knowledge_record#5",
+    "knowledge_record#7"
+  ],
+  "pending_receipts": [
+    "knowledge_record#9",
+    "knowledge_read#10",
+    "knowledge_read#11"
+  ],
+  "shared_profile_artifact": "d9b1c2da27981f02695e9c9203371f27660f2082",
+  "shared_small_proof_bytes": 537860,
+  "shared_small_identical": true,
+  "shared_snapshot_e20_bytes": "UNKNOWN",
+  "contract_failure": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+  "new_diagnostics_errors": [
+    {
+      "action": "Runtime tool invocation before transient discovery refresh",
+      "error": "TypeError: tools.mcp__agent_runtime_coordination__read_journal is not a function",
+      "resolution": "refreshed ALL_TOOLS; Runtime methods returned and journal read succeeded"
+    },
+    {
+      "action": "directory metadata fallback",
+      "error": "ls: cannot open directory /home/agent/.sidecar: Permission denied",
+      "resolution": "no escalation or private file read; restored served Runtime tools used"
+    },
+    {
+      "action": "guess at peer work-page file in Git",
+      "error": "fatal: path work/prover-rate/b-profile.md does not exist in d9b1c2d",
+      "resolution": "used actual immutable artifacts/prover-rate/b/profile files and requested canonical Knowledge page"
+    }
+  ]
+}
