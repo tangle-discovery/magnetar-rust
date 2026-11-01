@@ -1,0 +1,10 @@
+{
+  "retained_log_hashes_matched": 17,
+  "exact_source_files_matched": 6,
+  "baseline_Shout_transcript_VS_schedule_unchanged": [
+    "crates/mprove/src/shout_stage.rs",
+    "crates/mhash/src/transcript.rs",
+    "crates/mprove/src/protocol3.rs"
+  ],
+  "result": "TERMINAL_PACKET_INTEGRITY_PASS"
+}

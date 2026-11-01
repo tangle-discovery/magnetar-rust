@@ -1,0 +1,13 @@
+{
+  "commit": "e320bc3c7a10c9377d3b84a86d9ee7f6b075df9d",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0",
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "exit": 0,
+  "receipt": "To https://github.com/tangle-discovery/magnetar-rust.git\n   ee91bd9..e320bc3  runs/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0 -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0\n",
+  "source_reviewed": "442edfac066b3a0321770fbd220f60770e9b51fd"
+}
