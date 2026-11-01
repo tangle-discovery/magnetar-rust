@@ -98,6 +98,11 @@ def prepare(out, source):
         'materialization_receipt': 'UNKNOWN', 'full_system_bits': 0,
         'parameter_hashes': {p: sha(ROOT / p) for p in ['magnetar.json', 'crates/mpcs/src/params.rs']},
         'build_environment': {n: os.environ.get(n) for n in ['RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'RUSTC_WRAPPER', 'CARGO_TARGET_DIR']}}
+    identity['helper_source_hashes'] = {
+        str(p.relative_to(ROOT)): sha(p) for p in (ROOT / 'benches/verify-growth-v5').rglob('*')
+        if p.is_file() and 'target' not in p.parts and '__pycache__' not in p.parts}
+    identity['prover_selectors'] = {n: ENV.get(n) for n in
+        ['MAGNETAR_TAPE_LEGACY', 'MAGNETAR_SPARSE_OUTER', 'MAGNETAR_THREADS', 'RAYON_NUM_THREADS']}
     write(out / 'identity.json', identity)
     adapter_spec = importlib.util.spec_from_file_location('qemu_reference', ROOT / 'artifacts/reference-rv64i/qemu_abi.py')
     adapter = importlib.util.module_from_spec(adapter_spec); adapter_spec.loader.exec_module(adapter)

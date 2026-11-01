@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "measured_source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "root_profile_source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "root_receipt": "bench-results/d/packed-e16/identity.json",
+  "matched_production_binary_hashes": {
+    "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+    "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+    "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695"
+  },
+  "source_alias_scope": "identical full crates/vendor/root Cargo/.cargo content; source labels retained separately; no timing normalization"
+}
