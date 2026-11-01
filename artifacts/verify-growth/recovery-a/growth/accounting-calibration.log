@@ -1,0 +1,19 @@
+{
+  "kind": "check",
+  "cases": [
+    "real retained e12 accepted as receipt-consistent; missing e20 refused",
+    "synthetic metadata-complete accounting fixture accepted; native validity UNASSESSED",
+    "refused missing second proof",
+    "refused blank proof",
+    "refused corrupt proof body",
+    "refused wrong retired header",
+    "refused wrong input",
+    "refused NaN byte count",
+    "refused missing emission receipt",
+    "original-driver wrapper refused absent pair/current-source regime before launching child"
+  ],
+  "native_proves": 0,
+  "native_pair_acceptance": "UNASSESSED",
+  "growth": "UNKNOWN"
+}
+ACCOUNTING_CALIBRATION_PASS cases=10

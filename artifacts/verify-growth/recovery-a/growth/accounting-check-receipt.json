@@ -1,0 +1,62 @@
+{
+  "kind": "check",
+  "utc": "2026-11-01T03:26:52.231001+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/recovery-a/growth/check-accounting.py"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit": 0,
+      "stdout": "{\n  \"kind\": \"check\",\n  \"cases\": [\n    \"real retained e12 accepted as receipt-consistent; missing e20 refused\",\n    \"synthetic metadata-complete accounting fixture accepted; native validity UNASSESSED\",\n    \"refused missing second proof\",\n    \"refused blank proof\",\n    \"refused corrupt proof body\",\n    \"refused wrong retired header\",\n    \"refused wrong input\",\n    \"refused NaN byte count\",\n    \"refused missing emission receipt\",\n    \"original-driver wrapper refused absent pair/current-source regime before launching child\"\n  ],\n  \"native_proves\": 0,\n  \"native_pair_acceptance\": \"UNASSESSED\",\n  \"growth\": \"UNKNOWN\"\n}\nACCOUNTING_CALIBRATION_PASS cases=10\n",
+      "stderr": "",
+      "log": "artifacts/verify-growth/recovery-a/growth/accounting-calibration.log",
+      "log_sha256": "4201fb2a81da850f1e5446b5492005992aedecb658ab2b4aa44ab6400d0a624e"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/recovery-a/growth/account-retained.py"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit": 2,
+      "stdout": "{\n  \"growth\": \"UNKNOWN pending paired true traces\",\n  \"live_process_state\": \"UNKNOWN: receipt is not a liveness observation\",\n  \"proofs\": {\n    \"e12\": {\n      \"valid_retained_artifact\": true,\n      \"retired\": 4096,\n      \"header_u32\": [\n        1346847053,\n        1,\n        13,\n        4096,\n        4,\n        4096\n      ],\n      \"proof_bytes\": 644256,\n      \"vk_bytes\": 155,\n      \"proof_sha256\": \"a1a77be3b65319f48f89a2d95ce8330def16742ceadaa2fc5e3fdf589a52d51f\"\n    },\n    \"e20\": {\n      \"valid_retained_artifact\": false\n    }\n  },\n  \"errors\": [\n    \"e20: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/growth/inherited/paired/e20/proof.bin'\"\n  ],\n  \"native_acceptance\": \"UNASSESSED\",\n  \"receipt_source_commit\": \"1e867c946518860d3660dcec5f79022cb3756ef1\",\n  \"receipt_binary_hashes\": {\n    \"magnetar-preprocess\": \"4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141\",\n    \"magnetar-prove\": \"c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662\",\n    \"magnetar-verify\": \"44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf\",\n    \"rvrun\": \"3b77588104cb0fbbfa1f5a1705ec93ca4a1ebea4cae2c289b25f06e1424e401b\"\n  },\n  \"recorded_running_commands\": [\n    [\n      \"/home/agent/workspace/repo/target/release/magnetar-prove\",\n      \"--program\",\n      \"/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/fib-exact-e20.elf\",\n      \"--input\",\n      \"/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/seed.bin\",\n      \"--cycles\",\n      \"1048576\",\n      \"--proof\",\n      \"/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/e20/proof.bin\",\n      \"--public\",\n      \"/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/e20/public.json\"\n    ]\n  ],\n  \"ready_for_native_verify\": false\n}\nRETAINED_PAIR_INCOMPLETE\n",
+      "stderr": "",
+      "log": "artifacts/verify-growth/recovery-a/growth/retained-accounting.log",
+      "log_sha256": "833d94109d07eacd6744f5e635f92f457acfac5729400cfecf9d2e8fbc804481"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/recovery-a/growth/verify-retained.py",
+        "--repo",
+        "/home/agent/workspace/repo",
+        "--preflight-only"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit": 2,
+      "stdout": "{\n  \"growth\": \"UNKNOWN pending paired true traces\",\n  \"live_process_state\": \"UNKNOWN: receipt is not a liveness observation\",\n  \"proofs\": {},\n  \"errors\": [\n    \"metadata: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'\"\n  ],\n  \"native_acceptance\": \"UNASSESSED\",\n  \"ready_for_native_verify\": false,\n  \"preflight_errors\": [\n    \"metadata: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'\",\n    \"provenance: [Errno 2] No such file or directory: '/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/proofs-receipt.json'\"\n  ],\n  \"ready_for_original_driver\": false\n}\nRETAINED_VERIFY_BLOCKED; no child launched\n",
+      "stderr": "",
+      "log": "artifacts/verify-growth/recovery-a/growth/current-regime-preflight.log",
+      "log_sha256": "8807ef3c749f2ab53516d2db900b04151cce05060d94b325fec5a8ca97e01ebe"
+    }
+  ],
+  "script_hashes": {
+    "account-retained.py": "cc5c9d001d7df63fa834d2bd01a50c85607a9bcdb3094bf28315325104ac9ec7",
+    "verify-retained.py": "43b8813c87b9f33b106d2570f23075f5dc103eb6f297ab651103c59a25831e80",
+    "check-accounting.py": "8fb16674578ff7d0137132ce2765a74ce961a2d43659f95390bae015c8e10bcf"
+  },
+  "new_prove_invocations": 0,
+  "scope": "Evidence accounting and preflight only; synthetic accounting fixture is never native acceptance; original e20 current state UNKNOWN",
+  "native_release_scenarios_selfcheck": "NOT RUN: original prove remains unaccounted and this sandbox has no rust toolchain; no implementation integration proposed"
+}

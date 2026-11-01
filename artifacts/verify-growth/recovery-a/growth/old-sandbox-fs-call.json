@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-01T03:20:39.258041+00:00",
+  "argv": [
+    "tangle",
+    "--json",
+    "fs",
+    "stat",
+    "sandbox-990aee1cd701",
+    "/home/agent/workspace/repo/artifacts/verify-growth/growth-a/paired/e20/proof.bin"
+  ],
+  "returncode": 1,
+  "stdout": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"SANDBOX_KEY_RESOURCE_FORBIDDEN\",\n    \"subject\": {},\n    \"what\": \"This credential is restricted to its sandbox\",\n    \"cause\": \"This credential is restricted to its sandbox\",\n    \"fix\": {\n      \"command\": \"tangle --help\"\n    },\n    \"retryable\": null,\n    \"status\": 403\n  }\n}\n",
+  "stderr": ""
+}

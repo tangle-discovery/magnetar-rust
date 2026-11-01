@@ -1,0 +1,20 @@
+{
+  "kind": "authorized_old_sandbox_accounting",
+  "utc": "2026-11-01T03:19:59.568678+00:00",
+  "argv": [
+    "tangle",
+    "--json",
+    "exec",
+    "sandbox-990aee1cd701",
+    "--cwd",
+    "/home/agent/workspace",
+    "--timeout",
+    "30000",
+    "bash",
+    "-lc",
+    "pwd && git -C repo rev-parse HEAD && ps -eo pid,ppid,stat,lstart,etime,pcpu,rss,args | rg \"run-pair|rvrun|mprove|rvprove|rvverify|prove|python3\" && find repo/artifacts/verify-growth/growth-a -maxdepth 3 -type f -printf \"%p %s bytes\\n\""
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "\u2717 This credential is restricted to its sandbox (HTTP 403)\n  \u2192 run: tangle --help\n"
+}

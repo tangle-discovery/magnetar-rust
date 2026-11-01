@@ -1,0 +1,5 @@
+EXACT_TRACE k=12 retired=4096 first_halt=4096 requested=4096 output=1f7529f765a5b2fd snapshot_sha256=b3bac717cf6a9aad1a8efe29d284c83cad50666bcfb94dc89d72fd59d29277a8
+MICRO_TRACE k=12 live_virtual_rows=4097 padded_rows=8192 end=Halted { cycles: 4097, retired: 4096, output: [31, 117, 41, 247, 101, 165, 178, 253] }
+EXACT_TRACE k=20 retired=1048576 first_halt=1048576 requested=1048576 output=1f5526f4d1dfb84e snapshot_sha256=2d5d7c4a94348e29bd4133955229f1eac1effe15386cb14140e2941c1c552f56
+MICRO_TRACE k=20 live_virtual_rows=1048577 padded_rows=2097152 end=Halted { cycles: 1048577, retired: 1048576, output: [31, 85, 38, 244, 209, 223, 184, 78] }
+TRUE_TRACE_RETIRED_PASS
