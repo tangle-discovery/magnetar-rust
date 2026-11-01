@@ -114,7 +114,7 @@ pub enum CFactor {
     /// scalar · Π_k (1 + pt[k] + bit_{pos[k]}), coordinates absorbed into
     /// `scalar` as they bind.
     Eq {
-        pt: Vec<K>,
+        pt: Vec<F256>,
         pos: Vec<usize>,
         scalar: F256,
     },
@@ -194,6 +194,11 @@ impl CFactor {
 
     /// eq(pt, ·) over the given ascending cube positions.
     pub fn eq(pt: Vec<K>, pos: Vec<usize>) -> CFactor {
+        Self::eq256(pt.into_iter().map(F256::from_k).collect(), pos)
+    }
+
+    /// Equality weights over the full canonical challenge field.
+    pub fn eq256(pt: Vec<F256>, pos: Vec<usize>) -> CFactor {
         CFactor::Eq {
             pt,
             pos,
@@ -355,7 +360,7 @@ enum EF {
         pos: Vec<usize>,
     },
     Eq {
-        pt: Vec<K>,
+        pt: Vec<F256>,
         pos: Vec<usize>,
         scalar: F256,
     },
@@ -904,8 +909,8 @@ impl EF {
             EF::Eq { pt, pos, scalar } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     // folded factor pair: bit 0 -> (1+pt), bit 1 -> pt
-                    let f0 = F256::from_k(K(1u128).add(pt[p]));
-                    let f1 = F256::from_k(pt[p]);
+                    let f0 = F256::ONE.add(pt[p]);
+                    let f1 = pt[p];
                     *scalar = scalar.mul(f0.add(c.mul(f0.add(f1))));
                     pos.remove(p);
                     pt.remove(p);
@@ -1082,7 +1087,7 @@ struct EqLut<'a> {
     /// low coordinate offsets (bit position in the current entry index)
     low_off: Vec<usize>,
     /// high coordinate (pt, offset) pairs
-    hi: Vec<(K, usize)>,
+    hi: Vec<(F256, usize)>,
     last_hi: usize,
     hi_prod: F256,
     _pad: std::marker::PhantomData<&'a ()>,
@@ -1113,8 +1118,8 @@ impl<'a> EqLut<'a> {
         let mut l = 1usize;
         for j in 0..nlow {
             // LUT bit j = low coordinate j (offset low_off[j], point low_pt[j])
-            let f0 = F256::from_k(K(1u128).add(low_pt[j]));
-            let f1 = F256::from_k(low_pt[j]);
+            let f0 = F256::ONE.add(low_pt[j]);
+            let f1 = low_pt[j];
             for g in 0..l {
                 let v = lut[g];
                 lut[g] = v.mul(f0);
@@ -1144,9 +1149,9 @@ impl<'a> EqLut<'a> {
             let mut p = F256::ONE;
             for (j, &(ptk, _off)) in self.hi.iter().enumerate() {
                 p = p.mul(if (key >> j) & 1 == 1 {
-                    F256::from_k(ptk)
+                    ptk
                 } else {
-                    F256::from_k(K(1u128).add(ptk))
+                    F256::ONE.add(ptk)
                 });
             }
             self.hi_prod = p;
@@ -2193,7 +2198,7 @@ mod tests {
                                         let mut v = K::ONE;
                                         for (k, &q) in pos.iter().enumerate() {
                                             let bit = (g >> k) & 1;
-                                            v = v * if bit == 1 { pt[k] } else { K(1u128) + pt[k] };
+                                            v = v * if bit == 1 { pt[k].to_k().expect("K-only reference point") } else { K::ONE + pt[k].to_k().expect("K-only reference point") };
                                         }
                                         v
                                     })
@@ -2759,7 +2764,7 @@ mod tests {
             for f in p.iter() {
                 let tab: Vec<K> = match f {
                     CFactor::Eq { pt, pos, .. } => {
-                        (0..(1usize << cube)).map(|e| eval_eq(pt, pos, e)).collect()
+                        (0..(1usize << cube)).map(|e| eval_eq(&pt.iter().map(|v| v.to_k().expect("K-only reference point")).collect::<Vec<_>>(), pos, e)).collect()
                     }
                     CFactor::Tab8 { src, pos } => (0..(1usize << cube))
                         .map(|e| eval_byte(src, pos, e))
@@ -2918,8 +2923,8 @@ mod shape_tests {
                     let mut a = *scalar;
                     for (k, &p) in pos.iter().enumerate() {
                         let bit = (e >> p) & 1;
-                        let k1 = F256::from_k(pt[k]);
-                        let k0 = F256::from_k(K(1u128).add(pt[k]));
+                        let k1 = pt[k];
+                        let k0 = F256::ONE.add(pt[k]);
                         a = a.mul(if bit == 1 { k1 } else { k0 });
                     }
                     a

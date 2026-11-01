@@ -1,0 +1,138 @@
+{
+  "id": "sandbox-88599cc7ffa9",
+  "name": "sandbox-88599cc7ffa9",
+  "filesystemIncarnationId": "697118a9-15cf-4d18-8b77-610de4d5bcaf",
+  "filesystemIncarnationProvenance": "fresh",
+  "filesystemIncarnationReadiness": "ready",
+  "status": "running",
+  "connection": {
+    "hostUrl": "https://06.h.tangle.sh",
+    "runtimeUrl": "https://06.h.tangle.sh/v1/sandboxes/sandbox-88599cc7ffa9/runtime",
+    "authToken": "[REDACTED]",
+    "authTokenExpiresAt": "2026-11-01T05:20:03.000Z"
+  },
+  "metadata": {
+    "retainedIdempotencyKey": "runtime:magnetar-rust-sandbox-20261101b:s2:s1:input:1",
+    "run": "magnetar-rust-sandbox-20261101b",
+    "modelCredentials": {
+      "cliAuth": {
+        "account": "codex-20db90941eeee25ac3472805",
+        "secretEnv": "ACCT_CODEX_20DB90941EEEE25AC3472805_75D446911A252034FD3B",
+        "format": "bundle"
+      }
+    },
+    "tangleProxySecrets": [
+      {
+        "hosts": [
+          "drew-gtr-pro.taild10bfc.ts.net"
+        ],
+        "envName": "AGENT_RUNTIME_COORDINATION_TOKEN_956578A107B3174829F5E9C9",
+        "secretRef": {
+          "kind": "secret-ref",
+          "key": "AGENT_RUNTIME_COORDINATION_TOKEN_956578A107B3174829F5E9C9"
+        },
+        "presentation": {
+          "type": "bearer"
+        }
+      }
+    ],
+    "unboundSecretDeliveries": 1,
+    "retain": {
+      "paths": [
+        "."
+      ]
+    },
+    "ownerContext": "inherit",
+    "runtimeMode": "agent",
+    "customer_id": "user_5596f627b2f24d938d97731a"
+  },
+  "proxySecretReceipt": {
+    "protocolVersion": 1,
+    "sandboxId": "sandbox-88599cc7ffa9",
+    "generation": 1,
+    "bindings": [
+      {
+        "envName": "AGENT_RUNTIME_COORDINATION_TOKEN_956578A107B3174829F5E9C9",
+        "secretRef": {
+          "kind": "secret-ref",
+          "key": "AGENT_RUNTIME_COORDINATION_TOKEN_956578A107B3174829F5E9C9"
+        },
+        "grant": {
+          "protocolVersion": 1,
+          "grantId": "33538822-329b-4e43-89b7-bcd8979dd6dd",
+          "sandboxId": "sandbox-88599cc7ffa9",
+          "epoch": "a70aae20-8381-4a07-82b7-fc39304916bd",
+          "identity": {
+            "tenantId": "user:user_5596f627b2f24d938d97731a",
+            "issuerId": "sandbox-api",
+            "secretId": "96092d26-31d0-4854-a13d-32a7e5b66bde",
+            "revision": "2026-11-01T05:01:00.462Z"
+          },
+          "scope": {
+            "hosts": [
+              "drew-gtr-pro.taild10bfc.ts.net"
+            ]
+          },
+          "presentation": {
+            "type": "bearer"
+          },
+          "placeholderFormat": "opaque",
+          "issuedAt": "2026-11-01T05:04:06.381Z",
+          "expiresAt": "2026-11-01T11:04:06.381Z"
+        }
+      },
+      {
+        "envName": "DISCO_PLAY_GIT_D812C25DC2157096499DA330",
+        "secretRef": {
+          "kind": "secret-ref",
+          "key": "DISCO_PLAY_GIT_D812C25DC2157096499DA330"
+        },
+        "grant": {
+          "protocolVersion": 1,
+          "grantId": "1bf03f3b-da49-4d6b-badf-572cf578c52d",
+          "sandboxId": "sandbox-88599cc7ffa9",
+          "epoch": "a70aae20-8381-4a07-82b7-fc39304916bd",
+          "identity": {
+            "tenantId": "user:user_5596f627b2f24d938d97731a",
+            "issuerId": "sandbox-api",
+            "secretId": "e16babbf-19ce-4277-aef3-d6c940d5253c",
+            "revision": "2026-11-01T04:47:47.607Z"
+          },
+          "scope": {
+            "hosts": [
+              "github.com"
+            ],
+            "methods": [
+              "GET",
+              "POST"
+            ],
+            "paths": [
+              "/tangle-discovery/magnetar-rust.git/*"
+            ]
+          },
+          "presentation": {
+            "type": "basic",
+            "username": "x-access-token"
+          },
+          "placeholderFormat": "opaque",
+          "issuedAt": "2026-11-01T05:04:06.381Z",
+          "expiresAt": "2026-11-01T11:04:06.381Z"
+        }
+      }
+    ],
+    "proxyAcknowledged": true,
+    "status": "installed",
+    "materializationAcknowledged": true
+  },
+  "createdAt": "2026-11-01T05:04:06.527Z",
+  "lastActivityAt": "2026-11-01T05:08:51.711Z",
+  "resources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  },
+  "egressPolicy": {
+    "mode": "open"
+  },
+  "egressPolicySource": "sandbox"
+}
