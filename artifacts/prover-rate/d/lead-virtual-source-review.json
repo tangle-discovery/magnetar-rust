@@ -103,5 +103,48 @@
     }
   ],
   "source_scope": "Isolated detached checked worker source on Rust1.90.0. No production C3 activation or active-profile binary rebuild. Full coverage remains MissingConsumer(0); all required gaps and c309bb08b9af OPEN.",
-  "full_established_security_bits": 0
+  "full_established_security_bits": 0,
+  "tests": {
+    "suites": [
+      {
+        "passed": 31,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "passed": 47,
+    "failed": 0,
+    "ignored": 0
+  },
+  "receipt_checker_correction": "Initial checker searched for aggregate 47 in one suite line and asserted. Corrected to sum seven test-result lines; native test execution itself passed. No source change or test rerun."
 }

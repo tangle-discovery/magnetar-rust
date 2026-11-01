@@ -6,7 +6,7 @@
   "running": "knowledge_record#18",
   "recovery": "report_blocked accepted exact #16 arguments, publication NOT yet acknowledged",
   "next_proposal": "independent-reviews-next-args.json",
-  "next_page_count": 14,
+  "next_page_count": 20,
   "next_submitted": false,
   "worker_publications_unknown": [
     "profile35-page batch",
