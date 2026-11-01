@@ -1,0 +1,525 @@
+{
+  "schema": "prover-rate-owned-execution-audit-v1",
+  "kind": "process",
+  "collected_utc": "2026-11-01T10:36:07.128Z",
+  "root_request_message_id": "69295f7d-ed74-4c21-aeb5-94770af0cd40",
+  "scope": "One-time owned diagnostic relay expressly requested by root; no ongoing monitoring and no session replacement.",
+  "observations": [
+    {
+      "role": "profile",
+      "event_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+          "events": true,
+          "outputLimit": 10000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s0",
+          "parent": "magnetar-rust-sandbox-20261101d:s0",
+          "label": "prover-rate d exact native profile",
+          "status": "running",
+          "runtime": "driver",
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          }
+        }
+      },
+      "owned_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+          "outputLimit": 14000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s0",
+          "status": "running",
+          "assignmentId": "key:prover-rate-d-profile",
+          "identity": {
+            "profileDigest": "sha256:afb1d617f060006b63a671642bccd7da34dc966f396e40cd2d984bcde28ce88f",
+            "taskDigest": "sha256:8e7247814e0ac314d6eee76963977030eb771269bab466fe7077be78d3290fbb"
+          },
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101d:s0:s0",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793527188812,
+            "lastActivityAt": 1793528991545,
+            "idleMs": 12429,
+            "stalled": false,
+            "stallAfterMs": 180000,
+            "turns": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": [
+              {
+                "at": 1793528312544,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312545,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528312545,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312546,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528312546,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312546,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528312546,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312547,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528312547,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312547,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528312935,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528312938,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "prior_child_native_receipt": {
+        "route": "profile",
+        "workerId": "magnetar-rust-sandbox-20261101d:s0:s0",
+        "sandbox_label": "sandbox-785827e1fc42",
+        "native_hostname": "f2169e384587"
+      },
+      "classification": "Runtime binding UNKNOWN; prior child-native activity exists; acquisition wait not established"
+    },
+    {
+      "role": "virtual",
+      "event_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+          "events": true,
+          "outputLimit": 10000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s1",
+          "parent": "magnetar-rust-sandbox-20261101d:s0",
+          "label": "prover-rate d faithful virtual consumer",
+          "status": "running",
+          "runtime": "tangle-sandbox",
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          }
+        }
+      },
+      "owned_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+          "outputLimit": 14000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s1",
+          "status": "running",
+          "assignmentId": "key:prover-rate-d-virtual",
+          "identity": {
+            "profileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+            "taskDigest": "sha256:5a6e3f9d0556986ecc65d3f00cf01f16cbd413ab81bdaa75d4b13b580fab2115"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:b211a46a8de97c27b7c285727ba4c43bcc70c4953d300022f6000b965881bedc",
+            "effectiveProfileDigest": "sha256:5b43177f4bf137f41a0aa8a6261ecd4859070f3ea02fc397914eefb3c410ef5e",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-6b6505751e5d"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s0:s1:attempt:e19e706f-05e2-47a8-9b96-5dbde04e26a8",
+              "materializationReceiptDigest": "sha256:fc5e6ae67d8ecca1ffaf5fee6749f07d744f5ea09ec52114a5736e3fd4e1cc93",
+              "bindingDigest": "sha256:b8574c17832b88db1ceb6c474ae64098ab2d097a0d4e0112e1c01580a759850a",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101d:s0:s1",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793527244178,
+            "lastActivityAt": 1793528844902,
+            "idleMs": 161991,
+            "stalled": false,
+            "stallAfterMs": 180000,
+            "turns": 1,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": [
+              {
+                "at": 1793528636024,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record",
+                "status": "ok"
+              },
+              {
+                "at": 1793528679061,
+                "kind": "turn",
+                "label": "model output"
+              },
+              {
+                "at": 1793528679061,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528679692,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528695278,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record"
+              },
+              {
+                "at": 1793528740114,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_record",
+                "status": "ok"
+              },
+              {
+                "at": 1793528752121,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_read"
+              },
+              {
+                "at": 1793528799368,
+                "kind": "tool",
+                "label": "mcp__agent-runtime-coordination__knowledge_read",
+                "status": "ok"
+              },
+              {
+                "at": 1793528799368,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528799368,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528799369,
+                "kind": "turn",
+                "label": "model output"
+              },
+              {
+                "at": 1793528830677,
+                "kind": "turn",
+                "label": "model output"
+              }
+            ]
+          }
+        }
+      },
+      "prior_child_native_receipt": {
+        "route": "virtual",
+        "workerId": "magnetar-rust-sandbox-20261101d:s0:s1",
+        "sandbox_label": "sandbox-6b6505751e5d",
+        "native_hostname": "bebf36d7ef1e"
+      },
+      "classification": "Runtime-confirmed Tangle environment/model binding"
+    },
+    {
+      "role": "pcs",
+      "event_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+          "events": true,
+          "outputLimit": 10000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s2",
+          "parent": "magnetar-rust-sandbox-20261101d:s0",
+          "label": "prover-rate d literal one total PCS",
+          "status": "running",
+          "runtime": "driver",
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          }
+        }
+      },
+      "owned_query": {
+        "tool": "observe_agent",
+        "arguments": {
+          "workerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+          "outputLimit": 14000
+        },
+        "receipt": {
+          "id": "magnetar-rust-sandbox-20261101d:s0:s2",
+          "status": "running",
+          "assignmentId": "key:prover-rate-d-pcs",
+          "identity": {
+            "profileDigest": "sha256:c2675494202ddc4fb9b8cafe06740fb665d2571dd98db74becb15a2a3c6731d2",
+            "taskDigest": "sha256:85cda9050b7bd9d7716d41457f0e54c4b7d34c40b24c094f51fa249bff84ea02"
+          },
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "events": {
+            "status": "unavailable",
+            "reason": "not-captured"
+          },
+          "outRef": null,
+          "output": null,
+          "progress": {
+            "id": "magnetar-rust-sandbox-20261101d:s0:s2",
+            "status": "running",
+            "live": true,
+            "steerable": true,
+            "startedAt": 1793527285331,
+            "lastActivityAt": 1793528769033,
+            "idleMs": 245539,
+            "stalled": true,
+            "stallAfterMs": 180000,
+            "turns": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "pendingMessages": 0,
+            "recentActivity": [
+              {
+                "at": 1793528768997,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528768998,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528768998,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528769000,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528769000,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528769002,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528769002,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528769004,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528769004,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528769032,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              },
+              {
+                "at": 1793528769032,
+                "kind": "tool",
+                "label": "bash"
+              },
+              {
+                "at": 1793528769033,
+                "kind": "tool",
+                "label": "bash",
+                "status": "ok"
+              }
+            ]
+          }
+        }
+      },
+      "prior_child_native_receipt": {
+        "route": "pcs",
+        "workerId": "magnetar-rust-sandbox-20261101d:s0:s2",
+        "sandbox_label": "sandbox-09668c5f2177",
+        "native_hostname": "b282603797a4"
+      },
+      "classification": "Runtime binding UNKNOWN; prior child-native activity exists; acquisition wait not established"
+    }
+  ],
+  "confirmed_binding_workers": [
+    "magnetar-rust-sandbox-20261101d:s0:s1"
+  ],
+  "unresolved_binding_workers": [
+    "magnetar-rust-sandbox-20261101d:s0:s0",
+    "magnetar-rust-sandbox-20261101d:s0:s2"
+  ],
+  "concrete_blockers": [
+    "Profile and PCS owned responses omit materialization and executionBindings, while event view reports runtime:driver.",
+    "PCS owned progress stalled=true at idleMs245539 with stallAfterMs180000; commands had previously executed; cause UNKNOWN.",
+    "All three events views report unavailable/not-captured.",
+    "Root direct grandchild observe is unknown-worker per root request; this audit uses manager-owned views.",
+    "Supplementary main Knowledge read remains in progress as knowledge_read#2; three child-page enrichment calls were terminated at orchestration level without returned acknowledgement and were not repeated."
+  ],
+  "inference": {
+    "hypothesis": "Runtime materialization receipts may be published only after the first native turn boundary: the confirmed virtual worker has turns1; the two driver-labelled workers have turns0 but prior native activity.",
+    "rival": "Binding metadata is missing for another execution/admission reason; earlier native receipts do not prove current placement or concurrency.",
+    "decisive_next_observation": "Maintained executor/admission receipt or next native-turn execution binding correlating each exact Runtime worker with its Sandbox/native session.",
+    "status": "UNVERIFIED; root must reconcile before claiming all three research boxes concurrently materialized."
+  },
+  "status_requests": {
+    "pcs": {
+      "delivered": false,
+      "recipient_action": "pending explicit status/source receipt"
+    },
+    "profile": {
+      "delivered": false,
+      "recipient_action": "pending explicit status/source receipt"
+    }
+  },
+  "telemetry_scope": "Unsettled spent/turn/token/usd zeros are retained as raw Runtime values; actual model-turn counts and spend remain UNKNOWN.",
+  "live_sessions": "All three retained; no cancellation/replacement/restart requested.",
+  "root_terminal_gate_report": {
+    "source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "native_cli_gate": "PASS, four commands, root-reported",
+    "matched_before_proof_bytes": 489492,
+    "matched_after_proof_bytes": 504564,
+    "delta_bytes": 15072,
+    "delta_section": "all Mosaic",
+    "rows": 512,
+    "retired": 258,
+    "requested_cycles": 8192,
+    "vk_bytes": 155,
+    "vk_contents": "changed",
+    "full_established_security_bits": 0,
+    "scope": "Matched root input; not interchangeable with worker profile or lead native baseline."
+  }
+}
