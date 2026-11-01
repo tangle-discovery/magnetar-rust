@@ -1,0 +1,22 @@
+{
+  "scope": "independent historical rebaseline with same total/section sizes; not the original v6 run",
+  "run_source_from_README": "8c23ae4c71cc275f7bd0620b6081d53868bf5dd5",
+  "artifact_commit": "55d83bd59c13de49f7195eb1de091c443769c98c",
+  "source_label": "magnetar-rust-20261021c/rc121",
+  "hardware_from_README": {
+    "os": "Linux7.0.0-38-generic x86_64",
+    "cpu": "AMD RYZEN AI MAX+395 w/Radeon8060S",
+    "cores": 24,
+    "cgroup_mem": 17179869184,
+    "host_identity": "UNKNOWN",
+    "cpu_quota": "UNKNOWN",
+    "compiler": "UNKNOWN"
+  },
+  "seed_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "proof_sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+  "total_bytes": 956804,
+  "Mosaic_bytes": 595112,
+  "command_file": "benches/scale/diet6-rebase/run/fibonacci-scale.20/runner.sh",
+  "historical_security": "S149/rho1/8; manifest120 assertion historical, complete established bound UNKNOWN and superseded by current open-gate audit"
+}

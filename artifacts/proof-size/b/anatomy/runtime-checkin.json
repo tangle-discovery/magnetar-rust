@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-01T05:00:19.433460+00:00",
+  "role": "anatomy-b",
+  "sandbox_branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-dd1ee9f52f8e",
+  "container_hostname": "d60448c4e396",
+  "runtime": "agent_runtime_coordination (served tools; worker id UNKNOWN)",
+  "native_harness": "codex",
+  "provider": "openai (mounted profile declaration)",
+  "model": "gpt-6.1-sol",
+  "reasoning": "xhigh (mounted profile declaration)",
+  "credentialSource": "subscription (declared; no credential values inspected)",
+  "real_actions": [
+    "functions.exec -> tools.exec_command",
+    "mcp__agent_runtime_coordination__read_journal",
+    "mcp__agent_runtime_coordination__knowledge_resolve receipt knowledge_resolve#1 deferred",
+    "mcp__agent_runtime_coordination__knowledge_read receipts #2/#3 deferred"
+  ],
+  "source_start": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "inherited_HEAD": "50fa9a1f16d86900b4b6c229712d7a327e18efaa",
+  "production_diff_from_source_start": "",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "cpu_max": "800000 100000",
+  "cpuset": "0-15",
+  "memory_max": "17179869184",
+  "mount_sha256": {
+    "skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "inputs/commission.md": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b",
+    "inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+  },
+  "target_bits": 120,
+  "established_bits": 0,
+  "current_e20_bytes": "UNKNOWN",
+  "old07_e20_bytes": 905316,
+  "singlejointPCS": "unintegrated SIZE COST: 457220 -> 535308 bytes (+78088)",
+  "setup_error": "cargo/rustc absent from PATH and no /home/agent/.cargo or .rustup; official 1.90.0 minimal installation started",
+  "recovery_error": "cdf39b7 absent initially; fetched exact cdf39b7e42f06819c571f10281d85aff9b4f20c3 successfully; no new prove"
+}

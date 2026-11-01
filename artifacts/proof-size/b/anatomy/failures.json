@@ -1,0 +1,22 @@
+[
+  {
+    "action": "initial recovery git cat-file cdf39b7",
+    "error": "fatal: Not a valid object name cdf39b7",
+    "resolution": "fetch exact commit succeeded"
+  },
+  {
+    "action": "initial cargo path",
+    "error": "/home/agent/.cargo/bin/cargo not found (exit127)",
+    "resolution": "rustup used preconfigured CARGO_HOME=/opt/cache/cargo; call via PATH"
+  },
+  {
+    "action": "locked offline build",
+    "error": "could not execute process sccache ... rustc -vV; No such file or directory (os error 2)",
+    "resolution": "RUSTC_WRAPPER= for absent inherited wrapper"
+  },
+  {
+    "action": "source-hash comparison first attempt",
+    "error": "fatal: path crates/mprove/src/public_json.rs exists on disk, but not in 07ebbc0 (exit128)",
+    "resolution": "new file represented by null old07 hash; full f1b9fcf hash retained"
+  }
+]

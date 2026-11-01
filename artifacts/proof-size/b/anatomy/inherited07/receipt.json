@@ -1,0 +1,112 @@
+{
+  "phase": "BEFORE",
+  "source_code_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "artifact_branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-75c90b929c3d",
+  "unchanged_source_hashes_verified": true,
+  "unchanged_baseline_binary_hashes_verified": true,
+  "binary_sha256": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magnetar-stage-bench": "1fd0a40636d83b4e420248a57880b6068c851194a12f57fefb1500557cb4b291",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  },
+  "native_commands": [
+    [
+      "target/release/magnetar-preprocess",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e20.elf",
+      "--vk",
+      "artifacts/proof-size/anatomy-a/before/e20/vk.bin"
+    ],
+    [
+      "target/release/magnetar-prove",
+      "--program",
+      "guests/scale/bin/fibonacci-scale.e20.elf",
+      "--input",
+      "artifacts/proof-size/anatomy-a/before/e20/input.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ],
+    [
+      "target/release/magnetar-verify",
+      "--vk",
+      "artifacts/proof-size/anatomy-a/before/e20/vk.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "artifacts/proof-size/anatomy-a/before/e20/proof.bin",
+      "--public",
+      "artifacts/proof-size/anatomy-a/before/e20/public.json"
+    ]
+  ],
+  "native_all_exits": 0,
+  "thread_env": {
+    "MAGNETAR_THREADS": "8",
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_TIMING": "1"
+  },
+  "hardware": {
+    "host": "745eec56e9e5",
+    "cpu": "AMD EPYC-Genoa Processor",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "cpuset": "0-15",
+    "threads": 8
+  },
+  "proof_sha256": "072781f76a94a1fda98f2687ec0233dcee64cf2415160d58ef6ac86470e07846",
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "input_sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+  "input_hex": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+  "public": {
+    "program": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "input": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+    "output": "675a5699197c6c8f"
+  },
+  "total_bytes": 905316,
+  "Mosaic_bytes": 566152,
+  "codec_counts": {
+    "u32_bytes": 8696,
+    "u32_count": 2174,
+    "F256_bytes": 368448,
+    "F256_count": 11514,
+    "F128_bytes": 329744,
+    "F128_count": 20609,
+    "top_root_bytes": 32,
+    "top_root_count": 1,
+    "folded_root_bytes": 32,
+    "folded_root_count": 1,
+    "merkle_path_bytes": 198304,
+    "merkle_path_count": 6197
+  },
+  "actual_log_t": 20,
+  "padded_rows": 1048576,
+  "active_micro_rows": 732652,
+  "retired_rv64i": 732652,
+  "halted_rows": 315924,
+  "proof_format": "07ebbc0",
+  "native_timing": {
+    "wall_seconds": 579.99,
+    "user_cpu_seconds": 1946.141,
+    "system_cpu_seconds": 67.423,
+    "peak_RSS": "UNKNOWN (original /usr/bin/time failed before proving; bash retry has no RSS)",
+    "scope": "not isolated, overlapped small/selfcheck and geometry diagnostics; no normalized performance comparison"
+  },
+  "controls": {
+    "flips": 30,
+    "all_invocations": 36,
+    "rejections": 34,
+    "verdict": "HONEST_ACCEPT_MODIFIED_REJECT"
+  },
+  "security": {
+    "established_bits": 0,
+    "S": 149,
+    "rho": 0.125,
+    "complete_soundness": "OPEN; diagnostic only"
+  },
+  "code_change_scope": "only read-only parser/driver and geometry example added after original small BEFORE; library/parameters unchanged; original large BEFORE process started before additions",
+  "matched_AFTER_large_independent_reprove": "UNKNOWN; parser reread preserves exact original large proof"
+}

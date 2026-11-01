@@ -1,0 +1,46 @@
+{
+  "known_good": true,
+  "negative_controls": [
+    {
+      "name": "truncated",
+      "rejected": true,
+      "error": "AssertionError: ('Mosaic', 595080, 32, 595111)"
+    },
+    {
+      "name": "trailing",
+      "rejected": true,
+      "error": "AssertionError: (956804, 956805)"
+    },
+    {
+      "name": "malformed-section-length",
+      "rejected": true,
+      "error": "AssertionError: ('VS', 'unparsed', 12216, 956784)"
+    },
+    {
+      "name": "missing-leaf",
+      "rejected": true,
+      "error": "ValueError: truncated ledger 956772 != 956804"
+    },
+    {
+      "name": "double-counted-leaf",
+      "rejected": true,
+      "error": "ValueError: gap/overlap/invalid span at 20: {'start': 16, 'end': 20, 'bytes': 4, 'codec': 'frame_length', 'stage': 'frame', 'path': 'VS', 'count': 1}"
+    },
+    {
+      "name": "overlap",
+      "rejected": true,
+      "error": "ValueError: gap/overlap/invalid span at 16: {'start': 15, 'end': 20, 'bytes': 5, 'codec': 'frame_length', 'stage': 'frame', 'path': 'VS', 'count': 1}"
+    },
+    {
+      "name": "gap",
+      "rejected": true,
+      "error": "ValueError: gap/overlap/invalid span at 16: {'start': 17, 'end': 20, 'bytes': 3, 'codec': 'frame_length', 'stage': 'frame', 'path': 'VS', 'count': 1}"
+    },
+    {
+      "name": "blank-byte-count",
+      "rejected": true,
+      "error": "ValueError: gap/overlap/invalid span at 16: {'start': 16, 'end': 20, 'bytes': None, 'codec': 'frame_length', 'stage': 'frame', 'path': 'VS', 'count': 1}"
+    }
+  ],
+  "verdict": "CALIBRATION_PASS"
+}
