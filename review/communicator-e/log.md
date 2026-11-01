@@ -34,3 +34,11 @@ Early questions for root, since no upward mail tool is served:
 
 Appendable root log line (partial): communicator e first draft continues the research-prototype recommendation; prose 1106 words, meta0, negations2, jargon0/unexplained0, slop0, debris1, traced35/37 before source-link fix; audit UNKNOWN (no Chromium); fresh reader counts pending; questions at review/communicator-e/log.md. Root integration log and research source were left untouched.
 
+
+## First reader results and revision
+
+All three first-draft readers stated the recommendation, high confidence in that recommendation with uncertain eventual success, and the adoption reversal triggers. Canonical quoted-item counts: **7/0/8**. Reader two listed six semicolon-separated obstacles without quotation marks, so the supplemental listed-entry counts are **7/6/8**. Its canonical zero is a formatting undercount, never a claim of no obstacles. Raw replies are unchanged.
+
+The repeated obstacles were “faithful execution rules,” “security bits,” “full memory-address coverage,” “Keccak” and “repeated rows added after a program halts.” The revision explains the missing security limit, says allowed program behavior and memory locations, moves the guest name into technical evidence, and uses long executions in the measurement instruction. Three fresh readers are admitted on the revised generated prompt; comparison against the new practitioner memo remains pending. No reader pass is claimed.
+
+After numeric source-link fixes, the first-draft prose report is1106 words, meta0, negations2, jargon0/unexplained0, slop0, debris1, traced37/37. The frozen first prompt remained unchanged by those fixes. The revised opening is a new task digest and requires its own results.

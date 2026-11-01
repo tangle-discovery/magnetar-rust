@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; delay adoption while teams measure and rebuild expensive proof stages.
+2. High confidence in that recommendation; success is uncertain, security assurance is missing, and the latest independent correctness check failed.
+3. Complete security and execution guarantees, independent checks of the delivered build, programs within budget, and measured costs that fit my workloads would justify reconsidering adoption.
+Stuck on: “faithful execution rules”; “the paper’s construction”; “security bits”; “how an output instruction reads its length from a register”; “full memory-address coverage”; “Keccak”; “paper-speed gain”; “repeated rows added after a program halts.”

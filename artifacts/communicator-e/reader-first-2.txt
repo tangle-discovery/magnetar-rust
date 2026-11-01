@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure and rebuild its costly proof stages before adoption.
+2. Confidence in that recommendation is high; eventual success is uncertain, and the latest independent correctness check failed.
+3. Reconsider adoption after complete guarantees, independent checks of the exact build, and acceptable measurements for my workloads.
+Stuck on: faithful execution rules; security bits; construction claims; Keccak; full memory-address coverage; repeated rows added after a program halts.
