@@ -1,0 +1,4 @@
+{"url": "https://eprint.iacr.org/2025/1187.pdf", "error": "HTTP Error 403: Forbidden"}
+{"url": "https://eprint.iacr.org/2025/2166.pdf", "error": "HTTP Error 403: Forbidden"}
+{"url": "https://eprint.iacr.org/2026/1656.pdf", "error": "HTTP Error 403: Forbidden"}
+{"url": "https://angeris.github.io/papers/ligerito.pdf", "status": 200, "bytes": 217470, "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257", "path": "repo/artifacts/root-d/sources/ligerito-author.pdf", "utc": "2026-11-01T09:59:25.876107+00:00"}

@@ -46,7 +46,7 @@ type MemField = F256;
 const MEM_ZERO: F256 = F256::ZERO;
 fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-v3";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4";
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.

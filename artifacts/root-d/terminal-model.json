@@ -1,0 +1,816 @@
+[
+  {
+    "n": 6,
+    "before_dims": [
+      [
+        0,
+        6
+      ]
+    ],
+    "before_model_bytes": 8992,
+    "after_dims": [
+      [
+        0,
+        6
+      ]
+    ],
+    "after_model_bytes": 9024,
+    "terminal_bytes": 32
+  },
+  {
+    "n": 7,
+    "before_dims": [
+      [
+        0,
+        7
+      ]
+    ],
+    "before_model_bytes": 17184,
+    "after_dims": [
+      [
+        0,
+        7
+      ]
+    ],
+    "after_model_bytes": 17216,
+    "terminal_bytes": 32
+  },
+  {
+    "n": 8,
+    "before_dims": [
+      [
+        0,
+        8
+      ]
+    ],
+    "before_model_bytes": 33568,
+    "after_dims": [
+      [
+        0,
+        8
+      ]
+    ],
+    "after_model_bytes": 33600,
+    "terminal_bytes": 32
+  },
+  {
+    "n": 9,
+    "before_dims": [
+      [
+        1,
+        8
+      ]
+    ],
+    "before_model_bytes": 67712,
+    "after_dims": [
+      [
+        1,
+        8
+      ]
+    ],
+    "after_model_bytes": 67776,
+    "terminal_bytes": 64
+  },
+  {
+    "n": 10,
+    "before_dims": [
+      [
+        2,
+        8
+      ]
+    ],
+    "before_model_bytes": 136416,
+    "after_dims": [
+      [
+        2,
+        8
+      ]
+    ],
+    "after_model_bytes": 136544,
+    "terminal_bytes": 128
+  },
+  {
+    "n": 11,
+    "before_dims": [
+      [
+        5,
+        6
+      ]
+    ],
+    "before_model_bytes": 191232,
+    "after_dims": [
+      [
+        5,
+        6
+      ]
+    ],
+    "after_model_bytes": 192256,
+    "terminal_bytes": 1024
+  },
+  {
+    "n": 12,
+    "before_dims": [
+      [
+        6,
+        6
+      ]
+    ],
+    "before_model_bytes": 196096,
+    "after_dims": [
+      [
+        6,
+        6
+      ]
+    ],
+    "after_model_bytes": 198144,
+    "terminal_bytes": 2048
+  },
+  {
+    "n": 13,
+    "before_dims": [
+      [
+        7,
+        6
+      ]
+    ],
+    "before_model_bytes": 200960,
+    "after_dims": [
+      [
+        7,
+        6
+      ]
+    ],
+    "after_model_bytes": 205056,
+    "terminal_bytes": 4096
+  },
+  {
+    "n": 14,
+    "before_dims": [
+      [
+        8,
+        6
+      ]
+    ],
+    "before_model_bytes": 205824,
+    "after_dims": [
+      [
+        8,
+        6
+      ]
+    ],
+    "after_model_bytes": 214016,
+    "terminal_bytes": 8192
+  },
+  {
+    "n": 15,
+    "before_dims": [
+      [
+        9,
+        6
+      ]
+    ],
+    "before_model_bytes": 210688,
+    "after_dims": [
+      [
+        9,
+        6
+      ]
+    ],
+    "after_model_bytes": 227072,
+    "terminal_bytes": 16384
+  },
+  {
+    "n": 16,
+    "before_dims": [
+      [
+        10,
+        6
+      ]
+    ],
+    "before_model_bytes": 215552,
+    "after_dims": [
+      [
+        10,
+        6
+      ]
+    ],
+    "after_model_bytes": 248320,
+    "terminal_bytes": 32768
+  },
+  {
+    "n": 17,
+    "before_dims": [
+      [
+        11,
+        6
+      ]
+    ],
+    "before_model_bytes": 220416,
+    "after_dims": [
+      [
+        11,
+        6
+      ]
+    ],
+    "after_model_bytes": 285952,
+    "terminal_bytes": 65536
+  },
+  {
+    "n": 18,
+    "before_dims": [
+      [
+        12,
+        6
+      ]
+    ],
+    "before_model_bytes": 225280,
+    "after_dims": [
+      [
+        12,
+        6
+      ]
+    ],
+    "after_model_bytes": 356352,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 19,
+    "before_dims": [
+      [
+        13,
+        6
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "before_model_bytes": 330304,
+    "after_dims": [
+      [
+        13,
+        6
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "after_model_bytes": 363072,
+    "terminal_bytes": 32768
+  },
+  {
+    "n": 20,
+    "before_dims": [
+      [
+        14,
+        6
+      ],
+      [
+        11,
+        3
+      ]
+    ],
+    "before_model_bytes": 339936,
+    "after_dims": [
+      [
+        14,
+        6
+      ],
+      [
+        11,
+        3
+      ]
+    ],
+    "after_model_bytes": 405472,
+    "terminal_bytes": 65536
+  },
+  {
+    "n": 21,
+    "before_dims": [
+      [
+        15,
+        6
+      ],
+      [
+        12,
+        3
+      ]
+    ],
+    "before_model_bytes": 349568,
+    "after_dims": [
+      [
+        15,
+        6
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    "after_model_bytes": 448480,
+    "terminal_bytes": 65536
+  },
+  {
+    "n": 22,
+    "before_dims": [
+      [
+        16,
+        6
+      ],
+      [
+        13,
+        3
+      ]
+    ],
+    "before_model_bytes": 359200,
+    "after_dims": [
+      [
+        16,
+        6
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "after_model_bytes": 523648,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 23,
+    "before_dims": [
+      [
+        17,
+        6
+      ],
+      [
+        14,
+        3
+      ]
+    ],
+    "before_model_bytes": 368832,
+    "after_dims": [
+      [
+        17,
+        6
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "after_model_bytes": 604800,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 24,
+    "before_dims": [
+      [
+        18,
+        6
+      ],
+      [
+        15,
+        3
+      ]
+    ],
+    "before_model_bytes": 378464,
+    "after_dims": [
+      [
+        18,
+        6
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "after_model_bytes": 745504,
+    "terminal_bytes": 262144
+  },
+  {
+    "n": 25,
+    "before_dims": [
+      [
+        19,
+        6
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "before_model_bytes": 421472,
+    "after_dims": [
+      [
+        19,
+        6
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "after_model_bytes": 667008,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 26,
+    "before_dims": [
+      [
+        20,
+        6
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "before_model_bytes": 502624,
+    "after_dims": [
+      [
+        20,
+        6
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "after_model_bytes": 710016,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 27,
+    "before_dims": [
+      [
+        21,
+        6
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        15,
+        3
+      ]
+    ],
+    "before_model_bytes": 531360,
+    "after_dims": [
+      [
+        21,
+        6
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "after_model_bytes": 791168,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 28,
+    "before_dims": [
+      [
+        22,
+        6
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        15,
+        3
+      ]
+    ],
+    "before_model_bytes": 574368,
+    "after_dims": [
+      [
+        22,
+        6
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "after_model_bytes": 877088,
+    "terminal_bytes": 131072
+  },
+  {
+    "n": 29,
+    "before_dims": [
+      [
+        23,
+        6
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "before_model_bytes": 622144,
+    "after_dims": [
+      [
+        23,
+        6
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "after_model_bytes": 1022560,
+    "terminal_bytes": 262144
+  },
+  {
+    "n": 30,
+    "before_dims": [
+      [
+        24,
+        6
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "before_model_bytes": 703296,
+    "after_dims": [
+      [
+        23,
+        7
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "after_model_bytes": 1175136,
+    "terminal_bytes": 262144
+  },
+  {
+    "n": 31,
+    "before_dims": [
+      [
+        25,
+        6
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "before_model_bytes": 789216,
+    "after_dims": [
+      [
+        24,
+        7
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "after_model_bytes": 1451680,
+    "terminal_bytes": 524288
+  },
+  {
+    "n": 32,
+    "before_dims": [
+      [
+        25,
+        7
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "before_model_bytes": 941792,
+    "after_dims": [
+      [
+        24,
+        8
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "after_model_bytes": 1756832,
+    "terminal_bytes": 524288
+  },
+  {
+    "n": 33,
+    "before_dims": [
+      [
+        25,
+        8
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "before_model_bytes": 1246944,
+    "after_dims": [
+      [
+        25,
+        8
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "after_model_bytes": 2295520,
+    "terminal_bytes": 1048576
+  },
+  {
+    "n": 34,
+    "before_dims": [
+      [
+        28,
+        6
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "before_model_bytes": 923040,
+    "after_dims": [
+      [
+        28,
+        6
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "after_model_bytes": 1323456,
+    "terminal_bytes": 262144
+  },
+  {
+    "n": 35,
+    "before_dims": [
+      [
+        29,
+        6
+      ],
+      [
+        24,
+        5
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "before_model_bytes": 1008960,
+    "after_dims": [
+      [
+        28,
+        7
+      ],
+      [
+        23,
+        5
+      ],
+      [
+        18,
+        5
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "after_model_bytes": 1476032,
+    "terminal_bytes": 262144
+  },
+  {
+    "n": 36,
+    "before_dims": [
+      [
+        30,
+        6
+      ],
+      [
+        25,
+        5
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        15,
+        5
+      ]
+    ],
+    "before_model_bytes": 1099648,
+    "after_dims": [
+      [
+        29,
+        7
+      ],
+      [
+        24,
+        5
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        14,
+        5
+      ]
+    ],
+    "after_model_bytes": 1757344,
+    "terminal_bytes": 524288
+  }
+]

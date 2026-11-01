@@ -28,7 +28,7 @@
 //! ours; they hardcode `(2^mu, 2^nu)` pairs and bottom out at mu in {10,11},
 //! we store logs and stop at the first `mu <= 15` chosen by the size model.
 //!
-//! # Envelope (R <= 2 frozen at n <= 33; R <= 3 for 34 <= n <= 36,
+//! # Envelope (R <= 2 at n <= 33; R <= 3 for 34 <= n <= 36,
 //! # MAX_LOG_LEN = 36), the rate and the query count S = 149
 //!
 //! Section 6.1 (operator ruling, Drew-approved 2026-10-20): Magnetar's 120
@@ -69,7 +69,7 @@
 //! 34 <= n <= 36, where the family forces it (mu0 >= 26 cannot bottom out
 //! at mu <= 15 in two chops); n >= 37 is rejected loudly.
 //!
-//! # Modeled bytes per opening (S = 149, rate 1/8, D6 F256 composition)
+//! # Historical pre-terminal bytes per opening (not the active byte model)
 //!
 //! `B(n) = S*2^{nu_0}*16 + sum_{i>=1} S*2^{nu_i+1}*16 +
 //! S*sum_i (mu_i + log_inv_rate)*32 + 3*32*mu0 + 32*R + 32` (rows — level 0
@@ -211,16 +211,16 @@ impl LigeritoParams {
     }
 }
 
-/// Modeled proof bytes per opening (pcs-design §4 size model under the D6
+/// Modeled proof bytes per opening (including the disclosed terminal oracle; D6
 /// F256 composition, §9): level-0 opened rows are F128 (2^{nu_0} K-elements,
 /// 16 B each); levels i >= 1 open the component split (2^{nu_i + 1} K per
 /// row); Merkle paths of length log2(4*2^{mu_i}) = mu_i + 2 per query; round
 /// messages are 3 F256 (32 B) per round; deeper roots 32 B each; final w is
-/// one F256 (32 B).
+/// one F256 (32 B), plus the disclosed bottom oracle at 32*2^mu_R bytes.
 pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {
-    let s = p.queries as u64;
     let mut bytes: u64 = 0;
     for (i, &(mu, nu)) in p.dims.iter().enumerate() {
+        let s = (p.queries as u64).min(1u64 << (mu + p.log_inv_rate));
         let cols = if i == 0 { 1u64 << nu } else { 1u64 << (nu + 1) };
         bytes += s * cols * 16; // opened rows
         bytes += s * (mu as u64 + p.log_inv_rate as u64) * 32; // Merkle paths of length log2(2^{log_inv_rate} * 2^{mu_i})
@@ -230,6 +230,7 @@ pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {
     bytes += 3 * 32 * mu0; // round messages: 3 F256 coefficients x mu0 rounds
     bytes += 32 * r; // deeper-level roots absorbed during open
     bytes += 32; // final w (F256)
+    bytes += 32u64 << p.dims.last().expect("nonempty schedule").0; // revealed bottom oracle
     bytes
 }
 
@@ -527,30 +528,30 @@ mod tests {
     /// The extended-corner schedules and the frozen n <= 33 choices
     /// (envelope extension s9 2026-10-21, docs/SOUNDNESS.md): n = 34..36
     /// take the min-bytes R = 3 schedules listed in the derivation, and
-    /// the n <= 33 schedules are EXACTLY the rc111 table (raising the
-    /// R-window below 34 would flip n = 30..33 — the freeze test).
+    /// the smaller shapes select with the terminal-vector cost included.
+    /// The maximum number of partial levels stays inside the same envelope.
     #[test]
-    fn extended_corner_schedules_and_frozen_below() {
+    fn authenticated_terminal_schedules_keep_query_envelope() {
         assert_eq!(
             params_for_log_len(34).dims,
-            vec![(28, 6), (23, 5), (19, 4), (15, 4)]
+            vec![(28, 6), (23, 5), (18, 5), (13, 5)]
         );
         assert_eq!(
             params_for_log_len(35).dims,
-            vec![(29, 6), (24, 5), (19, 5), (15, 4)]
+            vec![(28, 7), (23, 5), (18, 5), (13, 5)]
         );
         assert_eq!(
             params_for_log_len(36).dims,
-            vec![(30, 6), (25, 5), (20, 5), (15, 5)]
+            vec![(29, 7), (24, 5), (19, 5), (14, 5)]
         );
-        // the frozen rc111 anchors (unchanged by the extension)
+        // new terminal-reveal anchors (same partial-level envelope)
         let frozen: &[(u32, &[(u32, u32)])] = &[
             (19, &[(13, 6), (10, 3)]),
-            (23, &[(17, 6), (14, 3)]),
-            (26, &[(20, 6), (15, 5)]),
-            (27, &[(21, 6), (18, 3), (15, 3)]),
-            (31, &[(25, 6), (20, 5), (15, 5)]),
-            (32, &[(25, 7), (20, 5), (15, 5)]),
+            (23, &[(17, 6), (12, 5)]),
+            (26, &[(20, 6), (16, 4), (12, 4)]),
+            (27, &[(21, 6), (16, 5), (12, 4)]),
+            (31, &[(24, 7), (19, 5), (14, 5)]),
+            (32, &[(24, 8), (19, 5), (14, 5)]),
             (33, &[(25, 8), (20, 5), (15, 5)]),
         ];
         for &(n, dims) in frozen {
@@ -663,33 +664,33 @@ mod tests {
     }
 
     #[test]
-    fn size_table_matches_doc_comment() {
+    fn authenticated_terminal_size_table() {
         let expected: &[(u32, u64)] = &[
-            (12, 196096),
-            (13, 200960),
-            (14, 205824),
-            (15, 210688),
-            (16, 215552),
-            (17, 220416),
-            (18, 225280),
-            (19, 330304),
-            (20, 339936),
-            (21, 349568),
-            (22, 359200),
-            (23, 368832),
-            (24, 378464),
-            (25, 421472),
-            (26, 502624),
-            (27, 531360),
-            (28, 574368),
-            (29, 622144),
-            (30, 703296),
-            (31, 789216),
-            (32, 941792),
-            (33, 1246944),
-            (34, 923040),
-            (35, 1008960),
-            (36, 1099648),
+            (12, 198144),
+            (13, 205056),
+            (14, 214016),
+            (15, 227072),
+            (16, 248320),
+            (17, 285952),
+            (18, 356352),
+            (19, 363072),
+            (20, 405472),
+            (21, 448480),
+            (22, 523648),
+            (23, 604800),
+            (24, 745504),
+            (25, 667008),
+            (26, 710016),
+            (27, 791168),
+            (28, 877088),
+            (29, 1022560),
+            (30, 1175136),
+            (31, 1451680),
+            (32, 1756832),
+            (33, 2295520),
+            (34, 1323456),
+            (35, 1476032),
+            (36, 1757344),
         ];
         for &(n, bytes) in expected {
             assert_eq!(

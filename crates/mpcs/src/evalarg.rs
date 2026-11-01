@@ -30,7 +30,9 @@
 //! g += beta_i * sum_t alpha_i^t * L-row and claim += beta_i * enforced_i with
 //! enforced_i = sum_t alpha_i^t <row_t paired-folded at rs_i>. The remaining
 //! mu_R rounds run to the end; terminal check w * g == last round value at the
-//! last challenge, with the verifier's own g-table.
+//! last challenge, with the verifier's own g-table. The bottom folded vector
+//! is disclosed and absorbed before the last query set; the verifier folds
+//! it independently to obtain the terminal oracle value.
 
 use mfield::tower256::F256;
 use mfield::K;
@@ -221,14 +223,17 @@ pub struct LigeritoProver {
 }
 
 /// The proof: recursive roots, opened rows + paths per level (0..=R), all
-/// round polynomials (mu0 of them), and the terminal w. Rows stay K-valued
-/// (committed codewords); round messages and w are F256.
+/// round polynomials (mu0 of them), the disclosed bottom vector and terminal w.
+/// Rows stay K-valued; round messages, the bottom vector and w are F256.
 #[derive(Clone, Debug)]
 pub struct LigeritoProof {
     pub roots: Vec<[u8; 32]>,
     pub rows: Vec<Vec<Vec<K>>>,
     pub paths: Vec<Vec<Vec<[u8; 32]>>>,
     pub rounds: Vec<[F256; 3]>,
+    /// Bottom folded table, fixed in the transcript before the last query
+    /// set. This supplies the independent oracle for the final sum-check.
+    pub terminal: Vec<F256>,
     pub w: F256,
 }
 
@@ -323,6 +328,7 @@ impl LigeritoProver {
         let mut paths_out: Vec<Vec<Vec<[u8; 32]>>> = Vec::new();
         let mut rounds: Vec<[F256; 3]> = Vec::new();
         let mut challenges: Vec<F256> = Vec::new(); // all PCS_ROUND challenges, in order
+        let mut terminal = Vec::new();
 
         // cm_1 (if levels follow), root absorbed before the level-0 queries.
         // Levels >= 1 commit the component split (columns double).
@@ -342,6 +348,10 @@ impl LigeritoProver {
             roots.push(m.root());
             mat = Some(m);
             crate::prof::mark("lig:cm1-encoded");
+        } else {
+            terminal = v_cur.clone();
+            tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+            absorb_f256s(tr, dom::PCS, &terminal);
         }
 
         // Q_0 on E_0.
@@ -416,6 +426,10 @@ impl LigeritoProver {
                 tr.absorb_bytes(dom::PCS, &m.root());
                 roots.push(m.root());
                 next_mat = Some(m);
+            } else {
+                terminal = v_cur.clone();
+                tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+                absorb_f256s(tr, dom::PCS, &terminal);
             }
 
             let em = mat.as_ref().expect("E_i committed at a previous level");
@@ -482,6 +496,7 @@ impl LigeritoProver {
             rows: rows_out,
             paths: paths_out,
             rounds,
+            terminal,
             w,
         }
     }
@@ -522,10 +537,12 @@ pub fn verify(
         return false;
     }
     let rr = params.r_levels();
+    let terminal_mu = dims[rr].0 as usize;
     if proof.roots.len() != rr
         || proof.rows.len() != rr + 1
         || proof.paths.len() != rr + 1
         || proof.rounds.len() != mu0 as usize
+        || proof.terminal.len() != 1usize << terminal_mu
     {
         return false;
     }
@@ -533,6 +550,9 @@ pub fn verify(
     // Level 0.
     if rr >= 1 {
         tr.absorb_bytes(dom::PCS, &proof.roots[0]);
+    } else {
+        tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+        absorb_f256s(tr, dom::PCS, &proof.terminal);
     }
     let s0 = query_count(params, 0);
     let q0 = match sample_queries_capped(tr, codeword_rows(params, 0), s0) {
@@ -602,6 +622,9 @@ pub fn verify(
 
         if i < rr {
             tr.absorb_bytes(dom::PCS, &proof.roots[i]);
+        } else {
+            tr.absorb_bytes(dom::PCS, b"LIGERITO-TERMINAL-V1");
+            absorb_f256s(tr, dom::PCS, &proof.terminal);
         }
         let em_rows = codeword_rows(params, i);
         let si = query_count(params, i);
@@ -672,7 +695,9 @@ pub fn verify(
         g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
         crate::prof::mark(&format!("lig:lag_sum k={}", lvl.k));
     }
-    proof.w.mul(g_final) == claim
+    let mut terminal = proof.terminal.clone();
+    let terminal_value = fold_slice(&mut terminal, &challenges[mu0 as usize - terminal_mu..]);
+    proof.w == terminal_value && terminal_value.mul(g_final) == claim
 }
 
 /// Montgomery batch inversion: inv[i] = vals[i]^{-1} for every i, one field
@@ -1380,6 +1405,7 @@ mod query_index_envelope {
                 rows: vec![Vec::new(); rr + 1],
                 paths: vec![Vec::new(); rr + 1],
                 rounds: vec![[F256::ZERO; 3]; params.dims[0].0 as usize],
+                terminal: Vec::new(),
                 w: F256::ZERO,
             };
             assert!(!verify(&params, &[0; 32], &vec![F256::ZERO; n as usize],
@@ -1389,7 +1415,7 @@ mod query_index_envelope {
 }
 
 impl LigeritoProof {
-    /// Canonical byte serialization: roots | rows | paths | rounds | w.
+    /// Canonical byte serialization: roots | rows | paths | rounds | terminal | w.
     /// Rows are K (16B); rounds are 3 F256 (32B each) per round; w is F256.
     pub fn to_bytes(&self, params: &LigeritoParams) -> Vec<u8> {
         let mut out = Vec::new();
@@ -1414,6 +1440,9 @@ impl LigeritoProof {
             for x in rp {
                 out.extend_from_slice(&x.canonical_bytes());
             }
+        }
+        for x in &self.terminal {
+            out.extend_from_slice(&x.canonical_bytes());
         }
         out.extend_from_slice(&self.w.canonical_bytes());
         let _ = params;
@@ -1484,6 +1513,10 @@ impl LigeritoProof {
             }
             rounds.push(rp);
         }
+        let terminal_count = 1usize.checked_shl(dims[rr].0)?;
+        let terminal_bytes = take(terminal_count.checked_mul(32)?, &mut off)?;
+        let terminal = terminal_bytes.chunks_exact(32)
+            .map(|b| F256::from_canonical_bytes(b.try_into().unwrap())).collect();
         let wb = take(32, &mut off)?;
         let w = F256::from_canonical_bytes(wb.try_into().ok()?);
         if off != bytes.len() {
@@ -1494,6 +1527,7 @@ impl LigeritoProof {
             rows,
             paths,
             rounds,
+            terminal,
             w,
         })
     }
@@ -2690,6 +2724,7 @@ mod size_and_ser_tests {
         model += 3 * 32 * dims[0].0 as usize; // round messages (F256)
         model += (dims.len() - 1) * 32; // roots
         model += 32; // w (F256)
+        model += 32usize << dims.last().unwrap().0; // disclosed terminal oracle
         assert_eq!(bytes.len(), model, "proof size vs §4 model");
         // and W3's modeled_bytes_per_opening agrees (it clamps S per level too)
         let w3p = w3::LigeritoParams {

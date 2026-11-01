@@ -1,0 +1,32 @@
+{
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "utc": "2026-11-01T10:05:35.582025+00:00",
+  "scope": "Conditional near-oracle successor distance and fixed pair-selection coordinate only; no far-oracle proximity, Merkle extraction or NI certificate",
+  "cases": {
+    "successor_distance": 24,
+    "fixed_coordinate_pair_view": 64
+  },
+  "test_command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mpcs",
+    "--test",
+    "noninteractive_fold_d",
+    "--",
+    "--nocapture"
+  ],
+  "production_change": false,
+  "files": {
+    "crates/mpcs/tests/noninteractive_fold_d.rs": "92fbeea76d21ccabb2c5497b1fd3628a52e3ab0f4aff1f535fa1fe09d181bc9e",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
+    "artifacts/root-d/baseline/fold-test.log": "169c87321938150f201fb6ea7f22e3f7edb89abf9fe8097e069eaa5cedd50dd8"
+  }
+}

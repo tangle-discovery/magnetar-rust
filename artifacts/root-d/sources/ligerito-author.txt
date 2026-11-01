@@ -1,0 +1,995 @@
+=== PDF PAGE 1 ===
+Ligerito: A Small and Concretely Fast Polynomial
+Commitment Scheme
+Andrija Novakovic
+anovakovic@baincapital.com
+Guillermo Angeris
+gangeris@baincapital.com
+May 2025
+Abstract
+In this note we present Ligerito, a small and practically fast polynomial commitment and
+inner product scheme. For the case of univariate and multilinear polynomial evaluations, the
+scheme has a proof size of ∼ log(𝑁)2/ log log(𝑁) up to constants and for a large enough field,
+where 𝑁 is the size of the input. Ligerito is also fast on consumer hardware: when run on an M1
+MacBook Pro for a polynomial with 224 coefficients over a 32-bit binary field, our Julia prover
+implementation has a proving time of 1.3 seconds and a proof size of 255 KiB. Ligerito is also
+relatively flexible: any linear code for which the rows of the generator matrix can be efficiently
+evaluated can be used. Such codes include Reed–Solomon codes, Reed–Muller codes, and
+repeat-accumulate-accumulate (RAA) codes, among others. This, in turn, allows for a high
+degree of flexibility on the choice of code and field and can likely give further efficiency gains
+in specific applications.
+1 Introduction
+Polynomial commitment schemes such as KZG [KZG10], Ligero [Ame+17], FRI [Ben+18],
+BaseFold [ZCF23], Blaze [Bre+24], and WHIR [Arn+24] have become workhorses for zero-
+knowledge proofs and other applications such as blockchain scaling [EMA25]. In many cases
+(with the notable exception of Ligero), state-of-the-art schemes require the use of specific
+error correcting codes, such as Reed–Solomon codes, or require fields with particular prop-
+erties. In this note, we present Ligerito, a new polynomial commitment scheme and inner
+product argument, which works over essentially any code that has the following property:
+any row of the code’s generator matrix can be efficiently evaluated. While this flexibility is
+nice, we show that, even when using basic Reed–Solomon codes over binary fields, Ligerito
+has small proofs and fast in practice on standard consumer hardware. This scheme also allows
+for the relatively ‘rich’ language of sumcheck to express more complicated constraints (such
+as arbitrary inner products with the coefficients of the provided polynomial) with nearly no
+additional overhead for the prover or the proof size. Finally, Ligerito is asymptotically small
+with a proof size of ∼ log(𝑁)2/ log log(𝑁), up to constants, for a large enough field, where 𝑁
+1
+
+=== PDF PAGE 2 ===
+is the size of the input. The proving time is, essentially, proportional to the encoding time of
+the codes used.
+Structure of this note. The rest of this note is structured as follows. In section  2, we
+describe the notation and conventions we will use throughout the note. In sections 3 and 4, we
+describe the matrix-vector product protocol and partial sumcheck protocols, which we will
+use as black boxes in the construction of Ligerito. In section 5, we describe the matrix-vector
+product protocol with partial sumcheck, which is a ‘simple’ way of merging the matrix-vector
+product and sumcheck protocols, and serves as a stepping stone for the final protocol. In
+section 6, we describe the Ligerito protocol in its entirety and provide a simple proof of its
+error bounds, ending with a small set of practical experiments in section 7.
+2 Notation and conventions
+We use the notation and conventions of [EA23] for simplicity. While familiarity with the
+Ligero protocol [Ame+17] is not strictly necessary to read this note, we refer readers
+to [AER24] and [DG24] for proofs which we will rely on throughout.
+2.1 Basic notation
+Let 𝐅 denote some finite field. We will sometimes make use of the fact that 𝐅′ ⊆ 𝐅 is a subfield
+of 𝐅. Throughout this note, we use uppercase letters such as 𝑋 and 𝐺 to refer to matrices,
+use lowercase letters to refer to column vectors, such that 𝑣 ∈ 𝐅𝑛 denotes an 𝑛-vector and
+𝐺 ∈ 𝐅𝑚×𝑛 denotes an 𝑚 × 𝑛 matrix, each over the field 𝐅. In general 𝐺 ∈ 𝐅𝑚×𝑛 will refer to
+some (linear) code with distance 𝑑 > 0, where 𝑛 is called the message length and 𝑚 is called
+the block length. We write ‖𝑣‖ to denote the Hamming weight of a vector 𝑣 (i.e., the number
+of nonzero entries of 𝑣) and ‖𝑋‖ to denote the number of nonzero rows of a matrix 𝑋. Note
+that this notation is consistent if we interpret a vector 𝑣 as an 𝑛 × 1 matrix, as we generally
+will in this note.
+2.2 Matrix and polynomial notation
+Since we constantly reshape matrices and vectors throughout the note, we will overload
+notation to simplify and clean up the exposition.
+Matrices to vectors (and back). For a given matrix ̃𝑋 ∈ 𝐅𝑚×𝑛, we write 𝐯𝐞𝐜( ̃𝑋) to the
+𝑚𝑛-vector corresponding to stacking the columns of the matrix ̃𝑋 into a single column vector.
+Similarly, for a given vector 𝑣 ∈ 𝐅𝑚𝑛, we write 𝐌𝐚𝐭(𝑣) to denote matrix corresponding to
+reshaping the vector 𝑣 into a column-major 𝑚 × 𝑛 matrix. In general, it should always be clear
+from context what the dimensions of this matrix are such that the expressions correctly parse.
+When there is any ambiguity, we will be explicit about the dimensions of the resulting matrix.
+We will also sometimes write 𝐌𝐚𝐭( ̃𝑋) for the reshaping of a matrix ̃𝑋 to the appropriate
+dimensions. (This is equivalent to writing 𝐌𝐚𝐭(𝐯𝐞𝐜( ̃𝑋)), which is now well-defined, but this
+is rather cumbersome.)
+2
+
+=== PDF PAGE 3 ===
+Kronecker product.  We will define the Kronecker product ⊗, defined for two matrices
+𝐴 ∈ 𝐅𝑚×𝑛 and 𝐵 ∈ 𝐅𝑚′×𝑛′ as
+𝐴 ⊗ 𝐵 =
+[
+[[[
+[ 𝐴11𝐵𝐴21𝐵
+⋮
+𝐴𝑚1𝐵
+𝐴12𝐵
+𝐴22𝐵
+⋮
+𝐴𝑚2𝐵
+…
+…
+⋱
+…
+𝐴1𝑛𝐵
+𝐴2𝑛𝐵
+⋮
+𝐴𝑚𝑛𝐵]
+]]]
+]
+.
+The resulting matrix 𝐴 ⊗ 𝐵 is therefore of size 𝑚𝑚′ × 𝑛𝑛′. To avoid overly complicated
+expressions we will write, for a given vector 𝑟 ∈ 𝐅𝑘, the ‘barred’ vector
+𝑟 = (1 − 𝑟1, 𝑟1) ⊗ … ⊗ (1 − 𝑟𝑘, 𝑟𝑘), (1)
+which is a (column) vector of size 2𝑘.
+Polynomials and vectors. Let 𝑣 ∈ 𝐅2𝑘′ be a general vector with elements in 𝐅. It will be
+very convenient in what follows to overload notation and write, for 𝑧 ∈ 𝐅𝑘′,
+𝑣(𝑧) = 𝑣𝑇𝑧 = 𝑣𝑇((1 − 𝑧1, 𝑧1) ⊗ … ⊗ (1 − 𝑧𝑘, 𝑧𝑘)). (2)
+(Note that we have used the barred notation (1) for 𝑧.) In other words, when writing 𝑣 as a
+function, evaluated at 𝑧 ∈ 𝐅𝑘′, we interpret the vector 𝑣 as the coefficients of a multilinear
+polynomial in 𝑘 variables and evaluate it at the point 𝑧. This lets us define the partial evalu
+ation of 𝑣 in the first 𝑘′ ≤ 𝑘 variables at a point 𝑟 ∈ 𝐅𝑘′, as
+𝑦 = 𝐌𝐚𝐭(𝑣)𝑟. (3)
+Note that, from our definition (1), 𝑟 is a vector of size 2𝑘′. This means that we can infer the
+shape of 𝐌𝐚𝐭(𝑣) to be a 2𝑘−𝑘′ × 2𝑘′ matrix corresponding to a column-major reshaping of the
+elements of 𝑣. This, in turn, means that 𝑦 is a 2𝑘−𝑘′-vector, which is the partial evaluation of 𝑣
+(interpreted as a polynomial) when the first 𝑘 variables are equal to 𝑟, with the rest free; i.e.,
+𝑦(𝑧) = 𝑣(𝑟, 𝑧),
+for all 𝑧 ∈ 𝐅𝑘−𝑘′. (As before, we are overloading notation as in (2) for both 𝑦 and 𝑣.) Finally,
+for matrices ̃𝑋 ∈ 𝐅2𝑘×2𝑘′ it will also be convenient to write
+̃𝑋(𝑧) = (𝐯𝐞𝐜( ̃𝑋))(𝑧),
+where 𝐯𝐞𝐜( ̃𝑋) corresponds to stacking the columns of the matrix ̃𝑋 into a size 2𝑘+𝑘′ vector.
+3 Matrix-vector product protocol
+At a high level, the main tool we will use is the Ligero protocol [Ame+17], viewed as a matrix-
+vector product protocol [AER24], with the logarithmic randomness of [DP24]. The Ligero
+protocol allows us to compute ̃𝑋𝑟, where 𝑟 will be some randomness we specify next, for any
+3
+
+=== PDF PAGE 4 ===
+matrix ̃𝑋 ∈ 𝐅𝑛×𝑛′ with communication proportional to 𝑛 + 𝑛′. To simplify the exposition,
+we will assume that 𝑛′ = 2𝑘, though the results hold more broadly (by, e.g., padding the
+matrix ̃𝑋). We will also assume there is a known code 𝐺 ∈ 𝐅𝑚×𝑛 with distance 𝑑 > 0. We
+break the protocol down into two parts—the algorithm performed by the prover and the
+algorithm performed by the verifier.
+Prover algorithm.  Here we describe the prover’s algorithm for the matrix-vector product
+protocol. We assume that the prover algorithm has a matrix ̃𝑋 ∈ 𝐅𝑛×𝑛′. The algorithm is as
+follows:
+1. Encode the columns of ̃𝑋 to get 𝑋 = 𝐺 ̃𝑋
+2. Commit to the rows of 𝑋, via, say, a Merkle commitment
+3. Receive some random vector 𝑟 ∈ 𝐅𝑘
+4. Compute and send 𝑦𝑟 = ̃𝑋𝑟
+We will call the first two steps of the prover’s algorithm the commitment phase.
+Verifier algorithm. Here we describe the verifier’s algorithm for the matrix-vector prod-
+uct protocol.
+1. Receive the Merkle commitments to the rows of some opaque matrix 𝑋
+2. Sample and send some random vector 𝑟 ∈ 𝐅𝑘, receiving some vector 𝑦𝑟 ∈ 𝐅𝑛
+3. Uniformly sample 𝑆 ⊆ {1, …, 𝑚}, of some fixed size |𝑆|
+4. Verify that 𝑋𝑆𝑟 = 𝐺𝑆𝑦𝑟
+Similar to the previous, we say that the first step is the commitment phase of the verifier’s
+algorithm. If any step of this algorithm fails, the verifier rejects the proof, otherwise it
+accepts. The randomness used for 𝑟 here will be logarithmic randomness, originally defined
+in [DP24] and improved in [AER24], though it can be uniform randomness, as in [Ame+17].
+(In the special case that 𝐺 is Reed–Solomon, the randomness can also be the powers of some
+uniformly random element [Ben+23].) For the remainder of this note, we will use logarithmic
+randomness, and mostly (but not always) assume that 𝐺 is a Reed–Solomon code for which
+the results of [DG24] are the best-known and we present them below.
+Guarantees.  It is clear that, if the prover follows the above protocol, the verifier’s algorithm
+will always succeed. (This property is often called completeness.) Additionally, from [AER24]
+and [DG24], we know that the verifier, if all steps pass, has the following guarantees:
+1. There exists some unique matrix ̃𝑋 such that ‖𝑋 − 𝐺 ̃𝑋‖ < 𝑑/2, where 𝑑 is the distance
+of the Reed–Solomon code 𝐺
+4
+
+=== PDF PAGE 5 ===
+2. The vector 𝑦𝑟 satisfies 𝑦𝑟 = ̃𝑋𝑟; in other words, the received 𝑦𝑟 is the partial evaluation
+of ̃𝑋, interpreted as a polynomial, where the first 𝑘 variables are equal to 𝑟
+All of these are true except with error probability no more than
+(𝑚 − 𝑛 − 12𝑚 )|𝑆| + 𝑚𝑘|𝐅| , (4)
+in the special case that 𝐺 ∈ 𝐅𝑚×𝑛 is a Reed–Solomon code. In the case that the code 𝐺 is a
+general linear code, the error probability is
+(1 − 𝑑3𝑚)|𝑆| + 𝑑𝑘3|𝐅|, (5)
+where 𝑑 is the distance of the code 𝐺.
+Communication complexity. The communication complexity of this protocol is easy to
+tally up. The verifier received an 𝑛-vector (namely, 𝑦𝑟) and the |𝑆| requested rows of 𝑋. This
+totals to
+(𝑛 + |𝑆|𝑛′) log2(|𝐅|). (6)
+The prover also has to send the corresponding openings of each of the |𝑆| rows, which, if using
+a binary Merkle commitment, totals to
+|𝑆| log2(𝑚). (7)
+(In a practical protocol, the concrete numbers can be made slightly better in expectation by
+using a Merkle tree multi-opening.) Letting 𝑁 = 𝑛𝑛′ be the total number of entries in ̃𝑋,
+then we may set 𝑛 = 𝑛′ = √𝑁 to get a communication complexity of
+|𝑆| log2(|𝐅|)
+√
+𝑁, (8)
+not including the binary Merkle openings, which are small relative to this number as 𝑁
+becomes large.
+Discussion.  The matrix-vector product protocol is relatively simple, and we will use it as
+a black box in what follows. Note that we only access 𝑦𝑟 via the inner products with the |𝑆|
+rows of 𝐺, which is an observation we will use next.
+4 Partial sumcheck protocol
+The sumcheck protocol [Lun+92] is a well-known interactive protocol for computing an inner
+product between two vectors. We will show a (only small) generalization here, which we use
+later in this note.
+5
+
+=== PDF PAGE 6 ===
+4.1 High level protocol
+Given some known vector 𝑤 ∈ 𝐅2𝑘, which we interpret as an 𝑘 variable multilinear polyno-
+mial, and some claimed inner product 𝛼 ∈ 𝐅, the sumcheck protocol is an interactive protocol
+for reducing a claims of the form
+∑
+𝑧∈{0,1}𝑘
+𝑤(𝑧) ̃𝑋(𝑧) = 𝛼 (9)
+to a claim of the form
+∑
+𝑧′∈{0,1}𝑘′
+𝑤(𝑟, 𝑧′) ̃𝑋(𝑟, 𝑧′) = 𝛼′. (10)
+For some 𝛼′, randomness 𝑟 which we specify next, and 𝑘′ < 𝑘. (In other words, we reduce the
+sum over 𝑘 variables to a sum over 𝑘′ variables and some partial evaluations of 𝑤 and ̃𝑋.)
+Another way to view (9) and the protocol is that we begin with an inner product between ̃𝑋
+and the vector 𝑤:
+𝑤𝑇 𝐯𝐞𝐜( ̃𝑋) = 𝛼,
+which is then reduced to a new inner product between the partial evaluations
+(𝐌𝐚𝐭(𝑤)𝑟)𝑇( ̃𝑋𝑟) = 𝛼′,
+where 𝐌𝐚𝐭(𝑤) is the reshaping of 𝑤 to the appropriate dimensions. We will make use of this
+particular observation later in the note.
+4.2 Partial sumcheck protocol
+As before, we will describe the prover and verifier algorithms separately. In this construction,
+we will reduce the original sum over 𝑛 variables to a sum over 𝑛′ variables.
+Prover algorithm.  The prover algorithm is as follows.
+1. For 𝑖 = 1, …, 𝑘 − 𝑘′
+1. Send the polynomial 𝑠𝑖(𝑡) = ∑𝑧∈{0,1}𝑘−𝑖 𝑤(𝑟1, …, 𝑟𝑖−1, 𝑡, 𝑧) ̃𝑋(𝑟1, …, 𝑟𝑖−1, 𝑡, 𝑧)
+2. Receive a random challenge 𝑟𝑖 ∈ 𝐅, to be used in the next round
+Verifier algorithm. The verifier algorithm is as follows.
+1. Set 𝑠0 = 𝛼 to be a constant polynomial and 𝑟0 = 0 for convenience
+2. For each of 𝑖 = 1, …, 𝑘 − 𝑘′:
+1. Send some uniformly sampled 𝑟𝑖−1 ∈ 𝐅
+6
+
+=== PDF PAGE 7 ===
+2. Receive some degree 2 polynomial 𝑠𝑖 : 𝐅 → 𝐅
+3. Verify that 𝑠𝑖(0) + 𝑠𝑖(1) = 𝑠𝑖−1(𝑟𝑖−1)
+If all verifications pass, the verifier accepts the proof. Otherwise, it rejects. Note that the
+verifier does not need to know neither 𝑤 nor ̃𝑋 to run this algorithm.
+Guarantees.  The guarantees of the partial sumcheck is as follows. If the verifier knows that,
+for a new uniformly randomly sampled 𝑟𝑘−𝑘′ ∈ 𝐅,
+𝑠𝑘−𝑘′(𝑟𝑘−𝑘′) = 𝛼′ = ∑
+𝑧′∈{0,1}𝑘′
+𝑤(𝑟1, …, 𝑟𝑘−𝑘′, 𝑧′) ̃𝑋(𝑟1, …, 𝑟𝑘−𝑘′, 𝑧′) (11)
+then, after running the verifier algorithm it is guaranteed that
+∑
+𝑧∈{0,1}𝑘
+𝑤(𝑧) ̃𝑋(𝑧) = 𝛼,
+except with additional error probability no more than
+2(𝑘 − 𝑘′)
+|𝐅| . (12)
+In particular, if 𝑘′ = 0, this reduces to the standard sumcheck since the terminal condi-
+tion (11) is simply to evaluate the product of 𝑤 and ̃𝑋 at (𝑟1, …, 𝑟𝑘):
+𝑠𝑘(𝑟𝑘) = 𝑤(𝑟1, …, 𝑟𝑘) ̃𝑋(𝑟1, …, 𝑟𝑘).
+It is very easy (and relatively standard) to see that if the prover follows the prover algorithm,
+the verifier will always accept the proof. It is also easy to see the (partial) converse: if all
+steps of the verifier algorithm pass, including the final check (11), then, the verifier knows
+that the inner product 𝑤𝑇 𝐯𝐞𝐜( ̃𝑋) = 𝛼, except with error probability no more than specified
+in (12). The proof is identical to the standard sumcheck protocol proof and we refer readers
+to [Tha22], chapter 4.
+Discussion.  It will be convenient to note that equation (11) can be written in matrix form as
+𝑠𝑘−𝑘′(𝑟𝑘−𝑘′) = (𝐌𝐚𝐭(𝑤)𝑟)𝑇( ̃𝑋𝑟),
+where, as before, 𝑟 = (1 − 𝑟1, 𝑟1) ⊗ … ⊗ (1 − 𝑟𝑘−𝑘′, 𝑟𝑘−𝑘′).
+4.3 Observations
+In this section, we make some observations about the partial sumcheck protocol which we use
+in the protocol that follows.
+7
+
+=== PDF PAGE 8 ===
+Inner products.  As mentioned before, the sumcheck protocol can be viewed as a protocol
+for verifying that the inner product between two vectors, 𝑤 and 𝐯𝐞𝐜( ̃𝑋) is, say, 𝛼; written
+out, this means that
+𝑤𝑇 𝐯𝐞𝐜( ̃𝑋) = ∑
+𝑧∈{0,1}𝑘
+𝑤(𝑧) ̃𝑋(𝑧) = 𝛼.
+Batching evaluations. If we are given a list of 𝑞 vectors 𝑤1, …, 𝑤𝑞 ∈ 𝐅2𝑘, and claimed
+inner products 𝛼1, …, 𝛼𝑞 ∈ 𝐅, we can ‘batch’ the evaluations and proofs into a single partial
+sumcheck protocol instance. The observation is very simple: once 𝛼1, …, 𝛼𝑞 are received,
+the verifier can draw some uniform randomness 𝛽1, …, 𝛽𝑞 ∈ 𝐅 and simply run the partial
+sumcheck protocol over the new vector
+̃𝑤 = 𝛽1𝑤1 + … + 𝛽𝑞𝑤𝑞, (13)
+and the new claimed inner product
+̃𝛼 = 𝛽1𝛼1 + … + 𝛽𝑞𝛼𝑞.
+holding ̃𝑋 constant. This adds only a small probability of error, namely 1/|𝐅|, to the error
+probability of the protocol, if we use uniform and independent randomness for each 𝛽𝑖. We
+will call this new vector 𝑤 of (13), resulting from the batching process, the batched vector or
+batched polynomial.
+Gluing sumchecks.  One observation is that, given a partial sumcheck protocol instance,
+where the we are reducing a sum over 𝑘 variables to a sum over 𝑘″ variables, it is possible to,
+at any round 𝑘′ with 𝑘″ < 𝑘′ < 𝑘, view the partial sumcheck protocol from 𝑘 to 𝑘″ variables
+as two ‘glued’ instances of the sumcheck protocol: one from 𝑘 to 𝑘′ variables and one from
+𝑘′ to 𝑘″ variables. It is then possible, via the batching observation above, to batch two inner
+products: one sum over 𝑘 variables and one sum over 𝑘′ variables (with the rest of the variables
+fixed by the randomness of the first partial sumcheck).
+Complete batched and glued sumcheck. For completeness, we describe the batched
+and glued sumcheck below. We assume that the prover has some matrix ̃𝑋 ∈ 𝐅2𝑘×2𝑘′ (which
+itself could be a partial evaluation of some larger matrix). The prover algorithm is as follows:
+1. Receive some vectors 𝑤1, …, 𝑤𝑞 ∈ 𝐅2𝑘+𝑘′
+2. Send evaluations 𝛼𝑖 = 𝐯𝐞𝐜( ̃𝑋)𝑇𝑤𝑗 for 𝑗 = 1, …, 𝑞
+3. Receive some batching randomness 𝛽 ∈ 𝐅𝑞
+4. Construct a batched vector ̃𝑤 = ∑𝑞𝑗=1 𝛽𝑗𝑤𝑗
+5. For 𝑖 = 1, …, 𝑘′
+8
+
+=== PDF PAGE 9 ===
+1. Send the polynomial 𝑠𝑖(𝑡) = ∑𝑧∈{0,1}𝑘+𝑖 ̃𝑤(𝑟1, …, 𝑟𝑖−1, 𝑡, 𝑧) ̃𝑋(𝑟1, …, 𝑟𝑖−1, 𝑡, 𝑧)
+2. Receive a random challenge 𝑟𝑖 ∈ 𝐅, to be used in the next round, if 𝑖 < 𝑘′
+For the verifier:
+1. Send some vectors 𝑤1, …, 𝑤𝑞 ∈ 𝐅2𝑘+𝑘′
+2. Receive (claimed) evaluations 𝛼𝑗 for 𝑗 = 1, …, 𝑞
+3. Send batching randomness 𝛽 ∈ 𝐅𝑞
+4. Construct a batched vector ̃𝑤 = ∑𝑞𝑗=1 𝛽𝑗𝑤𝑗 ∈ 𝐅2𝑘+𝑘′
+5. Set 𝑠0 = ∑𝑞𝑗=1 𝛽𝑗𝛼𝑗 to be a constant polynomial and 𝑟0 = 0 for convenience
+6. For 𝑖 = 1, …, 𝑘′:
+1. Send some uniformly sampled 𝑟𝑖−1 ∈ 𝐅
+2. Receive some degree 2 polynomial 𝑠𝑖 : 𝐅 → 𝐅
+3. Verify that 𝑠𝑖(0) + 𝑠𝑖(1) = 𝑠𝑖−1(𝑟𝑖−1)
+If all verifier checks pass, the verifier accepts the proof. Additionally, if the verifier knows
+that, for a new uniformly randomly sampled 𝑟𝑘−𝑘′ ∈ 𝐅, the following is true:
+𝑠𝑘′(𝑟𝑘′) = ∑
+𝑧′∈{0,1}𝑘
+̃𝑤(𝑟1, …, 𝑟𝑘′, 𝑧′) ̃𝑋(𝑟1, …, 𝑟𝑘′, 𝑧′), (14)
+then the verifier is guaranteed that
+∑
+𝑧∈{0,1}𝑘+𝑘′
+𝑤𝑗(𝑧) ̃𝑋(𝑧) = 𝛼𝑗,
+with error probability no more than
+2𝑘′
+|𝐅| + 1|𝐅|,
+if the 𝛽 are uniformly randomly chosen. It is important to note that the vectors 𝑤𝑗 can be
+themselves partial evaluations of some larger vectors and that the verifier only needs access
+to ̃𝑋 via the terminal condition (14). Note also that (from the gluing observation) the final
+check (14) can itself be reduced via the sumcheck protocol to a sum over even fewer variables
+using the above protocol.
+9
+
+=== PDF PAGE 10 ===
+5 Matrix-vector product with partial sumcheck
+We will now show a simple combination of the matrix-vector product protocol and the partial
+sumcheck protocol. This construction allows a prover to evaluate and prove that some inner
+product between 𝐯𝐞𝐜( ̃𝑋), where ̃𝑋 is some matrix known to the prover, and some public
+vector 𝑤, is equal to 𝛼. This protocol essentially uses the following observation: the vector 𝑦𝑟
+received by the verifier in the matrix-vector product protocol is, itself, a partial evaluation
+of ̃𝑋 at some point 𝑔𝑟. This is essentially the right hand side of the final check of the partial
+sumcheck protocol in (11).
+Prover algorithm.  Given some matrix ̃𝑋 ∈ 𝐅2𝑘×2𝑘′, the prover algorithm is as follows.
+1. Run the commitment phase (steps 1-2) of the matrix-vector product on ̃𝑋
+2. Receive some vector 𝑤 ∈ 𝐅2𝑘+𝑘′
+3. Run the partial sumcheck prover protocol on the vector 𝑤, the matrix ̃𝑋, and the
+claimed inner product 𝛼 to reduce the sum over (𝑘 + 𝑘′) to 𝑘 variables. In doing so,
+receive randomness 𝑟1, …, 𝑟𝑘′−1 and send final polynomial 𝑠𝑘′
+4. Receive 𝑟𝑘′ ∈ 𝐅 and construct 𝑟 = (1 − 𝑟1, 𝑟1) ⊗ … ⊗ (1 − 𝑟𝑘′, 𝑟𝑘′)
+5. Send 𝑦𝑟 = ̃𝑋𝑟, like the matrix-vector product protocol
+Verifier algorithm. We assume that the verifier has some vector 𝑤 ∈ 𝐅2𝑘+𝑘′ over which
+they would like to compute some inner product with the (unknown and opaque) matrix ̃𝑋.
+The verifier algorithm is as follows.
+1. Receive the Merkle commitments to the rows of some opaque matrix 𝑋
+2. Send the vector 𝑤 ∈ 𝐅2𝑘+𝑘′ and receive claimed evaluation 𝛼
+3. Run the partial sumcheck verifier protocol with the claimed evaluation 𝛼, receiving
+some degree 2 polynomial 𝑠𝑘′ and some randomness 𝑟1, …, 𝑟𝑘′−1
+4. Sample and send 𝑟𝑘′ ∈ 𝐅 and construct 𝑟 = (1 − 𝑟1, 𝑟1) ⊗ … ⊗ (1 − 𝑟𝑘′, 𝑟𝑘′)
+5. Receive some vector 𝑦𝑟 ∈ 𝐅2𝑘
+6. Uniformly sample 𝑆 ⊆ {1, …, 𝑚}, of some fixed size |𝑆|
+7. Verify that 𝑋𝑆𝑟 = 𝐺𝑆𝑦𝑟, therefore conclude that 𝑦𝑟 = ̃𝑋𝑟 from the matrix-vector
+product protocol guarantees, where ̃𝑋 is the unique matrix with ‖𝑋 − 𝐺 ̃𝑋‖ < 𝑑/2
+8. Verify the partial sumcheck’s final check 𝑠𝑘′(𝑟𝑘′) = 𝑦𝑇𝑟 𝐌𝐚𝐭(𝑤)𝑟
+If all check pass then the verifier accepts the proof. Otherwise, it rejects. Step 8 can be easily
+interpreted as computing the right hand side of the final check (11):
+10
+
+=== PDF PAGE 11 ===
+𝑦𝑇𝑟 𝐌𝐚𝐭(𝑤)𝑟 = ∑
+𝑧′∈{0,1}𝑘
+𝑦𝑟(𝑧′)𝑤(𝑟1, …, 𝑟𝑘′, 𝑧′) = ∑
+𝑧′∈{0,1}𝑘
+̃𝑋(𝑟1, …, 𝑟𝑘′, 𝑧′)𝑤(𝑟1, …, 𝑟𝑘′, 𝑧′),
+where the second equality comes from the guarantee given in step 7 of the verifier algorithm.
+Note that the total error probability of the protocol can be bounded by the sum of the error
+probabilities of the matrix-vector product protocol and the partial sumcheck protocol:
+(𝑚 − 𝑛 − 12𝑚 )|𝑆| + 𝑚𝑘′|𝐅| + 2𝑘′|𝐅|, (15)
+in the case that the code 𝐺 is a Reed–Solomon code, while in general, the error probability is
+(1 − 𝑑3𝑚)|𝑆| + 𝑑𝑘′3|𝐅| + 2𝑘′|𝐅|, (16)
+where 𝑑 is the distance of the code 𝐺; note that the first two terms are exactly those of (5).
+Guarantees and discussion. The guarantees of the above protocol are essentially the
+same as those of the matrix-vector product protocol—i.e., there exists a unique matrix ̃𝑋
+closest to the committed matrix 𝑋 and that of step 7—with the additional conclusion that,
+indeed
+𝑤𝑇 𝐯𝐞𝐜( ̃𝑋) = 𝛼;
+in other words, that the inner product of this unique ̃𝑋 with 𝑤 is, indeed, 𝛼.
+As before, we can also use the observation above to batch multiple {𝑤𝑖} vectors and so on.
+We note that this style of protocol is not new and has been used, in slightly different forms,
+in other contexts such as [Fs24] and [DP25].
+6 Ligerito
+In this section, we present Ligerito, the main protocol, which shows how to, roughly speaking,
+recurse the protocol presented in the previous section.
+6.1 High level idea
+The high level idea for this protocol is very simple. In the general matrix-vector product
+protocol and its extension with the partial sumcheck, the verifier receives all of 𝑦𝑟 in order
+to verify that 𝐺𝑆𝑦𝑟 matches the opened rows of 𝑋; i.e., that 𝑋𝑆𝑟 = 𝐺𝑆𝑦𝑟, as in step 7 of the
+verifier protocol. The main thing we observe is that the verifier only accesses the received
+partial evaluation 𝑦𝑟 via the |𝑆| inner products with the rows of 𝐺 and the final inner product
+of step 8, 𝑦𝑇𝑟 𝐌𝐚𝐭(𝑤)𝑟. Note, of course, that the prover does not need to send 𝑦𝑟: it can,
+instead, commit to 𝐌𝐚𝐭(𝑦𝑟) as a new matrix, and then, again, use the previous section’s
+protocol to prove the desired inner products with the rows of 𝐺. We can continue to recurse
+11
+
+=== PDF PAGE 12 ===
+this, say ℓ, times, where, in the last step, we simply run the matrix-vector product with the
+partial sumcheck of the previous section.
+6.2 Protocol algorithms
+For now, it will be useful to specify a parameter ℓ ≥ 2 which will determine the number of
+rounds we will run; we will then later show an optimal choice of ℓ. The protocol requires, as
+in the previous protocol, a sequence of dimensions 𝑘1, …, 𝑘ℓ and 𝑘′1, …, 𝑘′ℓ with 𝑘𝑖+1 + 𝑘′𝑖+1 =
+𝑘𝑖, and a number of codes 𝐺𝑖 ∈ 𝐅𝑚𝑖×2𝑘𝑖 for 𝑖 = 1, …, ℓ − 1, each with distance 𝑑𝑖 > 0. The
+only requirements for these code matrices will be that it is efficient to evaluate a (generally
+random) row of each 𝐺𝑖. This is true for a large number of code matrices such as Reed–
+Solomon codes, Reed–Muller codes, among many others.
+Prover algorithm.  The prover has some matrix ̃𝑋1 ∈ 𝐅2𝑘1×2𝑘′1 along with the previously
+mentioned public data. After committing to ̃𝑋1, the prover will receive some 𝑤 ∈ 𝐅2𝑘1+𝑘′1 and
+will show that 𝑤𝑇 𝐯𝐞𝐜( ̃𝑋1) = 𝛼.
+1. For 𝑖 = 1, …, ℓ − 1
+1. Run the commitment phase (steps 1-2) of the matrix-vector product on ̃𝑋𝑖
+2. If 𝑖 = 1 receive 𝑤 ∈ 𝐅2𝑘1+𝑘′1 and set ̃𝑤0 = 𝑤
+3. If 𝑖 ≥ 2, receive the sampled indices 𝑆𝑖−1 ⊆ {1, …, 𝑚𝑖−1}
+4. If 𝑖 ≥ 2, compute the expected symbols 𝑣𝑖−1 = (𝐺𝑖−1 𝐯𝐞𝐜( ̃𝑋𝑖))𝑆𝑖−1, this is |𝑆𝑖−1|
+inner products with ̃𝑋𝑖
+5. Run the batched and glued sumcheck
+1. If 𝑖 ≥ 2, send the |𝑆| expected symbols 𝑣𝑖−1
+2. Batch the inner product evaluations of the 𝑣𝑖−1 with ̃𝑤𝑖−1, getting a new
+batched vector, ̃𝑤𝑖
+3. Run the partial sumcheck protocol to reduce ̃𝑤𝑇𝑖 𝐯𝐞𝐜( ̃𝑋𝑖) by 𝑘′𝑖 variables,
+receiving randomness 𝑟𝑖 ∈ 𝐅𝑘′𝑖 and sending final partial sum 𝑠𝑖
+5. Set ̃𝑋𝑖+1 = 𝐌𝐚𝐭( ̃𝑋𝑖𝑟𝑖) ∈ 𝐅2𝑘𝑖+1×2𝑘′𝑖+1 to be committed in the next iteration
+2. Send 𝑦ℓ = 𝐯𝐞𝐜( ̃𝑋ℓ)
+Verifier algorithm. The verifier algorithm is as follows.
+1. For 𝑖 = 1, …, ℓ − 1
+1. Receive a Merkle commitment to the rows of some opaque matrix 𝑋𝑖
+2. If 𝑖 = 1, send 𝑤, set ̃𝑤0 = 𝑤 for convenience, receive evaluation 𝛼, set 𝑠0 = 𝛼
+12
+
+=== PDF PAGE 13 ===
+3. If 𝑖 ≥ 2:
+1. Uniformly sample and send 𝑆𝑖−1 ⊆ {1, …, 𝑚𝑖−1} of fixed size |𝑆𝑖−1|
+2. Receive purported vector of symbols 𝑣𝑖−1 ∈ 𝐅|𝑆𝑖−1|
+3. Verify that (𝑋𝑖−1𝑟𝑖−1)𝑆𝑖−1 = 𝑣𝑖−1
+4. Run the batched partial sumcheck verifier of section 4:
+1. Batch the following checks into a new batched vector ̃𝑤𝑖:
+• The running sum 𝑠𝑖−1((𝑟𝑖−1)𝑘′𝑖−1) should be equal to the inner
+product with ̃𝑤𝑖−1
+• If 𝑖 ≥ 2, then 𝑣𝑖−1 should be equal to the inner products with each
+row of (𝐺𝑖−1)𝑆𝑖−1
+2. Run the partial sumcheck protocol over the batched vector ̃𝑤𝑖, sending
+randomness 𝑟𝑖 ∈ 𝐅𝑘′𝑖 and receiving the final degree-2 polynomial 𝑠𝑖
+2. Receive vector 𝑦ℓ
+3. Uniformly sample 𝑆ℓ−1 ⊆ {1, …, 𝑚ℓ−1} of fixed size |𝑆ℓ−1|
+4. Verify that (𝑋ℓ−1𝑟ℓ−1)𝑆ℓ−1 = (𝐺ℓ−1)𝑆ℓ−1𝑦ℓ
+5. Verify that 𝑠ℓ−1((𝑟ℓ−1)𝑘ℓ−1) = ̃𝑤𝑇ℓ 𝑦ℓ
+Discussion.  Note that when ℓ = 2, this reduces exactly to both the prover and verifier
+algorithms for the matrix-vector product protocol with the rtial sumcheck protocol of
+section 5. Remco Bloemen and Giacomo Fenzi have commented that this protocol is struc-
+turally similar to the WHIR protocol of [Arn+24], though we note that Ligerito uses general
+linear codes, the logarithmic randomness of [DP24], and, as far as we can tell, results in
+concretely different (and smaller) numbers in the unique decoding regime. A natural open
+question is whether there is a simple generalization of both protocols that can recast them in
+a common framework. Another important observation is that the verifier needs to compute
+̃𝑤ℓ (which corresponds to a number of batched and partially-evaluated vectors from the
+previous rounds, some of which may be very large) in order to complete the final check. While
+this is sublinear in the size of the original matrix ̃𝑋1 and fast in practice, some definition of
+succinctness require that the verifier does at most logarithmic work in the size of the original
+matrix. We show how to achieve this in the case where the 𝐺𝑖 are tensorizable codes (such as
+Reed–Solomon or Reed–Muller codes) in section 6.6.
+13
+
+=== PDF PAGE 14 ===
+6.3 Guarantees
+The guarantees of this protocol are as follows. If the prover follows the prover algorithm,
+the verifier will always accept the proof. (This is easy to see from the verifier algorithm.) On
+the other hand, if the verifier follows the verifier algorithm and accepts, then the verifier is
+guaranteed that (1) there exists some unique matrix ̃𝑋𝑖 such that
+‖𝑋𝑖 − 𝐺𝑖 ̃𝑋𝑖‖ < 𝑑𝑖2 ,
+(i.e., the prover ‘knows’ a unique matrix ̃𝑋𝑖 which is close to the committed matrix 𝑋𝑖) for
+𝑖 = 1, …, ℓ − 1, and (2) that the inner product of the unique matrix ̃𝑋1 with the vector 𝑤 is
+equal to the claimed evaluation 𝛼:
+𝑤𝑇 𝐯𝐞𝐜( ̃𝑋1) = 𝛼.
+Finally, the verifier guarantees that
+𝑦ℓ = ̃𝑋ℓ−1𝑟ℓ−1 = 𝐌𝐚𝐭( ̃𝑋ℓ−2)(𝑟ℓ−2 ⊗ 𝑟ℓ−1) = … = 𝐌𝐚𝐭( ̃𝑋1)(𝑟1 ⊗ … ⊗ 𝑟ℓ−1).
+Or, in other words, that 𝑦ℓ is the partial evaluation of ̃𝑋1 over randomness (𝑟1 ⊗ … ⊗ 𝑟ℓ−1).
+Both statements are true except with error probability no more than the sum of the error
+probabilities of the matrix-vector product protocol and the partial sumcheck protocol:
+∑
+ℓ−1
+𝑖=1(
+(((2𝑘′𝑖−1|𝐅| + |𝑆𝑖| + 1|𝐅| + (𝑚𝑖 − 2𝑘𝑖 − 12𝑚𝑖 )|𝑆𝑖| + 𝑚𝑖𝑘′𝑖|𝐅| ))))
++2𝑘′ℓ−1
+|𝐅| + (𝑚ℓ − 2𝑘ℓ − 12𝑚ℓ )|𝑆ℓ| + 𝑚ℓ𝑘′ℓ|𝐅| ,(17)
+in the case that the codes 𝐺𝑖 are Reed–Solomon codes. Here the first two terms in the sum
+correspond to the error from the sumcheck and the second part comes from the matrix-vector
+product protocol. The tail term is simply the term in the sum without the error incurred by
+batching the evaluations. In the case where the codes 𝐺𝑖 are general linear codes, the error
+probability is
+∑
+ℓ−1
+𝑖=1
+(2𝑘′𝑖−1
+|𝐅| + |𝑆𝑖| + 1|𝐅| + ( 𝑑𝑖3𝑚𝑖)|𝑆𝑖| + 𝑑𝑖𝑘′𝑖3|𝐅|)
++2𝑘′ℓ−1
+|𝐅| + (1 − 𝑑ℓ3𝑚ℓ)|𝑆ℓ| + 𝑑ℓ𝑘′ℓ3|𝐅|, (18)
+using (16) for the tail term and (5) for the error probabilities of the individual per-round
+checks.
+14
+
+=== PDF PAGE 15 ===
+Proof.  The proof essentially follows from the guarantees of the matrix-vector product
+protocol and the partial sumcheck protocol. We will prove this in the case that the 𝐺𝑖 are all
+Reed–Solomon code matrices. (The general case is essentially identical, except with the error
+bound of (5) instead.) We proceed by induction on ℓ ≥ 2. The base case, ℓ = 2, is simply the
+matrix-vector product with the partial sumcheck protocol of section 5, where the guarantees
+follow from the guarantees provided in that section. To reiterate those guarantees, the verifier
+knows that there exists a unique matrix ̃𝑋1 whose encoding is closest to the committed
+matrix 𝑋1, that ̃𝑋1𝑟 = 𝐯𝐞𝐜( ̃𝑋2) = 𝑦2, and that the inner product 𝑤𝑇 𝐯𝐞𝐜( ̃𝑋1) = 𝛼. The
+error probability of this protocol is exactly that of (15), where 𝑛 = 2𝑘1 and 𝑘′ = 𝑘′1:
+2𝑘′1
+|𝐅| + (𝑚1 − 2𝑘1 − 12𝑚1 )|𝑆| + 𝑚1𝑘′1|𝐅| .
+Now, assume that the guarantees hold for ℓ − 1: that is, for the matrix 𝑋2 (and, indeed, all
+‘later’ matrices 𝑋3, …, 𝑋ℓ) we have that there exists a unique matrix ̃𝑋2 with
+‖𝑋2 − 𝐺2 ̃𝑋2‖ < 𝑑22 ,
+that ̃𝑋2𝑟2 = 𝐯𝐞𝐜( ̃𝑋3), and that the inner product ̃𝑤𝑇1 𝐯𝐞𝐜( ̃𝑋2) = ̃𝛼1 holds, where ̃𝑤1 is
+the batched vector of the previous round and ̃𝛼1 is the expected batched result. From the
+guarantees of the base case, we know that
+(𝐺1)𝑆1 𝐯𝐞𝐜( ̃𝑋2) = 𝑣1,
+except with additional error probability no more than
+1
+|𝐅|,
+from the batching of the evaluations in the sumcheck protocol. The verifier checks, in step
+3.3 that
+(𝑋1)𝑆1𝑟1 = 𝑣1,
+hence
+(𝑋1)𝑆1𝑟1 = (𝐺1)𝑆1 𝐯𝐞𝐜( ̃𝑋2),
+and, from the matrix-vector product protocol guarantees of 3, we know that this implies
+‖𝑋1 − 𝐺1 ̃𝑋1‖ < 𝑑12 ,
+and that 𝐯𝐞𝐜( ̃𝑋1) satisfies
+15
+
+=== PDF PAGE 16 ===
+𝐯𝐞𝐜( ̃𝑋2) = ̃𝑋1𝑟1,
+except with (additional) error probability no more than
+(𝑚1 − 2𝑘1 − 12𝑚1 )|𝑆1| + 𝑚1𝑘1|𝐅| .
+In other words, ̃𝑋2 is known to be the partial evaluation of the unique matrix ̃𝑋1 at 𝑟1. This,
+in turn, means that, from the guarantees of the partial sumcheck protocol, we know that
+𝑤𝑇 𝐯𝐞𝐜( ̃𝑋1) = ̃𝑤𝑇0 𝐯𝐞𝐜( ̃𝑋1) = 𝛼,
+except with additional error probability no more than
+2𝑘′1
+|𝐅| ,
+Tallying up the error gives a total error probability of
+2𝑘′1
+|𝐅| + |𝑆1| + 1|𝐅| + (𝑚1 − 2𝑘1 − 12𝑚1 )|𝑆1| + 𝑚1𝑘1|𝐅| + 𝑝rest,
+where 𝑝rest is the total error probability incurred by the inductive case (rounds 2 through ℓ).
+6.4 Communication complexity
+The communication complexity is also easy to total up and we will assume that the verifier
+randomness is derived noninteractively (via, e.g., Fiat–Shamir) and hence not sent by the
+verifier nor counted in the total communication. At round 𝑖 < ℓ, the prover sends |𝑆𝑖−1| +
+1 field elements for the expected symbols 𝑣𝑖−1 and inner product with ̃𝑤𝑖. It also sends 3𝑘𝑖
+field elements, 3 elements for each degree-2 polynomial in the sumcheck protocol in step 4
+of the prover algorithm. Finally, it sends |𝑆𝑖−1| openings of the rows of 𝑋𝑖−1, which total to
+|𝑆𝑖−1|2𝑘′𝑖−1 field elements and |𝑆𝑖−1| log2(𝑚𝑖−1) hashes for the Merkle openings of the corre-
+sponding rows. At round 𝑖 = ℓ, the prover sends ̃𝑋ℓ in its entirety, which totals 2𝑘ℓ+𝑘′ℓ = 2𝑘ℓ−1
+field elements, along with the 𝑆ℓ−1 row openings and corresponding Merkle proofs. The total
+communication complexity is therefore
+∑
+ℓ−1
+𝑖=2
+(3𝑘′𝑖−1 log2(|𝐅|) + |𝑆𝑖−1| ((2𝑘′𝑖−1 + 1) log2(|𝐅|) + 𝐶 log2(𝑚𝑖−1)))
++(|𝑆ℓ−1|2𝑘′ℓ−1 + 2𝑘ℓ−1) log2(|𝐅|) + 𝐶 |𝑆ℓ−1| log2(𝑚ℓ−1),
+(19)
+where 𝐶 is the size in bits of the hash function used (in our case, 𝐶 = 256, as we use SHA256).
+16
+
+=== PDF PAGE 17 ===
+Asymptotics.  Let 𝜆 be the number of bits of security and 𝐅 be a field with size |𝐅| ≫ 2𝜆.
+Also set log = log2 for notational convenience. The asymptotic communication complexity
+is, ignoring small terms
+(∑
+ℓ
+𝑖=1
+|𝑆𝑖−1|2𝑘′𝑖−1 log(|𝐅|)) + 2𝑘ℓ−1 log(|𝐅|) + 𝐶ℓ log(𝑁𝜌 ),
+where 𝑁 = 𝑘1 + 𝑘′1 is the total number of entries in ̃𝑋1 and we use the (very coarse) bound
+𝑚𝑖 ≤ 𝑁/𝜌, assuming that all 𝐺𝑖 have the same rate 𝜌 = 2𝑘′𝑖/𝑚𝑖. This, in turn implies that
+|𝑆𝑖| = ⌈− 𝜆 + log(ℓ)log((1 + 𝜌)/2)⌉
+suffices to ensure that the error probability is smaller than 2−𝜆 for any ℓ. (This follows
+from (17) and the fact that |𝐅| ≫ 2𝜆, so all terms proportional to 1/|𝐅| may be ignored.)
+Finally, set ℓ = 2 log(𝑁)/ log(log(𝑁)) and 𝑘′𝑖 = log(𝑁)/ℓ for each 𝑖, which results in, asymp-
+totically, a communication complexity no larger than
+2 log(𝑁)
+log(log(𝑁))((𝜆 + log(𝑁)1/2)𝑡 log2(|𝐅|) + 𝐶 log(𝑁)) ∼ 2𝐶 log(𝑁)2log(log(𝑁)),
+as required, where 𝑡 = −1/ log((1 + 𝜌)/2) for convenience. (It is not hard to show that this
+choice of 𝑘′𝑖 and ℓ is optimal up to constants using the convex problem presented in appen-
+dix A as a lower bound for the total communication complexity, for given ℓ.) We note that,
+even at this optimal size of the 𝑘𝑖 and ℓ, the dominant cost of communication comes from the
+Merkle proofs of the opening of the rows of the matrix 𝑋, rather than from the field elements
+in the provided rows. This likely points to a potential source for cost savings.
+6.5 Extensions
+In this subsection, we will discuss some simple extensions to the protocol that may be useful
+in practice.
+Subfields for first round. A useful extension of the protocol is to allow the prover to
+commit to a matrix ̃𝑋1 which lies in a subfield 𝐅′ ⊆ 𝐅 of the main field. This makes the open-
+ings over the rows of 𝑋1 smaller, which, in turn, decreases the communication complexity of
+the protocol for the first round. We use this flexibility in what follows.
+Batching proofs.  Another simple extension is that, if the prover would like to batch
+multiple Ligerito proofs, it simply runs the first round of the protocol for each proof in the
+batch and then can combine the two running instances of the protocol for all future rounds.
+We suspect that, while the proving time scales linearly in the size of the batch, the total
+communication will be substantially reduced, since the result of appendix A roughly states
+that each round will require (approximately) the same communication as any other.
+17
+
+=== PDF PAGE 18 ===
+6.6 Succinct computation for tensorizable codes
+As noted before, the verifier needs to compute ̃𝑤ℓ in order to complete the final check. The
+main problem is that, to compute ̃𝑤ℓ, the verifier needs to partially evaluate a polynomial
+which depends on ̃𝑤0 (if provided) and ̃𝑤1 which are large polynomials of size 2𝑘1+𝑘′1 (i.e.,
+the size of ̃𝑋1) and 2𝑘1, respectively. Unless ̃𝑤0 is sparse, or itself tensorizable, Ligerito will
+not be succinct as it needs to at least read ̃𝑤0 in order to complete the final check. On the
+other hand, if ̃𝑤0 is, say, sparse, then the verifier can be succinct if it can succinctly partially
+evaluate ̃𝑤1 over the first 𝑘1 − 𝑘ℓ−1 variables (in order to compute ̃𝑤ℓ) and similarly for ̃𝑤𝑖
+partially evaluated over the first 𝑘𝑖 − 𝑘ℓ−1 variables. We will show that this is possible in the
+case that the 𝐺𝑖 are tensorizable codes, which is a definition that some practical codes, such
+as Reed–Solomon codes and Reed–Muller codes, satisfy.
+Tensorizable codes.  A code 𝐺 ∈ 𝐅𝑚×2𝑘 (we will drop the indices for the remainder of the
+section) is said to be tensorizable if each row 𝑔𝑇𝑖  of 𝐺 can be written in the form
+𝑔𝑖 = 𝑣𝑖1 ⊗ … ⊗ 𝑣𝑖𝑘,
+where 𝑣𝑖𝑗 ∈ 𝐅2 for 𝑗 = 1, …, 𝑘 and 𝑖 = 1, …, 𝑚. (The dimensions can also vary for the 𝑣𝑖𝑗 but
+we choose length 2 for convenience, leaving the general case as a simple extension.) We will
+say a vector is tensorizable if it can be written in this form. (In other words, a code matrix is
+tensorizable if each row of the matrix is tensorizable.) One important example of a tensoriz-
+able code are the Binary Reed–Solomon codes, which can be written as
+𝑔𝑖 = (1, 𝐵1(𝑡𝑖)) ⊗ … ⊗ (1, 𝐵𝑘(𝑡𝑖)),
+where the {𝑡𝑖} ⊆ 𝐅 are evaluation points and the 𝐵𝑗 are the subspace polynomials
+of [Lin+16].
+Partial evaluation of tensorizable vectors. One easy observation is that, given two
+tensorizable vectors 𝑣 and 𝑢 of the same size 2𝑘, written
+𝑣 = 𝑣1 ⊗ … ⊗ 𝑣𝑘,
+and similarly for 𝑢, we can compute the inner product of 𝑣𝑇𝑢 with 3𝑘 multiplications and 𝑘
+additions, by noting that
+𝑣𝑇𝑢 = (𝑣1 ⊗ … ⊗ 𝑣𝑘)𝑇(𝑢1 ⊗ … ⊗ 𝑢𝑘) = (𝑣𝑇1 𝑢1)(𝑣𝑇2 𝑢2)…(𝑣𝑇𝑘 𝑢𝑘),
+which follows from the mixed-product property of the Kronecker product. This is much faster
+than the naive ∼ 2𝑘 operations required to compute the inner product of the two vectors.
+Note that the partial evaluation of 𝑣 in the first 𝑘′ < 𝑘 variables, when 𝑣 is interpreted as a
+multilinear polynomial over 𝑘 variables, can also be easily written as
+𝐌𝐚𝐭(𝑣)(𝑟1, …, 𝑟𝑘′) = (𝑟 ⊗ 𝐼2 ⊗ … ⊗ 𝐼2)𝑇𝑣,
+18
+
+=== PDF PAGE 19 ===
+where 𝐼2 is the 2 × 2 identity matrix. Since 𝑟 itself is a tensorizable vector, this means that
+the right hand side can be computed quickly by noting that
+(𝑟 ⊗ 𝐼2 ⊗ … ⊗ 𝐼2)𝑇𝑣 = ((1 − 𝑟1, 𝑟1)𝑇𝑣1)…((1 − 𝑟𝑘′, 𝑟𝑘′)𝑇𝑣𝑘′)(𝑣𝑘′+1 ⊗ … ⊗ 𝑣𝑘),
+which is just 𝑘′ inner products, along with 𝑘 − 𝑘′ Kronecker products. In our case, 𝑘′, which
+is the number of remaining free variables at the ℓth round is very small (from the communi-
+cation complexity section, 𝑘 − 𝑘′ ∼ log(𝑁)/ℓ), so evaluating this last tensor product is still
+succinct for the verifier, as required.
+General condition.  While the tensorizability property is a sufficient condition for suc-
+cinctness, it is not a necessary condition. One broad class of sufficient conditions for a succinct
+verifier is when the code matrices 𝐺𝑖 have rows whose entries can be efficiently computed via
+a short matrix branching program, as defined in [HR18], theorem 5.4. This is a very general
+sufficient condition which includes tensorizable codes as the special case of matrix branching
+programs where the matrices are of size 1 × 1 (i.e., they are scalars).
+7 Numerics
+In this section, we present some numerical results for the protocol. Our implementa-
+tion is written in Julia, a high level language for scientific computing, and uses the
+CryptoUtilities.jl package for fast cryptographic operations in binary fields. This pack-
+age includes a fast Reed–Solomon encoding library based on the algorithms described
+in [Lin+16]. All code for this work is available at
+https://github.com/bcc-research/Ligerito.jl
+In our numerical experiment, we choose the binary field |𝐅| = 2128 as the main field and
+𝐅′ ⊆ 𝐅 with |𝐅′| = 232 as the subfield in the first round. As in the asymptotic section, we
+assume that all of the matrices 𝐺𝑖 are Reed–Solomon code matrices, each with rate 𝜌 = 1/4.
+(We choose this for simplicity, though the rates could differ for each matrix 𝑖 here, with some
+potential gains.) We assume 𝜆 = 100 bits of security, making |𝑆𝑖| = 148 (if ℓ ≤ 8, which is the
+case here). We choose ℓ by performing a grid search over the possible values of ℓ = 1, …, 8 and
+choose the {𝑘𝑖} and {𝑘′𝑖} by using a rounding scheme on the solution to a convex program,
+given ℓ, which we outline in appendix A. We run the prover on an M1 MacBook Pro with
+64 GB of RAM and report our times (and proof sizes) below. Since the MacBook Pro has 8
+performance cores (and 2 efficiency cores), we run the prover on 8 threads.
+19
+
+=== PDF PAGE 20 ===
+Coefficient count Polynomial size Proof size Proving time
+220 4 MiB 145 KiB .08 s
+224 64 MiB 255 KiB 1.3 s
+228 1 GiB 360 KiB 21 s
+230 4 GiB 420 KiB 80 s
+Table 1 :  Proof size and time for various multilinear polynomials over |𝐅′| = 232 on 8 threads of an
+M1 MacBook Pro (64 GB) using Reed–Solomon codes.
+Note that the proof sizes can differ from run to run since the Merkle batched opening size
+is not deterministic and depends on the exact rows opened. We also note that the scheme is
+relatively memory efficient, with the prover using (asymptotically) a little over twice the size
+of the largest encoded matrix 𝑋1 in the protocol.
+Coefficient count Encoded polynomial size Prover allocated memory
+220 16 MiB 49 MiB
+224 256 MiB 630 MiB
+228 4 GiB 9.8 GiB
+230 16 GiB 31 GiB
+Table 2 :  Total allocated memory for the prover, relative to the size of the largest matrix 𝑋1 in the
+protocol, with rate 𝜌 = 1/4.
+We note that this is the total allocated memory for the prover during proving time, not the
+highest amount of memory used at any one time, which is likely much closer to the polynomial
+encoding size. This suggests that modern phones (which, almost universally, have at least
+1 GiB of RAM) should be able to run the protocol for polynomials of size 224 or so, even
+if the expected proving time is on the order of a few seconds. Appendix B also shows the
+theoretical proof size when using an RAA code instead of a Reed–Solomon code as the first
+matrix 𝐺1. Due to the choice of field, in spite of the fact that RAA codes have much worse
+distance than Reed–Solomon codes, the proof sizes are only slightly larger than those of the
+Reed–Solomon codes.
+8 Conclusion and future work
+In this note, we presented a new polynomial commitment scheme and inner product protocol,
+Ligerito. We showed that it is a concretely small and fast protocol that is practical for even
+relatively large circuits, while also being asymptotically efficient. Given that large, practical
+circuits are currently on the order of around 228 or so constraints, this sets basic groundwork
+for the ability to do ‘real-time proving’ of blockchains—i.e., the ability to prove that the state
+transition function of a blockchain is correct within the allowed blocktime—or the ability to
+prove important, but smaller circuits (degree 220 or so) on mobile devices such as phones.
+20
+
+=== PDF PAGE 21 ===
+9 Acknowledgements
+We would like to thank Philip Jovanovic, Giacomo Fenzi, Remco Bloemen, Alex Evans,
+Kobi Gurkan for discussions, comments, and suggestions. We would specifically like to thank
+Nicolas Mohnblatt for carefully reading this paper (twice!) and providing helpful comments
+and edits, essentially all of which we have incorporated here. We would also like to thank
+Ron Rothblum for suggesting the experiment with RAA codes of appendix B, along with the
+observation that a short matrix-branching program is a natural sufficient condition for the
+succinctness of the verifier, of which tensorizable codes is a special case.
+Bibliography
+[KZG10] A. Kate, G. Zaverucha, and I. Goldberg, “Constant-size commitments to poly-
+nomials and their applications,” in Advances in Cryptology–ASIACRYPT 2010:
+16th International Conference on the Theory and Application of Cryptology and
+Information Security, Singapore, December 59, 2010. Proceedings 16,  2010, pp.
+177–194.
+[Ame+17] S. Ames, C. Hazay, Y. Ishai, and M. Venkitasubramaniam, “Ligero: Lightweight
+Sublinear Arguments Without a Trusted Setup,” in Proceedings of the 2017 ACM
+SIGSAC Conference on Computer and Communications Security, Dallas Texas
+USA: ACM, Oct. 2017, pp. 2087–2104. doi: 10.1145/3133956.3134104.
+[Ben+18] E. Ben-Sasson, I. Bentov, Y. Horesh, and M. Riabzev, “Fast Reed-Solomon
+Interactive Oracle Proofs of Proximity,” pp. 1–17, 2018, doi: 10.4230/
+LIPICS.ICALP.2018.14.
+[ZCF23] H. Zeilberger, B. Chen, and B. Fisch, “BaseFold: Efficient Field-Agnostic Polyno-
+mial Commitment Schemes from Foldable Codes.” [Online]. Available: https://
+eprint.iacr.org/2023/1705
+[Bre+24] M. Brehm, B. Chen, B. Fisch, N. Resch, R. D. Rothblum, and H. Zeilberger,
+“Blaze: Fast SNARKs from Interleaved RAA Codes.” [Online]. Available:
+https://eprint.iacr.org/2024/1609
+[Arn+24] G. Arnon, A. Chiesa, G. Fenzi, and E. Yogev, “WHIR: Reed–Solomon Proximity
+Testing with Super-Fast Verification.” [Online]. Available: https://eprint.iacr.
+org/2024/1586
+[EMA25] A. Evans, N. Mohnblatt, and G. Angeris, “ZODA: Zero-Overhead Data Avail-
+ability.” [Online]. Available: https://eprint.iacr.org/2025/034
+[EA23] A. Evans and G. Angeris, “Succinct Proofs and Linear Algebra.” [Online]. Avail-
+able: https://eprint.iacr.org/2023/1478
+[AER24] G. Angeris, A. Evans, and G. Roh, “A Note on Ligero and Logarithmic Random-
+ness.” [Online]. Available: https://eprint.iacr.org/2024/1399
+[DG24] B. E. Diamond and A. Gruen, “Proximity Gaps in Interleaved Codes.” [Online].
+Available: https://eprint.iacr.org/2024/1351
+21
+
+=== PDF PAGE 22 ===
+[DP24] B. E. Diamond and J. Posen, “Proximity Testing with Logarithmic Random-
+ness,” IACR Commun. Cryptol. , vol. 1, no. 1, p. 2, 2024, doi: 10.62056/
+AKSDKP10.
+[Ben+23] E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, and S. Saraf, “Proximity Gaps
+for Reed–Solomon Codes,” Journal of the ACM, p. 3614423, Aug. 2023, doi:
+10.1145/3614423.
+[Lun+92] C. Lund, L. Fortnow, H. Karloff, and N. Nisan, “Algebraic methods for inter-
+active proof systems,” J. ACM, vol. 39, no. 4, pp. 859–868, Oct. 1992, doi:
+10.1145/146585.146605.
+[Tha22] J. Thaler, “Proofs, Arguments, and Zero-Knowledge,” Foundations and
+Trends® in Privacy and Security , vol. 4, no. 2–4, pp. 117–660, 2022, doi:
+10.1561/3300000030.
+[Fs24] M. Frigo and abhi shelat, “Anonymous credentials from ECDSA.” [Online].
+Available: https://eprint.iacr.org/2024/2010
+[DP25] B. E. Diamond and J. Posen, “Succinct Arguments over Towers of Binary Fields,”
+in Advances in Cryptology – EUROCRYPT 2025, S. Fehr and P.-A. Fouque, Eds.,
+Cham: Springer Nature Switzerland,  2025, pp. 93–122.
+[Lin+16] S.-J. Lin, T. Y. Al-Naffouri, Y. S. Han, and W.-H. Chung, “Novel Polynomial
+Basis With Fast Fourier Transform and Its Application to Reed–Solomon Era-
+sure Codes,” IEEE Transactions on Information Theory, vol. 62, no. 11, pp.
+6284–6299, 2016, doi: 10.1109/TIT.2016.2608892.
+[HR18] J. Holmgren and D. Rothblum Ron\, “Delegating computations with (almost)
+minimal time and space overhead,” in 2018 IEEE 59th Annual Symposium on
+Foundations of Computer Science (FOCS),  2018, pp. 124–135. doi: 10.1109/
+FOCS.2018.00021.
+A Computing (approximately) optimal dimensions
+We begin with the total communication complexity of the protocol, given in (19), ignoring the
+terms corresponding to the Merkle openings and the (comparatively small) terms propor-
+tional to 𝑘′𝑖:
+log2(|𝐅|)(∑
+ℓ−1
+𝑖=2
+(|𝑆𝑖−1| 2𝑘′𝑖−1) + |𝑆ℓ−1|2𝑘′ℓ−1 + 2𝑘ℓ−1).
+Setting 𝑛𝑖 = 2𝑘′𝑖 for 𝑖 = 1, …, ℓ − 1 and 𝑛ℓ = 2𝑘ℓ−1 = 2𝑘′ℓ+𝑘ℓ, and noting that 𝑘𝑖+1 + 𝑘′𝑖+1 =
+𝑘𝑖 means that we can write the following optimization problem over the dimensions 𝑛 ∈ 𝑵:
+22
+
+=== PDF PAGE 23 ===
+minimize ∑
+ℓ
+𝑖=1
+𝑎𝑖𝑛𝑖
+subject to ∏
+𝑛
+𝑖=1
+𝑛𝑖 = 𝑁,
+and there is an implicit constraint that 𝑛𝑖 must be a power of two. Here, 𝑁 = 2𝑘1+𝑘′1 is the
+total number of coefficients in the polynomial and the coefficients 𝑎𝑖 come from the commu-
+nication complexity of the protocol:
+𝑎𝑖 = log2(|𝐅|) |𝑆𝑖|, for 𝑖 = 1, …, ℓ − 1,
+with 𝑎ℓ = log2(|𝐅|). Unfortunately the above problem is hard to solve (we suspect this
+problem is NP-hard in general) since the dimensions 𝑛 are constrained to be integral powers
+of two. If we relax this constraint and allow the 𝑛𝑖 to take on values in the reals, the problem
+is easily turned into a convex problem (we will use this in an extension later). It is also very
+simple to solve and has solution:
+𝑛⋆𝑖 = 1𝑎𝑖(𝑁 ∏ℓ𝑗=1 𝑎𝑗)1/ℓ, for 𝑖 = 1, …, ℓ, (20)
+and optimal value
+𝑝⋆ = ℓ(𝑁 ∏
+ℓ
+𝑖=1
+𝑎𝑖)
+1/ℓ
+,
+when 𝑎𝑖 > 0 for all 𝑖 and 𝑁 > 0 (as is the case here). Note that, in general, the optimal
+solutions for the relaxed problem, 𝑛⋆𝑖, will not be integral, much less a power of two. We will
+later show a simple rounding scheme which will take a solution to the relaxed problem and
+round it to a feasible point that appears to work very well in practice.
+Optimality.  We can see this is the optimal value (and therefore the optimal choice of 𝑛𝑖)
+via the variable substitution
+𝑛𝑖 = 1𝑎𝑖(𝑁 ∏ℓ𝑗=1 𝑎𝑗)1/ℓ𝑥𝑖, (21)
+which leads to the new problem over the variables 𝑥 ∈ 𝐑ℓ:
+23
+
+=== PDF PAGE 24 ===
+minimize (𝑁 ∏
+ℓ
+𝑗=1
+𝑎𝑗) ∑
+ℓ
+𝑖=1
+𝑥𝑖
+subject to ∏
+𝑛
+𝑖=1
+𝑥𝑖 = 1.
+Note that the factor 𝑁 ∏ℓ𝑗=1 𝑎𝑗 in the objective is a constant and will not change the optimal
+point 𝑥⋆. From the arithmetic-mean geometric-mean (AM-GM) inequality, for any feasible
+choice of 𝑥,
+1
+ℓ ∑
+ℓ
+𝑖=1
+𝑥𝑖 ≥ (∏
+ℓ
+𝑖=1
+𝑥𝑖)
+1/ℓ
+= 1,
+where the second equality follows from the constraint ∏ℓ𝑖=1 𝑥𝑖 = 1. Note that this inequality
+is tight at 𝑥𝑖 = 1 for all 𝑖 = 1, …, ℓ. Multiplying both sides by ℓ(𝑁 ∏ℓ𝑗=1 𝑎𝑗)1/ℓ gives a lower
+bound for the objective value that is achieved when 𝑥𝑖 = 1, or equivalently, when the 𝑛𝑖
+satisfy (20) via the substitution (21).
+Rounding scheme.  The rounding scheme is similarly very simple. First compute the
+optimal dimensions 𝑛⋆ for the relaxed problem (20) and then run the following procedure:
+1. Round each 𝑛⋆𝑖 to the nearest power of two
+2. If the product of the rounded 𝑛⋆ is not equal to 𝑁, then:
+1. If the product of the 𝑛⋆ is smaller than 𝑁, find any smallest 𝑛⋆𝑖 and double it
+2. If the product of the 𝑛⋆ is larger than 𝑁, find any largest 𝑛⋆𝑖 and halve it
+This procedure is easily seen to terminate and, in practice, we find that the resulting dimen-
+sions are very good. Indeed, in our numerical experiments, the rounding procedure often
+terminates after no more than one iteration.
+Extension.  From the asymptotics of the protocol, the dominating term is, funnily enough,
+the Merkle proof size, which we ignored above. It is possible to give an extension of the
+optimization problem to include optimizing over the Merkle proof sizes. This new problem is
+similarly easily mapped to the following problem:
+minimize ∑
+ℓ
+𝑖=1
+(𝑎𝑖𝑛𝑖 + 𝑏𝑖 log(𝑛𝑖))
+subject to ∏
+𝑛
+𝑖=1
+𝑛𝑖 = 𝑁,
+(22)
+24
+
+=== PDF PAGE 25 ===
+where the 𝑏𝑖 ≥ 0 are derived from the Merkle proof sizes and the 𝑎𝑖 are the same as above.
+(Here we assume that log is the natural logarithm, for convenience.) This problem can be
+turned into an equivalent convex problem, so long as the parameters 𝑛 are relaxed to be real-
+valued:
+minimize ∑
+ℓ
+𝑖=1
+(𝑎𝑖𝑛𝑖 + 𝑏𝑖 log(𝑛𝑖))
+subject to (∏
+𝑛
+𝑖=1
+𝑛𝑖)
+1/ℓ
+≥ 𝑁1/ℓ.
+While this problem can be solved by a general convex solver over ℓ variables, we note that,
+using the variable substitution 𝑛𝑖 = exp(𝑥𝑖) and taking the dual yields a smooth, concave
+problem over one variable 𝜆 ∈ 𝐑,
+maximize ∑
+ℓ
+𝑖=1
+(𝜆 − 𝑏𝑖)(1 − log(𝜆 − 𝑏𝑖𝑎𝑖 )) + 𝜆 log(𝑁)
+subject to 𝜆 ≥ 𝑏𝑖, for each 𝑖 = 1, …, ℓ.
+The optimal 𝑛⋆ for the new problem (22) can be written in terms of the optimal 𝜆⋆ for this
+dual problem,
+𝑛⋆𝑖 = 𝜆⋆ − 𝑏𝑖𝑎𝑖 , for 𝑖 = 1, …, ℓ.
+This means that the problem can be solved by a simple bisection algorithm over the dual
+variable 𝜆 which, in turn, gives the optimal solution for the relaxed problem that can
+be rounded using the procedure outlined above. An informative exercise is to verify that
+the solution to this dual problem when 𝑏 = 0 indeed matches the solution to the original
+problem (20) and can be written in closed form. (The general solution to the dual can be
+written as a complicated expression using Lambert 𝑊 function family, but this is rather silly
+in practice compared to simply running bisection.) Finally, we note that, while asymptoti-
+cally the Merkle proof sizes dominate, we suspect this happens only for very large values of
+𝑁 which are (for now) uncommon in practice. This suggests that the simpler solution and
+rounding scheme of (20) likely suffices for most practical scenarios.
+B Repeat-Accumulate-Accumulate to Reed–Solomon
+codes
+As suggested by Ron Rothblum, and similar in spirit to the Blaze protocol [Bre+24], another
+possibility is to use a repeat-accumulate-accumulate (RAA) code for the first code 𝐺1 and
+Reed–Solomon codes for the remaining codes. In particular, 𝐺1 will have the form
+25
+
+=== PDF PAGE 26 ===
+𝐺1 = 𝐴𝑃1𝐴𝑃2(𝐼 ⊗ 𝟏𝑡),
+where 𝑡 ≥ 4, 𝟏𝑡 is the all-ones vector of size 𝑡, 𝑃1 and 𝑃2 are some permutation matrices, and
+𝐴 is the ‘cumulative sum’ matrix:
+𝐴 =
+[
+[
+[
+[
+[
+[11
+1
+⋮
+1
+0
+1
+1
+⋮
+1
+0
+0
+1
+⋮
+1
+…
+…
+…
+⋱
+…
+0
+0
+0
+⋮
+1]
+]
+]
+]
+]
+]
+.
+Note that evaluating 𝐺1𝑣 can clearly be done in linear time in the size of 𝑣 (as it is simply
+some repetitions, permutations, and accumulations, each of which are linear time) and,
+most importantly, requires no multiplications, which are expensive to perform on consumer
+hardware. Depending on the application and rate, the relative distance of 𝐺1 is no smaller
+than .19 or .29 for rate-1/4 or rate-1/8 codes, respectively [Bre+24]. This is somewhat smaller
+than the relative distance of the previously-used Reed–Solomon codes with rate 𝜌 = 1/4.
+This distance hit, which leads to more queries performed in the first round, is partially offset
+by the fact that smaller fields can be used for the first round, making each query smaller
+in size.
+Parameters.  Set the main field to the binary field |𝐅| = 2128 and let 𝐅′ ⊆ 𝐅 be the subfield
+of size |𝐅′| = 28. The set up is very similar to the previous for the remaining matrices. In
+partiular, the matrices 𝐺2, …, 𝐺ℓ−1 are rate-1/4 Reed–Solomon codes, while 𝐺1 is a rate-
+1/4 repeat-accumulate-accumulate code with relative distance 𝛿 = .19 described above. This
+means that |𝑆1| = 1060 suffices, while |𝑆𝑖| = 148 suffices for 𝑖 ≥ 2, when the number of bits
+of security required is 𝜆 = 100.
+Coefficient count Polynomial size Proof size
+220 1 MiB 165 KiB
+224 16 MiB 260 KiB
+228 256 MiB 375 KiB
+230 1 GiB 460 KiB
+Table 3 :  Proof size for various multilinear polynomials over |𝐅′| = 28 using RAA and Reed–Solomon
+codes.
+Notes.  Unfortunately, so far as we could find, generating the rows of the RAA code 𝐺1
+was the dominating cost for both the prover and verifier, as we did not use the GKR-
+like construction in the first round of [Bre+24]. We suspect that this construction could be
+similarly applied, with very little added proof size, to the Ligerito protocol.
+26
