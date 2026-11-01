@@ -111,6 +111,7 @@ fn mixed_static_consumers_keep_one_joint_argument_and_reject_omission_and_prefix
         let statements: Vec<_> = retained.iter().map(|i| i.statement.clone()).collect();
         let proof = total::open(retained, &mut pt).unwrap(); // exactly ONE call
         let native = proof.to_bytes(&statements).unwrap();
+        let proof = total::TotalProof::from_bytes(&native, &statements).unwrap();
         let (compact, _) = crate::pcs_merkle_codec::encode_native(&native, &statements).unwrap();
         assert_eq!(
             crate::pcs_merkle_codec::decode_native(&compact, &statements).unwrap(),
@@ -240,6 +241,66 @@ fn mixed_static_consumers_keep_one_joint_argument_and_reject_omission_and_prefix
                 (r.batch.r_G.len() + 1 + 3 * r.batch.round_msgs.len()) * 32 + r.rs.to_bytes().len()
             })
             .sum();
+        if let Ok(directory) = std::env::var("MAGNETAR_STATIC_SCENARIO_OUT") {
+            let directory = std::path::Path::new(&directory).join(format!("{rom_log}-{ram_log}"));
+            std::fs::create_dir_all(&directory).unwrap();
+            let mut body = wire.clone();
+            for reduction in reductions.iter().flatten() {
+                for value in &reduction.batch.r_G {
+                    body.extend_from_slice(&value.canonical_bytes());
+                }
+                body.extend_from_slice(&reduction.batch.v_G.canonical_bytes());
+                for round in &reduction.batch.round_msgs {
+                    for value in round {
+                        body.extend_from_slice(&value.canonical_bytes());
+                    }
+                }
+                body.extend_from_slice(&reduction.rs.to_bytes());
+            }
+            body.extend_from_slice(&native);
+            assert_eq!(body.len(), wire.len() + reduction_bytes + native.len());
+            std::fs::write(directory.join("component.bin"), &body).unwrap();
+            std::fs::write(directory.join("joint.bin"), &native).unwrap();
+            std::fs::write(directory.join("disclosures.bin"), &wire).unwrap();
+            let bb = total::byte_breakdown(&statements).unwrap();
+            let terminal_rows: usize = proof
+                .terminal
+                .rows
+                .iter()
+                .flatten()
+                .map(|r| r.len() * 16)
+                .sum();
+            let terminal_paths: usize = proof
+                .terminal
+                .paths
+                .iter()
+                .flatten()
+                .map(|p| p.len() * 32)
+                .sum();
+            let terminal_roots = proof.terminal.roots.len() * 32;
+            let terminal_rounds = proof.terminal.rounds.len() * 96;
+            let terminal_bottom = proof.terminal.terminal.len() * 32;
+            assert_eq!(
+                terminal_roots
+                    + terminal_rows
+                    + terminal_paths
+                    + terminal_rounds
+                    + terminal_bottom
+                    + 32,
+                bb.terminal
+            );
+            let direct = usize::from(rom_log == 7) + usize::from(ram_log == 6);
+            let metadata = 12 + 16 * direct;
+            let report=format!(concat!("{{\"scope\":\"native consumer components only; not C3 proof/key/public bytes\",",
+                "\"rom_log\":{},\"ram_log\":{},\"disclosure_bytes\":{},\"disclosure_codewords\":{},\"disclosure_metadata\":{},",
+                "\"partial_reductions\":{},\"joint_framing\":{},\"source_rows\":{},\"source_paths\":{},\"joint_rounds\":{},\"joint_value\":{},",
+                "\"terminal_roots\":{},\"terminal_rows\":{},\"terminal_paths\":{},\"terminal_rounds\":{},\"terminal_bottom\":{},\"terminal_w\":32,",
+                "\"joint_total\":{},\"component_total\":{},\"evaluation_arguments\":1,\"partial_levels\":{}}}\n"),
+                rom_log,ram_log,wire.len(),wire.len()-metadata,metadata,reduction_bytes,bb.framing,bb.source_rows,bb.source_paths,
+                bb.joint_rounds,bb.joint_value,terminal_roots,terminal_rows,terminal_paths,terminal_rounds,terminal_bottom,
+                native.len(),body.len(),plan.partial_levels().unwrap());
+            std::fs::write(directory.join("account.json"), report).unwrap();
+        }
         println!("PREPARED_STATIC_SCENARIO_PASS rom_log={rom_log} ram_log={ram_log} disclosures={} partial_reductions={reduction_bytes} joint={} terminal={} total={} one_argument=1 partial_levels={}",
             wire.len(),native.len(),total::byte_breakdown(&statements).unwrap().terminal,
             wire.len()+reduction_bytes+native.len(),plan.partial_levels().unwrap());

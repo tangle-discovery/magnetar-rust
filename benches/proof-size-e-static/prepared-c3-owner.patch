@@ -1,0 +1,299 @@
+--- a/crates/mprove/src/pcs/total.rs
++++ b/crates/mprove/src/pcs/total.rs
+@@ -376,3 +376,176 @@
+ 
+ #[cfg(test)]
+ mod tests;
++
++// Proposed addition to crates/mprove/src/pcs/total.rs, for its owner to review.
++// This file is patch input, not an activated Rust module. Existing private
++// reduction helpers stay inside their owning module. No PCS engine is copied.
++
++pub struct StaticPcsProof {
++    pub disclosures: Vec<u8>,
++    pub witness: WitnessReduction,
++    pub partial: [Option<BitTableReduction>; 2],
++    pub evaluation: TotalProof,
++}
++
++pub fn open_static(
++    prepared: PreparedPcs,
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    static_bits: [&[u8]; 2],
++    disclosures: Vec<u8>,
++    done: &crate::static_opening::consumer::DischargedStatics<'_>,
++    tr: &mut Transcript,
++) -> Result<StaticPcsProof, String> {
++    let (witness, wi) = reduce_prepared_pcs(prepared, vs_claims, stage_claims, tr)?;
++    let mut reductions = [None, None];
++    let mut partial = [None, None];
++    for i in 0..2 {
++        let label = i as u32 + 1;
++        if let Some(c) = done.partial_claims(label)? {
++            let (r, input) = reduce_program_table(
++                label,
++                ProgramTable {
++                    bits: static_bits[i],
++                    claims: c.claims,
++                    params_log_len: c.params_log_len,
++                    root: c.root,
++                },
++                tr,
++            )?;
++            reductions[i] = Some(r);
++            partial[i] = Some(input);
++        }
++    }
++    let inputs = done.join_inputs(wi, partial)?;
++    let evaluation = joint::open(inputs, tr)?;
++    Ok(StaticPcsProof {
++        disclosures,
++        witness,
++        partial: reductions,
++        evaluation,
++    })
++}
++
++pub fn verify_static(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    done: &crate::static_opening::consumer::DischargedStatics<'_>,
++    proof: &StaticPcsProof,
++    tr: &mut Transcript,
++) -> Result<(), String> {
++    let w = verify_witness_reduction(
++        a_rom,
++        log_t,
++        extra,
++        vs_claims,
++        stage_claims,
++        &proof.witness.cm_g,
++        &proof.witness.batch,
++        &proof.witness.rs,
++        tr,
++    )?;
++    let mut partial = [None, None];
++    for i in 0..2 {
++        let label = i as u32 + 1;
++        match (done.partial_claims(label)?, &proof.partial[i]) {
++            (None, None) => (),
++            (Some(c), Some(r)) => partial[i] = Some(verify_program_table(label, c, r, tr)?),
++            _ => return Err("static PCS: omitted/extra partial reduction".into()),
++        }
++    }
++    let statements = done.join_statements(w, partial)?;
++    if !joint::verify(&statements, &proof.evaluation, tr) {
++        return Err("static PCS: one joint evaluation rejected".into());
++    }
++    Ok(())
++}
++
++const STATIC_SECTION_VERSION: &[u8; 8] = b"MPC3S001";
++
++/// Every disclosure byte is included once. All sizes are derived from the plan.
++/// C3 prepares these disclosures against the key BEFORE any challenge; the
++/// serializer is not another codeword verifier. This version uses native joint
++/// encoding; composing the dictionary codec needs another owner version marker.
++pub fn static_to_bytes(
++    proof: &StaticPcsProof,
++    plan: &crate::static_opening::consumer::StaticPlan,
++) -> Result<Vec<u8>, String> {
++    if proof.disclosures.len() != plan.disclosure_len()? {
++        return Err("static PCS: disclosure length".into());
++    }
++    let shapes = plan.shapes(proof.witness.cm_g);
++    let mut b = proof.witness.cm_g.to_vec();
++    b.extend_from_slice(STATIC_SECTION_VERSION);
++    b.extend_from_slice(&proof.disclosures);
++    write_reduction(
++        &mut b,
++        &proof.witness.batch,
++        &proof.witness.rs,
++        shapes[0].point.len() + PACK_VARS,
++    )?;
++    for i in 0..2 {
++        let label = i as u32 + 1;
++        match (plan.is_direct(label)?, &proof.partial[i]) {
++            (true, None) => (),
++            (false, Some(r)) => {
++                let shape = shapes
++                    .iter()
++                    .find(|s| s.label == label)
++                    .ok_or("static PCS: shape")?;
++                write_reduction(&mut b, &r.batch, &r.rs, shape.point.len() + PACK_VARS)?;
++            }
++            _ => return Err("static PCS: partial codec coverage".into()),
++        }
++    }
++    b.extend_from_slice(
++        &proof
++            .evaluation
++            .to_bytes(&shapes)
++            .ok_or("static PCS: joint encode")?,
++    );
++    Ok(b)
++}
++
++pub fn static_from_bytes(
++    bytes: &[u8],
++    plan: &crate::static_opening::consumer::StaticPlan,
++) -> Result<StaticPcsProof, String> {
++    let mut sr = SectionReader::new(bytes);
++    let cm_g = sr.take(32).map_err(|e| e.to_string())?.try_into().unwrap();
++    if sr.take(8).map_err(|e| e.to_string())? != STATIC_SECTION_VERSION {
++        return Err("static PCS: section version".into());
++    }
++    let disclosures = sr
++        .take(plan.disclosure_len()?)
++        .map_err(|e| e.to_string())?
++        .to_vec();
++    let shapes = plan.shapes(cm_g);
++    let w = read_reduction(&mut sr, shapes[0].point.len() + PACK_VARS)?;
++    let mut partial = [None, None];
++    for i in 0..2 {
++        let label = i as u32 + 1;
++        if !plan.is_direct(label)? {
++            let shape = shapes
++                .iter()
++                .find(|s| s.label == label)
++                .ok_or("static PCS: shape")?;
++            partial[i] = Some(read_reduction(&mut sr, shape.point.len() + PACK_VARS)?);
++        }
++    }
++    let evaluation =
++        TotalProof::from_bytes(&sr.buf[sr.pos..], &shapes).ok_or("static PCS: joint decode")?;
++    Ok(StaticPcsProof {
++        disclosures,
++        witness: WitnessReduction {
++            cm_g,
++            batch: w.batch,
++            rs: w.rs,
++        },
++        partial,
++        evaluation,
++    })
++}
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -46,7 +46,7 @@
+ const MEM_ZERO: F256 = F256::ZERO;
+ fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
+ 
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";
++pub const C3_TRANSCRIPT: &str = crate::static_opening::consumer::C3_DOMAIN;
+ 
+ /// Output geometry is public and is always derived from the full output,
+ /// including when a proof has just been decoded from the legacy wire framing.
+@@ -95,8 +95,12 @@
+         mpcs::params::params_for_log_len_lagrange(params_logs[1]),
+         mpcs::params::params_for_log_len_lagrange(params_logs[2]),
+     ];
+-    crate::pcs::total::check_query_budget(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
+-    let terminal = crate::pcs::total::terminal_parameters(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
++    let static_plan = crate::static_opening::consumer::StaticPlan::from_vk(vk, log_t, output.len())?;
++    let terminal = static_plan.terminal_parameters()?;
++    let levels = static_plan.partial_levels()?;
++    if mpcs::params::rs_proximity_units(levels, terminal.queries, terminal.log_inv_rate) > 256.0 {
++        return Err("prepared static C3: conditional query budget exceeded".into());
++    }
+ 
+     ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
+     // Vk155 does not serialize these engine constants. Bind their actual
+@@ -130,7 +134,7 @@
+             put_u32(&mut geometry, nu);
+         }
+     }
+-    geometry.extend_from_slice(b"MPC3T001");
++    geometry.extend_from_slice(b"MPC3S001");
+     put_u32(&mut geometry, terminal.queries as u32);
+     put_u32(&mut geometry, terminal.log_inv_rate);
+     put_u32(&mut geometry, 0); // canonical tensor basis of shared terminal
+@@ -885,7 +889,11 @@
+     }
+     // The canonical preprocessing key comes from this program, never from a
+     // prover-supplied identity or a challenge-dependent construction.
+-    let vk = crate::preprocess::preprocess(prog)?.vk;
++    let pp = crate::preprocess::preprocess(prog)?;
++    let vk = pp.vk.clone();
++    let static_plan = crate::static_opening::consumer::StaticPlan::from_vk(&vk, sys.log_t, out.len())?;
++    let static_wire = static_plan.disclose([&pp.rom_table, &pp.ram_table])?;
++    let static_data = static_plan.clone().prepare(&static_wire)?;
+     let prepared = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, extra)?;
+     tmark("prepare_pcs");
+     rmark("prepare_pcs");
+@@ -900,6 +908,7 @@
+         requested_cycles,
+         &prepared.cm_g,
+     )?;
++    let static_bound = static_data.bind_prefix(&mut ts, prepared.cm_g)?;
+     let (vs_proof, _) = prove_vs(&sys, input, &mut ts)?;
+     tmark("prove_vs");
+     rmark("prove_vs");
+@@ -915,6 +924,7 @@
+             requested_cycles,
+             &prepared.cm_g,
+         )?;
++        let _replay_bound = static_data.bind_prefix(&mut tv, prepared.cm_g)?;
+         verify_vs(sys.a_rom, sys.log_t, input, &vs_proof, &mut tv)?
+     };
+     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+@@ -1148,14 +1158,12 @@
+     let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
+         .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
+-        crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
+-            params_log_len: rom_log - 7, root: vk.cm_rom },
+-        crate::pcs::total::ProgramTable { bits: &ram0_bits, claims: &iota_f,
+-            params_log_len: ram0_log - 7, root: vk.cm_ram0 }, &mut ts)?;
++    let static_done = static_bound.discharge_all(
++        crate::static_opening::consumer::VerifierClaims::new(&rom_claims, &iota_f), &mut ts)?;
++    let total = crate::pcs::total::open_static(prepared, &vs_claims, &stage_claims,
++        [&rom_bits, &ram0_bits], static_wire, &static_done, &mut ts)?;
+     tmark("pcs_total"); rmark("pcs_total");
+-    let mosaic = crate::pcs::total::to_bytes(&total, sys.a_rom, sys.log_t,
+-        &extra_lens, rom_log - 7, ram0_log - 7)?;
++    let mosaic = crate::pcs::total::static_to_bytes(&total, &static_plan)?;
+     tmark("serialize");
+     rmark("serialize");
+     Ok(C3Proof {
+@@ -1336,6 +1344,9 @@
+         .ok_or("missing early cm_G")?
+         .try_into()
+         .unwrap();
++    let static_plan = crate::static_opening::consumer::StaticPlan::from_vk(vk, log_t, output.len())?;
++    let static_total = crate::pcs::total::static_from_bytes(&p.mosaic_section, &static_plan)?;
++    let static_data = static_plan.clone().prepare(&static_total.disclosures)?;
+     let mut ts = Transcript::new(C3_TRANSCRIPT);
+     bind_c3_statement(
+         &mut ts,
+@@ -1347,6 +1358,7 @@
+         p.requested_cycles,
+         &cm_g,
+     )?;
++    let static_bound = static_data.bind_prefix(&mut ts, cm_g)?;
+     let vs_proof = vs_proof_from_bytes(&p.vs_section)?;
+     let claims = verify_vs(a_rom, log_t, input, &vs_proof, &mut ts)?;
+     tmark("v_verify_vs");
+@@ -1581,13 +1593,10 @@
+     let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
+         .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
+-        &extra, rom_params_log, ram0_params_log)?;
+-    crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
+-        crate::pcs::total::ProgramClaims { claims: &rom_claims, root: vk.cm_rom,
+-            params_log_len: rom_params_log },
+-        crate::pcs::total::ProgramClaims { claims: &iota_f, root: vk.cm_ram0,
+-            params_log_len: ram0_params_log }, &total, &mut ts)?;
++    let static_done = static_bound.discharge_all(
++        crate::static_opening::consumer::VerifierClaims::new(&rom_claims, &iota_f), &mut ts)?;
++    crate::pcs::total::verify_static(a_rom, log_t, &extra, &claims, &stage_claims,
++        &static_done, &static_total, &mut ts)?;
+     tmark("v_pcs_total");
+     Ok(())
+ }
