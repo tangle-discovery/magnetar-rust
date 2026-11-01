@@ -257,3 +257,152 @@ fn shout_e_sparse_driver_profile() {
     }
     println!("SHOUT_LOOKUP_PROFILE_BYTE_IDENTICAL_PASS");
 }
+
+fn folded_discharged(st: &ShoutStage, sup: &[u64], rom: &[u8], claims: &ShoutVirtualClaims) -> bool {
+    let (proof, cp, rp) = prove_shout_virtual_folded(st, 2, claims, sup, rom,
+        &mut Transcript::new("shout-e-folded")).unwrap();
+    let bytes = shout_folded_to_bytes(&proof);
+    let decoded = shout_folded_from_bytes(&bytes).unwrap();
+    assert_eq!(bytes, shout_folded_to_bytes(&decoded));
+    let Ok((cv, rv)) = verify_shout_virtual_folded(st, 2, claims, &decoded,
+        &mut Transcript::new("shout-e-folded")) else { return false; };
+    assert_eq!(cp, cv); assert_eq!(rp, rv);
+    assert_eq!(rv.len(), 1, "all ROM combinations use one keyed claim");
+    assert!(cv.iter().all(|(code, _, _)| *code == AUX_OHF));
+    let ohf: Vec<K> = (0..1usize << (st.lt + st.la))
+        .map(|i| K(sup.contains(&(i as u64)) as u128)).collect();
+    cv.iter().all(|(_, pt, v)| mle_eval256(&ohf, pt) == *v)
+        && rv.iter().all(|(pt, v)| mle_eval256(&as_k(rom), pt) == *v)
+}
+
+#[test]
+fn shout_e_folded_consumes_all_prior_and_derived_rom_claims() {
+    let (st, sup, rom, claims) = case();
+    assert!(folded_discharged(&st, &sup, &rom, &claims));
+    for group in 0..2 {
+        for index in 0..3 {
+            let mut bad = claims.clone();
+            let claim = if group == 0 { &mut bad.pc[index] } else { &mut bad.fetch[index] };
+            claim.value = claim.value + F256 { lo: K::ZERO, hi: K::ONE };
+            assert!(!folded_discharged(&st, &sup, &rom, &bad));
+        }
+    }
+    for mask in [0u32, 3, 7, 15, 255] {
+        let mut bad: Vec<_> = sup.iter().copied().filter(|i| i & 3 != 0).collect();
+        bad.extend((0..8).filter(|m| mask >> m & 1 == 1).map(|m| (m << 2) as u64));
+        bad.sort_unstable();
+        assert!(!folded_discharged(&st, &bad, &rom, &claims));
+    }
+    let mut badrom = rom.clone(); badrom[5] ^= 1;
+    assert!(!folded_discharged(&st, &sup, &badrom, &claims));
+    let (proof, _, _) = prove_shout_virtual_folded(&st, 2, &claims, &sup, &rom,
+        &mut Transcript::new("shout-e-folded")).unwrap();
+    for phase in 0..3 {
+        let mut bad = proof.clone();
+        let sc = match phase { 0 => &mut bad.core.scs[0], 1 => &mut bad.core.scs[1], _ => &mut bad.rom_consumer };
+        sc.finals[0] = sc.finals[0] + F256::ONE;
+        assert!(verify_shout_virtual_folded(&st, 2, &claims, &bad,
+            &mut Transcript::new("shout-e-folded")).is_err());
+    }
+    let mut reordered = claims.clone(); reordered.fetch.swap(0, 1);
+    assert!(verify_shout_virtual_folded(&st, 2, &reordered, &proof,
+        &mut Transcript::new("shout-e-folded")).is_err());
+    let (prior, _, _) = prove_shout_virtual(&st, 2, &claims, &sup, &rom,
+        &mut Transcript::new("shout-e-consumer")).unwrap();
+    println!("SHOUT_FOLDED_SIX_CONSUMERS_PASS before_stage_B={} after_stage_B={} lookup_vars={} rom_consumer_vars={}",
+        shout_stage_to_bytes(&prior).len(), shout_folded_to_bytes(&proof).len(),
+        proof.core.scs[1].rounds.len(), proof.rom_consumer.rounds.len());
+}
+
+#[test]
+fn shout_e_folded_core_matches_independent_dense_messages_and_codec_bounds() {
+    let (st, sup, rom, claims) = case();
+    let mut ts = Transcript::new("shout-e-folded-inputs");
+    let alpha0 = shout_nonzero(&mut ts);
+    let beta = shout_point(3, &mut ts);
+    let rho = shout_point(st.lt, &mut ts);
+    for support in [sup.clone(), vec![], (0..32).collect(), vec![0, 1, 5, 12, 17, 27]] {
+        let (spec, _) = folded_lookup_spec(&st, 2, &claims, alpha0, &beta, &beta,
+            rho.clone(), Some((&support, &rom)));
+        compare_materialized(&spec);
+    }
+    let (proof, _, _) = prove_shout_virtual_folded(&st, 2, &claims, &sup, &rom,
+        &mut Transcript::new("shout-e-folded")).unwrap();
+    let bytes = shout_folded_to_bytes(&proof);
+    for cut in 0..bytes.len() { assert!(shout_folded_from_bytes(&bytes[..cut]).is_err()); }
+    let mut trailing = bytes.clone(); trailing.push(0);
+    assert!(shout_folded_from_bytes(&trailing).is_err());
+    let core_len = u32::from_le_bytes(bytes[4..8].try_into().unwrap()) as usize;
+    let mut oversized = bytes.clone();
+    oversized[12 + core_len..16 + core_len].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert!(shout_folded_from_bytes(&oversized).is_err());
+    println!("SHOUT_FOLDED_DENSE_MESSAGES_CODEC_PASS");
+}
+
+#[test]
+#[ignore = "isolated 2^16 complete virtual-consumer construction comparison"]
+fn shout_e_folded_consumer_profile() {
+    let st = ShoutStage::new(16, 8, 128);
+    let t = 1usize << st.lt;
+    let rom: Vec<u8> = (0..1usize << (st.la + st.lw))
+        .map(|i| (((i * 17) ^ (i >> 3) ^ (i >> 9)) & 1) as u8).collect();
+    let addrs: Vec<_> = (0..t).map(|u| ((u * 31) ^ (u >> 4)) & 255).collect();
+    let mut support: Vec<_> = addrs.iter().enumerate().map(|(u, &m)| (u + (m << st.lt)) as u64).collect();
+    support.sort_unstable();
+    let mut ts = Transcript::new("shout-e-folded-profile-inputs-v1");
+    let pc_point = shout_point(3 + st.lt, &mut ts);
+    let fetch_point = shout_point(st.lw + st.lt, &mut ts);
+    // Independent direct evaluation of the Boolean virtual tables, before
+    // timing either prover. Never obtain prior claims from a proof's finals.
+    let pc_bits = mpoly::eq_table256(&pc_point[..3]);
+    let pc_cycles = mpoly::eq_table256(&pc_point[3..]);
+    let pc_value = addrs.iter().zip(pc_cycles).fold(F256::ZERO, |sum, (&m, w)| {
+        let value = pc_bits.iter().enumerate().fold(F256::ZERO, |v, (b, &x)| if m >> b & 1 == 1 { v + x } else { v });
+        sum + w * value
+    });
+    let fetch_bits = mpoly::eq_table256(&fetch_point[..st.lw]);
+    let fetch_cycles = mpoly::eq_table256(&fetch_point[st.lw..]);
+    let row_values: Vec<_> = (0..256).map(|m| fetch_bits.iter().enumerate()
+        .fold(F256::ZERO, |v, (b, &w)| if rom[m + (b << 8)] == 1 { v + w } else { v })).collect();
+    let fetch_value = addrs.iter().zip(fetch_cycles).fold(F256::ZERO, |v, (&m, w)| v + w * row_values[m]);
+    let claims = ShoutVirtualClaims {
+        pc: vec![ShoutVirtualClaim { point: pc_point, value: pc_value }],
+        fetch: vec![ShoutVirtualClaim { point: fetch_point, value: fetch_value }],
+    };
+    let mut prior = [None, None];
+    // Balanced order: the after arm does not get both cache-warm runs.
+    for (run, folded) in [false, true, true, false].into_iter().enumerate() {
+        let start = std::time::Instant::now();
+        let (bytes, cp, rp) = if folded {
+            let (proof, cp, rp) = prove_shout_virtual_folded(&st, 3, &claims, &support, &rom,
+                &mut Transcript::new("shout-e-folded-profile-proof-v1")).unwrap();
+            (shout_folded_to_bytes(&proof), cp, rp)
+        } else {
+            let (proof, cp, rp) = prove_shout_virtual(&st, 3, &claims, &support, &rom,
+                &mut Transcript::new("shout-e-folded-profile-proof-v1")).unwrap();
+            (shout_stage_to_bytes(&proof), cp, rp)
+        };
+        let elapsed = start.elapsed().as_secs_f64();
+        let (cv, rv) = if folded {
+            verify_shout_virtual_folded(&st, 3, &claims, &shout_folded_from_bytes(&bytes).unwrap(),
+                &mut Transcript::new("shout-e-folded-profile-proof-v1")).unwrap()
+        } else {
+            verify_shout_virtual(&st, 3, &claims, &shout_stage_from_bytes(&bytes).unwrap(),
+                &mut Transcript::new("shout-e-folded-profile-proof-v1")).unwrap()
+        };
+        assert_eq!(cp, cv); assert_eq!(rp, rv);
+        for (_, p, v) in cv {
+            let cycle = mpoly::eq_table256(&p[..st.lt]);
+            let addr = mpoly::eq_table256(&p[st.lt..]);
+            let want = addrs.iter().zip(cycle).fold(F256::ZERO, |sum, (&m, w)| sum + w * addr[m]);
+            assert_eq!(want, v, "unbound OHF final");
+        }
+        for (p, v) in rv { assert_eq!(mle_eval256(&as_k(&rom), &p), v, "unbound ROM/Phi final"); }
+        let index = folded as usize;
+        if let Some(control) = prior[index].as_ref() { assert_eq!(control, &bytes); }
+        else { prior[index] = Some(bytes.clone()); }
+        println!("SHOUT_FOLDED_PROFILE run={run} folded={folded} rows={t} address_bits=8 width=128 threads={} wall_s={elapsed:.6} stage_B={} sha256={:02x?}",
+            msumcheck::engine_threads(), bytes.len(), mhash::sha256(&bytes));
+    }
+    println!("SHOUT_FOLDED_PROFILE_ALL_TERMINALS_BOUND_PASS");
+}
