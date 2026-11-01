@@ -8,12 +8,14 @@
   "native_source_diff": "empty across crates, Cargo.toml, Cargo.lock, .cargo and magnetar.json",
   "lead_ref": "refs/disco/magnetar-rust-sandbox-20261031j/sandbox-affb2d3602b8",
   "lead_last_seen": "fa112854842f7e7a7aea1b06dff13458a2b8c38d",
-  "status": "lead interrupted; replacement e20 prove running locally; e12 imported and honest verified",
-  "growth": "Repaired-source 256x growth: UNKNOWN pending completed matched proofs",
+  "status": "FINISHED; repaired matched pair and controls PASS",
+  "growth": "Repaired-source 256x growth: PASS on executed matched pair",
   "initial_knowledge_record": "read back with digest sha256:0d19d6de400b2f3e7e6f82032283963539aeb503aeb822ecee272adc15e9359e",
   "recovery": "report_blocked read recovery says knowledge_read#1 still running, not failed",
   "worker": "magnetar-rust-sandbox-20261031j:s2:s3",
   "evidence_commit": "85c79b7",
-  "large_prove_session": 57322,
-  "root_native_source": "464ca04"
+  "large_prove_session": "57322 completed exit 0",
+  "root_native_source": "464ca04",
+  "wall_growth": 0.7697281420629483,
+  "warm_growth": 1.1617405582922824
 }

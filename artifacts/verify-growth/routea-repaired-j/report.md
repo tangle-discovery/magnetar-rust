@@ -3,21 +3,21 @@ kind: evidence
 ---
 # Repaired Route A controls and growth
 
-Keep soundness repairs ahead of optimization. The repaired native build passes bounded proof and rejection controls. Replay of the lead’s completed large proof is still required for the verifier growth decision.
+The repaired native verifier passes the fixed growth bar: **0.769728× process wall time and 1.161741× warm compute time for 256× padded proof trace**, both below 8×. Keep root’s required soundness repairs ahead of optimization. This result covers the executed matched pair and rejection controls.
 
-Repaired-source 256x growth: UNKNOWN pending completed matched proofs
+Repaired-source 256x growth: PASS on completed matched proofs (wall 0.769728142×; warm 1.161740558×).
 
-Actual worker `magnetar-rust-sandbox-20261031j:s2:s3`, sandbox `sandbox-969005afa8b0`, branch `runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0`. Native source is frozen at `464ca04`; initial checkout `e516379` and evidence commit `85c79b7` have no native source difference. The lead ref remains `sandbox-affb2d3602b8` at `ae71e73` when checked.
+Actual worker `magnetar-rust-sandbox-20261031j:s2:s3`, sandbox `sandbox-969005afa8b0`, branch `runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0`. Native source is frozen at `464ca04`; initial checkout `e516379` and evidence commit `85c79b7` have no native source difference. The lead’s `fa11285` records interruption with no large proof and assigns recovery here. Its small proof was imported and hash-checked; the missing large proof completed locally before paired verification.
 
-Executed: offline locked release build; `scripts/selfcheck.sh` with 14 PASS, 0 FAIL, 0 SKIP; native current-binding; honest/modified-proof/wrong-output/cross-key/exact-budget controls at 2¹² and 2¹⁴; the 23-command strict-budget table; and 21 malformed framing controls. Changing both the serialized request and verifier flag reaches transcript verification and rejects with `RoundSumMismatch`.
+Executed: offline locked release build; `scripts/selfcheck.sh` with 14 PASS, 0 FAIL, 0 SKIP; native current-binding; honest/modified-proof/wrong-output/cross-key/exact-budget controls at 2¹², 2¹⁴ and 2²⁰; the 23-command strict-budget table; and 21 malformed framing controls. Changing both the serialized request and verifier flag reaches transcript verification and rejects with `RoundSumMismatch`.
 
 | Rung | Requested ceiling | Retired instructions | Unpadded virtual rows | Padded rows | Proof bytes |
 |---|---:|---:|---:|---:|---:|
 | 2^12 | 4096 | 3141 | 3142 | 4096 | 544960 |
 | 2^14 | 16384 | 11727 | 11728 | 16384 | 682744 |
-| 2^20 | 1048576 | 732652 | 732653 | 1048576 | UNKNOWN |
+| 2^20 | 1048576 | 732652 | 732653 | 1048576 | 914816 |
 
-[Raw receipts](../../artifacts/verify-growth/routea-repaired-j/assessment.json.md) give 4× padded-trace proof growth 1.252833235× (bar ≤2×). The large/small retirement ratio is 233.254377587×; padded-trace ratio is 256×. Large dimensions come only from native execution and deterministic geometry, without producing a proof.
+[Raw receipts](../../artifacts/verify-growth/routea-repaired-j/assessment.json.md) give 4× padded-trace proof growth 1.252833235× (bar ≤2×). The large/small retirement ratio is 233.254377587×; padded-trace ratio is 256×. Native execution supplies unpadded virtual counts; the completed proof header independently pins retirement, requested ceiling and padded dimension.
 
 | Native command | Wall seconds | CPU seconds | Peak RSS bytes |
 |---|---:|---:|---:|
@@ -28,7 +28,21 @@ Executed: offline locked release build; `scripts/selfcheck.sh` with 14 PASS, 0 F
 | e12-honest | 0.055518992 | 0.055091 | 30584832 |
 | e14-honest | 0.057486504 | 0.056843 | 30584832 |
 
-Each honest verification above is one control sample. Selfcheck’s fast guest retires the same short execution at its different requested ceilings, so its printed time ratio cannot settle growth for a 256× proof trace. Verification used a program-free working directory, without an OS file-read-denial jail. RSS is the wait4 high-water value, which can include an inherited process floor.
+Each 2¹²/2¹⁴ honest verification above is one control sample; the matched growth result uses the repeated measurements below. Selfcheck’s fast guest retires the same short execution at its different requested ceilings, so its printed time ratio cannot settle growth for a 256× proof trace. Verification used a program-free working directory, without an OS file-read-denial jail. RSS is the wait4 high-water value, which can include an inherited process floor.
+
+
+| Matched native result | 2^12 | 2^20 |
+|---|---:|---:|
+| Median process wall seconds | 0.053236184 | 0.040977389 |
+| Median process CPU seconds | 0.052508 | 0.040307 |
+| Median wait4 peak RSS bytes | 31981568 | 31981568 |
+| Median warm compute ms | 12.18 | 14.15 |
+
+Both proof artifacts were complete before timing: one warm-up plus seven interleaved process samples per rung; three interleaved batches of eight in-process verifications, discarding the first of each batch (21 warm samples per rung). Warm results exclude process startup and file decoding; the process result includes those costs. The lower large-rung process median is an observation, not an asserted speedup. CPU, scheduling and startup variation limit the process ratio. The large prove took 387.553247 wall seconds, 1534.489862 CPU seconds and 7010385920 peak RSS bytes. Evidence packaging and this worker’s light diagnostics overlapped proving; no paper-rate comparison is claimed.
+
+Small proof SHA-256: `5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d`. Large proof SHA-256: `cb087303c43cf3534f9070b90aed1f2e06c9707e9cfef84cc6ae11a9ebefd40b`. Both retain the repaired eight-byte request frame.
+
+The assessor recomputes medians from raw commands/logs and refuses incomplete or nonfinite evidence. Calibration accepts the known-good bounded run and rejects five degraded receipts. [Assessor code](../../artifacts/verify-growth/routea-repaired-j/assess.py.md); [recovery/replay driver](../../artifacts/verify-growth/routea-repaired-j/recover-pair.py.md). Exact final recheck: `python3 artifacts/verify-growth/routea-repaired-j/assess.py --calibrate --require-pair` prints `REPAIRED_EVIDENCE_ASSESSED_PAIR_PASS`.
 
 Actual host `922dc1b72d6d`: AMD EPYC-Genoa, 12 visible CPUs, affinity/cpuset 0–11, CPU quota `800000 100000` (8 cores), memory cap 17179869184 bytes, `MAGNETAR_THREADS=6`. Compiler: Rust 1.99.1, LLVM 23.1.1; Cargo 1.99.1; release opt-level 3, thin LTO, 4 codegen units, panic abort. Exact compiler receipts and full source/native/ELF/proof/input hashes are in the linked receipts.
 
@@ -47,3 +61,5 @@ PATH=/nix/profile/bin:$PATH python3 artifacts/verify-growth/routea-repaired-j/re
 Exact subprocess argv, seed, cwd, resources, stdout hashes and raw wall/CPU/RSS live in the [assessment](../../artifacts/verify-growth/routea-repaired-j/assessment.json.md). Variant code: [receipt driver](../../artifacts/verify-growth/routea-repaired-j/native-receipts.py.md), [controls](../../artifacts/verify-growth/routea-repaired-j/remeasure.py.md), [source extraction](../../artifacts/verify-growth/routea-repaired-j/source-accounting.py.md), [native dimensions](../../artifacts/verify-growth/routea-repaired-j/dimensions.rs.md), [decoder controls](../../artifacts/verify-growth/routea-repaired-j/decoder-controls.py.md).
 
 Failed route retained: the first receipt harness expected 19 passes, while the real selfcheck passed all 14 stages; correcting only that assertion allowed the bounded run to finish. Knowledge read recovery reported a running receipt, and the initial page was subsequently read back. Root owns the theorem, claim ledger, canonical sources and promotion. No shared field/hash/transcript/PCS or c3 edits were made.
+
+Portable evidence includes raw receipts/logs, proofs, public statements, keys, guest ELFs, source hashes and the native verifier. [Capsule index](../../artifacts/verify-growth/routea-repaired-j/final-evidence-index.json.md) and [native capsule replay](../../artifacts/verify-growth/routea-repaired-j/capsule-replay.py.md) carry the exact bytes and rerun scope. The initial UNKNOWN and interrupted routes remain preserved in earlier commits. Reader prose was checked; render remains UNKNOWN because Chromium is absent, and root owns cold-reader acceptance.

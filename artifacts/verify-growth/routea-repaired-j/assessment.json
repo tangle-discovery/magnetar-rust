@@ -1,12 +1,12 @@
 {
   "kind": "evidence",
-  "validity": "EXECUTED_BOUNDED_PASS_FULL_GROWTH_UNKNOWN",
+  "validity": "EXECUTED_REPAIRED_MATCHED_PAIR_PASS",
   "source_commit": "0dc3a0b15097359157f0bc57f9820796e16b8107",
   "frozen_native_source": "464ca04",
   "sandbox": "sandbox-969005afa8b0",
   "worker": "magnetar-rust-sandbox-20261031j:s2:s3",
   "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0",
-  "growth": "Repaired-source 256x growth: UNKNOWN pending completed matched proofs",
+  "growth": "Repaired-source 256x growth: PASS on executed matched pair",
   "rungs": [
     {
       "k": 12,
@@ -454,7 +454,8 @@
     "output/e14/public.json": "ff785fc3dc64af64c5d8f9c2105d3a7b4754ceac65434901be040ec480cfb8b0",
     "output/e14/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
     "output/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
-    "output/e14/wrong-vk.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0"
+    "output/e14/wrong-vk.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
   },
   "decoder_case_count": 21,
   "caveats": [
@@ -474,5 +475,179 @@
     "decoder/decoder.json"
   ],
   "lead_interruption_commit": "fa112854842f7e7a7aea1b06dff13458a2b8c38d",
-  "recovery": "Replacement e20 prove running locally; no complete repaired ratio."
+  "recovery": "Lead commit fa11285 recorded interruption and assigned s2:s3; missing e20 proof completed locally",
+  "calibration": "Known-good bounded evidence accepted; 5 degraded receipts rejected; no pair verdict inferred",
+  "parameters": {
+    "security_bits": 0,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "repaired_pair_status": "FINISHED",
+  "repaired_pair_verdict": "REPAIRED_MATCHED_PAIR_PASS",
+  "repaired_pair_rungs": [
+    {
+      "k": 12,
+      "log_t": 12,
+      "requested": 4096,
+      "retired": 3141,
+      "padded_virtual_rows": 4096,
+      "proof_bytes": 544960,
+      "hashes": {
+        "proof.bin": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+        "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    },
+    {
+      "k": 20,
+      "log_t": 20,
+      "requested": 1048576,
+      "retired": 732652,
+      "padded_virtual_rows": 1048576,
+      "proof_bytes": 914816,
+      "hashes": {
+        "proof.bin": "cb087303c43cf3534f9070b90aed1f2e06c9707e9cfef84cc6ae11a9ebefd40b",
+        "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+        "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    }
+  ],
+  "repaired_pair_medians": {
+    "12": {
+      "wall_s": 0.053236183999615605,
+      "cpu_s": 0.05250799999999999,
+      "peak_rss_bytes": 31981568
+    },
+    "20": {
+      "wall_s": 0.04097738900054537,
+      "cpu_s": 0.040306999999999996,
+      "peak_rss_bytes": 31981568
+    }
+  },
+  "repaired_pair_wall_growth": 0.7697281420629483,
+  "repaired_pair_compute_growth": 1.1617405582922824,
+  "repaired_pair_median_compute_ms": {
+    "12": 12.18,
+    "20": 14.15
+  },
+  "repaired_pair_wall_growth_le_8": true,
+  "repaired_pair_compute_growth_le_8": true,
+  "paired_raw_receipt": "recovery/pair.json",
+  "retirement_ratio": 233.25437758675582,
+  "padded_trace_ratio": 256,
+  "paired_compute_ms": {
+    "12": [
+      13.36,
+      11.69,
+      11.95,
+      11.7,
+      12.1,
+      12.04,
+      12.18,
+      13.21,
+      12.23,
+      12.25,
+      12.11,
+      12.46,
+      12.27,
+      11.92,
+      12.89,
+      11.73,
+      11.83,
+      12.49,
+      12.91,
+      12.44,
+      11.93
+    ],
+    "20": [
+      15.04,
+      14.24,
+      13.95,
+      14.37,
+      14.84,
+      14.67,
+      14.41,
+      15.13,
+      13.81,
+      13.78,
+      13.98,
+      13.8,
+      14.05,
+      13.88,
+      15.34,
+      14.15,
+      13.71,
+      13.97,
+      14.42,
+      14.52,
+      13.69
+    ]
+  },
+  "paired_lead_interruption": {
+    "checked_utc": "2026-10-31T23:51:22.722182+00:00",
+    "status": "INTERRUPTED_UNVERIFIED",
+    "interruption_evidence": {
+      "hostname": "978fdd791b60",
+      "old_exec_session": 79803,
+      "session_error": "Unknown process id79803",
+      "old_prover_pid": 31520,
+      "pid_present": false,
+      "large_proof_exists": false,
+      "last_progress_elapsed_s": 120.04005822900035,
+      "exit_status": "UNKNOWN",
+      "cause": "UNKNOWN; no native completion receipt; no OOM event in last partial"
+    },
+    "next_owner": "magnetar-rust-sandbox-20261031j:s2:s3",
+    "assessment": "Repaired-source 256x growth: UNKNOWN pending completed matched proofs",
+    "small": {
+      "k": 12,
+      "magic_hex": "4d414750",
+      "version": 1,
+      "log2_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544960,
+      "proof_sha256": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+      "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    }
+  }
 }

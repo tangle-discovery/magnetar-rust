@@ -1,0 +1,7 @@
+{
+  "bounded": "PASS",
+  "proof_growth_4x": 1.2528332354668232,
+  "calibration": "known-good accepted; 5 degraded receipts rejected",
+  "paired": "UNKNOWN"
+}
+REPAIRED_EVIDENCE_ASSESSED_BOUNDED_PASS_FULL256_UNKNOWN
