@@ -12,7 +12,7 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | PCS; MosaicPCS | Polynomial commitment scheme; Magnetar's method for packing and binding proof values and checking evaluation claims. |
 | Opening; evaluation argument | A proof check connecting a claimed value at a chosen point to a commitment. The required single evaluation argument remains open. |
 | Field; F256 | Arithmetic with a specified finite set of values. F256 is the binary field with 2^256 elements used by the repaired paths. Arithmetic, challenge points, weights and encodings must agree. |
-| Tape | The public input/output consistency path. Its remaining arithmetic audit is a security obligation. |
+| Tape | The public input/output consistency path. Its fresh weighting points still use F128; the source-bound conditional charge falls short of the security target at the audited geometry. [Tape accounting](docs/noninteractive-security-a.md). |
 | BinarySpartan; Virtual Spartan | Arguments checking execution arithmetic constraints and connecting their intermediate values. |
 | BinaryTwist | Consistency arguments for registers and memory. |
 | BinaryRouter | Arguments checking shifts and subword-store routing. |
@@ -26,3 +26,6 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | Handoff | The reader's decision memo. |
 | Release candidate | An immutable version submitted for checking. |
 | Checker | The program running the correctness checks. |
+| F128; conditional security bits | F128 has 2^128 elements. A conditional bound assumes named premises hold; it becomes a whole-system claim only after all reductions and security losses have been accounted for. [Current audit](docs/noninteractive-security-a.md). |
+| Public instance; JSON | The program identity, input and claimed output bound by the proof; JSON is the text format used to carry that statement. [Current repair](release/rc2.md). |
+| Native recovery; UNKNOWN | Recovering a measurement from its actual running session and retained files. UNKNOWN means the required result or evidence has not been obtained; admission or a missing reply supplies no measurement. [Growth recovery](work/verify-growth/recovery-a-growth.md). |
