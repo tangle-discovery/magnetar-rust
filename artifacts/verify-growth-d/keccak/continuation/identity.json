@@ -1,0 +1,53 @@
+{
+  "sandbox": "sandbox-1fb743804677",
+  "sandbox_identity_source": "configured branch",
+  "host": "712e5ce86065",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "native_session": {
+    "id": "retained-session-36a7caa3e37584ff080a1dc51e9beee0dc9602b99c9d9b4b68023c50b26bf28a",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T11:00:16.472Z",
+    "lastAccessedAt": "2026-11-01T11:00:17.417Z",
+    "providerSessionId": "01a196c4-69d6-7c42-949d-4d5a8e9badcc",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/053ff2d34c46a1ac1e5067f5209976f1bee395e42f421bed61502d0e8c659529"
+  },
+  "requested_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "materialization_receipt": "UNKNOWN",
+  "admission_receipt": "UNKNOWN",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "initial_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "prior_worker_source": "07bc8ce73fc5304c58bf431abf6af5552c89d06b",
+  "mount_hashes": {
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "../.codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "../.codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "../.codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "../.codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "retired": "UNKNOWN",
+  "strict4096fit": "UNKNOWN",
+  "independentoutput": "UNKNOWN"
+}
