@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-01T05:31:06.269907+00:00",
+  "cwd": "/home/agent/workspace/repo",
+  "host": "0894b8f2b005",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "uid": 1000,
+  "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-c9797b3e0ed7",
+  "profile_declared": {
+    "name": "example-codex-worker",
+    "description": "an example child profile",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are <role>: <one sentence>.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "runtime_identity": "sandbox-c9797b3e0ed7 from configured branch; Runtime identity/model materialization not independently observable",
+  "actions": [
+    "read inherited immediate mapped complement generator, native helper, independent controls and receipts",
+    "start f1b9fcf; separate artifacts; no shared build or gate edits"
+  ],
+  "tools": {
+    "rg": null,
+    "cargo": null,
+    "rustc": null,
+    "gcc": "/usr/bin/gcc",
+    "python3": "/usr/bin/python3",
+    "qemu-system-riscv64": null
+  },
+  "files": {
+    "/home/agent/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "/home/agent/inputs/commission.md": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+    "/home/agent/review/plan.md": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+  },
+  "cpu.max": "800000 100000",
+  "memory.max": "17179869184",
+  "errors": [
+    "/bin/bash: line 1: rg: command not found",
+    "cargo, rustc and QEMU absent from PATH; /opt/toolchains empty. Next route: local Rust installation and project-local QEMU extraction."
+  ]
+}
