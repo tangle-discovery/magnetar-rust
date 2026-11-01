@@ -112,7 +112,7 @@ fn shout_inventory_complete_fullwidth_owner_bridge_and_every_final() {
     let proof = super::super::shout_folded_from_bytes(&bytes).unwrap();
     let (cv, rv) = inventory.verify(&c.st, &proof, &mut Transcript::new("owner-composition")).unwrap();
     assert_eq!(cp, cv); assert_eq!(rp, rv);
-    assert_eq!(cv.len(), 3 + inventory.virtuals.pc.len() + inventory.virtuals.fetch.len());
+    assert_eq!(cv.len(), 5 + inventory.virtuals.pc.len() + inventory.virtuals.fetch.len());
     assert_eq!(rv.len(), 1);
     assert!(terminal_discharge(&c, &cv, &rv));
     let discharge = inventory.discharge(&cv, &rv).unwrap();
@@ -246,4 +246,41 @@ fn shout_inventory_exactone_boolean_lookup_failure_controls() {
     assert!(!inventory.verify(&c.st, &proof, &mut Transcript::new("bad-rom"))
         .is_ok_and(|(cp, rp)| terminal_discharge(&c, &cp, &rp)));
     println!("SHOUT_INVENTORY_EMPTY_MULTIHOT_BOOLEAN_LOOKUP_REJECT_PASS");
+}
+
+#[test]
+fn shout_inventory_owned_composition_wire_and_complete_public_discharge() {
+    let c = case();
+    let stage = vec![prior(&c, SegId::Fetch, 871), prior(&c, SegId::Pc, 197)];
+    let owners = || PriorOwners { vs: &c.vs, assembly: &stage, a1: &[], continuity: &[], scan: &[] };
+    let (proof, cp) = prove_owned(&c.catalog, &c.st, owners(), &c.indices, &c.witness,
+        &c.support, &c.rom, &mut Transcript::new("owned-composition")).unwrap();
+    assert_eq!(proof.indices.finals.len(), 185);
+    assert!(proof.indices.rounds.iter().all(|r| r.len() == 10));
+    let bytes = owner_to_bytes(&proof);
+    let decoded = owner_from_bytes(&bytes, 3).unwrap();
+    assert_eq!(owner_to_bytes(&decoded), bytes);
+    let cv = verify_owned(&c.catalog, &c.st, owners(), &c.indices, &decoded,
+        &mut Transcript::new("owned-composition")).unwrap();
+    assert_eq!(cp.common(), cv.common()); assert_eq!(cp.rom(), cv.rom());
+    for (component, p, value) in cv.common() {
+        let identity = &c.catalog.components[*component];
+        let expected = if identity.code == super::super::AUX_OHF {
+            mpoly::mle_eval256(&(0..64).map(|i| K(c.support.contains(&i) as u128)).collect::<Vec<_>>(), p)
+        } else { evaluate(&c.catalog, &c.witness, *component, p) };
+        assert_eq!(expected, *value);
+    }
+    let mut rom: Vec<_> = c.rom.iter().map(|b| K(*b as u128)).collect(); rom.resize(8192, K::ZERO);
+    for (p,v) in cv.rom() { assert_eq!(mpoly::mle_eval256(&rom, p), *v); }
+    for n in 0..bytes.len() { assert!(owner_from_bytes(&bytes[..n], 3).is_err(), "truncation {n}"); }
+    let mut bad = bytes.clone(); bad.push(0); assert!(owner_from_bytes(&bad, 3).is_err());
+    assert!(owner_from_bytes(&bytes, 2).is_err());
+    let mut legacy = bytes.clone(); legacy[0..4].copy_from_slice(b"SHF1");
+    assert!(owner_from_bytes(&legacy, 3).is_err());
+    let mut noindex = proof.clone(); noindex.indices.finals.remove(0);
+    assert!(verify_owned(&c.catalog, &c.st, owners(), &c.indices, &noindex,
+        &mut Transcript::new("owned-composition")).is_err());
+    println!("SHOUT_OWNED_COMPOSITION_WIRE_PASS total_B={} framing_B=12 index_B={} folded_B={} common={} keyed_rom={}",
+        bytes.len(), super::super::sc_to_bytes(&proof.indices).len(), super::super::shout_folded_to_bytes(&proof.folded).len(),
+        cv.common().len(), cv.rom().len());
 }

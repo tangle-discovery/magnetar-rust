@@ -254,8 +254,10 @@ impl Inventory {
     pub fn virtuals(&self) -> &ShoutVirtualClaims { &self.virtuals }
     pub fn retained(&self) -> &[ComponentClaim] { &self.retained }
 
-    pub fn discharge(&self, ohf: &[NativeClaim], rom: &[(Vec<F>, F)]) -> Result<FinalDischarge, String> {
-        if ohf.len() != 3 + self.virtuals.pc.len() + self.virtuals.fetch.len() || rom.len() != 1 {
+    fn discharge(&self, ohf: &[NativeClaim], rom: &[(Vec<F>, F)]) -> Result<FinalDischarge, String> {
+        // The cubic collision factor appears THREE times; retain all four
+        // collision occurrences, plus the exact-one occurrence. No dedup.
+        if ohf.len() != 5 + self.virtuals.pc.len() + self.virtuals.fetch.len() || rom.len() != 1 {
             return Err("Shout inventory ALL returned OHF and single ROM final required".into());
         }
         let mut common = self.retained.clone();
@@ -300,18 +302,32 @@ impl Inventory {
         Ok(())
     }
 
-    pub fn prove(&self, st: &ShoutStage, support: &[u64], rom: &[u8], tr: &mut Transcript)
+    fn prove(&self, st: &ShoutStage, support: &[u64], rom: &[u8], tr: &mut Transcript)
         -> Result<(ShoutFoldedProof, Vec<NativeClaim>, Vec<(Vec<F>, F)>), String>
     {
         self.bind(st, tr)?;
         super::prove_shout_virtual_folded(st, self.pc_vars, &self.virtuals, support, rom, tr)
     }
 
-    pub fn verify(&self, st: &ShoutStage, proof: &ShoutFoldedProof, tr: &mut Transcript)
+    fn verify(&self, st: &ShoutStage, proof: &ShoutFoldedProof, tr: &mut Transcript)
         -> Result<(Vec<NativeClaim>, Vec<(Vec<F>, F)>), String>
     {
         self.bind(st, tr)?;
         super::verify_shout_virtual_folded(st, self.pc_vars, &self.virtuals, proof, tr)
+    }
+
+    pub fn prove_complete(&self, st: &ShoutStage, support: &[u64], rom: &[u8], tr: &mut Transcript)
+        -> Result<(ShoutFoldedProof, FinalDischarge), String>
+    {
+        let (proof, ohf, rom) = self.prove(st, support, rom, tr)?;
+        Ok((proof, self.discharge(&ohf, &rom)?))
+    }
+
+    pub fn verify_complete(&self, st: &ShoutStage, proof: &ShoutFoldedProof, tr: &mut Transcript)
+        -> Result<FinalDischarge, String>
+    {
+        let (ohf, rom) = self.verify(st, proof, tr)?;
+        self.discharge(&ohf, &rom)
     }
 }
 
@@ -325,6 +341,84 @@ pub fn lift_rom_final(a_rom: usize, fetch_vars: usize, table_vars: usize,
     }
     let mut lifted = point.to_vec(); lifted.resize(table_vars, F::ZERO);
     Ok((lifted, value))
+}
+
+/// Whole vectors returned by the current native C3 producers. This adapter
+/// inserts the complete index-bridge output itself; the caller cannot trim it.
+pub struct PriorOwners<'a> {
+    pub vs: &'a [VirtualClaim],
+    pub assembly: &'a [NativeClaim],
+    pub a1: &'a [NativeClaim],
+    pub continuity: &'a [NativeClaim],
+    pub scan: &'a [NativeClaim],
+}
+
+impl<'a> PriorOwners<'a> {
+    fn with_indices(self, indices: &'a [NativeClaim]) -> C3OwnerInputs<'a> {
+        C3OwnerInputs { vs: self.vs, assembly: self.assembly, a1: self.a1,
+            continuity: self.continuity, scan: self.scan, index_bridge: indices }
+    }
+}
+
+#[derive(Clone)]
+pub struct OwnerProof {
+    pub indices: super::ScProof,
+    pub folded: ShoutFoldedProof,
+}
+
+pub fn prove_owned(catalog: &Catalog, st: &ShoutStage, owners: PriorOwners<'_>,
+    captures: &indices::IndexInputs, witness: &mspartan::WitnessBits, support: &[u64],
+    rom: &[u8], tr: &mut Transcript) -> Result<(OwnerProof, FinalDischarge), String>
+{
+    let (indices, claims) = indices::prove(catalog, captures, witness, tr)?;
+    let inventory = Inventory::derive_c3(catalog, owners.with_indices(&claims))?;
+    let (folded, discharge) = inventory.prove_complete(st, support, rom, tr)?;
+    Ok((OwnerProof { indices, folded }, discharge))
+}
+
+pub fn verify_owned(catalog: &Catalog, st: &ShoutStage, owners: PriorOwners<'_>,
+    captures: &indices::IndexInputs, proof: &OwnerProof, tr: &mut Transcript)
+    -> Result<FinalDischarge, String>
+{
+    let claims = indices::verify(catalog, captures, &proof.indices, tr)?;
+    let inventory = Inventory::derive_c3(catalog, owners.with_indices(&claims))?;
+    inventory.verify_complete(st, &proof.folded, tr)
+}
+
+/// All index round messages/finals, all folded messages/finals, both lengths
+/// and the mandatory version are transmitted. No inventory comes from wire.
+pub fn owner_to_bytes(proof: &OwnerProof) -> Vec<u8> {
+    let mut out = b"SHO1".to_vec();
+    for section in [super::sc_to_bytes(&proof.indices), super::shout_folded_to_bytes(&proof.folded)] {
+        out.extend_from_slice(&(section.len() as u32).to_le_bytes()); out.extend(section);
+    }
+    out
+}
+
+pub fn owner_from_bytes(bytes: &[u8], log_t: usize) -> Result<OwnerProof, String> {
+    use crate::wire::SectionReader;
+    let err = |e: crate::wire::WireError| e.to_string();
+    let mut r = SectionReader::new(bytes);
+    if log_t > 24 || r.take(4).map_err(err)? != b"SHO1" { return Err("Shout owner version/geometry".into()); }
+    let size = r.u32().map_err(err)? as usize;
+    let mut index = SectionReader::new(r.take(size).map_err(err)?);
+    let nr = index.u32().map_err(err)? as usize;
+    if nr != log_t { return Err("Shout index bridge exact round count".into()); }
+    let mut rounds = Vec::with_capacity(nr);
+    for _ in 0..nr {
+        let nc = index.u32().map_err(err)? as usize;
+        if nc != 10 { return Err("Shout index bridge degree-nine schedule".into()); }
+        rounds.push(index.fields256(nc).map_err(err)?);
+    }
+    // Fixed grammar of the18-bit ECALL/D4 bridge; checked against its actual
+    // constructed factor count in the composition scenario.
+    if index.u32().map_err(err)? != 185 { return Err("Shout index bridge ALL185 terminals".into()); }
+    let finals = index.fields256(185).map_err(err)?;
+    if !index.done() { return Err("Shout index bridge trailing bytes".into()); }
+    let size = r.u32().map_err(err)? as usize;
+    let folded = super::shout_folded_from_bytes(r.take(size).map_err(err)?)?;
+    if !r.done() { return Err("Shout owner trailing bytes".into()); }
+    Ok(OwnerProof { indices: super::ScProof { rounds, finals }, folded })
 }
 
 #[path = "shout_index_bridge.rs"]
