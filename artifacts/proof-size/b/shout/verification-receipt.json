@@ -1,0 +1,85 @@
+{
+  "source_commit": "1efca173e41abaaf99763ed340a56475d4a88f0f",
+  "conditional_interactive_budget": "PARTIAL",
+  "whole_NI_theorem": "ROOT",
+  "target120": 120,
+  "established0": 0,
+  "checks": [
+    {
+      "name": "locked_offline_release",
+      "log": "build.log",
+      "expected": "Finished `release` profile",
+      "observed": true,
+      "sha256": "3c4c488c07ece16db11d27f70fefa36a1ed532234fb40eaf2a6c5721c381e19e"
+    },
+    {
+      "name": "shout_invariants",
+      "log": "shout-tests.log",
+      "expected": "7 passed; 0 failed",
+      "observed": true,
+      "sha256": "66a05815dde18927d4fa853434ecb17f5013cb2997620762044fa8a07ff230f2"
+    },
+    {
+      "name": "canonical_common_pcs",
+      "log": "common-pcs-tests.log",
+      "expected": "prepared_pcs_early_vs_roundtrip_and_rejections ... ok",
+      "observed": true,
+      "sha256": "e550101ee93d324ec10950ab333b1ed8642b578fa7c4bc1d9d04144fca632bd7"
+    },
+    {
+      "name": "dual_virtual_spartan",
+      "log": "dual-vs-tests.log",
+      "expected": "fibonacci_vs_roundtrip_and_tamper ... ok",
+      "observed": true,
+      "sha256": "000735f77780cfd2108b70f9c710ca4967a72958e005bf761e4ecade1b522a0e"
+    },
+    {
+      "name": "state_router_high_limbs",
+      "log": "dual-vs-router-tests.log",
+      "expected": "3 passed; 0 failed",
+      "observed": true,
+      "sha256": "5ecef3db6a31cf7760946d04fe98081e1daa3e4dbff2baa6e518aa7da8328096"
+    },
+    {
+      "name": "native_current_binding",
+      "log": "current-binding.log",
+      "expected": "NATIVE_CURRENT_BINDING_PASS",
+      "observed": true,
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    {
+      "name": "native_honest_and_rejections",
+      "log": "native-rejections.log",
+      "expected": "NATIVE_SHOUT_BINDINGS_PASS honest=1 rejected=15",
+      "observed": true,
+      "sha256": "2d918ecd966b1f98d3ddc87f0c57d8f5efe5b3fd21f1003e297f3ab8ba296634"
+    },
+    {
+      "name": "FIPS_guest_output",
+      "log": "fips.log",
+      "expected": "FIPS_GUESTS_PASS cases=34 failed=0",
+      "observed": true,
+      "sha256": "e81443205e55fb24def26a5a11c5c741d1734e6494dfc54964c2f3e77980784d"
+    },
+    {
+      "name": "conditional_arithmetic",
+      "log": "conditional-budget.log",
+      "expected": "CONDITIONAL_BUDGET_PARTIAL",
+      "observed": true,
+      "sha256": "c4fa36b0286f61604a04946bdca8c268a70a82a1057f71a5db59fa4b4f2dc165"
+    }
+  ],
+  "selfcheck": "pending frozen f1b9fcf e20 fixture; no duplicate e20 prove launched",
+  "notes": "Native scenario evidence is not a mathematical security certificate.",
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "binary_hashes": {
+    "magnetar-preprocess": "72901870d70a240733b5cad0ae03b34161fc2bfe34658e490bd0b86531306dce",
+    "magnetar-prove": "7f54807a9b6b39ec078eff6a3421d6c5b8fa631287e9716f7a67336b65c5b8d9",
+    "magnetar-verify": "292adbb4722eb6759c09d27e9212e87ea24cf68aeb0e261d47004e1270b8912e"
+  },
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  }
+}

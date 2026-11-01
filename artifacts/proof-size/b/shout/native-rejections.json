@@ -1,0 +1,320 @@
+{
+  "source": "1efca173e41abaaf99763ed340a56475d4a88f0f",
+  "proof_sha256": "0e61f0d2fcc1e712f351fb99551fb5598951b30c7eb968b482d3846f393cf925",
+  "sections": [
+    {
+      "name": "VS",
+      "offset": 20,
+      "length": 4
+    },
+    {
+      "name": "registers",
+      "offset": 28,
+      "length": 8620
+    },
+    {
+      "name": "RAM",
+      "offset": 8652,
+      "length": 52548
+    },
+    {
+      "name": "tape",
+      "offset": 61204,
+      "length": 78176
+    },
+    {
+      "name": "scan",
+      "offset": 139384,
+      "length": 26044
+    },
+    {
+      "name": "state",
+      "offset": 165432,
+      "length": 24144
+    },
+    {
+      "name": "shift",
+      "offset": 189580,
+      "length": 2424
+    },
+    {
+      "name": "store",
+      "offset": 192008,
+      "length": 5588
+    },
+    {
+      "name": "Shout",
+      "offset": 197600,
+      "length": 4640
+    },
+    {
+      "name": "Mosaic",
+      "offset": 202244,
+      "length": 4436
+    },
+    {
+      "name": "CycleBudget",
+      "offset": 206684,
+      "length": 266664
+    }
+  ],
+  "commands": [
+    {
+      "name": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 0,
+      "stderr": "[verify-warm] run 1/1 38.26 ms ACCEPT\n"
+    },
+    {
+      "name": "modified-VS",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 2.33 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 73728; verifier requested 8192\n"
+    },
+    {
+      "name": "modified-registers",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 6.56 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "modified-RAM",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 16.44 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRegs: \u2206\u22c6[0]: round 6 does not telescope\n"
+    },
+    {
+      "name": "modified-tape",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 37.96 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistRam: \u2206\u22c6[0]: \u2206\u22c6 params mismatch\n"
+    },
+    {
+      "name": "modified-scan",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 18.54 ms REJECT\nmagnetar-verify: REJECT \u2014 tape sc4 (21 vars): sumcheck: RoundSumMismatch\n"
+    },
+    {
+      "name": "modified-state",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 19.93 ms REJECT\nmagnetar-verify: REJECT \u2014 tape-scan: IncW eq-weight check failed\n"
+    },
+    {
+      "name": "modified-shift",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 22.78 ms REJECT\nmagnetar-verify: REJECT \u2014 TwistState: state packed identity failed\n"
+    },
+    {
+      "name": "modified-store",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 27.80 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterShift: round 24 does not telescope\n"
+    },
+    {
+      "name": "modified-Shout",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 23.28 ms REJECT\nmagnetar-verify: REJECT \u2014 RouterStore: round 1 does not telescope\n"
+    },
+    {
+      "name": "modified-Mosaic",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 28.05 ms REJECT\nmagnetar-verify: REJECT \u2014 Shout: sumcheck: RoundSumMismatch\n"
+    },
+    {
+      "name": "modified-CycleBudget",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/modified-section.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 26.90 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "name": "changed-request",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8193",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 2.52 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 8193\n"
+    },
+    {
+      "name": "changed-input",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/changed-input.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 7.96 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "changed-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/changed-output.json"
+      ],
+      "exit": 1,
+      "stderr": "[verify-warm] run 1/1 8.76 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "name": "cross-key",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/other-vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/proof-size/b/shout/current-binding/public.json"
+      ],
+      "exit": 1,
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    }
+  ],
+  "scope": "native scenarios only; no NI theorem or OS access-denial jail"
+}

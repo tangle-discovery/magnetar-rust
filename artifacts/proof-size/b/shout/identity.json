@@ -75,5 +75,6 @@
       "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000",
       "bytes": 18568
     }
-  ]
+  ],
+  "runtime_node": "magnetar-rust-sandbox-20261101b:s2:s3"
 }

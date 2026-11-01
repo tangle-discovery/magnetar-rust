@@ -1,0 +1,728 @@
+{
+  "conditional_interactive_budget": "PARTIAL",
+  "whole_NI_theorem": "ROOT",
+  "target_bits": 120,
+  "established_bits": 0,
+  "source_bindings": {
+    "crates/mprove/src/shout_stage.rs": "8d2e2070dfdcc18b992c903bcc2687041e65542e56a14ed76f2bfb922d22971b",
+    "crates/mprove/src/memstages.rs": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "scripts/security-ledger-a.py": "aaabbb71771a43e5cfdca5972cffb8b90cc946c1a10c9157ac724a5453d1c845",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mprove/src/shout_j_tests.rs": "3c7a182248075b9c343bc1712039f63f9863f10084a38ada28eff4cee468489f"
+  },
+  "negative_controls_rejected": 5,
+  "cases": [
+    {
+      "lt": 12,
+      "a": 6,
+      "lw": 8,
+      "output_log": 3,
+      "shout_terms": {
+        "collision_address": {
+          "numerator": "9",
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "bits": 251.83007499855768,
+          "at_least_120_bits": true
+        },
+        "collision_cycle_isolation": {
+          "numerator": "3",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 252.41503749927884,
+          "at_least_120_bits": true
+        },
+        "collision_sumcheck": {
+          "numerator": "3",
+          "denominator": "7237005577332262213973186563042994240829374041602535252466099000494570602496",
+          "bits": 250.41503749927884,
+          "at_least_120_bits": true
+        },
+        "lookup_linear_batch": {
+          "numerator": "1",
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "bits": 256.0,
+          "at_least_120_bits": true
+        },
+        "lookup_cycle_isolation": {
+          "numerator": "3",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 252.41503749927884,
+          "at_least_120_bits": true
+        },
+        "lookup_sumcheck": {
+          "numerator": "13",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 250.2995602818589,
+          "at_least_120_bits": true
+        }
+      },
+      "shout_conditional_union": {
+        "numerator": "8279134380468107972785325428121185411508803903593300328821217256565788769255299",
+        "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112",
+        "bits": 248.8401286632216,
+        "at_least_120_bits": true
+      },
+      "canonical_tape_weighting_only": {
+        "log_t": 12,
+        "log_output_bytes": 3,
+        "tape_alloc_vars": 7,
+        "sampling_field_bits": 128,
+        "sumcheck_field_bits": 256,
+        "rows": [
+          {
+            "id": "S1v",
+            "fresh_point_dimensions": [
+              12
+            ],
+            "total_degree_budget": 12
+          },
+          {
+            "id": "S1c",
+            "fresh_point_dimensions": [
+              22
+            ],
+            "total_degree_budget": 22
+          },
+          {
+            "id": "S1t",
+            "fresh_point_dimensions": [
+              24
+            ],
+            "total_degree_budget": 24
+          },
+          {
+            "id": "S2n",
+            "fresh_point_dimensions": [
+              3
+            ],
+            "total_degree_budget": 3
+          },
+          {
+            "id": "S3n",
+            "fresh_point_dimensions": [
+              15,
+              3,
+              3
+            ],
+            "total_degree_budget": 21
+          },
+          {
+            "id": "S4b",
+            "fresh_point_dimensions": [
+              21
+            ],
+            "total_degree_budget": 21
+          },
+          {
+            "id": "S4c",
+            "fresh_point_dimensions": [
+              25
+            ],
+            "total_degree_budget": 25
+          },
+          {
+            "id": "S6",
+            "fresh_point_dimensions": [
+              12
+            ],
+            "total_degree_budget": 12
+          },
+          {
+            "id": "S7",
+            "fresh_point_dimensions": [
+              12
+            ],
+            "total_degree_budget": 12
+          },
+          {
+            "id": "D1",
+            "fresh_point_dimensions": [
+              6
+            ],
+            "total_degree_budget": 6
+          },
+          {
+            "id": "D2",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D3",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D4",
+            "fresh_point_dimensions": [
+              18
+            ],
+            "total_degree_budget": 18
+          }
+        ],
+        "degree_union": 186,
+        "conditional_weighting_error": {
+          "numerator": "93",
+          "denominator": "170141183460469231731687303715884105728",
+          "bits": 120.46084118889198,
+          "at_least_120_bits": true
+        },
+        "scope": "tape fresh weights and D1-D4 only; excludes F256 sumchecks, other reductions, PCS, FS"
+      },
+      "pcs_proximity_only": {
+        "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+        "bits": 120.35924669020807,
+        "at_least_120_bits": true
+      },
+      "known_subtotal_only": {
+        "numerator": "8506687050131285895599373974183184529271448291363333062341995597703912540062676201851950255896508552381608728068028694460136186103001252471060080265169555997128703372837320644437290375400928132069204201291779394497203763",
+        "denominator": "7507516828804700229971157695509256861311759593549503536677899390762631562619102035585882667550377868102813670398736323674425114513177378970208628006283251780464736077311305583765122165932542262658029919446796008175958874206118555754043951955883300493459456",
+        "bits": 119.40914983945254,
+        "at_least_120_bits": false
+      }
+    },
+    {
+      "lt": 20,
+      "a": 6,
+      "lw": 8,
+      "output_log": 3,
+      "shout_terms": {
+        "collision_address": {
+          "numerator": "9",
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "bits": 251.83007499855768,
+          "at_least_120_bits": true
+        },
+        "collision_cycle_isolation": {
+          "numerator": "5",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 251.67807190511263,
+          "at_least_120_bits": true
+        },
+        "collision_sumcheck": {
+          "numerator": "5",
+          "denominator": "7237005577332262213973186563042994240829374041602535252466099000494570602496",
+          "bits": 249.67807190511263,
+          "at_least_120_bits": true
+        },
+        "lookup_linear_batch": {
+          "numerator": "1",
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "bits": 256.0,
+          "at_least_120_bits": true
+        },
+        "lookup_cycle_isolation": {
+          "numerator": "5",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 251.67807190511263,
+          "at_least_120_bits": true
+        },
+        "lookup_sumcheck": {
+          "numerator": "17",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 249.91253715874967,
+          "at_least_120_bits": true
+        }
+      },
+      "shout_conditional_union": {
+        "numerator": "11984481236062226226339596948399198462813443412893798378083859944819008917733187",
+        "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112",
+        "bits": 248.30651304250068,
+        "at_least_120_bits": true
+      },
+      "canonical_tape_weighting_only": {
+        "log_t": 20,
+        "log_output_bytes": 3,
+        "tape_alloc_vars": 7,
+        "sampling_field_bits": 128,
+        "sumcheck_field_bits": 256,
+        "rows": [
+          {
+            "id": "S1v",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S1c",
+            "fresh_point_dimensions": [
+              30
+            ],
+            "total_degree_budget": 30
+          },
+          {
+            "id": "S1t",
+            "fresh_point_dimensions": [
+              32
+            ],
+            "total_degree_budget": 32
+          },
+          {
+            "id": "S2n",
+            "fresh_point_dimensions": [
+              3
+            ],
+            "total_degree_budget": 3
+          },
+          {
+            "id": "S3n",
+            "fresh_point_dimensions": [
+              23,
+              3,
+              3
+            ],
+            "total_degree_budget": 29
+          },
+          {
+            "id": "S4b",
+            "fresh_point_dimensions": [
+              29
+            ],
+            "total_degree_budget": 29
+          },
+          {
+            "id": "S4c",
+            "fresh_point_dimensions": [
+              33
+            ],
+            "total_degree_budget": 33
+          },
+          {
+            "id": "S6",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S7",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "D1",
+            "fresh_point_dimensions": [
+              6
+            ],
+            "total_degree_budget": 6
+          },
+          {
+            "id": "D2",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D3",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D4",
+            "fresh_point_dimensions": [
+              26
+            ],
+            "total_degree_budget": 26
+          }
+        ],
+        "degree_union": 258,
+        "conditional_weighting_error": {
+          "numerator": "129",
+          "denominator": "170141183460469231731687303715884105728",
+          "bits": 119.98877274457675,
+          "at_least_120_bits": false
+        },
+        "scope": "tape fresh weights and D1-D4 only; excludes F256 sumchecks, other reductions, PCS, FS"
+      },
+      "pcs_proximity_only": {
+        "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+        "bits": 120.35924669020807,
+        "at_least_120_bits": true
+      },
+      "known_subtotal_only": {
+        "numerator": "10095194901904658237633247697923287702410734382348726412934921591677868980791835367038128761705849955688026951221492160471535231601264615276019778705039643482251921188727686965513280033285500827054084686498496891228835379",
+        "denominator": "7507516828804700229971157695509256861311759593549503536677899390762631562619102035585882667550377868102813670398736323674425114513177378970208628006283251780464736077311305583765122165932542262658029919446796008175958874206118555754043951955883300493459456",
+        "bits": 119.16215036058964,
+        "at_least_120_bits": false
+      }
+    },
+    {
+      "lt": 20,
+      "a": 6,
+      "lw": 8,
+      "output_log": 20,
+      "shout_terms": {
+        "collision_address": {
+          "numerator": "9",
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "bits": 251.83007499855768,
+          "at_least_120_bits": true
+        },
+        "collision_cycle_isolation": {
+          "numerator": "5",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 251.67807190511263,
+          "at_least_120_bits": true
+        },
+        "collision_sumcheck": {
+          "numerator": "5",
+          "denominator": "7237005577332262213973186563042994240829374041602535252466099000494570602496",
+          "bits": 249.67807190511263,
+          "at_least_120_bits": true
+        },
+        "lookup_linear_batch": {
+          "numerator": "1",
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "bits": 256.0,
+          "at_least_120_bits": true
+        },
+        "lookup_cycle_isolation": {
+          "numerator": "5",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 251.67807190511263,
+          "at_least_120_bits": true
+        },
+        "lookup_sumcheck": {
+          "numerator": "17",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 249.91253715874967,
+          "at_least_120_bits": true
+        }
+      },
+      "shout_conditional_union": {
+        "numerator": "11984481236062226226339596948399198462813443412893798378083859944819008917733187",
+        "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112",
+        "bits": 248.30651304250068,
+        "at_least_120_bits": true
+      },
+      "canonical_tape_weighting_only": {
+        "log_t": 20,
+        "log_output_bytes": 20,
+        "tape_alloc_vars": 7,
+        "sampling_field_bits": 128,
+        "sumcheck_field_bits": 256,
+        "rows": [
+          {
+            "id": "S1v",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S1c",
+            "fresh_point_dimensions": [
+              30
+            ],
+            "total_degree_budget": 30
+          },
+          {
+            "id": "S1t",
+            "fresh_point_dimensions": [
+              32
+            ],
+            "total_degree_budget": 32
+          },
+          {
+            "id": "S2n",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S3n",
+            "fresh_point_dimensions": [
+              23,
+              20,
+              3
+            ],
+            "total_degree_budget": 46
+          },
+          {
+            "id": "S4b",
+            "fresh_point_dimensions": [
+              29
+            ],
+            "total_degree_budget": 29
+          },
+          {
+            "id": "S4c",
+            "fresh_point_dimensions": [
+              33
+            ],
+            "total_degree_budget": 33
+          },
+          {
+            "id": "S6",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S7",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "D1",
+            "fresh_point_dimensions": [
+              23
+            ],
+            "total_degree_budget": 23
+          },
+          {
+            "id": "D2",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D3",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D4",
+            "fresh_point_dimensions": [
+              26
+            ],
+            "total_degree_budget": 26
+          }
+        ],
+        "degree_union": 309,
+        "conditional_weighting_error": {
+          "numerator": "309",
+          "denominator": "340282366920938463463374607431768211456",
+          "bits": 119.72853697209563,
+          "at_least_120_bits": false
+        },
+        "scope": "tape fresh weights and D1-D4 only; excludes F256 sumchecks, other reductions, PCS, FS"
+      },
+      "pcs_proximity_only": {
+        "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+        "bits": 120.35924669020807,
+        "at_least_120_bits": true
+      },
+      "known_subtotal_only": {
+        "numerator": "11220387963577463646573908252239194116714789456602089332925964548505973553826355959630500143849969859088208980213778023060123919033092404710603784481668254815841274561694404168518641350561989178704801992965693205262421555",
+        "denominator": "7507516828804700229971157695509256861311759593549503536677899390762631562619102035585882667550377868102813670398736323674425114513177378970208628006283251780464736077311305583765122165932542262658029919446796008175958874206118555754043951955883300493459456",
+        "bits": 119.00969656439042,
+        "at_least_120_bits": false
+      }
+    },
+    {
+      "lt": 24,
+      "a": 30,
+      "lw": 12,
+      "output_log": 20,
+      "shout_terms": {
+        "collision_address": {
+          "numerator": "45",
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "bits": 249.50814690367034,
+          "at_least_120_bits": true
+        },
+        "collision_cycle_isolation": {
+          "numerator": "3",
+          "denominator": "14474011154664524427946373126085988481658748083205070504932198000989141204992",
+          "bits": 251.41503749927884,
+          "at_least_120_bits": true
+        },
+        "collision_sumcheck": {
+          "numerator": "3",
+          "denominator": "3618502788666131106986593281521497120414687020801267626233049500247285301248",
+          "bits": 249.41503749927884,
+          "at_least_120_bits": true
+        },
+        "lookup_linear_batch": {
+          "numerator": "1",
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "bits": 256.0,
+          "at_least_120_bits": true
+        },
+        "lookup_cycle_isolation": {
+          "numerator": "3",
+          "denominator": "14474011154664524427946373126085988481658748083205070504932198000989141204992",
+          "bits": 251.41503749927884,
+          "at_least_120_bits": true
+        },
+        "lookup_sumcheck": {
+          "numerator": "33",
+          "denominator": "28948022309329048855892746252171976963317496166410141009864396001978282409984",
+          "bits": 248.95560588064154,
+          "at_least_120_bits": true
+        }
+      },
+      "shout_conditional_union": {
+        "numerator": "21247848375047521860225275749094231091075042186145043501240466665452059288927979",
+        "denominator": "6703903964971298549787012499102923063739682910296196688861780721860882015036657696311699832888028142860007241185389755442211300841933827389208911373402112",
+        "bits": 247.4803637471568,
+        "at_least_120_bits": true
+      },
+      "canonical_tape_weighting_only": {
+        "log_t": 24,
+        "log_output_bytes": 20,
+        "tape_alloc_vars": 7,
+        "sampling_field_bits": 128,
+        "sumcheck_field_bits": 256,
+        "rows": [
+          {
+            "id": "S1v",
+            "fresh_point_dimensions": [
+              24
+            ],
+            "total_degree_budget": 24
+          },
+          {
+            "id": "S1c",
+            "fresh_point_dimensions": [
+              34
+            ],
+            "total_degree_budget": 34
+          },
+          {
+            "id": "S1t",
+            "fresh_point_dimensions": [
+              36
+            ],
+            "total_degree_budget": 36
+          },
+          {
+            "id": "S2n",
+            "fresh_point_dimensions": [
+              20
+            ],
+            "total_degree_budget": 20
+          },
+          {
+            "id": "S3n",
+            "fresh_point_dimensions": [
+              27,
+              20,
+              3
+            ],
+            "total_degree_budget": 50
+          },
+          {
+            "id": "S4b",
+            "fresh_point_dimensions": [
+              33
+            ],
+            "total_degree_budget": 33
+          },
+          {
+            "id": "S4c",
+            "fresh_point_dimensions": [
+              37
+            ],
+            "total_degree_budget": 37
+          },
+          {
+            "id": "S6",
+            "fresh_point_dimensions": [
+              24
+            ],
+            "total_degree_budget": 24
+          },
+          {
+            "id": "S7",
+            "fresh_point_dimensions": [
+              24
+            ],
+            "total_degree_budget": 24
+          },
+          {
+            "id": "D1",
+            "fresh_point_dimensions": [
+              23
+            ],
+            "total_degree_budget": 23
+          },
+          {
+            "id": "D2",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D3",
+            "fresh_point_dimensions": [
+              5
+            ],
+            "total_degree_budget": 5
+          },
+          {
+            "id": "D4",
+            "fresh_point_dimensions": [
+              30
+            ],
+            "total_degree_budget": 30
+          }
+        ],
+        "degree_union": 345,
+        "conditional_weighting_error": {
+          "numerator": "345",
+          "denominator": "340282366920938463463374607431768211456",
+          "bits": 119.56954744833448,
+          "at_least_120_bits": false
+        },
+        "scope": "tape fresh weights and D1-D4 only; excludes F256 sumchecks, other reductions, PCS, FS"
+      },
+      "pcs_proximity_only": {
+        "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+        "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+        "bits": 120.35924669020807,
+        "at_least_120_bits": true
+      },
+      "known_subtotal_only": {
+        "numerator": "12014641889464149817590845114109245703292731533232547994139452361220334096492960434688074270554631875400799397413335509645770074901600398093276173558386112730693751201603433679977582943000110409064893934606043367676366387",
+        "denominator": "7507516828804700229971157695509256861311759593549503536677899390762631562619102035585882667550377868102813670398736323674425114513177378970208628006283251780464736077311305583765122165932542262658029919446796008175958874206118555754043951955883300493459456",
+        "bits": 118.91102547689457,
+        "at_least_120_bits": false
+      }
+    }
+  ],
+  "premises": [
+    "fixed Boolean OHF, PC, Fetch and VK ROM before all challenges",
+    "uniform independent interactive F256 challenges; collision coordinate support q-2",
+    "source cubic nonzero-row lemma, exact public-factor degree schedule",
+    "all terminal claims discharged to identical tables and full F256 points"
+  ],
+  "excluded": [
+    "other reduction errors",
+    "tape sumcheck errors",
+    "PCS batching/ring switching/evaluation algebraic errors",
+    "hash binding/extraction losses",
+    "virtual consumer construction",
+    "literal single joint PCS",
+    "Fiat-Shamir theorem and losses"
+  ]
+}
