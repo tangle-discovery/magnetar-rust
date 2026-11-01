@@ -1,0 +1,59 @@
+{
+  "entries": [
+    {
+      "row": 11,
+      "seq": 11,
+      "at": 1793504303802,
+      "priority": 0,
+      "event": {
+        "type": "tool-outcome",
+        "outcome": {
+          "receipt": "spawn_worker#2",
+          "tool": "spawn_worker",
+          "ok": true,
+          "value": {
+            "error": "budget-exhausted",
+            "reason": "the run pool refused this spawn: tokens has 0 free now and 120000 held by your running workers, which a spawn waits for (this spawn asked for budget.maxTokens 180000); your own turns draw tokens from this same pool before a retry is admitted, so ask for well under 120000; or ask the caller for a larger root budget",
+            "shortfalls": [
+              {
+                "channel": "tokens",
+                "requested": 180000,
+                "free": 0,
+                "held": 120000
+              }
+            ],
+            "live": 2,
+            "freeSlots": 8
+          },
+          "elapsedMs": 1463
+        }
+      }
+    },
+    {
+      "row": 12,
+      "seq": 12,
+      "at": 1793504368220,
+      "priority": 0,
+      "event": {
+        "type": "acknowledgement",
+        "acknowledgement": {
+          "seqs": [
+            9
+          ],
+          "by": "turn-completed",
+          "attempt": 4
+        }
+      }
+    }
+  ],
+  "nextRow": 13,
+  "remaining": 0,
+  "truncated": false,
+  "bounds": {
+    "sinceRow": 11,
+    "limit": 5,
+    "maxBytes": 5000,
+    "usedBytes": 790
+  },
+  "priorRows": 0
+}
