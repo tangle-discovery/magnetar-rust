@@ -1,0 +1,172 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T05:48:08.210118+00:00",
+  "source_before": "f1b9fcf",
+  "source_worker": "e87e637",
+  "integration_domain": "magnetar-m3-c3-requested-cycles-tape-f256-v3",
+  "scope": "Matched Fibonacci binding-control proof at requested8192; padded rows256/retired178. Exact same seed, program, public output and155-byte key. Not a paper-scale result.",
+  "input_sha256": "73fc20be6e5d5a3780981e362e7736583ddcb2d74608911941153602f3e2675e",
+  "before": {
+    "sha256": "f9ce23159eb6957fe967eaea2d6b7a6b1077c30945fdae892d4fd5ac9a44d67a",
+    "total_bytes": 473348,
+    "log_t": 8,
+    "retired": 178,
+    "header_bytes": 16,
+    "section_framing_bytes": 44,
+    "sections": [
+      {
+        "ordinal": 0,
+        "name": "requested_cycles",
+        "payload_bytes": 4
+      },
+      {
+        "ordinal": 1,
+        "name": "virtual_spartan",
+        "payload_bytes": 8620
+      },
+      {
+        "ordinal": 2,
+        "name": "registers",
+        "payload_bytes": 52548
+      },
+      {
+        "ordinal": 3,
+        "name": "ram",
+        "payload_bytes": 78176
+      },
+      {
+        "ordinal": 4,
+        "name": "tape",
+        "payload_bytes": 26044
+      },
+      {
+        "ordinal": 5,
+        "name": "scan",
+        "payload_bytes": 24144
+      },
+      {
+        "ordinal": 6,
+        "name": "state",
+        "payload_bytes": 2424
+      },
+      {
+        "ordinal": 7,
+        "name": "shift",
+        "payload_bytes": 5588
+      },
+      {
+        "ordinal": 8,
+        "name": "store",
+        "payload_bytes": 4640
+      },
+      {
+        "ordinal": 9,
+        "name": "shout",
+        "payload_bytes": 4436
+      },
+      {
+        "ordinal": 10,
+        "name": "mosaic",
+        "payload_bytes": 266664
+      }
+    ]
+  },
+  "after": {
+    "sha256": "8e0d62b611b686173934df2cd4a22e808ba48519f53983881b1d3989bb901fb2",
+    "total_bytes": 473364,
+    "log_t": 8,
+    "retired": 178,
+    "header_bytes": 16,
+    "section_framing_bytes": 44,
+    "sections": [
+      {
+        "ordinal": 0,
+        "name": "requested_cycles",
+        "payload_bytes": 4
+      },
+      {
+        "ordinal": 1,
+        "name": "virtual_spartan",
+        "payload_bytes": 8620
+      },
+      {
+        "ordinal": 2,
+        "name": "registers",
+        "payload_bytes": 52548
+      },
+      {
+        "ordinal": 3,
+        "name": "ram",
+        "payload_bytes": 78176
+      },
+      {
+        "ordinal": 4,
+        "name": "tape",
+        "payload_bytes": 26060
+      },
+      {
+        "ordinal": 5,
+        "name": "scan",
+        "payload_bytes": 24144
+      },
+      {
+        "ordinal": 6,
+        "name": "state",
+        "payload_bytes": 2424
+      },
+      {
+        "ordinal": 7,
+        "name": "shift",
+        "payload_bytes": 5588
+      },
+      {
+        "ordinal": 8,
+        "name": "store",
+        "payload_bytes": 4640
+      },
+      {
+        "ordinal": 9,
+        "name": "shout",
+        "payload_bytes": 4436
+      },
+      {
+        "ordinal": 10,
+        "name": "mosaic",
+        "payload_bytes": 266664
+      }
+    ]
+  },
+  "delta_bytes": 16,
+  "section_delta_bytes": {
+    "requested_cycles": 0,
+    "virtual_spartan": 0,
+    "registers": 0,
+    "ram": 0,
+    "tape": 16,
+    "scan": 0,
+    "state": 0,
+    "shift": 0,
+    "store": 0,
+    "shout": 0,
+    "mosaic": 0
+  },
+  "key_before_bytes": 155,
+  "key_after_bytes": 155,
+  "source_sha256": {
+    "crates/mprove/examples/factor_diff.rs": "23ccff70e49ca2febdb1cd303a85a7a43253d85b2cc5e0c7e3ba403b521d3472",
+    "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+    "crates/mprove/src/tape_f256_tests.rs": "57d81c48b0350358ef496cb8d4d17779d30f2b73a1164bf51f945464044c923d",
+    "crates/msumcheck/src/compact.rs": "44517d51f8bcbb00c52bb55ae41447c3e71d7a163a90b7301b9a237d8e70c6c9",
+    "crates/mprove/src/c3.rs": "3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9"
+  },
+  "security_bits_established": 0,
+  "workspace_gates": {
+    "passed": 563,
+    "failed": 0,
+    "ignored": 2,
+    "suites": 61
+  },
+  "native_gates": "14 selfcheck/0skips; current-binding and34FIPS pass on isolated domain-v3 candidate; matched seed current-binding controls also pass.",
+  "remaining": "Virtual consumers, joint PCS, complete interactive/noninteractive bound, guest ceilings and outside acceptance remain open.",
+  "measurement_canary": "Earlier independent random-seed native proofs had different trace sizes and were rejected as a matched comparison; reran with the exact baseline seed."
+}

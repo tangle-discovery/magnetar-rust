@@ -1,0 +1,117 @@
+{
+  "source_commit": "e87e637c9ae9531bc92fe28a2d1f24d8e7e5b929",
+  "input_hex": "ae92088507dc9ad5d5ae11000786054c227d5154ade60843dd9c8554b692eca7",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/review-tape/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/review-tape/target/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/review-tape/target/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/review-tape/target/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/review-tape/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/review-tape/target/release/libmhash.rlib",
+        "/home/agent/workspace/review-tape/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-tape/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/review-tape/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-tape/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/review-tape/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-tape/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/check-binding",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/vk.bin",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/public.json",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/proof.bin",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/review-tape/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/root-b/tape-matched/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "73fc20be6e5d5a3780981e362e7736583ddcb2d74608911941153602f3e2675e",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "ae514270dbf9d58a3ffcf7457820bf622407a8ad166d7ac1c360c77f8e306ff8",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "8e0d62b611b686173934df2cd4a22e808ba48519f53983881b1d3989bb901fb2",
+    "public.json": "538936e181f9ea2ee0840ea09624549c048d4d912c32d962d523ac75eba2f93d",
+    "command-3.log": "b2e2f522d29791e40800112e629f9d2e20f91217c00b9910ffb6ce32b06e25d9",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "49bb52ea5ccf2e0125f48eb5f589e5ff84fcfed456205d9ef59957d926b2914b",
+    "command-5.log": "1c118f0b561781f773b67f91c039171556061f2ea656beb8f91c9eed30d62f85",
+    "magnetar-preprocess": "9f3177a741169d97a6418133b588b99d7a282b555f42ab49fad35616c839e964",
+    "magnetar-prove": "d3c38ca47b9630fb8dd66ce90a68dbf5fb78dd745f0aada741b49af9f1928131",
+    "magnetar-verify": "1bee13e4b5ce6b1d95b146d4f1262321d336e58a169a945a1b8c68647f1b4afb",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}
