@@ -1,0 +1,149 @@
+{
+  "utc": "2026-11-01T04:14:06.024211+00:00",
+  "source_commit": "c70f2cee8beae70bc8f60abc046f5856e44eeb52",
+  "status": "Keccak budget pass=False; counted instructions=5078; true-trace growth=UNKNOWN",
+  "scope": "first measured algorithm checkpoint; no integration proposal; remaining gates UNKNOWN",
+  "model_cost": "UNKNOWN",
+  "files": {
+    "artifacts/verify-growth/recovery-b/keccak/session.json": {
+      "bytes": 620,
+      "sha256": "cc2ff051a74e05dad83e93168fc9c9f07f1bfe6fdf7d4d771ed5ee2d689743c3"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/canonical-profile.json": {
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/admission.json": {
+      "bytes": 13791,
+      "sha256": "604843a857031d69a39ef23109f36a603e054bfcac9a872931584328d192075f"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/failures.json": {
+      "bytes": 1376,
+      "sha256": "e3126a4410b913bba94d2966bdd35e9b93e10b86e0dd187d74dcd68ab166f3fd"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/rustup-init.sh": {
+      "bytes": 29915,
+      "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/toolchain-command.json": {
+      "bytes": 250,
+      "sha256": "57dfec07ffcf1099f2233d0bf63eb6bb28e806786d9c87197632c2eda6853d27"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/toolchain-install.log": {
+      "bytes": 1531,
+      "sha256": "efe802f5666f5abc1f0b3468a071598ef9683a118b061698499bc33266012496"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/gen-variable-complement.py": {
+      "bytes": 14658,
+      "sha256": "4f45d7d2453c06bbb9882cd5fef3a7357bd7727cd46f7058440449bb1e0028da"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/build-release.log": {
+      "bytes": 38496,
+      "sha256": "f726955caf253e6d0cc91bd092ce211478a991b9a3f2ef05d0ae7f425fc16034"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/target-install.log": {
+      "bytes": 37,
+      "sha256": "831ad8906cd548d1be0b512110752469e0a5b4f23e8ea459eb4bf438761bef31"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/search-masks.c": {
+      "bytes": 2921,
+      "sha256": "e478d6575fee0516dd739d044afe57d29bfed34a1cbff9bb03e60a9f377b49b1"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/mask-search.log": {
+      "bytes": 273,
+      "sha256": "b199704856adf1670a917e9b59b926ae0e5c58a99eda1c3e3c888c30d57f27c8"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/mask-schedule.json": {
+      "bytes": 536,
+      "sha256": "137ba7e148153e87b772a645d502a3bf6f1982737f801947c0dc0ee263669805"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/generate-variable.log": {
+      "bytes": 148,
+      "sha256": "be0e297fad3ca1eb4f175bc2ce66fddfce91c30fd88c6345615bc5714a5ef0b0"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/build-receipt.json": {
+      "bytes": 5261,
+      "sha256": "3d92c4898c7bbe2364296b57659266b157a27cddab94888fc365a106aac28b69"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/native-run.rs": {
+      "bytes": 708,
+      "sha256": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/native-normalize-run.rs": {
+      "bytes": 651,
+      "sha256": "4c769523139bb596ba4eb1ff14434cfd7f421d212bbc64e76fee863cd0d9f784"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/measure.py": {
+      "bytes": 4850,
+      "sha256": "635bf84a606f817eb9a4d38a62b7a5d1494b42c08fb90d9f7e4f1209795931b1"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/first-native.log": {
+      "bytes": 124,
+      "sha256": "323b0a06eabe078f4595a33b556cb93fb52ee8af496a824c2a8daf1027411e7e"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/fresh-seeds.json": {
+      "bytes": 639,
+      "sha256": "a1717cddc0fdc47281bbc23c17adbdf58c87931b7194c3b62c231454f17959c4"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/gen-based-mapped-complement.py": {
+      "bytes": 14410,
+      "sha256": "32f36ba25fea2d6b29edd3afc221e32c90b83c9c990609467234ee60476cc09c"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/measure.py": {
+      "bytes": 4838,
+      "sha256": "0d43c0368f882e58cdf0c9599e67e93c83e65a94b1cc45d0673c19abba5f9c47"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/native-run.rs": {
+      "bytes": 708,
+      "sha256": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/native-normalize-run.rs": {
+      "bytes": 651,
+      "sha256": "4c769523139bb596ba4eb1ff14434cfd7f421d212bbc64e76fee863cd0d9f784"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/build.py": {
+      "bytes": 2296,
+      "sha256": "7ef37ef046f296e87588bd1d0a2138acc32fa59d70461aae44f83d31786568a9"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/reference-check.py": {
+      "bytes": 1867,
+      "sha256": "9c61a9dc8c02827d97fedb2c8396da40a9ed3c50d1102f422747a63423145a7e"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/inherited/cli-check.py": {
+      "bytes": 3845,
+      "sha256": "a80650f46950e2ec2669d4b674db5a33f77b206b788ec72f3e6dc16ccaaf8ecf"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/control-5081/main.rs": {
+      "bytes": 121305,
+      "sha256": "d141f47e2033799dfecf9b34d58905b6fbb56f4afea9e25c30366f7c3865b305"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/control-5081/keccak-f1600.elf": {
+      "bytes": 24768,
+      "sha256": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/control-5081/raw.elf": {
+      "bytes": 25560,
+      "sha256": "84a4a23c80768acb59f6eb1ceb94cffb86ca4bfe7e22b00849527b907b032d08"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/control-5081/rebuilt.elf": {
+      "bytes": 24768,
+      "sha256": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/variable-complement/main.rs": {
+      "bytes": 121235,
+      "sha256": "b737b9259c7145cd3ecc36cef58c8df781d3401c25f9279fd6ffcef3ac626bd5"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/variable-complement/raw.elf": {
+      "bytes": 25560,
+      "sha256": "8a2450ca17c2b65f87ca204a168cb16b63e372545834f9ae30351da0f6682a00"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/variable-complement/keccak-f1600.elf": {
+      "bytes": 24768,
+      "sha256": "818acd35bb9307198cccc92c769230e84aff5b87efd9b3ff4e9cc5864c2e63ef"
+    },
+    "artifacts/verify-growth/recovery-b/keccak/first-native/receipt.json": {
+      "bytes": 192086,
+      "sha256": "0404452440c790c93b6944e8fe8aaab4b7372525e6e81516dda7c076f5f4564a"
+    }
+  }
+}
