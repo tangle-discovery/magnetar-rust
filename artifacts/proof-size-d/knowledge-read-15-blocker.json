@@ -1,0 +1,23 @@
+{
+  "kind": "concrete-knowledge-blocker",
+  "observedUTC": "2026-11-01T11:36:13.090476+00:00",
+  "receipt": "knowledge_read#15",
+  "tool": "knowledge_read",
+  "arguments": {
+    "pageId": "magnetar-rust-sandbox-work-proof-size-d"
+  },
+  "ok": false,
+  "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 609 s); 8 writer(s) still queued",
+  "elapsedMs": 175871,
+  "pendingCallDoNotDuplicate": "knowledge_record#16 (explicit successor recovery evidence)",
+  "successors": [
+    "magnetar-rust-sandbox-20261101d:s2:s3",
+    "magnetar-rust-sandbox-20261101d:s2:s4",
+    "magnetar-rust-sandbox-20261101d:s2:s5"
+  ],
+  "route": "Continue source work in existing resumed sessions, keep checked commits in restricted refs, consume pending record outcome, then update main work page only after a fresh successful digest. No duplicate pending calls and no empty scientific result inferred from deadline settlement.",
+  "nativeReceipt": "New successor physical bindings remain pending; prior native identities and canonical resource hashes preserved.",
+  "establishedBits": 0,
+  "targetBits": 120,
+  "dispute": "c309bb08b9af remains open"
+}
