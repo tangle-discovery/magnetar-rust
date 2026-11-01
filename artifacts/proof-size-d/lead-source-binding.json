@@ -1,0 +1,51 @@
+{
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-842a85c41f5b",
+  "nativeSandboxID": "sandbox-842a85c41f5b",
+  "identity_scope": "Configured branch suffix; independent platform receipt not yet available",
+  "hashes": {
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "gaps.json": "53c32e7327c3567db1d1a06068630ef5442b32be33055ed129a78bb1042be17d",
+    "crates/mmem/src/shout.rs": "26c2572b6ee1c6b4023bbb52e24804a058f10cd800a0dddb9898387678a742e5",
+    "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201"
+  },
+  "production_changes": false,
+  "build_first_attempt": {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 127,
+    "stderr": "/bin/bash: line 1: cargo: command not found",
+    "next_route": "Provision toolchain; retry exact offline build, then current-binding and selfcheck"
+  },
+  "security": {
+    "established": 0,
+    "target": 120,
+    "conditional_tape": "309/2^256, excluding nine sumchecks/PCS/NI"
+  },
+  "dispute": "c309bb08b9af open",
+  "toolchain_repair": {
+    "compiler": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "second_attempt_exit": 101,
+    "second_attempt_error": "could not execute process sccache rustc -vV: No such file or directory (os error 2)",
+    "third_attempt_argv": [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "third_attempt_exit": 0,
+    "elapsed_seconds": 24.25,
+    "build_log": "artifacts/proof-size-d/build-offline.log"
+  }
+}

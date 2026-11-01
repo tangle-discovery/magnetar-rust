@@ -1,0 +1,34 @@
+{
+  "/home/agent/skills/be-ambitious/SKILL.md": {
+    "bytes": 3085,
+    "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+  },
+  "/home/agent/skills/profile-authoring/SKILL.md": {
+    "bytes": 17241,
+    "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  },
+  "/home/agent/skills/reader-quality/SKILL.md": {
+    "bytes": 9311,
+    "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+  },
+  "/home/agent/skills/research-director/SKILL.md": {
+    "bytes": 17314,
+    "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "/home/agent/inputs/commission.md": {
+    "bytes": 37640,
+    "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025"
+  },
+  "/home/agent/inputs/previous.md": {
+    "bytes": 3303,
+    "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+  },
+  "/home/agent/inputs/claims.json": {
+    "bytes": 17720,
+    "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+  },
+  "review/plan.md": {
+    "bytes": 21022,
+    "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+  }
+}
