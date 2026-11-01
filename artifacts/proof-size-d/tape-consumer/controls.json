@@ -1,0 +1,1202 @@
+[
+  {
+    "name": "fibonacci",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "fibonacci",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "fibonacci",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "fibonacci",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "fibonacci",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "fibonacci",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "fibonacci",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "fibonacci",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "fibonacci",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "fibonacci",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "hot-cell-increment",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "stream-copy",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "stream-copy",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "stream-copy",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "stream-copy",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "stream-copy",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "stream-copy",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "stream-copy",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "stream-copy",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "stream-copy",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "stream-copy",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "pointer-chase",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "binary-search",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "binary-search",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "binary-search",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "binary-search",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "binary-search",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "binary-search",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "binary-search",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "binary-search",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "binary-search",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "binary-search",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "radix-sort-u64",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "lz4-decode",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "varint-decode",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "varint-decode",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "varint-decode",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "varint-decode",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "varint-decode",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "varint-decode",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "varint-decode",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "varint-decode",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "varint-decode",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "varint-decode",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "sha256",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "sha256",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "sha256",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "sha256",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "sha256",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "sha256",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "sha256",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "sha256",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "keccak-f1600",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "sha256-merkle-path",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-transfer",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-transfer-from",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "erc20-mixed-block",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "evm-erc20-transfer",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "edge-None",
+    "control": "missing",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "edge-None",
+    "control": "duplicate",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_byte",
+    "rejected_by": "bit packing"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_byte_packing_consistent",
+    "rejected_by": "event bytes/public table"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_direction",
+    "rejected_by": "direction/flags"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_length",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_offset",
+    "rejected_by": "offset/length"
+  },
+  {
+    "name": "edge-None",
+    "control": "nonboolean_flag",
+    "rejected_by": "flag Booleanity"
+  },
+  {
+    "name": "edge-None",
+    "control": "nonboolean_byte_bit",
+    "rejected_by": "byte Booleanity"
+  },
+  {
+    "name": "edge-None",
+    "control": "byte_range",
+    "rejected_by": "byte range"
+  },
+  {
+    "name": "edge-None",
+    "control": "forged_prefix_counter",
+    "rejected_by": "event prefix link"
+  },
+  {
+    "name": "edge-None",
+    "control": "extra_posthalt",
+    "rejected_by": "end condition/extra event"
+  },
+  {
+    "name": "edge-None",
+    "control": "reordered",
+    "rejected_by": "execution order"
+  },
+  {
+    "name": "edge-None",
+    "control": "forged_final_counter",
+    "rejected_by": "final counter/length"
+  },
+  {
+    "name": "edge-None",
+    "control": "changed_public_length",
+    "rejected_by": "final counter/length"
+  }
+]

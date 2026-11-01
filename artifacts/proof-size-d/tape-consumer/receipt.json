@@ -1,0 +1,387 @@
+{
+  "kind": "evidence",
+  "scope": "actual production VM + independent host relation; DESIGN reduction, no proof generated",
+  "source_commit": "c25455ea0635d49609e3c2a929f300a2e59411e5",
+  "source_sha256": {
+    "crates/mvm/src/abi.rs": "0e85e79ab67f0e7abbc0c0d1e6ef129d04fca7504b96c2d802919c28057206c5",
+    "crates/mvm/src/decode.rs": "58aef3c2490fe6767e3336b2bdac70b6819558d0d4c9abbfd8df638f4012e95f",
+    "crates/mvm/src/elf.rs": "6babe82be734ee823b6d208931de4f225b8b47c5d40a9010cbe5f7493335d764",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+    "crates/mvm/src/lib.rs": "fed39a91a1f75fd75973f34bafd6100eb0364fb68919cfe86d58dc1162246cb6",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mvm/src/rom.rs": "9d57ca96697eb00e4e7cc15f5b76cb95df1eb0d874ab7369ac706b92140c6f82",
+    "crates/mvm/src/sha256.rs": "e69b00446856e405f59099dd091bda2be1f5deb11d5738084e6f8df34bd59186",
+    "crates/mvm/src/virt.rs": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8",
+    "artifacts/proof-size-d/tape-consumer/vm_events.rs": "47782c77712560f41b4c7e83dfc27655c8e839636a0823c774c6490a94b70816",
+    "artifacts/proof-size-d/tape-consumer/replay.py": "5659b8ac2ff363f832f682f0219b4e474ddbaffacdfeb68a9f9484bd5b705cf0"
+  },
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "binary_sha256": "8400c1a5d162939f672e6ddc6a4366369e74e18f16c0543ac19abdf7b1520eb6",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "argv": [
+    [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "--crate-name",
+      "mvm",
+      "--crate-type",
+      "rlib",
+      "-C",
+      "opt-level=3",
+      "/home/agent/workspace/repo/crates/mvm/src/lib.rs",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/libmvm.rlib"
+    ],
+    [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/vm_events.rs",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/libmvm.rlib",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/stream-copy.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/pointer-chase.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/binary-search.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/lz4-decode.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/varint-decode.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/sha256.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/edge-None.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/edge-len0.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/edge-len9.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/edge-kind.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ],
+    [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/native/vm_events",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/edge-exit.elf",
+      "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    ]
+  ],
+  "hardware": {
+    "platform": "Linux-6.8.0-101-generic-x86_64-with-glibc2.41",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                10\nCPU(s) scaling MHz:                      87%\nCPU max MHz:                             4600.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6399.96\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nVirtualization:                          VT-x\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                1.5 MiB (6 instances)\nL3 cache:                                12 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Mitigation; Microcode\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             KVM: Mitigation: VMX disabled\nVulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+    "cpu_quota": "800000 100000\n"
+  },
+  "cases": [
+    {
+      "name": "fibonacci",
+      "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+      "retired": 108,
+      "virtual_rows": 65536,
+      "ecalls": 6,
+      "events": 5,
+      "reads": 4,
+      "writes": 1,
+      "input_valid_lanes": 32,
+      "output_bytes": 8
+    },
+    {
+      "name": "hot-cell-increment",
+      "elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+      "retired": 27,
+      "virtual_rows": 65536,
+      "ecalls": 6,
+      "events": 5,
+      "reads": 4,
+      "writes": 1,
+      "input_valid_lanes": 32,
+      "output_bytes": 8
+    },
+    {
+      "name": "stream-copy",
+      "elf_sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9",
+      "retired": 49,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "pointer-chase",
+      "elf_sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c",
+      "retired": 241,
+      "virtual_rows": 65536,
+      "ecalls": 6,
+      "events": 5,
+      "reads": 4,
+      "writes": 1,
+      "input_valid_lanes": 32,
+      "output_bytes": 8
+    },
+    {
+      "name": "binary-search",
+      "elf_sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec",
+      "retired": 57,
+      "virtual_rows": 65536,
+      "ecalls": 6,
+      "events": 5,
+      "reads": 4,
+      "writes": 1,
+      "input_valid_lanes": 32,
+      "output_bytes": 8
+    },
+    {
+      "name": "radix-sort-u64",
+      "elf_sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699",
+      "retired": 67,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "lz4-decode",
+      "elf_sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a",
+      "retired": 414,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "varint-decode",
+      "elf_sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652",
+      "retired": 638,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "retired": 3807,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "keccak-f1600",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "retired": 5135,
+      "virtual_rows": 65536,
+      "ecalls": 30,
+      "events": 29,
+      "reads": 4,
+      "writes": 25,
+      "input_valid_lanes": 32,
+      "output_bytes": 200
+    },
+    {
+      "name": "sha256-merkle-path",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "retired": 32651,
+      "virtual_rows": 65536,
+      "ecalls": 9,
+      "events": 8,
+      "reads": 4,
+      "writes": 4,
+      "input_valid_lanes": 32,
+      "output_bytes": 32
+    },
+    {
+      "name": "erc20-transfer",
+      "elf_sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59",
+      "retired": 103,
+      "virtual_rows": 65536,
+      "ecalls": 14,
+      "events": 13,
+      "reads": 4,
+      "writes": 9,
+      "input_valid_lanes": 32,
+      "output_bytes": 72
+    },
+    {
+      "name": "erc20-transfer-from",
+      "elf_sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f",
+      "retired": 137,
+      "virtual_rows": 65536,
+      "ecalls": 18,
+      "events": 17,
+      "reads": 4,
+      "writes": 13,
+      "input_valid_lanes": 32,
+      "output_bytes": 104
+    },
+    {
+      "name": "erc20-mixed-block",
+      "elf_sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff",
+      "retired": 560,
+      "virtual_rows": 65536,
+      "ecalls": 22,
+      "events": 21,
+      "reads": 4,
+      "writes": 17,
+      "input_valid_lanes": 32,
+      "output_bytes": 136
+    },
+    {
+      "name": "evm-erc20-transfer",
+      "elf_sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0",
+      "retired": 2490,
+      "virtual_rows": 65536,
+      "ecalls": 14,
+      "events": 13,
+      "reads": 4,
+      "writes": 9,
+      "input_valid_lanes": 32,
+      "output_bytes": 72
+    },
+    {
+      "name": "edge-None",
+      "elf_sha256": "490a949c073f931afe869d19da836e21338cbb06524272f0f600f1d0e80d901e",
+      "retired": 61,
+      "virtual_rows": 65536,
+      "ecalls": 18,
+      "events": 16,
+      "reads": 8,
+      "writes": 8,
+      "input_valid_lanes": 33,
+      "output_bytes": 36
+    },
+    {
+      "name": "edge-len0",
+      "elf_sha256": "5d37dddd9577fe74f664289320751971f096f8c849f0200577929baf5599f7b4",
+      "fault": {
+        "type": "fault",
+        "name": "EcallBadLen { a1: 0 }"
+      }
+    },
+    {
+      "name": "edge-len9",
+      "elf_sha256": "099b65baa59b0fef9eaed8bc055856115d19757278a48a3eda4a2581f3e42b4a",
+      "fault": {
+        "type": "fault",
+        "name": "EcallBadLen { a1: 9 }"
+      }
+    },
+    {
+      "name": "edge-kind",
+      "elf_sha256": "89b75357a1ac2af456611315a8bc2bec8123c0f01bf884924d9666640ac54abb",
+      "fault": {
+        "type": "fault",
+        "name": "EcallInvalidA7 { a7: 4 }"
+      }
+    },
+    {
+      "name": "edge-exit",
+      "elf_sha256": "ec95579579976190ef34ae4232809b5bcf660ae6d90b5df52b6560004bfa87f0",
+      "fault": {
+        "type": "fault",
+        "name": "ExitNonzero { a0: 1 }"
+      }
+    }
+  ],
+  "honest": 16,
+  "malformed_rejected": 240,
+  "vm_faults": 4,
+  "event_count": 177,
+  "elapsed_seconds": 0.26382017135620117,
+  "prior_terminal_target": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "prior_terminal_rerun": false,
+  "security_established_bits": 0,
+  "security_target_bits": 120
+}

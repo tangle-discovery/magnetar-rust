@@ -1,0 +1,29 @@
+{
+  "first_commit": {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "commit",
+      "-m",
+      "Register source-bound publicIO consumer design and ownership"
+    ],
+    "exit": 128,
+    "stderr": "Author identity unknown; fatal: unable to auto-detect email address",
+    "repair": [
+      "git -C repo config user.name Codex",
+      "git -C repo config user.email codex@openai.com"
+    ],
+    "outcome": "c25455ea0635d49609e3c2a929f300a2e59411e5 pushed configured restricted ref"
+  },
+  "toolchain": {
+    "initial": "rustc and cargo absent from PATH; no toolchain in /opt/toolchains or home caches",
+    "repair": "official rustup minimal1.90.0; reused supported cargo cache /opt/cache/cargo",
+    "log": "toolchain-install.log"
+  },
+  "pending_knowledge": [
+    "knowledge_read#2: guessed proposer page; do not repeat",
+    "knowledge_search#3: tape redesign search; do not repeat",
+    "knowledge_read#4: prior Shout note; do not repeat"
+  ]
+}
