@@ -23,5 +23,27 @@ def main():
         argv=[sys.executable,str(target/'replay.py'),'--rustc',rustc]
         result=subprocess.run(argv,cwd=repo,text=True,check=True,capture_output=True)
         print(result.stdout,end='')
+        # Compile the exact extracted production factor-kind function, then
+        # compare every occurrence to the published geometry manifest.
+        kinds=target/'current-kinds.rs';kinds.write_text(unfence(p/'current-kinds.rs.md'))
+        subprocess.run([rustc,'--edition=2021',str(kinds),'-o',str(target/'current-kinds')],check=True,capture_output=True)
+        output=subprocess.run([str(target/'current-kinds')],check=True,text=True,capture_output=True).stdout
+        current=json.loads(unfence(p/'current-leaves.json.md'))
+        expected={}
+        for i,stage in enumerate(current['stages']):
+            for leaf in stage['base_occurrences']:
+                expected[(i,leaf['product'],leaf['factor'])]=(leaf['component'],leaf['positions'])
+        actual={};public=0
+        for line in output.splitlines():
+            parts=line.split(' ',5);key=tuple(map(int,parts[:3]))
+            if parts[3]=='public':public+=1
+            else:actual[key]=(int(parts[4]),json.loads(parts[5]))
+        assert actual==expected and len(actual)==56 and public==114
+        schedules=json.loads(unfence(p/'design-schedules.json.md'))
+        for s in schedules:
+            degrees=[sum(i in f['positions'] for f in s['factors']) for i in range(s['n']+s['a']+6)]
+            assert degrees==s['round_degrees']==[2]*3+[2]*s['a']+[s['a']+2]*(s['n']+3)
+            assert sum(degrees)==s['sum_degrees']
+        print('GEOMETRY REPLAY PASS current_base=56 direct=5 public=114 DESIGN_schedules=20')
         print('KNOWLEDGE SOURCE REPLAY PASS; immutable fenced source and ELF images only')
 if __name__=='__main__':main()
