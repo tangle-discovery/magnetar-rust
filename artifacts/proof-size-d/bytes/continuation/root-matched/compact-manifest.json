@@ -1,0 +1,24 @@
+{
+  "files": 38,
+  "characters": 235670,
+  "sha256": "e931c72fc6555683849515f46c589237494c0bea8f5a221326c3915360ab9b70",
+  "main_expected_digest": "sha256:a5699e435571704add6dd9236fe18a46f8ceeacdf0a23d3232b16f5bb12e7f5f",
+  "checked_commit": "a8fdfb831185432051a48c61baa6407ac005e232",
+  "immutable_input_pages": [
+    "artifacts/proof-size-d/bytes/account.py.md",
+    "artifacts/proof-size-d/bytes/params.jsonl.md",
+    "artifacts/root-d/baseline/current-binding/proof.bin.md",
+    "artifacts/root-d/baseline/current-binding/vk.bin.md",
+    "artifacts/root-d/baseline/current-binding/input.bin.md",
+    "artifacts/root-d/baseline/current-binding/public.json.md",
+    "artifacts/root-d/post-terminal/matched-binding/proof.bin.md",
+    "artifacts/root-d/post-terminal/matched-binding/vk.bin.md",
+    "artifacts/root-d/post-terminal/matched-binding/input.bin.md",
+    "artifacts/root-d/post-terminal/matched-binding/public.json.md",
+    "artifacts/prover-rate/d/profile/encoded/e20__proof.bin.gz.b64.md",
+    "artifacts/prover-rate/d/profile/encoded/e20__vk.bin.gz.b64.md",
+    "artifacts/prover-rate/d/profile/encoded/input.bin.gz.b64.md",
+    "artifacts/prover-rate/d/profile/encoded/guests__scale__bin__fibonacci-scale.e20.elf.gz.b64.md"
+  ],
+  "note": "No unchanged owner binary page is republished. Inputs must be present; missing inputs fail the rerun."
+}

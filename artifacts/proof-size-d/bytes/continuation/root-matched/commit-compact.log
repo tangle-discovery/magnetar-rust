@@ -1,0 +1,9 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba a8fdfb8] Freeze compact Knowledge rerun and exact replay compiler for checked bytes
+ 10 files changed, 407 insertions(+), 12 deletions(-)
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/commit.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/handoff-body.txt
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/inherited-e20-binding.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/push.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/replay-compiler.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/required-gate-logs.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/required-gates.json
