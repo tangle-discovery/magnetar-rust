@@ -1,0 +1,37 @@
+warning: function `seed_prefix` is never used
+   --> guests/src/sha256-merkle-path/word_sha.rs:253:8
+    |
+253 | pub fn seed_prefix(seed: [u32;8]) -> [u32;8] {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `seed_hash` is never used
+   --> guests/src/sha256-merkle-path/word_sha.rs:267:8
+    |
+267 | pub fn seed_hash(seed:[u32;8],prefix:[u32;8],word8:u32,bits:u32)->[u32;8] {
+    |        ^^^^^^^^^
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 6 warnings emitted
+
+3023b015c02d8038c56d6b12068c6398f982c3b0faffaae1b0a2a41256e0a74c  guests/src/sha256-merkle-path/main.rs
+f577e287c72365cd6347bf35b0bef2333e7feda3b09c7f142368bb624044cae7  guests/link.ld
+a597cda516a6822406daad003d8d3efbbc0f68238acd16b933729c6837441f47  benches/merkle-e/seed-dag-partitioned/rebuild/guest.raw.elf
+e46523ba28132d07bf1e938dc9cab6bbd0adf6ad979f83bcc1d2c7fde8f524c1  benches/merkle-e/seed-dag-partitioned/rebuild/guest.elf

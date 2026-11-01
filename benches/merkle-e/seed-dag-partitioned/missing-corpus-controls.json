@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "/usr/bin/python3",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/sha256-merkle-path.elf",
+      "--seeds",
+      "benches/merkle-e/seed-dag-partitioned/definitely-missing-seeds.json",
+      "--out",
+      "benches/merkle-e/seed-dag-partitioned/missing-corpus-control"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 196, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 131, in main\n    raise FileNotFoundError(f\"explicit seed corpus is not a regular file: {seed_path}\")\nFileNotFoundError: explicit seed corpus is not a regular file: benches/merkle-e/seed-dag-partitioned/definitely-missing-seeds.json\n"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-O",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/sha256-merkle-path.elf",
+      "--seeds",
+      "benches/merkle-e/seed-dag-partitioned/definitely-missing-seeds.json",
+      "--out",
+      "benches/merkle-e/seed-dag-partitioned/missing-corpus-control"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 196, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 131, in main\n    raise FileNotFoundError(f\"explicit seed corpus is not a regular file: {seed_path}\")\nFileNotFoundError: explicit seed corpus is not a regular file: benches/merkle-e/seed-dag-partitioned/definitely-missing-seeds.json\n"
+  }
+]

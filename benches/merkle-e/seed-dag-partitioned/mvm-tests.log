@@ -1,0 +1,19 @@
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/workloads.rs (target/release/deps/workloads-ddda4061629b9323)
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

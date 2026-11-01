@@ -1,0 +1,155 @@
+{
+  "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+  "rows": {
+    "seed-dag": {
+      "elf_sha256": "976ed853ed81d4fbeb7ed67b078c94e4a83f2cc30f3c4a50f04543ea076a14fb",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "retired": 20103,
+      "requested": 1048576,
+      "memory_accesses": {
+        "store/stack_window": 1089,
+        "load/stack_window": 1655,
+        "load/loaded_image": 8
+      },
+      "function_retired": {
+        "_start": 297,
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": 9144,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "native_proof": "not rerun for this diagnostic",
+      "source_frontier_peak_dynamic_words": 87,
+      "dynamic_nodes": 2637,
+      "retired_delta_from_joint_dag": 0,
+      "stack_access_delta_from_joint_dag": 0,
+      "other_instruction_delta_from_joint_dag": 0
+    },
+    "seed-dag-scheduled": {
+      "elf_sha256": "10dde87fe00f9258b3ca33417e8d3d6da17a698657b519f382e968ea939a29c9",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "retired": 20132,
+      "requested": 1048576,
+      "memory_accesses": {
+        "store/stack_window": 1095,
+        "load/stack_window": 1646,
+        "load/loaded_image": 8
+      },
+      "function_retired": {
+        "_start": 297,
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": 9173,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "native_proof": "not rerun for this diagnostic",
+      "source_frontier_peak_dynamic_words": 158,
+      "dynamic_nodes": 2637,
+      "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+      "graph_model": {
+        "algorithm": "greedy maximize last-use deaths minus birth, then forward depth, then stable node id",
+        "peak_live_dynamic_words": 158,
+        "all_needed_nodes_emitted_once": true,
+        "immediate_full_digest_word_stores": 24,
+        "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+        "scope": "frontier words are source DAG values, not physical registers or spill counts"
+      },
+      "elf_bytes": 65568,
+      "load_segments": [
+        {
+          "vaddr": 65536,
+          "flags": 5,
+          "filesz": 59296,
+          "memsz": 59296
+        },
+        {
+          "vaddr": 131072,
+          "flags": 6,
+          "filesz": 32,
+          "memsz": 32
+        }
+      ],
+      "retired_delta_from_joint_dag": 29,
+      "stack_access_delta_from_joint_dag": -3,
+      "other_instruction_delta_from_joint_dag": 32
+    },
+    "seed-dag-partitioned": {
+      "elf_sha256": "e46523ba28132d07bf1e938dc9cab6bbd0adf6ad979f83bcc1d2c7fde8f524c1",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "retired": 19285,
+      "requested": 1048576,
+      "memory_accesses": {
+        "store/stack_window": 731,
+        "load/stack_window": 938,
+        "load/loaded_image": 8
+      },
+      "function_retired": {
+        "_start": 297,
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": 30,
+        "_ZN4main5joint6shared17hab68f66d6127708eE": 495,
+        "_ZN4main5joint5lane017h5af54ea999534b25E": 2622,
+        "_ZN4main5joint5lane117hbaf83e3d64409e6dE": 2593,
+        "_ZN4main5joint5lane217h468de2b5fd4d8e9dE": 2586,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "native_proof": "see native/controls.json",
+      "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+      "graph_model": {
+        "shared_frontier_words": 33,
+        "shared_dynamic_nodes": 132,
+        "private_dynamic_nodes": [
+          843,
+          831,
+          831
+        ],
+        "all_dynamic_nodes_emitted_once": true,
+        "graph_sha256": "e2ded1cb8b9f11533e87283d5443a421455562e777f5abd08658d9b01d7f593d",
+        "scope": "No input-specific nodes; same graph as unpartitioned seed-dag; cache full u32 intermediate expressions, not output lookup"
+      },
+      "elf_bytes": 61472,
+      "load_segments": [
+        {
+          "vaddr": 65536,
+          "flags": 5,
+          "filesz": 55908,
+          "memsz": 55908
+        },
+        {
+          "vaddr": 131072,
+          "flags": 6,
+          "filesz": 32,
+          "memsz": 32
+        }
+      ],
+      "retired_delta_from_joint_dag": -818,
+      "stack_access_delta_from_joint_dag": -1075,
+      "other_instruction_delta_from_joint_dag": 257
+    },
+    "wide-word": {
+      "elf_sha256": "5d21c9c3b3eaf443574265933a86124019a1406c402e9099c579c1f25b2e0b4a",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "retired": 19644,
+      "requested": 1048576,
+      "memory_accesses": {
+        "store/stack_window": 751,
+        "load/stack_window": 928,
+        "load/loaded_image": 8
+      },
+      "function_retired": {
+        "_start": 347,
+        "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": 265,
+        "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": 8370,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "native_proof": "not rerun for this diagnostic",
+      "retired_delta_from_joint_dag": -459,
+      "stack_access_delta_from_joint_dag": -1065,
+      "other_instruction_delta_from_joint_dag": 606
+    }
+  },
+  "scope": "Exact source graph identity, independent RV64I retired counts and address-window labels. No universal bound, cache-miss, host speed or strict4096 success claim."
+}

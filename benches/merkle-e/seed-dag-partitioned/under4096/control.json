@@ -1,0 +1,83 @@
+{
+  "guest": "fibonacci",
+  "retired": 108,
+  "requested": 4096,
+  "source_sha256": "5b8d59d8e8a148c1249f2e6d1ba75eb39e0a35e82cbd514c1d1b0f80e5b54bbd",
+  "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "proof_sha256": "f9cfedd953ef9f7378d4c543d3cbf7fc477e873b61b8c764b91e9a7709409680",
+  "proof_bytes": 523676,
+  "rows": [
+    {
+      "label": "preprocess",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "vk.bin"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "label": "prove4096",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_exit": 0
+    },
+    {
+      "label": "honest4096",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 36.98 ms ACCEPT\n",
+      "expected_exit": 0
+    },
+    {
+      "label": "wrong-request4095",
+      "command": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4095",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 2.83 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 4096; verifier requested 4095\n",
+      "expected_exit": 1
+    }
+  ],
+  "scope": "Strict4096 harness control only. Merkle remains above4096."
+}
