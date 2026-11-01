@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-01T00:06:25.336257+00:00",
+  "source_page": "magnetar-rust-sandbox-artifacts-prover-rate-profile-j-compact-native-receipts-json",
+  "source_page_digest": "sha256:3c2c60ea0cc3292d79601d459c39c8feb5e9b3d4cb23ae27f2ededcb317e2077",
+  "source_baseline": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "core_diff": "",
+  "scope": "independent receipt arithmetic and native geometry; no independent full prove rerun",
+  "source_geometry_toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "files": {
+    "compact-native-receipts.json": "815237cc76477f7b0d5b3b83928c3899b6f16dc158903a4cf1fd7b1b5d622ad2",
+    "work_units.rs": "1e1b1ff57af4d21c8572f769038a427f554246346da7c1ce4e643fb37b7c62d3",
+    "work-units.json": "04ac5f0d8a7fe314f5640c008cb60709d685436be78e6f8dba1820a2b9d177b9",
+    "assess.py": "fb85dac5667c57f475e5dbf34d03da26034be337003f6d1837dc50ed76501f70",
+    "assessment.json": "c91ee3b16d4754435136899d77c43221885fd7b61cffa9caf78bd2b315df6cc1",
+    "calibrate.py": "5acefc71f8f8e82b9e70f88c4d95ebda127d65dafcc307627bfd663fae128878",
+    "calibration.json": "01819d11eee8a4ea8300869d157143bdf4957f7f9872e3b8eca7b9eb9b596c78",
+    "paper-cost-model.json": "f0fa145af0dc27e23baa522f0cbf1e0f8adffdb189a4725ef006a0beaf937631"
+  },
+  "assessment_utc": "2026-11-01T00:11:41.117343+00:00"
+}

@@ -1,0 +1,1104 @@
+{
+  "scope": "unsafe-baseline diagnostics; security unestablished",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "baseline": {
+    "meta": {
+      "argv": [
+        "/home/agent/workspace/native-profile-j/baseline-bin/magnetar-prove",
+        "--program",
+        "guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/native-profile-j/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/native-profile-j/baseline-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/native-profile-j/baseline-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "start_utc": "2026-10-31T22:48:43Z",
+      "hostname": "917da6e97fe2",
+      "uname": [
+        "Linux",
+        "917da6e97fe2",
+        "6.8.0-147-generic",
+        "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+        "x86_64",
+        ""
+      ],
+      "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+      "git_status": "?? benches/prover-profile/native-j.py\n",
+      "binary": {
+        "path": "/home/agent/workspace/native-profile-j/baseline-bin/magnetar-prove",
+        "bytes": 3655816,
+        "sha256": "834e0b150e1af2895989bcf11939445c8bb21b359c759c492bd0966cadb2bd24"
+      },
+      "runner": {
+        "path": "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "bytes": 6123,
+        "sha256": "fbf5135f330397e1ee402d19c10b94f125efe3a5ebf46815b11974ed334fcf34"
+      },
+      "inputs": [
+        {
+          "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+          "bytes": 4228,
+          "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+        },
+        {
+          "path": "/home/agent/workspace/native-profile-j/seed.bin",
+          "bytes": 32,
+          "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+        }
+      ],
+      "tick_hz": 100,
+      "sample_period_s": 0.02,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "env": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1",
+        "MAGNETAR_MMAP_KIB": null,
+        "RUSTFLAGS": null,
+        "CARGO_BUILD_RUSTFLAGS": null,
+        "RUSTC_WRAPPER": "sccache"
+      },
+      "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 12\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 12\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 12\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 12\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 12\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 6\ncpu cores\t: 12\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 7\ncpu cores\t: 12\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 8\ncpu cores\t: 12\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 9\ncpu cores\t: 12\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 10\ncpu cores\t: 12\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 11\ncpu cores\t: 12\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+      "cgroup": {
+        "cpu.max": "800000 100000",
+        "cpu.stat": "usage_usec 149180856\nuser_usec 129105927\nsystem_usec 20074928\ncore_sched.force_idle_usec 0\nnr_periods 1195\nnr_throttled 2\nthrottled_usec 2758\nnr_bursts 0\nburst_usec 0",
+        "memory.max": "17179869184",
+        "memory.current": "1838989312",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpuset.cpus.effective": "0-11"
+      },
+      "scope": "unsafe-baseline diagnostics; no full-system soundness conclusion",
+      "pid": 2096,
+      "proc_exe": "/home/agent/workspace/native-profile-j/baseline-bin/magnetar-prove"
+    },
+    "final": {
+      "complete": true,
+      "exit_code": 0,
+      "elapsed_s": 621.4836947660006,
+      "cpu_user_s": 1419.851968,
+      "cpu_system_s": 47.854395,
+      "cpu_s": 1467.706363,
+      "average_parallelism": 2.3616168458813984,
+      "rss_kib_lifetime_peak": 6846016,
+      "samples": 28652,
+      "sampled_peak_rss_kib": 6846572,
+      "max_threads": 18,
+      "last_proc": {
+        "wall_s": 621.4716409719986,
+        "cpu_s": 1467.69,
+        "rss_kib": 83272,
+        "hwm_kib": 6846016,
+        "threads": 9,
+        "state": "D"
+      },
+      "wait4_minus_last_proc_cpu_s": 0.01636299999995572,
+      "minor_faults": 16355428,
+      "major_faults": 103,
+      "voluntary_switches": 26120,
+      "involuntary_switches": 1375142,
+      "sampler_cpu_s": 10.315754913,
+      "cgroup_final": {
+        "cpu.stat": "usage_usec 1787765682\nuser_usec 1686356341\nsystem_usec 101409341\ncore_sched.force_idle_usec 0\nnr_periods 7409\nnr_throttled 33\nthrottled_usec 1527230\nnr_bursts 0\nburst_usec 0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+      }
+    },
+    "boundaries": [
+      {
+        "stage": "guest_exec",
+        "event": {
+          "wall_s": 0.17790686000080314,
+          "line": "[c3-timing]       guest_exec     start ",
+          "snapshot": {
+            "wall_s": 0.17812803400011035,
+            "cpu_s": 0.13,
+            "rss_kib": 156032,
+            "hwm_kib": 156168,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "build_vs",
+        "event": {
+          "wall_s": 7.872831464999763,
+          "line": "[c3-timing]         build_vs     7.697 s",
+          "snapshot": {
+            "wall_s": 7.873062112001207,
+            "cpu_s": 7.79,
+            "rss_kib": 681244,
+            "hwm_kib": 750688,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "prepare_pcs",
+        "event": {
+          "wall_s": 31.791827085999103,
+          "line": "[c3-timing]      prepare_pcs     0.081 s",
+          "snapshot": {
+            "wall_s": 31.7919167,
+            "cpu_s": 68.66,
+            "rss_kib": 2815672,
+            "hwm_kib": 6846016,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "prove_vs",
+        "event": {
+          "wall_s": 226.82525534199885,
+          "line": "[c3-timing]         prove_vs   195.034 s",
+          "snapshot": {
+            "wall_s": 226.82537594400128,
+            "cpu_s": 673.89,
+            "rss_kib": 2816592,
+            "hwm_kib": 6846016,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "twist_regs",
+        "event": {
+          "wall_s": 253.77256316100102,
+          "line": "[c3-timing]       twist_regs     0.122 s",
+          "snapshot": {
+            "wall_s": 253.77280251200136,
+            "cpu_s": 710.69,
+            "rss_kib": 2817312,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "twist_ram",
+        "event": {
+          "wall_s": 297.71584579699993,
+          "line": "[c3-timing]        twist_ram     0.298 s",
+          "snapshot": {
+            "wall_s": 297.71607388999837,
+            "cpu_s": 786.15,
+            "rss_kib": 2817164,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "tape",
+        "event": {
+          "wall_s": 452.6028075440008,
+          "line": "[c3-timing]             tape     0.310 s",
+          "snapshot": {
+            "wall_s": 452.6029222270008,
+            "cpu_s": 1139.51,
+            "rss_kib": 2711388,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "scan",
+        "event": {
+          "wall_s": 471.1868144629989,
+          "line": "[c3-timing]             scan     0.044 s",
+          "snapshot": {
+            "wall_s": 471.18694058300025,
+            "cpu_s": 1156.92,
+            "rss_kib": 2711540,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "state",
+        "event": {
+          "wall_s": 473.40484546800144,
+          "line": "[c3-timing]            state     2.217 s",
+          "snapshot": {
+            "wall_s": 473.4050706880007,
+            "cpu_s": 1158.87,
+            "rss_kib": 2785312,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "shift",
+        "event": {
+          "wall_s": 486.3681304749989,
+          "line": "[c3-timing]            shift    12.964 s",
+          "snapshot": {
+            "wall_s": 486.3682437259995,
+            "cpu_s": 1182.46,
+            "rss_kib": 2804768,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "D"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "store",
+        "event": {
+          "wall_s": 505.1276092750013,
+          "line": "[c3-timing]            store    18.762 s",
+          "snapshot": {
+            "wall_s": 505.127861465,
+            "cpu_s": 1198.17,
+            "rss_kib": 2833788,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "D"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "shout",
+        "event": {
+          "wall_s": 561.9128153089987,
+          "line": "[c3-timing]            shout    56.781 s",
+          "snapshot": {
+            "wall_s": 561.9129426809995,
+            "cpu_s": 1349.08,
+            "rss_kib": 2834380,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "assemble",
+        "event": {
+          "wall_s": 562.0109509040012,
+          "line": "[c3-timing]         assemble     0.099 s",
+          "snapshot": {
+            "wall_s": 562.0110426020001,
+            "cpu_s": 1349.15,
+            "rss_kib": 2834648,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "pcs",
+        "event": {
+          "wall_s": 621.2318164339995,
+          "line": "[c3-timing]              pcs    11.799 s",
+          "snapshot": {
+            "wall_s": 621.2319308570004,
+            "cpu_s": 1467.52,
+            "rss_kib": 591920,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "rom_open",
+        "event": {
+          "wall_s": 621.2950875300012,
+          "line": "[c3-timing]         rom_open     0.065 s",
+          "snapshot": {
+            "wall_s": 621.295170505,
+            "cpu_s": 1467.57,
+            "rss_kib": 609300,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "ram0_open",
+        "event": {
+          "wall_s": 621.3280689679996,
+          "line": "[c3-timing]        ram0_open     0.030 s",
+          "snapshot": {
+            "wall_s": 621.3281452240008,
+            "cpu_s": 1467.59,
+            "rss_kib": 609444,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      },
+      {
+        "stage": "serialize",
+        "event": {
+          "wall_s": 621.3281595350018,
+          "line": "[c3-timing]        serialize     0.001 s",
+          "snapshot": {
+            "wall_s": 621.3282424909994,
+            "cpu_s": 1467.59,
+            "rss_kib": 609444,
+            "hwm_kib": 6846016,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": null
+      }
+    ],
+    "raw_files": {
+      "stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr.log": {
+        "bytes": 41414,
+        "sha256": "af0797e8ce2bb2ad504d741c449236f22bd54d95207e731fc6806d8dce657063"
+      },
+      "samples.jsonl": {
+        "bytes": 3320073,
+        "sha256": "e8037c14bcc3aee3f2255b94e28c39071bc87462d1ee22a3b8d62e4263c771a9"
+      },
+      "events.jsonl": {
+        "bytes": 145181,
+        "sha256": "968b69fd96228975e554782b82c8a9ff63203a09c8866b0fe923e123bfb7c81c"
+      },
+      "meta.json": {
+        "bytes": 19407,
+        "sha256": "ef812cbb9a455742547fddcd273b623dba8711292c87d2c49cdfac50e247d904"
+      },
+      "partial.json": {
+        "bytes": 257,
+        "sha256": "3593fa9f31998f9765dcf9f353fcdd1a36c23ab1c7e0a0132ea7117c07a768b1"
+      },
+      "proof.bin": {
+        "bytes": 914808,
+        "sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+      },
+      "public.json": {
+        "bytes": 187,
+        "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+      },
+      "final.json": {
+        "bytes": 983,
+        "sha256": "bbcbc549f39c2cc81f0490609674ea9dc8210dc0b300adfa99665cb83a16213b"
+      }
+    }
+  },
+  "instrumented": {
+    "meta": {
+      "argv": [
+        "/home/agent/workspace/native-profile-j/instrumented-bin/magnetar-prove",
+        "--program",
+        "guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/native-profile-j/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/native-profile-j/instrumented-retry-e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/native-profile-j/instrumented-retry-e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "start_utc": "2026-10-31T23:03:21Z",
+      "hostname": "917da6e97fe2",
+      "uname": [
+        "Linux",
+        "917da6e97fe2",
+        "6.8.0-147-generic",
+        "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+        "x86_64",
+        ""
+      ],
+      "source": "8a0f178092fd93f9694071a063ce9bc71b6c47c5",
+      "git_status": "",
+      "binary": {
+        "path": "/home/agent/workspace/native-profile-j/instrumented-bin/magnetar-prove",
+        "bytes": 3650368,
+        "sha256": "66deb970dd594268f4f834647815bdc82e2eb653ab9260d114602cde2eac7756"
+      },
+      "runner": {
+        "path": "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "bytes": 6187,
+        "sha256": "fb1f2b4066fc9f0dd8adcbd90c44f4cdf7e4ae1a81e7cfb9a820917e092848bd"
+      },
+      "inputs": [
+        {
+          "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+          "bytes": 4228,
+          "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+        },
+        {
+          "path": "/home/agent/workspace/native-profile-j/seed.bin",
+          "bytes": 32,
+          "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+        }
+      ],
+      "tick_hz": 100,
+      "sample_period_s": 0.02,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "env": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_THREADS": null,
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1",
+        "MAGNETAR_PROFILE_J": "1",
+        "MAGNETAR_MMAP_KIB": null,
+        "CARGO_TARGET_DIR": null,
+        "RUSTFLAGS": null,
+        "CARGO_ENCODED_RUSTFLAGS": null,
+        "RUSTC_WRAPPER": "sccache"
+      },
+      "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 0\ncpu cores\t: 12\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 1\ncpu cores\t: 12\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 2\ncpu cores\t: 12\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 3\ncpu cores\t: 12\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 4\ncpu cores\t: 12\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 5\ncpu cores\t: 12\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 6\ncpu cores\t: 12\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 7\ncpu cores\t: 12\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 8\ncpu cores\t: 12\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 9\ncpu cores\t: 12\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 10\ncpu cores\t: 12\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 12\ncore id\t\t: 11\ncpu cores\t: 12\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:",
+      "cgroup": {
+        "cpu.max": "800000 100000",
+        "cpu.stat": "usage_usec 1839733437\nuser_usec 1720602000\nsystem_usec 119131437\ncore_sched.force_idle_usec 0\nnr_periods 9396\nnr_throttled 33\nthrottled_usec 1527230\nnr_bursts 0\nburst_usec 0",
+        "memory.max": "17179869184",
+        "memory.current": "422649856",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0",
+        "cpuset.cpus.effective": "0-11"
+      },
+      "scope": "unsafe-baseline diagnostics; no full-system soundness conclusion",
+      "pid": 37943,
+      "proc_exe": "/home/agent/workspace/native-profile-j/instrumented-bin/magnetar-prove"
+    },
+    "final": {
+      "complete": true,
+      "exit_code": 0,
+      "elapsed_s": 626.4975230970012,
+      "cpu_user_s": 1437.805497,
+      "cpu_system_s": 47.309229,
+      "cpu_s": 1485.114726,
+      "average_parallelism": 2.370503747019696,
+      "rss_kib_lifetime_peak": 6845524,
+      "samples": 29104,
+      "sampled_peak_rss_kib": 6846484,
+      "max_threads": 17,
+      "last_proc": {
+        "wall_s": 626.4905882950006,
+        "cpu_s": 1485.1,
+        "rss_kib": 0,
+        "hwm_kib": 0,
+        "threads": 1,
+        "state": "R"
+      },
+      "wait4_minus_last_proc_cpu_s": 0.014726000000109707,
+      "minor_faults": 16354202,
+      "major_faults": 10,
+      "voluntary_switches": 25903,
+      "involuntary_switches": 1375339,
+      "sampler_cpu_s": 9.823948867,
+      "cgroup_final": {
+        "cpu.stat": "usage_usec 3416104066\nuser_usec 3224785921\nsystem_usec 191318144\ncore_sched.force_idle_usec 0\nnr_periods 15660\nnr_throttled 33\nthrottled_usec 1527230\nnr_bursts 0\nburst_usec 0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0"
+      }
+    },
+    "boundaries": [
+      {
+        "stage": "guest_exec",
+        "event": {
+          "wall_s": 0.2339413310000964,
+          "line": "[c3-timing]       guest_exec     0.150 s",
+          "snapshot": {
+            "wall_s": 0.23401591400033794,
+            "cpu_s": 0.14,
+            "rss_kib": 155856,
+            "hwm_kib": 156164,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 0.23384271200120565,
+          "line": "[c3-resource-j] guest_exec wall_total_s=0.149515090 cpu_total_s=0.144822 lifetime_peak_rss_kib=156164",
+          "snapshot": {
+            "wall_s": 0.23392413499823306,
+            "cpu_s": 0.14,
+            "rss_kib": 155856,
+            "hwm_kib": 156164,
+            "threads": 1,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "build_vs",
+        "event": {
+          "wall_s": 8.145122796999203,
+          "line": "[c3-timing]         build_vs     7.911 s",
+          "snapshot": {
+            "wall_s": 8.14520401000118,
+            "cpu_s": 7.52,
+            "rss_kib": 681136,
+            "hwm_kib": 750048,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 8.145005058999232,
+          "line": "[c3-resource-j] build_vs wall_total_s=8.060757818 cpu_total_s=7.530920 lifetime_peak_rss_kib=750048",
+          "snapshot": {
+            "wall_s": 8.14510340799825,
+            "cpu_s": 7.52,
+            "rss_kib": 681136,
+            "hwm_kib": 750048,
+            "threads": 1,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "prepare_pcs",
+        "event": {
+          "wall_s": 35.59207763900122,
+          "line": "[c3-timing]      prepare_pcs     0.097 s",
+          "snapshot": {
+            "wall_s": 35.59215607599981,
+            "cpu_s": 66.27,
+            "rss_kib": 2815580,
+            "hwm_kib": 6845524,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 35.59196822300146,
+          "line": "[c3-resource-j] prepare_pcs wall_total_s=35.501152110 cpu_total_s=66.276818 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 35.59206011100105,
+            "cpu_s": 66.27,
+            "rss_kib": 2815580,
+            "hwm_kib": 6845524,
+            "threads": 1,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "prove_vs",
+        "event": {
+          "wall_s": 251.86452451700097,
+          "line": "[c3-timing]         prove_vs   216.280 s",
+          "snapshot": {
+            "wall_s": 251.86460306500157,
+            "cpu_s": 664.64,
+            "rss_kib": 2817016,
+            "hwm_kib": 6845524,
+            "threads": 1,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 251.86442104000162,
+          "line": "[c3-resource-j] prove_vs wall_total_s=251.780659463 cpu_total_s=664.644229 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 251.86450750099903,
+            "cpu_s": 664.64,
+            "rss_kib": 2817016,
+            "hwm_kib": 6845524,
+            "threads": 1,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "twist_regs",
+        "event": {
+          "wall_s": 285.7202891630004,
+          "line": "[c3-timing]       twist_regs     0.109 s",
+          "snapshot": {
+            "wall_s": 285.72041476199956,
+            "cpu_s": 701.41,
+            "rss_kib": 2817372,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 285.720175901999,
+          "line": "[c3-resource-j] twist_regs wall_total_s=285.636365480 cpu_total_s=701.422883 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 285.72026608799933,
+            "cpu_s": 701.41,
+            "rss_kib": 2817372,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "twist_ram",
+        "event": {
+          "wall_s": 334.9480043449985,
+          "line": "[c3-timing]        twist_ram     0.378 s",
+          "snapshot": {
+            "wall_s": 334.948096043001,
+            "cpu_s": 776.69,
+            "rss_kib": 2817464,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 334.947786585999,
+          "line": "[c3-resource-j] twist_ram wall_total_s=334.860998181 cpu_total_s=776.696468 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 334.94796670800133,
+            "cpu_s": 776.69,
+            "rss_kib": 2817464,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "tape",
+        "event": {
+          "wall_s": 499.31991885000025,
+          "line": "[c3-timing]             tape     0.293 s",
+          "snapshot": {
+            "wall_s": 499.3200494260018,
+            "cpu_s": 1131.7,
+            "rss_kib": 2711528,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 499.31971605299987,
+          "line": "[c3-resource-j] tape wall_total_s=499.233215714 cpu_total_s=1131.703734 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 499.31987613599995,
+            "cpu_s": 1131.7,
+            "rss_kib": 2711528,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "scan",
+        "event": {
+          "wall_s": 513.0777887440017,
+          "line": "[c3-timing]             scan     0.039 s",
+          "snapshot": {
+            "wall_s": 513.0778759249988,
+            "cpu_s": 1148.84,
+            "rss_kib": 2711532,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 513.0774073790017,
+          "line": "[c3-resource-j] scan wall_total_s=512.993711850 cpu_total_s=1148.844082 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 513.0775960840001,
+            "cpu_s": 1148.84,
+            "rss_kib": 2711516,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "state",
+        "event": {
+          "wall_s": 515.4501905409998,
+          "line": "[c3-timing]            state     2.372 s",
+          "snapshot": {
+            "wall_s": 515.4502756690017,
+            "cpu_s": 1150.84,
+            "rss_kib": 2785284,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 515.4498143230012,
+          "line": "[c3-resource-j] state wall_total_s=515.366105524 cpu_total_s=1150.849221 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 515.4500184009994,
+            "cpu_s": 1150.84,
+            "rss_kib": 2785280,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "shift",
+        "event": {
+          "wall_s": 527.7498019769992,
+          "line": "[c3-timing]            shift    12.300 s",
+          "snapshot": {
+            "wall_s": 527.749887304999,
+            "cpu_s": 1174.23,
+            "rss_kib": 2805780,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 527.7494437950008,
+          "line": "[c3-resource-j] shift wall_total_s=527.665774888 cpu_total_s=1174.239114 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 527.7496157950009,
+            "cpu_s": 1174.23,
+            "rss_kib": 2805776,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "store",
+        "event": {
+          "wall_s": 544.0906394759986,
+          "line": "[c3-timing]            store    16.340 s",
+          "snapshot": {
+            "wall_s": 544.0909171050007,
+            "cpu_s": 1189.31,
+            "rss_kib": 2834516,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 544.0901901479992,
+          "line": "[c3-resource-j] store wall_total_s=544.005829846 cpu_total_s=1189.320889 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 544.0905645130006,
+            "cpu_s": 1189.31,
+            "rss_kib": 2834504,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "shout",
+        "event": {
+          "wall_s": 584.6915233180007,
+          "line": "[c3-timing]            shout    40.602 s",
+          "snapshot": {
+            "wall_s": 584.6917845909993,
+            "cpu_s": 1363.18,
+            "rss_kib": 2834628,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 584.6911218210007,
+          "line": "[c3-resource-j] shout wall_total_s=584.607405361 cpu_total_s=1363.189754 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 584.6914539019999,
+            "cpu_s": 1363.18,
+            "rss_kib": 2834628,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "assemble",
+        "event": {
+          "wall_s": 584.767373622999,
+          "line": "[c3-timing]         assemble     0.075 s",
+          "snapshot": {
+            "wall_s": 584.7677244219994,
+            "cpu_s": 1363.26,
+            "rss_kib": 2834856,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 584.7670185569987,
+          "line": "[c3-resource-j] assemble wall_total_s=584.682454308 cpu_total_s=1363.264802 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 584.7673095360005,
+            "cpu_s": 1363.26,
+            "rss_kib": 2834844,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "pcs",
+        "event": {
+          "wall_s": 626.3257054659989,
+          "line": "[c3-timing]              pcs     9.198 s",
+          "snapshot": {
+            "wall_s": 626.3258198689982,
+            "cpu_s": 1484.93,
+            "rss_kib": 592020,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 626.3254142980004,
+          "line": "[c3-resource-j] pcs wall_total_s=626.241666039 cpu_total_s=1484.939975 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 626.3256363030014,
+            "cpu_s": 1484.93,
+            "rss_kib": 592288,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "rom_open",
+        "event": {
+          "wall_s": 626.3671376249986,
+          "line": "[c3-timing]         rom_open     0.041 s",
+          "snapshot": {
+            "wall_s": 626.367212729001,
+            "cpu_s": 1484.97,
+            "rss_kib": 609388,
+            "hwm_kib": 6845524,
+            "threads": 12,
+            "state": "S"
+          }
+        },
+        "resource_event": {
+          "wall_s": 626.3670474290011,
+          "line": "[c3-resource-j] rom_open wall_total_s=626.283143527 cpu_total_s=1484.984954 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 626.3671234840003,
+            "cpu_s": 1484.97,
+            "rss_kib": 609388,
+            "hwm_kib": 6845524,
+            "threads": 13,
+            "state": "S"
+          }
+        }
+      },
+      {
+        "stage": "ram0_open",
+        "event": {
+          "wall_s": 626.3803801540016,
+          "line": "[c3-timing]        ram0_open     0.013 s",
+          "snapshot": {
+            "wall_s": 626.3804718520005,
+            "cpu_s": 1484.99,
+            "rss_kib": 609996,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 626.3802876340014,
+          "line": "[c3-resource-j] ram0_open wall_total_s=626.296434378 cpu_total_s=1485.000155 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 626.3803620469989,
+            "cpu_s": 1484.99,
+            "rss_kib": 609844,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      },
+      {
+        "stage": "serialize",
+        "event": {
+          "wall_s": 626.3813979900006,
+          "line": "[c3-timing]        serialize     0.001 s",
+          "snapshot": {
+            "wall_s": 626.3814932530004,
+            "cpu_s": 1485.0,
+            "rss_kib": 609496,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        },
+        "resource_event": {
+          "wall_s": 626.3811578169989,
+          "line": "[c3-resource-j] serialize wall_total_s=626.297524814 cpu_total_s=1485.001063 lifetime_peak_rss_kib=6845524",
+          "snapshot": {
+            "wall_s": 626.3812600320016,
+            "cpu_s": 1485.0,
+            "rss_kib": 609752,
+            "hwm_kib": 6845524,
+            "threads": 9,
+            "state": "R"
+          }
+        }
+      }
+    ],
+    "raw_files": {
+      "stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr.log": {
+        "bytes": 50729,
+        "sha256": "a49a53185d6c2169bdc7f9965e7021e4871e5d02b5857c90d1c3a5b4a4407d3e"
+      },
+      "samples.jsonl": {
+        "bytes": 3367851,
+        "sha256": "f71a5f190ef82f4da4f223dc1133ca09264a9e965f48546bf694c6e6fcc7c4f1"
+      },
+      "events.jsonl": {
+        "bytes": 169323,
+        "sha256": "23e627858ec6a9274ab8c0fd2469bbc50c34cce5e5e7c8d96d1bad1fd6bfc483"
+      },
+      "meta.json": {
+        "bytes": 19500,
+        "sha256": "a50f84ca80feaa9705c0c2fd2c34d8b29d149123850c0764c28eae4d60da66c5"
+      },
+      "partial.json": {
+        "bytes": 258,
+        "sha256": "b2be5190c3d8ca86aca8e30c998e04c70fed134adfefaa0b7953a995a5cec712"
+      },
+      "proof.bin": {
+        "bytes": 914808,
+        "sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+      },
+      "public.json": {
+        "bytes": 187,
+        "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+      },
+      "final.json": {
+        "bytes": 971,
+        "sha256": "3fed4643dad952fd8e4f4b79d31d5932858db0487ee794e22dc319d6af0e6c30"
+      }
+    }
+  },
+  "outputs": {
+    "baseline_proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d",
+    "instrumented_proof_sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+  },
+  "first_instrumented_failure": {
+    "complete": true,
+    "exit_code": -9,
+    "elapsed_s": 24.965206814998965,
+    "cpu_user_s": 19.351598,
+    "cpu_system_s": 4.221786,
+    "cpu_s": 23.573383999999997,
+    "average_parallelism": 0.9442494978987008,
+    "rss_kib_lifetime_peak": 5991372,
+    "samples": 1245,
+    "sampled_peak_rss_kib": 5936020,
+    "max_threads": 9,
+    "last_proc": {
+      "wall_s": 24.945463997999468,
+      "cpu_s": 23.56,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 1,
+      "state": "R"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.013383999999998508,
+    "minor_faults": 1680581,
+    "major_faults": 3,
+    "voluntary_switches": 154,
+    "involuntary_switches": 4267,
+    "sampler_cpu_s": 0.575710263,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 1818126063\nuser_usec 1709234616\nsystem_usec 108891446\ncore_sched.force_idle_usec 0\nnr_periods 7720\nnr_throttled 33\nthrottled_usec 1527230\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0"
+    }
+  }
+}

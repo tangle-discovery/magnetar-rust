@@ -1,0 +1,35 @@
+{
+  "scope": "measurement-ruler calibration only",
+  "rows": [
+    {
+      "case": "actual_native_packet",
+      "outcome": "reconciled"
+    },
+    {
+      "case": "NaN_cpu",
+      "outcome": "rejected"
+    },
+    {
+      "case": "missing_stage",
+      "outcome": "rejected"
+    },
+    {
+      "case": "stale_source",
+      "outcome": "rejected"
+    },
+    {
+      "case": "false_exit_code",
+      "outcome": "rejected"
+    },
+    {
+      "case": "different_proof",
+      "outcome": "rejected"
+    },
+    {
+      "case": "rival_dominates_synthetic_counters",
+      "outcome": "admissible; no favored-hypothesis gate"
+    }
+  ],
+  "pass": 7,
+  "fail": 0
+}

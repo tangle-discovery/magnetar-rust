@@ -1,0 +1,100 @@
+{
+  "version": "mounted Magnetar2026/2423 revised2026-10-15",
+  "paper_text_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+  "source_baseline": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+  "table3_fibonacci_e20_Mcycles_s": 7.54,
+  "paper_hardware": "12M4Max performance cores,128GiB",
+  "numeric_paper_stage_budgets": "NOT PUBLISHED",
+  "rows": [
+    {
+      "stages": [
+        "guest_exec",
+        "build_vs"
+      ],
+      "paper": "Magnetar5.1/5.5 execution witness and two SIMD relations",
+      "source": "mprove::protocol3::build_dual_relation; marith::layout::Layout",
+      "work": "q=2^20,m=2^13,witness4096columns; binary NNZ7454/7336/811, field68/3138/192; witness512MiB and StepRecords144MiB",
+      "limit": "stored-entry and dimension counts, not instruction counts"
+    },
+    {
+      "stages": [
+        "prepare_pcs"
+      ],
+      "paper": "Magnetar5.2 and Construction3 step1: direct segments plus memory auxiliaries in one packed G",
+      "source": "mprove::pcs::prepare_pcs/build_g_direct; mpcs::commit",
+      "work": "59components,7281311808component bits, G2^33bits=1GiB; packed field dimension26, top chop20/6; nominal codeword8GiB is streamed",
+      "limit": "9d commits virtual segments too; required consumer repair is still open"
+    },
+    {
+      "stages": [
+        "prove_vs"
+      ],
+      "paper": "4.1–4.3/5.3: paired SIMD outers sharing instance challenges and one inner reduction",
+      "source": "mspartan::virtual; mprove::protocol3::prove_vs",
+      "work": "16358834176 binary and3563061248 field stored sparse entries repeated overq; O(q*nnz+q*m) model",
+      "limit": "actual native multiplications, cache traffic and custom-kernel operation counts UNKNOWN"
+    },
+    {
+      "stages": [
+        "twist_regs",
+        "twist_ram",
+        "scan",
+        "state"
+      ],
+      "paper": "4.4 BinaryTwist;5.1 Remark4 state continuity",
+      "source": "mprove::memwire; memwire_stages; state_continuity",
+      "work": "fixed-width memory histories linear inT under chosen address factorization; reg/RAM auxiliaries priced by component bits",
+      "limit": "actual-field and original-point consumer premises remain open; old state/continuity paths use mixed fields"
+    },
+    {
+      "stages": [
+        "tape"
+      ],
+      "paper": "4.4 memory-style reduction plus public output binding; no separate tape stopwatch budget in paper",
+      "source": "mprove::memstages::TapeStage generic builders and custom kernels",
+      "work": "9 declared generic sumcheck shapes, order10^11 logical product terms;8output bytes for this workload",
+      "limit": "logical terms do not count executed multiplications; custom-kernel operations UNKNOWN"
+    },
+    {
+      "stages": [
+        "shift",
+        "store"
+      ],
+      "paper": "5.4 BinaryRouter shift and sub-word-store identities",
+      "source": "mprove::memstages_stages",
+      "work": "routing claims reduced to source-word/selector/offset evaluations",
+      "limit": "full original-point discharge/actual-field conditions still gate tuning"
+    },
+    {
+      "stages": [
+        "shout"
+      ],
+      "paper": "4.4/5.5 BinaryShout, address virtualization and exact-one refinement",
+      "source": "mprove::memstages::ShoutStage",
+      "work": "bytecode lookup claims and one-hot fetch auxiliaries",
+      "limit": "exact-one and challenge-field premises remain required gaps"
+    },
+    {
+      "stages": [
+        "assemble",
+        "pcs"
+      ],
+      "paper": "5.2: disjoint-subcube lift, claim batching, ring switching, one Mosaic evaluation argument",
+      "source": "mprove::pcs::open_prepared_pcs; mpcs::mosaic/ringswitch/evalarg",
+      "work": "same packed G;149queries,rate1/8; lifting is free but batch/ring/evaluation work remains",
+      "limit": "paper supplies asymptotic constructions, not numeric per-stage CPU/wall budgets"
+    },
+    {
+      "stages": [
+        "rom_open",
+        "ram0_open",
+        "serialize"
+      ],
+      "paper": "preprocessed program/initial-memory binding and proof transport",
+      "source": "mprove::pcs::open_bit_table_claims; c3 wire",
+      "work": "these native C3 costs are explicitly included; proof914808B",
+      "limit": "do not silently discard preprocessing/static-opening or CLI self-verification costs"
+    }
+  ],
+  "decision": "VS+tape priority confirmed for this unsafe baseline; redesign proposals only while required regimes remain open. No gain or cross-host normalization."
+}

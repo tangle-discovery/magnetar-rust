@@ -1,0 +1,635 @@
+{
+  "scope": "unsafe-baseline native receipt reconciliation, not independent timing remeasurement",
+  "full_system_security": "UNESTABLISHED",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "work_units": {
+    "scope": "deterministic dimensions; not executed operation counts",
+    "a_rom": 6,
+    "log_t": 20,
+    "log_l2": 3,
+    "q": 1048576,
+    "log_m": 13,
+    "witness_columns": 4096,
+    "binary_nnz": [
+      7454,
+      7336,
+      811
+    ],
+    "field_nnz": [
+      68,
+      3138,
+      192
+    ],
+    "binary_repeated_sparse_entries": 16358834176,
+    "field_repeated_sparse_entries": 3563061248,
+    "components": 59,
+    "active_component_bits": 7281311808,
+    "mosaic_log_bits": 33,
+    "packed_g_bytes": 1073741824,
+    "witness_packed_bytes": 536870912,
+    "step_record_bytes": 144,
+    "F128_bytes": 16,
+    "F256_bytes": 32
+  },
+  "work_unit_caveat": "dimensions and stored sparse entries, not executed multiplication/instruction counts",
+  "binary_identity_caveat": "worker binary hashes are bound in native metadata; root has not rehashed remote binary bytes",
+  "runs": {
+    "baseline": {
+      "source": "9d14b0f33acc65b8ab4d87ec9168eb95f94e58ed",
+      "binary_sha256": "834e0b150e1af2895989bcf11939445c8bb21b359c759c492bd0966cadb2bd24",
+      "wall_s": 621.4836947660006,
+      "cpu_s": 1467.706363,
+      "kernel_lifetime_peak_kib": 6846016,
+      "observed_average_cpu_parallelism": 2.3616168458813984,
+      "max_threads_observed": 18,
+      "padded_cycles_per_s": 1687.2140151557912,
+      "retired_instructions_per_s": 1178.875658637925,
+      "nominal_7_2M_target_ratio_no_hardware_normalization": 4267.389871897892,
+      "cpu_closure_residual_s": 0.0,
+      "post_prover_cli_cpu_s": 0.11636300000009214,
+      "post_prover_cli_wall_s": 0.15553523099879385,
+      "groups": {
+        "VS_plus_tape": {
+          "wall_s": 349.92039000300065,
+          "cpu_s": 958.59,
+          "wall_share_of_proving": 0.5631812829228261,
+          "cpu_share_of_proving": 0.6531728888858606
+        },
+        "early_plus_final_PCS": {
+          "wall_s": 83.1398611509976,
+          "cpu_s": 179.2399999999999,
+          "wall_share_of_proving": 0.1338099036316316,
+          "cpu_share_of_proving": 0.12213220313575311
+        }
+      },
+      "stages": [
+        {
+          "stage": "guest_exec",
+          "wall_s": 0.17790686000080314,
+          "arrival_wall_s": 0.17790686000080314,
+          "cpu_s": 0.13,
+          "observed_cpu_parallelism": 0.730719433749846,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": 156168,
+          "kernel_cumulative_peak_kib": 156168,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "build_vs",
+          "wall_s": 7.69492460499896,
+          "arrival_wall_s": 7.69492460499896,
+          "cpu_s": 7.66,
+          "observed_cpu_parallelism": 0.9954613453943043,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": 750688,
+          "kernel_cumulative_peak_kib": 750688,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "prepare_pcs",
+          "wall_s": 23.91899562099934,
+          "arrival_wall_s": 23.91899562099934,
+          "cpu_s": 60.87,
+          "observed_cpu_parallelism": 2.544839296954428,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": 6846016,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "prove_vs",
+          "wall_s": 195.03342825599975,
+          "arrival_wall_s": 195.03342825599975,
+          "cpu_s": 605.23,
+          "observed_cpu_parallelism": 3.1032116156291867,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "twist_regs",
+          "wall_s": 26.947307819002162,
+          "arrival_wall_s": 26.947307819002162,
+          "cpu_s": 36.80000000000007,
+          "observed_cpu_parallelism": 1.3656280711667301,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "twist_ram",
+          "wall_s": 43.94328263599891,
+          "arrival_wall_s": 43.94328263599891,
+          "cpu_s": 75.45999999999992,
+          "observed_cpu_parallelism": 1.7172135414886394,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "tape",
+          "wall_s": 154.8869617470009,
+          "arrival_wall_s": 154.8869617470009,
+          "cpu_s": 353.36,
+          "observed_cpu_parallelism": 2.2814057168814093,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "scan",
+          "wall_s": 18.584006918998057,
+          "arrival_wall_s": 18.584006918998057,
+          "cpu_s": 17.410000000000082,
+          "observed_cpu_parallelism": 0.9368270296004996,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "state",
+          "wall_s": 2.2180310050025582,
+          "arrival_wall_s": 2.2180310050025582,
+          "cpu_s": 1.949999999999818,
+          "observed_cpu_parallelism": 0.8791581342198456,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "shift",
+          "wall_s": 12.963285006997467,
+          "arrival_wall_s": 12.963285006997467,
+          "cpu_s": 23.590000000000146,
+          "observed_cpu_parallelism": 1.8197547911093888,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "store",
+          "wall_s": 18.759478800002398,
+          "arrival_wall_s": 18.759478800002398,
+          "cpu_s": 15.710000000000036,
+          "observed_cpu_parallelism": 0.8374433089259403,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "shout",
+          "wall_s": 56.78520603399738,
+          "arrival_wall_s": 56.78520603399738,
+          "cpu_s": 150.90999999999985,
+          "observed_cpu_parallelism": 2.6575583772585034,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "assemble",
+          "wall_s": 0.09813559500253177,
+          "arrival_wall_s": 0.09813559500253177,
+          "cpu_s": 0.07000000000016371,
+          "observed_cpu_parallelism": 0.7132987780667942,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "pcs",
+          "wall_s": 59.220865529998264,
+          "arrival_wall_s": 59.220865529998264,
+          "cpu_s": 118.36999999999989,
+          "observed_cpu_parallelism": 1.9987887536030642,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "rom_open",
+          "wall_s": 0.06327109600169933,
+          "arrival_wall_s": 0.06327109600169933,
+          "cpu_s": 0.049999999999954525,
+          "observed_cpu_parallelism": 0.7902502589588716,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "ram0_open",
+          "wall_s": 0.032981437998387264,
+          "arrival_wall_s": 0.032981437998387264,
+          "cpu_s": 0.01999999999998181,
+          "observed_cpu_parallelism": 0.6064016978568302,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "serialize",
+          "wall_s": 9.056700218934566e-05,
+          "arrival_wall_s": 9.056700218934566e-05,
+          "cpu_s": 0.0,
+          "observed_cpu_parallelism": 0.0,
+          "cpu_method": "proc ticks at arrival",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6846016,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        }
+      ]
+    },
+    "instrumented": {
+      "source": "8a0f178092fd93f9694071a063ce9bc71b6c47c5",
+      "binary_sha256": "66deb970dd594268f4f834647815bdc82e2eb653ab9260d114602cde2eac7756",
+      "wall_s": 626.4975230970012,
+      "cpu_s": 1485.114726,
+      "kernel_lifetime_peak_kib": 6845524,
+      "observed_average_cpu_parallelism": 2.370503747019696,
+      "max_threads_observed": 17,
+      "padded_cycles_per_s": 1673.7113258110166,
+      "retired_instructions_per_s": 1169.4411757260257,
+      "nominal_7_2M_target_ratio_no_hardware_normalization": 4301.817098902139,
+      "cpu_closure_residual_s": 0.0,
+      "post_prover_cli_cpu_s": 0.11366300000008778,
+      "post_prover_cli_wall_s": 0.11612510700069834,
+      "groups": {
+        "VS_plus_tape": {
+          "wall_s": 380.651724886,
+          "cpu_s": 953.3746769999999,
+          "wall_share_of_proving": 0.6076990632390947,
+          "cpu_share_of_proving": 0.642002689933428
+        },
+        "early_plus_final_PCS": {
+          "wall_s": 68.99960602300001,
+          "cpu_s": 180.4210710000001,
+          "wall_share_of_proving": 0.11015580175448164,
+          "cpu_share_of_proving": 0.12149558373750477
+        }
+      },
+      "stages": [
+        {
+          "stage": "guest_exec",
+          "wall_s": 0.2339413310000964,
+          "arrival_wall_s": 0.2339413310000964,
+          "cpu_s": 0.144822,
+          "observed_cpu_parallelism": 0.6190526461522967,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": 156164.0,
+          "kernel_cumulative_peak_kib": 156164.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "build_vs",
+          "wall_s": 7.911242728,
+          "arrival_wall_s": 7.911181465999107,
+          "cpu_s": 7.3860980000000005,
+          "observed_cpu_parallelism": 0.9336204505341023,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": 750048.0,
+          "kernel_cumulative_peak_kib": 750048.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "prepare_pcs",
+          "wall_s": 27.440394292,
+          "arrival_wall_s": 27.446954842002015,
+          "cpu_s": 58.745898000000004,
+          "observed_cpu_parallelism": 2.140854733167112,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": 6845524.0,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "prove_vs",
+          "wall_s": 216.279507353,
+          "arrival_wall_s": 216.27244687799976,
+          "cpu_s": 598.367411,
+          "observed_cpu_parallelism": 2.766639421012626,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "twist_regs",
+          "wall_s": 33.85570601699999,
+          "arrival_wall_s": 33.85576464599944,
+          "cpu_s": 36.77865399999996,
+          "observed_cpu_parallelism": 1.0863354608978548,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "twist_ram",
+          "wall_s": 49.22463270100002,
+          "arrival_wall_s": 49.227715181998065,
+          "cpu_s": 75.27358500000003,
+          "observed_cpu_parallelism": 1.5291853056014943,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "tape",
+          "wall_s": 164.37221753299997,
+          "arrival_wall_s": 164.37191450500177,
+          "cpu_s": 355.00726599999996,
+          "observed_cpu_parallelism": 2.159776581031569,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "scan",
+          "wall_s": 13.760496135999972,
+          "arrival_wall_s": 13.757869894001487,
+          "cpu_s": 17.14034800000013,
+          "observed_cpu_parallelism": 1.2456199130173693,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "state",
+          "wall_s": 2.3723936740000227,
+          "arrival_wall_s": 2.3724017969980196,
+          "cpu_s": 2.005138999999872,
+          "observed_cpu_parallelism": 0.8451965717051785,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "shift",
+          "wall_s": 12.29966936400001,
+          "arrival_wall_s": 12.299611435999395,
+          "cpu_s": 23.38989300000003,
+          "observed_cpu_parallelism": 1.9016684357760114,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "store",
+          "wall_s": 16.340054957999996,
+          "arrival_wall_s": 16.340837498999463,
+          "cpu_s": 15.081775000000107,
+          "observed_cpu_parallelism": 0.9229941416210572,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "shout",
+          "wall_s": 40.601575515000036,
+          "arrival_wall_s": 40.60088384200208,
+          "cpu_s": 173.86886499999991,
+          "observed_cpu_parallelism": 4.282318180873671,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "assemble",
+          "wall_s": 0.07504894700002751,
+          "arrival_wall_s": 0.07585030499831191,
+          "cpu_s": 0.07504799999992429,
+          "observed_cpu_parallelism": 0.9999873815670828,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "pcs",
+          "wall_s": 41.559211731000005,
+          "arrival_wall_s": 41.558331842999905,
+          "cpu_s": 121.67517300000009,
+          "observed_cpu_parallelism": 2.9277545923528594,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "rom_open",
+          "wall_s": 0.04147748799994133,
+          "arrival_wall_s": 0.0414321589996689,
+          "cpu_s": 0.04497900000001209,
+          "observed_cpu_parallelism": 1.0844195771951213,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "ram0_open",
+          "wall_s": 0.013290850999965187,
+          "arrival_wall_s": 0.013242529003036907,
+          "cpu_s": 0.015200999999933629,
+          "observed_cpu_parallelism": 1.1437190891669349,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        },
+        {
+          "stage": "serialize",
+          "wall_s": 0.0010904360000267843,
+          "arrival_wall_s": 0.0010178359989367891,
+          "cpu_s": 0.0009079999999812571,
+          "observed_cpu_parallelism": 0.8326944451200748,
+          "cpu_method": "getrusage",
+          "kernel_stage_peak_kib_if_new_high": null,
+          "kernel_cumulative_peak_kib": 6845524.0,
+          "sampled_stage_RSS_peak": "see worker full report; compact packet contains boundary snapshots only"
+        }
+      ]
+    }
+  },
+  "output_identities": {
+    "proof": {
+      "bytes": 914808,
+      "sha256": "dc5276b124c8f1b13ded3300055dc52e7dab35b19ce5c3df4d627cdaf56b944d"
+    },
+    "public": {
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    }
+  },
+  "first_instrumented_failure": {
+    "complete": true,
+    "exit_code": -9,
+    "elapsed_s": 24.965206814998965,
+    "cpu_user_s": 19.351598,
+    "cpu_system_s": 4.221786,
+    "cpu_s": 23.573383999999997,
+    "average_parallelism": 0.9442494978987008,
+    "rss_kib_lifetime_peak": 5991372,
+    "samples": 1245,
+    "sampled_peak_rss_kib": 5936020,
+    "max_threads": 9,
+    "last_proc": {
+      "wall_s": 24.945463997999468,
+      "cpu_s": 23.56,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 1,
+      "state": "R"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.013383999999998508,
+    "minor_faults": 1680581,
+    "major_faults": 3,
+    "voluntary_switches": 154,
+    "involuntary_switches": 4267,
+    "sampler_cpu_s": 0.575710263,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 1818126063\nuser_usec 1709234616\nsystem_usec 108891446\ncore_sched.force_idle_usec 0\nnr_periods 7720\nnr_throttled 33\nthrottled_usec 1527230\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 1\noom_group_kill 0"
+    }
+  },
+  "status": "RECEIPT_RECONCILIATION_COMPLETE",
+  "worker_reported_stage_RSS": {
+    "source_page": "magnetar-rust-sandbox-work-prover-rate-profile-j",
+    "source_page_digest": "sha256:37c75862b46115c115668776a83bee6ed76dc9de52b12d2ec74380d6709f4188",
+    "rows": [
+      {
+        "stage": "guest_exec",
+        "sampled_peak_GiB_rounded": 0.1492,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "build_vs",
+        "sampled_peak_GiB_rounded": 0.7152,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "prepare_pcs",
+        "sampled_peak_GiB_rounded": 6.5293,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "prove_vs",
+        "sampled_peak_GiB_rounded": 2.7517,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "twist_regs",
+        "sampled_peak_GiB_rounded": 2.9991,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "twist_ram",
+        "sampled_peak_GiB_rounded": 3.1089,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "tape",
+        "sampled_peak_GiB_rounded": 4.5962,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "scan",
+        "sampled_peak_GiB_rounded": 2.8823,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "state",
+        "sampled_peak_GiB_rounded": 2.75,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "shift",
+        "sampled_peak_GiB_rounded": 2.8009,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "store",
+        "sampled_peak_GiB_rounded": 3.9753,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "shout",
+        "sampled_peak_GiB_rounded": 3.6081,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "assemble",
+        "sampled_peak_GiB_rounded": 2.7035,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "pcs",
+        "sampled_peak_GiB_rounded": 2.9441,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "rom_open",
+        "sampled_peak_GiB_rounded": 0.5812,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "ram0_open",
+        "sampled_peak_GiB_rounded": 0.5817,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      },
+      {
+        "stage": "serialize",
+        "sampled_peak_GiB_rounded": 0.5818,
+        "precision_GiB": 0.0001,
+        "method": "worker20ms proc samples; root cross-checked wall/CPU against compact native boundaries, not raw RSS samples"
+      }
+    ]
+  }
+}
