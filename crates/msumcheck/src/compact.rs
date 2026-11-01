@@ -114,7 +114,7 @@ pub enum CFactor {
     /// scalar · Π_k (1 + pt[k] + bit_{pos[k]}), coordinates absorbed into
     /// `scalar` as they bind.
     Eq {
-        pt: Vec<K>,
+        pt: Vec<F256>,
         pos: Vec<usize>,
         scalar: F256,
     },
@@ -194,11 +194,13 @@ impl CFactor {
 
     /// eq(pt, ·) over the given ascending cube positions.
     pub fn eq(pt: Vec<K>, pos: Vec<usize>) -> CFactor {
-        CFactor::Eq {
-            pt,
-            pos,
-            scalar: F256::ONE,
-        }
+        Self::eq256(pt.into_iter().map(F256::from_k).collect(), pos)
+    }
+
+    /// Equality weight at a full extension-field point. Uses the same
+    /// factor/engine as the explicit K embedding constructor.
+    pub fn eq256(pt: Vec<F256>, pos: Vec<usize>) -> CFactor {
+        CFactor::Eq { pt, pos, scalar: F256::ONE }
     }
 
     /// Integer value of the bits at the given ascending cube positions
@@ -219,6 +221,71 @@ impl CFactor {
 }
 
 // ---------------- engine-side factor state ----------------
+
+#[cfg(test)]
+mod full_field_eq_tests {
+    use super::*;
+
+    struct Fixed;
+    impl ChallengeSource for Fixed {
+        fn absorb_bytes(&mut self, _: u32, _: &[u8]) {}
+        fn challenge_field(&mut self, _: u32) -> K { panic!("F128 challenge requested") }
+        fn challenge_field256(&mut self, _: u32) -> F256 {
+            F256 { lo: K(0x123456), hi: K(0x789abc) }
+        }
+    }
+
+    #[test]
+    fn full_field_eq_lut_sparse_and_dense_match_materialized() {
+        // A high LUT coordinate and two scattered low coordinates, with
+        // both the equality point and its cross-claim scalar outside K.
+        let n = 14;
+        let pos = vec![13, 0, 5];
+        let pt = vec![F256 { lo: K(7), hi: K(11) },
+            F256 { lo: K(13), hi: K(17) }, F256 { lo: K(19), hi: K(23) }];
+        let scalar = F256 { lo: K(29), hi: K(31) };
+        let support = vec![0, 1, 32, 8192, 8225];
+        let mut packed = BitTab::zeroed(1 << n);
+        for &i in &support { packed.set_bit(i); }
+        let eq: Vec<F256> = (0..1usize << n).map(|i| {
+            pos.iter().enumerate().fold(scalar, |a, (k, &p)| {
+                a.mul(if (i >> p) & 1 == 1 { pt[k] } else { F256::ONE.add(pt[k]) })
+            })
+        }).collect();
+        let bits: Vec<F256> = (0..1usize << n).map(|i| {
+            if packed.bit(i) { F256::ONE } else { F256::ZERO }
+        }).collect();
+        let mut reference = crate::SumcheckBuilder::try_new256(vec![vec![eq, bits]]).unwrap();
+        let mut rounds = vec![];
+        for _ in 0..n {
+            rounds.push(reference.round_polynomial());
+            reference.bind(Fixed.challenge_field256(9));
+        }
+        let expected = reference.finish();
+        let products = vec![vec![CFactor::Eq { pt, pos, scalar },
+            CFactor::tab8p(Arc::new(packed), (0..n).collect())]];
+        for hints in [vec![], vec![Some(CFactor::sparse8(
+            support.iter().map(|&i| i as u64).collect(), (0..n).collect()))]] {
+            let (actual, finals) = prove_compact_hinted(products.clone(), &hints,
+                n, &mut Fixed, 9, 1).unwrap();
+            assert!(rounds_value_equal(&actual, &rounds));
+            assert_eq!(finals, expected);
+        }
+    }
+
+    #[test]
+    fn full_field_eq_rejects_malformed_support_and_positions() {
+        let eq = CFactor::eq256(vec![F256 { lo: K(7), hi: K(11) }], vec![0]);
+        let bad = [CFactor::sparse8(vec![1, 1], vec![0]),
+            CFactor::sparse8s(Arc::new(vec![(1, F256::ONE), (0, F256::ONE)]), vec![0]),
+            CFactor::eq256(vec![F256::ONE; 2], vec![1, 0]),
+            CFactor::eq256(vec![F256::ONE; 2], vec![0, 0])];
+        for factor in bad {
+            assert!(matches!(prove_compact_hinted(vec![vec![eq.clone(), factor]],
+                &[], 1, &mut Fixed, 9, 1), Err(SumcheckError::BadShape)));
+        }
+    }
+}
 
 /// [scale-memory DIET#9] a 0/1 table stored one BIT per entry (u128 words,
 /// bit i = `(words[i >> 7] >> (i & 127)) & 1`). The logical table length is
@@ -355,7 +422,7 @@ enum EF {
         pos: Vec<usize>,
     },
     Eq {
-        pt: Vec<K>,
+        pt: Vec<F256>,
         pos: Vec<usize>,
         scalar: F256,
     },
@@ -904,8 +971,8 @@ impl EF {
             EF::Eq { pt, pos, scalar } => {
                 if let Some(p) = pos.iter().position(|&x| x == r) {
                     // folded factor pair: bit 0 -> (1+pt), bit 1 -> pt
-                    let f0 = F256::from_k(K(1u128).add(pt[p]));
-                    let f1 = F256::from_k(pt[p]);
+                    let f0 = F256::ONE.add(pt[p]);
+                    let f1 = pt[p];
                     *scalar = scalar.mul(f0.add(c.mul(f0.add(f1))));
                     pos.remove(p);
                     pt.remove(p);
@@ -1082,7 +1149,7 @@ struct EqLut<'a> {
     /// low coordinate offsets (bit position in the current entry index)
     low_off: Vec<usize>,
     /// high coordinate (pt, offset) pairs
-    hi: Vec<(K, usize)>,
+    hi: Vec<(F256, usize)>,
     last_hi: usize,
     hi_prod: F256,
     _pad: std::marker::PhantomData<&'a ()>,
@@ -1113,8 +1180,8 @@ impl<'a> EqLut<'a> {
         let mut l = 1usize;
         for j in 0..nlow {
             // LUT bit j = low coordinate j (offset low_off[j], point low_pt[j])
-            let f0 = F256::from_k(K(1u128).add(low_pt[j]));
-            let f1 = F256::from_k(low_pt[j]);
+            let f0 = F256::ONE.add(low_pt[j]);
+            let f1 = low_pt[j];
             for g in 0..l {
                 let v = lut[g];
                 lut[g] = v.mul(f0);
@@ -1144,9 +1211,9 @@ impl<'a> EqLut<'a> {
             let mut p = F256::ONE;
             for (j, &(ptk, _off)) in self.hi.iter().enumerate() {
                 p = p.mul(if (key >> j) & 1 == 1 {
-                    F256::from_k(ptk)
+                    ptk
                 } else {
-                    F256::from_k(K(1u128).add(ptk))
+                    F256::ONE.add(ptk)
                 });
             }
             self.hi_prod = p;
@@ -1257,7 +1324,9 @@ pub fn prove_compact_hinted(
             }
             CFactor::Sparse8 { sup, pos } => {
                 // implied table len 2^pos.len(); indices must land in it
-                if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len()) {
+                if sup.iter().any(|(i, _)| *i as usize >= 1usize << pos.len())
+                    || sup.windows(2).any(|w| w[0].0 >= w[1].0)
+                {
                     return Err(SumcheckError::BadShape);
                 }
                 pos
@@ -1268,10 +1337,15 @@ pub fn prove_compact_hinted(
                 }
                 pos
             }
-            CFactor::Bits { pos, .. } => pos,
+            CFactor::Bits { pos, weights, .. } => {
+                if pos.len() != weights.len() { return Err(SumcheckError::BadShape); }
+                pos
+            },
             CFactor::Const { .. } => return Ok(()),
         };
-        if pos.last().map_or(false, |&x| x >= num_vars) {
+        if pos.iter().any(|&x| x >= num_vars)
+            || pos.iter().enumerate().any(|(i, p)| pos[..i].contains(p))
+        {
             return Err(SumcheckError::BadShape);
         }
         Ok(())
@@ -2187,7 +2261,10 @@ mod tests {
                 .map(|p| {
                     p.iter()
                         .map(|f| match f {
-                            CFactor::Eq { pt, pos, .. } => expand(
+                            CFactor::Eq { pt, pos, .. } => {
+                                assert!(pt.iter().all(|p| p.hi == K::ZERO));
+                                let pt: Vec<K> = pt.iter().map(|p| p.lo).collect();
+                                expand(
                                 &(0..(1usize << pos.len()))
                                     .map(|g| {
                                         let mut v = K::ONE;
@@ -2200,7 +2277,7 @@ mod tests {
                                     .collect::<Vec<K>>(),
                                 pos,
                                 cube,
-                            ),
+                            )},
                             CFactor::Tab { src, pos } => expand(
                                 &src.iter().map(|v| K(v.lo.0 as u128)).collect::<Vec<K>>(),
                                 pos,
@@ -2759,7 +2836,9 @@ mod tests {
             for f in p.iter() {
                 let tab: Vec<K> = match f {
                     CFactor::Eq { pt, pos, .. } => {
-                        (0..(1usize << cube)).map(|e| eval_eq(pt, pos, e)).collect()
+                        assert!(pt.iter().all(|p| p.hi == K::ZERO));
+                        let low: Vec<K> = pt.iter().map(|p| p.lo).collect();
+                        (0..(1usize << cube)).map(|e| eval_eq(&low, pos, e)).collect()
                     }
                     CFactor::Tab8 { src, pos } => (0..(1usize << cube))
                         .map(|e| eval_byte(src, pos, e))
@@ -2918,8 +2997,8 @@ mod shape_tests {
                     let mut a = *scalar;
                     for (k, &p) in pos.iter().enumerate() {
                         let bit = (e >> p) & 1;
-                        let k1 = F256::from_k(pt[k]);
-                        let k0 = F256::from_k(K(1u128).add(pt[k]));
+                        let k1 = pt[k];
+                        let k0 = F256::ONE.add(pt[k]);
                         a = a.mul(if bit == 1 { k1 } else { k0 });
                     }
                     a

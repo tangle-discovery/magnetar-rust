@@ -68,9 +68,17 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
             match tag {
                 0 => {
                     let n = rd_u64(&b, &mut o) as usize;
-                    let pt: Vec<K> = (0..n).map(|_| K(rd_u128(&b, &mut o))).collect();
+                    let pt: Vec<F256> = (0..n).map(|_| F256::from_k(K(rd_u128(&b, &mut o)))).collect();
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
+                    let scalar = rd_f256(&b, &mut o);
+                    prod.push(CFactor::Eq { pt, pos, scalar });
+                }
+                7 => {
+                    let n = rd_u64(&b, &mut o) as usize;
+                    let pt = (0..n).map(|_| rd_f256(&b, &mut o)).collect();
+                    let np2 = rd_u64(&b, &mut o) as usize;
+                    let pos = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
                     let scalar = rd_f256(&b, &mut o);
                     prod.push(CFactor::Eq { pt, pos, scalar });
                 }
@@ -162,8 +170,8 @@ fn val(cf: &CFactor, e: usize) -> F256 {
             let mut a = *scalar;
             for (k, &p) in pos.iter().enumerate() {
                 let bit = (e >> p) & 1;
-                let f1 = F256::from_k(pt[k]);
-                let f0 = F256::from_k(K(1u128).add(pt[k]));
+                let f1 = pt[k];
+                let f0 = F256::ONE.add(pt[k]);
                 a = a.mul(if bit == 1 { f1 } else { f0 });
             }
             a
@@ -428,8 +436,8 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
     let mut scalar_bound = F256::ONE;
     for (k, &p) in eqpos.iter().enumerate() {
         if p < r {
-            let f0 = F256::from_k(K(1u128).add(eqpt[k]));
-            let f1 = F256::from_k(eqpt[k]);
+            let f0 = F256::ONE.add(eqpt[k]);
+            let f1 = eqpt[k];
             scalar_bound = scalar_bound.mul(f0.add(rho[p].mul(f0.add(f1))));
         }
     }
@@ -437,12 +445,12 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
         let mut a = scalar_bound;
         for (k, &p) in eqpos.iter().enumerate() {
             if p == r {
-                let f1 = F256::from_k(eqpt[k]);
-                let f0 = F256::from_k(K(1u128).add(eqpt[k]));
+                let f1 = eqpt[k];
+                let f0 = F256::ONE.add(eqpt[k]);
                 a = a.mul(if (e >> 0) & 1 == 1 { f1 } else { f0 });
             } else if p > r {
-                let f1 = F256::from_k(eqpt[k]);
-                let f0 = F256::from_k(K(1u128).add(eqpt[k]));
+                let f1 = eqpt[k];
+                let f0 = F256::ONE.add(eqpt[k]);
                 a = a.mul(if (e >> (p - r)) & 1 == 1 { f1 } else { f0 });
             }
         }

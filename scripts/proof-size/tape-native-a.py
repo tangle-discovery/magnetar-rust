@@ -63,6 +63,17 @@ def main():
         cwd=ROOT, capture_output=True)
     (out/'malformed.log').write_bytes(rejected.stdout+rejected.stderr)
     assert rejected.returncode != 0, 'malformed tape section accepted'
+    # Change only D4's high limb. This reaches the active paired claims
+    # and downstream transcript/PCS checks, rather than a legacy decoder.
+    mutated = bytearray(data)
+    mutated[tape['offset'] + 4 + d4_bytes - 1] ^= 1
+    weight = out/'d4-high-flip.bin'
+    weight.write_bytes(mutated)
+    d4 = subprocess.run([str(binary/'magnetar-verify'), '--vk', str(vk),
+        '--cycles', '4096', '--proof', str(weight), '--public', str(public)],
+        cwd=ROOT, capture_output=True)
+    (out/'d4-high-flip.log').write_bytes(d4.stdout+d4.stderr)
+    assert d4.returncode != 0, 'inconsistent D4 paired-claim value accepted'
     paths = ['crates/mprove/src/memstages.rs', 'crates/msumcheck/src/compact.rs',
              'crates/mprove/src/c3.rs', 'crates/mprove/src/pcs.rs', 'magnetar.json']
     result = dict(kind='evidence', source_commit=subprocess.check_output(
@@ -73,6 +84,7 @@ def main():
         commands=receipts, total_proof_bytes=len(data), sections=sections,
         proof_sha256=hashlib.sha256(data).hexdigest(),
         native_malformed_tape_returncode=rejected.returncode,
+        native_d4_high_flip_returncode=d4.returncode,
         true_2pow20_repaired_bytes='UNKNOWN', security_bits=0)
     (out/'receipt.json').write_text(json.dumps(result, indent=2)+'\n')
     print(f'NATIVE_TAPE_ACCEPT_REJECT_PASS proof_bytes={len(data)} tape_bytes={tape["bytes"]}')

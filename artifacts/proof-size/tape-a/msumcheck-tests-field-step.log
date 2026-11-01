@@ -1,0 +1,159 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1561:24
+     |
+1561 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `lt`
+    --> crates/msumcheck/src/compact.rs:2073:17
+     |
+2073 |             let lt = 9usize;
+     |                 ^^ help: if this is intentional, prefix it with an underscore: `_lt`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:2161:54
+     |
+2161 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:2271:50
+     |
+2271 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: unused variable: `solo`
+    --> crates/msumcheck/src/compact.rs:2591:13
+     |
+2591 |         let solo = solo.expect("fixture must need at least one pair");
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_solo`
+
+warning: unused variable: `u_of`
+    --> crates/msumcheck/src/compact.rs:2732:13
+     |
+2732 |         let u_of = |e: usize| (e >> ju) & (t - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_u_of`
+
+warning: unused variable: `j_of`
+    --> crates/msumcheck/src/compact.rs:2733:13
+     |
+2733 |         let j_of = |e: usize| (e >> jq) & 7;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_j_of`
+
+warning: unused variable: `l_of`
+    --> crates/msumcheck/src/compact.rs:2734:13
+     |
+2734 |         let l_of = |e: usize| (e >> jl) & 15;
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_l_of`
+
+warning: unused variable: `q_of`
+    --> crates/msumcheck/src/compact.rs:2735:13
+     |
+2735 |         let q_of = |e: usize| e & ((1usize << lq) - 1);
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_q_of`
+
+warning: unreachable pattern
+    --> crates/msumcheck/src/compact.rs:3359:25
+     |
+3359 |                         _ => unreachable!(),
+     |                         ^ no value can reach this
+     |
+note: multiple earlier patterns match some of the same values
+    --> crates/msumcheck/src/compact.rs:3359:25
+     |
+3336 |                         crate::compact::ref_engine::RefFactor::Tab { src, pos } => {
+     |                         ------------------------------------------------------- matches some of the same values
+...
+3343 |                         crate::compact::ref_engine::RefFactor::Eq { pt, pos, .. } => {
+     |                         --------------------------------------------------------- matches some of the same values
+...
+3359 |                         _ => unreachable!(),
+     |                         ^ collectively making this unreachable
+     = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: unused variable: `q`
+    --> crates/msumcheck/src/compact.rs:3348:50
+     |
+3348 | ...                   for (k, &q) in pos.iter().enumerate() {
+     |                                ^ help: if this is intentional, prefix it with an underscore: `_q`
+
+warning: `msumcheck` (lib test) generated 11 warnings
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running unittests src/lib.rs (target/release/deps/msumcheck-46cef0272295db3c)
+
+running 31 tests
+test compact::full_field_eq_tests::full_field_eq_rejects_malformed_support_and_positions ... ok
+test compact::full_field_eq_tests::full_field_eq_lut_sparse_and_dense_match_materialized ... ok
+test compact::tests::bits_matches_materialized ... ok
+test compact::shape_tests::s3_shapes_match_materialized ... ok
+test compact::tests::compact_matches_materialized ... ok
+test compact::shape_tests::ref_engine_sanity ... ok
+test compact::tests::lazy_bind_chain_direct ... ok
+test compact::shape_tests::scattered_tape_regression ... ok
+test compact::shape_tests::sparse_byte_matches_materialized ... ok
+test compact::shape_tests::s3_exact_geometry ... ok
+test compact::tests::hinted_driver_matches_dense_eqm_shape ... ok
+test compact::shape_tests::ref_engine_s1v_shape ... ok
+test tests::bad_shape_rejected ... ok
+test tests::bind_layout_sanity ... ok
+test compact::tests::tab8_matches_tab ... ok
+test tests::eq_weighted_form_matches_brute_force ... ok
+test compact::tests::tab8_packed_matches_flat ... ok
+test tests::degree_five_product ... ok
+test tests::round_trip_native_f256_products ... ok
+test compact::tests::lazy_byte_h3_shape ... ok
+test tests::tamper_detection_exhaustive ... ok
+test tests::vandermonde_recovers_known_polynomials ... ok
+test tests::verify_sum_fold_matches_round_with ... ok
+test tests::zero_rounds_instance ... ok
+test compact::tests::lazy_byte_binds_match_eager ... ok
+test tests::multithreaded_prove_bit_identical ... ok
+test compact::tests::hinted_drivers_match_dense_scattered ... ok
+test tests::r1cs_eq_check_matches_generic ... ok
+test tests::round_trip_random_products ... ok
+test compact::tests::sparse_matches_materialized ... ok
+test compact::tests::sparse8_matches_tab8_onehot ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.11s
+

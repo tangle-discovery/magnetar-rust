@@ -42,7 +42,7 @@
 //! one-hot WPJ cube (G block 2^(log_t+3+lq) bits) is GONE: the routing
 //! lives in lq EQM_k(u,j,qt) components of log_len log_t+4 each.
 
-use crate::wire::{put_field, put_fields256, put_u32, SectionReader};
+use crate::wire::{put_field, put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
 use mfield::K;
 use mhash::dom;
@@ -644,6 +644,11 @@ pub fn fac_eq(kind: FacKind, pt: Vec<K>, pos: Vec<usize>) -> Factor {
     }
 }
 
+/// Equality weight over the canonical F256 field at explicit positions.
+pub fn fac_eq256(kind: FacKind, pt: Vec<F256>, pos: Vec<usize>) -> Factor {
+    Factor { kind, cf: msumcheck::CFactor::eq256(pt, pos) }
+}
+
 /// Committed factor with the component's OWN vars at `pos` of the sumcheck
 /// cube: the FacKind carries `pos` (component-length, for the claim point),
 /// the engine table is the component expanded over the full cube.
@@ -659,61 +664,26 @@ pub fn bexp(
     }
 }
 
-/// Naive full-cube materialization of a compact factor onto the K lattice
+/// Naive full-cube materialization of a compact factor over F256
 /// (diagnostic diff harness only): out[e] = value of the factor at cube
 /// point e, with bit k of the source index = cube variable pos[k].
-fn materialize_k(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<mfield::K> {
+fn materialize256(cf: &msumcheck::CFactor, num_vars: usize) -> Vec<F256> {
     use msumcheck::CFactor;
     let gather = |pos: &[usize], e: usize| -> usize {
-        let mut idx = 0usize;
-        for (k, &p) in pos.iter().enumerate() {
-            idx |= ((e >> p) & 1) << k;
-        }
-        idx
+        pos.iter().enumerate().fold(0, |a, (k, &p)| a | (((e >> p) & 1) << k))
     };
-    let mut out = Vec::with_capacity(1usize << num_vars);
-    for e in 0..(1usize << num_vars) {
-        let v: mfield::K = match cf {
-            CFactor::Tab { src, pos } => mfield::K(src[gather(pos, e)].lo.0 as u128),
-            CFactor::Tab8 { src, pos } => mfield::K(src[gather(pos, e)] as u128),
-            CFactor::Tab8p { src, pos } => mfield::K(src.bit(gather(pos, e)) as u128),
-            CFactor::Sparse8 { sup, pos } => {
-                let idx = gather(pos, e) as u64;
-                match sup.binary_search_by_key(&idx, |(i, _)| *i) {
-                    Ok(k) => mfield::K(sup[k].1.lo.0 as u128),
-                    Err(_) => mfield::K::ZERO,
-                }
-            }
-            CFactor::Eq { pt, pos, scalar } => {
-                let mut v = mfield::K(scalar.lo.0 as u128);
-                for (k, &p) in pos.iter().enumerate() {
-                    let bit = (e >> p) & 1;
-                    v = v * if bit == 1 {
-                        pt[k]
-                    } else {
-                        mfield::K(1u128).add(pt[k])
-                    };
-                }
-                v
-            }
-            CFactor::Bits {
-                pos,
-                weights,
-                offset,
-            } => {
-                let mut v = mfield::K(offset.lo.0 as u128);
-                for (k, &p) in pos.iter().enumerate() {
-                    if (e >> p) & 1 == 1 {
-                        v = v + weights[k];
-                    }
-                }
-                v
-            }
-            CFactor::Const { v } => mfield::K(v.lo.0 as u128),
-        };
-        out.push(v);
-    }
-    out
+    (0..1usize << num_vars).map(|e| match cf {
+        CFactor::Tab { src, pos } => src[gather(pos, e)],
+        CFactor::Tab8 { src, pos } => F256::from_k(K(src[gather(pos, e)] as u128)),
+        CFactor::Tab8p { src, pos } => if src.bit(gather(pos, e)) { F256::ONE } else { F256::ZERO },
+        CFactor::Sparse8 { sup, pos } => sup.binary_search_by_key(&(gather(pos, e) as u64), |(i, _)| *i)
+            .map(|k| sup[k].1).unwrap_or(F256::ZERO),
+        CFactor::Eq { pt, pos, scalar } => scalar.mul(mpoly::eq_eval256(pt, gather(pos, e) as u64)),
+        CFactor::Bits { pos, weights, offset } => pos.iter().enumerate().fold(*offset, |v, (k, &p)| {
+            if (e >> p) & 1 == 1 { v.add(F256::from_k(weights[k])) } else { v }
+        }),
+        CFactor::Const { v } => *v,
+    }).collect()
 }
 
 pub struct ScSpec {
@@ -803,16 +773,16 @@ pub fn sc_prove(
     // same factors and diff every round polynomial. Localizes compact-
     // engine shape bugs without touching outputs.
     if std::env::var("MAGNETAR_DIFF_REF").is_ok() {
-        let mat: Vec<Vec<Vec<mfield::K>>> = spec
+        let mat: Vec<Vec<Vec<F256>>> = spec
             .products
             .iter()
             .map(|p| {
                 p.iter()
-                    .map(|f| materialize_k(&f.cf, spec.num_vars))
+                    .map(|f| materialize256(&f.cf, spec.num_vars))
                     .collect()
             })
             .collect();
-        let mut b = msumcheck::SumcheckBuilder::try_new(mat)
+        let mut b = msumcheck::SumcheckBuilder::try_new256(mat)
             .unwrap()
             .with_threads(1);
         let mut mismatched = false;
@@ -847,9 +817,9 @@ pub fn sc_prove(
                     let (er, _) =
                         msumcheck::prove_compact(cfs, spec.num_vars, &mut rp, spec.domv, 1)
                             .unwrap();
-                    let mut b2 = msumcheck::SumcheckBuilder::try_new(vec![prod
+                    let mut b2 = msumcheck::SumcheckBuilder::try_new256(vec![prod
                         .iter()
-                        .map(|f| materialize_k(&f.cf, spec.num_vars))
+                        .map(|f| materialize256(&f.cf, spec.num_vars))
                         .collect::<Vec<_>>()])
                     .unwrap()
                     .with_threads(1);
@@ -903,10 +873,10 @@ pub fn sc_prove(
                     for fac in prod {
                         match &fac.cf {
                             msumcheck::CFactor::Eq { pt, pos, scalar } => {
-                                f.write_all(&[0u8]).unwrap();
+                                f.write_all(&[7u8]).unwrap();
                                 put_u64(&mut f, pt.len() as u64);
                                 for k in pt {
-                                    f.write_all(&k.0.to_le_bytes()).unwrap();
+                                    put_f256(&mut f, *k);
                                 }
                                 put_u64(&mut f, pos.len() as u64);
                                 for p in pos {
@@ -1082,7 +1052,7 @@ pub enum PubTab {
     /// eq(τ, ·) where variable k of τ sits at cube variable `positions[k]`;
     /// constant along the other cube variables.
     EqAt {
-        point: Vec<K>,
+        point: Vec<F256>,
         positions: Vec<usize>,
     },
     /// Indicator that the bits in [from, to) are ALL zero.
@@ -1119,7 +1089,7 @@ impl PubTab {
             PubTab::EqAt { point, positions } => {
                 let mut acc = F256::ONE;
                 for (k, &pos) in positions.iter().enumerate() {
-                    let a = F256::from_k(point[k]);
+                    let a = point[k];
                     let b = rho[pos];
                     acc = acc.mul(a.mul(b).add(F256::ONE.add(a).mul(F256::ONE.add(b))));
                 }
@@ -1340,12 +1310,17 @@ pub fn sc_verify(
 pub struct TapeStageProof {
     pub scs: Vec<ScProof>,
     /// D4 paired-claim value (PB8 == tape bytes at the transcript point).
-    pub d4: K,
+    pub d4: F256,
 }
 
 /// Draw a fresh point of n challenges.
 pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {
     (0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()
+}
+
+/// Full-field weighting support for the active tape reduction.
+pub fn fresh_point256(n: usize, ts: &mut Transcript) -> Vec<F256> {
+    (0..n).map(|_| ts.challenge_field256(dom::TWIST)).collect()
 }
 
 /// Field-value table over the (u) cube replicated into `cube`.
@@ -1541,7 +1516,7 @@ pub fn prove_tape(
     let st = TapeStage::new(tt.log_t, tt.log_l2, tt.out_len);
     let mut scs = Vec::new();
     let mut claims: Vec<(u32, Vec<F256>, F256)> = Vec::new();
-    let mut d4_value = K::ZERO;
+    let mut d4_value = F256::ZERO;
 
     // ---- S1v: value identity OFF + LF + OFFS + R = 0 over (u, i:5) ----
     // All factors are committed bits or public: val(X) = sum_i 2^i X_i, so
@@ -1550,8 +1525,8 @@ pub fn prove_tape(
     // OFFS(u) = OFF(u) + len(u) AS INTEGERS (char 2: a+b = a xor b xor R).
     {
         let cube = st.lt + 5;
-        let pu = fresh_point(st.lt, ts);
-        let eq_u = fac_eq(FacKind::Public, pu, (0..st.lt).collect());
+        let pu = fresh_point256(st.lt, ts);
+        let eq_u = fac_eq256(FacKind::Public, pu, (0..st.lt).collect());
         let pow2 = fac_t(FacKind::Public, pow2_i_tab(), (st.lt..cube).collect());
         let spec = ScSpec {
             num_vars: cube,
@@ -1611,8 +1586,8 @@ pub fn prove_tape(
     // (len bits live only in LF5's low 4; LF_i = 0 for i>=4 is forced by S1t).
     {
         let cube = st.lt + 10;
-        let pt = fresh_point(cube, ts);
-        let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
+        let pt = fresh_point256(cube, ts);
+        let eqt = fac_eq256(FacKind::Public, pt, (0..cube).collect());
         let dsucc = fac_t(
             FacKind::Public,
             succ_delta_tab(),
@@ -1688,8 +1663,8 @@ pub fn prove_tape(
     // pins LF5's low 4 bits to the trace len columns and the rest to zero.
     {
         let cube = st.lt + 5 + tape_alloc_vars;
-        let pt = fresh_point(cube, ts);
-        let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
+        let pt = fresh_point256(cube, ts);
+        let eqt = fac_eq256(FacKind::Public, pt, (0..cube).collect());
         let ds = fac_t(
             FacKind::Public,
             len_sel_tab(tape_alloc_vars),
@@ -1777,13 +1752,13 @@ pub fn prove_tape(
     {
         let cube = st.lt + 7 + st.lq;
         let (jq, ju, jl) = (st.lq, st.lq + 3, st.lq + 3 + st.lt);
-        let tq = fresh_point(st.lq, ts);
+        let tq = fresh_point256(st.lq, ts);
         let qpos: Vec<usize> = (0..st.lq).collect();
-        let eq_q = fac_eq(FacKind::Public, tq, qpos.clone());
+        let eq_q = fac_eq256(FacKind::Public, tq, qpos.clone());
         // δ_0 over (j, u, l) — one contiguous lane range in this layout
-        let dz_ujl = fac_eq(
+        let dz_ujl = fac_eq256(
             FacKind::Public,
-            vec![K::ZERO; st.lt + 7],
+            vec![F256::ZERO; st.lt + 7],
             (jq..cube).collect(),
         );
         let lh_pos: Vec<usize> = (ju..ju + st.lt).chain(jl..cube).collect();
@@ -1840,16 +1815,16 @@ pub fn prove_tape(
     {
         let cube = st.lt + 7 + st.lq + 3;
         let (jb, jq, ju, jl) = (st.lq, st.lq + 3, st.lq + 6, st.lq + 6 + st.lt);
-        let tuj = fresh_point(st.lt + 3, ts);
-        let tq = fresh_point(st.lq, ts);
-        let tb = fresh_point(3, ts);
-        let eq_uj = fac_eq(
+        let tuj = fresh_point256(st.lt + 3, ts);
+        let tq = fresh_point256(st.lq, ts);
+        let tb = fresh_point256(3, ts);
+        let eq_uj = fac_eq256(
             FacKind::Public,
             tuj,
             (ju..ju + st.lt).chain(jq..jq + 3).collect(),
         );
-        let eq_q = fac_eq(FacKind::Public, tq, (0..st.lq).collect());
-        let eq_b = fac_eq(FacKind::Public, tb, (jb..jb + 3).collect());
+        let eq_q = fac_eq256(FacKind::Public, tq, (0..st.lq).collect());
+        let eq_b = fac_eq256(FacKind::Public, tb, (jb..jb + 3).collect());
         let lh_pos: Vec<usize> = (ju..ju + st.lt).chain(jl..cube).collect();
         let lt4 = fac_t(
             FacKind::Public,
@@ -1925,8 +1900,8 @@ pub fn prove_tape(
     // on-support S4v). k carries the OFF/CJ slice width (5 vars, lq ≤ 32).
     {
         let cube = st.lt + 9;
-        let pt = fresh_point(cube, ts);
-        let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
+        let pt = fresh_point256(cube, ts);
+        let eqt = fac_eq256(FacKind::Public, pt, (0..cube).collect());
         let kvars: Vec<usize> = (st.lt + 4..cube).collect();
         let klt = fac_t(
             FacKind::Public,
@@ -2009,8 +1984,8 @@ pub fn prove_tape(
     // WPJ/CNT gone from the component list).
     {
         let cube = st.lt + 3 + 10;
-        let pt = fresh_point(cube, ts);
-        let eqt = fac_eq(FacKind::Public, pt, (0..cube).collect());
+        let pt = fresh_point256(cube, ts);
+        let eqt = fac_eq256(FacKind::Public, pt, (0..cube).collect());
         let ipos = st.lt + 3;
         let dsucc = fac_t(
             FacKind::Public,
@@ -2098,8 +2073,8 @@ pub fn prove_tape(
     // used a free Derived f_lf final (aggregate-only).
     {
         let cube = st.lt + 9;
-        let pu = fresh_point(st.lt, ts);
-        let eqt = fac_eq(FacKind::Public, pu, (0..st.lt).collect());
+        let pu = fresh_point256(st.lt, ts);
+        let eqt = fac_eq256(FacKind::Public, pu, (0..st.lt).collect());
         // delta over the l bits ONLY — the cube is (u, l:4, i:5); a
         // (idx >> lt) == 0 test would also zero the i dimension and turn
         // p6 into a single-bit read.
@@ -2177,8 +2152,8 @@ pub fn prove_tape(
     // pins the wrappers' bit 32 to zero.
     {
         let cube = st.lt + 6;
-        let pu = fresh_point(st.lt, ts);
-        let eqt = fac_eq(FacKind::Public, pu, (0..st.lt).collect());
+        let pu = fresh_point256(st.lt, ts);
+        let eqt = fac_eq256(FacKind::Public, pu, (0..st.lt).collect());
         let pow6 = fac_t(FacKind::Public, pow2_64_tab(), (st.lt..cube).collect());
         let d6 = fac_t(FacKind::Public, i6_zero_tab(), (st.lt + 5..cube).collect());
         let d32 = fac_t(FacKind::Public, i6_32_tab(), (st.lt..cube).collect());
@@ -2233,52 +2208,53 @@ pub fn prove_tape(
     }
     // ---- D1: Q8 = public output at a random point ----
     {
-        let pt = fresh_point(st.lq + 3, ts);
-        let v = mle_eval_bits(&tt.bits[5], &pt);
+        let pt = fresh_point256(st.lq + 3, ts);
+        let v = mle_eval_bits256(&tt.bits[5], &pt);
         assert_eq!(
             v,
             q8_public_mle(&tt.output, tt.log_l2, &pt),
             "D1: Q8 table must equal the public output"
         );
-        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(v)));
+        claims.push((AUX_Q8, pt.clone(), v));
     }
     // ---- D2: OFF row 0 = 0 (u-vars boolean-zero, i-vars random) ----
     {
-        let r5 = fresh_point(5, ts);
-        let mut pt = vec![K::ZERO; st.lt];
+        let r5 = fresh_point256(5, ts);
+        let mut pt = vec![F256::ZERO; st.lt];
         pt.extend_from_slice(&r5);
-        claims.push((AUX_OFF, embed_point(&pt), F256::ZERO));
+        claims.push((AUX_OFF, pt.clone(), F256::ZERO));
     }
     // ---- D3: OFFS last row = encoding of |output| ----
     {
-        let r5 = fresh_point(5, ts);
-        let mut v = K::ZERO;
+        let r5 = fresh_point256(5, ts);
+        let mut v = F256::ZERO;
         for i in 0..32usize {
-            v = v + mpoly::eq_eval(&r5, i as u64) * K(((tt.out_len as u128 >> i) & 1));
+            v = v + mpoly::eq_eval256(&r5, i as u64) * F256::from_k(K(((tt.out_len as u128 >> i) & 1)));
         }
-        let mut pt = vec![K::ONE; st.lt];
+        let mut pt = vec![F256::ONE; st.lt];
         pt.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, embed_point(&pt), F256::from_k(v)));
+        claims.push((AUX_OFFS, pt.clone(), v));
     }
     // ---- D4: PB8 == W tape bytes (paired claims) ----
     {
         // PB8 cube (u, col6): u low. Tape component cube (col_alloc, u): col low.
-        let p = fresh_point(st.lt + 6, ts); // [u vars, col vars c0..c5]
+        let p = fresh_point256(st.lt + 6, ts); // [u vars, col vars c0..c5]
                                             // [DIET#7] streaming bit evals — the as_k+mle_eval path held ~4 GiB
                                             // of transient per eval at 2^21 (the OOM crossing). EQM renumbering:
                                             // PB8 is tt.bits[4] post-redesign (bits[5] is D1's Q8).
-        let v = mle_eval_bits(&tt.bits[4], &p);
+        let v = mle_eval_bits256(&tt.bits[4], &p);
         let mut pt_tape = Vec::with_capacity(st.lt + tape_alloc_vars);
         pt_tape.extend_from_slice(&p[st.lt..]); // col vars c0..c5 (low)
         for _ in 6..tape_alloc_vars {
-            pt_tape.push(K::ZERO); // higher col bits
+            pt_tape.push(F256::ZERO); // higher col bits
         }
         pt_tape.extend_from_slice(&p[..st.lt]); // u vars (high)
-        let v2 = mle_eval_bits(tape_bits, &pt_tape);
+        let v2 = mle_eval_bits256(tape_bits, &pt_tape);
         assert_eq!(v, v2, "D4: PB8 copy must equal the tape segment bytes");
-        claims.push((AUX_PB8, embed_point(&p), F256::from_k(v)));
-        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(v)));
+        claims.push((AUX_PB8, p.clone(), v));
+        claims.push((tape_code, pt_tape.clone(), v));
         d4_value = v;
+        ts.absorb_field256(dom::TWIST, v);
     }
     Ok((TapeStageProof { scs, d4: d4_value }, claims))
 }
@@ -2516,20 +2492,20 @@ fn tape_sc_tabs(
     let s3n_cube = s2n_cube + 3;
     let s4b_cube = st.lt + 9;
     let s4c_cube = st.lt + 3 + 10;
-    let pts: Vec<Vec<K>> = match i {
-        0 => vec![fresh_point(lt, ts)],
-        1 => vec![fresh_point(lt + 10, ts)],
-        2 => vec![fresh_point(s1t_cube, ts)],
-        3 => vec![fresh_point(lq, ts)],
+    let pts: Vec<Vec<F256>> = match i {
+        0 => vec![fresh_point256(lt, ts)],
+        1 => vec![fresh_point256(lt + 10, ts)],
+        2 => vec![fresh_point256(s1t_cube, ts)],
+        3 => vec![fresh_point256(lq, ts)],
         4 => vec![
-            fresh_point(lt + 3, ts),
-            fresh_point(lq, ts),
-            fresh_point(3, ts),
+            fresh_point256(lt + 3, ts),
+            fresh_point256(lq, ts),
+            fresh_point256(3, ts),
         ],
-        5 => vec![fresh_point(s4b_cube, ts)],
-        6 => vec![fresh_point(s4c_cube, ts)],
-        7 => vec![fresh_point(lt, ts)],
-        _ => vec![fresh_point(lt, ts)],
+        5 => vec![fresh_point256(s4b_cube, ts)],
+        6 => vec![fresh_point256(s4c_cube, ts)],
+        7 => vec![fresh_point256(lt, ts)],
+        _ => vec![fresh_point256(lt, ts)],
     };
     let mut tabs: Vec<PubTab> = Vec::new();
     match i {
@@ -2916,44 +2892,45 @@ pub fn verify_tape(
     }
     // D1: Q8 == public output at a random point.
     {
-        let pt = fresh_point(lq + 3, ts);
+        let pt = fresh_point256(lq + 3, ts);
         let q8_mle = q8_public_mle(output, log_l2, &pt);
-        claims.push((AUX_Q8, embed_point(&pt), F256::from_k(q8_mle)));
+        claims.push((AUX_Q8, pt.clone(), q8_mle));
     }
     // D2: OFF row 0 = 0.
     {
-        let r5 = fresh_point(5, ts);
-        let mut full = vec![K::ZERO; lt];
+        let r5 = fresh_point256(5, ts);
+        let mut full = vec![F256::ZERO; lt];
         full.extend_from_slice(&r5);
-        claims.push((AUX_OFF, embed_point(&full), F256::ZERO));
+        claims.push((AUX_OFF, full.clone(), F256::ZERO));
     }
     // D3: OFFS last row = encoding of out_len.
     {
-        let r5 = fresh_point(5, ts);
-        let mut val = K::ZERO;
+        let r5 = fresh_point256(5, ts);
+        let mut val = F256::ZERO;
         for i in 0..32usize {
-            val = val + mpoly::eq_eval(&r5, i as u64) * K(((out_len as u128 >> i) & 1));
+            val = val + mpoly::eq_eval256(&r5, i as u64) * F256::from_k(K(((out_len as u128 >> i) & 1)));
         }
-        let mut full = vec![K::ONE; lt];
+        let mut full = vec![F256::ONE; lt];
         full.extend_from_slice(&r5);
-        claims.push((AUX_OFFS, embed_point(&full), F256::from_k(val)));
+        claims.push((AUX_OFFS, full.clone(), val));
     }
     // D4: PB8 == W tape bytes (paired claims, value from the proof).
     {
-        let p = fresh_point(lt + 6, ts);
+        let p = fresh_point256(lt + 6, ts);
         let mut pt_tape = Vec::with_capacity(lt + tape_alloc);
         pt_tape.extend_from_slice(&p[lt..]);
         for _ in 6..tape_alloc {
-            pt_tape.push(K::ZERO);
+            pt_tape.push(F256::ZERO);
         }
         pt_tape.extend_from_slice(&p[..lt]);
-        claims.push((AUX_PB8, embed_point(&p), F256::from_k(proof.d4)));
-        claims.push((tape_code, embed_point(&pt_tape), F256::from_k(proof.d4)));
+        claims.push((AUX_PB8, p.clone(), proof.d4));
+        claims.push((tape_code, pt_tape.clone(), proof.d4));
+        ts.absorb_field256(dom::TWIST, proof.d4);
     }
     Ok(claims)
 }
 /// MLE of the padded public output byte-bits at a (q, b)-cube point.
-pub fn q8_public_mle(output: &[u8], log_l2: u32, pt: &[K]) -> K {
+pub fn q8_public_mle(output: &[u8], log_l2: u32, pt: &[F256]) -> F256 {
     let l2 = 1usize << log_l2;
     let mut bits = vec![0u8; l2 * 8];
     for (q, ob) in output.iter().enumerate() {
@@ -2961,7 +2938,7 @@ pub fn q8_public_mle(output: &[u8], log_l2: u32, pt: &[K]) -> K {
             bits[q + (b << log_l2)] = ((ob >> b) & 1) as u8;
         }
     }
-    mle_eval(&as_k(&bits), pt)
+    mpoly::mle_eval256(&as_k(&bits), pt)
 }
 
 // ---- codec ----
@@ -2981,12 +2958,21 @@ pub fn sc_to_bytes(sc: &ScProof) -> Vec<u8> {
 pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
     let mut sr = SectionReader::new(bytes);
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    if n > bytes.len() / 8 {
+        return Err("sumcheck round count exceeds encoded section".into());
+    }
     let mut rounds = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
+        if m > msumcheck::MAX_PRODUCT_FACTORS + 1 || m > bytes.len() / 32 {
+            return Err("sumcheck polynomial length exceeds encoded section".into());
+        }
         rounds.push(sr.fields256(m).map_err(|e| e.to_string())?);
     }
     let m = sr.u32().map_err(|e| e.to_string())? as usize;
+    if m > bytes.len() / 32 {
+        return Err("sumcheck final count exceeds encoded section".into());
+    }
     let finals = sr.fields256(m).map_err(|e| e.to_string())?;
     if !sr.done() {
         return Err("trailing bytes in sumcheck".into());
@@ -2996,7 +2982,7 @@ pub fn sc_from_bytes(bytes: &[u8]) -> Result<ScProof, String> {
 
 pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {
     let mut b = Vec::new();
-    put_field(&mut b, p.d4);
+    put_field256(&mut b, p.d4);
     put_u32(&mut b, p.scs.len() as u32);
     for sc in &p.scs {
         let scb = sc_to_bytes(sc);
@@ -3008,8 +2994,11 @@ pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {
 
 pub fn tape_stage_from_bytes(bytes: &[u8]) -> Result<TapeStageProof, String> {
     let mut sr = SectionReader::new(bytes);
-    let d4 = sr.field().map_err(|e| e.to_string())?;
+    let d4 = sr.field256().map_err(|e| e.to_string())?;
     let n = sr.u32().map_err(|e| e.to_string())? as usize;
+    if n != 9 {
+        return Err("tape stage requires exactly nine sumchecks".into());
+    }
     let mut scs = Vec::with_capacity(n);
     for _ in 0..n {
         let m = sr.u32().map_err(|e| e.to_string())? as usize;
@@ -3039,6 +3028,34 @@ fn tape_map_opt(
 #[cfg(test)]
 mod tape_tests {
     use super::*;
+
+    /// Emit structure as data for the independent exact ledger. No
+    /// security verdict is produced here; Python recomputes all charges.
+    #[test]
+    fn active_tape256_support_receipt() {
+        for (lt, lq) in [(6, 5), (20, 20)] {
+            let st = TapeStage::new(lt, lq, 1 << lq);
+            let kinds = tape_sc_kinds(&st, 7, AUX_OFF);
+            let mut ts = Transcript::new("active-tape256-ledger");
+            let mut rows = Vec::new();
+            for i in 0..9 {
+                let tabs = tape_sc_tabs(i, &st, 7, st.out_len, &mut ts);
+                let nv = tape_sc_num_vars(i, &st, 7);
+                let mut p = 0;
+                let supports: Vec<Vec<Vec<usize>>> = kinds[i].iter().map(|prod| {
+                    prod.iter().map(|kind| match kind {
+                        FacKind::Public => { let pos = pubtab_positions(&tabs[p]); p += 1; pos },
+                        FacKind::Base(_, pos) | FacKind::Derived(pos) => pos.clone(),
+                        FacKind::Rom => panic!("unexpected ROM factor in active tape"),
+                    }).collect()
+                }).collect();
+                assert_eq!(p, tabs.len());
+                let schedule = sc_round_degs(&kinds[i], nv, nv, &tabs);
+                rows.push(format!("{{\"num_vars\":{nv},\"products\":{supports:?},\"schedule\":{schedule:?}}}"));
+            }
+            eprintln!("TAPE_SUPPORT_RECEIPT {{\"log_t\":{lt},\"log_output\":{lq},\"alloc\":7,\"rows\":[{}]}}", rows.join(","));
+        }
+    }
 
     /// [RS-0] The per-round degree schedules the SOUNDNESS ledger quotes
     /// for the tape row, pinned at the worst envelope (lt=20, lq=20,
@@ -3118,6 +3135,19 @@ mod tape_tests {
         let mut ts = Transcript::new("magnetar-m3-tape");
         let (proof, claims_p) =
             prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts).expect("prove");
+        assert!(claims_p.iter().any(|(_, pt, _)| pt.iter().any(|r| r.hi != K::ZERO)));
+        assert_ne!(proof.d4.hi, K::ZERO, "D4 fixture must leave the K subfield");
+        // Check terminal claims directly against the committed Boolean
+        // sources, independently of compact folds and verifier public tabs.
+        let components = tape_component_lens(log_t, tt.log_l2);
+        for (code, pt, value) in &claims_p {
+            let source = if *code == tape_code {
+                &tape_bits
+            } else {
+                &tt.bits[components.iter().position(|(c, _)| c == code).unwrap()]
+            };
+            assert_eq!(*value, mpoly::mle_eval256(&as_k(&source.to_bytes()), pt));
+        }
         let fp1 = ts.challenge_field(0x9999_0001);
         let wire = tape_stage_to_bytes(&proof);
         let proof2 = tape_stage_from_bytes(&wire).expect("codec");
@@ -3144,7 +3174,7 @@ mod tape_tests {
         );
         // Tamper: flip a wire byte inside the second sumcheck's rounds.
         let mut bad = wire.clone();
-        let off = 4 + 4 + 4 + 16; // inside first round poly of S1
+        let off = 32 + 4 + 4 + 4 + 4; // first full-field S1 coefficient
         bad[off] ^= 1;
         // A structural decode failure is also a rejection.
         let rejected = match tape_stage_from_bytes(&bad) {
@@ -3158,6 +3188,51 @@ mod tape_tests {
             }
         };
         assert!(rejected, "tampered sumcheck accepted");
+    }
+
+    #[test]
+    fn active_tape256_rejects_inconsistent_weight_and_support() {
+        let n = 4;
+        let pos = pref(n);
+        let bits: Vec<u8> = (0..1usize << n).map(|i| (i & 1) as u8).collect();
+        let mut prover = Transcript::new("active-tape256-weight-support");
+        let point = fresh_point256(n, &mut prover);
+        assert!(point.iter().all(|p| p.hi != K::ZERO));
+        let claim = mpoly::mle_eval256(&as_k(&bits), &point);
+        assert_ne!(claim, F256::ZERO);
+        let spec = |drivers| ScSpec {
+            num_vars: n, claim: K::ZERO, domv: dom::TWIST,
+            products: vec![vec![fac_eq256(FacKind::Public, point.clone(), pos.clone()),
+                fac(FacKind::Base(AUX_Q8, pos.clone()), msumcheck::CFactor::tab8(&bits, pos.clone()))]],
+            public_tabs: vec![], drivers,
+        };
+        let (honest, _) = sc_prove(&spec(vec![]), None, &mut prover);
+        let kinds = vec![vec![FacKind::Public, FacKind::Base(AUX_Q8, pos.clone())]];
+        let check = |proof: &ScProof, weight: Vec<F256>| {
+            let mut verifier = Transcript::new("active-tape256-weight-support");
+            assert_eq!(fresh_point256(n, &mut verifier), point);
+            sc_verify(&kinds, n, n, claim, dom::TWIST,
+                &[PubTab::EqAt { point: weight, positions: pos.clone() }], proof, &mut verifier, None)
+        };
+        assert!(check(&honest, point.clone()).is_ok());
+        let narrowed: Vec<_> = point.iter().map(|p| F256::from_k(p.lo)).collect();
+        assert!(check(&honest, narrowed).is_err(), "narrowed weight accepted");
+        let mut hinted = Transcript::new("active-tape256-weight-support");
+        assert_eq!(fresh_point256(n, &mut hinted), point);
+        let (omitted, _) = sc_prove(&spec(vec![Some(msumcheck::CFactor::sparse8(vec![0], pos.clone()))]), None, &mut hinted);
+        assert!(check(&omitted, point.clone()).is_err(), "incomplete driver accepted");
+    }
+
+    #[test]
+    fn active_tape256_malformed_codec_counts_reject() {
+        let mut encoded = F256 { lo: K(11), hi: K(29) }.canonical_bytes().to_vec();
+        encoded.extend_from_slice(&u32::MAX.to_le_bytes());
+        assert!(tape_stage_from_bytes(&encoded).is_err());
+        assert!(tape_stage_from_bytes(&encoded[..31]).is_err());
+        assert!(sc_from_bytes(&u32::MAX.to_le_bytes()).is_err());
+        let mut round = 1u32.to_le_bytes().to_vec();
+        round.extend_from_slice(&u32::MAX.to_le_bytes());
+        assert!(sc_from_bytes(&round).is_err());
     }
 
     #[test]
@@ -3336,7 +3411,10 @@ mod pubtab_tests {
 
     fn materialize(tab: &PubTab, cube: usize) -> Vec<K> {
         match tab {
-            PubTab::EqAt { point, positions } => expand_to(&eq_table(point), positions, cube),
+            PubTab::EqAt { point, positions } => {
+                assert!(point.iter().all(|p| p.hi == K::ZERO));
+                expand_to(&eq_table(&point.iter().map(|p| p.lo).collect::<Vec<_>>()), positions, cube)
+            },
             PubTab::DeltaZero { from, to } => (0..(1usize << cube))
                 .map(|idx| {
                     let bits = idx & (((1usize << (to - from)) - 1) << from);
@@ -3386,7 +3464,7 @@ mod pubtab_tests {
             let gam: Vec<K> = (0..8).map(|_| rand_k(&mut s)).collect();
             let mut tabs = vec![
                 PubTab::EqAt {
-                    point: pt.clone(),
+                    point: embed_point(&pt),
                     positions: vec![0, cube - 2, cube - 1],
                 },
                 PubTab::DeltaZero { from: 2, to: cube },
