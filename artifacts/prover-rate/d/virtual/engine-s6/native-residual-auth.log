@@ -1,0 +1,131 @@
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:166:9
+    |
+166 |     let mut set = |g: &mut [K], i: usize| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:569:13
+    |
+569 |         let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:910:9
+    |
+910 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `params_log_len`
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1367:5
+     |
+1367 |     params_log_len: u32,
+     |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_params_log_len`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Bytes`, `Packed`, and `Ohf` are never constructed
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:101:5
+    |
+100 | pub enum ExtraTab {
+    |          -------- variants in this enum
+101 |     Bytes(Vec<u8>),
+    |     ^^^^^
+...
+105 |     Packed(msumcheck::BitTab),
+    |     ^^^^^^
+...
+108 |     Ohf {
+    |     ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `g_components` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:230:8
+    |
+230 | pub fn g_components(
+    |        ^^^^^^^^^^^^
+
+warning: function `pack_bits` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:307:4
+    |
+307 | fn pack_bits(bits: &[u8]) -> Vec<K> {
+    |    ^^^^^^^^^
+
+warning: function `prove_pcs` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:484:8
+    |
+484 | pub fn prove_pcs(
+    |        ^^^^^^^^^
+
+warning: function `check_derived_proof_union` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:767:8
+    |
+767 | pub fn check_derived_proof_union(params: &[&LigeritoParams]) -> Result<(), String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_pcs` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:794:8
+    |
+794 | pub fn verify_pcs(
+    |        ^^^^^^^^^^
+
+warning: function `packed_witness` is never used
+   --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:951:8
+    |
+951 | pub fn packed_witness(w_bits: &[Vec<u8>], a_rom: u32, log_t: u32) -> Result<Vec<K>, String> {
+    |        ^^^^^^^^^^^^^^
+
+warning: struct `BitTableOpening` is never constructed
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1358:12
+     |
+1358 | pub struct BitTableOpening {
+     |            ^^^^^^^^^^^^^^^
+
+warning: function `open_bit_table_claims` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1364:8
+     |
+1364 | pub fn open_bit_table_claims(
+     |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verify_bit_table_claims` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1420:8
+     |
+1420 | pub fn verify_bit_table_claims(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bit_table_opening_to_bytes` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1604:8
+     |
+1604 | pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bit_table_opening_from_bytes` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1622:8
+     |
+1622 | pub fn bit_table_opening_from_bytes(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pcs_wire_len` is never used
+    --> artifacts/prover-rate/d/virtual/advance/pcs-adapter.rs:1678:8
+     |
+1678 | pub fn pcs_wire_len(bytes: &[u8], n_rounds: usize, _rom_table_log: usize) -> Result<usize, String> {
+     |        ^^^^^^^^^^^^
+
+warning: 17 warnings emitted
+
+C3_V4_EXACT_STORE_REPLAY_PASS log_t=9 payload_bytes=3968 leaves=7
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=pc payload_bytes=1472 leaves=1
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=ram_wa payload_bytes=1984 leaves=2
+C3_V4_EXACT_PROJECTION_REPLAY_PASS segment=rdv payload_bytes=1984 leaves=2
+EXACT_RESIDUAL_COMPONENT_AND_POINT_CHANGES_REJECT count=5
+PARTIAL_UNCOMMITTED_PCS_PASS covered=Pc,RamWa,Rdv,RamWv,StateIn,StateOut erased_ones=17058 leaves=14 all_leaf_changes_reject=14
+FULL_VIRTUAL_COVERAGE=MissingConsumer(1); all other virtual commitments retained; established_bits=0

@@ -614,6 +614,113 @@ impl<'a> SparseOuter<'a> {
         self.z_fold_cache.take()
     }
 
+    fn packed128_eligible(&self) -> bool {
+        matches!(&self.src,Src::Lazy(v) if v.level()==0 && v.blocks()>1
+            && v.suffix().iter().all(|x| x.0<=1))
+            && self.bool_mats.iter().all(|&b| b)
+    }
+
+    /// First binary outer round,128 instances at a time. Sparse matrix
+    /// products become XORs of128-bit column vectors; quadratic residuals
+    /// become AND/XOR masks on64 pairs. Public eq weights remain F256.
+    /// Accumulate rho weights into each selected pair BEFORE its instance
+    /// weighting, so no new per-row F256 multiplication is introduced.
+    /// Invalid assignments are handled identically: h0,h1,h2 are computed,
+    /// never assumed zero. Scratch is O(witness_columns+128), independent T.
+    fn instance_round_packed128(&self) -> [F256; 4] {
+        let view = match &self.src {
+            Src::Lazy(v) => v,
+            _ => unreachable!(),
+        };
+        let q = view.blocks();
+        let uk = q.trailing_zeros() as usize;
+        let erho = self.eq_rho_table(uk, self.base.m());
+        let eu = mpoly::eq_table256(&self.tau[..uk]);
+        let blocks = q.div_ceil(128);
+        let threads = self.threads.min(blocks.max(1));
+        let chunk = blocks.div_ceil(threads);
+        let mats = [
+            &self.base.a.entries,
+            &self.base.b.entries,
+            &self.base.c.entries,
+        ];
+        let mut partials = vec![[F256::ZERO; 4]; threads];
+        std::thread::scope(|scope| {
+            for (worker, result) in partials.iter_mut().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                let mats = &mats;
+                scope.spawn(move || {
+                    for block in worker * chunk..((worker + 1) * chunk).min(blocks) {
+                        let first = block * 128;
+                        let (columns, count) = view.packed_columns128(first);
+                        let active = if count == 128 {
+                            u128::MAX
+                        } else {
+                            (1u128 << count) - 1
+                        };
+                        let mut sums = [[F256::ZERO; 3]; 64];
+                        for &rho in &self.union_rows {
+                            let row = rho as usize;
+                            let mut images = [0u128; 3];
+                            for mi in 0..3 {
+                                for &(_, col, value) in &mats[mi][self.row_start[mi][row] as usize
+                                    ..self.row_start[mi][row + 1] as usize]
+                                {
+                                    if value == K::ONE {
+                                        images[mi] ^= if col & 1 == 0 {
+                                            columns[(col >> 1) as usize]
+                                        } else if view.suffix()[(col >> 1) as usize] == K::ONE {
+                                            active
+                                        } else {
+                                            0
+                                        };
+                                    }
+                                }
+                            }
+                            const EVEN: u128 = 0x55555555555555555555555555555555;
+                            let [a, b, c] = images;
+                            let (a0, a1) = (a & EVEN, (a >> 1) & EVEN);
+                            let (b0, b1) = (b & EVEN, (b >> 1) & EVEN);
+                            let (c0, c1) = (c & EVEN, (c >> 1) & EVEN);
+                            let cross = (a0 ^ a1) & (b0 ^ b1);
+                            let h = [
+                                (a0 & b0) ^ c0,
+                                cross ^ (a0 & b0) ^ (a1 & b1) ^ c0 ^ c1,
+                                cross,
+                            ];
+                            for (i, mut mask) in h.into_iter().enumerate() {
+                                while mask != 0 {
+                                    let pair = mask.trailing_zeros() as usize / 2;
+                                    sums[pair][i] = sums[pair][i].add(erho[row]);
+                                    mask &= mask - 1;
+                                }
+                            }
+                        }
+                        for pair in 0..count / 2 {
+                            let [g0, g1, g2] = sums[pair];
+                            pair_scaled_from_g(
+                                result,
+                                eu[first + 2 * pair],
+                                eu[first + 2 * pair + 1],
+                                g0,
+                                g1,
+                                g2,
+                            );
+                        }
+                    }
+                });
+            }
+        });
+        let mut result = [F256::ZERO; 4];
+        for partial in partials {
+            for i in 0..4 {
+                result[i] = result[i].add(partial[i]);
+            }
+        }
+        result
+    }
+
     /// Degree-3 round polynomial `[c0..c3]`.
     pub fn round_polynomial(&mut self) -> Vec<F256> {
         let len = self.cur_len();
@@ -635,6 +742,7 @@ impl<'a> SparseOuter<'a> {
             debug_assert!(self.row.is_none(), "row tables exist in instance phase");
             let r = match &self.src {
                 Src::Flat { .. } => self.instance_round(len / m, m),
+                Src::Lazy(_) if self.packed128_eligible() => self.instance_round_packed128(),
                 Src::Lazy(_) => self.instance_round_lazy(len / m, m),
             };
             if vsr_enabled() {
@@ -689,6 +797,11 @@ impl<'a> SparseOuter<'a> {
             let a = self.round_polynomial();
             let b = other.round_polynomial();
             return (a, b);
+        }
+        // Level0 binary matvecs can use128 lanes instead of pair-at-a-time
+        // bit reads. There are no folded rows to share in this first round.
+        if self.packed128_eligible() || other.packed128_eligible() {
+            return (self.round_polynomial(), other.round_polynomial());
         }
         let t0 = std::time::Instant::now();
         let view = match &self.src {
@@ -1975,6 +2088,70 @@ mod tests {
             assert_eq!(flat.eq_scalar(), lazy.eq_scalar(), "eq scalar");
             assert_eq!(flat.finish(), lazy.finish(), "terminals");
             assert_eq!(flat.take_folded_z(), lazy.take_folded_z(), "folded z");
+        }
+    }
+    #[test]
+    fn packed128_first_round_matches_scalar_and_dense_across_blocks() {
+        let mut seed = 0x128b17u64;
+        for (log_q, log_m) in [(1usize, 4usize), (7, 6), (8, 6), (9, 7)] {
+            let (q, m) = (1usize << log_q, 1usize << log_m);
+            let width = m / 2;
+            let make = |offset: u32| {
+                let mut entries = Vec::new();
+                for row in 0..m as u32 {
+                    for k in 0..4u32 {
+                        if (row + k + offset) % 3 != 0 {
+                            entries.push((row, (row * 7 + k + offset) % m as u32, K::ONE));
+                        }
+                    }
+                }
+                entries.sort_by_key(|&(r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, entries)
+            };
+            let base = R1cs::new(make(0), make(7), make(13), width, width - 1).unwrap();
+            let rows: Vec<Vec<K>> = (0..q)
+                .map(|_| {
+                    (0..width)
+                        .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                        .collect()
+                })
+                .collect();
+            let suffix: Vec<K> = (0..width)
+                .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                .collect();
+            let w = WitnessBits::from_k_rows(&rows, width);
+            let tau: Vec<_> = (0..log_q + log_m).map(|_| rand_f256(&mut seed)).collect();
+            let mut packed = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
+                .with_threads(3);
+            assert!(packed.packed128_eligible());
+            let scalar = packed.instance_round_lazy(q, m);
+            let wide = packed.instance_round_packed128();
+            assert_eq!(wide, scalar, "q={q}");
+            let single = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
+                .with_threads(1);
+            assert_eq!(single.instance_round_packed128(), wide);
+            let flat: Vec<_> = (0..q)
+                .flat_map(|u| {
+                    (0..m).map({
+                        let rows = &rows;
+                        let suffix = &suffix;
+                        move |y| {
+                            if y % 2 == 0 {
+                                rows[u][y / 2]
+                            } else {
+                                suffix[y / 2]
+                            }
+                        }
+                    })
+                })
+                .collect();
+            let mut reference = SparseOuter::new(flat, &base, log_q, tau.clone()).with_threads(2);
+            assert_eq!(vandermonde_pub(&wide), reference.round_polynomial());
+            // General coefficients must stay on the exact field path.
+            let mut general = base.clone();
+            general.a.entries[0].2 = K(2);
+            let fallback = SparseOuter::new_lazy(&w, suffix, &general, log_q, tau);
+            assert!(!fallback.packed128_eligible());
         }
     }
 }
