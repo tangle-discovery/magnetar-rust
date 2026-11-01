@@ -10,7 +10,7 @@ import account as a
 
 
 def load_old():
-    path=a.BASE.parent/'accounting-j/account.py'
+    path=a.BASE/'legacy_account.py'
     spec=importlib.util.spec_from_file_location('inherited_account',path)
     mod=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -38,7 +38,7 @@ def main():
             'target_security_bits':120,'manifest_security_bits':0,
             'historical_bind25b':'UNKNOWN: unbound source/workload/input/format/proof/binary; no measured comparison',
             'comparisons':[]}
-    for mode,previous in [('current-small','baseline-range'),('lead-current-e20','../accounting-j/current-e20')]:
+    for mode,previous in [('current-small','baseline-range'),('lead-current-e20','baseline-e20')]:
         folder=a.BASE/mode
         after=json.loads((folder/'account.json').read_text())
         current=(folder/'proof.bin').read_bytes()
@@ -54,10 +54,10 @@ def main():
         else:
             prior=(a.BASE/previous).resolve()
             receipt=json.loads((prior/'receipt.json').read_text())
-            stored=json.loads((prior/'account.json').read_text())
-            before=old.parse((prior/'proof.bin').read_bytes(),copy.deepcopy(stored['geometry']))
+            geometry=json.loads((prior/'geometry.json').read_text())
+            before=old.parse((prior/'proof.bin').read_bytes(),copy.deepcopy(geometry))
             before_commit=receipt['commit']
-            before_sha=stored['proof_sha256']
+            before_sha=next(v['sha256'] for k,v in receipt['files'].items() if k.endswith('/proof.bin'))
             before_input=receipt['input_hex']
         assert hashlib.sha256((prior/'proof.bin').read_bytes()).hexdigest()==before_sha
         after_receipt=json.loads((folder/'receipt.json').read_text())
