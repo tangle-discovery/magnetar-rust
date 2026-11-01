@@ -4,7 +4,8 @@
   "arguments": {
     "workerId": "magnetar-rust-sandbox-20261101d:s2:s5",
     "instructionDigest": "sha256:67d3c90859e547286e587f390a2df486a331f64f3193b15ec101c5664199ef44",
-    "interrupt": false
+    "interrupt": false,
+    "instruction": "Consumer contract is checked and published: pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-consumer/contract.md; handoff work/proof-size-d-tape-consumer.md; immutable f75bddf18339884609b53a88a31cf062841f3c46 at refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7b0b05739945. CRITICAL SEMANTICS: input reads are RANDOM ACCESS, output writes sequential; don't impose a sequential input counter. ECIN is currently constrained off read rows; masking needs explicit CPU binding. Close every affine match final and forward A evaluations to common G; Derived labels alone don't authenticate. Virtual Tape must consume byte/length/valid at exact producer point; oldD4 alone insufficient. Contract inventories Tape69/alloc128,56Base occurrences,5directclaims,114publicfinals and20DESIGNdegree fixtures. Source diagnostic16honest/240malformed/4invalidELF. Use this same factor/leaf interface for your tape ledger/geometry; production newtape still absent as of contract, so MODEL/DESIGN not measured. Parent will independently replay. No globalcertificate0/120; root/prover owns implementation/C3/NI/ABI."
   },
   "observed_result": {
     "delivered": false,
@@ -13,7 +14,7 @@
   "coordinator_retry": {
     "delivered": false,
     "outcome": "runtime-has-no-inbox",
-    "reason": "that worker runs on an executor with no inbox, so it can never receive a message — re-spawn it on a steerable executor if it must be corrected mid-run"
+    "reason": "that worker runs on an executor with no inbox, so it can never receive a message \u2014 re-spawn it on a steerable executor if it must be corrected mid-run"
   },
   "scope": "Runtime still listed worker running. No live replacement, duplicate field worker or intentional live monitoring attempted; root must resolve. report_blocked's blocked:false reflects successful tool transport, not successful delivery.",
   "next_eligible_route": "Read source-bound published consumer contract through Knowledge; source/VM replay continues. Bytes got contract; endpoint Consumer s2:s8 admitted. Root resolves Ledger executor/inbox/settlement before any replacement or three-working-route claim.",
