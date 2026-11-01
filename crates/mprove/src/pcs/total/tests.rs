@@ -27,8 +27,7 @@ fn real_guest_vs_and_preprocessed_tables_share_one_argument() {
     let vs = verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut tv).unwrap();
     let rom = crate::preprocess::build_rom(&program).unwrap();
     let rom_bits = crate::memstages::rom_bit_table(&rom);
-    let words = crate::preprocess::ram0_word_list(&program).unwrap();
-    let ram_bits = crate::preprocess::ram0_bit_table(&words);
+    let ram_bits = crate::ram_initial::InitialImage::from_program(&program).unwrap().bit_table();
     let tables = [&rom_bits, &ram_bits];
     let mut all_claims = Vec::new();
     for bits in tables {

@@ -1,0 +1,139 @@
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+   Compiling marith v0.1.0 (/home/agent/workspace/repo/crates/marith)
+warning: unused variable: `j`
+   --> crates/marith/tests/gate.rs:487:14
+    |
+487 |         for (j, z) in zs.iter().enumerate() {
+    |              ^ help: if this is intentional, prefix it with an underscore: `_j`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: `marith` (lib test) generated 2 warnings (2 duplicates)
+warning: `marith` (test "gate") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 4.61s
+     Running unittests src/lib.rs (target/release/deps/marith-3f2f45a443d3ffb7)
+
+running 18 tests
+test constraints::tests::registry_ids_and_lookup ... ok
+test boundary::tests::boundary_forms_initial_final ... ok
+test boundary::tests::tape_fold_matches_direct_evaluation ... ok
+test kfield::tests::pentanomial_identity ... ok
+test r1cs::tests::build_z_contents ... ok
+test kfield::tests::serialization_round_trip ... ok
+test kfield::tests::frobenius_linearity_and_multiplicativity ... ok
+test kfield::tests::field_axioms_smoke ... ok
+test r1cs::tests::toy_f2_row ... ok
+test kfield::tests::pow_is_mul_chain ... ok
+test r1cs::tests::zcols_layout ... ok
+test r1cs::tests::toy_k_select ... ok
+test s2::tests::beta_helpers ... ok
+test visa::tests::alu_blocks_disjoint_and_tight ... ok
+test visa::tests::class_lanes_match_mvm ... ok
+test visa::tests::fetch_offsets_match_spec ... ok
+test kfield::tests::mul_against_naive_255_random ... ok
+test kfield::tests::inverse_property_100_random ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/gate.rs (target/release/deps/gate-93abd65aee22f74c)
+
+running 11 tests
+test gate_detects_tampering ... ok
+test gate_pointer_chase ... ok
+test gate_input_read ... ok
+test trace_deterministic ... ok
+test gate_fibonacci ... ok
+test gate_coverage_extra ... ok
+test gate_hot_cell_increment ... ok
+test gate_long_loop ... ok
+test gate_stream_copy ... ok
+test gate_scale_16k ... ok
+test gate_all_15_workloads has been running for over 60 seconds
+test gate_all_15_workloads ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 79.54s
+
+     Running tests/kfield_vectors.rs (target/release/deps/kfield_vectors-3fa24b7639488ac7)
+
+running 3 tests
+test naive_reference_agrees ... ok
+test vectors_match_kfield ... ok
+test vectors_are_reproducible ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/layout.rs (target/release/deps/layout-4ae58866053a94b5)
+
+running 10 tests
+test a_ram_is_pinned_to_32 ... ok
+test documented_total_for_reference_shape ... ok
+test boundary_forms ... ok
+test parse_rejects_garbage ... ok
+test public_input_poly_layout ... ok
+test invariants_across_shapes ... ok
+test segid_auxid_codes_round_trip ... ok
+test serialization_round_trip ... ok
+test s1_s2_matrices_deterministic ... ok
+test s1_s2_registries_dense_and_documented ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests marith
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: 1 warning emitted
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

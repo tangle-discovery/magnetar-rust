@@ -1,13 +1,13 @@
 diff --git a/crates/mprove/src/c3.rs b/crates/mprove/src/c3.rs
-index a1637977..716df37d 100644
+index 5e49cbba..1357dbd4 100644
 --- a/crates/mprove/src/c3.rs
 +++ b/crates/mprove/src/c3.rs
 @@ -46,7 +46,7 @@ type MemField = F256;
  const MEM_ZERO: F256 = F256::ZERO;
  fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
  
--pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4";
-+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-full32-ram-v1";
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";
++pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-full32-v6";
  
  /// Output geometry is public and is always derived from the full output,
  /// including when a proof has just been decoded from the legacy wire framing.
@@ -29,16 +29,52 @@ index a1637977..716df37d 100644
      if params_logs
          .iter()
          .any(|&n| !(6..=mpcs::params::MAX_LOG_LEN).contains(&n))
-@@ -342,7 +342,7 @@ fn assemble_claims(
-             } else {
-                 &ram_proof.i3.rho
-             };
+@@ -207,8 +207,6 @@ fn col_claim(
+ struct Assembled {
+     extra_codes: Vec<(u32, Vec<u8>)>,
+     claims: Vec<(u32, Vec<F256>, F256)>,
+-    /// Î claims against cm_RAM0: (point [q ‖ r_low], value).
+-    iota: Vec<(Vec<MemField>, MemField)>,
+ }
+ 
+ #[allow(clippy::too_many_arguments)]
+@@ -219,8 +217,6 @@ fn assemble_claims(
+     entry_micro_pc: u32,
+     regs_claims: &[StageClaim],
+     ram_claims: &[StageClaim],
+-    ram_proof: &TwistStageProof,
+-    log_words: usize,
+     tape_claims: &[(u32, Vec<F256>, F256)],
+     state_rho: &[MemField],
+     state_cols: &[(u32, MemField)],
+@@ -343,26 +339,10 @@ fn assemble_claims(
+             *val,
+         ));
+     }
+-    // Î claims (both sides derive them from the RAM proof struct).
+-    let iota: Vec<(Vec<MemField>, MemField)> = (0..=1)
+-        .map(|k| {
+-            let src = if k == 0 {
+-                &ram_proof.i2[0].rho
+-            } else {
+-                &ram_proof.i3.rho
+-            };
 -            let pt = &src[..log_words.min(memwire::RAM_A)];
-+            let pt = &src[..memwire::RAM_A];
-             (
-                 [ram_proof.q.clone(), pt.to_vec()].concat(),
-                 ram_proof.ram0_iota[k],
-@@ -629,80 +629,6 @@ pub fn prove_c3_with_records(
+-            (
+-                [ram_proof.q.clone(), pt.to_vec()].concat(),
+-                ram_proof.ram0_iota[k],
+-            )
+-        })
+-        .collect();
+     let _ = t;
+     Assembled {
+         extra_codes: Vec::new(),
+         claims,
+-        iota,
+     }
+ }
+ 
+@@ -638,80 +618,6 @@ pub fn prove_c3_with_records(
          .ok_or("no halted record")?
          .retired;
      budget.check_retired(retired)?;
@@ -119,7 +155,7 @@ index a1637977..716df37d 100644
      let mut sys = build_vs_with_records(prog, &records, input)?;
      tmark("build_vs");
      rmark("build_vs");
-@@ -713,7 +639,7 @@ pub fn prove_c3_with_records(
+@@ -722,7 +628,7 @@ pub fn prove_c3_with_records(
          .retired;
      // Every committed bit is derived from the fixed trace before a transcript
      // or challenge exists. The stage provers later open these same tables.
@@ -128,7 +164,7 @@ index a1637977..716df37d 100644
      // [scale-memory] the byte-per-bit w_bits copy (t x w_vars bytes = 2 GiB
      // at T=2^18, 8 GiB at 2^20 — 8x the packed WitnessBits it derives from)
      // is GONE: every stage below reads the packed bits in sys.w_rows
-@@ -749,15 +675,14 @@ pub fn prove_c3_with_records(
+@@ -758,15 +664,13 @@ pub fn prove_c3_with_records(
          marith::layout::SegId::Rs2v.code(),
          marith::layout::SegId::Rdv.code(),
      ];
@@ -136,18 +172,17 @@ index a1637977..716df37d 100644
 -    let log_words = words.len().trailing_zeros() as usize;
 -    memwire::attach_ram0(&mut w_mem, &words, log_words);
 +    let initial_image = crate::ram_initial::InitialImage::from_program(prog)?;
-+    let log_words = initial_image.log_rows;
      let ram_params = TwistStageParams {
          a: memwire::RAM_A,
          d: memwire::RAM_D,
          n: log_t,
          p: 1,
 -        log_words,
-+        log_words: 0,
++        log_words: 0, // sparse real-address initial image
          regs: false,
          inc_code: memwire::AUX_INC_RAM,
          prior_row_low: false,
-@@ -928,7 +853,10 @@ pub fn prove_c3_with_records(
+@@ -937,7 +841,10 @@ pub fn prove_c3_with_records(
      tmark("twist_regs");
      rmark("twist_regs");
      // ---- STAGE 3: TwistRam ----
@@ -159,28 +194,30 @@ index a1637977..716df37d 100644
      ram.aux.clear();
      tmark("twist_ram");
      rmark("twist_ram");
-@@ -1140,18 +1068,9 @@ pub fn prove_c3_with_records(
-     let (rom_open, _cm) =
-         crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;
-     tmark("rom_open");
+@@ -1089,8 +996,6 @@ pub fn prove_c3_with_records(
+         entry_pc,
+         &regs.claims,
+         &ram.claims,
+-        &ram.proof,
+-        log_words,
+         &tape_claims,
+         &state.rho,
+         &state.cols,
+@@ -1143,11 +1048,9 @@ pub fn prove_c3_with_records(
+     drop(records);
+     drop(std::mem::take(&mut sys.w_rows));
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
 -    let ram0_bits = crate::preprocess::ram0_bit_table(&words);
 +    let ram0_bits = initial_image.bit_table();
      let ram0_log = ram0_bits.len().trailing_zeros() as u32;
--    let iota_f: Vec<(Vec<F256>, F256)> = asm
--        .iota
--        .iter()
--        .map(|(p, v)| {
--            (
--                p.iter().map(|&x| memwire::fk256(x)).collect(),
--                memwire::fk256(*v),
--            )
--        })
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
+-        .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
 -        .collect();
 +    let iota_f = ram_initial_claims;
-     let (ram0_open, _cm0) =
-         crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
-     tmark("ram0_open");
-@@ -1173,7 +1092,7 @@ pub fn prove_c3_with_records(
+     let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
+         crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
+             params_log_len: rom_log - 7, root: vk.cm_rom },
+@@ -1165,7 +1068,7 @@ pub fn prove_c3_with_records(
          log_l2,
          vs_section: vs_proof_to_bytes(&vs_proof),
          regs_section: memwire::twist_stage_to_bytes(&regs.proof),
@@ -189,12 +226,12 @@ index a1637977..716df37d 100644
          tape_section: tape_stage_to_bytes(&tape_proof),
          scan_section: memwire::twist_stage_to_bytes(&scan.proof),
          state_section: state_section_to_bytes(&state.proof, &continuity),
-@@ -1201,12 +1120,12 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
+@@ -1193,12 +1096,12 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
          }
      }
      out.push((memwire::AUX_INC_REGS, lt + 6));
 -    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
-+    // RAM components: two sequences, four 8-bit chunks each.
++    // RAM components: two sequences, four8-bit chunks each.
      for s in 0..2 {
          for i in 0..memwire::RAM_D {
              out.push((
@@ -204,7 +241,7 @@ index a1637977..716df37d 100644
              ));
          }
      }
-@@ -1372,7 +1291,7 @@ fn verify_c3_inner(
+@@ -1364,7 +1267,7 @@ fn verify_c3_inner(
              );
          }
      }
@@ -213,7 +250,7 @@ index a1637977..716df37d 100644
      let lt = log_t as usize;
      // TwistRegs.
      let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
-@@ -1395,14 +1314,13 @@ fn verify_c3_inner(
+@@ -1387,14 +1290,13 @@ fn verify_c3_inner(
          .map_err(|e| format!("TwistRegs: {e}"))?;
      tmark("v_twist_regs");
      // TwistRam.
@@ -225,11 +262,11 @@ index a1637977..716df37d 100644
          n: lt,
          p: 1,
 -        log_words,
-+        log_words: 0,
++        log_words: 0, // sparse real-address initial image
          regs: false,
          inc_code: memwire::AUX_INC_RAM,
          prior_row_low: false,
-@@ -1411,8 +1329,9 @@ fn verify_c3_inner(
+@@ -1403,8 +1305,9 @@ fn verify_c3_inner(
          marith::layout::SegId::RamR.code(),
          marith::layout::SegId::RamWv.code(),
      ];
@@ -241,37 +278,29 @@ index a1637977..716df37d 100644
      tmark("v_twist_ram");
      // TwistTape.
      let log_l2 = p.log_l2;
-@@ -1596,7 +1515,7 @@ fn verify_c3_inner(
-     {
-         let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
-         let rom_params = mpcs::params::params_for_log_len(rom_params_log);
--        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
-+        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram);
-         check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
-             .map_err(|e| format!("row-15 union: {e}"))?;
-     }
-@@ -1624,18 +1543,9 @@ fn verify_c3_inner(
-     )?;
-     tmark("v_rom_open");
-     // RAM0 opening against vk.cm_ram0 (the Î claims).
--    let ram0_bits_log = (log_words as u32) + 6;
-+    let ram0_bits_log = (log_words as u32) + 7;
-     let ram0_params_log = ram0_bits_log - 7;
--    let iota_f: Vec<(Vec<F256>, F256)> = asm
--        .iota
--        .iter()
--        .map(|(pt, v)| {
--            (
--                pt.iter().map(|&x| memwire::fk256(x)).collect(),
--                memwire::fk256(*v),
--            )
--        })
+@@ -1524,8 +1427,6 @@ fn verify_c3_inner(
+         vk.entry_micro_pc,
+         &regs_claims,
+         &ram_claims,
+-        &ram_proof,
+-        log_words,
+         &tape_claims,
+         &state_rho,
+         &state_cols,
+@@ -1577,10 +1478,8 @@ fn verify_c3_inner(
+         .trailing_zeros() as u32;
+     let rom_params_log = rom_log - 7;
+     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+-    let ram0_params_log = vk.log_words_ram - 1;
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
+-        .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
 -        .collect();
++    let ram0_params_log = vk.log_words_ram;
 +    let iota_f = ram_initial_claims;
-     let ram0_open =
-         bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
-     crate::pcs::verify_bit_table_claims(
-@@ -1673,7 +1583,7 @@ mod tests {
+     let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
+         &extra, rom_params_log, ram0_params_log)?;
+     crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
+@@ -1616,7 +1515,7 @@ mod tests {
          let log_t = 3;
          let width = a_rom + 33;
          let initial = 17u128;
@@ -280,7 +309,7 @@ index a1637977..716df37d 100644
          let output_words: Vec<u128> = (0..8)
              .map(|i| ((i * 7 + 3) as u128) | ((i as u128) << 20) | (1u128 << 38))
              .collect();
-@@ -1909,7 +1819,7 @@ mod tests {
+@@ -1852,7 +1751,7 @@ mod tests {
          let good_sys = build_vs_with_records(&prog, &records, &input).unwrap();
          let bad_sys = build_vs_with_records(&prog, &forged, &input).unwrap();
          assert_eq!(good_sys.log_t, bad_sys.log_t);
@@ -289,16 +318,7 @@ index a1637977..716df37d 100644
          let width = good_sys.a_rom + 33;
          let gi = committed_state_words(
              &good_sys.w_rows,
-@@ -2383,7 +2293,7 @@ mod tests {
-             assert!(bad.check_c3().is_err(), "log_words_ram {v}");
-         }
-         bad = vk.clone();
--        bad.log_words_ram = 7; // bottom of the RAM0 envelope: fine
-+        bad.log_words_ram = 7; // bottom of the sparse RAM0 envelope: fine
-         assert!(bad.check_c3().is_ok());
-         bad.entry_micro_pc = 1u32 << 12;
-         assert!(bad.check_c3().is_err(), "entry must fit the micro-pc space");
-@@ -2744,7 +2654,7 @@ mod lz4_rowdiff {
+@@ -2687,7 +2586,7 @@ mod lz4_rowdiff {
              cells[wa] = v;
          }
          // the Rdv witness column bits from the VS rows
@@ -308,10 +328,10 @@ index a1637977..716df37d 100644
          let mut bad = 0usize;
          for j in 0..t {
 diff --git a/crates/mprove/src/pcs.rs b/crates/mprove/src/pcs.rs
-index 944e42d2..5bf9717e 100644
+index ff8b7986..5555e06e 100644
 --- a/crates/mprove/src/pcs.rs
 +++ b/crates/mprove/src/pcs.rs
-@@ -46,7 +46,7 @@ pub fn mosaic_layout_for(
+@@ -48,7 +48,7 @@ pub fn mosaic_layout_for(
      log_t: u32,
      extra: &[(u32, usize)], // (component code, log_len) after segments
  ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
@@ -320,7 +340,7 @@ index 944e42d2..5bf9717e 100644
      let base_l = log_t as usize + layout.log_total_cols() as usize;
      let scs = layout.seg_subcubes();
      let mut comp_lens: Vec<usize> = scs
-@@ -84,7 +84,7 @@ pub fn mosaic_layout_for(
+@@ -86,7 +86,7 @@ pub fn mosaic_layout_for(
  /// Segment-component table log-lens (log_t + subcube log_len), registry
  /// order — the verifier-side counterpart of g_components' lengths.
  fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
@@ -329,7 +349,7 @@ index 944e42d2..5bf9717e 100644
      layout
          .seg_subcubes()
          .iter()
-@@ -141,7 +141,7 @@ pub fn build_g_direct(
+@@ -143,7 +143,7 @@ pub fn build_g_direct(
      mut extra: Vec<(u32, ExtraTab)>,
      ml: &mpcs::mosaic::MosaicLayout,
  ) -> Result<(Vec<K>, Vec<u32>), String> {
@@ -338,7 +358,7 @@ index 944e42d2..5bf9717e 100644
      let q = 1usize << log_t;
      if w_bits.rows() != q {
          return Err(format!(
-@@ -233,7 +233,7 @@ pub fn g_components(
+@@ -235,7 +235,7 @@ pub fn g_components(
      log_t: u32,
      mut extra: Vec<(u32, ExtraTab)>,
  ) -> Result<(Vec<Vec<u8>>, Vec<u32>), String> {
@@ -347,7 +367,7 @@ index 944e42d2..5bf9717e 100644
      let q = 1usize << log_t;
      if w_bits.len() != q {
          return Err(format!(
-@@ -1183,7 +1183,7 @@ mod tests {
+@@ -1238,7 +1238,7 @@ mod tests {
      fn prepared_pcs_wrapper_bytes_and_determinism() {
          let a_rom = 3;
          let log_t = 2;
@@ -356,6 +376,20 @@ index 944e42d2..5bf9717e 100644
          let rows: Vec<Vec<u8>> = (0..1 << log_t)
              .map(|u| {
                  (0..cols)
+diff --git a/crates/mprove/src/pcs/total/tests.rs b/crates/mprove/src/pcs/total/tests.rs
+index 7a538d61..5ca52f2d 100644
+--- a/crates/mprove/src/pcs/total/tests.rs
++++ b/crates/mprove/src/pcs/total/tests.rs
+@@ -27,8 +27,7 @@ fn real_guest_vs_and_preprocessed_tables_share_one_argument() {
+     let vs = verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut tv).unwrap();
+     let rom = crate::preprocess::build_rom(&program).unwrap();
+     let rom_bits = crate::memstages::rom_bit_table(&rom);
+-    let words = crate::preprocess::ram0_word_list(&program).unwrap();
+-    let ram_bits = crate::preprocess::ram0_bit_table(&words);
++    let ram_bits = crate::ram_initial::InitialImage::from_program(&program).unwrap().bit_table();
+     let tables = [&rom_bits, &ram_bits];
+     let mut all_claims = Vec::new();
+     for bits in tables {
 diff --git a/crates/mprove/src/protocol3.rs b/crates/mprove/src/protocol3.rs
 index 21851ca2..1d12b3ba 100644
 --- a/crates/mprove/src/protocol3.rs
@@ -472,7 +506,7 @@ index 21851ca2..1d12b3ba 100644
          buf.extend_from_slice(&serialize_sparse(&s1_9.mats));
          buf.extend_from_slice(&serialize_sparse(&s2_9.mats));
 diff --git a/crates/mprove/src/wire.rs b/crates/mprove/src/wire.rs
-index 4db9e670..cd901f6a 100644
+index 4db9e670..d6a5046b 100644
 --- a/crates/mprove/src/wire.rs
 +++ b/crates/mprove/src/wire.rs
 @@ -69,7 +69,7 @@ impl Vk {
@@ -492,8 +526,8 @@ index 4db9e670..cd901f6a 100644
 -        // bits and the Ligerito params index is log_words - 1, which must
 -        // land in the proven envelope [6, MAX_LOG_LEN].
 -        if !(7..=34).contains(&self.log_words_ram) {
-+        // Sparse RAM0 rows contain29 real word-address bits and64 value
-+        // bits in128-bit rows. The packed-table log is exactly log_rows.
++        // Sparse real29 RAM0:128-bit address/value rows; packed log equals
++        // row log. Flag3 separates these keys from historical dense keys.
 +        if self.flags != 3 || !(7..=29).contains(&self.log_words_ram) {
              return Err(format!(
 -                "vk log_words_ram {} outside the RAM0 envelope 7..=34",

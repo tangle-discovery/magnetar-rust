@@ -69,7 +69,7 @@ impl Vk {
     /// asserts. `from_bytes` stays structural only (the flags=0 audit keys
     /// share it); the C3 path calls this before touching layout/params.
     pub fn check_c3(&self) -> Result<(), String> {
-        if self.flags & !1 != 0 {
+        if self.flags & !3 != 0 {
             return Err(format!("vk flags {:#x} has unknown bits", self.flags));
         }
         if self.security_bits != 120 {
@@ -97,12 +97,11 @@ impl Vk {
                 self.entry_micro_pc, self.log_rows_rom
             ));
         }
-        // RAM0 opening geometry: the committed bit table is 2^(log_words+6)
-        // bits and the Ligerito params index is log_words - 1, which must
-        // land in the proven envelope [6, MAX_LOG_LEN].
-        if !(7..=34).contains(&self.log_words_ram) {
+        // Sparse real29 RAM0:128-bit address/value rows; packed log equals
+        // row log. Flag3 separates these keys from historical dense keys.
+        if self.flags != 3 || !(7..=29).contains(&self.log_words_ram) {
             return Err(format!(
-                "vk log_words_ram {} outside the RAM0 envelope 7..=34",
+                "vk log_words_ram {} outside the sparse RAM0 envelope 7..=29",
                 self.log_words_ram
             ));
         }

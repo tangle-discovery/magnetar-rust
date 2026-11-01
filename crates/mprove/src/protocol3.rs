@@ -284,7 +284,7 @@ mod tests {
         assert!(!records.is_empty());
         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
         assert!(log_t <= 13);
-        let layout = Layout::new(exp.a_rom, 30, log_t);
+        let layout = Layout::new(exp.a_rom, 32, log_t);
         let trace = marith::trace::build_trace(&records, &[0u8; 32], layout.clone());
         assert_eq!(trace.w_bits.rows() as u64, 1 << log_t);
         assert!(trace.w_bits.w_vars() > 0);
@@ -296,7 +296,7 @@ mod tests {
         // both s1 and s2 must be gate-clean AND convert; build_dual_relation
         // must succeed with the FULL dual (bin = s1, fld = s2).
         let prog = load_fibonacci();
-        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 32).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
         let s1w = widen_s1(&dual.s1.mats);
         let v1 = v22_violations(&s1w, &zc);
@@ -368,7 +368,7 @@ mod tests {
         // s1 constraint row present (nothing dropped), never the empty 0=0
         // padding relation. Compare distinct nonzero rows per matrix.
         let prog = load_fibonacci();
-        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 32).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
         let bin = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let nz_rows = |r: &mspartan::r1cs::R1cs| {
@@ -523,7 +523,7 @@ pub fn build_dual_relation(
     a_rom: u32,
     log_t: u32,
 ) -> Result<(DualRelations, SegmentLayout, u32), String> {
-    let layout = Layout::new(a_rom, 30, log_t);
+    let layout = Layout::new(a_rom, 32, log_t);
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
     let cfg = marith::visa::MachineConfig::FULL;
@@ -584,7 +584,7 @@ pub fn build_vs(
     input: &[u8; 32],
     cycles: u64,
 ) -> Result<VsSystem, String> {
-    let dual_sys = build_dual(prog, *input, cycles, 30)?;
+    let dual_sys = build_dual(prog, *input, cycles, 32)?;
     build_vs_from_dual(dual_sys, input)
 }
 
@@ -595,7 +595,7 @@ pub fn build_vs_with_records(
     input: &[u8; 32],
 ) -> Result<VsSystem, String> {
     let exp = mvm::virt::expand(prog).map_err(|e| format!("expand: {e}"))?;
-    let dual_sys = build_dual_with_records(&exp, records, *input, 30)?;
+    let dual_sys = build_dual_with_records(&exp, records, *input, 32)?;
     build_vs_from_dual(dual_sys, input)
 }
 
@@ -781,7 +781,7 @@ mod vs_tests {
     #[test]
     fn dual_sats_over_real_witness() {
         let prog = load_fib();
-        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 32).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
         let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
@@ -804,7 +804,7 @@ mod vs_tests {
         // real witness on a load/store-heavy trace (not just fibonacci's
         // ALU/branch profile).
         let prog = load_hot_cell();
-        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 30).expect("dual");
+        let dual = build_dual(&prog, [0u8; 32], 1 << 13, 32).expect("dual");
         let zc = marith::r1cs::ZCols::new(dual.layout.a_rom, dual.layout.total_cols());
         let r1 = convert_marith(&widen_s1(&dual.s1.mats), &zc).expect("s1 converts");
         let r1cs = convert_marith(&dual.s2.mats, &zc).expect("s2 converts");
@@ -931,18 +931,18 @@ pub fn serialize_sparse<T: Copy + Into<u128>>(mats: &marith::r1cs::SparseR1cs<T>
 }
 
 /// Hash of the machine constraint system actually proven: SHA-256 over
-/// ("magnetar-m3-constraints" || a_rom || ser(s1) || ser(s2)), built at the
+/// ("magnetar-m3-full32-ram-sparse-initial-constraints-v1" || a_rom || ser(s1) || ser(s2)), built at the
 /// canonical log_t = 0 (row sets are log_t-independent — pinned by test).
 /// Both preprocess (vk) and the jailed verifier (rebuild) call this.
 pub fn machine_constraint_hash(a_rom: u32) -> [u8; 32] {
-    let layout = Layout::new(a_rom, 30, 0);
+    let layout = Layout::new(a_rom, 32, 0);
     let cols = marith::cols::Cols::new(layout.clone());
     let zc = marith::r1cs::ZCols::new(a_rom, layout.total_cols());
     let cfg = marith::visa::MachineConfig::FULL;
     let s1 = marith::s1::build_s1(&cols, &cfg, &zc);
     let s2 = marith::s2::build_s2(&cols, &cfg, &zc);
     let mut buf = Vec::new();
-    buf.extend_from_slice(b"magnetar-m3-constraints");
+    buf.extend_from_slice(b"magnetar-m3-full32-ram-sparse-initial-constraints-v1");
     buf.extend_from_slice(&a_rom.to_le_bytes());
     buf.extend_from_slice(&serialize_sparse(&s1.mats));
     buf.extend_from_slice(&serialize_sparse(&s2.mats));
@@ -957,14 +957,14 @@ mod hash_tests {
     fn machine_constraint_hash_is_log_t_independent_and_a_rom_sensitive() {
         // The verifier rebuilds at any log_t; the hash must not see log_t.
         let h0 = machine_constraint_hash(6);
-        let layout = Layout::new(6, 30, 9);
+        let layout = Layout::new(6, 32, 9);
         let cols = marith::cols::Cols::new(layout.clone());
         let zc = marith::r1cs::ZCols::new(6, layout.total_cols());
         let cfg = marith::visa::MachineConfig::FULL;
         let s1_9 = marith::s1::build_s1(&cols, &cfg, &zc);
         let s2_9 = marith::s2::build_s2(&cols, &cfg, &zc);
         let mut buf = Vec::new();
-        buf.extend_from_slice(b"magnetar-m3-constraints");
+        buf.extend_from_slice(b"magnetar-m3-full32-ram-sparse-initial-constraints-v1");
         buf.extend_from_slice(&6u32.to_le_bytes());
         buf.extend_from_slice(&serialize_sparse(&s1_9.mats));
         buf.extend_from_slice(&serialize_sparse(&s2_9.mats));

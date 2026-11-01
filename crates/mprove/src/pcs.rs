@@ -48,7 +48,7 @@ pub fn mosaic_layout_for(
     log_t: u32,
     extra: &[(u32, usize)], // (component code, log_len) after segments
 ) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
     let base_l = log_t as usize + layout.log_total_cols() as usize;
     let scs = layout.seg_subcubes();
     let mut comp_lens: Vec<usize> = scs
@@ -86,7 +86,7 @@ pub fn mosaic_layout_for(
 /// Segment-component table log-lens (log_t + subcube log_len), registry
 /// order — the verifier-side counterpart of g_components' lengths.
 fn seg_comp_lens(a_rom: u32, log_t: u32) -> Vec<usize> {
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
     layout
         .seg_subcubes()
         .iter()
@@ -143,7 +143,7 @@ pub fn build_g_direct(
     mut extra: Vec<(u32, ExtraTab)>,
     ml: &mpcs::mosaic::MosaicLayout,
 ) -> Result<(Vec<K>, Vec<u32>), String> {
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
     let q = 1usize << log_t;
     if w_bits.rows() != q {
         return Err(format!(
@@ -235,7 +235,7 @@ pub fn g_components(
     log_t: u32,
     mut extra: Vec<(u32, ExtraTab)>,
 ) -> Result<(Vec<Vec<u8>>, Vec<u32>), String> {
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
     let q = 1usize << log_t;
     if w_bits.len() != q {
         return Err(format!(
@@ -1238,7 +1238,7 @@ mod tests {
     fn prepared_pcs_wrapper_bytes_and_determinism() {
         let a_rom = 3;
         let log_t = 2;
-        let cols = marith::layout::Layout::new(a_rom, 30, log_t).total_cols() as usize;
+        let cols = marith::layout::Layout::new(a_rom, 32, log_t).total_cols() as usize;
         let rows: Vec<Vec<u8>> = (0..1 << log_t)
             .map(|u| {
                 (0..cols)
