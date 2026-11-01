@@ -1,0 +1,18 @@
+{
+  "upstream": "https://github.com/openssl/openssl",
+  "commit": "aad00a888ccb47ec49afeb7545f2dddf9397fbb5",
+  "files": {
+    "sha256-riscv64-zbb.pl": "c0e02aba8682942b002c34ba5288c455d9063fd15225b8e5c8269e961b249185",
+    "riscv.pm": "8fb07cc378e52608ab7bdd85fe502f7a1d3d9efc295ed008875fd710b438f50c",
+    "LICENSE.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "sha256.S": "4ccf9aa4f8abb4f99ca3488934eea01de155ebd7fbdb411fb7ade5ee0ec95c50"
+  },
+  "flavour": "rv64i (Zbb absent)",
+  "generation": [
+    "perl",
+    "benches/merkle-e/openssl/sha256-riscv64-zbb.pl",
+    "rv64i",
+    "benches/merkle-e/openssl/sha256.S"
+  ],
+  "license": "LICENSE.txt Apache2 or BSD2 as stated in generator"
+}

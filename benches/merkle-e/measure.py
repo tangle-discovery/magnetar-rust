@@ -84,6 +84,7 @@ def main():
     p.add_argument("--guest", choices=["sha256", "sha256-merkle-path"], default="sha256-merkle-path")
     p.add_argument("--seeds", type=Path, help="Reuse recorded seeds instead of drawing fresh inputs")
     p.add_argument("--qemu", action="store_true")
+    p.add_argument("--source", type=Path, action="append", help="Explicit source files for a diagnostic variant")
     args = p.parse_args()
     image, entry, segs = elf(args.elf)
     funcs = []
@@ -132,15 +133,14 @@ def main():
                    expected_hex=target.hex(), retired=vm.cycles, requested=1048576,
                    strict4096=vm.cycles <= 4096, native_command=cmd,
                    native_stdout=r.stdout, native_stderr=r.stderr,
-                   function_retired=dict(vm.functions), function_entries=dict(vm.calls),
+                   function_retired=dict(vm.functions), function_entry_segments=dict(vm.calls),
                    opcode_funct3=dict(vm.ops))
         if args.qemu:
             output, calls = execute(args.elf, seed, args.out / f"qemu-{name}.jsonl")
             assert output == got
             row.update(qemu_output_hex=output.hex(), qemu_ecalls=calls)
         rows.append(row)
-    sources = [ROOT / "guests/src/sha256-merkle-path/main.rs", ROOT / "guests/src/common/mod.rs"]
-    sources += list((ROOT / "guests/src/sha256-merkle-path").glob("*.rs"))
+    sources = [p.resolve() for p in args.source] if args.source else [ROOT / "guests/src/sha256-merkle-path/main.rs", ROOT / "guests/src/common/mod.rs"] + list((ROOT / "guests/src/sha256-merkle-path").glob("*.rs"))
     report = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                   elf_sha256=sha(image), raw_sha256=sha(args.raw.read_bytes()) if args.raw else None,
                   runner_sha256=sha((ROOT / "target/release/rvrun").read_bytes()),
