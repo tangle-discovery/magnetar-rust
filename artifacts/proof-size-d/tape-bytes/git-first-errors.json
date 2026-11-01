@@ -1,0 +1,28 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "error": "CSV CRLF line terminators flagged as trailing whitespace",
+    "repair": "Normalize newly generated diagnostic CSVs to LF; no source data changed."
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "commit",
+      "-m",
+      "Account Tape bytes and current G geometry without duplicate proving"
+    ],
+    "exit": 128,
+    "error": "Author identity unknown; fatal: unable to auto-detect email address",
+    "repair": "Set this repository-local user.name and user.email to the pre-existing latest commit author; no global configuration."
+  }
+]

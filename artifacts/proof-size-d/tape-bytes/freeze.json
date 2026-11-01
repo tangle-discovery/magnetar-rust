@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-01T12:52:42.250761+00:00",
+  "nativeSandboxID": "sandbox-e72e440ad0d6",
+  "profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "git_status_initial": " M review/plan.md\n",
+  "original_compiler": "UNKNOWN; no new proof produced; historical unknown cells preserved",
+  "source_files": {
+    "crates/marith/src/layout.rs": {
+      "sha256": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+      "bytes": 33669,
+      "snapshot": "source/layout.rs"
+    },
+    "crates/mpcs/src/params.rs": {
+      "sha256": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce",
+      "bytes": 32749,
+      "snapshot": "source/params.rs"
+    },
+    "crates/mprove/src/memstages.rs": {
+      "sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+      "bytes": 131776,
+      "snapshot": "source/memstages-excerpts.json"
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385",
+      "bytes": 108397,
+      "snapshot": "source/c3-excerpts.json"
+    },
+    "crates/mprove/src/pcs.rs": {
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "bytes": 70693,
+      "snapshot": "source/pcs-excerpts.json"
+    },
+    "crates/mprove/src/memwire256.rs": {
+      "sha256": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+      "bytes": 89501,
+      "snapshot": "source/memwire256-excerpts.json"
+    },
+    "crates/mpcs/src/mosaic.rs": {
+      "sha256": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+      "bytes": 107402,
+      "snapshot": "source/mosaic-excerpts.json"
+    }
+  }
+}

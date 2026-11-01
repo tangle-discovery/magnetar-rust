@@ -1,0 +1,20 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "decode inherited root-j Tape assuming the new full-F256 D4 prefix"
+    ],
+    "error": "Tape 40300 num 0; AssertionError",
+    "diagnosis": "root-j source464ca uses the historical 16-byte D4; this different lineage was correctly not treated as the inherited full-F256 proof. The source-bound 905332-byte proof2df14394 has32-byte D4 and40316-byte Tape."
+  },
+  {
+    "argv": [
+      "python3",
+      "repo/artifacts/proof-size-d/tape-bytes/recheck.py",
+      "repo/artifacts/proof-size-d/tape-bytes"
+    ],
+    "error": "AssertionError at assert not any(x[\"ambiguous_key\"] for x in r[\"code_collisions\"])",
+    "diagnosis": "Same-size Alu subcubes legitimately repeat segment code and dimension; production VS mapping uses a monotone registry cursor. Keep component_index and suffix; check only auxiliary lookup uniqueness by(code,log_len). Production source unchanged."
+  }
+]

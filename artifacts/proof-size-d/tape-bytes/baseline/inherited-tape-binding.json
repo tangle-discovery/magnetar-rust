@@ -1,0 +1,9 @@
+{
+  "parent_proof_sha256": "600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f",
+  "parent_proof_bytes": 905332,
+  "tape_offset": 226600,
+  "tape_bytes": 40316,
+  "tape_sha256": "6ed9f8e8f3a7fcb80c0039e210b88abca086ccdc23f395e1557997bb259b1128",
+  "source_scope": "Previously checked F256 Tape; pre-terminal PCS source; not the current repaired whole proof",
+  "parent_source": "2df14394bb5985d1d5a8541a771b995ee8f378c9"
+}

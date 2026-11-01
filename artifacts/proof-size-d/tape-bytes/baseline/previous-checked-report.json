@@ -1,0 +1,200 @@
+{
+  "cases": {
+    "before": {
+      "source": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "input_hex": "1e4d995c752dd3888a5f6dfabe648af6a5b40ed2fb52f046d0ce6a0d03d7c2da",
+      "original_files": {
+        "proof.bin": {
+          "path": "artifacts/root-d/baseline/current-binding/proof.bin",
+          "sha256": "81260ba99e19adca18545506932c1ae1e27e3283431872ce58b1d3ce9392bf68",
+          "bytes": 489492
+        },
+        "vk.bin": {
+          "path": "artifacts/root-d/baseline/current-binding/vk.bin",
+          "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+          "bytes": 155
+        },
+        "input.bin": {
+          "path": "artifacts/root-d/baseline/current-binding/input.bin",
+          "sha256": "df0c6d3e8a70cb834ad1ebc4cfc271db0210709c86376f04820b04497dad7755",
+          "bytes": 32
+        },
+        "public.json": {
+          "path": "artifacts/root-d/baseline/current-binding/public.json",
+          "sha256": "59793cdcb09fd6781b8c30d1cb2b33b213c735338b82201bef336fedc94a1835",
+          "bytes": 187
+        },
+        "modified.bin": {
+          "path": "artifacts/root-d/baseline/current-binding/modified.bin",
+          "sha256": "6f23ac9d962307e2d192e823334a662b61ec0fc5d3df954a1d92f0a339d2cfe3",
+          "bytes": 489492
+        },
+        "receipt.json": {
+          "path": "artifacts/root-d/baseline/current-binding/receipt.json",
+          "sha256": "d359fd8836fd093d06fe80046eac326988565a876905572163065e662430cbc0",
+          "bytes": 5223
+        }
+      },
+      "original_binary_sha256": {
+        "magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+        "magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+        "magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed"
+      },
+      "original_host": "947a2fce6346",
+      "original_platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+      "original_cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "original_rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+      "original_compiler_file_sha256": "UNKNOWN; original root gate receipt gives version/commit, not compiler-file digest",
+      "original_cgroup": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-11"
+      },
+      "replay_verifier_path": "artifacts/proof-size-d/bytes/continuation/e20/frozen-verify",
+      "replay_verifier_sha256": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+      "total_bytes": 489492,
+      "Mosaic": 271752,
+      "framing": 60,
+      "leaves": 2816,
+      "trace": {
+        "requested_cycles": 8192,
+        "retired_rv64i": 258,
+        "padded_micro_rows": 512,
+        "first_halted_index": 258,
+        "halted_rows": 254,
+        "a_rom": 6,
+        "mosaic_log_bits": 22,
+        "output": "4f1c2b4afbdeadf8"
+      }
+    },
+    "after": {
+      "source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+      "input_hex": "1e4d995c752dd3888a5f6dfabe648af6a5b40ed2fb52f046d0ce6a0d03d7c2da",
+      "original_files": {
+        "proof.bin": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/proof.bin",
+          "sha256": "f3f04ca6195bbb3dc9eb9351a68a10ad03377585b926a86500c59f43cdafcfb8",
+          "bytes": 504564
+        },
+        "vk.bin": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/vk.bin",
+          "sha256": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+          "bytes": 155
+        },
+        "input.bin": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/input.bin",
+          "sha256": "df0c6d3e8a70cb834ad1ebc4cfc271db0210709c86376f04820b04497dad7755",
+          "bytes": 32
+        },
+        "public.json": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/public.json",
+          "sha256": "59793cdcb09fd6781b8c30d1cb2b33b213c735338b82201bef336fedc94a1835",
+          "bytes": 187
+        },
+        "modified.bin": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/modified.bin",
+          "sha256": "a53c2804093e6fb4dc3176b01bf13ab12981ac54b02cffaa3d0e542c4de2959c",
+          "bytes": 504564
+        },
+        "receipt.json": {
+          "path": "artifacts/root-d/post-terminal/matched-binding/receipt.json",
+          "sha256": "47917ec9c139abc93c156d2f2c3240e15621930f39fc9eff857c68ea97b7c905",
+          "bytes": 5303
+        }
+      },
+      "original_binary_sha256": {
+        "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+        "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+        "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4"
+      },
+      "original_host": "947a2fce6346",
+      "original_platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+      "original_cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.80\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "original_rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+      "original_compiler_file_sha256": "UNKNOWN; original root gate receipt gives version/commit, not compiler-file digest",
+      "original_cgroup": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-11"
+      },
+      "replay_verifier_path": "artifacts/proof-size-d/bytes/continuation/current-verify",
+      "replay_verifier_sha256": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+      "total_bytes": 504564,
+      "Mosaic": 286824,
+      "framing": 60,
+      "leaves": 2818,
+      "trace": {
+        "requested_cycles": 8192,
+        "retired_rv64i": 258,
+        "padded_micro_rows": 512,
+        "first_halted_index": 258,
+        "halted_rows": 254,
+        "a_rom": 6,
+        "mosaic_log_bits": 22,
+        "output": "4f1c2b4afbdeadf8"
+      }
+    }
+  },
+  "elf": {
+    "path": "guests/fibonacci.elf",
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "bytes": 4232
+  },
+  "requested_cycles": 8192,
+  "retired_rv64i": 258,
+  "padded_micro_rows": 512,
+  "halted_rows": 254,
+  "delta_bytes": 15072,
+  "section_delta": {
+    "requested_cycles": 0,
+    "VS": 0,
+    "registers": 0,
+    "RAM": 0,
+    "tape": 0,
+    "scan": 0,
+    "state": 0,
+    "shift": 0,
+    "store": 0,
+    "Shout": 0,
+    "Mosaic": 15072,
+    "frame": 0
+  },
+  "terminal_oracle_bytes": 16448,
+  "replay_host": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cgroup": {
+      "cpu.max": "800000 100000\n",
+      "memory.max": "17179869184\n",
+      "cpuset.cpus.effective": "0-15\n"
+    }
+  },
+  "replay_compiler": {
+    "identity": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "compiler_file_sha256": "b719e7d28d3ca805366086ead0c02d14f3ccf60b8cde178209a216198d829e66"
+  },
+  "replay_geometry_diagnostic": {
+    "binary_sha256": "36514b6461b571de2b83978bab586cd029c4508c6fe3bb593cae1a2cc19d7276",
+    "source_sha256": "9dd9c0d9b7ff89ee7a7b12ae6fcb64bd73ab182dc22f632dc3762fa060969397"
+  },
+  "scope": "source-bound byte cost and local verifier controls only; no speed or codec gain; original after verifier hash differs from fresh same-code replay binary",
+  "security_bits_established": 0,
+  "security_bits_target": 120,
+  "dispute": "c309bb08b9af remains open"
+}

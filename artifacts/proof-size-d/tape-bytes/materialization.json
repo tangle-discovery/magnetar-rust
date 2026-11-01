@@ -1,0 +1,247 @@
+{
+  "nativeSandboxID": "sandbox-e72e440ad0d6",
+  "mounted_file_receipts": [
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/064ff6d6202b0af24db7ec45df8b32a4a8fe8393a14810ffba5fab4a17441479.json",
+      "receipt_sha256": "e41dc57effebeef6beb86d752a76706633c5443184f07963e3757b3b36d6ab5c",
+      "mountPath": "skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "mode": 420,
+      "target": "skills/be-ambitious/SKILL.md",
+      "current_sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/08a8a71377ea543f0d2d98eab651ff6be9cc822a49374e4064b25704b9c63bbc.json",
+      "receipt_sha256": "5908e4f60a7d0a086ef7e72790990dde03948337a8c7c9c0d964c464d64979b5",
+      "mountPath": "inputs/directors/communicator.json",
+      "sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "mode": 420,
+      "target": "inputs/directors/communicator.json",
+      "current_sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/0f1a0030ba04c959e78475ced9049602c8d9d41849aa7fc56954007d712958c4.json",
+      "receipt_sha256": "97fdd1dbb8c4d7cea1c9e31fa1b43255789e2157641a480c3397cbefcd8bdb97",
+      "mountPath": "inputs/sources/handoff.md",
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "mode": 420,
+      "target": "inputs/sources/handoff.md",
+      "current_sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/0fb8faa8b54c6ae0585061b8786d7bfbbcfe5859d7b5d634285df92786fdf436.json",
+      "receipt_sha256": "1174b33cdcb0262de0119d3c7f9979b36facb756ab71d3caafd6b90287f3bc04",
+      "mountPath": "inputs/commission.md",
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "mode": 420,
+      "target": "inputs/commission.md",
+      "current_sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/17d88d9d9b0b5bbc0826bf1fb1aca20f6e5812c9ebc3234afeb298f628d40979.json",
+      "receipt_sha256": "c4eb272536fabf9d0bd1ae882040ed6cd11ff048de35aa4257b19dfce4e096cb",
+      "mountPath": "inputs/previous.md",
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "mode": 420,
+      "target": "inputs/previous.md",
+      "current_sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/184d2838ed98eb6dc83450a4359dc63bdf99e995d39780be8b226a8ff9278a79.json",
+      "receipt_sha256": "699f56f5af41f171a8e0c6c1ad27a344f0c3cc907c17084441ed230460d97837",
+      "mountPath": "skills/profile-authoring/references/research-directors.md",
+      "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/research-directors.md",
+      "current_sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/1e630ac0d0f3e24b44439bd3ef51bed5824044ddc8233d044a6dd6de77fa229d.json",
+      "receipt_sha256": "3d2fef9053934dea89016612b6fe09ab3458c0a4ac9297dbaa42313861666bd1",
+      "mountPath": "skills/profile-authoring/references/execution-and-credentials.md",
+      "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/execution-and-credentials.md",
+      "current_sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/35adfc0cfae9048eb6e6ace2f5b4fee448bc4453352b612aee281e1d832bb383.json",
+      "receipt_sha256": "66e2727cb12ff415633aa97c99fef16bd13659e2386fd5fe58ae9c10a87cbf35",
+      "mountPath": "inputs/reader-standard.json",
+      "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "mode": 420,
+      "target": "inputs/reader-standard.json",
+      "current_sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/3ed7c74d9757bebd2ecb017f8f9e61896c9a440f63f76f3f502d5d32120f7e05.json",
+      "receipt_sha256": "f455df7a4a99c4644ed7b15101dd3348bebb2eedd16b75ef76201af76fd8a903",
+      "mountPath": "skills/research-director/SKILL.md",
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "mode": 420,
+      "target": "skills/research-director/SKILL.md",
+      "current_sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/43dd9f68f01820b62a6bb6d5beab5ccdc83c7b804b0394588d88a04178bad494.json",
+      "receipt_sha256": "a3a1a91b03c4202ff0b5c45d403785f8d1c086126bce5e8eff0750e0d8480a94",
+      "mountPath": "inputs/sources/provenance.json",
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "mode": 420,
+      "target": "inputs/sources/provenance.json",
+      "current_sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/4774ab446fcfee231e396c925034b00be509eef61ef474b0ee0e5b06d4f030b1.json",
+      "receipt_sha256": "030d65cf9ba0b4c7b33b488bcc9d7535c4d3d655885a70f4d33d29272cf0b69b",
+      "mountPath": "skills/reader-quality/coldread.mjs",
+      "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "mode": 420,
+      "target": "skills/reader-quality/coldread.mjs",
+      "current_sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/4f87cf8fb51ebc78173273fe91e5f02c58fc6e59a28faa9cd1d80a96d5512c35.json",
+      "receipt_sha256": "dc961d9e83b831e89a3aadc762118fd31d2af0af76640ba36c0cc1ed7a772865",
+      "mountPath": "skills/reader-quality/prose.mjs",
+      "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "mode": 420,
+      "target": "skills/reader-quality/prose.mjs",
+      "current_sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/51baad5a2ed554095a6336d14d221d022678650b4dcfd537bd9985411602074d.json",
+      "receipt_sha256": "82ce6275d2e1aae6baa7a8b12defb315b190de70b9d2cd5ea8c8d59c41ee9ca1",
+      "mountPath": "skills/reader-quality/SKILL.md",
+      "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+      "mode": 420,
+      "target": "skills/reader-quality/SKILL.md",
+      "current_sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/540e58fe0e8e49baf45e567e518236a1d1d3e13eb2a2751184dddff54038a694.json",
+      "receipt_sha256": "fdb5a1e5f4ddd4cecc428f4284ae6fa348e7457c75877678177c6057a5e6da7e",
+      "mountPath": "inputs/sources/gaps.json.md",
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "mode": 420,
+      "target": "inputs/sources/gaps.json.md",
+      "current_sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/57b998120fd25370afe3508c11597ae7bdadedb3223e561a12dbb6e915694c85.json",
+      "receipt_sha256": "fe6fec4ddad43de22a09b6bd527044806817bf80f80405bd39af9277ab13c90f",
+      "mountPath": "inputs/repository.md",
+      "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "mode": 420,
+      "target": "inputs/repository.md",
+      "current_sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/68b84ac7e03123dde77bf3e521a630a6b3b13f81b71fed2ae806b15989dff62f.json",
+      "receipt_sha256": "4efda88f23513c5c800039311629921573749423b0e0ebeb57c5c1638455bbce",
+      "mountPath": "inputs/sources/v6-battery.md",
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "mode": 420,
+      "target": "inputs/sources/v6-battery.md",
+      "current_sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/6d806ffc273c5883fe454d654cb04b60d570c6bb674479aadfc1d0fd41607061.json",
+      "receipt_sha256": "d068d709f0396648805aaf51fbcdef872312f994374da5cbd2e5b53ffaf093f0",
+      "mountPath": "inputs/sources/magnetar-2026-2423.txt",
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "mode": 420,
+      "target": "inputs/sources/magnetar-2026-2423.txt",
+      "current_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/8e2e769f31be1702eb67ad81ac3aefdeb19e211e4bb45a1ff7516b55d01a51ea.json",
+      "receipt_sha256": "8d59b59faa8cdabbe6b6f0ef84b7d4f2f0648149ac1f5e35eb07fa4353947399",
+      "mountPath": "skills/profile-authoring/references/acceptance-examples.md",
+      "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/acceptance-examples.md",
+      "current_sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/9433e607162d30d7e55210a3863a92a5bed7492b3e3abc8e8f9cf3554fd45bc2.json",
+      "receipt_sha256": "3f07f974d322523392cc4b025ccf91f668ea4a3646b5ff5447c0cb745e8c3b79",
+      "mountPath": "skills/profile-authoring/SKILL.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "mode": 420,
+      "target": "skills/profile-authoring/SKILL.md",
+      "current_sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/ac4dd9d69fc691bf47047fcd35198ea9a47efdbc0587d55ed02c46956e190134.json",
+      "receipt_sha256": "d3e67082a28274d3126d87d6054173194592719b58f969729ccdbc6442e543a9",
+      "mountPath": "skills/reader-quality/audit.mjs",
+      "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "mode": 420,
+      "target": "skills/reader-quality/audit.mjs",
+      "current_sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/bf3a1010da287b2f5e17a782a79643be2fd8a813b36841ac7657bd409ed3513e.json",
+      "receipt_sha256": "9279404a9ae00374ed866fd790ae8c5b636d98f2e3a0452e981461490f3c031f",
+      "mountPath": "workspace/repo/review/plan.md",
+      "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "mode": 420,
+      "target": "workspace/repo/review/plan.md",
+      "current_sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/c152a4278edb2ba146300d6ea16a53d7961f0e71487f9e279fe7514735ed6b87.json",
+      "receipt_sha256": "f4552532a49ba8306dda111917fd3bb1467de06df3517223aa33f3ede79f7816",
+      "mountPath": "inputs/profile-examples/codex.json",
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "mode": 420,
+      "target": "inputs/profile-examples/codex.json",
+      "current_sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/c98ea88c9e932fa9fc010398836e3b903b70071e634974ca609d1142f10f883b.json",
+      "receipt_sha256": "6b737a7b60fc7fc356077a6544691db445afdba3108173c2e94bef0346fc5ad5",
+      "mountPath": "inputs/sources/open-blockers.md",
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "mode": 420,
+      "target": "inputs/sources/open-blockers.md",
+      "current_sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "matches_mount_receipt": true
+    },
+    {
+      "receipt_file": "/home/agent/.sandbox-profile-mounts/fbff9726357e1ca49f179ca4349e7c9a5ab0380bb6c3e4fd543d6c75766abb68.json",
+      "receipt_sha256": "7757b74783dd47b88d01b9c5065b9c147e2bd0315dc2712b3658a4942b311fbb",
+      "mountPath": "inputs/claims.json",
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "mode": 420,
+      "target": "inputs/claims.json",
+      "current_sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "matches_mount_receipt": true
+    }
+  ],
+  "execution_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription; assigned profile, not an independent served-model attestation",
+  "root_only_monitors": true
+}

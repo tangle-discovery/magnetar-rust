@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "rustc",
+    "-Vv"
+  ],
+  "returncode": null,
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "next_eligible_route": "Source-derived Python geometry and frozen proof byte decoding; no whole prove/counter run; native Rust diagnostic deferred unless owner supplies already built native geometry receipt."
+}

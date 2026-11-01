@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "skill-run-log",
+    "/be-ambitious",
+    "--target",
+    "Tape BEFORE/AFTER stage bytes and G geometry",
+    "--verdict",
+    "PARTIAL",
+    "--next",
+    "/research-director"
+  ],
+  "exit": null,
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "next_eligible_route": "Canonical skill applied in work page; preserve this unavailable helper and continue source/evidence checks."
+}

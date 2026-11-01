@@ -1,0 +1,284 @@
+{
+  "total_bytes": 489492,
+  "proof_sha256": "81260ba99e19adca18545506932c1ae1e27e3283431872ce58b1d3ce9392bf68",
+  "proof_version": 1,
+  "requested_cycles": 8192,
+  "retired_rv64i": 258,
+  "padded_micro_rows": 512,
+  "framing_bytes": 60,
+  "section_payload_bytes": 489432,
+  "sections": [
+    {
+      "name": "requested_cycles",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 8884
+    },
+    {
+      "name": "registers",
+      "offset": 8916,
+      "bytes": 56216
+    },
+    {
+      "name": "RAM",
+      "offset": 65136,
+      "bytes": 81512
+    },
+    {
+      "name": "tape",
+      "offset": 146652,
+      "bytes": 27248
+    },
+    {
+      "name": "scan",
+      "offset": 173904,
+      "bytes": 25784
+    },
+    {
+      "name": "state",
+      "offset": 199692,
+      "bytes": 2584
+    },
+    {
+      "name": "shift",
+      "offset": 202280,
+      "bytes": 5784
+    },
+    {
+      "name": "store",
+      "offset": 208068,
+      "bytes": 4964
+    },
+    {
+      "name": "Shout",
+      "offset": 213036,
+      "bytes": 4700
+    },
+    {
+      "name": "Mosaic",
+      "offset": 217740,
+      "bytes": 271752
+    }
+  ],
+  "codec_bytes": {
+    "magic": 4,
+    "u32": 5936,
+    "F256": 246336,
+    "hash": 32,
+    "F128": 177152,
+    "merkle_path": 60032
+  },
+  "PCS_openings": [
+    {
+      "label": "G",
+      "bytes": 223148,
+      "log_bits": 22,
+      "ring_switch_bytes": 9568,
+      "ligerito_bytes": 210688,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 9,
+          "nu": 6,
+          "queries": 149,
+          "columns_F128": 64,
+          "row_bytes": 152576,
+          "path_depth": 12,
+          "path_bytes": 57216
+        }
+      ]
+    },
+    {
+      "label": "ROM",
+      "bytes": 29196,
+      "log_bits": 14,
+      "ring_switch_bytes": 8800,
+      "ligerito_bytes": 18560,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 1,
+          "nu": 6,
+          "queries": 16,
+          "columns_F128": 64,
+          "row_bytes": 16384,
+          "path_depth": 4,
+          "path_bytes": 2048
+        }
+      ]
+    },
+    {
+      "label": "RAM0",
+      "bytes": 19404,
+      "log_bits": 13,
+      "ring_switch_bytes": 8704,
+      "ligerito_bytes": 8992,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 0,
+          "nu": 6,
+          "queries": 8,
+          "columns_F128": 64,
+          "row_bytes": 8192,
+          "path_depth": 3,
+          "path_bytes": 768
+        }
+      ]
+    }
+  ],
+  "evaluation_arguments_total": 3,
+  "conservation": true,
+  "scope": "encoding only; security premises remain open",
+  "stage_codec_partition": [
+    {
+      "name": "requested_cycles",
+      "offset": 20,
+      "section_length_bytes": 4,
+      "section_bytes": 4,
+      "inner_framing_bytes": 0,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 4,
+      "codec_bytes": {
+        "u32": 4
+      }
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "section_length_bytes": 4,
+      "section_bytes": 8884,
+      "inner_framing_bytes": 244,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 8640,
+      "codec_bytes": {
+        "u32": 244,
+        "F256": 8640
+      }
+    },
+    {
+      "name": "registers",
+      "offset": 8916,
+      "section_length_bytes": 4,
+      "section_bytes": 56216,
+      "inner_framing_bytes": 1624,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 54592,
+      "codec_bytes": {
+        "u32": 1624,
+        "F256": 54592
+      }
+    },
+    {
+      "name": "RAM",
+      "offset": 65136,
+      "section_length_bytes": 4,
+      "section_bytes": 81512,
+      "inner_framing_bytes": 2024,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 79488,
+      "codec_bytes": {
+        "u32": 2024,
+        "F256": 79488
+      }
+    },
+    {
+      "name": "tape",
+      "offset": 146652,
+      "section_length_bytes": 4,
+      "section_bytes": 27248,
+      "inner_framing_bytes": 784,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 26464,
+      "codec_bytes": {
+        "F256": 26464,
+        "u32": 784
+      }
+    },
+    {
+      "name": "scan",
+      "offset": 173904,
+      "section_length_bytes": 4,
+      "section_bytes": 25784,
+      "inner_framing_bytes": 696,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 25088,
+      "codec_bytes": {
+        "u32": 696,
+        "F256": 25088
+      }
+    },
+    {
+      "name": "state",
+      "offset": 199692,
+      "section_length_bytes": 4,
+      "section_bytes": 2584,
+      "inner_framing_bytes": 24,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 2560,
+      "codec_bytes": {
+        "u32": 24,
+        "F256": 2560
+      }
+    },
+    {
+      "name": "shift",
+      "offset": 202280,
+      "section_length_bytes": 4,
+      "section_bytes": 5784,
+      "inner_framing_bytes": 152,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 5632,
+      "codec_bytes": {
+        "u32": 152,
+        "F256": 5632
+      }
+    },
+    {
+      "name": "store",
+      "offset": 208068,
+      "section_length_bytes": 4,
+      "section_bytes": 4964,
+      "inner_framing_bytes": 132,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 4832,
+      "codec_bytes": {
+        "u32": 132,
+        "F256": 4832
+      }
+    },
+    {
+      "name": "Shout",
+      "offset": 213036,
+      "section_length_bytes": 4,
+      "section_bytes": 4700,
+      "inner_framing_bytes": 156,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 4544,
+      "codec_bytes": {
+        "u32": 156,
+        "F256": 4544
+      }
+    },
+    {
+      "name": "Mosaic",
+      "offset": 217740,
+      "section_length_bytes": 4,
+      "section_bytes": 271752,
+      "inner_framing_bytes": 40,
+      "framing_definition": "all internal u32 codec metadata; requested_cycles u32 is semantic payload",
+      "payload_bytes": 271712,
+      "codec_bytes": {
+        "hash": 32,
+        "F256": 34496,
+        "u32": 40,
+        "F128": 177152,
+        "merkle_path": 60032
+      }
+    }
+  ]
+}

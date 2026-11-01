@@ -1,0 +1,72 @@
+{
+  "before": {
+    "6": {
+      "n": 6,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "7": {
+      "n": 7,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "15": {
+      "n": 15,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          9,
+          6
+        ]
+      ]
+    }
+  },
+  "after": {
+    "6": {
+      "n": 6,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "7": {
+      "n": 7,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    "15": {
+      "n": 15,
+      "queries": 149,
+      "log_inv_rate": 3,
+      "dims": [
+        [
+          9,
+          6
+        ]
+      ]
+    }
+  }
+}

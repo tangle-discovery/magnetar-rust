@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "repo/artifacts/proof-size-d/tape-bytes/analyze.py",
+    "--repo",
+    "repo"
+  ],
+  "exit": 0,
+  "stdout": "TAPE_BYTES_BASELINE_PASS before=489492 after=504564 delta=15072 inherited=905332 tape=40316 degraded=9\n",
+  "stderr": ""
+}

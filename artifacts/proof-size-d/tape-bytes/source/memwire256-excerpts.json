@@ -1,0 +1,11 @@
+{
+  "path": "crates/mprove/src/memwire256.rs",
+  "source_sha256": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+  "chunks": [
+    {
+      "first_line": 113,
+      "last_line": 130,
+      "text": "// \u2500\u2500\u2500 aux component codes for the mosaic (extend the 101.. tape/OHF range) \u2500\u2500\n\npub const AUX_OH_RS1: u32 = 110;\npub const AUX_OH_RS2: u32 = 112;\npub const AUX_OH_RD: u32 = 114;\npub const AUX_OH_RAMR: u32 = 124;\npub const AUX_OH_RAMW: u32 = 127;\npub const AUX_INC_REGS: u32 = 122;\npub const AUX_INC_RAM: u32 = 123;\n/// Tape-scan instance: increment-word code (own code \u2014 the (6+n) geometry\n/// is shared with the regs/ram increment tables).\npub const AUX_INC_SCAN: u32 = 150;\n\npub const REGS_A: usize = 6;\npub const REGS_D: usize = 2;\npub const RAM_A: usize = 27;\npub const RAM_D: usize = 3;\n\n"
+    }
+  ]
+}

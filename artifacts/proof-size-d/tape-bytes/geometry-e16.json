@@ -1,0 +1,517 @@
+{
+  "classification": "DESIGN/MODEL: source-derived registry",
+  "log_t": 16,
+  "log_output": 3,
+  "a_rom": 6,
+  "proof_RAM_address_bits": 30,
+  "full_ABI_certified": false,
+  "W_total_columns": 4096,
+  "W_owned_columns": 2924,
+  "W_used_columns": 2756,
+  "segments": [
+    {
+      "code": 0,
+      "name": "pc",
+      "width": 6,
+      "alloc": 8,
+      "base": 0,
+      "owned_columns": 8,
+      "pinned": true,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 1,
+      "name": "fetch",
+      "width": 226,
+      "alloc": 256,
+      "base": 256,
+      "owned_columns": 256,
+      "pinned": true,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 2,
+      "name": "rs1v",
+      "width": 64,
+      "alloc": 64,
+      "base": 512,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 3,
+      "name": "rs2v",
+      "width": 64,
+      "alloc": 64,
+      "base": 576,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 4,
+      "name": "rdv",
+      "width": 64,
+      "alloc": 64,
+      "base": 640,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 5,
+      "name": "ram_r",
+      "width": 64,
+      "alloc": 64,
+      "base": 704,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 6,
+      "name": "ram_wa",
+      "width": 30,
+      "alloc": 32,
+      "base": 768,
+      "owned_columns": 32,
+      "pinned": true,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 7,
+      "name": "ram_wv",
+      "width": 64,
+      "alloc": 64,
+      "base": 832,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 8,
+      "name": "shift_out",
+      "width": 64,
+      "alloc": 64,
+      "base": 896,
+      "owned_columns": 64,
+      "pinned": false,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 9,
+      "name": "state_in",
+      "width": 39,
+      "alloc": 64,
+      "base": 960,
+      "owned_columns": 64,
+      "pinned": true,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 10,
+      "name": "state_out",
+      "width": 39,
+      "alloc": 64,
+      "base": 1024,
+      "owned_columns": 64,
+      "pinned": true,
+      "virtual": true,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 11,
+      "name": "alu",
+      "width": 1743,
+      "alloc": 2048,
+      "base": 1152,
+      "owned_columns": 1743,
+      "pinned": false,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 12,
+      "name": "flags",
+      "width": 48,
+      "alloc": 64,
+      "base": 2944,
+      "owned_columns": 48,
+      "pinned": false,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 13,
+      "name": "store_copy",
+      "width": 128,
+      "alloc": 128,
+      "base": 3072,
+      "owned_columns": 128,
+      "pinned": false,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 14,
+      "name": "lowbits",
+      "width": 5,
+      "alloc": 8,
+      "base": 3200,
+      "owned_columns": 5,
+      "pinned": false,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 15,
+      "name": "tape",
+      "width": 69,
+      "alloc": 128,
+      "base": 3328,
+      "owned_columns": 128,
+      "pinned": true,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    },
+    {
+      "code": 16,
+      "name": "inc.state",
+      "width": 39,
+      "alloc": 64,
+      "base": 3456,
+      "owned_columns": 64,
+      "pinned": true,
+      "virtual": false,
+      "cycle_occupancy": "UNKNOWN: producer 2^16 trace receipt pending"
+    }
+  ],
+  "components_count": 59,
+  "component_volume_bits": 455082048,
+  "G_log_bits": 29,
+  "G_capacity_bits": 536870912,
+  "G_zero_padding_bits": 81788864,
+  "packed_G_F128_slots": 4194304,
+  "packed_G_bytes": 67108864,
+  "G_opening": {
+    "n": 22,
+    "dims": [
+      [
+        16,
+        6
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "queries": 149,
+    "log_inv_rate": 3,
+    "levels": [
+      {
+        "level": 0,
+        "mu": 16,
+        "nu": 6,
+        "queries": 149,
+        "leaf_count": 524288,
+        "columns_F128": 64,
+        "row_bytes": 152576,
+        "path_depth": 19,
+        "path_bytes": 90592
+      },
+      {
+        "level": 1,
+        "mu": 12,
+        "nu": 4,
+        "queries": 149,
+        "leaf_count": 32768,
+        "columns_F128": 32,
+        "row_bytes": 76288,
+        "path_depth": 15,
+        "path_bytes": 71520
+      }
+    ],
+    "codec_bytes": {
+      "opened_rows_F128": 228864,
+      "merkle_paths": 162112,
+      "folded_roots": 32,
+      "sumcheck_F256": 1536,
+      "terminal_oracle_F256": 131072,
+      "final_w_F256": 32
+    },
+    "total_bytes": 523648
+  },
+  "ROM_opening": {
+    "n": 7,
+    "dims": [
+      [
+        0,
+        7
+      ]
+    ],
+    "queries": 149,
+    "log_inv_rate": 3,
+    "levels": [
+      {
+        "level": 0,
+        "mu": 0,
+        "nu": 7,
+        "queries": 8,
+        "leaf_count": 8,
+        "columns_F128": 128,
+        "row_bytes": 16384,
+        "path_depth": 3,
+        "path_bytes": 768
+      }
+    ],
+    "codec_bytes": {
+      "opened_rows_F128": 16384,
+      "merkle_paths": 768,
+      "folded_roots": 0,
+      "sumcheck_F256": 0,
+      "terminal_oracle_F256": 32,
+      "final_w_F256": 32
+    },
+    "total_bytes": 17216
+  },
+  "RAM0_opening": {
+    "n": 6,
+    "dims": [
+      [
+        0,
+        6
+      ]
+    ],
+    "queries": 149,
+    "log_inv_rate": 3,
+    "levels": [
+      {
+        "level": 0,
+        "mu": 0,
+        "nu": 6,
+        "queries": 8,
+        "leaf_count": 8,
+        "columns_F128": 64,
+        "row_bytes": 8192,
+        "path_depth": 3,
+        "path_bytes": 768
+      }
+    ],
+    "codec_bytes": {
+      "opened_rows_F128": 8192,
+      "merkle_paths": 768,
+      "folded_roots": 0,
+      "sumcheck_F256": 0,
+      "terminal_oracle_F256": 32,
+      "final_w_F256": 32
+    },
+    "total_bytes": 9024
+  },
+  "leaf_interface": "(component_index, code, log_len, suffix_len, suffix); point LSB-first local coordinates then Boolean suffix",
+  "group_volume_bits": {
+    "segment": 191627264,
+    "tape": 41943104,
+    "fetch": 4194304,
+    "register": 7340032,
+    "RAM": 205520896,
+    "scan": 4456448
+  },
+  "time_occupancy": {
+    "requested": 65536,
+    "retired": "UNKNOWN",
+    "virtual_active_rows": "UNKNOWN",
+    "halted_rows": "UNKNOWN",
+    "source_only": true
+  },
+  "deletion_bound": {
+    "classification": "DESIGN/MODEL only: no binding removed in implementation",
+    "all_tape_aux_removed_bits": 41943104,
+    "all_tape_scan_aux_removed_bits": 46399552,
+    "remaining_after_tape_scan": 408682496,
+    "half_cube_bits": 268435456,
+    "conclusion": "Even deleting all existing Tape+scan aux does not halve G. New nonnegative event/table volumes cannot improve that bound."
+  },
+  "public_table_dimension_scenarios": {
+    "source_current_Q8": {
+      "output_bytes": 8,
+      "padded_output_byte_rows": 8,
+      "log_byte_rows": 3,
+      "bit_columns": 8,
+      "component_log_bits": 6,
+      "committed_bits": 64
+    },
+    "new_publicIO_40byte_MODEL": {
+      "input_bytes": 32,
+      "output_bytes": 8,
+      "public_bytes": 40,
+      "padded_byte_rows": 64,
+      "active_public_row_fraction": "40/64",
+      "log_byte_rows": 6,
+      "bit_columns": 8,
+      "bit_table_log_bits": 9,
+      "public_literal_bytes_outside_proof": 40,
+      "committed_inside_G": "UNKNOWN; Consumer/prover interface pending",
+      "event_rows_and_widths": "UNKNOWN; Consumer/prover interface pending",
+      "execution_binding": "O(T) required; no omission priced as gain"
+    }
+  },
+  "PCS_terminal_vs_schedule_MODEL": {
+    "classification": "DESIGN/MODEL only; no repaired-source 2^16 full proof assertion",
+    "old_unsafe_schedule": {
+      "dims": [
+        [
+          16,
+          6
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 16,
+          "nu": 6,
+          "queries": 149,
+          "leaf_count": 524288,
+          "columns_F128": 64,
+          "row_bytes": 152576,
+          "path_depth": 19,
+          "path_bytes": 90592
+        },
+        {
+          "level": 1,
+          "mu": 13,
+          "nu": 3,
+          "queries": 149,
+          "leaf_count": 65536,
+          "columns_F128": 16,
+          "row_bytes": 38144,
+          "path_depth": 16,
+          "path_bytes": 76288
+        }
+      ],
+      "codec_bytes": {
+        "opened_rows_F128": 190720,
+        "merkle_paths": 166880,
+        "folded_roots": 32,
+        "sumcheck_F256": 1536,
+        "terminal_oracle_F256": 0,
+        "final_w_F256": 32
+      },
+      "total_bytes": 359200
+    },
+    "same_schedule_with_terminal": {
+      "dims": [
+        [
+          16,
+          6
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 16,
+          "nu": 6,
+          "queries": 149,
+          "leaf_count": 524288,
+          "columns_F128": 64,
+          "row_bytes": 152576,
+          "path_depth": 19,
+          "path_bytes": 90592
+        },
+        {
+          "level": 1,
+          "mu": 13,
+          "nu": 3,
+          "queries": 149,
+          "leaf_count": 65536,
+          "columns_F128": 16,
+          "row_bytes": 38144,
+          "path_depth": 16,
+          "path_bytes": 76288
+        }
+      ],
+      "codec_bytes": {
+        "opened_rows_F128": 190720,
+        "merkle_paths": 166880,
+        "folded_roots": 32,
+        "sumcheck_F256": 1536,
+        "terminal_oracle_F256": 262144,
+        "final_w_F256": 32
+      },
+      "total_bytes": 621344
+    },
+    "current_source_schedule": {
+      "n": 22,
+      "dims": [
+        [
+          16,
+          6
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "levels": [
+        {
+          "level": 0,
+          "mu": 16,
+          "nu": 6,
+          "queries": 149,
+          "leaf_count": 524288,
+          "columns_F128": 64,
+          "row_bytes": 152576,
+          "path_depth": 19,
+          "path_bytes": 90592
+        },
+        {
+          "level": 1,
+          "mu": 12,
+          "nu": 4,
+          "queries": 149,
+          "leaf_count": 32768,
+          "columns_F128": 32,
+          "row_bytes": 76288,
+          "path_depth": 15,
+          "path_bytes": 71520
+        }
+      ],
+      "codec_bytes": {
+        "opened_rows_F128": 228864,
+        "merkle_paths": 162112,
+        "folded_roots": 32,
+        "sumcheck_F256": 1536,
+        "terminal_oracle_F256": 131072,
+        "final_w_F256": 32
+      },
+      "total_bytes": 523648
+    },
+    "literal_terminal_addition_same_schedule_bytes": 262144,
+    "schedule_change_delta_bytes": -97696,
+    "net_opening_delta_bytes": 164448
+  }
+}
