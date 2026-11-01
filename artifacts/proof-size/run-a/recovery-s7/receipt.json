@@ -1,0 +1,103 @@
+{
+  "kind": "evidence",
+  "actor": "magnetar-rust-sandbox-20261101a:s7",
+  "native_session": "01a19523-7c2a-73f3-91c4-be30f21223ff",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-daf3feb87e6b",
+  "source_commit": "a7f02bc33b0b745baebb5fc91fb96a490d1c7927",
+  "parent_rc": "22dd98c",
+  "active_protocol_baseline": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "317d38972659bae8259ae474be599cb382e503c83632bc6526d73334127d3f46",
+    "scripts/proof-size/tape-interface-a.py": "a13101f8512c5cc9ce5625d4454c376fc02b3838e33aaf09e7936da10cf76819"
+  },
+  "commands": [
+    [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "PATH=/home/agent/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_HOME=/home/agent/.rustup",
+      "CARGO_HOME=/home/agent/.cargo",
+      "cargo",
+      "test",
+      "-p",
+      "mprove",
+      "--offline",
+      "--locked",
+      "--lib",
+      "packed_mle256",
+      "--",
+      "--nocapture"
+    ],
+    [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "PATH=/home/agent/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_HOME=/home/agent/.rustup",
+      "CARGO_HOME=/home/agent/.cargo",
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    [
+      "env",
+      "-u",
+      "RUSTC_WRAPPER",
+      "PATH=/home/agent/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_HOME=/home/agent/.rustup",
+      "CARGO_HOME=/home/agent/.cargo",
+      "bash",
+      "scripts/selfcheck.sh"
+    ],
+    [
+      "python3",
+      "scripts/proof-size/tape-interface-a.py",
+      "--out",
+      "artifacts/proof-size/run-a/recovery-s7/tape-interface.json"
+    ]
+  ],
+  "command_cwd": "repo",
+  "results": {
+    "focused_tests": "3 passed; 0 failed",
+    "offline_release": "PASS exit0",
+    "native_selfcheck": "PASS=14 FAIL=0 SKIP=0",
+    "source_inventory": "ACTIVE_TAPE_FULL_FIELD_OPEN weighting=309/2^128; active bodies unchanged; new evaluator inactive"
+  },
+  "scope": "Inactive full-F256 packed Boolean MLE prerequisite using canonical eq_table256. Native selfcheck exercises unchanged active protocol. No repaired active tape proof has been produced.",
+  "before_after": {
+    "matched_small_before_bytes": "UNKNOWN",
+    "matched_small_after_bytes": "UNKNOWN",
+    "matched_true20_after_bytes": "UNKNOWN",
+    "retained_true20_baseline_total_bytes": 905316,
+    "retained_true20_baseline_mosaic_bytes": 566152,
+    "retained_baseline_source": "07ebbc0; anatomy-a existing native proof, not independently recovered in s7",
+    "byte_reduction_claim": "NONE"
+  },
+  "active_tape_fullfield": "OPEN",
+  "mosaic_bytes_current_repaired_source": "UNKNOWN",
+  "manifest_bits": 0,
+  "queries": 149,
+  "rate": "1/8",
+  "admission": "Initial guarded successorOf s2:s1 returned successor-unknown; report_blocked exactargs probe receipt spawn_worker#1 is pending. No further admission while this is in flight.",
+  "identity_recovery": "Requested s2/sandbox-fee00fb8332f; delivered s7/sandbox-daf3feb87e6b; own journal empty; native sandbox access403.",
+  "interrupted_optional_checks": {
+    "filters": [
+      "mle_eval",
+      "mle"
+    ],
+    "reason": "Filters unintentionally selected inherited exhaustive n27 debug test; duplicate broad runs stopped by exact owned test PIDs after focused tests passed. No broad pass claimed. Log retained."
+  },
+  "cost_usd": "UNKNOWN",
+  "artifact_sha256": {
+    "broad-mle-test-interrupted.log": "819429dfc1a6f75199bd915754c57fb21d635a9d5c5fc333708e15963dcc7582",
+    "build.log": "d59a9d37ea6c1170b8158beedece75132e79d770dfb90deec5acd77307f99d88",
+    "packed-mle256-test.log": "83e8565b8ed7c585dde545abece6dfcccd727d6ad3122c63d5ec3bd951fa471a",
+    "rustup-init.sh": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+    "selfcheck.log": "151b4b56fd710c0bc8bee93f5f05fe99b1b1d2933432f85fde4c1ee230c2df85",
+    "tape-interface.json": "b8f95b44eb7a9db6b943ed2f2283157bb6e24ce6a0fbcc6114d5224da7aeb87d",
+    "toolchain-install.log": "166993d51e9e6c9af0da57ffb905193d909d52ba41da60a5840a1a58583a3e1b"
+  }
+}

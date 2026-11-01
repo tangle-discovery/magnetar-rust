@@ -1,0 +1,201 @@
+{
+  "kind": "evidence",
+  "source_commit": "a7f02bc33b0b745baebb5fc91fb96a490d1c7927",
+  "protocol_baseline": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_sha256": {
+    "crates/mprove/src/memstages.rs": "317d38972659bae8259ae474be599cb382e503c83632bc6526d73334127d3f46",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/mpoly/src/lib.rs": "ef8b646232b66dd99f7a2fad151e293531d321bec49540c87f5e9517a053d820",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258"
+  },
+  "geometry": {
+    "log_t": 20,
+    "log_output_bytes": 20,
+    "tape_alloc": 7
+  },
+  "events": [
+    {
+      "event": "S1v",
+      "calls": [
+        {
+          "expression": "st.lt",
+          "dimensions": 20,
+          "source_line": 1553
+        }
+      ],
+      "degree_charge": 20
+    },
+    {
+      "event": "S1c",
+      "calls": [
+        {
+          "expression": "cube",
+          "dimensions": 30,
+          "source_line": 1614
+        }
+      ],
+      "degree_charge": 30
+    },
+    {
+      "event": "S1t",
+      "calls": [
+        {
+          "expression": "cube",
+          "dimensions": 32,
+          "source_line": 1691
+        }
+      ],
+      "degree_charge": 32
+    },
+    {
+      "event": "S2n",
+      "calls": [
+        {
+          "expression": "st.lq",
+          "dimensions": 20,
+          "source_line": 1780
+        }
+      ],
+      "degree_charge": 20
+    },
+    {
+      "event": "S3n",
+      "calls": [
+        {
+          "expression": "st.lt + 3",
+          "dimensions": 23,
+          "source_line": 1843
+        },
+        {
+          "expression": "st.lq",
+          "dimensions": 20,
+          "source_line": 1844
+        },
+        {
+          "expression": "3",
+          "dimensions": 3,
+          "source_line": 1845
+        }
+      ],
+      "degree_charge": 46
+    },
+    {
+      "event": "S4b",
+      "calls": [
+        {
+          "expression": "cube",
+          "dimensions": 29,
+          "source_line": 1928
+        }
+      ],
+      "degree_charge": 29
+    },
+    {
+      "event": "S4c",
+      "calls": [
+        {
+          "expression": "cube",
+          "dimensions": 33,
+          "source_line": 2012
+        }
+      ],
+      "degree_charge": 33
+    },
+    {
+      "event": "S6",
+      "calls": [
+        {
+          "expression": "st.lt",
+          "dimensions": 20,
+          "source_line": 2101
+        }
+      ],
+      "degree_charge": 20
+    },
+    {
+      "event": "S7",
+      "calls": [
+        {
+          "expression": "st.lt",
+          "dimensions": 20,
+          "source_line": 2180
+        }
+      ],
+      "degree_charge": 20
+    },
+    {
+      "event": "D1",
+      "calls": [
+        {
+          "expression": "st.lq + 3",
+          "dimensions": 23,
+          "source_line": 2236
+        }
+      ],
+      "degree_charge": 23
+    },
+    {
+      "event": "D2",
+      "calls": [
+        {
+          "expression": "5",
+          "dimensions": 5,
+          "source_line": 2247
+        }
+      ],
+      "degree_charge": 5
+    },
+    {
+      "event": "D3",
+      "calls": [
+        {
+          "expression": "5",
+          "dimensions": 5,
+          "source_line": 2254
+        }
+      ],
+      "degree_charge": 5
+    },
+    {
+      "event": "D4",
+      "calls": [
+        {
+          "expression": "st.lt + 6",
+          "dimensions": 26,
+          "source_line": 2266
+        }
+      ],
+      "degree_charge": 26
+    }
+  ],
+  "weighting_degree_union": 309,
+  "sampling_support_bits": 128,
+  "sumcheck_arithmetic_bits": 256,
+  "conditional_weighting_error": {
+    "numerator": "309",
+    "denominator": "340282366920938463463374607431768211456"
+  },
+  "active_bodies_unchanged_from_baseline": {
+    "fresh_point": true,
+    "prove_tape": true,
+    "tape_sc_tabs": true,
+    "verify_tape": true,
+    "q8_public_mle": true,
+    "tape_stage_to_bytes": true,
+    "tape_stage_from_bytes": true
+  },
+  "interfaces": {
+    "sampler": "Vec<K>",
+    "compact_equality": "CFactor::Eq.pt Vec<K>; EF::Eq.pt Vec<K>; EqLut.hi K",
+    "verifier_equality": "PubTab::EqAt.point Vec<K>",
+    "public_output": "q8_public_mle point K; value K",
+    "d4": "K value; 16-byte put_field/sr.field codec",
+    "terminal_pcs": "Vec<F256> points and F256 values already accepted",
+    "new_helper": "mle_eval_bits256 packed Boolean table, canonical mpoly::eq_table256; inactive prerequisite"
+  },
+  "active_tape_repair": "OPEN",
+  "whole_system_bits": "UNKNOWN",
+  "manifest_bits": 0,
+  "interpretation": "Conditional fresh-weight/D1-D4 charge only. No attack claim, no whole-system certificate, no size gain."
+}
