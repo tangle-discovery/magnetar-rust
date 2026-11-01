@@ -1,0 +1,61 @@
+{
+  "status": "ROOT_FIELD_EXPORT_DEGRADED_CONTROLS_PASS",
+  "complete_native_export": "accepted by unmodified root core_costs.summarize",
+  "rejected": [
+    {
+      "control": "missing-stage",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 32, in reconcile\n    raise ValueError('missing, duplicate, or reordered snapshots')\nValueError: missing, duplicate, or reordered snapshots\n"
+    },
+    {
+      "control": "duplicate-stage",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 32, in reconcile\n    raise ValueError('missing, duplicate, or reordered snapshots')\nValueError: missing, duplicate, or reordered snapshots\n"
+    },
+    {
+      "control": "empty-map",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 40, in reconcile\n    valid(counts)\n    ~~~~~^^^^^^^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 15, in valid\n    assert c['f256_mul_calls']==sum(c[x] for x in ['f256_arg_zero','f256_arg_one','f256_both_k','f256_mixed_k','f256_full'])\n           ~^^^^^^^^^^^^^^^^^^\nKeyError: 'f256_mul_calls'\n"
+    },
+    {
+      "control": "negative-counter",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 40, in reconcile\n    valid(counts)\n    ~~~~~^^^^^^^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 13, in valid\n    raise ValueError('not a nonnegative integer: '+key)\nValueError: not a nonnegative integer: k_mul_calls\n"
+    },
+    {
+      "control": "boolean-counter",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 40, in reconcile\n    valid(counts)\n    ~~~~~^^^^^^^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 13, in valid\n    raise ValueError('not a nonnegative integer: '+key)\nValueError: not a nonnegative integer: k_mul_calls\n"
+    },
+    {
+      "control": "overflow",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 37, in reconcile\n    assert row['overflow'] is False, 'overflow invalidates counts'\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: overflow invalidates counts\n"
+    },
+    {
+      "control": "lost-worker",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 40, in main\n    result=m.reconcile(rows,expected)\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_count_assess.py\", line 41, in reconcile\n    assert row['registered_threads']==len(row['thread_counts'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "control": "instrumentation-commit-as-production",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 28, in main\n    assert timing['source']==identity['source']==freeze['production_source']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "control": "different-production-tree",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 29, in main\n    assert identity['crates_tree']==freeze['production_crates_tree']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "control": "different-input",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 31, in main\n    assert identity['input_sha256']==freeze['input_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "control": "wrong-trace-rows",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 73, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/home/agent/workspace/repo/benches/prover-profile/field_export.py\", line 32, in main\n    assert identity['cycles']==freeze['requested_cycles']==timing['trace']['records']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ]
+}

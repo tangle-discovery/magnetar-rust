@@ -1,0 +1,74 @@
+{
+  "status": "ROOT_FIELD_ACCOUNTING_RECHECK_PASS",
+  "trace_rows": 65536,
+  "source": "6d6a5c584ee55bc582b336858ce01c70f4e126e7",
+  "stages": 18,
+  "whole": {
+    "k_mul_x_calls": 131774068,
+    "backend_arg_zero": 4996533796,
+    "k_arg_other": 2293209809,
+    "arith_unit_operand_generic": 0,
+    "addmul_requested_elements": 201197056,
+    "f256_square_calls": 40942,
+    "addmul_slice_calls": 2160896,
+    "k_square_calls": 465198,
+    "k_arg_zero": 4967631361,
+    "backend_pclmul_products": 8123985338,
+    "f256_mul_calls": 2460117862,
+    "backend_arg_other": 2531107042,
+    "addmul_zero_skipped_products": 0,
+    "f256_arg_zero": 1449944847,
+    "f256_mul_small_calls": 65131038,
+    "f256_small_shift_add": 65131038,
+    "k_mul_calls": 7853583706,
+    "k_pow_x_calls": 2460117862,
+    "f256_full": 680500546,
+    "backend_inside_k_mul": 7853583706,
+    "f256_small_one_bypass": 0,
+    "arith_mul_calls": 0,
+    "arith_zero_bypass": 0,
+    "f256_mul_x_calls": 65887034,
+    "bf_tail_one_add_only": 69206016,
+    "f256_mixed_k": 40004757,
+    "f256_small_zero_bypass": 0,
+    "k_inside_f256_mul": 7380353586,
+    "backend_portable_products": 4096,
+    "bf_pair4_x86_calls": 8110080,
+    "f256_arg_one": 289652993,
+    "bf_zero_twiddle_skipped_products": 1440,
+    "k_pow_x_unit_bypass": 0,
+    "backend_arg_one": 596348596,
+    "arith_generic_products": 0,
+    "k_arg_one": 592742536,
+    "backend_pmull_products": 0,
+    "bf_tail_zero_copy_only": 0,
+    "f256_both_k": 14719,
+    "f256_small_generic": 0,
+    "base_backend_generic_products_inclusive": 8123989434,
+    "backend_nontrivial_products": 2531107042
+  },
+  "root_core_status": "MEASURED_SEPARATELY",
+  "native_controls": [
+    {
+      "control": "honest",
+      "exit_code": 0,
+      "stderr": "[verify-warm] run 1/1 64.92 ms ACCEPT\n"
+    },
+    {
+      "control": "changed-proof",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 25.46 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "control": "changed-public",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 16.91 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "control": "changed-request",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 5.75 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\n"
+    }
+  ],
+  "scope": "no release prove; hierarchy counts must not be summed; target120/established0; claims OPEN"
+}

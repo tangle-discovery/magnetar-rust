@@ -1,0 +1,520 @@
+[mpcs-rss]          enc:m0n7:cols-alloc VmRSS 3696 KiB VmHWM 3696 KiB
+[mpcs-rss]           enc:m0n7:rs-extend VmRSS 3892 KiB VmHWM 3892 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 3996 KiB VmHWM 3996 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 4000 KiB VmHWM 4000 KiB
+[c3-timing]       guest_exec     start 
+[c3-rss]       guest_exec VmRSS 13756 KiB VmHWM 14024 KiB
+[c3-mall]       guest_exec arena 1 MiB mmap 9 MiB inuse 0 MiB free 1 MiB
+[c3-top]       guest_exec anon_regions 1 total 9 MiB top: 9M
+[c3-timing]         build_vs     0.666 s
+[c3-rss]         build_vs VmRSS 47500 KiB VmHWM 51048 KiB
+[c3-mall]         build_vs arena 2 MiB mmap 41 MiB inuse 0 MiB free 2 MiB
+[c3-top]         build_vs anon_regions 2 total 41 MiB top: 32M 9M
+[c3-geom] log_t=16 w_vars=4096 total_cols=4096 a_rom=6 sizeof(StepRecord)=144
+[c3-rss]   packed_witness VmRSS 47500 KiB VmHWM 51048 KiB
+[c3-mall]   packed_witness arena 2 MiB mmap 41 MiB inuse 0 MiB free 2 MiB
+[c3-top]   packed_witness anon_regions 2 total 41 MiB top: 32M 9M
+[c3-rss]      tape_tables VmRSS 67752 KiB VmHWM 69996 KiB
+[c3-mall]      tape_tables arena 2 MiB mmap 64 MiB inuse 1 MiB free 1 MiB
+[c3-top]      tape_tables anon_regions 3 total 55 MiB top: 40M 9M 6M
+[mpcs-rss]          enc:m0n7:cols-alloc VmRSS 114816 KiB VmHWM 114816 KiB
+[mpcs-rss]           enc:m0n7:rs-extend VmRSS 114816 KiB VmHWM 114816 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 114824 KiB VmHWM 114824 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 114824 KiB VmHWM 114824 KiB
+[c3-timing]      pcs:build_g     1.050 s
+[c3-rss]      pcs:build_g VmRSS 149300 KiB VmHWM 180256 KiB
+[c3-mall]      pcs:build_g arena 2 MiB mmap 147 MiB inuse 1 MiB free 1 MiB
+[c3-top]      pcs:build_g anon_regions 4 total 135 MiB top: 64M 55M 9M 6M
+[c3-timing]         pcs:pack     0.003 s
+[c3-rss]         pcs:pack VmRSS 149300 KiB VmHWM 180256 KiB
+[c3-mall]         pcs:pack arena 2 MiB mmap 147 MiB inuse 1 MiB free 1 MiB
+[c3-top]         pcs:pack anon_regions 4 total 135 MiB top: 64M 55M 9M 6M
+[mpcs-rss]         enc:m16n6:cols-alloc VmRSS 673704 KiB VmHWM 673704 KiB
+[mpcs-rss]          enc:m16n6:rs-extend VmRSS 674260 KiB VmHWM 788544 KiB
+[c3-timing]       pcs:commit     0.974 s
+[c3-rss]       pcs:commit VmRSS 706944 KiB VmHWM 788544 KiB
+[c3-mall]       pcs:commit arena 2 MiB mmap 692 MiB inuse 1 MiB free 1 MiB
+[c3-top]       pcs:commit anon_regions 5 total 679 MiB top: 576M 55M 31M 9M 6M
+[c3-timing]      prepare_pcs     0.018 s
+[c3-rss]      prepare_pcs VmRSS 706944 KiB VmHWM 788544 KiB
+[c3-mall]      prepare_pcs arena 2 MiB mmap 692 MiB inuse 1 MiB free 1 MiB
+[c3-top]      prepare_pcs anon_regions 5 total 679 MiB top: 576M 55M 31M 9M 6M
+[c3-timing]      vs:z_tables     start 
+[c3-timing]         vs:outer    10.390 s
+[c3-timing]   vs:minner_prep     0.020 s
+[c3-timing]            vs:vw     0.025 s
+[c3-timing]          vs:segs     0.077 s
+[c3-timing]         prove_vs    10.732 s
+[c3-rss]         prove_vs VmRSS 708156 KiB VmHWM 788544 KiB
+[c3-mall]         prove_vs arena 2 MiB mmap 692 MiB inuse 1 MiB free 1 MiB
+[c3-top]         prove_vs anon_regions 5 total 679 MiB top: 576M 55M 31M 9M 6M
+[c3-timing]      ram:presims     0.020 s
+[c3-rss2]      ram:presims VmRSS 710800 KiB VmHWM 788544 KiB
+[c3-timing]       ram:priors     0.040 s
+[c3-rss2]       ram:priors VmRSS 712348 KiB VmHWM 788544 KiB
+[c3-timing]       ram:i1i2i3     2.603 s
+[c3-rss2]       ram:i1i2i3 VmRSS 714496 KiB VmHWM 788544 KiB
+[c3-timing]         ram:incw     0.332 s
+[c3-rss2]         ram:incw VmRSS 714496 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[0]     0.000 s
+[c3-rss2]     seq:comps[0] VmRSS 714496 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[0]     0.781 s
+[c3-rss2]    seq:onehot[0] VmRSS 714560 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[0]     0.188 s
+[c3-rss2]  seq:nonempty[0] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[0]     0.211 s
+[c3-rss2]   seq:bitbind[0] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[1]     0.772 s
+[c3-rss2]    seq:onehot[1] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[1]     0.191 s
+[c3-rss2]  seq:nonempty[1] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[1]     0.208 s
+[c3-rss2]   seq:bitbind[1] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[2]     0.000 s
+[c3-rss2]     seq:comps[2] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[2]     0.780 s
+[c3-rss2]    seq:onehot[2] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[2]     0.190 s
+[c3-rss2]  seq:nonempty[2] VmRSS 714624 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[2]     0.157 s
+[c3-rss2]   seq:bitbind[2] VmRSS 714628 KiB VmHWM 788544 KiB
+[c3-timing]       twist_regs     0.228 s
+[c3-rss]       twist_regs VmRSS 708540 KiB VmHWM 788544 KiB
+[c3-mall]       twist_regs arena 3 MiB mmap 692 MiB inuse 1 MiB free 1 MiB
+[c3-top]       twist_regs anon_regions 5 total 679 MiB top: 576M 55M 31M 9M 6M
+[c3-timing]      ram:presims     0.010 s
+[c3-rss2]      ram:presims VmRSS 709768 KiB VmHWM 788544 KiB
+[c3-timing]       ram:priors     0.021 s
+[c3-rss2]       ram:priors VmRSS 710800 KiB VmHWM 788544 KiB
+[c3-timing]       ram:i1i2i3     3.633 s
+[c3-rss2]       ram:i1i2i3 VmRSS 713088 KiB VmHWM 788544 KiB
+[c3-timing]         ram:incw     0.231 s
+[c3-rss2]         ram:incw VmRSS 713092 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[0]     0.088 s
+[c3-rss2]     seq:comps[0] VmRSS 713092 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[0]     1.188 s
+[c3-rss2]    seq:onehot[0] VmRSS 713104 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[0]     0.550 s
+[c3-rss2]  seq:nonempty[0] VmRSS 713104 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[0]     0.903 s
+[c3-rss2]   seq:bitbind[0] VmRSS 713116 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 713116 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[1]     1.180 s
+[c3-rss2]    seq:onehot[1] VmRSS 713132 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[1]     0.520 s
+[c3-rss2]  seq:nonempty[1] VmRSS 713148 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[1]     0.907 s
+[c3-rss2]   seq:bitbind[1] VmRSS 713148 KiB VmHWM 788544 KiB
+[c3-timing]        twist_ram     0.234 s
+[c3-rss]        twist_ram VmRSS 708692 KiB VmHWM 788544 KiB
+[c3-mall]        twist_ram arena 3 MiB mmap 692 MiB inuse 2 MiB free 1 MiB
+[c3-top]        twist_ram anon_regions 5 total 679 MiB top: 576M 55M 31M 9M 6M
+[c3-timing]            tp:S1     0.070 s
+[c3-rss]            tp:S1 VmRSS 702396 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S1 arena 4 MiB mmap 685 MiB inuse 2 MiB free 2 MiB
+[c3-top]            tp:S1 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=26 prods=6 VmRSS 702708 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=0 VmRSS 702708 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=1 VmRSS 703200 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=2 VmRSS 702972 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=8 VmRSS 702920 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=16 VmRSS 702924 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=23 VmRSS 702952 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=24 VmRSS 702952 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=25 VmRSS 702952 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S1     0.110 s
+[c3-rss]            tp:S1 VmRSS 702540 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S1 arena 4 MiB mmap 685 MiB inuse 2 MiB free 2 MiB
+[c3-top]            tp:S1 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=28 prods=3 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=28 r=0 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=28 r=1 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=28 r=2 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=28 r=8 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=28 r=16 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=28 r=24 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=28 r=25 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=28 r=26 VmRSS 703140 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=28 r=27 VmRSS 703140 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S1     0.067 s
+[c3-rss]            tp:S1 VmRSS 702708 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S1 arena 4 MiB mmap 685 MiB inuse 2 MiB free 1 MiB
+[c3-top]            tp:S1 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=26 prods=2 VmRSS 702900 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=0 VmRSS 702900 KiB VmHWM 788544 KiB
+[sc-rss]           tab8-mat rem=4 m=1 VmRSS 723072 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=1 VmRSS 723072 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=2 VmRSS 739468 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=26 r=8 VmRSS 753552 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=16 VmRSS 752780 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=23 VmRSS 752780 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=24 VmRSS 752780 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=26 r=25 VmRSS 752780 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S2     0.467 s
+[c3-rss]            tp:S2 VmRSS 703048 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S2 arena 4 MiB mmap 685 MiB inuse 2 MiB free 2 MiB
+[c3-top]            tp:S2 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=29 prods=2 VmRSS 703268 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=0 VmRSS 703268 KiB VmHWM 788544 KiB
+[sc-rss]          tab8-mat rem=32 m=1 VmRSS 706352 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=1 VmRSS 723088 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=2 VmRSS 739476 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=8 VmRSS 755864 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=16 VmRSS 752788 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=24 VmRSS 752788 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=26 VmRSS 752788 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=27 VmRSS 752788 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=28 VmRSS 752788 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S3     0.614 s
+[c3-rss]            tp:S3 VmRSS 703076 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S3 arena 4 MiB mmap 685 MiB inuse 2 MiB free 2 MiB
+[c3-top]            tp:S3 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]    sc-enter vars=25 prods=12 VmRSS 703296 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=0 VmRSS 703296 KiB VmHWM 788544 KiB
+[sc-rss]      tab8-mat rem=524288 m=1 VmRSS 704528 KiB VmHWM 788544 KiB
+[sc-rss]      tab8-mat rem=524288 m=1 VmRSS 720916 KiB VmHWM 788544 KiB
+[sc-rss]      tab8-mat rem=524288 m=1 VmRSS 737304 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=1 VmRSS 753236 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=2 VmRSS 753048 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=8 VmRSS 752904 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=16 VmRSS 752904 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=22 VmRSS 752904 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=23 VmRSS 752904 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=24 VmRSS 752904 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S4     3.113 s
+[c3-rss]            tp:S4 VmRSS 703184 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S4 arena 4 MiB mmap 685 MiB inuse 2 MiB free 1 MiB
+[c3-top]            tp:S4 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=29 prods=6 VmRSS 703412 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=0 VmRSS 703412 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=1 VmRSS 703988 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=2 VmRSS 703760 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=29 r=8 VmRSS 703728 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=16 VmRSS 703728 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=24 VmRSS 703728 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=26 VmRSS 703728 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=27 VmRSS 703728 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=29 r=28 VmRSS 703728 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S4     1.203 s
+[c3-rss]            tp:S4 VmRSS 703280 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S4 arena 4 MiB mmap 685 MiB inuse 2 MiB free 1 MiB
+[c3-top]            tp:S4 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=25 prods=6 VmRSS 703412 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=0 VmRSS 703412 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=1 VmRSS 704980 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=2 VmRSS 704212 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=25 r=8 VmRSS 703556 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=16 VmRSS 703560 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=22 VmRSS 703560 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=23 VmRSS 703560 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=25 r=24 VmRSS 703560 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S6     0.900 s
+[c3-rss]            tp:S6 VmRSS 702864 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S6 arena 4 MiB mmap 685 MiB inuse 2 MiB free 1 MiB
+[c3-top]            tp:S6 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[sc-rss]     sc-enter vars=22 prods=6 VmRSS 703064 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=22 r=0 VmRSS 703064 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=22 r=1 VmRSS 705008 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=22 r=2 VmRSS 704120 KiB VmHWM 788544 KiB
+[sc-rss]         sc-round vars=22 r=8 VmRSS 703408 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=22 r=16 VmRSS 703408 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=22 r=19 VmRSS 703408 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=22 r=20 VmRSS 703408 KiB VmHWM 788544 KiB
+[sc-rss]        sc-round vars=22 r=21 VmRSS 703412 KiB VmHWM 788544 KiB
+[c3-timing]            tp:S7     0.210 s
+[c3-rss]            tp:S7 VmRSS 702912 KiB VmHWM 788544 KiB
+[c3-mall]            tp:S7 arena 4 MiB mmap 685 MiB inuse 2 MiB free 1 MiB
+[c3-top]            tp:S7 anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[c3-timing]             tape     0.595 s
+[c3-rss]             tape VmRSS 702912 KiB VmHWM 788544 KiB
+[c3-mall]             tape arena 4 MiB mmap 684 MiB inuse 2 MiB free 1 MiB
+[c3-top]             tape anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[c3-timing]      ram:presims     0.010 s
+[c3-rss2]      ram:presims VmRSS 704124 KiB VmHWM 788544 KiB
+[c3-timing]       ram:priors     0.022 s
+[c3-rss2]       ram:priors VmRSS 705156 KiB VmHWM 788544 KiB
+[c3-timing]       ram:i1i2i3     0.930 s
+[c3-rss2]       ram:i1i2i3 VmRSS 707372 KiB VmHWM 788544 KiB
+[c3-timing]         ram:incw     0.240 s
+[c3-rss2]         ram:incw VmRSS 707372 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[0]     0.082 s
+[c3-rss2]     seq:comps[0] VmRSS 707372 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[0]     0.390 s
+[c3-rss2]    seq:onehot[0] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[0]     0.070 s
+[c3-rss2]  seq:nonempty[0] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[0]     0.072 s
+[c3-rss2]   seq:bitbind[0] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]     seq:comps[1]     0.000 s
+[c3-rss2]     seq:comps[1] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]    seq:onehot[1]     0.394 s
+[c3-rss2]    seq:onehot[1] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]  seq:nonempty[1]     0.069 s
+[c3-rss2]  seq:nonempty[1] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]   seq:bitbind[1]     0.065 s
+[c3-rss2]   seq:bitbind[1] VmRSS 707380 KiB VmHWM 788544 KiB
+[c3-timing]             scan     0.527 s
+[c3-rss]             scan VmRSS 702948 KiB VmHWM 788544 KiB
+[c3-mall]             scan arena 4 MiB mmap 684 MiB inuse 2 MiB free 1 MiB
+[c3-top]             scan anon_regions 4 total 672 MiB top: 576M 55M 31M 9M
+[c3-timing]            state     0.856 s
+[c3-rss]            state VmRSS 707564 KiB VmHWM 788544 KiB
+[c3-mall]            state arena 7 MiB mmap 686 MiB inuse 5 MiB free 1 MiB
+[c3-top]            state anon_regions 5 total 677 MiB top: 576M 55M 31M 9M 4M
+[c3-timing]        shift:lohi     0.006 s
+[c3-timing]        shift:u_r     1.600 s
+[c3-timing]        shift:o_r     0.599 s
+[c3-timing]        shift:j_r     0.210 s
+[c3-timing]            shift     3.641 s
+[c3-rss]            shift VmRSS 708860 KiB VmHWM 788544 KiB
+[c3-mall]            shift arena 6 MiB mmap 687 MiB inuse 5 MiB free 1 MiB
+[c3-top]            shift anon_regions 5 total 677 MiB top: 576M 55M 31M 9M 4M
+[c3-rss2]     st:xfold-pre VmRSS 716864 KiB VmHWM 788544 KiB
+[c3-rss2]   st:xfold-alloc VmRSS 980296 KiB VmHWM 980296 KiB
+[c3-rss2] st:u-rounds-done VmRSS 716996 KiB VmHWM 979816 KiB
+[c3-timing]            store     7.134 s
+[c3-rss]            store VmRSS 710684 KiB VmHWM 979816 KiB
+[c3-mall]            store arena 6 MiB mmap 689 MiB inuse 5 MiB free 1 MiB
+[c3-top]            store anon_regions 6 total 681 MiB top: 576M 55M 31M 9M 4M 4M
+[sc-rss]     sc-enter vars=30 prods=5 VmRSS 759628 KiB VmHWM 979816 KiB
+[sc-rss]         sc-round vars=30 r=0 VmRSS 759628 KiB VmHWM 979816 KiB
+[sc-rss]      tab8-mat rem=262144 m=1 VmRSS 762476 KiB VmHWM 979816 KiB
+[sc-rss]     tab8-mat rem=8388608 m=1 VmRSS 770672 KiB VmHWM 979816 KiB
+[sc-rss]         sc-round vars=30 r=1 VmRSS 1032820 KiB VmHWM 1032820 KiB
+[sc-rss]         sc-round vars=30 r=2 VmRSS 1032592 KiB VmHWM 1050064 KiB
+[sc-rss]         sc-round vars=30 r=8 VmRSS 1030292 KiB VmHWM 1050064 KiB
+[sc-rss]        sc-round vars=30 r=16 VmRSS 1030244 KiB VmHWM 1050064 KiB
+[sc-rss]        sc-round vars=30 r=24 VmRSS 1030244 KiB VmHWM 1050064 KiB
+[sc-rss]        sc-round vars=30 r=27 VmRSS 1030244 KiB VmHWM 1050064 KiB
+[sc-rss]        sc-round vars=30 r=28 VmRSS 1030244 KiB VmHWM 1050064 KiB
+[sc-rss]        sc-round vars=30 r=29 VmRSS 1030244 KiB VmHWM 1050064 KiB
+[c3-timing]            shout     7.136 s
+[c3-rss]            shout VmRSS 710864 KiB VmHWM 1050064 KiB
+[c3-mall]            shout arena 7 MiB mmap 689 MiB inuse 5 MiB free 1 MiB
+[c3-top]            shout anon_regions 6 total 681 MiB top: 576M 55M 31M 9M 4M 4M
+[c3-timing]         assemble     0.666 s
+[c3-rss]         assemble VmRSS 711032 KiB VmHWM 1050064 KiB
+[c3-mall]         assemble arena 7 MiB mmap 689 MiB inuse 6 MiB free 1 MiB
+[c3-top]         assemble anon_regions 6 total 681 MiB top: 576M 55M 31M 9M 5M 4M
+[mpcs-rss]                  bw:r0 start VmRSS 669752 KiB VmHWM 1050064 KiB
+[mpcs-rss]                    bw:r0 end VmRSS 669756 KiB VmHWM 1050064 KiB
+[mpcs-rss]                  bw:r1 start VmRSS 669756 KiB VmHWM 1050064 KiB
+[mpcs-rss]                    bw:r1 end VmRSS 669756 KiB VmHWM 1050064 KiB
+[mpcs-rss]                  bw:r2 start VmRSS 669756 KiB VmHWM 1050064 KiB
+[mpcs-rss]                    bw:r2 end VmRSS 669760 KiB VmHWM 1050064 KiB
+[mpcs-rss]                  bw:r3 start VmRSS 669760 KiB VmHWM 1050064 KiB
+[mpcs-rss]                    bw:r3 end VmRSS 1558824 KiB VmHWM 1558824 KiB
+[mpcs-rss]                  bw:r4 start VmRSS 1558824 KiB VmHWM 1558824 KiB
+[mpcs-rss]                    bw:r4 end VmRSS 1114568 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r5 start VmRSS 1114568 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r5 end VmRSS 892484 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r6 start VmRSS 892484 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r6 end VmRSS 781544 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r7 start VmRSS 781544 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r7 end VmRSS 726132 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r8 start VmRSS 726132 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r8 end VmRSS 698480 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r9 start VmRSS 698480 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r9 end VmRSS 684648 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r10 start VmRSS 684648 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r10 end VmRSS 677752 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r11 start VmRSS 677752 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r11 end VmRSS 674252 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r12 start VmRSS 674252 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r12 end VmRSS 672536 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r13 start VmRSS 672536 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r13 end VmRSS 671884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r14 start VmRSS 671884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r14 end VmRSS 672408 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r15 start VmRSS 672408 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r15 end VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r16 start VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r16 end VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r17 start VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r17 end VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r18 start VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r18 end VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r19 start VmRSS 672456 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r19 end VmRSS 672460 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r20 start VmRSS 672460 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r20 end VmRSS 672460 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r21 start VmRSS 672460 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r21 end VmRSS 672468 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r22 start VmRSS 672468 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r22 end VmRSS 672468 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r23 start VmRSS 672468 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r23 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r24 start VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r24 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r25 start VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r25 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r26 start VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r26 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r27 start VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r27 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r28 start VmRSS 672476 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r28 end VmRSS 672476 KiB VmHWM 1591448 KiB
+[c3-timing]        pcs:batch    14.016 s
+[c3-rss]        pcs:batch VmRSS 670828 KiB VmHWM 1591448 KiB
+[c3-mall]        pcs:batch arena 10 MiB mmap 648 MiB inuse 7 MiB free 2 MiB
+[c3-top]        pcs:batch anon_regions 5 total 641 MiB top: 576M 31M 23M 5M 4M
+[c3-timing]   pcs:ringswitch     0.663 s
+[c3-rss]   pcs:ringswitch VmRSS 671440 KiB VmHWM 1591448 KiB
+[c3-mall]   pcs:ringswitch arena 10 MiB mmap 648 MiB inuse 7 MiB free 2 MiB
+[c3-top]   pcs:ringswitch anon_regions 5 total 641 MiB top: 576M 31M 23M 5M 4M
+[mpcs-rss]         lig:m16n6:open-enter VmRSS 671656 KiB VmHWM 1591448 KiB
+[mpcs-timing]     lig:m16n6:open-enter     start
+[mpcs-rss]                lig:fold-done VmRSS 673708 KiB VmHWM 1591448 KiB
+[mpcs-timing]            lig:fold-done     0.059 s
+[mpcs-rss]         enc:m12n5:cols-alloc VmRSS 692148 KiB VmHWM 1591448 KiB
+[mpcs-rss]          enc:m12n5:rs-extend VmRSS 692148 KiB VmHWM 1591448 KiB
+[mpcs-timing]          lig:cm1-encoded     0.057 s
+[mpcs-timing]        lig:q0-open s=149     0.000 s
+[mpcs-rss]                  lig:q0-shed VmRSS 135412 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:lag0-done VmRSS 137592 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:open-exit VmRSS 124432 KiB VmHWM 1591448 KiB
+[c3-timing]              pcs     2.357 s
+[c3-rss]              pcs VmRSS 53460 KiB VmHWM 1591448 KiB
+[c3-mall]              pcs arena 10 MiB mmap 44 MiB inuse 8 MiB free 2 MiB
+[c3-top]              pcs anon_regions 3 total 33 MiB top: 23M 6M 4M
+[mpcs-rss]          enc:m0n7:cols-alloc VmRSS 53680 KiB VmHWM 1591448 KiB
+[mpcs-rss]           enc:m0n7:rs-extend VmRSS 53680 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r0 start VmRSS 53680 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r0 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r1 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r1 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r2 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r2 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r3 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r3 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r4 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r4 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r5 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r5 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r6 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r6 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r7 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r7 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r8 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r8 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r9 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r9 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r10 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r10 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r11 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r11 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r12 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r12 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r13 start VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r13 end VmRSS 53964 KiB VmHWM 1591448 KiB
+[mpcs-rss]          lig:m0n7:open-enter VmRSS 53988 KiB VmHWM 1591448 KiB
+[mpcs-timing]      lig:m0n7:open-enter     2.255 s
+[mpcs-rss]                lig:fold-done VmRSS 53988 KiB VmHWM 1591448 KiB
+[mpcs-timing]            lig:fold-done     0.000 s
+[mpcs-timing]          lig:q0-open s=8     0.000 s
+[mpcs-rss]                  lig:q0-shed VmRSS 53988 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:lag0-done VmRSS 70928 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:open-exit VmRSS 70928 KiB VmHWM 1591448 KiB
+[c3-timing]         rom_open     1.476 s
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r0 start VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r0 end VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r1 start VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r1 end VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r2 start VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r2 end VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r3 start VmRSS 71876 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r3 end VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r4 start VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r4 end VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r5 start VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r5 end VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r6 start VmRSS 71880 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r6 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r7 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r7 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r8 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r8 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                  bw:r9 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                    bw:r9 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r10 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r10 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r11 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r11 end VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                 bw:r12 start VmRSS 71884 KiB VmHWM 1591448 KiB
+[mpcs-rss]                   bw:r12 end VmRSS 71888 KiB VmHWM 1591448 KiB
+[mpcs-rss]          lig:m0n6:open-enter VmRSS 71896 KiB VmHWM 1591448 KiB
+[mpcs-timing]      lig:m0n6:open-enter     1.475 s
+[mpcs-rss]                lig:fold-done VmRSS 71896 KiB VmHWM 1591448 KiB
+[mpcs-timing]            lig:fold-done     0.000 s
+[mpcs-timing]          lig:q0-open s=8     0.000 s
+[mpcs-rss]                  lig:q0-shed VmRSS 71896 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:lag0-done VmRSS 71900 KiB VmHWM 1591448 KiB
+[mpcs-rss]                lig:open-exit VmRSS 71900 KiB VmHWM 1591448 KiB
+[c3-timing]        ram0_open     1.410 s
+[c3-timing]        serialize     1.367 s
+[c3-rss]        serialize VmRSS 71080 KiB VmHWM 1591448 KiB
+[c3-mall]        serialize arena 10 MiB mmap 62 MiB inuse 8 MiB free 2 MiB
+[c3-top]        serialize anon_regions 4 total 48 MiB top: 23M 14M 6M 4M
+[c3-timing]          v_parse     0.009 s
+[c3-timing]      v_verify_vs     0.008 s
+[c3-timing]     v_twist_regs     0.001 s
+[c3-timing]      v_twist_ram     0.001 s
+[c3-timing]           v_tape     0.002 s
+[c3-timing]           v_scan     0.000 s
+[c3-timing]          v_state     0.000 s
+[c3-timing]          v_shift     0.008 s
+[c3-timing]          v_store     0.001 s
+[c3-timing]          v_shout     0.000 s
+[c3-timing]       v_assemble     0.000 s
+[c3-timing]     v_pcs_decode     0.000 s
+[mpcs-timing]              vpcs:layout     2.785 s
+[mpcs-timing]         vpcs:claims_prep     0.000 s
+[mpcs-timing]              vpcs:params     0.000 s
+[mpcs-timing]       vpcs:claim_absorbs     0.001 s
+[mpcs-timing]        vpcs:mosaic_batch     0.002 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.001 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]          vpcs:ringswitch     0.000 s
+[mpcs-timing]       lig0:queries s=149     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.001 s
+[mpcs-timing]     lig0:enforced+eqfold     0.001 s
+[mpcs-timing] lig1:rounds+queries s=149     0.000 s
+[mpcs-timing]       lig1:absorb+merkle     0.000 s
+[mpcs-timing]     lig1:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]         lig:lag_sum k=16     0.000 s
+[mpcs-timing]         lig:lag_sum k=12     0.000 s
+[mpcs-timing]            vpcs:ligerito     0.000 s
+[c3-timing]            v_pcs     0.007 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]       v_rom_open     0.001 s
+[mpcs-timing]          rs:setup+alphas     0.000 s
+[mpcs-timing]                rs:rounds     0.000 s
+[mpcs-timing]             rs:transpose     0.000 s
+[mpcs-timing]         lig0:queries s=8     0.000 s
+[mpcs-timing]       lig0:absorb+merkle     0.000 s
+[mpcs-timing]     lig0:enforced+eqfold     0.000 s
+[mpcs-timing]          lig:finalrounds     0.000 s
+[mpcs-timing]           lag0:polys s=7     0.000 s
+[mpcs-timing]         lag0:ffts clen=8     0.000 s
+[mpcs-timing]          lag0:invert+psi     0.000 s
+[mpcs-timing]                lag0:fold     0.000 s
+[mpcs-timing]          lig:lag_sum k=0     0.000 s
+[c3-timing]      v_ram0_open     0.001 s
