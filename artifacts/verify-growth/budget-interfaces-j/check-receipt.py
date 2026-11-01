@@ -5,11 +5,12 @@ from pathlib import Path
 
 def check(d):
     assert d['root_base']=='3beff8ef0b8d29ba2d2b2c958db50aa2d28d4312'
-    rows={r['id']:r for r in d['cases']};assert len(rows)==len(d['cases'])==73
+    rows={r['id']:r for r in d['cases']};assert len(rows)==len(d['cases'])==74
     expected={}
     for api in ['run_guest','run_guest_with_end','run_guest_from_pc']:
         for n in [6,7,9]:expected[f'execution-{api}-{n}']=int(n==6)
     expected.update({'records-under':1,'records-proof':0,'c3-coordinated':1,'c3-encoded-mutation':1,'audit-coordinated':1,'audit-legacy':1,'c3-legacy-decode':1,'c3-legacy-budgeted':1,'c3-legacy-encoded':1,'audit-prove-0':1,'audit-prove-6':1})
+    expected['audit-verify-zero']=1
     for n in [7,9,4294967295]:
         for prefix in ['c3-prove','c3-honest','c3-encoded','audit-prove','audit-honest']:expected[f'{prefix}-{n}']=0
         for prefix in ['c3-wrong-external','audit-wrong-external']:expected[f'{prefix}-{n}']=1
@@ -51,4 +52,4 @@ if __name__=='__main__':
         try:check(bad)
         except (AssertionError,KeyError,IndexError,TypeError,ValueError):pass
         else:raise AssertionError('degraded receipt accepted')
-    print('INDEPENDENT_RECEIPT_CHECK_PASS 73 cases; 4 degraded receipts rejected')
+    print('INDEPENDENT_RECEIPT_CHECK_PASS 74 cases; 4 degraded receipts rejected')

@@ -99,6 +99,8 @@ fn main() {
         }
     }
     for n in [0,6] {row(&format!("audit-prove-{n}"),"Audit","audit::prove",n as u64,n,0,if n==0 {"typed-budget"} else {"execution-ceiling"},mprove::audit::prove(&elf,&input,n),Some(if n==0 {"positive integer"} else {"did not halt within requested --cycles 6"}));}
+    let public=wire::PublicJson::from_json(&fs::read_to_string(dest.join("audit.json")).unwrap()).unwrap();
+    row("audit-verify-zero","Audit","audit::verify",0,9,8,"typed-budget",mprove::audit::verify(&fs::read(dest.join("audit.vk")).unwrap(),0,&fs::read(dest.join("audit-9.proof")).unwrap(),&public),Some("positive integer"));
     // Authentic old-format Audit proof, generated and verified by frozen pre-repair source.
     let old=legacy_audit::prove(&elf,&input,8).unwrap();
     assert!(legacy_audit::verify(&old.vk.to_bytes(),8,&old.proof,&old.public).is_ok());
