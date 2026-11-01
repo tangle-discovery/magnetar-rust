@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Measure an unchanged guest with the independent RV64I VM and hashlib.
+
+Optional QEMU executes the same unmodified ELF using the existing audited
+commission-ABI adapter. No expected answers are supplied to either VM.
+Symbol attribution requires fixed instruction addresses and a normalizer replay.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import platform
+import secrets
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+REF = ROOT / "artifacts/reference-rv64i"
+sys.path[:0] = [str(REF / "corrected"), str(REF / "frozen"), str(REF)]
+from rvref import VM
+from qemu_abi import elf, execute, engine_env, engine_path
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def symbols(path):
+    b = path.read_bytes()
+    off = struct.unpack_from("<Q", b, 40)[0]
+    size, count = struct.unpack_from("<HH", b, 58)
+    sections = [struct.unpack_from("<IIQQQQIIQQ", b, off+i*size) for i in range(count)]
+    result = []
+    for sec in sections:
+        if sec[1] != 2:
+            continue
+        strings = sections[sec[6]]
+        names = b[strings[4]:strings[4]+strings[5]]
+        for pos in range(sec[4], sec[4]+sec[5], sec[9]):
+            name, info, _, _, value, n = struct.unpack_from("<IBBHQQ", b, pos)
+            if info & 15 == 2 and n:
+                label = names[name:].split(b"\0", 1)[0].decode()
+                result.append((value, value+n, label))
+    return result
+
+
+class ProfileVM(VM):
+    def __init__(self, segs, entry, funcs):
+        super().__init__(segs, entry, max_cycles=1 << 20)
+        self.functions, self.ops, self.calls = Counter(), Counter(), Counter()
+        self.funcs = funcs
+        self.last = None
+
+    def step(self):
+        pc = self.pc
+        w = self.fetch(pc)
+        fn = next((name for lo, hi, name in self.funcs if lo <= pc < hi), "unattributed")
+        self.functions[fn] += 1
+        if fn != self.last:
+            self.calls[fn] += 1
+        self.last = fn
+        self.ops[f"{w & 127:02x}/{w >> 12 & 7:x}"] += 1
+        super().step()
+
+
+def expected(seed, guest):
+    h = hashlib.sha256(seed).digest()
+    if guest == "sha256":
+        return h
+    for i in range(2):
+        sibling = hashlib.sha256(seed + bytes([i])).digest()
+        h = hashlib.sha256(sibling+h if seed[0] >> i & 1 else h+sibling).digest()
+    return h
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--elf", type=Path, required=True)
+    p.add_argument("--raw", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--guest", choices=["sha256", "sha256-merkle-path"], default="sha256-merkle-path")
+    p.add_argument("--seeds", type=Path, help="Reuse recorded seeds instead of drawing fresh inputs")
+    p.add_argument("--qemu", action="store_true")
+    args = p.parse_args()
+    image, entry, segs = elf(args.elf)
+    funcs = []
+    if args.raw:
+        raw = args.raw.read_bytes()
+        # The raw input retains ELF flags/sections, so parse its PT_LOADs here.
+        ph = struct.unpack_from("<Q", raw, 32)[0]
+        ps, pn = struct.unpack_from("<HH", raw, 54)
+        texts = []
+        for i in range(pn):
+            typ, flags, off, v, _, n, _, _ = struct.unpack_from("<IIQQQQQQ", raw, ph+i*ps)
+            if typ == 1 and flags & 1:
+                texts.append((v, raw[off:off+n]))
+        assert [(v, len(b)) for v, b in texts] == [(v, len(b)) for v, f, b, _ in segs if f & 1]
+        assert all(struct.unpack_from("<I", b, i)[0] & 3 == 3
+                   for _, b in texts for i in range(0, len(b), 4)), "compressed raw text changes addresses"
+        # AUIPC pairs become JAL/NOP or LUI/ADDI without moving symbols.
+        with tempfile.TemporaryDirectory(dir=ROOT / "target") as td:
+            normalized = Path(td) / "replay.elf"
+            subprocess.run([str(ROOT / "target/release/normalize"), str(args.raw), str(normalized)], check=True)
+            assert normalized.read_bytes() == image, "normalizer replay mismatch"
+        funcs = symbols(args.raw)
+    args.out.mkdir(parents=True, exist_ok=True)
+    seed_path = args.seeds or args.out / "seeds.json"
+    if seed_path.exists():
+        seeds = json.loads(seed_path.read_text())
+    else:
+        seeds = {"zero": bytes(32).hex(), "ff": (bytes([255])*32).hex(),
+                 "seq": bytes(range(32)).hex(), "alt": (bytes([0x55, 0xaa])*16).hex()}
+        # All four branch orders with fresh hidden payloads.
+        for i in range(4):
+            s = bytearray(secrets.token_bytes(32)); s[0] = s[0] & 252 | i
+            seeds[f"fresh-bits-{i}"] = s.hex()
+        seed_path.write_text(json.dumps(seeds, indent=2)+"\n")
+    rows = []
+    for name, value in seeds.items():
+        seed = bytes.fromhex(value)
+        vm = ProfileVM(segs, entry, funcs)
+        got = vm.run(seed)
+        target = expected(seed, args.guest)
+        cmd = [str(ROOT / "target/release/rvrun"), str(args.elf.resolve()), value, "--cycles", "1048576"]
+        r = subprocess.run(cmd, text=True, capture_output=True, check=True)
+        native_count = int(r.stderr.rsplit("cycles: ", 1)[1])
+        assert native_count == vm.cycles and r.stdout.strip() == got.hex() == target.hex()
+        row = dict(name=name, seed_hex=value, input_sha256=sha(seed), output_hex=got.hex(),
+                   expected_hex=target.hex(), retired=vm.cycles, requested=1048576,
+                   strict4096=vm.cycles <= 4096, native_command=cmd,
+                   native_stdout=r.stdout, native_stderr=r.stderr,
+                   function_retired=dict(vm.functions), function_entries=dict(vm.calls),
+                   opcode_funct3=dict(vm.ops))
+        if args.qemu:
+            output, calls = execute(args.elf, seed, args.out / f"qemu-{name}.jsonl")
+            assert output == got
+            row.update(qemu_output_hex=output.hex(), qemu_ecalls=calls)
+        rows.append(row)
+    sources = [ROOT / "guests/src/sha256-merkle-path/main.rs", ROOT / "guests/src/common/mod.rs"]
+    sources += list((ROOT / "guests/src/sha256-merkle-path").glob("*.rs"))
+    report = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                  elf_sha256=sha(image), raw_sha256=sha(args.raw.read_bytes()) if args.raw else None,
+                  runner_sha256=sha((ROOT / "target/release/rvrun").read_bytes()),
+                  source_sha256={str(s.relative_to(ROOT)): sha(s.read_bytes()) for s in sorted(set(sources))},
+                  host=platform.node(), cpu_model=next(l for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),
+                  cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
+                  qemu_version=subprocess.check_output([str(engine_path()), "--version"], env=engine_env(), text=True).splitlines()[0] if args.qemu else None,
+                  rows=rows)
+    (args.out / "measure.json").write_text(json.dumps(report, indent=2)+"\n")
+    print(f"MERKLE_OUTPUTS_PASS rows={len(rows)} retired={min(r['retired'] for r in rows)}..{max(r['retired'] for r in rows)} strict4096={all(r['strict4096'] for r in rows)}")
+
+
+if __name__ == "__main__":
+    main()

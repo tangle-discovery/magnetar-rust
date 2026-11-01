@@ -1,0 +1,59 @@
+{
+  "scope": "Direct FIPS180-4 algorithm operation accounting, not a universal RV64I lower bound",
+  "message_bytes": [
+    32,
+    33,
+    64,
+    33,
+    64
+  ],
+  "compression_blocks": [
+    1,
+    1,
+    2,
+    1,
+    2
+  ],
+  "total_compressions": 7,
+  "rounds": 448,
+  "dynamic_schedule_words_baseline": 336,
+  "direct_round_word_ops": {
+    "big_sigma_rotate": 6,
+    "big_sigma_xor": 4,
+    "choose": 3,
+    "majority_xor_of_and": 5,
+    "wrapping_add": 7
+  },
+  "direct_round_rv64i_model": {
+    "rotate_via_shifts_or": 18,
+    "sigma_xor": 4,
+    "choose": 3,
+    "majority": 5,
+    "addw": 7,
+    "total": 37
+  },
+  "schedule_per_word_rv64i_model": {
+    "rotate_via_shifts_or": 12,
+    "logical_shift": 2,
+    "xor": 4,
+    "addw": 3,
+    "total": 21
+  },
+  "direct_core_ops_7blocks": 23632,
+  "exclusions": [
+    "register spills",
+    "loads/stores",
+    "K materialization",
+    "ABI",
+    "padding",
+    "byte conversion",
+    "loop control"
+  ],
+  "routes": {
+    "word_pipeline": "remove repeated serialize/parse and stream copies",
+    "constant_padding_schedule": "two parent second-block message schedules independent of input, precompute them",
+    "shared_seed_prefix": "all three seed-derived hashes share rounds0..7; siblings share more schedule terms",
+    "packed_siblings": "independent 32bit lanes in RV64 with explicit carry isolation, no RVV/crypto extension",
+    "general_algorithm_lower_bound": "not established; direct FIPS word count cannot establish it"
+  }
+}
