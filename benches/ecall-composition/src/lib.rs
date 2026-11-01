@@ -15,8 +15,11 @@ pub(crate) fn rayon_pool_init() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| { let _ = rayon::ThreadPoolBuilder::new().num_threads(4).build_global(); });
 }
+pub(crate) fn fill_threads() -> usize { 4 }
 
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod accounting;
+#[cfg(all(test, feature = "virtual-memory-owner"))]
+mod virtual_tests;

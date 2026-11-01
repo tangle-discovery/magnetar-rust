@@ -6,6 +6,9 @@ build = "build.rs"
 
 [workspace]
 
+[features]
+virtual-memory-owner = []
+
 [dependencies]
 mprove = { path = "../../crates/mprove" }
 mfield = { path = "../../crates/mfield" }

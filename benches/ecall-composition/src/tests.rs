@@ -11,7 +11,7 @@ fn claims(xs: &[tw::StageClaim]) -> Vec<Claim> {
 fn eq_claims(a: &[Claim], b: &[Claim]) { assert_eq!(a, b); }
 fn hex(bytes: &[u8]) -> String {bytes.iter().map(|x|format!("{x:02x}")).collect()}
 fn addi(rd: u32, rs: u32, imm: u32) -> u32 { (imm << 20) | (rs << 15) | (rd << 7) | 0x13 }
-fn fixture() -> mvm::elf::Program {
+pub(super) fn fixture() -> mvm::elf::Program {
     // A high x11 bit is legal between outputs, and must survive until an
     // explicit overwrite. Read a full input word so emitted a0 has high bits.
     let mut words = vec![addi(11, 0, 1), (63 << 20) | (11 << 15) | (1 << 12) | (11 << 7) | 0x13,
@@ -22,7 +22,7 @@ fn fixture() -> mvm::elf::Program {
     mvm::elf::load(&mvm::elf::testutil::build_test_elf(0x1000,
         &[(0x1000, mvm::elf::PF_R | mvm::elf::PF_X, code)])).unwrap()
 }
-fn prefix(vk: &mprove::Vk, root: &[u8;32], input: &[u8;32], output: &[u8],
+pub(super) fn prefix(vk: &mprove::Vk, root: &[u8;32], input: &[u8;32], output: &[u8],
           layout: &Layout, extra: &[(u32,usize)]) -> Transcript {
     let mut ts = Transcript::new("ecall-composition-e/MEM4-A1-tape-scan/common-PCS/v1");
     ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
@@ -33,7 +33,7 @@ fn prefix(vk: &mprove::Vk, root: &[u8;32], input: &[u8;32], output: &[u8],
     ts.absorb_bytes(dom::PCS, root);
     ts
 }
-fn source(c: &Claim, layout: &Layout, rows: &mspartan::WitnessBits,
+pub(super) fn source(c: &Claim, layout: &Layout, rows: &mspartan::WitnessBits,
           extra: &[(u32,msumcheck::BitTab)]) -> F {
     let cubes = layout.seg_subcubes();
     let cube = if c.0 & ecall_a1::EXACT_COMPONENT != 0 {
@@ -57,6 +57,7 @@ fn source(c: &Claim, layout: &Layout, rows: &mspartan::WitnessBits,
 }
 
 #[test]
+#[cfg(not(feature = "virtual-memory-owner"))]
 fn mem4_a1_range_tape_scan_one_common_pcs_and_complete_residual_inventory() {
     let program=fixture();
     let input=std::array::from_fn(|i| (i as u8).wrapping_mul(37).wrapping_add(129));

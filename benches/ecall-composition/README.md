@@ -34,3 +34,28 @@ runs the address binder before A1, and keeps every returned claim in the common
 PCS. It does not include RAM-owner source/VS activation or claim full security.
 The current A1 exact component indices refer to the complete current layout;
 any future direct-only layout must use an explicit verifier-derived remapping.
+
+## VMEM owning-query continuation
+
+The `virtual-memory-owner` feature pins RAM source6eb2d5b and root A195603f8.
+It uses root's actual61-row range relation and the real RouterShift reduction,
+collects three VS register requests plus the router's Rs1v request, and feeds
+the complete verifier-derived group into VMEM0001 before A1/tape/scan.
+The experimental witness root excludes all three register-value components.
+Other current sources, including Fetch/Pc, remain committed at this staged
+boundary. This does not claim full direct-only C3 or bytecode-owner activation.
+
+```sh
+RUSTC_WRAPPER= MAGNETAR_THREADS=4 ECALL_VMEM_OUT="$PWD/target/ecall-vmem-components" cargo test --release --offline --locked --manifest-path benches/ecall-composition/Cargo.toml --features virtual-memory-owner -- --nocapture
+```
+
+All230 residuals are independently source-checked; both field-limb changes and
+omission reject for each. All four caller requests reject omission, changed
+values and changed full-field points. The verifier reconstructs their complete
+inventory from successful producer checks. Forty exact source selectors retain
+their full-layout identities through register-component removal. Saved files
+include all current proof sections, byte spans, codewords, source evaluations,
+caller requests and the full-to-retained layout map. The new seven-file component
+sum is302712B versus296552B for the older component experiment; the additional
+VMEM batch and RouterShift obligations are explicit. Neither is a native C3
+after-file or a proof-size saving. See virtual-seam.md for root call-site order.
