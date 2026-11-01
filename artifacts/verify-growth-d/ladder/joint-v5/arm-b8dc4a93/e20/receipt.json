@@ -1,0 +1,3077 @@
+{
+  "source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "trace": {
+    "requested_cycles": 1048576,
+    "T": 1048576,
+    "retired": 1048572,
+    "active_micro_rows": 1048572,
+    "halted_rows": 4,
+    "occupancy": 0.9999961853027344,
+    "a_rom": 6,
+    "output": "7316824b2a5a3330"
+  },
+  "k": 20,
+  "identity_sha256": "74bbbf66eac071d796e04021d54b4647bf9f31bff10f44196796060df2c6c5f4",
+  "proof_bytes": 1189212,
+  "vk_bytes": 155,
+  "hashes": {
+    "proof.bin": "3f89c9a47b90fd6b212983481513278ea1879267e840843f55470f342bbd9488",
+    "public.json": "4a23dd76faecc8f151c4a24d3546f5561a1f92d401746bdab64cec3d0d15bc54",
+    "vk.bin": "de482dd44bdda294acf4f541cd4b2fdcefc8adcd5ca29a97f944fe6e524f2a42",
+    "guest.elf": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc"
+  },
+  "control_hashes": {
+    "proof.bin": "3f89c9a47b90fd6b212983481513278ea1879267e840843f55470f342bbd9488",
+    "vk.bin": "de482dd44bdda294acf4f541cd4b2fdcefc8adcd5ca29a97f944fe6e524f2a42",
+    "public.json": "4a23dd76faecc8f151c4a24d3546f5561a1f92d401746bdab64cec3d0d15bc54",
+    "wrong-proof.bin": "8790c3dbc7e52626a2b189bc9de70b7f176bf2e37f212f806d492f1e88f2dda7",
+    "wrong-public.json": "e5a7bca4e8edb589ecf76eb1ee4bd1b439860e7a67738da853bf385f5a60cf37",
+    "wrong-key.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "v4-proof.bin": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf"
+  },
+  "v4_control_origin": {
+    "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+    "evidence_commit": "1dc3be4180a789766c34284ded2738703703e6f7"
+  },
+  "other_program_elf_sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+  "cases": {
+    "honest": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 0,
+          "wall_s": 0.046433684,
+          "cpu_s": 0.046175,
+          "user_s": 0.036137,
+          "system_s": 0.010038,
+          "rss_kib": 16724,
+          "outer_wall_s": 0.049447809,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "0b36b2c1a66482bebd25a5b91390935fc2e2b2597d3082efa849a9c07e41321f",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 0,
+            "wall_s": 0.061236878,
+            "cpu_s": 0.060987,
+            "user_s": 0.043991,
+            "system_s": 0.016996,
+            "rss_kib": 16716,
+            "outer_wall_s": 0.065682852,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "288b5f198641c67189deafc15db4161fab2292735751dffe48c235830cd6e962",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 0,
+            "wall_s": 0.07205403,
+            "cpu_s": 0.071924,
+            "user_s": 0.052944,
+            "system_s": 0.01898,
+            "rss_kib": 16736,
+            "outer_wall_s": 0.074359848,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "b09879b0b2ef04507d3ee238294e26fb73b9fd3b71d4b097104e5ae63eb24b59",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 0,
+            "wall_s": 0.065288228,
+            "cpu_s": 0.065053,
+            "user_s": 0.050041,
+            "system_s": 0.015012,
+            "rss_kib": 16760,
+            "outer_wall_s": 0.068338657,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "3d707f4ca889f428eb6ebfe9b4fab92061f8fae12615e7f8c86ce5cb0fae090e",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.065288228,
+          "cpu_s": 0.065053,
+          "rss_kib": 16736
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 841,
+              "cpu_ns": 20831,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 270,
+                "cpu_ns": 3185,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 181,
+                "cpu_ns": 3795,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 120,
+                "cpu_ns": 3455,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 181,
+              "cpu_ns": 3455
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 46280,
+              "cpu_ns": 49704,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 8012,
+                "cpu_ns": 11597,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 6299,
+                "cpu_ns": 9995,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 4347,
+                "cpu_ns": 20130,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 6299,
+              "cpu_ns": 11597
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 1971284,
+              "cpu_ns": 1955034,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1404087,
+                "cpu_ns": 1408844,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 93501,
+                "cpu_ns": 97456,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 84477,
+                "cpu_ns": 88383,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 93501,
+              "cpu_ns": 97456
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 7725841,
+              "cpu_ns": 7711454,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 3407909,
+                "cpu_ns": 3412542,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 2931050,
+                "cpu_ns": 2934604,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 2803598,
+                "cpu_ns": 2807674,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 2931050,
+              "cpu_ns": 2934604
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 40224992,
+              "cpu_ns": 40228977,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 19697434,
+                "cpu_ns": 19700096,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 19024951,
+                "cpu_ns": 19027417,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 20306814,
+                "cpu_ns": 20309321,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 19697434,
+              "cpu_ns": 19700096
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 16964,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 0,
+        "wall_s": 0.127529629,
+        "cpu_s": 0.127254,
+        "user_s": 0.107214,
+        "system_s": 0.02004,
+        "rss_kib": 16964,
+        "outer_wall_s": 0.130197664,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "d1a52f2d0889c866fba4e33ad6b6839dab9ed260a3bce9acac178a911789eaf4",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    },
+    "wrong-proof": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "wrong-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "wrong-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 1,
+          "wall_s": 0.055007103,
+          "cpu_s": 0.05485,
+          "user_s": 0.039891,
+          "system_s": 0.014959,
+          "rss_kib": 9044,
+          "outer_wall_s": 0.057275453,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "8217ec12d814ab49458a9f52e4f76f3a4f2e9e7e193cdeef9b9a99c3f3cfa543",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.031358721,
+            "cpu_s": 0.031171000000000004,
+            "user_s": 0.023127,
+            "system_s": 0.008044,
+            "rss_kib": 9196,
+            "outer_wall_s": 0.033753652,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "c4c9f6f5e64c5def2d58c7114045e4ba6d64e903d1c5b0dab01c555d9ae3f52b",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.053913013,
+            "cpu_s": 0.053771,
+            "user_s": 0.041822,
+            "system_s": 0.011949,
+            "rss_kib": 9052,
+            "outer_wall_s": 0.056366883,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "7747e8f8508015ec1dc2cd42703fb23868f851c9e96049a24f08c3b659a80571",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "wrong-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.058309353,
+            "cpu_s": 0.058065000000000005,
+            "user_s": 0.043048,
+            "system_s": 0.015017,
+            "rss_kib": 9164,
+            "outer_wall_s": 0.061400916,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "bb94a8a510277636bcaef19f22566a069b9b186f99485a573ba02ed44453ab59",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.053913013,
+          "cpu_s": 0.053771,
+          "rss_kib": 9164
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 291,
+              "cpu_ns": 9565,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 70,
+                "cpu_ns": 1202,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 40,
+                "cpu_ns": 1121,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 40,
+                "cpu_ns": 1102,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 40,
+              "cpu_ns": 1121
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 14441,
+              "cpu_ns": 15583,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1592,
+                "cpu_ns": 2684,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1172,
+                "cpu_ns": 2243,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1182,
+                "cpu_ns": 2254,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1182,
+              "cpu_ns": 2254
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 686064,
+              "cpu_ns": 687492,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 400124,
+                "cpu_ns": 401603,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 27371,
+                "cpu_ns": 28673,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 25949,
+                "cpu_ns": 27241,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 27371,
+              "cpu_ns": 28673
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 2728415,
+              "cpu_ns": 2729917,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1540954,
+                "cpu_ns": 1526861,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1190345,
+                "cpu_ns": 1192059,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1193490,
+                "cpu_ns": 1195134,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1193490,
+              "cpu_ns": 1195134
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 25219122,
+              "cpu_ns": 25222785,
+              "ok": false,
+              "error": "total PCS joint evaluation argument rejected"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 17343535,
+                "cpu_ns": 17346614,
+                "ok": false,
+                "error": "total PCS joint evaluation argument rejected"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 17471398,
+                "cpu_ns": 17474356,
+                "ok": false,
+                "error": "total PCS joint evaluation argument rejected"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 17859383,
+                "cpu_ns": 17862468,
+                "ok": false,
+                "error": "total PCS joint evaluation argument rejected"
+              }
+            ],
+            "median": {
+              "wall_ns": 17471398,
+              "cpu_ns": 17474356
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 10576,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "wrong-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "wrong-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 1,
+        "wall_s": 0.089004693,
+        "cpu_s": 0.088753,
+        "user_s": 0.078143,
+        "system_s": 0.01061,
+        "rss_kib": 10576,
+        "outer_wall_s": 0.091631144,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "3c9db723ec2366d62af4696309b17054bda8aea170a1a0c28ae1c65f02c2d5c1",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    },
+    "wrong-public": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "wrong-public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "wrong-public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 1,
+          "wall_s": 0.023480499,
+          "cpu_s": 0.023368,
+          "user_s": 0.013208,
+          "system_s": 0.01016,
+          "rss_kib": 8404,
+          "outer_wall_s": 0.025247644,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "ab581c2ba944ce4cb848bb05ba88cb5ae4c6555a6c29fe74c0b612b8f911404e",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.022599271,
+            "cpu_s": 0.022324,
+            "user_s": 0.015221,
+            "system_s": 0.007103,
+            "rss_kib": 8380,
+            "outer_wall_s": 0.026130045,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "e8f3030f34697630603811cd650cfd4ad5edc911fe8f4018f7a70c346a1cb3a5",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.024186243,
+            "cpu_s": 0.024013,
+            "user_s": 0.015008,
+            "system_s": 0.009005,
+            "rss_kib": 8212,
+            "outer_wall_s": 0.026875099,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "85dacd8d345e345cbb992bc37e80d1c39d5c3651c9f7d8206e805755b0675024",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "wrong-public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.023120366,
+            "cpu_s": 0.022868,
+            "user_s": 0.011931,
+            "system_s": 0.010937,
+            "rss_kib": 8220,
+            "outer_wall_s": 0.026594015,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "a44937b54812c482d26a92f8ed9e2ccd5da42ad8cb5394da12e278a122d1bbe5",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.023120366,
+          "cpu_s": 0.022868,
+          "rss_kib": 8220
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 280,
+              "cpu_ns": 9324,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 220,
+                "cpu_ns": 1492,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 60,
+                "cpu_ns": 1152,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 81,
+                "cpu_ns": 1482,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 81,
+              "cpu_ns": 1482
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 12931,
+              "cpu_ns": 14071,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 2294,
+                "cpu_ns": 3395,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1903,
+                "cpu_ns": 3004,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1812,
+                "cpu_ns": 3245,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1903,
+              "cpu_ns": 3245
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 876842,
+              "cpu_ns": 878709,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 543951,
+                "cpu_ns": 545579,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 71197,
+                "cpu_ns": 72809,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 55934,
+                "cpu_ns": 57557,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 71197,
+              "cpu_ns": 72809
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 3772809,
+              "cpu_ns": 3775146,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1815007,
+                "cpu_ns": 1817958,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1556047,
+                "cpu_ns": 1558368,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1306990,
+                "cpu_ns": 1309415,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1556047,
+              "cpu_ns": 1558368
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 5551572,
+              "cpu_ns": 5554587,
+              "ok": false,
+              "error": "vs verify: RoundSumMismatch"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 4352062,
+                "cpu_ns": 4354495,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 4186974,
+                "cpu_ns": 4189027,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 4072581,
+                "cpu_ns": 4074956,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              }
+            ],
+            "median": {
+              "wall_ns": 4186974,
+              "cpu_ns": 4189027
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 8672,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "wrong-public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "wrong-public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 1,
+        "wall_s": 0.032173679,
+        "cpu_s": 0.031833,
+        "user_s": 0.023875,
+        "system_s": 0.007958,
+        "rss_kib": 8672,
+        "outer_wall_s": 0.035519515,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "be99803e41e391247dc115f15443c106cffa24a8518ca83accd746dc35ca1011",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    },
+    "wrong-key": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "wrong-key.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "wrong-key.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 1,
+          "wall_s": 0.004664244,
+          "cpu_s": 0.004456,
+          "user_s": 0.001114,
+          "system_s": 0.003342,
+          "rss_kib": 3536,
+          "outer_wall_s": 0.008142961,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "725fda7a25b2e9dcba150a227492fcb5cb2fc78e80c20fdba72023d10fcc50e2",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.005032509,
+            "cpu_s": 0.004806,
+            "user_s": 0.0,
+            "system_s": 0.004806,
+            "rss_kib": 3516,
+            "outer_wall_s": 0.008463263,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "ca4bc489151b52adfe107fd8c9539fd07381d294386e5fae3e3390ce46598cee",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.002232617,
+            "cpu_s": 0.00199,
+            "user_s": 0.000995,
+            "system_s": 0.000995,
+            "rss_kib": 3608,
+            "outer_wall_s": 0.005610542,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "6e1560c9b31dd393c676cd075eb1b855f614673032140a09a409fbd4227da577",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "wrong-key.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.002103723,
+            "cpu_s": 0.001966,
+            "user_s": 0.000983,
+            "system_s": 0.000983,
+            "rss_kib": 3752,
+            "outer_wall_s": 0.004798687,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "2ed1eb2cc9e87c5166b9615d4f790455ddeb691f2c1da723b43fcfdcf4777e75",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.002232617,
+          "cpu_s": 0.00199,
+          "rss_kib": 3608
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 500,
+              "cpu_ns": 19048,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 180,
+                "cpu_ns": 3935,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 90,
+                "cpu_ns": 2835,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 90,
+                "cpu_ns": 2724,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 90,
+              "cpu_ns": 2835
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 33581,
+              "cpu_ns": 36394,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 5939,
+                "cpu_ns": 8753,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 3345,
+                "cpu_ns": 6049,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 56285,
+                "cpu_ns": 59169,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 5939,
+              "cpu_ns": 8753
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 1893576,
+              "cpu_ns": 1898389,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1183244,
+                "cpu_ns": 1186321,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 81162,
+                "cpu_ns": 84236,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 85428,
+                "cpu_ns": 88443,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 85428,
+              "cpu_ns": 88443
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 6716889,
+              "cpu_ns": 6722429,
+              "ok": false,
+              "error": "total PCS: joint decode"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 5744674,
+                "cpu_ns": 5749329,
+                "ok": false,
+                "error": "total PCS: joint decode"
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 3964549,
+                "cpu_ns": 3934515,
+                "ok": false,
+                "error": "total PCS: joint decode"
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 3566619,
+                "cpu_ns": 3570018,
+                "ok": false,
+                "error": "total PCS: joint decode"
+              }
+            ],
+            "median": {
+              "wall_ns": 3964549,
+              "cpu_ns": 3934515
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 6460,
+              "cpu_ns": 8873,
+              "ok": false,
+              "error": "public program identity does not match the verifying key"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 3726,
+                "cpu_ns": 6349,
+                "ok": false,
+                "error": "public program identity does not match the verifying key"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 3835,
+                "cpu_ns": 6660,
+                "ok": false,
+                "error": "public program identity does not match the verifying key"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 2413,
+                "cpu_ns": 4506,
+                "ok": false,
+                "error": "public program identity does not match the verifying key"
+              }
+            ],
+            "median": {
+              "wall_ns": 3726,
+              "cpu_ns": 6349
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 7112,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "wrong-key.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "wrong-key.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 1,
+        "wall_s": 0.029149889,
+        "cpu_s": 0.028832999999999998,
+        "user_s": 0.014077,
+        "system_s": 0.014756,
+        "rss_kib": 7112,
+        "outer_wall_s": 0.032661605,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "486a7e96f65be7ff2a6320c483336130d12dd356a2d87a04f150a6b5dc3afd1c",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    },
+    "wrong-request": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048575",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048575",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 1,
+          "wall_s": 0.011257958,
+          "cpu_s": 0.011092,
+          "user_s": 0.003025,
+          "system_s": 0.008067,
+          "rss_kib": 5632,
+          "outer_wall_s": 0.014107084,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "fd8280e90ebb1681900b2b5a2149840360b20fce1e095a13be9a19c4b67980b8",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.007056301,
+            "cpu_s": 0.006938,
+            "user_s": 0.002973,
+            "system_s": 0.003965,
+            "rss_kib": 5584,
+            "outer_wall_s": 0.008753,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "4e7c771f4902ff8c795b8b4af55209ae2c13a7f3c50a3885680f8f06786ac592",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.005007922,
+            "cpu_s": 0.00489,
+            "user_s": 0.001956,
+            "system_s": 0.002934,
+            "rss_kib": 5676,
+            "outer_wall_s": 0.006712053,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "41adef8d6f69c050963a9246e4074693b1eda1e0384eb746b3e64d76b3193526",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048575",
+              "--proof",
+              "proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.005122235,
+            "cpu_s": 0.004973,
+            "user_s": 0.001989,
+            "system_s": 0.002984,
+            "rss_kib": 5760,
+            "outer_wall_s": 0.00712249,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "db50c5c68d921b34a777778c7df0266464cc67cfdf64b54fbd2debe51d9e18d6",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.005122235,
+          "cpu_s": 0.004973,
+          "rss_kib": 5676
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 350,
+              "cpu_ns": 10145,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 80,
+                "cpu_ns": 1302,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 30,
+                "cpu_ns": 1141,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 40,
+                "cpu_ns": 1101,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 40,
+              "cpu_ns": 1141
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 19119,
+              "cpu_ns": 20580,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 2514,
+                "cpu_ns": 3606,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1733,
+                "cpu_ns": 2815,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1212,
+                "cpu_ns": 2283,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1733,
+              "cpu_ns": 2815
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 879276,
+              "cpu_ns": 881503,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 503018,
+                "cpu_ns": 504727,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 52109,
+                "cpu_ns": 53411,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 47002,
+                "cpu_ns": 48403,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 52109,
+              "cpu_ns": 53411
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 3358325,
+              "cpu_ns": 3360093,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1807666,
+                "cpu_ns": 1810808,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1418519,
+                "cpu_ns": 1436716,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1413551,
+                "cpu_ns": 1415865,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1418519,
+              "cpu_ns": 1436716
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 1549968,
+              "cpu_ns": 1552400,
+              "ok": false,
+              "error": "proof requested --cycles 1048576; verifier requested 1048575"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1709969,
+                "cpu_ns": 1712130,
+                "ok": false,
+                "error": "proof requested --cycles 1048576; verifier requested 1048575"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1665081,
+                "cpu_ns": 1667332,
+                "ok": false,
+                "error": "proof requested --cycles 1048576; verifier requested 1048575"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1475305,
+                "cpu_ns": 1477798,
+                "ok": false,
+                "error": "proof requested --cycles 1048576; verifier requested 1048575"
+              }
+            ],
+            "median": {
+              "wall_ns": 1665081,
+              "cpu_ns": 1667332
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 7640,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048575",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048575",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 1,
+        "wall_s": 0.019480547,
+        "cpu_s": 0.019325000000000002,
+        "user_s": 0.013835,
+        "system_s": 0.00549,
+        "rss_kib": 7640,
+        "outer_wall_s": 0.041685033,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "5a92b188f8f3abfd9ff16605871b23fd3396fe5bd70465c4f8af6f82780b9d64",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    },
+    "v4-proof": {
+      "whole_process": {
+        "warmup": {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "v4-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "launcher_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "1048576",
+            "--proof",
+            "v4-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "exit": 1,
+          "wall_s": 0.010369818,
+          "cpu_s": 0.010196,
+          "user_s": 0.004078,
+          "system_s": 0.006118,
+          "rss_kib": 8228,
+          "outer_wall_s": 0.015538233,
+          "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+          "landlock_program_read_denied": true,
+          "log_sha256": "8d023061a2e5b42c9fb7fb628e3b76ad613bd25317502f1158e165d0c0adc2eb",
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-15"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          }
+        },
+        "trials": [
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.009440877,
+            "cpu_s": 0.009319,
+            "user_s": 0.003106,
+            "system_s": 0.006213,
+            "rss_kib": 8372,
+            "outer_wall_s": 0.01356758,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "395e69345943c69250cdb5f9069461eadcfd5860a4e3f7bbe4d83fd47c9bf415",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.009695472,
+            "cpu_s": 0.009516,
+            "user_s": 0.003172,
+            "system_s": 0.006344,
+            "rss_kib": 8172,
+            "outer_wall_s": 0.012496075,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "5042a78e61bb710cb578e987a61b49466236a2ee8fb3c0b91def33c8805abe11",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          },
+          {
+            "argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "launcher_argv": [
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+              "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-verify",
+              "--vk",
+              "vk.bin",
+              "--cycles",
+              "1048576",
+              "--proof",
+              "v4-proof.bin",
+              "--public",
+              "public.json"
+            ],
+            "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+            "exit": 1,
+            "wall_s": 0.010692805,
+            "cpu_s": 0.010586,
+            "user_s": 0.007699,
+            "system_s": 0.002887,
+            "rss_kib": 8380,
+            "outer_wall_s": 0.017125866,
+            "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+            "landlock_program_read_denied": true,
+            "log_sha256": "04dea8e4bfdf9ea23669b6983279a83102c72fbd0e0e8e835bddff2816981771",
+            "quota": {
+              "cpu.max": "800000 100000",
+              "memory.max": "17179869184",
+              "cpuset.cpus.effective": "0-15"
+            },
+            "environment": {
+              "RAYON_NUM_THREADS": "8",
+              "MAGNETAR_VERIFY_REPEAT": "1",
+              "MAGNETAR_TIMING": null
+            }
+          }
+        ],
+        "median": {
+          "wall_s": 0.009695472,
+          "cpu_s": 0.009516,
+          "rss_kib": 8372
+        }
+      },
+      "compact_boundary": {
+        "stages": {
+          "vk_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "vk_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 370,
+              "cpu_ns": 9535,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 60,
+                "cpu_ns": 1172,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 30,
+                "cpu_ns": 1102,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "vk_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 41,
+                "cpu_ns": 1102,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 41,
+              "cpu_ns": 1102
+            }
+          },
+          "public_json_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "public_json_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 14993,
+              "cpu_ns": 16124,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 2433,
+                "cpu_ns": 3505,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1643,
+                "cpu_ns": 2705,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "public_json_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1663,
+                "cpu_ns": 2864,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 1663,
+              "cpu_ns": 2864
+            }
+          },
+          "proof_envelope_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_envelope_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 727688,
+              "cpu_ns": 729175,
+              "ok": true,
+              "error": null
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 460554,
+                "cpu_ns": 462023,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 51518,
+                "cpu_ns": 52849,
+                "ok": true,
+                "error": null
+              },
+              {
+                "type": "sample",
+                "stage": "proof_envelope_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 44587,
+                "cpu_ns": 45869,
+                "ok": true,
+                "error": null
+              }
+            ],
+            "median": {
+              "wall_ns": 51518,
+              "cpu_ns": 52849
+            }
+          },
+          "proof_full_parse": {
+            "warmup": {
+              "type": "sample",
+              "stage": "proof_full_parse",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 2086456,
+              "cpu_ns": 2069306,
+              "ok": false,
+              "error": "total PCS: section version"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 1779303,
+                "cpu_ns": 1781553,
+                "ok": false,
+                "error": "total PCS: section version"
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 1606243,
+                "cpu_ns": 1608164,
+                "ok": false,
+                "error": "total PCS: section version"
+              },
+              {
+                "type": "sample",
+                "stage": "proof_full_parse",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 1605752,
+                "cpu_ns": 1608013,
+                "ok": false,
+                "error": "total PCS: section version"
+              }
+            ],
+            "median": {
+              "wall_ns": 1606243,
+              "cpu_ns": 1608164
+            }
+          },
+          "verify_api_including_proof_decode": {
+            "warmup": {
+              "type": "sample",
+              "stage": "verify_api_including_proof_decode",
+              "run": 0,
+              "role": "warmup",
+              "wall_ns": 5395267,
+              "cpu_ns": 5382959,
+              "ok": false,
+              "error": "vs verify: RoundSumMismatch"
+            },
+            "trials": [
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 1,
+                "role": "trial",
+                "wall_ns": 4139212,
+                "cpu_ns": 4141175,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 2,
+                "role": "trial",
+                "wall_ns": 4169067,
+                "cpu_ns": 4171130,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              },
+              {
+                "type": "sample",
+                "stage": "verify_api_including_proof_decode",
+                "run": 3,
+                "role": "trial",
+                "wall_ns": 4053884,
+                "cpu_ns": 4055767,
+                "ok": false,
+                "error": "vs verify: RoundSumMismatch"
+              }
+            ],
+            "median": {
+              "wall_ns": 4139212,
+              "cpu_ns": 4141175
+            }
+          }
+        },
+        "rss": {
+          "type": "rss",
+          "rss_kib": 9032,
+          "scope": "whole_helper_process_lifetime_including_input_io_parsers_warmup_and_all_trials"
+        },
+        "decoded_core": "UNKNOWN: no public decoded C3 verification entry point"
+      },
+      "helper_process": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "v4-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "launcher_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/verify-growth-v5",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "v4-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/verify-inputs",
+        "exit": 1,
+        "wall_s": 0.02910373,
+        "cpu_s": 0.028880999999999997,
+        "user_s": 0.023724,
+        "system_s": 0.005157,
+        "rss_kib": 9032,
+        "outer_wall_s": 0.034036228,
+        "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+        "landlock_program_read_denied": true,
+        "log_sha256": "419d0de68445c76303cc605314f4c08dbcc03daaf7a5d284239f1b23652e756b",
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        }
+      }
+    }
+  },
+  "full_system_bits": 0,
+  "status": "MATCHED_SOURCE_HONEST_AND_REJECTIONS_COMPLETE"
+}

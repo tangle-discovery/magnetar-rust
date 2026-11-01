@@ -1,0 +1,53 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/public.json"
+  ],
+  "launcher_argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/jailer",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-prove",
+    "-",
+    "-",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/frozen-bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/guest.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/joint-v5/arm-b8dc4a93/e20",
+  "exit": 0,
+  "wall_s": 430.119032041,
+  "cpu_s": 1635.972329,
+  "user_s": 1572.744185,
+  "system_s": 63.228144,
+  "rss_kib": 6842128,
+  "outer_wall_s": 430.121889121,
+  "resource_scope": "native child whole lifetime including exec/loading/I/O/decoding/verification; Linux wait4 high-water RSS",
+  "landlock_program_read_denied": false,
+  "log_sha256": "8c0bb7de817780718d927dba7d19b4c84caed3100ef585a7a9d49152a272c88c",
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "environment": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_VERIFY_REPEAT": "1",
+    "MAGNETAR_TIMING": null
+  }
+}

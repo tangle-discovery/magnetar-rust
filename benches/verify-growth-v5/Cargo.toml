@@ -11,6 +11,11 @@ publish = false
 mprove = { path = "../../crates/mprove" }
 mvm = { path = "../../crates/mvm" }
 libc = "=0.2.191"
+marith = { path = "../../crates/marith" }
+mfield = { path = "../../crates/mfield" }
+mhash = { path = "../../crates/mhash" }
+mpcs = { path = "../../crates/mpcs" }
+mspartan = { path = "../../crates/mspartan" }
 
 [[bin]]
 name = "verify-growth-v5"
@@ -19,6 +24,10 @@ path = "src/main.rs"
 [[bin]]
 name = "verify-growth-trace"
 path = "src/trace.rs"
+
+[[bin]]
+name = "verify-growth-decoded"
+path = "src/decoded.rs"
 
 [profile.release]
 opt-level = 3

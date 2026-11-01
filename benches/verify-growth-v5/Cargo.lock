@@ -200,6 +200,11 @@ name = "verify-growth-v5"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "marith",
+ "mfield",
+ "mhash",
+ "mpcs",
  "mprove",
+ "mspartan",
  "mvm",
 ]

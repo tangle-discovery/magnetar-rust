@@ -2,7 +2,7 @@
   "source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
   "identity_sha256": "74bbbf66eac071d796e04021d54b4647bf9f31bff10f44196796060df2c6c5f4",
   "full_system_bits": 0,
-  "status": "UNKNOWN",
+  "status": "MATCHED_SOURCE_MEASURED_GROWTH_PASS",
   "rows": [
     {
       "k": 12,
@@ -179,11 +179,55 @@
         "v4-proof": true
       },
       "raw_native_logs_replayed": 30
+    },
+    {
+      "k": 20,
+      "retired": 1048572,
+      "halted_rows": 4,
+      "proof_bytes": 1189212,
+      "vk_bytes": 155,
+      "whole_process": {
+        "wall_s": 0.068321595,
+        "cpu_s": 0.068042,
+        "rss_kib": 16736
+      },
+      "parsing_and_api": {
+        "vk_parse": {
+          "wall_ns": 201,
+          "cpu_ns": 3115
+        },
+        "public_json_parse": {
+          "wall_ns": 6399,
+          "cpu_ns": 9254
+        },
+        "proof_envelope_parse": {
+          "wall_ns": 102725,
+          "cpu_ns": 105829
+        },
+        "proof_full_parse": {
+          "wall_ns": 3541582,
+          "cpu_ns": 3462957
+        },
+        "verify_api_including_proof_decode": {
+          "wall_ns": 20833100,
+          "cpu_ns": 20837174
+        }
+      },
+      "helper_lifetime_rss_kib": 16844,
+      "honest": true,
+      "rejections": {
+        "wrong-proof": true,
+        "wrong-public": true,
+        "wrong-key": true,
+        "wrong-request": true,
+        "v4-proof": true
+      },
+      "raw_native_logs_replayed": 30
     }
   ],
-  "missing_rungs": [
-    20
-  ],
+  "missing_rungs": [],
   "compact_decoded_core": "UNKNOWN: current public C3 verifier decodes proof bytes internally",
-  "scope": "same-source native whole-process table and separate in-process API/parsing table; no subtraction or hardware normalization"
+  "scope": "same-source native whole-process table and separate in-process API/parsing table; no subtraction or hardware normalization",
+  "whole_process_wall_growth": 1.0824918945716802,
+  "whole_process_cpu_growth": 1.0801174696404479
 }

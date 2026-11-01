@@ -19,11 +19,29 @@ provides no soundness verdict. Combined-state framing uses the public section
 reader; no shared codec is changed. The public C3 verifier takes proof bytes and decodes them internally. Its C3
 envelope decoder also leaves nested protocol sections encoded. Consequently the
 helper labels its verification timer `verify_api_including_proof_decode` and
-declares `decoded_core_available=false`. A fully decoded verification timer is
-UNKNOWN until the root supplies a public decoded entry point. Parsing durations
+declares `decoded_core_available=false`. Parsing durations
 are measured separately, never subtracted from verification or treated as a
 speedup. Production CLI process measurements remain a separate table on the
 same source, inputs, build, host and quota.
+
+`verify-growth-decoded` adds an isolated benchmark-private decoded call. Run
+`python3 benches/verify-growth-v5/generate_decoded.py` before its offline locked
+build. The generator extracts private claim-assembly glue verbatim and makes
+fourteen explicit substitutions in the production verification body: function
+signature, borrowed envelope, output geometry, and decoded subproof borrows.
+All cryptographic, transcript and codec routines remain the existing shared
+public APIs. Reversing the substitutions must recover the exact original body.
+A single extra guard rejects using decoded objects with another output geometry.
+No production source, shared interface or security parameter is edited.
+
+`decoded_run.py --out <arm>` times VK/public/full-proof parsing, the production
+encoded API, and the borrowed decoded core separately, each with warmup plus
+three trials. The complete helper child RSS comes from external native wait4;
+the internal final getrusage snapshot is retained separately. Malformed typed
+inputs may reject during parsing, in which case a core timer is unavailable.
+The same helper also requires agreement with the production encoded API on all
+honest and rejection cases. Its checker refuses 26 degraded receipts, and the
+source audit refuses a rehashed adapter with its requested-budget check removed.
 
 `run.py --prepare-only --source <full-root-commit>` requires the release build,
 selfcheck 14/14, current binding and FIPS gates already captured in the output
@@ -39,9 +57,12 @@ receipt. For each rung it runs honest acceptance and wrong proof, public output,
 key, request, and old v4 proof rejection. Each case has a process warmup and
 three trials plus a helper process with internal warmup and three trials.
 
-An e20 launch additionally requires `--ownership-receipt <root-receipt.json>`
+An e20 launch additionally requires `--ownership-receipt <receipt.json>`
 matching the proposed source, seed, ELF, binaries, retired count, halted rows and
-output. An exclusive durable launch marker prevents a second launch, including
+output. The receipt states its actual authorization origin: the current task
+assignment or a separate root decision. A task-derived receipt makes no claim
+to be root-authored; existing root profile inputs must be compared to avoid a
+duplicate matching prove. An exclusive durable launch marker prevents a second launch, including
 after transport loss. Existing proofs use `--verify-only`. A v4 ownership receipt
 cannot authorize v5. Completed v4 proofs and timings remain frozen.
 

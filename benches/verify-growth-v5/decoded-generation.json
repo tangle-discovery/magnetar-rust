@@ -1,0 +1,68 @@
+{
+  "source_file": "crates/mprove/src/c3.rs",
+  "source_sha256": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+  "original_verifier_sha256": "fc51cf20bb3ece1e9a32c6a426af65887f84e7c4a1ece5da49cc3c0a26bcc2de",
+  "roundtrip_verifier_sha256": "fc51cf20bb3ece1e9a32c6a426af65887f84e7c4a1ece5da49cc3c0a26bcc2de",
+  "roundtrip_equal": true,
+  "replacements": [
+    [
+      "fn verify_c3_inner(",
+      "pub fn verify_decoded("
+    ],
+    [
+      "    bytes: &[u8],",
+      "    decoded: &DecodedProof,"
+    ],
+    [
+      "    let mut p = c3_from_bytes(bytes)?;",
+      "    let p = &decoded.envelope;"
+    ],
+    [
+      "    p.log_l2 = output_log_l2(output)?;",
+      "    let log_l2_public = output_log_l2(output)?;\n    if p.log_l2 != log_l2_public { return Err(\"decoded output geometry differs\".into()); }"
+    ],
+    [
+      "    let vs_proof = vs_proof_from_bytes(&p.vs_section)?;",
+      "    let vs_proof = &decoded.vs;"
+    ],
+    [
+      "    let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;",
+      "    let regs_proof = &decoded.regs;"
+    ],
+    [
+      "    let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;",
+      "    let ram_proof = &decoded.ram;"
+    ],
+    [
+      "    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;",
+      "    let tape_proof = &decoded.tape;"
+    ],
+    [
+      "    let scan_proof = memwire::twist_stage_from_bytes(&p.scan_section)?;",
+      "    let scan_proof = &decoded.scan;"
+    ],
+    [
+      "    let (state_proof, continuity) = state_section_from_bytes(&p.state_section, log_t)?;",
+      "    let (state_proof, continuity) = (&decoded.state, &decoded.continuity);"
+    ],
+    [
+      "    let shift_proof = shift_stage_from_bytes(&p.shift_section)?;",
+      "    let shift_proof = &decoded.shift;"
+    ],
+    [
+      "    let store_proof = store_stage_from_bytes(&p.store_section)?;",
+      "    let store_proof = &decoded.store;"
+    ],
+    [
+      "    let shout_proof = shout_stage_from_bytes(&p.shout_section)?;",
+      "    let shout_proof = &decoded.shout;"
+    ],
+    [
+      "    let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,\n        &extra, rom_params_log, ram0_params_log)?;",
+      "    let total = &decoded.total;"
+    ]
+  ],
+  "generated_adapter_sha256": "2f28d7e69dd71146e2789a71ccaf4fd4b0f05fa459ddf40b0da8df4149611aee",
+  "primitive_edits": 0,
+  "scope": "benchmark-private decoded assembly; all cryptographic/codec/transcript routines use existing shared public APIs; private glue extracted verbatim; one output-geometry consistency guard added"
+}
