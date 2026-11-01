@@ -1,0 +1,96 @@
+{
+  "scope": "read-only lead comparison of isolated rebases; root owns integration",
+  "patches": [
+    {
+      "original": "c520cbb",
+      "rebased": "99234bf",
+      "original_patch_id": "40cdaadc6ec97c1191c2c928c0671110274de10f",
+      "rebased_patch_id": "40cdaadc6ec97c1191c2c928c0671110274de10f",
+      "equal": true
+    },
+    {
+      "original": "0c2ad8e",
+      "rebased": "67edaea",
+      "original_patch_id": "3dd9e80d8ccca71ee6a552d02f97894e087b4f9c",
+      "rebased_patch_id": "3dd9e80d8ccca71ee6a552d02f97894e087b4f9c",
+      "equal": true
+    },
+    {
+      "original": "49e9505",
+      "rebased": "62d53a9",
+      "original_patch_id": "d7e2c9a1ba927390676a40f56390e9295a87348c",
+      "rebased_patch_id": "9bda59f0a3427bb2cac2d4b8c089e802cb948604",
+      "equal": false
+    },
+    {
+      "original": "ac105ac",
+      "rebased": "42e5afc",
+      "original_patch_id": "327a0a203aa0899d99ce5efc3df4b74f3e42bf70",
+      "rebased_patch_id": "327a0a203aa0899d99ce5efc3df4b74f3e42bf70",
+      "equal": true
+    },
+    {
+      "original": "02cbbd6",
+      "rebased": "02eb8e9",
+      "original_patch_id": "88e7f04d1f07af12437c275537d9d15422372003",
+      "rebased_patch_id": "88e7f04d1f07af12437c275537d9d15422372003",
+      "equal": true
+    },
+    {
+      "original": "45a8a1b",
+      "rebased": "88c411a",
+      "original_patch_id": "46ef6e79b8c7ee72f2489fb2ae5592c7da3c3ef6",
+      "rebased_patch_id": "46ef6e79b8c7ee72f2489fb2ae5592c7da3c3ef6",
+      "equal": true
+    },
+    {
+      "original": "416b854",
+      "rebased": "c30a09a",
+      "original_patch_id": "78664625d39d04c00992d8da23ca5483ea9081cd",
+      "rebased_patch_id": "78664625d39d04c00992d8da23ca5483ea9081cd",
+      "equal": true
+    }
+  ],
+  "production_module_blobs": [
+    {
+      "path": "crates/mprove/src/memshape256.rs",
+      "original_blob": "b8e4ec8a14fb627648161d68459e6faf8075c9ab",
+      "rebased_blob": "b8e4ec8a14fb627648161d68459e6faf8075c9ab",
+      "equal": true
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "original_blob": "56f08ac650452d8cdcc3fb65a6b515ecce0f728d",
+      "rebased_blob": "56f08ac650452d8cdcc3fb65a6b515ecce0f728d",
+      "equal": true
+    },
+    {
+      "path": "crates/mprove/src/memwire_stages256.rs",
+      "original_blob": "4c7aca63d769f98a9dd7a390d5e6a41b695dd120",
+      "rebased_blob": "4c7aca63d769f98a9dd7a390d5e6a41b695dd120",
+      "equal": true
+    },
+    {
+      "path": "crates/mprove/src/shout_stage.rs",
+      "original_blob": "b47129b785b81935c19d2a941745b5e851f52f0d",
+      "rebased_blob": "b47129b785b81935c19d2a941745b5e851f52f0d",
+      "equal": true
+    }
+  ],
+  "all_patch_ids_equal": false,
+  "all_module_blobs_equal": true,
+  "C3_context_review": {
+    "edited_line_sequences_equal": true,
+    "edited_lines_sha256": "68948a77cd8a76dd48010b3fb5cf26d06e5d44f42b95acd83bd9caf6ff43b762",
+    "reason_patch_id_differs": "Root strict-budget changes surrounding transcript label and verifier function context. The actual added/removed lines are identical.",
+    "original_context": "magnetar-m3-c3-early-v1; verify_c3",
+    "rebased_context": "magnetar-m3-c3-requested-cycles-v2; verify_c3_inner",
+    "scope": "isolated C3 activation preserves root requested-budget repair; root owns integration"
+  },
+  "rerun_commands": [
+    "git show COMMIT --pretty=format: --no-ext-diff | git patch-id --stable",
+    "git rev-parse COMMIT:crates/mprove/src/MODULE.rs",
+    "git show 49e9505 -- crates/mprove/src/c3.rs",
+    "git show 62d53a9 -- crates/mprove/src/c3.rs"
+  ]
+}
