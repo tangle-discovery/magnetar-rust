@@ -1,0 +1,1 @@
+fn main(){let l=marith::layout::Layout::new(6,30,6);let c=marith::cols::Cols::new(l.clone());let a=c.a(marith::visa::alu_bits::EC_A1,0)as u64;for (i,s)in l.seg_subcubes().iter().enumerate(){if s.id==Some(marith::layout::SegId::Alu){println!("{} {:?} start={} log={} containsA1={}",i,s.id,s.start,s.log_len,a>=s.start&&a+63<s.start+(1<<s.log_len));}}}

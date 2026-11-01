@@ -6,6 +6,13 @@ use mfield::{tower256::F256, K};
 use mhash::{dom, Transcript};
 use mprove::{c3, memstages::*, pcs, protocol3};
 use std::{env, fs, sync::Arc};
+// Disjoint ECOUT modules compile here before root registers their canonical hooks.
+pub use marith::{cols, constraints, layout, r1cs, s1, visa};
+pub use mprove::{memshape256, memstages, memwire256};
+#[path = "../crates/marith/src/ecout_constraints.rs"]
+mod ecout_constraints;
+#[path = "../crates/mprove/src/ecout_third_read.rs"]
+mod ecout_third_read;
 include!("../artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/source-registry.rs");
 fn h(v: F256) -> String {
     format!("{:032x}{:032x}", v.hi.0, v.lo.0)
@@ -837,6 +844,10 @@ fn full_controls(args: &[String]) {
 }
 fn main() {
     let args: Vec<_> = env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--ecout-repair") {
+        ecout_repair_gate(&args[2]);
+        return;
+    }
     assert_eq!(
         c3::C3_TRANSCRIPT,
         "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5"
@@ -1030,4 +1041,271 @@ fn main() {
     assert!(changed.iter().any(|(c, p, v)| *v != expected(*c, p)));
     println!("{{\"type\":\"summary\",\"retired\":{retired},\"virtual_rows\":{},\"log_t\":{},\"log_l2\":{},\"a_rom\":{},\"reads\":{reads},\"writes\":{writes},\"output_hex\":\"{}\",\"base_occurrences\":{index},\"direct\":{},\"public_finals\":{publics},\"native_local_rejections\":{rejects},\"d4_local_accept_requires_pcs\":true,\"source_mle_checks\":{},\"wire_bytes\":{}}}",records.len(),sys.log_t,tt.log_l2,sys.a_rom,out.iter().map(|b|format!("{b:02x}")).collect::<String>(),cv.len()-index,cv.len(),tape_stage_to_bytes(&proof).len());
     eprintln!("CURRENT ENDPOINT SOURCE/MLE PASS");
+}
+
+/// Native integration of the new CPU relation and fixed read into ONE early G.
+/// It uses existing register/VS/Mosaic/ring/PCS implementations unchanged.
+/// Root still owns the production C3 section and explicit-index PCS hook.
+fn ecout_repair_gate(elf_path: &str) {
+    use mprove::memwire256 as mw;
+    let seed = core::array::from_fn(|i| i as u8);
+    let program = mvm::elf::load(&fs::read(elf_path).unwrap()).unwrap();
+    let expansion = mvm::virt::expand(&program).unwrap();
+    let (records, output) = protocol3::run_guest_with_end(&program, &expansion, seed, 256).unwrap();
+    let sys = protocol3::build_vs_with_records(&program, &records, &seed).unwrap();
+    let l = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let cols = marith::cols::Cols::new(l.clone());
+    let zc = marith::r1cs::ZCols::new(sys.a_rom, l.total_cols());
+    let mut s1 = marith::s1::build_s1(&cols, &marith::visa::MachineConfig::FULL, &zc);
+    let old_rows = s1.mats.rows.len();
+    ecout_constraints::extend_s1(&mut s1, &cols, &zc).unwrap();
+    assert_eq!(s1.mats.rows.len() - old_rows, 61);
+    assert!(ecout_constraints::extend_s1(&mut s1, &cols, &zc).is_err());
+    let xbits: Vec<u8> = seed
+        .iter()
+        .flat_map(|v| (0..8).map(move |i| (v >> i) & 1))
+        .collect();
+    let write_row = records
+        .iter()
+        .position(|r| r.ecall_kind == 3)
+        .expect("gate needs output");
+    let honest_row: Vec<_> = (0..l.total_cols() as usize)
+        .map(|c| sys.w_rows.bit_padded(write_row, c))
+        .collect();
+    let z = marith::r1cs::build_z(&honest_row, &xbits);
+    assert!(s1
+        .mats
+        .rows
+        .iter()
+        .all(|r| marith::r1cs::check_row(r, &z, &z).is_ok()));
+    let emit = cols
+        .fl(marith::layout::flags_bits::ECALL_OH + marith::visa::ecall_kind::WRITE_OUTPUT)
+        as usize;
+    assert_eq!(honest_row[emit], 1);
+    let mut byte_rejections = 0;
+    for column in [
+        cols.tape_byte(0, 0),
+        cols.tape_byte(7, 0),
+        cols.tape_len(0),
+        cols.tape_valid(),
+    ] {
+        let mut row = honest_row.clone();
+        row[column as usize] ^= 1;
+        let z = marith::r1cs::build_z(&row, &xbits);
+        assert!(s1
+            .mats
+            .rows
+            .iter()
+            .any(|r| marith::r1cs::check_row(r, &z, &z).is_err()));
+        byte_rejections += 1;
+    }
+    // Isolated new-row range gates: no accepted false proof is constructed.
+    for value in [0, 9, 15, 16, 1u64 << 63, u64::MAX] {
+        let mut row = honest_row.clone();
+        for bit in 0..64 {
+            row[cols.a(marith::visa::alu_bits::EC_A1, bit) as usize] = ((value >> bit) & 1) as u8;
+        }
+        let nibble = value & 15;
+        for i in 0..8 {
+            row[cols.a(marith::visa::alu_bits::TAPEOH, i) as usize] =
+                (nibble == i as u64 + 1) as u8;
+        }
+        let z = marith::r1cs::build_z(&row, &xbits);
+        assert!(s1.mats.rows[old_rows..]
+            .iter()
+            .any(|r| marith::r1cs::check_row(r, &z, &z).is_err()));
+    }
+    for value in 1u64..=8 {
+        let mut row = honest_row.clone();
+        for bit in 0..64 {
+            row[cols.a(marith::visa::alu_bits::EC_A1, bit) as usize] = ((value >> bit) & 1) as u8;
+        }
+        for i in 0..8 {
+            row[cols.a(marith::visa::alu_bits::TAPEOH, i) as usize] = (value == i as u64 + 1) as u8;
+        }
+        let z = marith::r1cs::build_z(&row, &xbits);
+        assert!(s1.mats.rows[old_rows..]
+            .iter()
+            .all(|r| marith::r1cs::check_row(r, &z, &z).is_ok()));
+    }
+    let bin = protocol3::convert_marith(&protocol3::widen_s1(&s1.mats), &zc).unwrap();
+    let dual = mspartan::DualRelations::new(
+        mspartan::SimdR1cs::new(bin, sys.log_t as usize).unwrap(),
+        sys.dual.fld.clone(),
+    )
+    .unwrap();
+    let regs = mw::build_mem_witness(&records, sys.log_t).regs;
+    let params = mw::TwistStageParams {
+        a: mw::REGS_A,
+        d: mw::REGS_D,
+        n: sys.log_t as usize,
+        p: 2,
+        log_words: 0,
+        regs: true,
+        inc_code: mw::AUX_INC_REGS,
+        prior_row_low: false,
+    };
+    let aux = mw::build_twist_aux(&regs, &params);
+    let extra_lens: Vec<_> = aux
+        .iter()
+        .map(|(c, b)| (*c, b.bits.trailing_zeros() as usize))
+        .collect();
+    let (ml, codes, g_log) = pcs::mosaic_layout_for(sys.a_rom, sys.log_t, &extra_lens).unwrap();
+    let extras = aux
+        .iter()
+        .map(|(c, b)| (*c, pcs::ExtraTab::Packed(b.clone())))
+        .collect();
+    let (g, built_codes) =
+        pcs::build_g_direct(&sys.w_rows, sys.a_rom, sys.log_t, extras, &ml).unwrap();
+    assert_eq!(built_codes, codes);
+    let lig_params = mpcs::params::params_for_log_len((g_log - 7) as u32);
+    let (cm_g, matrix) = mpcs::commit::commit(&g, &lig_params);
+    let start = || {
+        let mut t = Transcript::new("ECOUT-repair-integration-v1");
+        t.absorb_bytes(dom::PCS, &cm_g);
+        t.absorb_bytes(dom::VSO, &seed);
+        t.absorb_u32(dom::VSO, sys.a_rom);
+        t.absorb_u32(dom::VSO, sys.log_t);
+        t.absorb_u32(dom::VSO, 61);
+        t
+    };
+    let mut tp = start();
+    let mut tv = start();
+    let vs =
+        mspartan::virtual_spartan_prove(&dual, &sys.seg, &mut tp, &sys.w_rows, &sys.x).unwrap();
+    let vs_claims =
+        mspartan::virtual_spartan_verify(&dual, &sys.seg, &mut tv, &sys.x, &vs).unwrap();
+    let reg_codes = vec![
+        marith::layout::SegId::Rs1v.code(),
+        marith::layout::SegId::Rs2v.code(),
+        marith::layout::SegId::Rdv.code(),
+    ];
+    let reg_proof = mw::twist_stage_prove(&mut tp, &regs, &params, &[], reg_codes.clone());
+    let reg_claims =
+        mw::twist_stage_verify(&mut tv, &params, &reg_codes, &reg_proof.proof).unwrap();
+    let (read, pending_p) =
+        ecout_third_read::prove(&mut tp, &cm_g, &l, &sys.w_rows, &aux, &ml, &codes).unwrap();
+    let wire = ecout_third_read::to_bytes(&read, sys.log_t as usize).unwrap();
+    let decoded = ecout_third_read::from_bytes(&wire, sys.log_t as usize).unwrap();
+    let pending = ecout_third_read::verify(&mut tv, &cm_g, &l, &ml, &codes, &decoded).unwrap();
+    assert_eq!(pending.leaves, pending_p.leaves);
+    assert_eq!(pending.leaves.len(), 67);
+    assert_eq!(
+        tp.challenge_field256(dom::MOSAIC),
+        tv.challenge_field256(dom::MOSAIC)
+    );
+    let comp_lens: Vec<_> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
+    let mut claims =
+        pcs::vs_claims_to_components(&codes, &comp_lens, sys.log_t, &vs_claims).unwrap();
+    for c in reg_claims {
+        let hit: Vec<_> = codes
+            .iter()
+            .enumerate()
+            .filter(|&(i, x)| *x == c.code && ml.log_len(i) == c.point.len())
+            .map(|(i, _)| i)
+            .collect();
+        assert_eq!(hit.len(), 1);
+        claims.push((hit[0], c.point, c.value));
+    }
+    let offset = claims.len();
+    claims.extend(pending.component_claims());
+    let absorb = |t: &mut Transcript, claims: &[(usize, Vec<F256>, F256)]| {
+        t.absorb_u32(dom::MOSAIC, claims.len() as u32);
+        for (i, p, v) in claims {
+            t.absorb_u32(dom::MOSAIC, *i as u32);
+            t.absorb_u32(dom::MOSAIC, p.len() as u32);
+            for &x in p {
+                t.absorb_field256(dom::MOSAIC, x);
+            }
+            t.absorb_field256(dom::MOSAIC, *v);
+        }
+    };
+    absorb(&mut tp, &claims);
+    absorb(&mut tv, &claims);
+    let batch = mpcs::mosaic::prove_batch_packed(&mut tp, &ml, &g, &claims);
+    let rg =
+        mpcs::mosaic::verify_batch(&mut tv, &ml, &claims, &batch.round_msgs, batch.v_G).unwrap();
+    assert_eq!(rg, batch.r_G);
+    let (rs, re, ve) =
+        mpcs::ringswitch::prove_ringswitch_with_eval_packed(&mut tp, &g, &batch.r_G, batch.v_G);
+    let (rv, vv) = mpcs::ringswitch::check_ringswitch(&mut tv, &rg, batch.v_G, &rs).unwrap();
+    assert_eq!((rv.clone(), vv), (re.clone(), ve));
+    let mut prover = mpcs::evalarg::LigeritoProver::with_matrix(lig_params.clone(), g, matrix);
+    let opening = prover.open(&mut tp, &re, ve);
+    assert!(mpcs::evalarg::verify(
+        &lig_params,
+        &cm_g,
+        &rv,
+        vv,
+        &opening,
+        &mut tv
+    ));
+    let prefix = || {
+        let mut t = start();
+        mspartan::virtual_spartan_verify(&dual, &sys.seg, &mut t, &sys.x, &vs).unwrap();
+        mw::twist_stage_verify(&mut t, &params, &reg_codes, &reg_proof.proof).unwrap();
+        t
+    };
+    let mut rejections = 0;
+    for case in 0..5 {
+        let mut bad = decoded.clone();
+        match case {
+            0 => bad.a1_values[63] = bad.a1_values[63].add(F256::ONE),
+            1 => bad.a1_values.pop().map(|_| ()).unwrap(),
+            2 => bad.sumcheck.rounds[0][0] = bad.sumcheck.rounds[0][0].add(F256::ONE),
+            3 => bad.sumcheck.finals[0] = bad.sumcheck.finals[0].add(F256::ONE),
+            _ => {
+                bad.sumcheck.finals.pop();
+            }
+        }
+        assert!(ecout_third_read::verify(&mut prefix(), &cm_g, &l, &ml, &codes, &bad).is_err());
+        rejections += 1;
+    }
+    for len in [0, 7, wire.len() - 1, wire.len() + 1] {
+        let mut bad = wire.clone();
+        bad.resize(len, 0);
+        assert!(ecout_third_read::from_bytes(&bad, sys.log_t as usize).is_err());
+        rejections += 1;
+    }
+    let mut wrong_root = cm_g;
+    wrong_root[0] ^= 1;
+    assert!(
+        ecout_third_read::verify(&mut prefix(), &wrong_root, &l, &ml, &codes, &decoded).is_err()
+    );
+    rejections += 1;
+    // Replayed genuine reduction prefix; altered G claim must fail the common batch.
+    for case in 0..4 {
+        let mut c = claims.clone();
+        match case {
+            0 => c[offset].2 = c[offset].2.add(F256::ONE),
+            1 => c[offset].1[0] = c[offset].1[0].add(F256::ONE),
+            2 => {
+                c.remove(offset);
+            }
+            _ => {
+                let old = c[offset].0;
+                let alias = codes
+                    .iter()
+                    .enumerate()
+                    .find(|&(i, x)| {
+                        i != old && *x == codes[old] && ml.log_len(i) == ml.log_len(old)
+                    })
+                    .unwrap()
+                    .0;
+                c[offset].0 = alias;
+            }
+        }
+        let mut t = prefix();
+        ecout_third_read::verify(&mut t, &cm_g, &l, &ml, &codes, &decoded).unwrap();
+        t.challenge_field256(dom::MOSAIC);
+        absorb(&mut t, &c);
+        assert!(mpcs::mosaic::verify_batch(&mut t, &ml, &c, &batch.round_msgs, batch.v_G).is_err());
+        rejections += 1;
+    }
+    let retired = records.iter().find(|r| r.halted).unwrap().retired;
+    let plain = mvm::interp::run(&program, seed, 256).unwrap();
+    assert_eq!(plain.cycles(), retired as u64);
+    assert_eq!(plain.output(), output);
+    println!("ECOUT_REPAIR_CRYPTO_PASS retired={retired} virtual_rows={} output_bytes={} added_r1cs=61 authenticated_a1_leaves=64 register_leaves=3 rejected={rejections} wire={}B one_early_G=true; root C3 activation OPEN security0/120",records.len(),output.len(),wire.len());
+    println!("ECOUT_RANGE_BYTE_PASS valid_lengths=8 invalid_lengths=6 rejected_byte_len_valid={byte_rejections} strict_retired_equal=true");
 }

@@ -1,0 +1,2 @@
+ECOUT_REPAIR_CRYPTO_PASS retired=35 virtual_rows=64 output_bytes=10 added_r1cs=61 authenticated_a1_leaves=64 register_leaves=3 rejected=14 wire=3144B one_early_G=true; root C3 activation OPEN security0/120
+ECOUT_RANGE_BYTE_PASS valid_lengths=8 invalid_lengths=6 rejected_byte_len_valid=4 strict_retired_equal=true
