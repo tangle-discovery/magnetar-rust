@@ -1,0 +1,40 @@
+{
+  "receipt": "knowledge_record#22",
+  "tool": "knowledge_record",
+  "ok": true,
+  "value": {
+    "written": [
+      "pages/magnetar-rust-sandbox/work/prover-rate-d/repaired-profile-and-store-result.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-repaired-profile-review.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-repaired-profile-assessment.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-repaired-profile-wire.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/staffing/continuation-settlements-profile-virtual.json.md",
+      "pages/magnetar-rust-sandbox/work/prover-rate-d/joint-pcs-terminal-independent-review.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-review.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-wire-ledger.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-wire.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-native-before-final-assessment.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-native-after-assessment.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-pcs-terminal-materialize.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/staffing/pcs-terminal-continuation-settlement.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/staffing/virtual-next-consumers-admitted-full.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-source-review.json.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-materialize.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-mspartan-tests.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-build.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-driver-build.log.md",
+      "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/lead-virtual-program-free-lower.log.md",
+      "pages/magnetar-rust-sandbox/work/prover-rate-d.md",
+      "pages/magnetar-rust-sandbox/work/prover-rate-d/lead-main-before-macro-20261101d.md"
+    ],
+    "warnings": [],
+    "timing": {
+      "lockWaitMs": 22583,
+      "lockHoldMs": 101674
+    }
+  },
+  "elapsedMs": 77316,
+  "eventSeq": 98,
+  "source": "Delivered authoritative Runtime event. Written set matches exact22page saved request.",
+  "scope": "Main handoff CAS update plus independent review pages and prior handoff archive acknowledged. Worker35/22/67page mutations have separate outcomes and are not inferred successful."
+}

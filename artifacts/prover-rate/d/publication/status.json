@@ -4,8 +4,8 @@
     "knowledge_record#16",
     "knowledge_record#18"
   ],
-  "running": "knowledge_record#22",
-  "recovery": "Unique compact macro phase/budget publication21acknowledged. Following fresh CAS-read of main,22page consolidated review/main/archive request is pending22; no duplicate mutation.",
+  "running": null,
+  "recovery": "Main handoff and consolidated22page lead review/history publication22acknowledged. No lead mutation pending.",
   "next_proposal": "independent-reviews-next-args.json",
   "next_page_count": 22,
   "next_submitted": true,
@@ -14,8 +14,11 @@
     "virtual22-page batch",
     "PCS67-page batch"
   ],
-  "instructions": "Consume knowledge_record#22 outcome before retry. Original worker35/22/67page mutation outcomes remain separate and are not blindly replayed. Root alone monitors3active routes s6/s7/s8.",
+  "instructions": "Consume new source/evidence settlements on macro routes s6/s7/s8; root alone monitors. New writes must use fresh CAS for existing pages. Original worker batch outcomes remain separately unconfirmed.",
   "full_established_security_bits": 0,
-  "confirmed_success": "knowledge_record#21",
+  "confirmed_success": [
+    "knowledge_record#21",
+    "knowledge_record#22"
+  ],
   "next_payload": "after21-consolidated-args.json"
 }
