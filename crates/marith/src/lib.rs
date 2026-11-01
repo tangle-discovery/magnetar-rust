@@ -24,6 +24,7 @@
 pub mod boundary;
 pub mod cols;
 pub mod constraints;
+pub mod ecall_output;
 pub mod kfield;
 pub mod layout;
 pub mod r1cs;
