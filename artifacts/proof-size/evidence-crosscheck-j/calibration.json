@@ -1,0 +1,35 @@
+{
+  "positive": "full audit PASS with evidence edits required",
+  "negative": [
+    {
+      "case": "changed-byte",
+      "exit": 1,
+      "reason": "ValueError: published total row"
+    },
+    {
+      "case": "missing-row",
+      "exit": 1,
+      "reason": "ValueError: published byte table shape"
+    },
+    {
+      "case": "lost-Tape-unknown",
+      "exit": 1,
+      "reason": "ValueError: required unknown invisible: F128 outer weighting"
+    },
+    {
+      "case": "lost-Shout-unknown",
+      "exit": 1,
+      "reason": "ValueError: required unknown invisible: after lookup coefficients"
+    },
+    {
+      "case": "missing-link",
+      "exit": 1,
+      "reason": "ValueError: published destination missing"
+    },
+    {
+      "case": "mismatched-linked-artifact",
+      "exit": 1,
+      "reason": "ValueError: published file/Git mismatch: artifacts/proof-size/run-j/current-e20-summary.json"
+    }
+  ]
+}

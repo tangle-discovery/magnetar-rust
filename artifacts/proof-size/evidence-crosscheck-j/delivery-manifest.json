@@ -1,0 +1,137 @@
+{
+  "files": {
+    ".gitignore": {
+      "bytes": 21,
+      "sha256": "7b487c418ed7e58f3891090be7d78d8daebc6f785525aec0d84fffd88908be8a"
+    },
+    "audit-report.json": {
+      "bytes": 15942,
+      "sha256": "6c49585a9967cbd5e751d9d010da6e7d429a6057b4d79910bbe9e9b95986e7df"
+    },
+    "audit.log": {
+      "bytes": 145,
+      "sha256": "8566d07012ec4fc354936c729fb9515a4cdf5e58a2ed7e03e3c359a029232a29"
+    },
+    "audit.py": {
+      "bytes": 23211,
+      "sha256": "4100846e0a32f43d6bfc616f4e5b5989cfdd584ad66ba08a998a3f1b8bfbae57"
+    },
+    "benchmark-regime.json": {
+      "bytes": 1724,
+      "sha256": "ec88dfd08a528ae122292310fea1b3bdf6917f947cc9e55df2fde4d95315727a"
+    },
+    "build.log": {
+      "bytes": 39636,
+      "sha256": "ec31e1517defe62196222255e548260d2b0ae1432a482b6588b24db97c669d30"
+    },
+    "calibrate.py": {
+      "bytes": 2588,
+      "sha256": "95e7778cc3cb770261d5cb275f89020b131a268262e0662a639db9e2f1b27d3e"
+    },
+    "calibration.json": {
+      "bytes": 910,
+      "sha256": "0989fff5de8f057f5e8d1e6ce91b8ec95aa093748b794dec7e05b56d724c83ef"
+    },
+    "calibration.log": {
+      "bytes": 85,
+      "sha256": "973ee972f59894cc9f3223cdbacf95f6762e067538736219a7acb3be19d40def"
+    },
+    "check-shout-codec-size.py": {
+      "bytes": 3493,
+      "sha256": "7a9d0a2fef676c1b53d2cc53f672578630f833cde9a04283336b04655577e294"
+    },
+    "codec-calibration.log": {
+      "bytes": 2269,
+      "sha256": "56eaed0ff836b7589839c8ba8f15fe8601dc40199477610f5db5ad7e0d3f6f64"
+    },
+    "decoder-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "handoff.json": {
+      "bytes": 2664,
+      "sha256": "13fc61706c4c7811a81a1eba3913890e506086c801d25e1891804de162e079e6"
+    },
+    "linked-pages.json": {
+      "bytes": 214815,
+      "sha256": "e6492b56ef70c015c89ab447ddecc9869e2e46811cb08e56e56b56f92d87c95b"
+    },
+    "native-e20.log": {
+      "bytes": 512,
+      "sha256": "d5e9c32fc8ef853764f3eb91ea29bec9355a6976103e47930b54f4419c59d74d"
+    },
+    "native-small.log": {
+      "bytes": 495,
+      "sha256": "ef572661f15ea2648efba3de814f417c58e1c5f8d5364c319416cca4d5da9b5c"
+    },
+    "original-codec-current.log": {
+      "bytes": 358,
+      "sha256": "197ea1d4fb88acc899221a2e4691fec6a6292931dc2be9480751178a2abadf1c"
+    },
+    "original-codec-prebudget.log": {
+      "bytes": 450,
+      "sha256": "e33b601923c90e2674348f4098a5866c282964de7a91eedfb7c4ca407aab1d46"
+    },
+    "proposed-codec-format.patch": {
+      "bytes": 2655,
+      "sha256": "b200220213f611fb9abd095e58efc3927ba2b686cf6c046c010a6e17fca866b1"
+    },
+    "proposed-run-j.md": {
+      "bytes": 22402,
+      "sha256": "3fcad433e46b632f237b6a8568b56858e1b2e931341abb6cbbae8a000f27123d"
+    },
+    "proposed-run-j.patch": {
+      "bytes": 9990,
+      "sha256": "cf0f97858e3a56132c3f951597086e696a777a54c363a3877153663df16ec8b7"
+    },
+    "published-run-j.md": {
+      "bytes": 20160,
+      "sha256": "e6631efb19e4d55f6469cbd0d44e302bdcb71d50f3e8fb06c3837b77a8f88def"
+    },
+    "reader-prose-final.json": {
+      "bytes": 2650,
+      "sha256": "e77bcfd8ab1a51c193ab50819fec39f01551ba2882b6bcad704fb5eb0b76e5c8"
+    },
+    "reader-prose.json": {
+      "bytes": 3055,
+      "sha256": "9b55aa5b6be5fa30f8b0d6646b27c345bbb7b5c6c95957143a1bfb03c3988f00"
+    },
+    "reader-render.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reader-render.log": {
+      "bytes": 69,
+      "sha256": "2d2bd74413f96dbffa9c14c304585e34f62734b8c30ef77474ba3e31e27a4f69"
+    },
+    "replacement-link-pages.json": {
+      "bytes": 14360,
+      "sha256": "7f139e270defc03d8ade154abd8aa79bf42a9e262cf6adb56fa688239d7cd3c3"
+    },
+    "report.md": {
+      "bytes": 5501,
+      "sha256": "ca8b5d6980299023a7a847a89477d520ebb5ce94ef26d315cdfdbeec899c8ba9"
+    },
+    "rerun.sh": {
+      "bytes": 2014,
+      "sha256": "2d3362fcac77f270723d4abc99096083f57c7882f91d77e53b079acfd1944b63"
+    },
+    "review-log.md": {
+      "bytes": 1074,
+      "sha256": "7c2e956b4c1c54492cb2ca4852a9d092cb50856b4fbaa8d4402c597959da1510"
+    },
+    "skill-application.md": {
+      "bytes": 2361,
+      "sha256": "2d4fd26ab7e556338d185ced70c294c8e55fbdcfbc37a7637db0567616b574e6"
+    },
+    "skill-inputs.json": {
+      "bytes": 1267,
+      "sha256": "0794f777722e7edfd69d8425652f4609dcc5da4a408f98ecfb8f265333336d78"
+    },
+    "state.json": {
+      "bytes": 2178,
+      "sha256": "a2f1eb0b62c3df1e9ddaffc0dab884ed2eefe2555b06cf62fa4dc328a68713a0"
+    }
+  },
+  "scope": "includes code, evidence, source-bound reports and proposed patches; decoder executable remains local; original proofs are retained at pinned worker refs"
+}

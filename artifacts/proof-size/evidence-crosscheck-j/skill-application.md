@@ -1,0 +1,11 @@
+# Applied canonical skills
+
+Zero-knowledge proof evidence engineering. Expert moves: verify cited pages against immutable Git blobs; compute counts from retained bytes after a fresh active-source decode; separate serializer geometry and fixture tests from challenge support and theorem premises. Raw material: published run-j snapshot, lead3473ae8/6b6971a, predecessor e4b82d3/8ac6c20 and its source bundle, actual proof/key/input/public bytes, mounted paper and complete commission/claims/director inputs.
+
+Methods: SHA-256 file receipts, Git tree comparison, native canonical roundtrips and verification, inherited raw partition replay, explicit-format parsing, known-good and degraded calibration. Outside observations: actual Rust decoder/verification results plus retained native logs; these do not provide an outside cryptographer's theorem verdict. Pass: exact byte/source/regime reconciliation with every remaining premise visible. Failure: a byte/source mismatch, unsupported link, mixed-regime gain, or promoted unknown. Current outcome: technical accounting passes; publication edits remain required.
+
+```text
+Independently audit the published run-j page from raw retained proofs and canonical mounted benchmark sources. Resolve every link, match code pages to immutable Git blobs, rebuild the exact recovered production tree, and recompute all byte ledgers and current codec formulas. Calibrate the audit with missing/changed evidence and the format checker with actual old/current proofs. Repair only the established evidence-tooling gap in an isolated commit; return proposed page edits under this worker's own artifact prefix. Keep target120/manifest0, historical bind25b UNKNOWN, and Tape F128 plus Shout terminal-order theorem premises conditional. Claim no main recommendation, cold-reader pass, paper-regime gain or whole-system theorem.
+```
+
+Research-director applied by preserving prior successful evidence and testing the ruler. Profile-authoring applied by retaining the mounted Codex/openai/gpt-6.1-sol/xhigh/subscription core; no new profile or descendants. Reader-quality applied to the technical report with prose/render checks; root owns recommendation readers under the explicit task scope. Canonical skill bytes and inputs are recorded in skill-inputs.json and audit-report.json. No counterpart protocol arithmetic was introduced.

@@ -13,10 +13,25 @@
   "decisive_check": "resolve every link, hash retained proof bytes, replay raw partition, compare source trees and conditional premises; no proving",
   "target_bits": 120,
   "manifest_security_bits": 0,
-  "status": "24 link destinations resolved; initial missing IDs were dot-normalization error in audit query, corrected using discovered canonical IDs",
+  "status": "named source checks executed; technical accounting PASS with evidence edits required",
   "commands_executed": [
     "git -C repo fetch origin '+refs/disco/magnetar-rust-sandbox-20261031j/*:refs/disco/magnetar-rust-sandbox-20261031j/*'",
     "git -C repo worktree add --detach ../lead-audit 6b6971a",
     "git -C repo worktree add --detach ../account-audit 8ac6c20"
-  ]
+  ],
+  "observed_utc": "2026-11-01T00:31:46Z",
+  "fresh_checks": [
+    "offline locked release build",
+    "1068 exact source-file hashes and full tree match",
+    "native full decode/roundtrip/verification for existing small and large proofs",
+    "all large before/after partitions and four small paired counts",
+    "24 published link destinations resolve;22 artifact contents match pinned Git files",
+    "Tape F128 and Shout ordering assertions remain conditional unknowns",
+    "6 audit canaries and5 codec canaries reject"
+  ],
+  "new_proves": 0,
+  "canonical_source_edits": 0,
+  "lead_run_j_edits": 0,
+  "knowledge_congestion": "no tool failure in this audit; no recovery request needed",
+  "next": "lead review and integration of proposed evidence/code patches; no whole-system acceptance"
 }

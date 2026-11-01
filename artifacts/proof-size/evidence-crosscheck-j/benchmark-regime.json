@@ -1,0 +1,44 @@
+{
+  "paper": "Magnetar ePrint2026/2423 revised2026-10-15, mounted extracted text",
+  "paper_source": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+  "paper_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+  "locations": {
+    "experimental_setup": "section6.1 printedp35, extracted lines1748-1758",
+    "table2": "printedp36, extracted lines1793-1802",
+    "commission": "Bar/Anchors, release2^20 and2^22 rows"
+  },
+  "reference_KiB": 599,
+  "bytes_per_KiB": 1024,
+  "reference_bytes": 613376,
+  "after_proof_bytes": 905316,
+  "excess_bytes": 291940,
+  "paper_regime": {
+    "trace_cycles": 4194304,
+    "security_target_bits": 120,
+    "cpu": "12 performance cores M4 Max MacBook Pro",
+    "memory_GiB": 128,
+    "processes": 1,
+    "aggregation": "median3 after1 warmup",
+    "scope": "proof generation; end-to-end additionally includes execution and trace construction",
+    "table2_aggregation": "largest per-workload proof/verifier value, largest prover-process RSS across all runs"
+  },
+  "commission_sha256": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+  "current_proof_regime": {
+    "T": 1048576,
+    "retired": 732652,
+    "requested_cycles": 1048576,
+    "cpu": "AMD EPYC-Genoa virtual CPU",
+    "cpu_quota": "800000 100000",
+    "memory_bytes": 17179869184,
+    "rayon_threads": 8,
+    "runs": 1,
+    "manifest_security_bits": 0
+  },
+  "comparison": "byte excess against reference only; no matched-paper performance or security result",
+  "unknowns": [
+    "required release2^22 measurement",
+    "whole-system120-bit theorem",
+    "paper-matched median comparison"
+  ],
+  "pdf_render_validation": "UNKNOWN in this leaf; primary mounted text audited"
+}

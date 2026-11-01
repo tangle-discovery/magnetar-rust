@@ -1,0 +1,59 @@
+{
+  "kind": "technical evidence audit with findings",
+  "worker": "magnetar-rust-sandbox-20261031j:s1:s6",
+  "sandbox": "sandbox-16d8d5fa7bf4",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-16d8d5fa7bf4",
+  "predecessor_valid_outRef": "sha256:1ef4861c517fcd0095ca1f815a8d453a5e5527196cce316219fd378869fe9f2d",
+  "predecessor_evidence": "e4b82d3",
+  "lead_evidence": [
+    "3473ae8",
+    "6b6971a"
+  ],
+  "assessed_result": "TECHNICAL_ACCOUNTING_PASS_WITH_EVIDENCE_EDITS_REQUIRED",
+  "page": "pages/magnetar-rust-sandbox/work/proof-size/evidence-crosscheck-j.md",
+  "artifact_prefix": "artifacts/proof-size/evidence-crosscheck-j/",
+  "proposed_edits": [
+    "proposed-run-j.patch",
+    "proposed-codec-format.patch"
+  ],
+  "named_checks_executed": [
+    "offline locked release build",
+    "baseline and recovered source file/hash checks",
+    "fresh native complete proof verification and active canonical codecs on both current proofs",
+    "current/baseline raw partitions and all small pair ledgers",
+    "24 Knowledge link reads and22 verbatim artifact/Git comparisons",
+    "6 expected audit-canary failures and5 expected format-canary failures"
+  ],
+  "rerun": "bash artifacts/proof-size/evidence-crosscheck-j/rerun.sh /home/agent/inputs",
+  "expected_stdout": [
+    "TECHNICAL_ACCOUNTING_PASS_WITH_EVIDENCE_EDITS_REQUIRED",
+    "AUDIT_CALIBRATION_PASS 6 degraded evidence variants rejected for the expected reason"
+  ],
+  "target_bits": 120,
+  "manifest_bits": 0,
+  "remaining_unknowns": {
+    "Tape_F128_outer_weighting": "OBSERVED; whole-path F256 pricing UNKNOWN",
+    "Tape_D4": "OBSERVED K/F128, 16-byte wire value",
+    "Shout_collision_terminal_before_lookup_absorption": "ABSENT at reviewed boundary; generic Fiat-Shamir premise UNKNOWN",
+    "passing_complete_proof_counterexample": "UNKNOWN; none claimed",
+    "whole_system_theorem": "UNESTABLISHED"
+  },
+  "historical_bind25b": "UNKNOWN",
+  "paper_reference_bytes": 613376,
+  "proof_bytes": 905316,
+  "size_delta": -9492,
+  "scope": "all published original byte claims reconcile; evidence edits required for full requested publication pass; no whole-system acceptance",
+  "original_binary_bytes": "unavailable locally; original IDs supported by retained receipts only",
+  "new_proves": 0,
+  "protocol_edits": 0,
+  "lead_page_edits": 0,
+  "outside_or_root_cold_reader_pass": "NOT CLAIMED",
+  "render": "UNKNOWN; no Chromium",
+  "resources": {
+    "actual_worker_boxes": 1,
+    "descendants": 0,
+    "hardware": "see state and fresh source-bound audit receipt",
+    "money": "UNKNOWN",
+    "elapsed_wall": "approximately15minutes at initial package preparation; not a benchmark"
+  }
+}

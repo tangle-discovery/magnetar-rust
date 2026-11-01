@@ -1,0 +1,418 @@
+{
+  "verdict": "TECHNICAL_ACCOUNTING_PASS_WITH_EVIDENCE_EDITS_REQUIRED",
+  "published_snapshot_sha256": "e6631efb19e4d55f6469cbd0d44e302bdcb71d50f3e8fb06c3837b77a8f88def",
+  "published_page_digest": "sha256:dbe1959cace2502519f71eb65f8c64dbf548bf01daf67010a6b1dc77346c2734",
+  "lead_ref": "6b6971a89a47d5c9ec1d52821b55b3d1952e544a",
+  "account_ref": "8ac6c207f4ca5cc43a4b2ed77c32c21a4da3eae3",
+  "worker": "magnetar-rust-sandbox-20261031j:s1:s6",
+  "sandbox": "sandbox-16d8d5fa7bf4",
+  "hostname": "3bbf80d75dde",
+  "source": {
+    "producer_id": "9a12003a149c16b07badc60b36f7f4911c13152e",
+    "recovered_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+    "full_tree": "5d4161788c3fbfeb513b9f2ea1024f366823ee94",
+    "source_files_matched": 1068,
+    "baseline_source_files_matched": 1060,
+    "protocol_sha256": "10f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7",
+    "original_commit_object": "unavailable; reconstructed full tree retained in source.bundle",
+    "original_binaries": "hashes in original receipts; executable bytes unavailable locally"
+  },
+  "fresh_decoder": {
+    "sha256": "ed2b14890778e647db429f5fd92a410791afb84455286bef7ce610c17f58cccd",
+    "source_sha256": "edc143e661dc5eabb5c2abff7ceed02484247a8062ac4c864202987fa14e5a1a",
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "retained_producer_binaries": {
+    "before": {
+      "target/release/magnetar-preprocess": {
+        "bytes": 1362344,
+        "sha256": "ba4759a7d3a2c173b4dc3e7de6f06e2ac4508b04b35124c331fa0cfcd8f615d3"
+      },
+      "target/release/magnetar-prove": {
+        "bytes": 3657856,
+        "sha256": "1bcf8b09e5a97961fd02fa11f20a7bd2300423b656e5dd1f7e42216fa4195b8d"
+      },
+      "target/release/magnetar-verify": {
+        "bytes": 1854064,
+        "sha256": "afb40472248b4a8a5ab033415cdbab12a8779191008e237fa43510f8751299c3"
+      }
+    },
+    "after": {
+      "magnetar-preprocess": "205f35ea4630c17e890a9021c4ff80ba123d7a333dfe080c86499bedc79fec26",
+      "magnetar-prove": "bb44c6f9c55576ce1d867e6fc7ea3538b809f11bb387a1feb76010ab1b702a25",
+      "magnetar-verify": "4158127e4bbc2664604441aedc821de328008d1ab56f7dac3b08e5fd8b65afeb"
+    }
+  },
+  "native_checks": [
+    {
+      "proof": "native-current-e20",
+      "bytes": 905316,
+      "sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/proof-size/evidence-crosscheck-j/decoder",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-e20/proof.bin",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-e20/public.json"
+      ],
+      "exit": 0,
+      "geometry": {
+        "log_t": 20,
+        "retired": 732652,
+        "requested_cycles": 1048576,
+        "g_log": 33,
+        "rom_log": 14,
+        "ram_log": 13,
+        "G": {
+          "dims": [
+            [
+              20,
+              6
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 1,
+          "native_row_fields": 19072,
+          "native_path_nodes": 6109,
+          "native_rounds": 20
+        },
+        "ROM": {
+          "dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 0,
+          "native_row_fields": 1024,
+          "native_path_nodes": 64,
+          "native_rounds": 1
+        },
+        "RAM0": {
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 0,
+          "native_row_fields": 512,
+          "native_path_nodes": 24,
+          "native_rounds": 0
+        }
+      }
+    },
+    {
+      "proof": "native-current-small",
+      "bytes": 457220,
+      "sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/proof-size/evidence-crosscheck-j/decoder",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-small/proof.bin",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-small/vk.bin",
+        "/home/agent/workspace/repo/work/evidence-crosscheck-j/lead/artifacts/proof-size/run-j/native-current-small/public.json"
+      ],
+      "exit": 0,
+      "geometry": {
+        "log_t": 7,
+        "retired": 108,
+        "requested_cycles": 4096,
+        "g_log": 20,
+        "rom_log": 14,
+        "ram_log": 13,
+        "G": {
+          "dims": [
+            [
+              7,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 0,
+          "native_row_fields": 9536,
+          "native_path_nodes": 1490,
+          "native_rounds": 7
+        },
+        "ROM": {
+          "dims": [
+            [
+              1,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 0,
+          "native_row_fields": 1024,
+          "native_path_nodes": 64,
+          "native_rounds": 1
+        },
+        "RAM0": {
+          "dims": [
+            [
+              0,
+              6
+            ]
+          ],
+          "queries": 149,
+          "log_inv_rate": 3,
+          "native_roots": 0,
+          "native_row_fields": 512,
+          "native_path_nodes": 24,
+          "native_rounds": 0
+        }
+      }
+    }
+  ],
+  "categories": {
+    "file_framing": 60,
+    "internal_framing": 8696,
+    "field256": 368448,
+    "field128": 329744,
+    "hash": 198368
+  },
+  "leaf_count": 4221,
+  "controls": {
+    "account-controls": {
+      "count": 63,
+      "scope": "retained results reviewed, not rerun"
+    },
+    "table-controls": {
+      "count": 31,
+      "scope": "retained results reviewed, not rerun"
+    },
+    "proof-controls": {
+      "count": 34,
+      "scope": "retained results reviewed, not rerun"
+    },
+    "format-controls": {
+      "count": 39,
+      "scope": "retained results reviewed, not rerun"
+    }
+  },
+  "small_case_checks": [
+    {
+      "mode": "native-baseline-range-seed",
+      "bytes": 462812,
+      "source": "0f166384874b8540a2681570048438a8c5f3bf7a",
+      "proof_sha256": "497fe0a642c79737696537b27647408034e8594946b5315577c0d0bcf33c21b5",
+      "T": 128,
+      "retired": 108
+    },
+    {
+      "mode": "native-f256-fixed-range-seed",
+      "bytes": 462836,
+      "source": "f816fb8120d4ccbea29cb36a12644a3c28c89446",
+      "proof_sha256": "1334817dde6997ff226b74f29064e6b91cf0a45291f9b4be4f214d0d7d613bd9",
+      "T": 128,
+      "retired": 108
+    },
+    {
+      "mode": "native-shout-range-seed",
+      "bytes": 457188,
+      "source": "416b8545635ec6f1584d1d2d4b94ea11ac4beac0",
+      "proof_sha256": "c3128cebf8a9c8e9b5e2dc242a7ade047a52a4c9db8700bf0273d4828c74c4c0",
+      "T": 128,
+      "retired": 108
+    },
+    {
+      "mode": "native-combined-range-seed",
+      "bytes": 457212,
+      "source": "73222dc8671e2285969332b6231dfdff3e58a44c",
+      "proof_sha256": "b9402710642419e0f0924e3e8c09cd2ca2d39fcc83850dda030742183220af7c",
+      "T": 128,
+      "retired": 108
+    }
+  ],
+  "test_geometry_scope": "77+4+3 retained tests; focused Twist fixtures use n3/n4 and state/router small cubes; fresh native n20 proof verification is separate evidence, not a universal geometry theorem",
+  "byte_delta": -9492,
+  "paper_reference_bytes": 613376,
+  "paper_excess_bytes": 291940,
+  "link_destinations": [
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-e20-summary.json.md",
+      "digest": "sha256:eac077158a876f4868ef8fefb22d94a03ed0dbf41f65b9b5f7ca6b8b1fbf2d0d",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-full-account-review.json.md",
+      "digest": "sha256:8b59085de280d1cae36f4a199d165ab6dc6467f22da03a43d28c0bbc1afd589a",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-e20-opening.json.md",
+      "digest": "sha256:a7403a158788ebe74c674fba97fe274eeaa86acb47f7a13177947a58d9f7f95c",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/check-current-opening.py.md",
+      "digest": "sha256:c3540ac8ffa672038dfb7aff7a1aa0272bd0ae0e76c8046ee54544b319ccf877",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/account-current-decode.rs.md",
+      "digest": "sha256:cad347c28bda6e1856be570d46c932a7bc4e7dd3157454939f2eca33fdf64a96",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/account-current-parser.py.md",
+      "digest": "sha256:41923332366096d70a1f1f5cfec14a4d6d5d57ab0bde0f4b1eef48a0e3587add",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/recheck-current-full.py.md",
+      "digest": "sha256:689b5632e972dee069fe02512e6c5a90423550babb9cd0f34f60ee8afde90bb1",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/e20-size-summary.json.md",
+      "digest": "sha256:34d28952258b39cb2073cae39efdc59ef5a168208523fec66143c5f6d91472f5",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-tests.log.md",
+      "digest": "sha256:9a1459385376c12074310e27921fe7075b9bd5f6e481805af2567ac243688498",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-selfcheck.log.md",
+      "digest": "sha256:47a906c6823697a1bbdc4ec05ee9106f1df84067e320db4b3a6766e4cd82b217",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/native-current-e20/receipt.json.md",
+      "digest": "sha256:67cacbcd475f6c65048529721eaed875b6eaf357c0a0bf4deaff34f5f78cf600",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/native-current-small/receipt.json.md",
+      "digest": "sha256:125e222606390f159dc117de247da7c48b011cdd5db04ef146f41d557ff1496c",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/proof-size/f256-j.md",
+      "digest": "sha256:033ecb3505b7dc4178a32481acc8bf22d3c1c45c3c6dfd764b84370d779e79d6",
+      "git_file_match": false
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/work/proof-size/shout-j.md",
+      "digest": "sha256:7302819da00b1e60b01e59aeba80282a7edc4d4e7cb9f8324020be43914a3d2c",
+      "git_file_match": false
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/paired-four-case-review.json.md",
+      "digest": "sha256:3aca4e58d9d3501c39dcc8f815dea8b7dcf4c5b9c82f97ab09c0fddf49679a3c",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/shout-codec-formula.log.md",
+      "digest": "sha256:0510e6e955752916298ce0c066c90635c4e1dc704fcc495a194e4ca89d730e0d",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/check-shout-codec-size.py.md",
+      "digest": "sha256:f0be6bab0e6fb4c66d7ae162e1bbe5786af5283572208a24f261515c2dd51152",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/current-extra-tests-summary.json.md",
+      "digest": "sha256:75cb65c3555c49818e6e5e5bf65039174eae87635914a9b7bed00a2c185db9cf",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/reviewed-premises.json.md",
+      "digest": "sha256:2ad2f46238a6188cc74e688c34616d5178e2f2aeb657c93692a48713b4c1cf5a",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/collision-polynomial.log.md",
+      "digest": "sha256:3dedc65d609f3bb79a8f5fadedf6015a947498f16f219eee7df4366cc267d26c",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/check-collision-polynomial.py.md",
+      "digest": "sha256:2b8e9985140e7d691696546ae77b41b02556f5eff567bb928f9f711a268c8c1c",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/measure-native-review.py.md",
+      "digest": "sha256:9d955cb20560ba3be8dd26a20e6b7e1c6b5fbad297610f1fec1a43d575a031c0",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/root-checkin-j.json.md",
+      "digest": "sha256:518152a67f93230e24acd3b8c253bb079a13769961ca35c1b7030dc84a2ea1fc",
+      "git_file_match": true
+    },
+    {
+      "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/run-j/continuation-checkins.json.md",
+      "digest": "sha256:a1c64f52d3e1afee797f1426a184fb6754fa59993cc2596f75d6ced17f693be1",
+      "git_file_match": true
+    }
+  ],
+  "conditional_unknowns": {
+    "Tape_F128_outer_weighting": "OBSERVED; whole-path F256 pricing UNKNOWN",
+    "Tape_D4": "OBSERVED K/F128, 16-byte wire value",
+    "Shout_collision_terminal_before_lookup_absorption": "ABSENT at reviewed boundary; generic Fiat-Shamir premise UNKNOWN",
+    "passing_complete_proof_counterexample": "UNKNOWN; none claimed",
+    "whole_system_theorem": "UNESTABLISHED"
+  },
+  "target_bits": 120,
+  "manifest_bits": 0,
+  "regime": "matched ELF/input/public output/geometry byte delta across protocol repairs; different boxes and compilers; no timing/security/paper-regime gain",
+  "benchmark_missing": [
+    "120-bit whole-system theorem",
+    "paper-matched host",
+    "warm-up plus three measured repeats",
+    "required 2^22 release row"
+  ],
+  "findings": [
+    "linked Shout formula checker hardcodes ten sections and fails current eleven-section proof; isolated format fix provided",
+    "linked f256-j/shout-j state pages are historical and precede claimed completed repairs; replacement current states resolved",
+    "paper reference conversion present in cited JSON; show 599 KiB=613376 bytes and full benchmark regime explicitly",
+    "native source commit IDs are unpushed; source.bundle restores exact source tree; original producer binaries remain receipt-only identities",
+    "current-tests.log is a release/offline/locked test run; published sample test command omits those options"
+  ],
+  "inputs": {
+    "commission.md": {
+      "sha256": "6915220bc5f0f9c12c4233953335d843d4584382590161ab1294b689e4ce79c9",
+      "bytes": 37173
+    },
+    "previous.md": {
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "bytes": 3303
+    },
+    "claims.json": {
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "bytes": 17720
+    },
+    "repository.md": {
+      "sha256": "1d17d4aa55b4248107dffadd4d8bba66f20490bfd05b2ba5808d4cc4b8285eb4",
+      "bytes": 1583
+    },
+    "director-plan.md": {
+      "sha256": "4d880ee90408d558332de7975db9b62412f9e713919c2550dd796696287400a0",
+      "bytes": 15569
+    },
+    "magnetar-2026-2423.txt": {
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "bytes": 139274
+    }
+  },
+  "limits": [
+    "no new prove",
+    "no root recommendation/cold-reader acceptance",
+    "no whole-system theorem or security promotion",
+    "native negative controls are retained outcomes, not freshly rerun",
+    "wire field widths do not determine challenge support"
+  ]
+}

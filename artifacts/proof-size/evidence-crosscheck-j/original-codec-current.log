@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/lead-audit/artifacts/proof-size/run-j/check-shout-codec-size.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/lead-audit/artifacts/proof-size/run-j/check-shout-codec-size.py", line 29, in main
+    assert offset == len(b)
+           ^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,2 @@
+{"log2_t": 7, "retired": 108, "scs": [{"rounds": 7, "coefficients_per_round": 5, "final_factors": 7, "bytes": 1380}, {"rounds": 21, "coefficients_per_round": 3, "final_factors": 21, "bytes": 2780}], "address_and_column_bits": 14, "shout_bytes": 4172, "formula_bytes": 4172, "formula": "924 + 264*log2(T) + 100*(address_bits+column_bits)", "scope": "serialized codec counts, conditional on checked shape; not a theorem"}
+SHOUT_CODEC_SIZE_FORMULA_PASS

@@ -1,0 +1,55 @@
+--- a/artifacts/proof-size/run-j/check-shout-codec-size.py
++++ b/artifacts/proof-size/run-j/check-shout-codec-size.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Check the repaired two-sumcheck Shout byte formula on an actual proof.
++"""Check Shout bytes with an explicit source-bound ten/eleven-section format.
+ 
+ Counts come from decoded framing; this checks size, not proof validity. General
+ formula applies only while the checked degrees/final-factor inventory holds.
+@@ -13,21 +13,31 @@
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__)
+     ap.add_argument('proof', type=Path)
++    ap.add_argument('--format', required=True, choices=['prebudget-ten', 'budget-eleven'],
++                    help='Outer version=1 alone cannot distinguish these source formats.')
+     args = ap.parse_args()
+     b = args.proof.read_bytes()
+-    assert b[:4] == b'MAGP'
++    assert len(b) >= 16 and b[:4] == b'MAGP'
+     version, log_t, retired = struct.unpack_from('<III', b, 4)
+     assert version == 1
+     offset = 16
+     sections = []
+-    for _ in range(10):
++    has_budget = args.format == 'budget-eleven'
++    for _ in range(11 if has_budget else 10):
++        assert offset + 4 <= len(b), 'truncated outer length'
+         size, = struct.unpack_from('<I', b, offset)
+         start = offset + 4
+         assert start + size <= len(b)
+         sections.append((start, size))
+         offset = start + size
+     assert offset == len(b)
+-    start, size = sections[8]
++    requested_cycles = None
++    if has_budget:
++        budget_start, budget_size = sections[0]
++        assert budget_size == 4, 'requested-cycle payload must be u32'
++        requested_cycles, = struct.unpack_from('<I', b, budget_start)
++        assert 0 < retired <= requested_cycles, 'invalid requested/retired budget'
++    start, size = sections[9 if has_budget else 8]
+     data = b[start:start+size]
+     count, = struct.unpack_from('<I', data)
+     assert count == 2, 'requires repaired two-sumcheck Shout format'
+@@ -56,7 +66,9 @@
+     assert address_and_column_bits >= 0
+     formula = 924 + 264*log_t + 100*address_and_column_bits
+     assert formula == len(data)
+-    print(json.dumps({'log2_t':log_t,'retired':retired,'scs':scs,
++    print(json.dumps({'format':args.format,'outer_version':version,
++                      'requested_cycles':requested_cycles,
++                      'log2_t':log_t,'retired':retired,'scs':scs,
+                       'address_and_column_bits':address_and_column_bits,
+                       'shout_bytes':len(data),'formula_bytes':formula,
+                       'formula':'924 + 264*log2(T) + 100*(address_bits+column_bits)',

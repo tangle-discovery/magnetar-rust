@@ -1,0 +1,35 @@
+{
+  "canonical_skills": [
+    {
+      "skill": "research-director",
+      "canonical": "/home/agent/skills/research-director/SKILL.md",
+      "sha256": "634e5b3d16252c1b541a65c3f233f968ab21041069c94ae391e3775c9990707d"
+    },
+    {
+      "skill": "be-ambitious",
+      "canonical": "/home/agent/skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    {
+      "skill": "profile-authoring",
+      "canonical": "/home/agent/skills/profile-authoring/SKILL.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    {
+      "skill": "reader-quality",
+      "canonical": "/home/agent/skills/reader-quality/SKILL.md",
+      "sha256": "713f25844ef6f05e8459f515b75c7273455b808e461f1521ba6215c73e415f71"
+    }
+  ],
+  "profile": "/home/agent/inputs/profile-examples/codex.json",
+  "core": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "core_scope": "mounted inherited profile requested by caller; no new profile authored or model delegated",
+  "reader_scope": "technical evidence audit; root owns main recommendation/cold-reader pass",
+  "additional_agents": 0
+}
