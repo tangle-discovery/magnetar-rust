@@ -1,0 +1,123 @@
+{
+  "utc": "2026-11-01T11:07:42Z",
+  "role": "prover-rate profile worker; profiler/evidence only",
+  "ownership": "root owns C3, evalarg, terminal codec, parameters and shared field/hash/transcript/VK seams",
+  "declared_profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "session": {
+    "id": "retained-session-f03230f42a637bd67bc17f057f83257bc873b19061fd18dddf1abff1ab77e0c2",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T11:05:15.876Z",
+    "lastAccessedAt": "2026-11-01T11:05:16.671Z",
+    "providerSessionId": "01a196c8-faf6-7b60-b5ca-435ead813094",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/957bd903f1195ff22455f114da9f45b208004df0200a83d6e522471f9c8bd492"
+  },
+  "sandbox_evidence": {
+    "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-ad267f829855",
+    "hostname": "a7dfd162253e",
+    "boot_id": "778773e7-7d28-47b3-9c1c-ef345e325da7",
+    "physical_continuity": "NOT_ESTABLISHED: current hostname a7dfd162253e differs from baseline f2169e384587; branch suffix sandbox-ad267f829855 differs from baseline sandbox-785827e1fc42",
+    "provider_session_continuity": "retained-session metadata observed; predecessor providerSessionId not in baseline identity; same provider process continuity unverified"
+  },
+  "head": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "repair_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "production_diff_repair_to_head": "",
+  "baseline_pid_11205_active": false,
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "mounts": [
+    {
+      "path": "/home/agent/inputs/commission.md",
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/inputs/previous.md",
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/inputs/claims.json",
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/inputs/plan.md",
+      "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/inputs/approaches.md",
+      "sha256": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/inputs/profile-examples/codex.json",
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/skills/research-director/SKILL.md",
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    },
+    {
+      "path": "/home/agent/skills/profile-authoring/SKILL.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "mounted": true,
+      "accessed": true,
+      "applied": true
+    }
+  ],
+  "materialization_receipt": "retained session manifest and hashes observed; complete effective-profile/admission receipt unavailable",
+  "actual_model_turns": "native Codex process observed; provider executed model/effort/billing metadata unavailable",
+  "status": "Current 2^20 repaired profile: UNKNOWN until complete native receipt and honest verification.",
+  "security_bits_established": 0
+}

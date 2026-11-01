@@ -4,6 +4,7 @@
 Recompute stage accounting independently of the route runner's printed verdict.
 Required gaps and full-system security are not settled by these checks.
 """
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -29,7 +30,7 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
-def main():
+def main(no_overlap=False, host_continuity_unverified=False):
     frozen = read(OUT/'freeze.json')
     for name, expected in frozen['source_files'].items():
         assert sha(ROOT/name) == expected, 'source changed: ' + name
@@ -97,6 +98,15 @@ def main():
             rejected = subprocess.run(probe, cwd=dest/'verify-inputs', stdout=f, stderr=subprocess.STDOUT)
         assert rejected.returncode > 0, 'modified statement accepted: ' + label
         controls.append({'label': label, 'argv': probe, 'exit_code': rejected.returncode})
+    limitations = ['single diagnostic; no warmup/median', '69.87% active; remaining rows halted',
+            'sampled stage CPU/RSS; marker-arrival latency and nested clocks',
+            'no multiplication counts or per-stage paper milliseconds',
+            'required soundness gaps open; no normalization or promotion',
+            '2^22 and matched historical growth validation remain UNKNOWN']
+    if not no_overlap:
+        limitations.append('selfcheck overlaps opening portion; small collector controls overlap VS')
+    if host_continuity_unverified:
+        limitations.append('baseline physical Sandbox/host continuity unverified; same quota does not establish matched hardware')
     result = {'status': 'SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID', 'security_bits_established': 0,
         'source': frozen['source_commit'], 'native_source': meta['source'],
         'binary_sha256': meta['binary']['sha256'], 'magic': magic.hex(), 'version': version,
@@ -106,19 +116,20 @@ def main():
         'honest_verification': {'argv': cmd, 'exit_code': p.returncode},
         'matched_rejection_controls': controls,
         'stage_accounting': stages,
-        'limitations': ['single diagnostic; no warmup/median', '69.87% active; remaining rows halted',
-            'selfcheck overlaps opening portion; small collector controls overlap VS',
-            'sampled stage CPU/RSS; marker-arrival latency and nested clocks',
-            'no multiplication counts or per-stage paper milliseconds',
-            'required soundness gaps open; no normalization or promotion',
-            '2^22 and matched historical growth validation remain UNKNOWN']}
+        'limitations': limitations}
     (dest/'assessment.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
     print('SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID')
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--no-overlap', action='store_true')
+    parser.add_argument('--host-continuity-unverified', action='store_true')
+    args = parser.parse_args()
+    OUT = args.out.resolve()
     try:
-        main()
+        main(args.no_overlap, args.host_continuity_unverified)
     except (OSError, ValueError, KeyError, AssertionError) as e:
         print('DIAGNOSTIC_UNKNOWN', str(e))
         sys.exit(2)
