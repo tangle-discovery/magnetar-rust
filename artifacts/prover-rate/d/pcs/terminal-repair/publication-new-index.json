@@ -72,5 +72,8 @@
   "all_new_pages": true,
   "owned_state_update": "PENDING failed mutation-epoch reads; see current-state.md",
   "chars": 1531338,
-  "bytes": 1531402
+  "bytes": 1531402,
+  "publication_status": "UNKNOWN_AFTER_300S_TIMEOUT",
+  "publication_sha256": "3e30f017fb64b6bb0a5c4158333bd7aabb1bd67ed6b8d114318109881e6a8ac5",
+  "retry_count": 0
 }

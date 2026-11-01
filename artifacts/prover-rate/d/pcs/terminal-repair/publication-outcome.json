@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-01T11:52:36.725491+00:00",
+  "tool": "knowledge_record",
+  "proposal_file": "publication-new-pages.txt",
+  "proposal_sha256": "3e30f017fb64b6bb0a5c4158333bd7aabb1bd67ed6b8d114318109881e6a8ac5",
+  "proposal_bytes": 1531402,
+  "pages": 67,
+  "code_pages": 17,
+  "expected_page_digests": "null for all 67 new pages",
+  "call_count": 1,
+  "result": {
+    "isError": true,
+    "text": "tool call error: tool call failed for `agent-runtime-coordination/knowledge_record`\n\nCaused by:\n    timed out awaiting tools/call after 300s"
+  },
+  "mutation_outcome": "UNKNOWN; a transport timeout is not proof of no server mutation",
+  "retry": "NOT attempted; avoid duplicate in-flight publication",
+  "owned_state_page": "Early role/ownership/status saved successfully. Final update blocked by two failed stable-epoch reads.",
+  "recovery": "Root should resolve original mutation/lock before replaying batch, then update owned state from current-state.md with a fresh read digest."
+}
