@@ -1,0 +1,10 @@
+{
+  "status": "NATIVE_COMPLETE_HELPER_CONTROLS_PASS_EXTENDED_CONTROLS_PENDING",
+  "knowledge_launch_write": {
+    "receipt": "knowledge_record#1",
+    "ok": false,
+    "error": "shared knowledge store lock after 900s; no retry"
+  },
+  "next": "complete statement/codec controls; separate source2b exactE20 counts",
+  "utc": "2026-11-01T15:22:37.940212+00:00"
+}

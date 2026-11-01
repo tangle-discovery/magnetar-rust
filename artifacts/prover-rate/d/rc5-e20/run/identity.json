@@ -1,0 +1,15 @@
+{
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "binary_hashes": {
+    "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+    "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+    "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+    "trace-receipt": "2a67ced5d7881869a46d74b1a54eee18d55b952b6b35f268491f7a149dcd90ba"
+  },
+  "elf_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+  "input_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+  "cycles": 1048576,
+  "protocol": "totalpcs-v5",
+  "tape_mode": "contracted"
+}

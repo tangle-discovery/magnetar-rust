@@ -1,0 +1,20 @@
+{
+  "state": "HELPER_LAUNCHED",
+  "command": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/transport-rc5/run_frozen_release.py",
+    "--archive",
+    "/home/agent/workspace/transport-rc5/packed-release.tar.xz",
+    "--manifest",
+    "/home/agent/workspace/transport-rc5/packed-release-manifest.json",
+    "--source-root",
+    "/home/agent/workspace/rc5-source",
+    "--out",
+    "/home/agent/workspace/rc5-e20-native"
+  ],
+  "utc": "2026-11-01T15:04:24.917271+00:00",
+  "sandbox_branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-6764ea227773",
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "crates_tree": "84fd04587be3cdffd1c8ca884e6eb4bf879865ba",
+  "helper_pid": 511
+}
