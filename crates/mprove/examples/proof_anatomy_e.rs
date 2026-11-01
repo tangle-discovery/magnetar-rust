@@ -59,7 +59,9 @@ fn run() -> Result<(), String> {
     let (_, _, g_bits) = pcs::mosaic_layout_for(vk.log_rows_rom, p.log2_t, &extra)?;
     let rom_bits = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
     let rom_n = rom_bits - 7;
-    let ram_n = vk.log_words_ram - 1;
+    // MEM4 preprocessing commits 128-bit sparse records; the key's log is
+    // the slot count and is already the packed-F128 dimension.
+    let ram_n = vk.log_words_ram;
     let total = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_n, ram_n)?;
     let reencoded = pcs::total::to_bytes(&total, vk.log_rows_rom, p.log2_t, &extra, rom_n, ram_n)?;
     if reencoded != p.mosaic_section { return Err("joint PCS roundtrip changed bytes".into()); }

@@ -369,10 +369,11 @@ fn column_claims(
     cols.iter()
         .zip(values)
         .map(|(&column, &value)| {
-            let cube = layout
+            let (component, cube) = layout
                 .seg_subcubes()
                 .into_iter()
-                .find(|sc| {
+                .enumerate()
+                .find(|(_, sc)| {
                     sc.id.is_some()
                         && column as u64 >= sc.start
                         && (column as u64) < sc.start + (1 << sc.log_len)
@@ -383,7 +384,7 @@ fn column_claims(
                 .map(|i| field(((offset >> i) & 1) as usize))
                 .collect();
             point.extend_from_slice(rho);
-            Ok((cube.id.unwrap().code(), point, value))
+            Ok((crate::ecall_a1::EXACT_COMPONENT | component as u32, point, value))
         })
         .collect()
 }
