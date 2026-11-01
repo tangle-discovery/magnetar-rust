@@ -1,0 +1,174 @@
+{
+  "canonical_receipt_check": {
+    "root_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+    "canonical_path": "artifacts/root-d/ladder-e20-ownership.json",
+    "canonical_sha256": "810bb6f8bcbaa0933dfc2d9ba25bd7c43122cc305c7f9bc4f99b4e1031e17a77",
+    "required_fields_match": true,
+    "fields": {
+      "owner": "ladder-d",
+      "decision": "authorized",
+      "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+      "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+      "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc"
+    },
+    "canonical": {
+      "schema": "verifier-ladder-e20-owner-v1",
+      "owner": "ladder-d",
+      "decision": "authorized",
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s3",
+      "ownerSandbox": "sandbox-ba34b4fbd79c",
+      "authorizedBy": "root",
+      "scope": "One current-source genuine2^20 verifier-ladder proof; distinct from the completed prover-profile workload.",
+      "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+      "productionRepair": "442edfac066b3a0321770fbd220f60770e9b51fd",
+      "proverSha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "verifierSha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "cycles": 1048576,
+      "retired": 1048572,
+      "haltedRows": 4,
+      "inputHex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+      "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+      "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+      "elfSha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+      "scaleIters": 209709,
+      "outputHex": "7316824b2a5a3330",
+      "requirements": [
+        "Freeze the recorded release binaries; no other e20 ladder owner.",
+        "Preserve warmup plus three native verifier trials, all rejection and kernel read-denial receipts.",
+        "Separate source/input/hardware from the other profile and all historical ladders.",
+        "Measurement authorized; required soundness gaps gate tuning."
+      ]
+    }
+  },
+  "admission": {
+    "workerId": "magnetar-rust-sandbox-20261101d:s3:s7",
+    "assignmentId": "ordinal:4",
+    "identity": {
+      "profileDigest": "sha256:5042fa65d02acce5ca1429a50b7cde3fa58b2b02b20489b345d65c9dda12a9d8",
+      "taskDigest": "sha256:64761eb35d56d59ad7a21131b52038eccdbdd07eec55d0dd7e7e4c51376e8c7a"
+    },
+    "continuity": "resume",
+    "resume": {
+      "ofWorker": "magnetar-rust-sandbox-20261101d:s3:s3",
+      "sequence": 3
+    },
+    "successorOf": "magnetar-rust-sandbox-20261101d:s3:s3",
+    "status": "acquiring",
+    "live": 3,
+    "queued": 0,
+    "freeSlots": 7,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 21022,
+        "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+      },
+      {
+        "at": "files[12].resource",
+        "path": "workspace/repo/artifacts/verify-growth-d/ladder-e20-ownership-relay.json",
+        "byteLength": 984,
+        "sha256": "409082d99f8b79fb526620e702084bfcbd89be234bd0c94d87b8de638ba54763"
+      },
+      {
+        "at": "files[13].resource",
+        "path": "workspace/repo/artifacts/verify-growth-d/staffing/ladder-settlement-b8e9cef.json",
+        "byteLength": 8997,
+        "sha256": "464fd9a6aed014f71574cc7f7be298da0add01e60c43c48e30625d7609e4c9b3"
+      }
+    ]
+  },
+  "scope": "Three admitted live roles; s3:s7 is acquiring at admission, so new physical materialization and workload execution remain UNKNOWN. All five script-required fields match the already mounted relay. No extra approval required; no duplicate e20 prove.",
+  "root_message_id": "97e61a37-2c64-4a99-a27e-799bb64ee0c8",
+  "previous_publication_pending": "knowledge_record#20"
+}
