@@ -1,0 +1,19 @@
+{
+  "candidate": "31042d07af62f4dbea1939ad979e35ae3f09848f",
+  "helper_patch": "artifacts/root-a/totalpcs/current-binding-helper.patch",
+  "command": [
+    "cargo",
+    "test",
+    "--workspace",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "exit": 0,
+  "suites": 61,
+  "passed": 565,
+  "failed": 0,
+  "ignored": 2,
+  "log_sha256": "501f3767d4bc43434dc0db892af97bf1711f993ed6bbbf9941bff1b9ad85a5e0",
+  "scope": "Experimental root-patched joint PCS, not main, not full-system soundness or outside acceptance."
+}
