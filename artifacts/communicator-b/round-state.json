@@ -8,7 +8,8 @@
       "4d44bd6",
       "f10f0ff"
     ],
-    "ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-f22b69179445"
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-f22b69179445",
+    "checkpointCommit": "e8f58a0"
   },
   "pages": [
     "pages/magnetar-rust-sandbox/handoff.md",
@@ -16,8 +17,8 @@
     "pages/magnetar-rust-sandbox/review/communicator-b/log.md"
   ],
   "publication": {
-    "readerWords": "knowledge_record#4 pending acknowledgement; do not resubmit",
-    "proposedLogAndEvidence": "knowledge_record#5 pending acknowledgement; do not resubmit"
+    "readerWords": "Acknowledged: handoff and glossary written, warnings=[] (knowledge_record#4)",
+    "proposedLogAndEvidence": "Initial acknowledgement received in journal event 8; recovery append pending publication"
   },
   "checks": {
     "prose": {
@@ -38,20 +39,20 @@
     "coldread": {
       "generatedPrompt": "artifacts/communicator-b/coldread-prompt.txt",
       "workers": [
-        "magnetar-rust-sandbox-20261101b:s1:s0",
-        "magnetar-rust-sandbox-20261101b:s1:s1",
-        "magnetar-rust-sandbox-20261101b:s1:s2"
+        "magnetar-rust-sandbox-20261101b:s1:s5",
+        "magnetar-rust-sandbox-20261101b:s1:s4",
+        "magnetar-rust-sandbox-20261101b:s1:s6"
       ],
       "stuckCounts": [
         null,
         null,
         null
       ],
-      "status": "all admitted; replies pending; no COLD READER PASSED line"
+      "status": "Initial attempts produced no usable replies (s0/s2 null after deadlines, s1 preflight timeout); fresh replacements s5/s4/s6 admitted"
     },
     "expertMemo": {
-      "worker": "magnetar-rust-sandbox-20261101b:s1:s3",
-      "status": "admitted; memo pending; reference readers not yet admitted"
+      "worker": "magnetar-rust-sandbox-20261101b:s1:s7",
+      "status": "Fresh admission after s3 capacity/incomplete-mount failure; memo and reference readers pending"
     }
   },
   "questions": [
@@ -81,6 +82,10 @@
       "question": "Visible store has 4183 pages. Supporting/current technical pages read; exhaustive corpus review incomplete. Is there a canonical narrative-page index?"
     }
   ],
-  "next": "Drain reader/expert results, save exact replies, generate and admit three fresh readers for the independent memo, score both sets with mounted coldread.mjs, rewrite repeated obstacles, rerun checks, publish with digest guards. Preserve live descendants until results are drained; root alone monitors other teams."
+  "next": "Drain reader/expert results, save exact replies, generate and admit three fresh readers for the independent memo, score both sets with mounted coldread.mjs, rewrite repeated obstacles, rerun checks, publish with digest guards. Preserve live descendants until results are drained; root alone monitors other teams.",
+  "submission": {
+    "accepted": false,
+    "error": "open-work",
+    "note": "Prior attempted submission gave an incorrect checkpoint hash. Actual checkpoint is e8f58a0. Nothing was checked."
+  }
 }
-

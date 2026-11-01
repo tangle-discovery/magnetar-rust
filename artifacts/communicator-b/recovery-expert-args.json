@@ -1,0 +1,74 @@
+{
+  "profile": {
+    "name": "magnetar-b-independent-expert-memo-recovery",
+    "description": "Independent practitioner memo; fresh provisioning after capacity and mount failures",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are an independent zkVM practitioner writing a decision memo that Drew, who is not a specialist in binary fields, can act on. Use the task's technical evidence to choose your own wording."
+      ]
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "expert-memo",
+      "release": "communicator-b-initial"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Write an independent practitioner memo of at most 400 words for Drew from the following team evidence only. Do not read the communicator handoff. The memo must let a reader say what to do next, how sure that is, and what would change it. Read page ids magnetar-rust-sandbox-review-plan, magnetar-rust-sandbox-docs-soundness-current, magnetar-rust-sandbox-docs-noninteractive-security-a, magnetar-rust-sandbox-work-prover-rate-b, magnetar-rust-sandbox-artifacts-verify-growth-recovery-a-root-immediate-summary-json, and magnetar-rust-sandbox-artifacts-root-a-contract-feedback-rc3-txt. They concern current f1b9fcf; complete security remains unknown, manifest 0/target120, virtual-consumer/single-evaluation/tape/noninteractive/budget obligations remain; current exact e20 profile unknown; Keccak 5135 vs fixed4096 and unchanged small proof bytes. Choose the recommendation yourself from these facts. Record pages/magnetar-rust-sandbox/review/communicator-b/expert-memo.md, Markdown, kind evidence, link each claim to the relevant evidence. Example first line: '# Magnetar: next engineering decision'. Check: your memo's first screen will be passed through mounted skills/reader-quality/coldread.mjs and three fresh readers, compared with the authored handoff; do not score it yourself. If evidence is missing mark UNKNOWN and report the page/question. Check in by returning the full memo words and its Knowledge path/digest once recorded, then stop; no ongoing team monitoring.",
+  "budget": {
+    "maxTokens": 55000,
+    "maxIterations": 15,
+    "deadlineMs": 600000
+  },
+  "label": "handoff-b-expert-memo-recovery"
+}
+
