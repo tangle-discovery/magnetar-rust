@@ -26,10 +26,9 @@ def main():
     _, entry, segs = elf(program)
     vm = VM(segs, entry, max_cycles=8192)
     vm.run(bytes.fromhex(args.seed))
-    assert vm.cycles > 4096, 'This partial-progress gate expects an over-budget guest'
     common = [sys.executable, str(ROOT/'benches/guest_proof_gate.py'),
               '--program', str(program), '--out', str(out), '--seed', args.seed,
-              '--cycles', str(vm.cycles), '--reject-cycles', '4096']
+              '--cycles', str(vm.cycles), '--reject-cycles', str(min(4096, vm.cycles-1))]
     subprocess.run(common, cwd=ROOT, check=True)
     receipt = json.loads((out/'receipt.json').read_text())
     rows = receipt['controls']
@@ -44,7 +43,10 @@ def main():
         assert contains in p.stdout, (label, p.stdout[-2000:])
 
     bins = ROOT/'target/release'
-    run('other-key-preprocess', [bins/'magnetar-preprocess', '--program', ROOT/'guests/fibonacci.elf',
+    other = ROOT/'guests/fibonacci.elf'
+    if other.read_bytes() == program.read_bytes():
+        other = ROOT/'guests/hot-cell-increment.elf'
+    run('other-key-preprocess', [bins/'magnetar-preprocess', '--program', other,
         '--vk', out/'other.vk'], True, '')
     run('cross-key', [bins/'magnetar-verify', '--vk', out/'other.vk', '--cycles', vm.cycles,
         '--proof', out/'proof.bin', '--public', out/'public.json'], False, 'REJECT')
@@ -52,13 +54,22 @@ def main():
         '--input', out/'input.bin', '--cycles', vm.cycles-1, '--proof', out/'boundary.bin',
         '--public', out/'boundary.json'], False, 'guest did not halt within requested --cycles')
     assert not (out/'boundary.bin').exists() and not (out/'boundary.json').exists()
+    if vm.cycles <= 4096:
+        run('strict4096-honest-prove', [bins/'magnetar-prove', '--program', program,
+            '--input', out/'input.bin', '--cycles', 4096, '--proof', out/'strict.bin',
+            '--public', out/'strict.json'], True, '')
+        run('strict4096-honest-verify', [bins/'magnetar-verify', '--vk', out/'vk.bin',
+            '--cycles', 4096, '--proof', out/'strict.bin', '--public', out/'strict.json'],
+            True, 'ACCEPT')
     receipt.update(actual_retired=vm.cycles, host=host(), common_command=common,
-                   status='CHECKED_PARTIAL', strict4096fit=False,
+                   status='CHECKED_PARTIAL' if vm.cycles > 4096 else 'GUEST_FIT',
+                   strict4096fit=vm.cycles <= 4096,
                    all_controls=rows, scope=__doc__)
     receipt['hashes']['benches/keccak_gate.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     receipt['hashes']['other.vk'] = hashlib.sha256((out/'other.vk').read_bytes()).hexdigest()
     (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
-    print('KECCAK_EXACT_GATE_PASS', 'retired='+str(vm.cycles), 'strict4096fit=false')
+    print('KECCAK_EXACT_GATE_PASS', 'retired='+str(vm.cycles),
+          'strict4096fit='+str(vm.cycles <= 4096).lower())
 
 
 if __name__ == '__main__':

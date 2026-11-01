@@ -52,13 +52,19 @@ for name in "${GUESTS[@]}"; do
     exit 1
   fi
   echo "== guest $name =="
+  # Keccak's public iota pool uses a guest-local data layout. Other guests
+  # retain the shared link script and their existing addresses.
+  link_script="$ROOT/guests/link.ld"
+  if [[ "$name" == keccak-f1600 && -f "$ROOT/guests/src/$name/link.ld" ]]; then
+    link_script="$ROOT/guests/src/$name/link.ld"
+  fi
   rustc --edition 2021 \
     -C opt-level=3 \
     -C target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb \
     -C panic=abort \
     -C code-model=small \
     --target riscv64imac-unknown-none-elf \
-    -C link-arg=-T"$ROOT/guests/link.ld" \
+    -C link-arg=-T"$link_script" \
     -C link-arg=--build-id=none \
     "$src" \
     -o "$STAGE/$name.raw.elf"

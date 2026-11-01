@@ -224,6 +224,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--program', type=Path, default=ROOT/'guests/keccak-f1600.elf')
     ap.add_argument('--source', type=Path, default=ROOT/'guests/src/keccak-f1600/main.rs')
+    ap.add_argument('--linker', type=Path)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--qemu', action='store_true')
     ap.add_argument('--rebuild', action='store_true')
@@ -231,6 +232,9 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     program, source = args.program.resolve(), args.source.resolve()
+    linker = args.linker.resolve() if args.linker else source.with_name('link.ld')
+    if not linker.exists():
+        linker = ROOT/'guests/link.ld'
     commands = []
     def run(argv):
         argv = list(map(str, argv))
@@ -241,7 +245,7 @@ def main():
         run(['rustc', '--edition', '2021', '-C', 'opt-level=3', '-C',
              'target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb',
              '-C', 'panic=abort', '-C', 'code-model=small', '--target',
-             'riscv64imac-unknown-none-elf', '-C', 'link-arg=-T'+str(ROOT/'guests/link.ld'),
+             'riscv64imac-unknown-none-elf', '-C', 'link-arg=-T'+str(linker),
              '-C', 'link-arg=--build-id=none', source, '-o', out/'raw.elf'])
         run([ROOT/'target/release/normalize', out/'raw.elf', out/'rebuilt.elf'])
         assert (out/'rebuilt.elf').read_bytes() == program.read_bytes(), 'source/ELF byte identity'
@@ -286,6 +290,7 @@ def main():
     report = dict(status='CHECKED_PARTIAL' if max(retired) > 4096 else 'GUEST_FIT',
                   source_commit=run(['git', 'rev-parse', 'HEAD']).stdout.strip(),
                   source_sha256=sha(source.read_bytes()), elf_sha256=sha(program.read_bytes()),
+                  linker_sha256=sha(linker.read_bytes()),
                   runner_sha256=sha((ROOT/'target/release/rvrun').read_bytes()),
                   benchmark_sha256=sha(Path(__file__).read_bytes()), host=host(), commands=commands,
                   rebuild_byte_identical=True if args.rebuild else 'UNTESTED',
