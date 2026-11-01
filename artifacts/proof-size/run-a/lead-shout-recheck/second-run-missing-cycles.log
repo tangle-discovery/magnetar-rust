@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-a/lead-shout-recheck/recheck.py", line 116, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-a/lead-shout-recheck/recheck.py", line 96, in main
+    commands.append(run(verify,tree,env,'honest.log'))
+                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size/run-a/lead-shout-recheck/recheck.py", line 48, in run
+    assert p.returncode == 0, (argv, p.returncode, p.stdout[-1500:])
+           ^^^^^^^^^^^^^^^^^
+AssertionError: (['/home/agent/workspace/repo/target/shout-9ae353e-lead-check/release/magnetar-verify', '--vk', '/home/agent/workspace/repo/.shout-independent-ub6rrok5/artifacts/proof-size/shout-a/after/vk.bin', '--proof', '/home/agent/workspace/repo/.shout-independent-ub6rrok5/artifacts/proof-size/shout-a/after/proof.bin', '--public', '/home/agent/workspace/repo/.shout-independent-ub6rrok5/artifacts/proof-size/shout-a/after/public.json'], 2, b'usage: magnetar-verify --vk vk.bin --cycles N --proof proof.bin --public public.json\n')

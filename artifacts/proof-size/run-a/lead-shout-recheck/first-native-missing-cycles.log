@@ -1,0 +1,1 @@
+usage: magnetar-verify --vk vk.bin --cycles N --proof proof.bin --public public.json

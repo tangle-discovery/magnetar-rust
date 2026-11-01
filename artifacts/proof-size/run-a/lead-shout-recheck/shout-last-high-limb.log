@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 21.63 ms REJECT
+magnetar-verify: REJECT — Shout: sumcheck: FinalMismatch

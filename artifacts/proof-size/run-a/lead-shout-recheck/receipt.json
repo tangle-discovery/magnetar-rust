@@ -1,0 +1,253 @@
+{
+  "kind": "evidence",
+  "evidence_commit": "8328e5c79d3cd286c5df23d64c6c13a37897d601",
+  "production_patch": "9ae353e8533750b25b90aa8f8f9d8060de1a8ebc",
+  "lead_parent_commit": "1cf9160b2142b9f55174a86ee438b47080c7e2ad",
+  "script_sha256": "422c54b845c8a56ad6e7b830770818b5bf0ca619a7f5983f52bc5e8fafddf10d",
+  "source_sha256": {
+    "crates/mprove/src/shout_stage.rs": "6c1f44fa0a62b488e9bb839524cf6e2c096dab6b7de134fbce8483f789f48b3f",
+    "crates/mprove/src/shout_j_tests.rs": "30a14360a87c450d5a0d74c573ea1fc1c39dfb00854dc5afcfa23448e9ba9dfa",
+    "crates/mprove/examples/shout_composition_a.rs": "9bcc72ad323ebb3175c14f9daf2591f92e49ce0ec75927092eb214bae2731782"
+  },
+  "proof_sha256": {
+    "before": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+    "after": "a14990e029da0df66bea192dd87b7122528e54a072886204a2189a9d46813b43"
+  },
+  "proof_bytes": {
+    "before": 457220,
+    "after": 457220
+  },
+  "sections": {
+    "before": {
+      "budget": {
+        "offset": 20,
+        "bytes": 4,
+        "end": 24
+      },
+      "VS": {
+        "offset": 28,
+        "bytes": 8356,
+        "end": 8384
+      },
+      "registers": {
+        "offset": 8388,
+        "bytes": 48880,
+        "end": 57268
+      },
+      "RAM": {
+        "offset": 57272,
+        "bytes": 74840,
+        "end": 132112
+      },
+      "tape": {
+        "offset": 132116,
+        "bytes": 24856,
+        "end": 156972
+      },
+      "scan": {
+        "offset": 156976,
+        "bytes": 22504,
+        "end": 179480
+      },
+      "state": {
+        "offset": 179484,
+        "bytes": 2264,
+        "end": 181748
+      },
+      "shift": {
+        "offset": 181752,
+        "bytes": 5392,
+        "end": 187144
+      },
+      "store": {
+        "offset": 187148,
+        "bytes": 4316,
+        "end": 191464
+      },
+      "Shout": {
+        "offset": 191468,
+        "bytes": 4172,
+        "end": 195640
+      },
+      "Mosaic": {
+        "offset": 195644,
+        "bytes": 261576,
+        "end": 457220
+      }
+    },
+    "after": {
+      "budget": {
+        "offset": 20,
+        "bytes": 4,
+        "end": 24
+      },
+      "VS": {
+        "offset": 28,
+        "bytes": 8356,
+        "end": 8384
+      },
+      "registers": {
+        "offset": 8388,
+        "bytes": 48880,
+        "end": 57268
+      },
+      "RAM": {
+        "offset": 57272,
+        "bytes": 74840,
+        "end": 132112
+      },
+      "tape": {
+        "offset": 132116,
+        "bytes": 24856,
+        "end": 156972
+      },
+      "scan": {
+        "offset": 156976,
+        "bytes": 22504,
+        "end": 179480
+      },
+      "state": {
+        "offset": 179484,
+        "bytes": 2264,
+        "end": 181748
+      },
+      "shift": {
+        "offset": 181752,
+        "bytes": 5392,
+        "end": 187144
+      },
+      "store": {
+        "offset": 187148,
+        "bytes": 4316,
+        "end": 191464
+      },
+      "Shout": {
+        "offset": 191468,
+        "bytes": 4172,
+        "end": 195640
+      },
+      "Mosaic": {
+        "offset": 195644,
+        "bytes": 261576,
+        "end": 457220
+      }
+    }
+  },
+  "independent_parser_canaries_refused": [
+    "truncated",
+    "appended"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/recheck_receipts.py"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 0,
+      "log": "frozen.log",
+      "log_sha256": "7e5d5f3571b83798733efc8e262396a34fb213b542fd4604b365be0be62d1f62"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/conditional_ledger.py"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 0,
+      "log": "ledger.log",
+      "log_sha256": "5210a8c45e703ccfc742cf65fe68db6ea63fb3d522a2b54862530d0acef51fbe"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "shout_",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 0,
+      "log": "focused.log",
+      "log_sha256": "9133164befc3aa4ebf6a4d4ce0fd0eeb73f1f1fed7f8f4c547b0cd5ea7bed8c0"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--bin",
+        "magnetar-verify"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 0,
+      "log": "verify-build.log",
+      "log_sha256": "9d8848853c7d6e5e237235f6548a894e384332507fe80cadcdd612c4c564e6d3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/shout-9ae353e-lead-check/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/vk.bin",
+        "--proof",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/public.json",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 0,
+      "log": "honest.log",
+      "log_sha256": "dc8dc8d5913e6ba68279cabb79a226aba7527495f6fcd7c4a5cd0df8b91d4916"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/shout-9ae353e-lead-check/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/vk.bin",
+        "--proof",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/shout-last-high-limb.bin",
+        "--public",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/public.json",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 1,
+      "log": "shout-last-high-limb.log",
+      "log_sha256": "c0e031e3017a239119ecb4db2af17ddcd21d154d28db8f90abaa27f10046b2b3"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/shout-9ae353e-lead-check/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/vk.bin",
+        "--proof",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/truncated.bin",
+        "--public",
+        "/home/agent/workspace/repo/.shout-independent-74n9w6tt/artifacts/proof-size/shout-a/after/public.json",
+        "--cycles",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo/.shout-independent-74n9w6tt",
+      "exit": 1,
+      "log": "truncated.log",
+      "log_sha256": "e96c657baa13def7f3fb31a5918301d2a8d49367bd655915aa1cabcd13de9591"
+    }
+  ],
+  "native_guest_proofs_generated": 0,
+  "security_bits": "UNKNOWN",
+  "manifest_bits": 0,
+  "scope": "Frozen receipt/byte recheck and rebuilt actual verifier on existing AFTER proof; no large prove, speed gain or whole-system certificate."
+}
