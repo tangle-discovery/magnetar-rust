@@ -156,6 +156,114 @@ pub fn mle_eval_bits(table: &msumcheck::BitTab, point: &[K]) -> K {
     acc
 }
 
+/// Evaluate a packed Boolean table at a full F256 point without expanding
+/// the table into field elements. Both halves of every point coordinate
+/// are retained. The two equality tables use the canonical polynomial
+/// implementation and require O(2^ceil(n/2)) field elements of scratch.
+///
+/// This is the full-field companion of `mle_eval_bits`; callers choose
+/// their challenge support. Adding this helper does not change the active
+/// tape sampler, weighting factors, D4 codec or any security declaration.
+pub fn mle_eval_bits256(table: &msumcheck::BitTab, point: &[F256]) -> F256 {
+    let n = point.len();
+    assert_eq!(table.bits, 1usize << n, "packed MLE shape mismatch");
+    let k = n / 2;
+    let eq_low = mpoly::eq_table256(&point[..k]);
+    let eq_high = mpoly::eq_table256(&point[k..]);
+    let mut acc = F256::ZERO;
+    for (h, &eh) in eq_high.iter().enumerate() {
+        if eh == F256::ZERO {
+            continue;
+        }
+        let mut block = F256::ZERO;
+        for (l, &el) in eq_low.iter().enumerate() {
+            if table.bit((h << k) | l) {
+                block = block.add(el);
+            }
+        }
+        acc = acc.add(eh.mul(block));
+    }
+    acc
+}
+
+#[cfg(test)]
+mod packed_mle256_tests {
+    use super::*;
+
+    fn point(n: usize) -> Vec<F256> {
+        (0..n)
+            .map(|i| F256 {
+                lo: K(0x1234 + 7 * i as u128),
+                hi: K(0x9876 + 11 * i as u128),
+            })
+            .collect()
+    }
+
+    #[test]
+    fn packed_mle256_matches_dense_with_high_limbs() {
+        for n in 0..=10 {
+            let pt = point(n);
+            let bits: Vec<u8> = (0..1usize << n)
+                .map(|i| ((i.wrapping_mul(29) ^ (i >> 2) ^ 1) & 1) as u8)
+                .collect();
+            let table = msumcheck::BitTab::from_bytes(&bits);
+            assert_eq!(
+                mle_eval_bits256(&table, &pt),
+                mpoly::mle_eval256(&as_k(&bits), &pt),
+                "full-field packed/dense mismatch at {n} variables"
+            );
+            let low_point: Vec<K> = pt.iter().map(|p| p.lo).collect();
+            assert_eq!(
+                mle_eval_bits256(&table, &embed_point(&low_point)),
+                F256::from_k(mle_eval_bits(&table, &low_point)),
+                "embedded F128 compatibility mismatch at {n} variables"
+            );
+        }
+        // A coordinate projection makes loss of the high limb observable.
+        let table = msumcheck::BitTab::from_bytes(&[0, 1]);
+        let pt = point(1);
+        assert_eq!(mle_eval_bits256(&table, &pt), pt[0]);
+        assert_ne!(mle_eval_bits256(&table, &pt), F256::from_k(pt[0].lo));
+    }
+
+    #[test]
+    fn packed_mle256_preserves_d4_coordinate_order() {
+        // PB8 own cube is (u, col6); tape own cube is (col7, u).
+        // The seventh column bit is zero in the paired tape claim.
+        let lt = 2;
+        let pb: Vec<u8> = (0..1usize << (lt + 6))
+            .map(|i| ((i.wrapping_mul(17) ^ (i >> 3) ^ 1) & 1) as u8)
+            .collect();
+        let mut tape = msumcheck::BitTab::zeroed(1 << (lt + 7));
+        for (idx, &bit) in pb.iter().enumerate() {
+            if bit == 1 {
+                let u = idx & ((1 << lt) - 1);
+                let col = idx >> lt;
+                tape.set_bit(col | (u << 7));
+            }
+        }
+        let p = point(lt + 6);
+        let mut tape_point = p[lt..].to_vec();
+        tape_point.push(F256::ZERO);
+        tape_point.extend_from_slice(&p[..lt]);
+        let pb = msumcheck::BitTab::from_bytes(&pb);
+        assert_eq!(
+            mle_eval_bits256(&pb, &p),
+            mle_eval_bits256(&tape, &tape_point)
+        );
+        assert_eq!(
+            mle_eval_bits256(&tape, &tape_point),
+            mpoly::mle_eval256(&as_k(&tape.to_bytes()), &tape_point)
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "packed MLE shape mismatch")]
+    fn packed_mle256_rejects_wrong_shape() {
+        mle_eval_bits256(&msumcheck::BitTab::zeroed(4), &point(1));
+    }
+}
+
 /// Worker count for table fills (this run's speed program): available
 /// parallelism unless MAGNETAR_THREADS overrides. Fills write every output
 /// slot as a pure function of the input tables, chunked at FIXED
