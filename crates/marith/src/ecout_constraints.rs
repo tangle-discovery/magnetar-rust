@@ -21,6 +21,20 @@ use crate::visa::{alu_bits, ecall_kind};
 /// EC_A1[4..64] to vanish on that row upgrades this to the full u64 ABI range.
 /// No new columns, virtual instructions, memory writes or retirements arise.
 pub fn extend_s1(s1: &mut S1, cols: &Cols, z: &ZCols) -> Result<(), String> {
+    for (name, count) in [
+        ("tape.len", 4),
+        ("tapeoh.root", 8),
+        ("tape.byte", 64),
+        ("tape.zero", 64),
+        ("tape.valid", 1),
+    ] {
+        if s1.reg.entries().iter().filter(|e| e.name == name).count() != count {
+            return Err(format!("ECOUT requires canonical {name} base constraints"));
+        }
+    }
+    if z.w as u64 != cols.layout.total_cols() {
+        return Err("ECOUT column layout mismatch".into());
+    }
     if s1
         .reg
         .entries()

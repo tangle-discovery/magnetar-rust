@@ -1,0 +1,106 @@
+[
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production",
+    "exit": 0,
+    "wall_s": 0.09062093400279991,
+    "log": "build-rerun.log"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "/home/agent/workspace/repo/benches/tape-publicio-endpoints.rs",
+      "-L",
+      "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/repair.bin",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmvm-8e3e8785e0f923d0.rlib",
+      "--extern",
+      "marith=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "msumcheck=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mpoly=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmpoly-0111543d2c556284.rlib",
+      "--extern",
+      "mpcs=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmpcs-f767d63fb4af71b7.rlib",
+      "--extern",
+      "mspartan=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/.production/target/release/deps/libmspartan-96df263b05f7dc99.rlib"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 7.0725650130043505,
+    "log": "compile.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/repair.bin",
+      "--ecout-repair",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/small.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.3573984219983686,
+    "log": "small.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/repair.bin",
+      "--ecout-repair",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/all-lengths.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.33444591499574017,
+    "log": "all-lengths.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/repair.bin",
+      "--ecout-repair",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/no-output.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.12586392999946838,
+    "log": "no-output.log"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "-vV"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.0158590520004509,
+    "log": "rustc.log"
+  },
+  {
+    "argv": [
+      "lscpu"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.011760371999116614,
+    "log": "hardware.log"
+  }
+]

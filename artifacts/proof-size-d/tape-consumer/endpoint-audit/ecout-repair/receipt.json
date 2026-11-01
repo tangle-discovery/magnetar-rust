@@ -1,0 +1,207 @@
+{
+  "nativeSandboxID": "sandbox-63dcce7d571d",
+  "production_source": "61bb34e166db5547b8b552f0b1f8ac85460f258a",
+  "repair_source_parent": "639e2c3ef5d939587879670f1eec17d82c9abce5",
+  "repair_sources": {
+    "benches/tape-publicio-endpoints.rs": {
+      "sha256": "5248e34dfbc6779a6f05b62697322c1120c35cf0acfed526435b23101397eba3",
+      "bytes": 54457
+    },
+    "crates/marith/src/ecout_constraints.rs": {
+      "sha256": "13054cf92f9ee71a14834402d9a1b56391dd11b7aecb8cab74dc42d169f7c2a0",
+      "bytes": 2671
+    },
+    "crates/mprove/src/ecout_third_read.rs": {
+      "sha256": "8a61743c25c4f6319e0b3fe20c4a5a262a5b33ca506676e3ba6d86420eeb5afd",
+      "bytes": 13034
+    },
+    "artifacts/proof-size-d/tape-consumer/endpoint-audit/ecout-repair/run_repair.py": {
+      "sha256": "24235c3d00d085087620a8f03d027b29b8f07bc4e756d2d149031e3e2e54c8b7",
+      "bytes": 8485
+    },
+    "artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/source-registry.rs": {
+      "sha256": "e7e373d296ddbf465649e262cc27eea4570c161f94c50cb6d103e48762bd26e6",
+      "bytes": 21096
+    }
+  },
+  "production_sources": {
+    "crates/mprove/src/c3.rs": {
+      "sha256": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+      "bytes": 106530
+    },
+    "crates/mprove/src/pcs.rs": {
+      "sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+      "bytes": 73863
+    },
+    "crates/mprove/src/memstages.rs": {
+      "sha256": "766396a3c09f7f57782058e5233cf68d71540e918fb0745405fd046788843a64",
+      "bytes": 132136
+    },
+    "crates/mprove/src/memshape256.rs": {
+      "sha256": "ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3",
+      "bytes": 22905
+    },
+    "crates/mprove/src/memwire256.rs": {
+      "sha256": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+      "bytes": 89501
+    },
+    "crates/mprove/src/protocol3.rs": {
+      "sha256": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+      "bytes": 39208
+    },
+    "crates/mprove/src/tape_construction.rs": {
+      "sha256": "e5c19fd91497dabe3ca17e5e07d4b6c8d781b99202c03db6cd08aa76a914e06d",
+      "bytes": 26127
+    },
+    "crates/marith/src/trace.rs": {
+      "sha256": "2719ae41afebb9d24305c05f0ffdfa2a3426a451888f00816f45a20616bbd738",
+      "bytes": 35069
+    },
+    "crates/marith/src/s1.rs": {
+      "sha256": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+      "bytes": 37146
+    },
+    "crates/marith/src/s2.rs": {
+      "sha256": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
+      "bytes": 14118
+    },
+    "crates/marith/src/layout.rs": {
+      "sha256": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+      "bytes": 33669
+    },
+    "crates/marith/src/cols.rs": {
+      "sha256": "8282b11b054ac6459e361980a07ee41f0bcf4933ed4bddc9c6712c8755df6f43",
+      "bytes": 5784
+    },
+    "crates/marith/src/visa.rs": {
+      "sha256": "3d7f64e5267baa091563f37f84b810f9a2ee17d1640f4811713f0de5e1947450",
+      "bytes": 18841
+    },
+    "crates/mvm/src/interp.rs": {
+      "sha256": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+      "bytes": 28375
+    },
+    "crates/mvm/src/micro.rs": {
+      "sha256": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+      "bytes": 28804
+    },
+    "crates/mvm/src/virt.rs": {
+      "sha256": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8",
+      "bytes": 36594
+    }
+  },
+  "libraries": {
+    "mfield": {
+      "sha256": "d630c993ef298651b7f37c36a4132a5f1424959b4dc21da91777db357abdb11c",
+      "bytes": 666434
+    },
+    "mhash": {
+      "sha256": "972d3e3b9e0abd980c3d606dd7a3be5bfdad8c088d783e67ef5d28f625d96a8e",
+      "bytes": 209904
+    },
+    "mprove": {
+      "sha256": "2557836525f524aa41a8961b7cb84132a4c43e62bc08afb5aaa7a6753a7cde17",
+      "bytes": 9863798
+    },
+    "mvm": {
+      "sha256": "b805bcc10e0a21be804b1b07e9c28d48d0a1d47eeb4694368d5ba8e835298dbd",
+      "bytes": 823018
+    },
+    "marith": {
+      "sha256": "cd7a439c4a70ef17cc89215290dc46432b6bddf99fed07d027bf18e9af7a02ad",
+      "bytes": 946974
+    },
+    "msumcheck": {
+      "sha256": "776cf7498753c38ad050a72f061a147e25d898339465ec49ac9f51b68dfd1591",
+      "bytes": 973748
+    },
+    "mpoly": {
+      "sha256": "f462d567d8603b1af7304e68fc90d75cbd3de7b8a4d3ad1b0b694714d9a0a871",
+      "bytes": 96640
+    },
+    "mpcs": {
+      "sha256": "43ad8ca8030c9aa957d8078cc295e7b89c08d32bfb57c1dd06eb3a7005b79ec8",
+      "bytes": 2706792
+    },
+    "mspartan": {
+      "sha256": "4d8e91208acc5c3b5b56b2c977591a2f31a7fc578222346bc4042e3afa5616e7",
+      "bytes": 956248
+    }
+  },
+  "binary": {
+    "sha256": "d9898599ebfe2195504846e379a9312c1b75ba62de80060f31729867ab3fa8e9",
+    "bytes": 7253768
+  },
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu_max": "800000 100000",
+  "MAGNETAR_THREADS": 2,
+  "input_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "cases": [
+    {
+      "name": "small",
+      "elf": {
+        "sha256": "1c6b223140702a43d2ab47eff8521dd60c38aa44ec92beaaea204ecea7bf4c86",
+        "bytes": 260
+      },
+      "retired_instructions": 35,
+      "virtual_rows": 64,
+      "output_bytes": 10,
+      "new_rows": 61,
+      "new_g_leaves": 67,
+      "cryptographic_framing_rejections": 14,
+      "compiled_byte_len_valid_rejections": 4,
+      "invalid_length_rejections": 6,
+      "valid_length_calibrations": 8,
+      "construction_guards": 3,
+      "read_wire_bytes": 3144
+    },
+    {
+      "name": "all-lengths",
+      "elf": {
+        "sha256": "3b159d51e0aa9966382ce0474dd74d5ebced600b084073e2521b80ec3e08da83",
+        "bytes": 292
+      },
+      "retired_instructions": 43,
+      "virtual_rows": 64,
+      "output_bytes": 36,
+      "new_rows": 61,
+      "new_g_leaves": 67,
+      "cryptographic_framing_rejections": 14,
+      "compiled_byte_len_valid_rejections": 4,
+      "invalid_length_rejections": 6,
+      "valid_length_calibrations": 8,
+      "construction_guards": 3,
+      "read_wire_bytes": 3144
+    },
+    {
+      "name": "no-output",
+      "elf": {
+        "sha256": "be7cd769e951f5a4e43a864383665db8e38de90a617233f2f0dacbc2bda2a382",
+        "bytes": 132
+      },
+      "retired_instructions": 3,
+      "virtual_rows": 8,
+      "output_bytes": 0,
+      "new_rows": 61,
+      "new_g_leaves": 67,
+      "cryptographic_framing_rejections": 14,
+      "compiled_byte_len_valid_rejections": 0,
+      "invalid_length_rejections": 6,
+      "valid_length_calibrations": 8,
+      "construction_guards": 3,
+      "read_wire_bytes": 2664
+    }
+  ],
+  "scope": "actual CPU witness + repaired VS + original two-port Regs + fixed read reduced into one early G/Mosaic/ring/Ligerito; root full C3 activation OPEN",
+  "per_case_commitments": 1,
+  "new_committed_tables": 0,
+  "full_ABI_claim": false,
+  "full_system_established_bits": 0,
+  "target_bits": 120,
+  "NI_and_knowledge": "UNKNOWN",
+  "c309bb08b9af": "OPEN",
+  "performance_claim": false,
+  "cpu_cycle_measurement": "not measured; retired and virtual rows above are VM counts"
+}

@@ -1057,6 +1057,11 @@ fn ecout_repair_gate(elf_path: &str) {
     let cols = marith::cols::Cols::new(l.clone());
     let zc = marith::r1cs::ZCols::new(sys.a_rom, l.total_cols());
     let mut s1 = marith::s1::build_s1(&cols, &marith::visa::MachineConfig::FULL, &zc);
+    let mut incomplete = marith::s1::build_s1(&cols, &marith::visa::MachineConfig::FULL, &zc);
+    incomplete.reg = marith::constraints::ConstraintRegistry::new();
+    assert!(ecout_constraints::extend_s1(&mut incomplete, &cols, &zc).is_err());
+    let wrong_z = marith::r1cs::ZCols::new(sys.a_rom, l.total_cols() + 1);
+    assert!(ecout_constraints::extend_s1(&mut s1, &cols, &wrong_z).is_err());
     let old_rows = s1.mats.rows.len();
     ecout_constraints::extend_s1(&mut s1, &cols, &zc).unwrap();
     assert_eq!(s1.mats.rows.len() - old_rows, 61);
@@ -1065,12 +1070,9 @@ fn ecout_repair_gate(elf_path: &str) {
         .iter()
         .flat_map(|v| (0..8).map(move |i| (v >> i) & 1))
         .collect();
-    let write_row = records
-        .iter()
-        .position(|r| r.ecall_kind == 3)
-        .expect("gate needs output");
+    let write_row = records.iter().position(|r| r.ecall_kind == 3);
     let honest_row: Vec<_> = (0..l.total_cols() as usize)
-        .map(|c| sys.w_rows.bit_padded(write_row, c))
+        .map(|c| sys.w_rows.bit_padded(write_row.unwrap_or(0), c))
         .collect();
     let z = marith::r1cs::build_z(&honest_row, &xbits);
     assert!(s1
@@ -1081,27 +1083,31 @@ fn ecout_repair_gate(elf_path: &str) {
     let emit = cols
         .fl(marith::layout::flags_bits::ECALL_OH + marith::visa::ecall_kind::WRITE_OUTPUT)
         as usize;
-    assert_eq!(honest_row[emit], 1);
     let mut byte_rejections = 0;
-    for column in [
-        cols.tape_byte(0, 0),
-        cols.tape_byte(7, 0),
-        cols.tape_len(0),
-        cols.tape_valid(),
-    ] {
-        let mut row = honest_row.clone();
-        row[column as usize] ^= 1;
-        let z = marith::r1cs::build_z(&row, &xbits);
-        assert!(s1
-            .mats
-            .rows
-            .iter()
-            .any(|r| marith::r1cs::check_row(r, &z, &z).is_err()));
-        byte_rejections += 1;
+    if write_row.is_some() {
+        assert_eq!(honest_row[emit], 1);
+        for column in [
+            cols.tape_byte(0, 0),
+            cols.tape_byte(7, 0),
+            cols.tape_len(0),
+            cols.tape_valid(),
+        ] {
+            let mut row = honest_row.clone();
+            row[column as usize] ^= 1;
+            let z = marith::r1cs::build_z(&row, &xbits);
+            assert!(s1
+                .mats
+                .rows
+                .iter()
+                .any(|r| marith::r1cs::check_row(r, &z, &z).is_err()));
+            byte_rejections += 1;
+        }
     }
     // Isolated new-row range gates: no accepted false proof is constructed.
+    let mut range_row = honest_row.clone();
+    range_row[emit] = 1;
     for value in [0, 9, 15, 16, 1u64 << 63, u64::MAX] {
-        let mut row = honest_row.clone();
+        let mut row = range_row.clone();
         for bit in 0..64 {
             row[cols.a(marith::visa::alu_bits::EC_A1, bit) as usize] = ((value >> bit) & 1) as u8;
         }
@@ -1116,7 +1122,7 @@ fn ecout_repair_gate(elf_path: &str) {
             .any(|r| marith::r1cs::check_row(r, &z, &z).is_err()));
     }
     for value in 1u64..=8 {
-        let mut row = honest_row.clone();
+        let mut row = range_row.clone();
         for bit in 0..64 {
             row[cols.a(marith::visa::alu_bits::EC_A1, bit) as usize] = ((value >> bit) & 1) as u8;
         }
@@ -1190,6 +1196,25 @@ fn ecout_repair_gate(elf_path: &str) {
     let pending = ecout_third_read::verify(&mut tv, &cm_g, &l, &ml, &codes, &decoded).unwrap();
     assert_eq!(pending.leaves, pending_p.leaves);
     assert_eq!(pending.leaves.len(), 67);
+    assert_eq!(pending.cm_g, cm_g);
+    assert_eq!(pending.cycle_point, pending_p.cycle_point);
+    assert_eq!(pending.bit_point, pending_p.bit_point);
+    assert_eq!(pending.history_point, pending_p.history_point);
+    // Compact exact-point registry: fixed column/address prefix plus named suffix.
+    let leaf_registry = pending.leaves.iter().enumerate().map(|(i, leaf)| {
+        let (prefix, suffix) = if i == 66 {
+            ("\"q\"".to_owned(), "rho")
+        } else {
+            let width = leaf.point.len() - sys.log_t as usize;
+            let bits: Vec<_> = leaf.point[..width].iter().map(|x| {
+                assert!(x.hi.0 == 0 && x.lo.0 <= 1);
+                x.lo.0.to_string()
+            }).collect();
+            (format!("[{}]", bits.join(",")), if i < 64 { "r" } else { "rho" })
+        };
+        format!("{{\"occurrence\":{i},\"component\":{},\"code\":{},\"prefix\":{prefix},\"suffix\":\"{suffix}\",\"value\":\"{}\"}}", leaf.component, leaf.code, h(leaf.value))
+    }).collect::<Vec<_>>().join(",");
+    println!("ECOUT_LEAF_REGISTRY {{\"n\":{},\"a_rom\":{},\"a_ram\":30,\"cm_g\":\"{}\",\"r\":{},\"q\":{},\"rho\":{},\"leaves\":[{leaf_registry}]}}", sys.log_t, sys.a_rom, cm_g.iter().map(|b| format!("{b:02x}")).collect::<String>(), point(&pending.cycle_point), point(&pending.bit_point), point(&pending.history_point));
     assert_eq!(
         tp.challenge_field256(dom::MOSAIC),
         tv.challenge_field256(dom::MOSAIC)
@@ -1307,5 +1332,5 @@ fn ecout_repair_gate(elf_path: &str) {
     assert_eq!(plain.cycles(), retired as u64);
     assert_eq!(plain.output(), output);
     println!("ECOUT_REPAIR_CRYPTO_PASS retired={retired} virtual_rows={} output_bytes={} added_r1cs=61 authenticated_a1_leaves=64 register_leaves=3 rejected={rejections} wire={}B one_early_G=true; root C3 activation OPEN security0/120",records.len(),output.len(),wire.len());
-    println!("ECOUT_RANGE_BYTE_PASS valid_lengths=8 invalid_lengths=6 rejected_byte_len_valid={byte_rejections} strict_retired_equal=true");
+    println!("ECOUT_RANGE_BYTE_PASS valid_lengths=8 invalid_lengths=6 rejected_byte_len_valid={byte_rejections} construction_guards=3 strict_retired_equal=true");
 }
