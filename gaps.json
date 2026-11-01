@@ -40,7 +40,7 @@
       "router-subword-stores",
       "shout-bytecode"
     ],
-    "evidence": "Run j integrated fullF256 register/RAM/scan/state/router arithmetic,points,weights,codecs (7f7493c..ef4e46d), independently passing4Twist+3state/router+77library tests and native14selfcheck/binding/FIPS34. NewShout also uses fullF256. This narrows the mismatch; tape weighting/other active supports and complete per-reduction/PCS/noninteractive ledger still require audit. The prior4866/F128 charge is an inherited bound, not a current complete certificate. Manifest0 stays."
+    "evidence": "Run j integrated fullF256 register/RAM/scan/state/router arithmetic,points,weights,codecs (7f7493c..ef4e46d), independently passing4Twist+3state/router+77library tests and native14selfcheck/binding/FIPS34. NewShout also uses fullF256. This narrows the mismatch; tape weighting/other active supports and complete per-reduction/PCS/noninteractive ledger still require audit. The prior4866/F128 charge is an inherited bound, not a current complete certificate. Manifest0 stays. Run a source-bound audit43c609c, independently rerun on unchanged cryptographic files after wrapper repair: tape fresh-weight/direct-check degree union309/2^128 atlogT20/logOutput20/tapeAlloc7 yields119.728536972096conditional bits. This upper-bound budget does not certify120bits and is not an attack. Root manifest0 retained; tape lift and complete composition still open."
   },
   {
     "id": "virtual-segment-discharge",
@@ -63,7 +63,7 @@
       "security-bits",
       "fiat-shamir-standard-hash"
     ],
-    "evidence": "Historical SOUNDNESS.md350-360 multiplies rows1-15 byN_ch, later D6/extended notes exempt query/binding row15 using unnamed additive QROM treatment. Exact theorem/adversary regime and all loss terms remain unestablished; parameter arithmetic alone is not an end-to-end certificate."
+    "evidence": "Historical SOUNDNESS.md350-360 multiplies rows1-15 byN_ch, later D6/extended notes exempt query/binding row15 using unnamed additive QROM treatment. Exact theorem/adversary regime and all loss terms remain unestablished; parameter arithmetic alone is not an end-to-end certificate. Run a exact ledger distinguishes DFM multi-round inversion and CMS intermediate database bounds from a whole-system knowledge theorem. Root reproduced19negative calibration rejections and --require-full exit1; no extractor/adversary/interface certificate follows. Continuation s5 resumes the existing security session toward a constructive theorem/interface repair."
   },
   {
     "id": "single-evaluation-argument",
