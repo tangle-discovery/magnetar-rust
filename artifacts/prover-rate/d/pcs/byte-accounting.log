@@ -1,0 +1,6 @@
+PROOF_BYTES {"arm":0,"proof":473364,"mosaic":266664,"reduction_prefix":33288,"terminal_arguments":3,"terminal_bytes":233376,"log_t":8,"retired":133,"requested":4096}
+JOINT_BYTES {"framing":40,"source_rows":177152,"source_paths":55264,"joint_rounds":864,"joint_value":32,"terminal":160160,"total":393512,"reduction_prefix":33256,"partial_levels":1}
+JOINT_GEOMETRY originals=[LigeritoParams { dims: [(8, 6)], queries: 149, log_inv_rate: 3, basis: Tensor }, LigeritoParams { dims: [(1, 6)], queries: 149, log_inv_rate: 3, basis: Lagrange }, LigeritoParams { dims: [(0, 6)], queries: 149, log_inv_rate: 3, basis: Lagrange }] terminal=LigeritoParams { dims: [(4, 6)], queries: 149, log_inv_rate: 3, basis: Tensor }
+PROOF_BYTES {"arm":1,"proof":633468,"mosaic":426768,"reduction_prefix":33256,"terminal_arguments":1,"terminal_bytes":160160,"log_t":8,"retired":133,"requested":4096}
+SECTION_BYTES before=[4, 8620, 52548, 78176, 26060, 24144, 2424, 5588, 4640, 4436, 266664] after=[4, 8620, 52548, 78176, 26060, 24144, 2424, 5588, 4640, 4436, 426768]
+BYTE_ACCOUNTING_PASS

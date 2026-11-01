@@ -1,0 +1,48 @@
+{
+  "base": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "worker_modules_commit": "79d77df283f653ccfc7332e4ed4a8f30e09814b3",
+  "status": "detached local experiment; uncommitted source identified individually; root integration pending",
+  "source_files": {
+    "crates/mpcs/src/evalarg.rs": {
+      "sha256": "8570cfee14f20550fa569f7f61fcfe9f1f89853f0d871667f9801790cfbab0dd",
+      "bytes": 117745
+    },
+    "crates/mprove/src/c3.rs": {
+      "sha256": "e94032d0e8e4ae386cd0555c08010918e3d9d10da189573ba717c7cce024d4cc",
+      "bytes": 106521
+    },
+    "crates/mprove/src/pcs.rs": {
+      "sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+      "bytes": 73863
+    },
+    "crates/mprove/src/pcs/total.rs": {
+      "sha256": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+      "bytes": 11955
+    },
+    "crates/mprove/src/pcs/total/tests.rs": {
+      "sha256": "32e8e452f07f9fe84430e6ab04b4f0beb607fb81c3c5ed1293928064286d60ec",
+      "bytes": 5836
+    },
+    "crates/mprove/src/preprocess.rs": {
+      "sha256": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb",
+      "bytes": 10636
+    },
+    "scripts/check-current-binding.rs": {
+      "sha256": "fd97e80f7b3700546e56c8ff68032cd22d32f9737ade2f4693594b44303d9982",
+      "bytes": 5539
+    },
+    "crates/mpcs/src/evalarg/total.rs": {
+      "sha256": "147d9898b49befac71595fa0a78a120339f80bc74653ccec1831a8c78b36d341",
+      "bytes": 19410
+    },
+    "crates/mpcs/src/evalarg/total/tests.rs": {
+      "sha256": "888fbec3c703d30ecae2efbaa6273726a58b83cc5f2de08ef6154cdc4d26884b",
+      "bytes": 12047
+    }
+  },
+  "patches": {
+    "mprove-seam-final.patch": "6fd36489011941d82a464944c2af720d7af103771d265d58e99a5b7a05a27195",
+    "c3-integration-final.patch": "24ffe292d8937537904c089f9450fa37c7e58b0c94c2ac28dcd3b2d1f2e4eff0",
+    "current-binding-helper-final.patch": "ec322818fc54a0820286eb27b5b705f81ac20211b6fc438a9fecda22042066fb"
+  }
+}

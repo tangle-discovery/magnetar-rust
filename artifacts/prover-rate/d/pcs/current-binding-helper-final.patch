@@ -1,0 +1,24 @@
+diff --git a/scripts/check-current-binding.rs b/scripts/check-current-binding.rs
+index 5b13d24..1e72d7c 100644
+--- a/scripts/check-current-binding.rs
++++ b/scripts/check-current-binding.rs
+@@ -12,17 +12,15 @@ fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
+ 
+ fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Proof) -> F {
+     let extra = c3::stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
+-    let (_, _, l) = pcs::mosaic_layout_for(vk.log_rows_rom, p.log2_t, &extra).unwrap();
+     let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
+-    let len = pcs::pcs_wire_len(&p.mosaic_section, l, rom_log as usize + 6).unwrap();
+-    let opening = pcs::pcs_proof_from_bytes(&p.mosaic_section[..len], p.log2_t, vk.log_rows_rom, &extra).unwrap();
++    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram - 1).unwrap();
+     let vs = protocol3::vs_proof_from_bytes(&p.vs_section).unwrap();
+     let (dual, _, _) = protocol3::build_dual_relation(vk.log_rows_rom, p.log2_t).unwrap();
+     let s = dual.log_q();
+     let m = dual.log_m();
+     assert!(s > 0, "fixture must have an instance round");
+     let mut ts = Transcript::new(c3::C3_TRANSCRIPT);
+-    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.cm_g).unwrap();
++    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.witness.cm_g).unwrap();
+     ts.absorb_u32(dom::VSO, vk.log_rows_rom);
+     ts.absorb_u32(dom::VSO, p.log2_t);
+     ts.absorb_bytes(dom::VSO, input);

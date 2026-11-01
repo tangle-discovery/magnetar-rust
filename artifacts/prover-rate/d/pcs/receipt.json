@@ -1,0 +1,85 @@
+{
+  "validity": "PARTIAL_EXPERIMENTAL",
+  "source_base": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "lower_recovery_commit": "79d77df283f653ccfc7332e4ed4a8f30e09814b3",
+  "workspace_suites": 62,
+  "workspace_passed": 574,
+  "workspace_failed": 0,
+  "workspace_ignored": 2,
+  "selfcheck": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "terminal_arguments": {
+    "before": 3,
+    "after": 1
+  },
+  "proof_bytes": {
+    "before": 473364,
+    "after": 633468,
+    "delta": 160104
+  },
+  "mosaic_bytes": {
+    "before": 266664,
+    "after": 426768
+  },
+  "key_bytes": 155,
+  "requested": 4096,
+  "trace_log2": 8,
+  "retired": 133,
+  "inventory": {
+    "G": 315,
+    "ROM": 1,
+    "RAM0": 2,
+    "total": 318
+  },
+  "native": {
+    "honest_per_arm": 1,
+    "rejections_per_arm": 5,
+    "kernel_read_denials_per_arm": 3
+  },
+  "established_full_system_security_bits": 0,
+  "target_security_bits": 120,
+  "profile_2e20": "UNKNOWN",
+  "rate": "UNKNOWN",
+  "independent_root_remeasurement": "PENDING",
+  "root_integration": "PENDING",
+  "theorem": "OPEN adaptive multi-oracle extraction and NI composition; virtual construction repair remains separate",
+  "checks": {
+    "release_build": {
+      "path": "candidate-final-build.log",
+      "sha256": "70b266ae69e64e9da3aefc57459793c7668f2c1989eb71d133c257e46b8a82da"
+    },
+    "selfcheck": {
+      "path": "candidate-final-selfcheck.log",
+      "sha256": "45a0d9dcef4a415faa3e0c741da3ff7f94dbe9f6cfabf18c45d63e456ba9f00e"
+    },
+    "binding": {
+      "path": "candidate-final-binding.log",
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    "workspace": {
+      "path": "candidate-workspace-tests.log",
+      "sha256": "ebf60df51cbdba8f9423a6f7ef045413218ab4421f02301835a88e60a68a7975"
+    },
+    "native_before": {
+      "path": "native-before.log",
+      "sha256": "b6cca838354cb36fc80f6f30384fdf0d5db5d375d8c8bc573d8c0558323cc0b3"
+    },
+    "native_after": {
+      "path": "native-after.log",
+      "sha256": "a965726b5204f3ee37ca77fad570dc555861213ac4a299d1f4f7b7bfe444fedb"
+    },
+    "bytes": {
+      "path": "byte-accounting.log",
+      "sha256": "77048f1443c978cf96ade013bc15f76d5c538c511c135005725c4bdb67b32d2c"
+    },
+    "calibration": {
+      "path": "assessor-calibration.log",
+      "sha256": "695ab1920caee8336c2e246dc4691e9bd0ad5de02dab839afd626cd7f40ffee0"
+    }
+  },
+  "candidate_manifest": "candidate-source.json",
+  "scope": "Actual source is identified by base+proposed patches and file digests, not an integrated candidate SHA. Native timings are diagnostic wall observations, not a rate claim."
+}

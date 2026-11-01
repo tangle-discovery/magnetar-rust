@@ -67,6 +67,11 @@ fn mixed_bases_sizes_joint_roundtrip_and_rejections() {
         tv.challenge_field256(dom::PCS)
     );
     let bytes = proof.to_bytes(&statements).unwrap();
+    let ledger = byte_breakdown(&statements).unwrap();
+    assert_eq!(ledger.total, bytes.len());
+    assert_eq!(ledger.framing + ledger.source_rows + ledger.source_paths
+        + ledger.joint_rounds + ledger.joint_value + ledger.terminal, bytes.len());
+    assert_eq!(ledger.terminal, proof.terminal.to_bytes(&terminal_params).len());
     let decoded = TotalProof::from_bytes(&bytes, &statements).unwrap();
     assert_eq!(bytes, decoded.to_bytes(&statements).unwrap());
     assert!(verify(&statements, &decoded, &mut transcript()));
@@ -120,6 +125,9 @@ fn mixed_bases_sizes_joint_roundtrip_and_rejections() {
     let mut bad = proof.clone();
     bad.terminal.w = bad.terminal.w.add(F256::ONE);
     assert!(!verify(&statements, &bad, &mut transcript()));
+    let mut malformed = proof.clone();
+    malformed.terminal.roots.push([0; 32]);
+    assert!(malformed.to_bytes(&statements).is_none());
     let mut bad_prefix = transcript();
     bad_prefix.absorb_bytes(dom::PROOF_INIT, b"wrong output");
     assert!(!verify(&statements, &proof, &mut bad_prefix));
@@ -310,6 +318,7 @@ fn joint_terminal_uses_canonical_recursion() {
         tv.challenge_field256(dom::PCS)
     );
     let bytes = proof.to_bytes(&statements).unwrap();
+    assert_eq!(byte_breakdown(&statements).unwrap().total, bytes.len());
     assert!(verify(
         &statements,
         &TotalProof::from_bytes(&bytes, &statements).unwrap(),

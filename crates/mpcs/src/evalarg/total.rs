@@ -49,6 +49,48 @@ pub struct TotalProof {
     pub terminal: LigeritoProof,
 }
 
+/// Exact wire bytes derived from the verifier's oracle list, including fully
+/// revealed small oracles (whose query count is clamped to their row count).
+/// This is codec accounting, not an extraction or soundness certificate.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ByteBreakdown {
+    pub framing: usize,
+    pub source_rows: usize,
+    pub source_paths: usize,
+    pub joint_rounds: usize,
+    pub joint_value: usize,
+    pub terminal: usize,
+    pub total: usize,
+}
+
+pub fn byte_breakdown(statements: &[Statement]) -> Result<ByteBreakdown, String> {
+    let (ml, terminal) = geometry(statements)?;
+    let count = || -> Option<ByteBreakdown> {
+        let mut rows = 0usize;
+        let mut paths = 0usize;
+        for s in statements {
+            let q = query_count(&s.params, 0);
+            rows = rows.checked_add(q.checked_mul(matrix_cols(&s.params, 0))?.checked_mul(16)?)?;
+            let depth = (s.params.dims[0].0 + s.params.log_inv_rate) as usize;
+            paths = paths.checked_add(q.checked_mul(depth)?.checked_mul(32)?)?;
+        }
+        let mut last = terminal.r_levels().checked_mul(32)?;
+        for (i, &(mu, _)) in terminal.dims.iter().enumerate() {
+            let q = query_count(&terminal, i);
+            let row = matrix_cols(&terminal, i).checked_mul(16)?;
+            let path = (mu as usize + terminal.log_inv_rate as usize).checked_mul(32)?;
+            last = last.checked_add(q.checked_mul(row.checked_add(path)?)?)?;
+        }
+        last = last.checked_add((terminal.dims[0].0 as usize).checked_mul(96)?)?.checked_add(32)?;
+        let joint_rounds = ml.l().checked_mul(96)?;
+        let total = 40usize.checked_add(rows)?.checked_add(paths)?
+            .checked_add(joint_rounds)?.checked_add(32)?.checked_add(last)?;
+        Some(ByteBreakdown { framing: 40, source_rows: rows, source_paths: paths,
+            joint_rounds, joint_value: 32, terminal: last, total })
+    };
+    count().ok_or_else(|| "total PCS: wire length overflow".into())
+}
+
 fn geometry(statements: &[Statement]) -> Result<(MosaicLayout, LigeritoParams), String> {
     if statements.is_empty() || statements.len() > MAX_TABLES {
         return Err("total PCS: table count outside 1..=64".into());
@@ -389,10 +431,17 @@ impl TotalProof {
         }
         out.extend_from_slice(&self.terminal_value.canonical_bytes());
         out.extend_from_slice(&self.terminal.to_bytes(&params));
+        if out.len() != byte_breakdown(statements).ok()?.total {
+            return None;
+        }
         Some(out)
     }
 
     pub fn from_bytes(bytes: &[u8], statements: &[Statement]) -> Option<Self> {
+        // Reject a truncated/extended message before allocating any row vectors.
+        if bytes.len() != byte_breakdown(statements).ok()?.total {
+            return None;
+        }
         let (ml, params) = geometry(statements).ok()?;
         let mut c = Cursor {
             data: bytes,

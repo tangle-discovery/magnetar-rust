@@ -1,0 +1,162 @@
+{
+  "canary-build.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "canary-build.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "observations.json": {
+    "sha256": "54c0ccef0eee42c7d3057376eed82c794af0a96adf72a322335e02139b7cd4fa",
+    "bytes": 6027
+  },
+  "read-denial.stdout": {
+    "sha256": "071369135a6d092ed758d1d041b4785f30d59611e6620f6f268312cef32f13dd",
+    "bytes": 361
+  },
+  "read-denial.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "preprocess.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "preprocess.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "preprocess-other.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "preprocess-other.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "prove.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "prove.stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "honest.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "honest.stderr": {
+    "sha256": "4cf4403f5e4062c9895d4bf2f9c064d7b842006f0559867ff5d97fdea0aeaa59",
+    "bytes": 38
+  },
+  "byteflip.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "byteflip.stderr": {
+    "sha256": "8ef060b5708b8721354aaa8585895d3696d303b6c322d16f25e9702103c387b3",
+    "bytes": 98
+  },
+  "wrong-output.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "wrong-output.stderr": {
+    "sha256": "11821534cdc47916d2b0a7cfae0deeae1c3f176310e7013ccc914b7ea1a4bd42",
+    "bytes": 93
+  },
+  "cross-program.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "cross-program.stderr": {
+    "sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+    "bytes": 85
+  },
+  "stale-rom-root.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stale-rom-root.stderr": {
+    "sha256": "061decae64d5803ce95c48bbd985b10fc0ee537ce880bc58abd81dbb0a599b47",
+    "bytes": 93
+  },
+  "stale-ram0-root.stdout": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "stale-ram0-root.stderr": {
+    "sha256": "1e930ffd6d32c5021d4b23d2be9fb898bd608350dd17d5ce1197237ab86adbdd",
+    "bytes": 93
+  },
+  "verifier/magnetar-verify": {
+    "sha256": "76534485a13c8d641bdec17d7a5210d1e995d9bdd8e8c0c5d2809e8b954738a0",
+    "bytes": 1918816
+  },
+  "verifier/read-canary": {
+    "sha256": "7de6001cdd6e4ecb02f81e735614ed115007631bd025c3835e32c20bbc09a56e",
+    "bytes": 4546528
+  },
+  "verifier/vk.bin": {
+    "sha256": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "bytes": 155
+  },
+  "verifier/other-vk.bin": {
+    "sha256": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "bytes": 155
+  },
+  "verifier/proof.bin": {
+    "sha256": "fff3891d495a66924aaed60bf26622c827d30748ea90c5150b23056f0e7ce260",
+    "bytes": 473364
+  },
+  "verifier/public.json": {
+    "sha256": "e197637f7b6ff70234d7fb297e4893940a6c86904e2ec9a3b17fe971c9cbf25c",
+    "bytes": 187
+  },
+  "verifier/wrong-output.json": {
+    "sha256": "aa372e451ddbfe4f7bf780c255b2645106dbda7abb82677303fc3b7e8ea3b7c5",
+    "bytes": 187
+  },
+  "verifier/byteflip.bin": {
+    "sha256": "b44cf7e3f05f7cd38a87444fd45bc40979ee602074f7a8247252eeb46e8b9cfa",
+    "bytes": 473364
+  },
+  "verifier/stale-rom-root.bin": {
+    "sha256": "1cc2b60de7d3545587651196e56b1ea4d937745ea08eaf4f3fa3317e6fd1e784",
+    "bytes": 155
+  },
+  "verifier/stale-ram0-root.bin": {
+    "sha256": "4bb3969d041fc85ff1e4b73dc802bff20137d19e2bf175399402a1a629c78f5f",
+    "bytes": 155
+  },
+  "producer/seed.bin": {
+    "sha256": "dda6271ba0dcd9ee624f18df8f629b6bae08d208b017b50e06e6128d47e28641",
+    "bytes": 32
+  },
+  "producer/magnetar-preprocess": {
+    "sha256": "51b14c861f541e860aba477852af0ecb9429c8130cdde190bf7f85dd4a4aa04a",
+    "bytes": 1350504
+  },
+  "producer/magnetar-prove": {
+    "sha256": "4ee3f96f67a56b26fd457c2122347dc168c0f6f7d9a54bfb5c91062eda5df077",
+    "bytes": 3861864
+  },
+  "guests/committed/fibonacci.elf": {
+    "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "bytes": 4232
+  },
+  "guests/committed/hot-cell-increment.elf": {
+    "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",
+    "bytes": 4208
+  },
+  "Cargo.lock": {
+    "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "bytes": 3266
+  },
+  "crates/mprove/src/c3.rs": {
+    "sha256": "3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9",
+    "bytes": 108388
+  }
+}
