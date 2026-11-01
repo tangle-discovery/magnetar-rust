@@ -1,0 +1,14 @@
+{
+  "sandbox": "sandbox-765848a73a83",
+  "runtime": {
+    "node": "magnetar-rust-sandbox-20261101a:s11:s0",
+    "checkpoint": "owner-checkpoint-5",
+    "at": "2026-11-01T04:09:46.625Z"
+  },
+  "id": "retained-session-3ae9997077a4ba07541e4087dbc005c1159597d72868ea683012e558ac685015",
+  "workspaceRoot": "/home/agent/workspace",
+  "createdAt": "2026-11-01T04:09:06.255Z",
+  "lastAccessedAt": "2026-11-01T04:09:07.014Z",
+  "providerSessionId": "01a1954b-f965-79b0-b6df-7da9e2d4fd9d",
+  "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/66d03983e9397d62f0dda67e0dad69edf3e91cee66417a7efe254cfd7aa75cde"
+}

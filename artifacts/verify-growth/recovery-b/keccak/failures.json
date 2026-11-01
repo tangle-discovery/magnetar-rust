@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "rg --files repo/inputs repo/work/verify-growth | head -100",
+      "max_output_tokens": 4000
+    },
+    "error": "rg: repo/inputs: No such file or directory (os error 2); rg: repo/work/verify-growth: No such file or directory (os error 2)",
+    "repair": "Read /home/agent/inputs; exact source git show"
+  },
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "rg --files /home/agent/workspace /home/agent/.sidecar | rg '(commission\\.md|recovery-b/|route-report|profile-examples)'",
+      "max_output_tokens": 4000
+    },
+    "error": "rg: /home/agent/.sidecar: Permission denied (os error 13)",
+    "repair": "Read explicitly mounted input paths"
+  },
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "ls /opt/cache/cargo/bin /opt/cache/rustup/toolchains",
+      "max_output_tokens": 2000
+    },
+    "error": "exit2: ls cannot access both paths: No such file or directory",
+    "repair": "Recover pinned toolchain fresh"
+  },
+  {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "cat repo/.cargo/config.toml repo/guests/rv64i.json repo/guests/link.ld",
+      "max_output_tokens": 3000
+    },
+    "error": "cat: repo/guests/rv64i.json: No such file or directory",
+    "repair": "Use inherited target riscv64imac-unknown-none-elf with all non-I features disabled"
+  }
+]
