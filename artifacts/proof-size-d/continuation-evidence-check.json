@@ -1,6 +1,7 @@
 {
   "refs": {
     "bytes": "e8b4820062b516cd87166fa06975698f5a96038d",
+    "root_matched_bytes": "7037f88702cf8ee0a30d7bc850c4f4c54867c5ca",
     "ledger": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
     "shout": "9b39dde4a48a1f19905ac35ddd5383436a62a167"
   },
@@ -291,6 +292,198 @@
     "different_vk": true,
     "terminal_and_current_protocol_diff_empty": true,
     "current_repaired_e20_bytes": "UNKNOWN"
+  },
+  "root_matched": {
+    "cases": {
+      "before": {
+        "total_bytes": 489492,
+        "leaf_count": 2816,
+        "framing_bytes": 60,
+        "sections": [
+          {
+            "name": "requested_cycles",
+            "offset": 20,
+            "bytes": 4
+          },
+          {
+            "name": "VS",
+            "offset": 28,
+            "bytes": 8884
+          },
+          {
+            "name": "registers",
+            "offset": 8916,
+            "bytes": 56216
+          },
+          {
+            "name": "RAM",
+            "offset": 65136,
+            "bytes": 81512
+          },
+          {
+            "name": "tape",
+            "offset": 146652,
+            "bytes": 27248
+          },
+          {
+            "name": "scan",
+            "offset": 173904,
+            "bytes": 25784
+          },
+          {
+            "name": "state",
+            "offset": 199692,
+            "bytes": 2584
+          },
+          {
+            "name": "shift",
+            "offset": 202280,
+            "bytes": 5784
+          },
+          {
+            "name": "store",
+            "offset": 208068,
+            "bytes": 4964
+          },
+          {
+            "name": "Shout",
+            "offset": 213036,
+            "bytes": 4700
+          },
+          {
+            "name": "Mosaic",
+            "offset": 217740,
+            "bytes": 271752
+          }
+        ],
+        "codec_bytes": {
+          "magic": 4,
+          "u32": 5936,
+          "F256": 246336,
+          "hash": 32,
+          "F128": 177152,
+          "merkle_path": 60032
+        },
+        "proof_sha256": "81260ba99e19adca18545506932c1ae1e27e3283431872ce58b1d3ce9392bf68",
+        "controls": {
+          "wrong_total": "REJECTED",
+          "dropped_leaf": "REJECTED",
+          "leaf_overlap": "REJECTED",
+          "boolean_width": "REJECTED",
+          "wrong_digest": "REJECTED",
+          "wrong_section_payload": "REJECTED",
+          "wrong_framing": "REJECTED"
+        }
+      },
+      "after": {
+        "total_bytes": 504564,
+        "leaf_count": 2818,
+        "framing_bytes": 60,
+        "sections": [
+          {
+            "name": "requested_cycles",
+            "offset": 20,
+            "bytes": 4
+          },
+          {
+            "name": "VS",
+            "offset": 28,
+            "bytes": 8884
+          },
+          {
+            "name": "registers",
+            "offset": 8916,
+            "bytes": 56216
+          },
+          {
+            "name": "RAM",
+            "offset": 65136,
+            "bytes": 81512
+          },
+          {
+            "name": "tape",
+            "offset": 146652,
+            "bytes": 27248
+          },
+          {
+            "name": "scan",
+            "offset": 173904,
+            "bytes": 25784
+          },
+          {
+            "name": "state",
+            "offset": 199692,
+            "bytes": 2584
+          },
+          {
+            "name": "shift",
+            "offset": 202280,
+            "bytes": 5784
+          },
+          {
+            "name": "store",
+            "offset": 208068,
+            "bytes": 4964
+          },
+          {
+            "name": "Shout",
+            "offset": 213036,
+            "bytes": 4700
+          },
+          {
+            "name": "Mosaic",
+            "offset": 217740,
+            "bytes": 286824
+          }
+        ],
+        "codec_bytes": {
+          "magic": 4,
+          "u32": 5936,
+          "F256": 262688,
+          "hash": 32,
+          "F128": 177152,
+          "merkle_path": 58752
+        },
+        "proof_sha256": "f3f04ca6195bbb3dc9eb9351a68a10ad03377585b926a86500c59f43cdafcfb8",
+        "controls": {
+          "wrong_total": "REJECTED",
+          "dropped_leaf": "REJECTED",
+          "leaf_overlap": "REJECTED",
+          "boolean_width": "REJECTED",
+          "wrong_digest": "REJECTED",
+          "wrong_section_payload": "REJECTED",
+          "wrong_framing": "REJECTED"
+        }
+      }
+    },
+    "delta_bytes": 15072,
+    "section_delta": {
+      "requested_cycles": 0,
+      "VS": 0,
+      "registers": 0,
+      "RAM": 0,
+      "tape": 0,
+      "scan": 0,
+      "state": 0,
+      "shift": 0,
+      "store": 0,
+      "Shout": 0,
+      "Mosaic": 15072
+    },
+    "source_before": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+    "source_after": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "trace": {
+      "requested_cycles": 8192,
+      "retired_rv64i": 258,
+      "padded_micro_rows": 512,
+      "first_halted_index": 258,
+      "halted_rows": 254,
+      "a_rom": 6,
+      "mosaic_log_bits": 22,
+      "output": "4f1c2b4afbdeadf8"
+    },
+    "child_command_exits_checked": 13,
+    "child_native_controls": 10
   },
   "physical_identity": {
     "bytes": {

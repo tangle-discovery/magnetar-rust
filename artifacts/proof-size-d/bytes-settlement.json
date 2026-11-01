@@ -1,0 +1,74 @@
+{
+  "kind": "settled-runtime-bytes-receipt",
+  "runtime_receipt": {
+    "id": "magnetar-rust-sandbox-20261101d:s2:s4",
+    "assignmentId": "ordinal:1",
+    "identity": {
+      "profileDigest": "sha256:d123ed354caf212e3fddfd3b2368ec5865191209d8c73c559a4b465d00f7f7df",
+      "taskDigest": "sha256:0cd798b18eaa3e06031d29b5804817c022b40d949adcbbdaaedaa0546fb5a1ce"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:d123ed354caf212e3fddfd3b2368ec5865191209d8c73c559a4b465d00f7f7df",
+      "effectiveProfileDigest": "sha256:254f88348919fa70bd9d706a0b426785115c9e3df33965c48ed12aeb4ae34474",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-b443c9e3a5ba"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s2:s4:attempt:b884d873-ab7b-4e4b-9423-41656c8343fc",
+        "materializationReceiptDigest": "sha256:b72002af722baadf8fed7bfa8133e10fefac807950b90207de83543c11a0d83c",
+        "bindingDigest": "sha256:b86552bb7212f65c4e80d3b758cdfc2307bc2d2bb0afaaa72274aef0004001b8",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      },
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s2:s4:attempt:3b6db6c3-c0f2-441d-b30d-9c222264ac93",
+        "materializationReceiptDigest": "sha256:b72002af722baadf8fed7bfa8133e10fefac807950b90207de83543c11a0d83c",
+        "bindingDigest": "sha256:563beace57a3a77bb0fbe3d1c79b6788695a33254d0817f0a57e6d40af6a94a8",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "settledAt": 1793536128347,
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "status": "done",
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "score": 1,
+    "valid": true,
+    "outRef": "sha256:bd2e985cd20fdc61e8540d2fae7aa933254fb40e50d1c36e3c5dc51595c2dcf1"
+  },
+  "scope": "Read only after settlement. Runtime confirms native mapping. Zero instrumentation spend counters are not a true cost/usage measurement; actual cost UNKNOWN. Root alone monitors live descendants."
+}
