@@ -1,0 +1,113 @@
+[
+  {
+    "file": "repo/artifacts/communicator-d/reader-revised-1.txt",
+    "answers": [
+      "Keep Magnetar as a prototype; measure proving stages and fix the mathematical and build gaps.",
+      "High confidence in that recommendation; eventual security and performance remain uncertain, and the latest independent check failed.",
+      "Reconsider when all 36 claims and security arguments are settled, checks pass within budget, and measured costs suit our workload."
+    ],
+    "quotedCount": 7,
+    "listedCount": 7,
+    "items": [
+      "“120-bit bound”",
+      "“established bits”",
+      "“key”",
+      "“repairs how proof checks connect”",
+      "“arithmetic and error accounting”",
+      "“Root”",
+      "the unfinished sentence ending “repeated rows added after”."
+    ]
+  },
+  {
+    "file": "repo/artifacts/communicator-d/reader-revised-2.txt",
+    "answers": [
+      "1. Keep Magnetar as a research prototype; measure its stages and require completed mathematical arguments and independent acceptance before adoption.",
+      "2. Confidence in that recommendation is high; future security and performance remain uncertain, and the latest independent check failed.",
+      "3. Reconsider when all 36 claims are settled, the security argument and independent checks pass, instruction budgets are met, and measured costs suit my workload."
+    ],
+    "quotedCount": 6,
+    "listedCount": 6,
+    "items": [
+      "“120-bit bound”",
+      "“0 established bits”",
+      "“proof and key”",
+      "“repairs how proof checks connect”",
+      "“arithmetic and error accounting”",
+      "the unfinished sentence ending “repeated rows added after”."
+    ]
+  },
+  {
+    "file": "repo/artifacts/communicator-d/expert-reader-1.txt",
+    "answers": [
+      "1. Keep Magnetar experimental; prioritize construction and security repairs plus diagnostic measurement before speed tuning.",
+      "2. High confidence in deferring adoption; production readiness and whole-system security remain unestablished.",
+      "3. Reconsider when gaps close, the complete 120-bit argument is independently checked, and the unchanged outside check passes."
+    ],
+    "quotedCount": 0,
+    "listedCount": 26,
+    "items": [
+      "construction repairs",
+      "diagnostic measurement",
+      "120-bit security",
+      "conditional commitment-check levels",
+      "native selfchecks",
+      "hash-output cases",
+      "binding rejection controls",
+      "recorded sources",
+      "witness recovery",
+      "oracle assumptions",
+      "noninteractive security",
+      "run c’s second candidate",
+      "Keccak",
+      "proof size",
+      "virtual values",
+      "committing values",
+      "commitment evaluations combined into one argument",
+      "complete error ledger",
+      "implemented transcript",
+      "extraction",
+      "finite constants",
+      "adversary-query budget",
+      "Merkle-path guests",
+      "genuinely executed traces",
+      "true-trace scaling",
+      "verification without the program."
+    ]
+  },
+  {
+    "file": "repo/artifacts/communicator-d/expert-reader-2.txt",
+    "answers": [
+      "1. Keep Magnetar as a research prototype; prioritize construction/security repairs and measurement, then speed tuning.",
+      "2. High confidence in deferring production; readiness is unknown, security assurance is incomplete, and the outside check failed.",
+      "3. Reconsider after the gaps close, an independent check confirms the complete 120-bit argument, and the unchanged outside check passes."
+    ],
+    "quotedCount": 24,
+    "listedCount": 24,
+    "items": [
+      "“construction repairs”",
+      "“120-bit security”",
+      "“ten conditional commitment-check levels”",
+      "“native selfchecks”",
+      "“hash-output cases”",
+      "“binding rejection controls”",
+      "“recorded sources”",
+      "“witness recovery”",
+      "“oracle assumptions”",
+      "“noninteractive security obligations”",
+      "“run c’s second candidate”",
+      "“Keccak”",
+      "“virtual values”",
+      "“committing them”",
+      "“commitment evaluations combined into one argument”",
+      "“complete error ledger”",
+      "“implemented transcript”",
+      "“extraction and finite constants”",
+      "“numeric adversary-query budget”",
+      "“faithful Keccak and Merkle-path guests”",
+      "“genuinely executed traces”",
+      "“120-bit implementation argument”",
+      "“true-trace scaling”",
+      "“verification without the program”."
+    ]
+  }
+]

@@ -1,0 +1,504 @@
+{
+  "entries": [
+    {
+      "row": 2,
+      "seq": 2,
+      "at": 1793527530028,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s0",
+          "assignmentId": "key:communicator-d-expert-first",
+          "identity": {
+            "profileDigest": "sha256:5162eca7a324d5e0f8f8cf81adbcf3c83ebc331b4cb53b30faa1d80cfe523878",
+            "taskDigest": "sha256:ee3ea124653a906a1b2c5aee0a6bfbf08038ff26b65bcabb97e0deeada1c7eeb"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:5162eca7a324d5e0f8f8cf81adbcf3c83ebc331b4cb53b30faa1d80cfe523878",
+            "effectiveProfileDigest": "sha256:80ec454a99a51722ab52c80fde7b32b451f385ac4dcd60713430b1f1976a46de",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:a968a7c2ba1fdbea395b11202eb9ca1ff91a2891a1e3d68123eb254613bc71b3",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-d85b046510d6"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s0:attempt:5f31853b-f5e5-4bb9-8472-85e7a5692150",
+              "materializationReceiptDigest": "sha256:af2fe5a04760216c2d9565c7dd60c0e66ab1f8814bdb0ab5e55d3f8ea2746334",
+              "bindingDigest": "sha256:d5e5a60982a05bbb5c86b576e296bcfa4c9c8837d60e649709375ee15b487e62",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527529397,
+          "budgetViolation": {
+            "overspent": [
+              {
+                "channel": "tokens",
+                "reserved": 24000,
+                "spent": 40599
+              }
+            ]
+          },
+          "budgetStop": "tokens 40,599 of 24,000",
+          "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "score": 1,
+          "valid": true,
+          "outRef": "sha256:42f00529f8757ca307dbb80c639cd7c28f8b1f75b6a04481142000a624f0f630"
+        }
+      }
+    },
+    {
+      "row": 3,
+      "seq": 3,
+      "at": 1793527530747,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s1",
+          "assignmentId": "key:communicator-d-reader-first-1",
+          "identity": {
+            "profileDigest": "sha256:6a84b9a82a597a28f0721cbfb354c73c5c4849a56ff525692cf180552ba5ef63",
+            "taskDigest": "sha256:d280b3e4a86322f7c71eb068d3c4e80448d2b06b48da7c0bacf8767e3c6ff024"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:6a84b9a82a597a28f0721cbfb354c73c5c4849a56ff525692cf180552ba5ef63",
+            "effectiveProfileDigest": "sha256:ab5cbdf0831ca24f0deea7bc9a8e6bf857069b4f1ab5069abf77e1d960178f8a",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-ee2ca148e142"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s1:attempt:15d5cb14-eafc-4d13-b4d9-42f9263b4ae6",
+              "materializationReceiptDigest": "sha256:a8a693e62a65ec75c7c0933993ac5d090d7d97d62a5cb61375cbfaefa7e733d9",
+              "bindingDigest": "sha256:902eaf4a3092d2822c36680003df8b3bda73d0e1d2a49ea97065ac0cb6816c58",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527530029,
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    },
+    {
+      "row": 4,
+      "seq": 4,
+      "at": 1793527531408,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s2",
+          "assignmentId": "key:communicator-d-reader-first-2",
+          "identity": {
+            "profileDigest": "sha256:743759fdca046c5c58aa4a547e52ddbebe8b88da91e0d4c5a3dfa01797050192",
+            "taskDigest": "sha256:d280b3e4a86322f7c71eb068d3c4e80448d2b06b48da7c0bacf8767e3c6ff024"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:743759fdca046c5c58aa4a547e52ddbebe8b88da91e0d4c5a3dfa01797050192",
+            "effectiveProfileDigest": "sha256:015ca1f2780eff36301a861e68f44da5671b5ecf6da1a2f3125cd17dc22b0d7f",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-fd9cd4d904c8"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s2:attempt:d1497579-704a-460d-ae31-830e0b55025e",
+              "materializationReceiptDigest": "sha256:2603e82dbab04dee6ac1d5ef5ad6d441dbfe5dff5ff6678a954318d8a519617c",
+              "bindingDigest": "sha256:49ea05888296fa651f88aaca8f3cb8a756fa1bdc57983df24cab3cad13d1b5e9",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527530747,
+          "budgetViolation": {
+            "overspent": [
+              {
+                "channel": "tokens",
+                "reserved": 12000,
+                "spent": 17753
+              }
+            ]
+          },
+          "budgetStop": "tokens 17,753 of 12,000",
+          "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    },
+    {
+      "row": 5,
+      "seq": 5,
+      "at": 1793527532185,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s3",
+          "assignmentId": "key:communicator-d-reader-first-3",
+          "identity": {
+            "profileDigest": "sha256:2943c497f168de7b0e4e10fe6e7484c61ae91e1e7bbdfb8f106d0226f0c1ff40",
+            "taskDigest": "sha256:d280b3e4a86322f7c71eb068d3c4e80448d2b06b48da7c0bacf8767e3c6ff024"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:2943c497f168de7b0e4e10fe6e7484c61ae91e1e7bbdfb8f106d0226f0c1ff40",
+            "effectiveProfileDigest": "sha256:32cb5fefacbff6ef36f86648f50e9ac7857f03ecdf0db4e345be68536852166e",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-cd96c6ee8dd4"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s3:attempt:d0c71827-2d23-4fab-a72e-2870d6092cae",
+              "materializationReceiptDigest": "sha256:8412ea8b163e99d4618e6ff0df13f20025b1b0dead3af7109a2b700ff394b39a",
+              "bindingDigest": "sha256:3fe2af7a8d4881b52e9bd690e049e29387514f60f7a4d5e7b9cf435bc0e4dbb9",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527531408,
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    },
+    {
+      "row": 6,
+      "seq": 6,
+      "at": 1793527532538,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s4",
+          "assignmentId": "key:communicator-d-expert-reader-first-1",
+          "identity": {
+            "profileDigest": "sha256:7b6e07a7781539a2d94a561908dfa0d04273f161fb150fe9e3d4383f28eeadd1",
+            "taskDigest": "sha256:3b828e62b53be8b2d5c30294934ea869b69593ea5f770db6a7eb0b8c7a44d4d1"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:7b6e07a7781539a2d94a561908dfa0d04273f161fb150fe9e3d4383f28eeadd1",
+            "effectiveProfileDigest": "sha256:c508af46718f426a4de791566c0b27524eef33ef3554efcfe3bb37d3bb99c3ca",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-7e98da34f91a"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s4:attempt:69942412-a6f3-4d23-80a5-356b4b6cada1",
+              "materializationReceiptDigest": "sha256:e6ba0e84e0c61dd2971d1ecd13393bea0f80a17c2e2b03d30515e9ace242d1a4",
+              "bindingDigest": "sha256:7d0c49b640819143f8cd5ff6c5c32334e3f4cc90dd80e822dc9ef75d73260a3f",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527532185,
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    },
+    {
+      "row": 7,
+      "seq": 7,
+      "at": 1793527533766,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s5",
+          "assignmentId": "key:communicator-d-expert-reader-first-2",
+          "identity": {
+            "profileDigest": "sha256:ca6e2171fd582b4c501e52a5189b93568e307480aecf9003207c74f2c2f4b0f4",
+            "taskDigest": "sha256:3b828e62b53be8b2d5c30294934ea869b69593ea5f770db6a7eb0b8c7a44d4d1"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:ca6e2171fd582b4c501e52a5189b93568e307480aecf9003207c74f2c2f4b0f4",
+            "effectiveProfileDigest": "sha256:2b35859c1238b97fd1806fd03be69f234adde49c0545e38f7c800d15d3192fdf",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-637b4375203b"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s5:attempt:4134a351-39a5-4467-9ebc-65c10f09b0e2",
+              "materializationReceiptDigest": "sha256:1d1832365e1dc8b8a208817db0ddfcd4640b5262b6b775759fefbb123a903cf8",
+              "bindingDigest": "sha256:0ccf18a7999ab3946cf208537d4aa027daaca0fb65a81bcb2e247fbe82fa6b81",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527532538,
+          "budgetViolation": {
+            "overspent": [
+              {
+                "channel": "tokens",
+                "reserved": 12000,
+                "spent": 17116
+              }
+            ]
+          },
+          "budgetStop": "tokens 17,116 of 12,000",
+          "budgetStopNext": "spawn_worker with the same key and a larger budget continues this session where it stopped; cancel_worker releases it",
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    },
+    {
+      "row": 8,
+      "seq": 8,
+      "at": 1793527534207,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101d:s1:s6",
+          "assignmentId": "key:communicator-d-expert-reader-first-3",
+          "identity": {
+            "profileDigest": "sha256:67e99a71d19936fa90da28b992b0d58cc29fb08d649a44dcdceb6d280235e174",
+            "taskDigest": "sha256:3b828e62b53be8b2d5c30294934ea869b69593ea5f770db6a7eb0b8c7a44d4d1"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:67e99a71d19936fa90da28b992b0d58cc29fb08d649a44dcdceb6d280235e174",
+            "effectiveProfileDigest": "sha256:3309a3ebc25145771683840cd94b3126780de6af0350a12500dfba9c3425a188",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-2c09276fd2de"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101d:s1:s6:attempt:316414f1-34b7-4df7-9caa-34290a51cdfc",
+              "materializationReceiptDigest": "sha256:3f8e32e69acdcb129e51b9f54d19549470d2de8f80f32510018725c1ec438ebd",
+              "bindingDigest": "sha256:c59acd6d29725b4c99bf8a4acd3cf9c72653735de2881c052819915d3779f155",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793527533766,
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      }
+    }
+  ],
+  "nextRow": 9,
+  "remaining": 0,
+  "truncated": false,
+  "bounds": {
+    "sinceRow": 2,
+    "limit": 100,
+    "maxBytes": 24000,
+    "usedBytes": 12946
+  },
+  "priorRows": 0
+}

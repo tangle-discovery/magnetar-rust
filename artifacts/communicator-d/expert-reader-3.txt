@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; prioritize repairs and measurements, and postpone production adoption and speed tuning.
+2. High confidence in waiting; whether Magnetar will ever be production-ready is unknown.
+3. Reconsider when the gaps close, the full security argument is independently checked, and every required outside check passes.
+Stuck on: “120-bit security”; “120.36-bit calculation”; “soundness”; “construction”; “conditional commitment-check levels”; “native selfchecks”; “hash-output cases”; “binding rejection controls”; “witness recovery”; “oracle assumptions”; “noninteractive security”; “Keccak”; “virtual values”; “committing them”; “commitment evaluations”; “complete error ledger”; “implemented transcript”; “extraction”; “finite constants”; “adversary-query budget”; “Merkle-path guests”; “proof size”; “genuinely executed traces”; “true-trace scaling”; “verification without the program”.

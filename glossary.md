@@ -12,7 +12,7 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | PCS; MosaicPCS | Polynomial commitment scheme; Magnetar's method for packing and binding proof values and checking evaluation claims. |
 | Opening; evaluation argument | A proof check connecting a claimed value at a chosen point to a commitment. The required single evaluation argument remains open. |
 | Field; F256 | Arithmetic with a specified finite set of values. F256 is the binary field with 2^256 elements used by the repaired paths. Arithmetic, challenge points, weights and encodings must agree. |
-| Tape | The public input/output consistency path. Its remaining arithmetic audit is a security obligation. |
+| Tape | The public input/output consistency path. The full F256 repair is integrated; complete reduction and extraction accounting remains open. |
 | BinarySpartan; Virtual Spartan | Arguments checking execution arithmetic constraints and connecting their intermediate values. |
 | BinaryTwist | Consistency arguments for registers and memory. |
 | BinaryRouter | Arguments checking shifts and subword-store routing. |
@@ -28,4 +28,22 @@ These explanations follow the [construction contract](docs/ARCHITECTURE.md), [re
 | Release candidate | An immutable version submitted for checking. |
 | Checker | The program running the correctness checks. |
 
-The current [parameter audit](docs/noninteractive-security-a.md) distinguishes a conditional bound for part of a proof from a bound for the complete system. A query is a sampled proximity check; rate 1/8 describes the code expansion used by those checks. A union bound adds failure bounds across levels. These calculations still depend on the surrounding protocol premises.
+The current [parameter plan](review/plan.md) distinguishes a conditional bound for part of a proof from a bound for the complete system. A query is a sampled proximity check; rate 1/8 describes the code expansion used by those checks. A union bound adds failure bounds across levels. These calculations still depend on the surrounding protocol premises.
+
+| Additional term | Meaning here |
+|---|---|
+| Native gate | A build or execution check run by the compiled Rust commands, with source and binary bindings in its receipt. |
+| Consumer; discharge | The argument responsible for checking an intermediate evaluation claim. Discharge means proving that claim through that argument. |
+| Exact-one selection | The instruction-lookup requirement that exactly one table entry is selected; its current composition obligations are in the [assessment](docs/SOUNDNESS-CURRENT.md). |
+| Knowledge error; extraction | The error guarantee for recovering a valid witness from an accepted proof. Full-system witness recovery remains open. |
+| Folded PCS oracle; protocol prefix | A reduced table used by the commitment proof; the messages and challenges sent so far. Their recovery premises are in the [compiler audit](docs/noninteractive-security-c.md). |
+| Per-round; composed bound | A bound for one protocol round; a bound accounting for the complete combination of reductions. One does not establish the other. |
+| Proximity query; code rate; union bound | A sampled check of closeness to a code; the ratio of data to encoded symbols; adding component failure bounds. The [plan](review/plan.md) gives the conditional calculation. |
+
+The [current assessment](docs/SOUNDNESS-CURRENT.md) and [compiler audit](docs/noninteractive-security-c.md) govern the active-field and extraction terms above. The earlier theorem audit retains its own older source binding.
+
+| Term | Meaning here |
+|---|---|
+| Terminal binding | Authenticating the final evaluation value to the committed oracle. A [source repair](docs/noninteractive-security-d.md) has local and compiled-command supporting controls; full composition remains open. |
+| Root | The lead engineer coordinating shared changes and final integration. See the [plan](review/plan.md). |
+| Verifying key | The compact program commitment and public parameters needed to check a proof without receiving the program. See the [architecture](docs/ARCHITECTURE.md). |

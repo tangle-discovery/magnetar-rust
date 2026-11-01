@@ -1,0 +1,139 @@
+{
+  "before": {
+    "total_bytes": 489492,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 8884
+      },
+      {
+        "name": "registers",
+        "offset": 8916,
+        "bytes": 56216
+      },
+      {
+        "name": "RAM",
+        "offset": 65136,
+        "bytes": 81512
+      },
+      {
+        "name": "tape",
+        "offset": 146652,
+        "bytes": 27248
+      },
+      {
+        "name": "scan",
+        "offset": 173904,
+        "bytes": 25784
+      },
+      {
+        "name": "state",
+        "offset": 199692,
+        "bytes": 2584
+      },
+      {
+        "name": "shift",
+        "offset": 202280,
+        "bytes": 5784
+      },
+      {
+        "name": "store",
+        "offset": 208068,
+        "bytes": 4964
+      },
+      {
+        "name": "Shout",
+        "offset": 213036,
+        "bytes": 4700
+      },
+      {
+        "name": "Mosaic",
+        "offset": 217740,
+        "bytes": 271752
+      }
+    ],
+    "proof_sha256": "81260ba99e19adca18545506932c1ae1e27e3283431872ce58b1d3ce9392bf68",
+    "vk_bytes": 155
+  },
+  "after": {
+    "total_bytes": 504564,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 8884
+      },
+      {
+        "name": "registers",
+        "offset": 8916,
+        "bytes": 56216
+      },
+      {
+        "name": "RAM",
+        "offset": 65136,
+        "bytes": 81512
+      },
+      {
+        "name": "tape",
+        "offset": 146652,
+        "bytes": 27248
+      },
+      {
+        "name": "scan",
+        "offset": 173904,
+        "bytes": 25784
+      },
+      {
+        "name": "state",
+        "offset": 199692,
+        "bytes": 2584
+      },
+      {
+        "name": "shift",
+        "offset": 202280,
+        "bytes": 5784
+      },
+      {
+        "name": "store",
+        "offset": 208068,
+        "bytes": 4964
+      },
+      {
+        "name": "Shout",
+        "offset": 213036,
+        "bytes": 4700
+      },
+      {
+        "name": "Mosaic",
+        "offset": 217740,
+        "bytes": 286824
+      }
+    ],
+    "proof_sha256": "f3f04ca6195bbb3dc9eb9351a68a10ad03377585b926a86500c59f43cdafcfb8",
+    "vk_bytes": 155
+  },
+  "delta_bytes": 15072,
+  "source_before": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "source_after": "442edfa",
+  "input_hex": "1e4d995c752dd3888a5f6dfabe648af6a5b40ed2fb52f046d0ce6a0d03d7c2da",
+  "same_input": true,
+  "same_public": true,
+  "same_vk": false,
+  "scope": "Matched Fibonacci 512-row/258-retired-instruction control,8192-instruction request; not a paper-scale size result. Same source program/input/public instance; VK stays155B but commitment bytes change with schedule. Native honest and modified-prefix checks pass for both sources. No speed claim.",
+  "trace_rows": 512,
+  "retired_rv64i": 258,
+  "requested_cycles": 8192
+}

@@ -1,0 +1,4 @@
+1. Keep Magnetar as a research prototype; measure proof-generation stages and require the missing mathematical arguments and independent checks before adoption.
+2. Confidence in that recommendation is high; eventual security and performance remain uncertain, and the latest retained independent correctness check failed.
+3. Reconsider when build checks pass, all 36 claims and the security argument are settled, independent correctness passes, both programs fit the budget, and measured costs suit our workloads.
+Stuck on: “final proof value against data fixed earlier in the proof”; “120-bit bound”; “mathematical error limits”; “how the separate proof checks fit together.”

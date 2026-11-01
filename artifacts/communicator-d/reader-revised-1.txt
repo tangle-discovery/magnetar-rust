@@ -1,0 +1,4 @@
+Keep Magnetar as a prototype; measure proving stages and fix the mathematical and build gaps.
+High confidence in that recommendation; eventual security and performance remain uncertain, and the latest independent check failed.
+Reconsider when all 36 claims and security arguments are settled, checks pass within budget, and measured costs suit our workload.
+Stuck on: “120-bit bound”; “established bits”; “key”; “repairs how proof checks connect”; “arithmetic and error accounting”; “Root”; the unfinished sentence ending “repeated rows added after”.
