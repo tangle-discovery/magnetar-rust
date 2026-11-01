@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 70.79 ms REJECT
+[verify-warm] run 1/1 62.99 ms REJECT
 magnetar-verify: REJECT — missing virtual consumer proof

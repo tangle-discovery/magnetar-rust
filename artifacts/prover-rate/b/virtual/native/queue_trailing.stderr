@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 50.22 ms REJECT
+[verify-warm] run 1/1 50.97 ms REJECT
 magnetar-verify: REJECT — virtual queue trailing bytes

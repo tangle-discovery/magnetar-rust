@@ -98,11 +98,41 @@ Actual dual-SIMD/VS diagnostics cover Fibonacci, hot-cell increment, stream copy
 and64bit immediate shifts:11honest virtual instances and11changed-value controls
 per guest. Real mspartan and F256 consumer-library tests pass. The canonical joint
 MPCS suite passes129unit tests plus3integration tests, with1pre-existing ignored
-test. The integrated mprove suite's final state is recorded separately; an active
-test process is preserved across turns and is never reported as passed early.
+test. The final integrated mprove suite passes112tests (78library and34integration),
+with0failures. Its first run's77/78failure exposed an omitted canonical
+preprocessing-table dependency; that exact source repair and both traces are
+retained. All native test processes have completed.
 
 The standalone Fibonacci queue's1434428bytes and the integrated3727688bytes
 are size costs. This patch supplies no paper-speed or proof-size gain. The tape
 support repair, whole-system interactive/NI composition, execution-budget and
 independent acceptance obligations remain with their owners. Existing manifest
 security_bits=0 and the unresolved historical dispute remain unchanged.
+
+
+## Conditional discharge argument
+
+Assign ranks3to ShiftOut,2to register/RAM values,1to Pc/Fetch/RamWa/state,
+with direct/auxiliary/key sources at rank0. A Shift consumer returns only Rs1v
+and Fetch claims. A value consumer and its mandatory CPU-address links return
+only Fetch or rank0claims. Shout, state and RamWa return rank0claims. Thus every
+virtual edge strictly decreases rank and a well-formed complete queue terminates.
+The verifier owns the initial request list, takes exactly one proof per popped
+virtual request, and refuses missing or unused proofs. It never turns a direct
+claim into an accepted fact; every direct claim reaches the PCS boundary.
+
+Condition on the local reduction soundness events and the canonical PCS's
+binding/extraction premises. If any initial claim is false but all authenticated
+terminal claims are true, choose the last false request on a decreasing-rank
+path. Its verifier-checked local reduction accepted a false input with true
+residuals, contradicting its conditioned local soundness event. Therefore the
+composed public-coin error is bounded by the sum of every executed local
+reduction error plus the terminal PCS errors. Exact-one, address linkage and
+static-key claims are mandatory children in this statement, not assumed source
+checks. The live count is1059queue steps for the recorded integrated proof;
+it must be recomputed for other layouts/stage request inventories.
+
+This argument explains complete *claim discharge* under explicit premises. It
+does not supply those protocols' full knowledge extractors or a theorem turning
+the actual nested SHA-256 transcript into a ROM/QROM argument. Those missing
+premises prevent a complete security certificate and keep established bits0.

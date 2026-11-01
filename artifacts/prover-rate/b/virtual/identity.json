@@ -88,6 +88,49 @@
       ],
       "error": "no response before interrupted orchestration cell 4",
       "next": "read actual mounts at /home/agent; retry publication separately"
+    },
+    {
+      "argv": [
+        "target/release/examples/virtual-vs-probe",
+        "guests/fibonacci.elf"
+      ],
+      "exit": 134,
+      "error": "index out of bounds: the len is 2 but the index is 2",
+      "repair": "supply explicit seed.bin argument"
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "origin",
+        "31042d07af62f4dbea1939ad979e35ae3f09848f"
+      ],
+      "exit": 128,
+      "error": "fatal: remote error: upload-pack: not our ref 31042d07af62f4dbea1939ad979e35ae3f09848f",
+      "repair": "use full canonical02f274e source plus committed root integration patch"
+    },
+    {
+      "route": "Transcript clone",
+      "error": "no method named clone found for mutable reference &mut Transcript",
+      "repair": "full-field parent-seeded canonical child transcript, proof bytes rebound into parent"
+    },
+    {
+      "route": "current-binding old codec",
+      "exit": -6,
+      "error": "called Result::unwrap() on an Err value: truncated input",
+      "repair": "adapt diagnostic to canonical joint codec with direct-only public shapes; v2 passes"
+    },
+    {
+      "route": "isolated integration missing canonical preprocessing dependency",
+      "error": "pcs::total::tests::real_guest_vs_and_preprocessed_tables_share_one_argument assertion pp.rom_table == pack_bits(rom_bits) failed",
+      "observed": "77 library tests pass, one fails",
+      "repair": "import exact canonical02f274e crates/mprove/src/preprocess.rs; repeat failed test and full mprove suite"
     }
-  ]
+  ],
+  "knowledge_transport": {
+    "status": "RUNNING, not failed",
+    "record_receipt": "knowledge_record#2",
+    "read_receipt": "knowledge_read#3",
+    "update_rule": "await returned pageDigest before updating work page"
+  }
 }

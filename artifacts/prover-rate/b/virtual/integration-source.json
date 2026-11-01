@@ -2,7 +2,7 @@
   "status": "checked integration artifact, root alone applies",
   "patch_base": "0aac4a76329f8ae971def83f1818ffa360fdefe3",
   "canonical_joint_source": "02f274e1df31ea12564da80c41e1b078440b2a51",
-  "patch_sha256": "922576aeb1c4d8cee0044e597cbaeacb45efea40d4b7c660ac255a8307b29b6b",
+  "patch_sha256": "800746055a2c0612dc2d38a769e05e11a5624a63e8a7e6190d79dd3e1fee146f",
   "sources": {
     "crates/mpcs/src/evalarg.rs": {
       "sha256": "c71fffd573ce6517c1c3df86d1eb4a4bb9f70513d2557b0ffff0a7aaba52f374",
@@ -40,6 +40,10 @@
       "sha256": "298fc448d3a6fe94ca808cf680b7a59084f0926aeb07f0280490dac8f843892e",
       "bytes": 7057
     },
+    "crates/mprove/src/preprocess.rs": {
+      "sha256": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb",
+      "bytes": 10636
+    },
     "scripts/check-current-binding.rs": {
       "sha256": "c40bbec876beb75e79083be0debe3c0818ffbb9f4c9109300c3e6ae190a9220f",
       "bytes": 5633
@@ -72,9 +76,9 @@
   "security_bits": 0,
   "full_ni_bound": "UNKNOWN",
   "binaries": {
-    "magnetar-preprocess": "b8ccc231a2075dd438442e1f1abcacc8d8b5b8839681011b77636e02f90f52c1",
-    "magnetar-stage-bench": "358431ff04959da6e81d8f81518c164a21445ecdbb5f7c0f031fb4d801346b80",
-    "magnetar-verify": "9ae436277d6517eca0a340339440639eeae85fcb9f1d951d92946377327be931",
-    "magnetar-prove": "bcf16f7e8f98361b495eb1847ff303cf20f4e216254df1f43169555a4a9b1aa8"
+    "magnetar-preprocess": "90ba79a8dcd6d73a18060a1c2bcae4361f64aa126a5a633b1bcbcbf8053621d1",
+    "magnetar-stage-bench": "7d065df307d60772472c20dfa747b9c52f36133ac2372346ec2308fa42d104a7",
+    "magnetar-verify": "f1785230a1f6e93c7e5bfe80a08875edc9b232796167f3cfb26fa50f3d2e525b",
+    "magnetar-prove": "30e7830202a552637d955539ea5fa211eed0de680ef63daea0b75f0ca2bb2227"
   }
 }

@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 32.91 ms REJECT
+[verify-warm] run 1/1 37.94 ms REJECT
 magnetar-verify: REJECT — nonempty ρ* mismatch

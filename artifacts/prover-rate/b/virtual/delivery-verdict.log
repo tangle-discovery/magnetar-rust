@@ -1,0 +1,2 @@
+{"actual_VS_changed_values_rejected": 44, "actual_VS_honest": 44, "consumer_cases": 87, "full_interactive_NI_bound": "UNKNOWN", "integrated_library_tests": "78/78", "native_integrated_honest": 1, "native_integrated_rejections": 17, "native_proof_bytes": 3727688, "native_queue_steps": 1059, "patch_sha256": "800746055a2c0612dc2d38a769e05e11a5624a63e8a7e6190d79dd3e1fee146f", "production_C3_unchanged": true, "scope": "checked construction integration; no performance/security promotion", "security_bits": 0, "selfcheck": "14/14/0skips"}
+VIRTUAL_DISCHARGE_DELIVERY_CHECK_PASS

@@ -1,2 +1,2 @@
-[verify-warm] run 1/1 48.89 ms REJECT
+[verify-warm] run 1/1 25.60 ms REJECT
 magnetar-verify: REJECT — virtual queue codec version/size
