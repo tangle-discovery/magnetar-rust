@@ -1,0 +1,308 @@
+{
+  "guest": "keccak-f1600",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "seed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+  "cycles": 7038,
+  "output_hex": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+  "qemu_argv": [
+    "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+    "-machine",
+    "none",
+    "-cpu",
+    "rv64i",
+    "-m",
+    "4G",
+    "-accel",
+    "tcg,thread=single",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "none",
+    "-nodefaults",
+    "-S",
+    "-chardev",
+    "socket,path=magnetar-cost-f978b157fd164bf0946c270daabafd46,abstract=on,server=on,wait=off,id=gdb0",
+    "-gdb",
+    "chardev:gdb0",
+    "-device",
+    "loader,file=/home/agent/workspace/repo/guests/keccak-f1600.elf,cpu-num=0"
+  ],
+  "opcode_classes": {
+    "op-imm": 2336,
+    "store": 746,
+    "ecall": 30,
+    "jal": 2,
+    "branch": 169,
+    "op": 3118,
+    "jalr": 2,
+    "load": 630,
+    "lui": 4,
+    "op-imm-32": 1
+  },
+  "ecall_events": [
+    {
+      "cycle": 10,
+      "pc": 65572,
+      "a7": 2,
+      "a0": 0,
+      "a1": 0
+    },
+    {
+      "cycle": 15,
+      "pc": 65592,
+      "a7": 2,
+      "a0": 8,
+      "a1": 0
+    },
+    {
+      "cycle": 20,
+      "pc": 65612,
+      "a7": 2,
+      "a0": 16,
+      "a1": 0
+    },
+    {
+      "cycle": 25,
+      "pc": 65632,
+      "a7": 2,
+      "a0": 24,
+      "a1": 0
+    },
+    {
+      "cycle": 6938,
+      "pc": 65700,
+      "a7": 3,
+      "a0": 17376452488221285863,
+      "a1": 8,
+      "append_hex": "e7dde140798f25f1"
+    },
+    {
+      "cycle": 6942,
+      "pc": 65716,
+      "a7": 3,
+      "a0": 9571781953733019530,
+      "a1": 8,
+      "append_hex": "8a47c033f9ccd584"
+    },
+    {
+      "cycle": 6946,
+      "pc": 65732,
+      "a7": 3,
+      "a0": 15391093639620504046,
+      "a1": 8,
+      "append_hex": "eea95aa61e2698d5"
+    },
+    {
+      "cycle": 6950,
+      "pc": 65748,
+      "a7": 3,
+      "a0": 13624874521033984333,
+      "a1": 8,
+      "append_hex": "4d49806f304715bd"
+    },
+    {
+      "cycle": 6954,
+      "pc": 65764,
+      "a7": 3,
+      "a0": 10027350355371872343,
+      "a1": 8,
+      "append_hex": "57d05362054e288b"
+    },
+    {
+      "cycle": 6958,
+      "pc": 65780,
+      "a7": 3,
+      "a0": 18417369716475457492,
+      "a1": 8,
+      "append_hex": "d46f8e7f2da497ff"
+    },
+    {
+      "cycle": 6962,
+      "pc": 65796,
+      "a7": 3,
+      "a0": 10448040663659726788,
+      "a1": 8,
+      "append_hex": "c44746a4a0e5fe90"
+    },
+    {
+      "cycle": 6966,
+      "pc": 65812,
+      "a7": 3,
+      "a0": 10113917136857017974,
+      "a1": 8,
+      "append_hex": "762e19d60cda5b8c"
+    },
+    {
+      "cycle": 6970,
+      "pc": 65828,
+      "a7": 3,
+      "a0": 12479658147685402012,
+      "a1": 8,
+      "append_hex": "9c05191bf7a630ad"
+    },
+    {
+      "cycle": 6974,
+      "pc": 65844,
+      "a7": 3,
+      "a0": 3500241080921619556,
+      "a1": 8,
+      "append_hex": "64fc8fd0b75a9330"
+    },
+    {
+      "cycle": 6978,
+      "pc": 65860,
+      "a7": 3,
+      "a0": 16959053435453822517,
+      "a1": 8,
+      "append_hex": "35d617233fa95aeb"
+    },
+    {
+      "cycle": 6982,
+      "pc": 65876,
+      "a7": 3,
+      "a0": 12224711289652453635,
+      "a1": 8,
+      "append_hex": "0321710d26e6a6a9"
+    },
+    {
+      "cycle": 6986,
+      "pc": 65892,
+      "a7": 3,
+      "a0": 9342009439668884831,
+      "a1": 8,
+      "append_hex": "5f55cfdb167ca581"
+    },
+    {
+      "cycle": 6990,
+      "pc": 65908,
+      "a7": 3,
+      "a0": 4879704952849025062,
+      "a1": 8,
+      "append_hex": "26c84703cd31b843"
+    },
+    {
+      "cycle": 6994,
+      "pc": 65924,
+      "a7": 3,
+      "a0": 140226327413610143,
+      "a1": 8,
+      "append_hex": "9f56a5111a2ff201"
+    },
+    {
+      "cycle": 6998,
+      "pc": 65940,
+      "a7": 3,
+      "a0": 424854978622500449,
+      "a1": 8,
+      "append_hex": "61aed9215a63e505"
+    },
+    {
+      "cycle": 7002,
+      "pc": 65956,
+      "a7": 3,
+      "a0": 7259519967065370866,
+      "a1": 8,
+      "append_hex": "f270c98cf2febe64"
+    },
+    {
+      "cycle": 7006,
+      "pc": 65972,
+      "a7": 3,
+      "a0": 7004910057750291985,
+      "a1": 8,
+      "append_hex": "1166c47b95703661"
+    },
+    {
+      "cycle": 7010,
+      "pc": 65988,
+      "a7": 3,
+      "a0": 13293599522548616907,
+      "a1": 8,
+      "append_hex": "cb0ed04f555a7cb8"
+    },
+    {
+      "cycle": 7014,
+      "pc": 66004,
+      "a7": 3,
+      "a0": 10105770293752443592,
+      "a1": 8,
+      "append_hex": "c832cf1c8ae83e8c"
+    },
+    {
+      "cycle": 7018,
+      "pc": 66020,
+      "a7": 3,
+      "a0": 10668034807192757780,
+      "a1": 8,
+      "append_hex": "14263aae22790c94"
+    },
+    {
+      "cycle": 7022,
+      "pc": 66036,
+      "a7": 3,
+      "a0": 1747952066141424100,
+      "a1": 8,
+      "append_hex": "e409c5a224f94118"
+    },
+    {
+      "cycle": 7026,
+      "pc": 66052,
+      "a7": 3,
+      "a0": 1654286879329379778,
+      "a1": 8,
+      "append_hex": "c26504e72635f516"
+    },
+    {
+      "cycle": 7030,
+      "pc": 66068,
+      "a7": 3,
+      "a0": 8500057116360352059,
+      "a1": 8,
+      "append_hex": "3ba1307fe944f675"
+    },
+    {
+      "cycle": 7034,
+      "pc": 66084,
+      "a7": 3,
+      "a0": 16929593379567477321,
+      "a1": 8,
+      "append_hex": "49a2ec5c7bfff1ea"
+    },
+    {
+      "cycle": 7038,
+      "pc": 66100,
+      "a7": 93,
+      "a0": 0,
+      "a1": 0,
+      "halt": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "cycles": 4096,
+      "pc": 80312,
+      "halted": false,
+      "output_bytes": 0,
+      "registers_sha256": "2f03a2f34b1f8535070c28fe055cfe4b76d033505534336c8072e01efe46cb05"
+    },
+    {
+      "cycles": 7038,
+      "pc": 66100,
+      "halted": true,
+      "output_bytes": 200,
+      "registers_sha256": "84df36ebdeb95b80f6787833b82edba7dcb1aab43fcc4e683bcb94ccbb8757ab"
+    }
+  ],
+  "ordered_pc_word_sha256": "a543a134a048dab8c395cd2958741a37882454f70f7777cf432ea2316ab7244b",
+  "rsp_records": 14135,
+  "rsp_sha256": "963305f4d41b387b698b337501b3bc77267bd8a0a3522b0e24fd3bb07e113862",
+  "pc_cost_trace": "baseline-zero.pc-counts.json",
+  "pc_cost_trace_sha256": "e7ebc077f9af413a71baf3c447f2f9554dee27c3a454582f032dffce8020fb7a",
+  "python_qemu_register_comparisons": 7039,
+  "outputs_match": true,
+  "fits_4096": false,
+  "scope": "current guest cost; no universal ISA lower bound"
+}
