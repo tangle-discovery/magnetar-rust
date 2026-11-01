@@ -1,0 +1,17 @@
+{
+  "phase": "e20",
+  "pid": 8537,
+  "session_id": 8537,
+  "argv": [
+    "python3",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/controller.py",
+    "e20"
+  ],
+  "utc": "2026-11-01T05:01:18Z",
+  "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+  "measurement_receipts": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/e20/native",
+  "resume_instruction": "Preserve existing controller/native processes. Do not relaunch e20. Read final.json when it appears.",
+  "no_timeout": true,
+  "e20_measurement_intent_count": 1,
+  "status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending."
+}

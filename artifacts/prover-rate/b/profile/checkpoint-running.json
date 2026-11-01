@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-01T05:02:25Z",
+  "status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending.",
+  "phase": "e20 native proof running",
+  "controller_pid": 8537,
+  "controller_session_id": 8537,
+  "native_pid": 8624,
+  "source_release": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "source_tree": "fd855a39e48d768e466425ad7112dd8ca08f3add",
+  "native_meta_git_head": "b5bcb8e10975aa1cb71a9c66918c9e1c50e0e41e",
+  "frozen_prover": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/magnetar-prove",
+    "bytes": 3831760,
+    "sha256": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243"
+  },
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "675a5699197c6c8f"
+  },
+  "e20_launch_count": 1,
+  "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+  "native_receipts": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/e20/native",
+  "known_completed": [
+    "offline locked release build",
+    "true e12 honest native accepts",
+    "50 degraded calibration cases rejected",
+    "independent accounting reproduction plus 9 altered packets rejected",
+    "3 truncated/blank/NaN framing cases rejected",
+    "native proof/output/key/request rejection controls"
+  ],
+  "pending": [
+    "e20 native completion and stage accounting",
+    "scripts/selfcheck.sh",
+    "scripts/check-current-binding.py"
+  ],
+  "keep_alive": "Do not kill or relaunch PID 8537/controller or PID 8624/native. Read final.json and continue postprocessing when present.",
+  "security_bits": 0,
+  "timing_claims": "e12 6.360586258999319 s wall;16.469842 s CPU;308840 KiB wait4 lifetime peak; these do not substitute for e20."
+}
