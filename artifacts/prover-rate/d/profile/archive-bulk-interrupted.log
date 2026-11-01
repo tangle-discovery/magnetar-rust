@@ -1,0 +1,6 @@
+Bulk Knowledge export: functions.exec cell 48, concurrent gzip/base64 pages.
+Repeated wait calls returned Script running with cell ID 48 without a settlement.
+The export cell was terminated to continue compact evidence delivery.
+Native profile and honest verification had already completed successfully.
+Encoded evidence remains in artifacts/prover-rate/d/profile/encoded and will be committed/pushed.
+Individual export completion is unknown until resolved from Knowledge.

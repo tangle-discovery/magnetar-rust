@@ -1,0 +1,114 @@
+{
+  "format": "gzip-mtime0/base64",
+  "decode": "gzip.decompress(base64.decodebytes(encoded_file_bytes))",
+  "files": [
+    {
+      "path": "artifacts/prover-rate/d/profile/e20/native/samples.jsonl",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/e20__native__samples.jsonl.gz.b64",
+      "raw_bytes": 3175142,
+      "raw_sha256": "2da12fb0c69803b06d74ef594435805c03a4ee33b45ecd938ad7bc550ab37a65",
+      "gzip_sha256": "315fac2836088d1d4f01933170f86478593276c02e9e657b091853b89842a1a5",
+      "base64_sha256": "76a40988efc1c963ca3a3ab43782593fb3647a2e065bd24e151d5c49d2b008c3",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/e20/proof.bin",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/e20__proof.bin.gz.b64",
+      "raw_bytes": 905332,
+      "raw_sha256": "600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f",
+      "gzip_sha256": "2a03ef8f66810b7c6d682940afc6e0ed010aa99c220485e48fb1e900b495952a",
+      "base64_sha256": "03ea205a66a93e10c40d4833d1946e82ec565796a7336871ee412467e7fb95e6",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/e20/vk.bin",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/e20__vk.bin.gz.b64",
+      "raw_bytes": 155,
+      "raw_sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+      "gzip_sha256": "dfc666826035ab1ea6459c0ef320a935117104da0bb0b666f5f14010885d6fdb",
+      "base64_sha256": "65c34f4dfbf8ec6b788059b347c6f73ead3ecfc9fee7ec0202c66056e6b6bb6f",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/input.bin",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/input.bin.gz.b64",
+      "raw_bytes": 32,
+      "raw_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "gzip_sha256": "463057605e47a7490faf64e931236398026db9c923414010ee3d6f9b63d31c68",
+      "base64_sha256": "416195b7346a543591815d3c03fe84abfe2b1f7abcb1fc982298eb921a10899b",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/gate/proof.bin",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/gate__proof.bin.gz.b64",
+      "raw_bytes": 537876,
+      "raw_sha256": "c916bdcb665d0a4105ca9f7d931c1cb592425166a756e75d848f8d95de4e011e",
+      "gzip_sha256": "98f5d003ca65f97122202a6f8dbb73e4e9457b104492639d9020193f233de2fc",
+      "base64_sha256": "825e64bf2f5c64dfaf9e3caa821755ce9bd0fc954b60cb99f050e9015ce42cd4",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/gate/vk.bin",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/gate__vk.bin.gz.b64",
+      "raw_bytes": 155,
+      "raw_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+      "gzip_sha256": "bf280d3fc0a63791558bf638adf7ae6a84fa4eaa38dee6b513cc2993c53af412",
+      "base64_sha256": "9c1d2b7f46d5763043d19e3231e2614119a074a524bcc274581b4dba534b50ef",
+      "executable": false
+    },
+    {
+      "path": "guests/scale/bin/fibonacci-scale.e20.elf",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/guests__scale__bin__fibonacci-scale.e20.elf.gz.b64",
+      "raw_bytes": 4228,
+      "raw_sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "gzip_sha256": "e5fb8f18402f07be2c0c6270b3cd9d761d16830e70d731db03a668ffd215d7fe",
+      "base64_sha256": "5947e672cd177a5607263ffd50b962f2c310fb09ea365315e0c246ed80b87847",
+      "executable": false
+    },
+    {
+      "path": "guests/scale/bin/fibonacci-scale.e12.elf",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/guests__scale__bin__fibonacci-scale.e12.elf.gz.b64",
+      "raw_bytes": 4224,
+      "raw_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "gzip_sha256": "b4a14f2db0cf1d369cb9e2e8eec06701671006be7ded29f4923e3a45d046dd68",
+      "base64_sha256": "1df1bc45d588de2bced5f18816cd590f5763d5b5617714d497e8184a807c5c70",
+      "executable": false
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/frozen-bin/magnetar-preprocess",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/frozen-bin__magnetar-preprocess.gz.b64",
+      "raw_bytes": 1366864,
+      "raw_sha256": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+      "gzip_sha256": "10e70b04a875292fe709015df4a4ed81fd55e73b1fea558fd9fda4ab7a0b0fd1",
+      "base64_sha256": "a2f2c44177ecdd8dc76b6854c6ad3febab46abe57e7942b293741a9ff680f9b9",
+      "executable": true
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/frozen-bin/magnetar-prove",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/frozen-bin__magnetar-prove.gz.b64",
+      "raw_bytes": 3837840,
+      "raw_sha256": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+      "gzip_sha256": "1811206c475d97cf41fb0c24dc8c1fb960cf30dc94632913357f03d1344be650",
+      "base64_sha256": "e872072dd2e47968de2329cba60e68229eba0d780ec27fd1f30875d4d604eb9f",
+      "executable": true
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/frozen-bin/magnetar-verify",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/frozen-bin__magnetar-verify.gz.b64",
+      "raw_bytes": 1958208,
+      "raw_sha256": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+      "gzip_sha256": "1e34c59b9352e482ba0ee4471b7585bc630ffe27727d1a8d9e4373d53eef850f",
+      "base64_sha256": "62585f53dbb74ab1b5e267cb66e209c7976f1024ddc967827a7ddb5ee4c9d495",
+      "executable": true
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/frozen-bin/trace-receipt",
+      "encoded_path": "artifacts/prover-rate/d/profile/encoded/frozen-bin__trace-receipt.gz.b64",
+      "raw_bytes": 4127912,
+      "raw_sha256": "65875000cd1aa020ec92a7d69cef474162691c86667cb1fb983f0b5862d44bcb",
+      "gzip_sha256": "ce2397f6b1f7381ce892c0ff7b25232ceba0fd5ef4dbf1871d805ec2f6d07731",
+      "base64_sha256": "a04bbc036146080147a3b55dfab23ecc74b9a316fbcd41e11719e4f5993f9ff7",
+      "executable": true
+    }
+  ]
+}

@@ -43,9 +43,10 @@ def main():
     assert meta['source'] == frozen['source_commit']
     assert meta['binary']['sha256'] == sha(OUT/'frozen-bin/magnetar-prove')
     for entry in meta['inputs']:
-        assert sha(entry['path']) == entry['sha256'], 'input changed'
-    expected_program = ROOT/'guests/scale/bin/fibonacci-scale.e20.elf'
-    assert Path(meta['inputs'][0]['path']) == expected_program
+        logical = Path(entry['path']).relative_to(meta['cwd'])
+        assert sha(ROOT/logical) == entry['sha256'], 'input changed'
+    expected_program = Path('guests/scale/bin/fibonacci-scale.e20.elf')
+    assert Path(meta['inputs'][0]['path']).relative_to(meta['cwd']) == expected_program
     assert trace['retired_rv64i'] == 732652
     assert trace['active_micro_rows'] + trace['halted_rows'] == 2**20
     assert trace['active_fraction'] == trace['active_micro_rows'] / 2**20
@@ -75,6 +76,27 @@ def main():
     with (dest/'verify-assessment.log').open('w') as f:
         p = subprocess.run(cmd, cwd=dest/'verify-inputs', stdout=f, stderr=subprocess.STDOUT)
     assert p.returncode == 0
+    controls = []
+    corrupt = bytearray(data)
+    corrupt[len(corrupt)//2] ^= 1
+    (dest/'modified-proof.bin').write_bytes(corrupt)
+    wrong_output = dict(public)
+    output = bytearray.fromhex(wrong_output['output'])
+    output[0] ^= 1
+    wrong_output['output'] = output.hex()
+    (dest/'modified-public.json').write_text(json.dumps(wrong_output)+'\n')
+    for label, proof, public_path, key, cycles in [
+        ('modified-proof', dest/'modified-proof.bin', dest/'public.json', dest/'vk.bin', 1048576),
+        ('modified-output', dest/'proof.bin', dest/'modified-public.json', dest/'vk.bin', 1048576),
+        ('different-program-key', dest/'proof.bin', dest/'public.json', OUT/'gate/vk.bin', 1048576),
+        ('different-request', dest/'proof.bin', dest/'public.json', dest/'vk.bin', 1048575),
+    ]:
+        probe = [str(OUT/'frozen-bin/magnetar-verify'), '--vk', str(key), '--cycles', str(cycles),
+                 '--proof', str(proof), '--public', str(public_path)]
+        with (dest/(label+'.log')).open('w') as f:
+            rejected = subprocess.run(probe, cwd=dest/'verify-inputs', stdout=f, stderr=subprocess.STDOUT)
+        assert rejected.returncode > 0, 'modified statement accepted: ' + label
+        controls.append({'label': label, 'argv': probe, 'exit_code': rejected.returncode})
     result = {'status': 'SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID', 'security_bits_established': 0,
         'source': frozen['source_commit'], 'native_source': meta['source'],
         'binary_sha256': meta['binary']['sha256'], 'magic': magic.hex(), 'version': version,
@@ -82,6 +104,7 @@ def main():
         'retired_instructions_per_s': retired/final['elapsed_s'],
         'proof_bytes': len(data), 'vk_bytes': (dest/'vk.bin').stat().st_size,
         'honest_verification': {'argv': cmd, 'exit_code': p.returncode},
+        'matched_rejection_controls': controls,
         'stage_accounting': stages,
         'limitations': ['single diagnostic; no warmup/median', '69.87% active; remaining rows halted',
             'selfcheck overlaps opening portion; small collector controls overlap VS',
