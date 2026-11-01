@@ -1,0 +1,97 @@
+{
+  "status": "CHECKED_PARTIAL",
+  "retired_before": 5135,
+  "retired_after": 4781,
+  "saved": 354,
+  "strict4096fit": false,
+  "remaining_instructions": 685,
+  "universal_impossibility": "UNKNOWN; no rigorous universal lower bound",
+  "independent_QEMU": {
+    "before": 9,
+    "after": 9,
+    "bytes": 200
+  },
+  "extra_seed_cases": 332,
+  "initialized_data_segments": 0,
+  "proof_requested_cycles": 8192,
+  "proof_bytes_before": 861720,
+  "proof_bytes_after": 861720,
+  "vk_bytes": 155,
+  "true_retired_before": 5135,
+  "halted_padding_before": 3057,
+  "true_retired_after": 4781,
+  "halted_padding_after": 3411,
+  "historical_initialized_data_RAM0_growth_bytes": 198624,
+  "historical_scope": "Inherited historical observation only; current before/after retains no initialized data and proof bytes are flat.",
+  "gates": {
+    "offline_release": "PASS",
+    "FIPS": "34/34 PASS",
+    "selfcheck_before": "14/14 PASS, Fibonacci4096; Keccak strict4096 fails",
+    "current_binding_before": "PASS",
+    "after_gates": {
+      "offline_release": "PASS",
+      "workload_suites": "4 tests PASS",
+      "FIPS": "34/34 PASS",
+      "selfcheck": "14/14 PASS no skips; Fibonacci4096, not Keccak",
+      "current_binding": "NATIVE_CURRENT_BINDING_PASS"
+    }
+  },
+  "approaches": [
+    {
+      "route": "inherited immediate RC mapped complement",
+      "retired": 5135,
+      "assessment": "remeasured"
+    },
+    {
+      "route": "all25 lane registers / consume theta D immediately / one zero-RAM parity spill",
+      "retired": 4877,
+      "assessment": "9 seed QEMU/rvrun checked"
+    },
+    {
+      "route": "cache one NOT per chi row",
+      "retired": 4808,
+      "assessment": "9 seed QEMU/rvrun; proof861720"
+    },
+    {
+      "route": "sparse first-round complement folding and fused complement output",
+      "retired": 4784,
+      "assessment": "9 seed QEMU/rvrun; proof861720"
+    },
+    {
+      "route": "direct XORI for three low round constants",
+      "retired": 4781,
+      "assessment": "9 seed QEMU/rvrun;332 extra seeds; proof861720"
+    },
+    {
+      "route": "finite immediate XOR decomposition search",
+      "saved_beyond_direct_XORI": 0,
+      "assessment": "measured linked symbol sizes; limited search only"
+    },
+    {
+      "route": "persistent rotated lanes / gauge orientation across rounds",
+      "assessment": "untried; next test: explicit rotation/XOR accounting and SSA emitter"
+    },
+    {
+      "route": "merge theta/chi algebra across round boundary",
+      "assessment": "untried; need symbolic degree2 DAG with live register allocation"
+    },
+    {
+      "route": "rigorous universal instruction lower bound",
+      "assessment": "UNKNOWN; classic round cost accounting cannot certify impossibility of every faithful implementation"
+    },
+    {
+      "route": "no-RAM rotate-XOR reconstruction of C4 for D3",
+      "retired": 4827,
+      "proof_bytes": 861720,
+      "assessment": "9 seeds QEMU/rvrun correct, strict4096 rejection, loses to4781 with no proof-byte saving; preserved as diagnostic only"
+    }
+  ],
+  "artifact_hashes": {
+    "candidate.elf": "c11c1e88f9104f592648c0593850c369dd90c773b3993a768d01496ff100cd39",
+    "candidate-main.rs": "c3f789d95444c7ef9829445558167476f78ba51e5fe2fc27d26ada37628af4ab",
+    "gen-keccak-d.py": "1550ee150afde45bdadd9238296c30cc2ffd0392e04df794f8d100b919baf7a6",
+    "seeds.json": "2c5163c8991c6d8d7295cf10cffe7255e53e398096b2fc28d4ddd3fc83b6c5c2",
+    "proof.bin": "7f715817908cc180ff4a52d5ce89ad525dbb4d459b2275ac70b8677ad928c0b6"
+  },
+  "handoff": "INCOMPLETE: strict4096 remains685 instructions over; no rigorous universal lower bound, no CHECK-DISPUTE. Finish current step and report per check-in."
+}

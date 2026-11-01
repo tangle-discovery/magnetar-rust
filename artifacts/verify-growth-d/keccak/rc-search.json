@@ -1,0 +1,959 @@
+{
+  "compile_argv": [
+    "rustc",
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-C",
+    "target-feature=-m,-a,-c,-zbb",
+    "--target",
+    "riscv64imac-unknown-none-elf",
+    "-C",
+    "link-arg=-Tguests/link.ld",
+    "-C",
+    "link-arg=--build-id=none",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/rc-search.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/rc-search.elf"
+  ],
+  "space": "At most four deterministic immediate-XOR decompositions per round. No universal minimum claim.",
+  "baseline_sum": 100,
+  "chosen_sum": 100,
+  "chosen": [
+    {
+      "round": 0,
+      "constant": "0x1",
+      "ops": [
+        "xori x10, x10, 1"
+      ],
+      "instructions": 1
+    },
+    {
+      "round": 1,
+      "constant": "0x8082",
+      "ops": [
+        "li x1, 0x8082",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    {
+      "round": 2,
+      "constant": "0x800000000000808a",
+      "ops": [
+        "li x1, 0x800000000000808a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 3,
+      "constant": "0x8000000080008000",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    {
+      "round": 4,
+      "constant": "0x808b",
+      "ops": [
+        "li x1, 0x808b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    {
+      "round": 5,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000001",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 6,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    {
+      "round": 7,
+      "constant": "0x8000000000008009",
+      "ops": [
+        "li x1, 0x8000000000008009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 8,
+      "constant": "0x8a",
+      "ops": [
+        "xori x10, x10, 138"
+      ],
+      "instructions": 1
+    },
+    {
+      "round": 9,
+      "constant": "0x88",
+      "ops": [
+        "xori x10, x10, 136"
+      ],
+      "instructions": 1
+    },
+    {
+      "round": 10,
+      "constant": "0x80008009",
+      "ops": [
+        "li x1, 0x80008009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 11,
+      "constant": "0x8000000a",
+      "ops": [
+        "li x1, 0x8000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 12,
+      "constant": "0x8000808b",
+      "ops": [
+        "li x1, 0x8000808b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 13,
+      "constant": "0x800000000000008b",
+      "ops": [
+        "li x1, 0x800000000000008b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 14,
+      "constant": "0x8000000000008089",
+      "ops": [
+        "li x1, 0x8000000000008089",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 15,
+      "constant": "0x8000000000008003",
+      "ops": [
+        "li x1, 0x8000000000008003",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 16,
+      "constant": "0x8000000000008002",
+      "ops": [
+        "li x1, 0x8000000000008002",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 17,
+      "constant": "0x8000000000000080",
+      "ops": [
+        "li x1, 0x8000000000000080",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 18,
+      "constant": "0x800a",
+      "ops": [
+        "li x1, 0x800a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    {
+      "round": 19,
+      "constant": "0x800000008000000a",
+      "ops": [
+        "li x1, 0x800000008000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    {
+      "round": 20,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    {
+      "round": 21,
+      "constant": "0x8000000000008080",
+      "ops": [
+        "li x1, 0x8000000000008080",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    {
+      "round": 22,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000001",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    {
+      "round": 23,
+      "constant": "0x8000000080008008",
+      "ops": [
+        "li x1, 0x8000000080008008",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    }
+  ],
+  "variants": {
+    "rc_00_0": {
+      "round": 0,
+      "constant": "0x1",
+      "ops": [
+        "xori x10, x10, 1"
+      ],
+      "instructions": 1
+    },
+    "rc_00_1": {
+      "round": 0,
+      "constant": "0x1",
+      "ops": [
+        "xori x10, x10, 1"
+      ],
+      "instructions": 1
+    },
+    "rc_01_0": {
+      "round": 1,
+      "constant": "0x8082",
+      "ops": [
+        "li x1, 0x8082",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    "rc_01_1": {
+      "round": 1,
+      "constant": "0x8082",
+      "ops": [
+        "li x1, 0x8000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 130"
+      ],
+      "instructions": 3
+    },
+    "rc_02_0": {
+      "round": 2,
+      "constant": "0x800000000000808a",
+      "ops": [
+        "li x1, 0x800000000000808a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_02_1": {
+      "round": 2,
+      "constant": "0x800000000000808a",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 138"
+      ],
+      "instructions": 6
+    },
+    "rc_02_2": {
+      "round": 2,
+      "constant": "0x800000000000808a",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x808a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_03_0": {
+      "round": 3,
+      "constant": "0x8000000080008000",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_03_1": {
+      "round": 3,
+      "constant": "0x8000000080008000",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_03_2": {
+      "round": 3,
+      "constant": "0x8000000080008000",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 8
+    },
+    "rc_03_3": {
+      "round": 3,
+      "constant": "0x8000000080008000",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x80008000",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_04_0": {
+      "round": 4,
+      "constant": "0x808b",
+      "ops": [
+        "li x1, 0x808b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    "rc_04_1": {
+      "round": 4,
+      "constant": "0x808b",
+      "ops": [
+        "li x1, 0x8000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 139"
+      ],
+      "instructions": 3
+    },
+    "rc_05_0": {
+      "round": 5,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000001",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_05_1": {
+      "round": 5,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 1"
+      ],
+      "instructions": 4
+    },
+    "rc_05_2": {
+      "round": 5,
+      "constant": "0x80000001",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "xori x10, x10, 1"
+      ],
+      "instructions": 4
+    },
+    "rc_06_0": {
+      "round": 6,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_06_1": {
+      "round": 6,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 129"
+      ],
+      "instructions": 7
+    },
+    "rc_06_2": {
+      "round": 6,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x8000000000008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 8
+    },
+    "rc_06_3": {
+      "round": 6,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x80008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 7
+    },
+    "rc_07_0": {
+      "round": 7,
+      "constant": "0x8000000000008009",
+      "ops": [
+        "li x1, 0x8000000000008009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_07_1": {
+      "round": 7,
+      "constant": "0x8000000000008009",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 9"
+      ],
+      "instructions": 6
+    },
+    "rc_07_2": {
+      "round": 7,
+      "constant": "0x8000000000008009",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_08_0": {
+      "round": 8,
+      "constant": "0x8a",
+      "ops": [
+        "xori x10, x10, 138"
+      ],
+      "instructions": 1
+    },
+    "rc_08_1": {
+      "round": 8,
+      "constant": "0x8a",
+      "ops": [
+        "xori x10, x10, 138"
+      ],
+      "instructions": 1
+    },
+    "rc_09_0": {
+      "round": 9,
+      "constant": "0x88",
+      "ops": [
+        "xori x10, x10, 136"
+      ],
+      "instructions": 1
+    },
+    "rc_09_1": {
+      "round": 9,
+      "constant": "0x88",
+      "ops": [
+        "xori x10, x10, 136"
+      ],
+      "instructions": 1
+    },
+    "rc_10_0": {
+      "round": 10,
+      "constant": "0x80008009",
+      "ops": [
+        "li x1, 0x80008009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_10_1": {
+      "round": 10,
+      "constant": "0x80008009",
+      "ops": [
+        "li x1, 0x80008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 9"
+      ],
+      "instructions": 4
+    },
+    "rc_10_2": {
+      "round": 10,
+      "constant": "0x80008009",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x8009",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_11_0": {
+      "round": 11,
+      "constant": "0x8000000a",
+      "ops": [
+        "li x1, 0x8000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_11_1": {
+      "round": 11,
+      "constant": "0x8000000a",
+      "ops": [
+        "li x1, 0x80000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 10"
+      ],
+      "instructions": 4
+    },
+    "rc_11_2": {
+      "round": 11,
+      "constant": "0x8000000a",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "xori x10, x10, 10"
+      ],
+      "instructions": 4
+    },
+    "rc_12_0": {
+      "round": 12,
+      "constant": "0x8000808b",
+      "ops": [
+        "li x1, 0x8000808b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_12_1": {
+      "round": 12,
+      "constant": "0x8000808b",
+      "ops": [
+        "li x1, 0x80008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 139"
+      ],
+      "instructions": 4
+    },
+    "rc_12_2": {
+      "round": 12,
+      "constant": "0x8000808b",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x808b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_13_0": {
+      "round": 13,
+      "constant": "0x800000000000008b",
+      "ops": [
+        "li x1, 0x800000000000008b",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_13_1": {
+      "round": 13,
+      "constant": "0x800000000000008b",
+      "ops": [
+        "li x1, 0x8000000000000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 139"
+      ],
+      "instructions": 4
+    },
+    "rc_13_2": {
+      "round": 13,
+      "constant": "0x800000000000008b",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "xori x10, x10, 139"
+      ],
+      "instructions": 4
+    },
+    "rc_14_0": {
+      "round": 14,
+      "constant": "0x8000000000008089",
+      "ops": [
+        "li x1, 0x8000000000008089",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_14_1": {
+      "round": 14,
+      "constant": "0x8000000000008089",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 137"
+      ],
+      "instructions": 6
+    },
+    "rc_14_2": {
+      "round": 14,
+      "constant": "0x8000000000008089",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8089",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_15_0": {
+      "round": 15,
+      "constant": "0x8000000000008003",
+      "ops": [
+        "li x1, 0x8000000000008003",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_15_1": {
+      "round": 15,
+      "constant": "0x8000000000008003",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 3"
+      ],
+      "instructions": 6
+    },
+    "rc_15_2": {
+      "round": 15,
+      "constant": "0x8000000000008003",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8003",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_16_0": {
+      "round": 16,
+      "constant": "0x8000000000008002",
+      "ops": [
+        "li x1, 0x8000000000008002",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_16_1": {
+      "round": 16,
+      "constant": "0x8000000000008002",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 2"
+      ],
+      "instructions": 6
+    },
+    "rc_16_2": {
+      "round": 16,
+      "constant": "0x8000000000008002",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8002",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_17_0": {
+      "round": 17,
+      "constant": "0x8000000000000080",
+      "ops": [
+        "li x1, 0x8000000000000080",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_17_1": {
+      "round": 17,
+      "constant": "0x8000000000000080",
+      "ops": [
+        "li x1, 0x8000000000000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 128"
+      ],
+      "instructions": 4
+    },
+    "rc_17_2": {
+      "round": 17,
+      "constant": "0x8000000000000080",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "xori x10, x10, 128"
+      ],
+      "instructions": 4
+    },
+    "rc_18_0": {
+      "round": 18,
+      "constant": "0x800a",
+      "ops": [
+        "li x1, 0x800a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 3
+    },
+    "rc_18_1": {
+      "round": 18,
+      "constant": "0x800a",
+      "ops": [
+        "li x1, 0x8000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 10"
+      ],
+      "instructions": 3
+    },
+    "rc_19_0": {
+      "round": 19,
+      "constant": "0x800000008000000a",
+      "ops": [
+        "li x1, 0x800000008000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_19_1": {
+      "round": 19,
+      "constant": "0x800000008000000a",
+      "ops": [
+        "li x1, 0x8000000080000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 10"
+      ],
+      "instructions": 6
+    },
+    "rc_19_2": {
+      "round": 19,
+      "constant": "0x800000008000000a",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x800000000000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 7
+    },
+    "rc_19_3": {
+      "round": 19,
+      "constant": "0x800000008000000a",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8000000a",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 7
+    },
+    "rc_20_0": {
+      "round": 20,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_20_1": {
+      "round": 20,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 129"
+      ],
+      "instructions": 7
+    },
+    "rc_20_2": {
+      "round": 20,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x8000000000008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 8
+    },
+    "rc_20_3": {
+      "round": 20,
+      "constant": "0x8000000080008081",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x80008081",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 7
+    },
+    "rc_21_0": {
+      "round": 21,
+      "constant": "0x8000000000008080",
+      "ops": [
+        "li x1, 0x8000000000008080",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 5
+    },
+    "rc_21_1": {
+      "round": 21,
+      "constant": "0x8000000000008080",
+      "ops": [
+        "li x1, 0x8000000000008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 128"
+      ],
+      "instructions": 6
+    },
+    "rc_21_2": {
+      "round": 21,
+      "constant": "0x8000000000008080",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x8080",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_22_0": {
+      "round": 22,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000001",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 4
+    },
+    "rc_22_1": {
+      "round": 22,
+      "constant": "0x80000001",
+      "ops": [
+        "li x1, 0x80000000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 1"
+      ],
+      "instructions": 4
+    },
+    "rc_22_2": {
+      "round": 22,
+      "constant": "0x80000001",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "xori x10, x10, 1"
+      ],
+      "instructions": 4
+    },
+    "rc_23_0": {
+      "round": 23,
+      "constant": "0x8000000080008008",
+      "ops": [
+        "li x1, 0x8000000080008008",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 6
+    },
+    "rc_23_1": {
+      "round": 23,
+      "constant": "0x8000000080008008",
+      "ops": [
+        "li x1, 0x8000000080008000",
+        "xor x10, x10, x1",
+        "xori x10, x10, 8"
+      ],
+      "instructions": 7
+    },
+    "rc_23_2": {
+      "round": 23,
+      "constant": "0x8000000080008008",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 31",
+        "xor x10, x10, x1",
+        "li x1, 0x8000000000008008",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 8
+    },
+    "rc_23_3": {
+      "round": 23,
+      "constant": "0x8000000080008008",
+      "ops": [
+        "addi x1, x0, 1",
+        "slli x1, x1, 63",
+        "xor x10, x10, x1",
+        "li x1, 0x80008008",
+        "xor x10, x10, x1"
+      ],
+      "instructions": 7
+    }
+  }
+}

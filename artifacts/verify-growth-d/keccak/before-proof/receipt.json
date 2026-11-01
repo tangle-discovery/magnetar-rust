@@ -1,0 +1,168 @@
+{
+  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+  "seed": "0118d15895703438b6fffadc218359212db3bc7f3538f53eb84905e12d0e4bb3",
+  "requested_cycles": 8192,
+  "strict4096fit": false,
+  "scope": "Matched diagnostic8192 proof; not strict4096 acceptance or full-system soundness.",
+  "binary_sha256": {
+    "magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed"
+  },
+  "calls": [
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.1257558399993286
+    },
+    {
+      "label": "prove8192",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/seed.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 16.89860864000002
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 39.36 ms ACCEPT\n",
+      "wall_seconds": 0.04235567200157675
+    },
+    {
+      "label": "wrong-input",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/wrong-input.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.94 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "wall_seconds": 0.0093789589991502
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/wrong-output.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 13.73 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "wall_seconds": 0.017498129996965872
+    },
+    {
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 31.10 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "wall_seconds": 0.03396672300004866
+    },
+    {
+      "label": "wrong-request",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 2.62 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 4096\n",
+      "wall_seconds": 0.0050466969987610355
+    },
+    {
+      "label": "strict4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/budget.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak/before-proof/budget.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+      "wall_seconds": 0.1217173900004127
+    }
+  ],
+  "file_bytes": {
+    "seed.bin": 32,
+    "vk.bin": 155,
+    "proof.bin": 861720,
+    "public.json": 571,
+    "wrong-input.json": 570,
+    "wrong-output.json": 570,
+    "modified.bin": 861720
+  }
+}

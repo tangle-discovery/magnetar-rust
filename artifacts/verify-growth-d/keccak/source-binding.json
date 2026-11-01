@@ -1,0 +1,28 @@
+{
+  "source_base": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "hashes": {
+    "guests/src/keccak-f1600/main.rs": "c3f789d95444c7ef9829445558167476f78ba51e5fe2fc27d26ada37628af4ab",
+    "guests/keccak-f1600.elf": "c11c1e88f9104f592648c0593850c369dd90c773b3993a768d01496ff100cd39",
+    "guests/bin/keccak-f1600.elf": "c11c1e88f9104f592648c0593850c369dd90c773b3993a768d01496ff100cd39",
+    "artifacts/verify-growth-d/keccak/gen-keccak-d.py": "1550ee150afde45bdadd9238296c30cc2ffd0392e04df794f8d100b919baf7a6",
+    "artifacts/verify-growth-d/keccak/measure.py": "50761d5915dbcdc25ae9ac3b85b55eaebeebcadcf82d6d37f7ee7076832c8546",
+    "artifacts/verify-growth-d/keccak/proof-compare.py": "348c8ae795391b309d53b6e76c64f713cf4aac584d39b4eefa08e3655e7b865b",
+    "artifacts/verify-growth-d/keccak/seeds.json": "2c5163c8991c6d8d7295cf10cffe7255e53e398096b2fc28d4ddd3fc83b6c5c2",
+    "artifacts/verify-growth-d/keccak/candidate-proof/proof.bin": "642342c5ac028365ccd08a419c203b03e9aaa7914740ff707036b66a2d9fbc81",
+    "artifacts/verify-growth-d/keccak/before-proof/proof.bin": "7f715817908cc180ff4a52d5ce89ad525dbb4d459b2275ac70b8677ad928c0b6",
+    "target/release/rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+    "target/release/magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "target/release/magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+    "target/release/magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b"
+  },
+  "bytes": {
+    "guests/keccak-f1600.elf": 23220,
+    "artifacts/verify-growth-d/keccak/candidate-proof/proof.bin": 861720,
+    "artifacts/verify-growth-d/keccak/before-proof/proof.bin": 861720
+  },
+  "measured_count": 4781,
+  "strict4096fit": false,
+  "established_impossibility": "UNKNOWN",
+  "materialization_receipt": "UNKNOWN; identity.json contains native session and per-file receipts"
+}
