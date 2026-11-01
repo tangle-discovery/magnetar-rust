@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Content-addressed bounded evidence packet; preserves bytes, never executes."""
+import argparse
+import base64
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import tarfile
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def page_bytes(p):
+    if not p.exists():
+        p = Path(str(p) + '.md')
+    payload = p.read_bytes()
+    if payload.startswith(b'```'):
+        lines = payload.splitlines()
+        fence = lines[0].split(b'text')[0].split(b'json')[0]
+        assert lines[-1] == fence
+        payload = b'\n'.join(lines[1:-1]) + b'\n'
+    return payload
+
+
+def pack(root, encoded):
+    files = []
+    for p in root.rglob('*'):
+        if not p.is_file() or any(n.startswith('encoded') or n in
+                ['frozen-bin', 'api-envelope-v1', 'current-binding', 'restored-check']
+                for n in p.relative_to(root).parts):
+            continue
+        rel = str(p.relative_to(root))
+        if p.name.startswith('packet-'):
+            continue
+        if p.suffix not in ['.json', '.jsonl', '.log', '.md', '.elf', '.bin']:
+            continue
+        if rel.endswith('guest.raw.elf'):
+            continue
+        b = p.read_bytes()
+        item = {'path': rel, 'sha256': digest(b), 'bytes': len(b), 'mode': p.stat().st_mode & 0o777}
+        if p.name == 'wrong-proof.bin':
+            base = (p.parent / 'proof.bin').read_bytes()
+            assert len(base) == len(b)
+            patch = [[i, y] for i, (x, y) in enumerate(zip(base, b)) if x != y]
+            assert len(patch) == 1
+            item.update(base_sha256=digest(base), patch=patch)
+        files.append(item)
+    # Include the binding receipt/logs; rebuild its executable from root source.
+    for p in (root / 'current-binding').glob('*'):
+        if p.suffix in ['.json', '.log']:
+            b = p.read_bytes(); files.append({'path': str(p.relative_to(root)), 'sha256': digest(b), 'bytes': len(b), 'mode': 0o644})
+    manifest = {'files': files}
+    stream = io.BytesIO(); seen = set()
+    with tarfile.open(fileobj=stream, mode='w') as archive:
+        def add(name, data):
+            info = tarfile.TarInfo(name); info.size = len(data); archive.addfile(info, io.BytesIO(data))
+        add('manifest.json', json.dumps(manifest, sort_keys=True).encode())
+        for item in files:
+            if 'patch' in item:
+                continue
+            if item['sha256'] in seen:
+                continue
+            seen.add(item['sha256']); add('objects/' + item['sha256'], (root / item['path']).read_bytes())
+    compressed = gzip.compress(stream.getvalue(), mtime=0)
+    encoded.mkdir(parents=True, exist_ok=True)
+    text = base64.b64encode(compressed).decode(); chunks = []
+    for i, start in enumerate(range(0, len(text), 64000)):
+        payload = text[start:start+64000] + '\n'; name = f'packet.part{i:03}.b64'
+        (encoded / name).write_text(payload)
+        chunks.append({'path': name, 'sha256': digest(payload.encode()), 'bytes': len(payload)})
+    outer = {'schema': 1, 'archive_sha256': digest(compressed), 'archive_bytes': len(compressed), 'chunks': chunks, 'files': len(files)}
+    (encoded / 'manifest.json').write_text(json.dumps(outer, indent=2) + '\n')
+    print('V5_PACKET_PACK_PASS ' + json.dumps({'files': len(files), 'chunks': len(chunks), 'bytes': len(compressed)}))
+
+
+def restore(encoded, root):
+    outer = json.loads(page_bytes(encoded / 'manifest.json')); pieces = []
+    for item in outer['chunks']:
+        payload = page_bytes(encoded / item['path'])
+        assert digest(payload) == item['sha256'] and len(payload) == item['bytes']; pieces.append(payload.strip())
+    compressed = base64.b64decode(b''.join(pieces), validate=True)
+    assert digest(compressed) == outer['archive_sha256'] and len(compressed) == outer['archive_bytes']
+    with tarfile.open(fileobj=io.BytesIO(gzip.decompress(compressed))) as archive:
+        manifest = json.load(archive.extractfile('manifest.json'))
+        for item in manifest['files']:
+            rel = Path(item['path']); assert not rel.is_absolute() and '..' not in rel.parts
+            if 'patch' in item:
+                payload = bytearray(archive.extractfile('objects/' + item['base_sha256']).read())
+                assert digest(payload) == item['base_sha256']
+                for i, value in item['patch']: payload[i] = value
+                payload = bytes(payload)
+            else:
+                payload = archive.extractfile('objects/' + item['sha256']).read()
+            assert digest(payload) == item['sha256'] and len(payload) == item['bytes']
+            p = root / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(payload); p.chmod(item['mode'])
+    print('V5_PACKET_RESTORE_PASS files=' + str(len(manifest['files'])))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['pack', 'restore'])
+    ap.add_argument('--root', type=Path, required=True); ap.add_argument('--encoded', type=Path, required=True)
+    a = ap.parse_args()
+    if a.mode == 'pack': pack(a.root, a.encoded)
+    else: restore(a.encoded, a.root)

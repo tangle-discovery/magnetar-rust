@@ -7,13 +7,16 @@ env -u RUSTC_WRAPPER cargo build --release --offline --locked --manifest-path be
 ```
 
 `verify-growth-v5` loads all input files before timing. It emits JSON lines for
-VK parsing, public JSON parsing, C3 envelope decoding, and the public
+VK parsing, public JSON parsing, C3 envelope decoding, full nested proof decoding, and the public
 `verify_c3_for_cycles` call. Each has one warmup and three trials, with wall
 nanoseconds and process CPU nanoseconds. The process CPU clock counts every
 thread. RSS covers the whole process lifetime including file input, all parsing,
 warmup and trials. It is never a per-stage peak or an allocation delta.
 
-The public C3 verifier takes proof bytes and decodes them internally. Its C3
+Full parsing calls the active source's public subproof decoders, retaining the
+decoded allocations until after the timer. It performs no verification and
+provides no soundness verdict. Combined-state framing uses the public section
+reader; no shared codec is changed. The public C3 verifier takes proof bytes and decodes them internally. Its C3
 envelope decoder also leaves nested protocol sections encoded. Consequently the
 helper labels its verification timer `verify_api_including_proof_decode` and
 declares `decoded_core_available=false`. A fully decoded verification timer is
@@ -43,7 +46,7 @@ after transport loss. Existing proofs use `--verify-only`. A v4 ownership receip
 cannot authorize v5. Completed v4 proofs and timings remain frozen.
 
 `assess.py <honest-helper.log> --calibrate` first accepts the known-good receipt,
-then rejects twenty incomplete or degraded receipts (missing stage trials,
+then rejects twenty-four incomplete or degraded receipts (missing stage trials,
 NaN/blank/zero timing, missing scope/RSS/verdict, and report-only output).
 The ladder additionally requires real changed-proof and changed-statement
 rejection; a successful parse alone never establishes proof acceptance.

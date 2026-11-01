@@ -165,7 +165,12 @@ def rung(out, source, k, owner=None, verify_only=False):
              ('wrong-key', '--vk', 'wrong-key.bin'), ('wrong-request', '--cycles', str((1 << k) - 1)), ('v4-proof', '--proof', 'v4-proof.bin')]
     result = {'source': source, 'trace': trace, 'k': k, 'identity_sha256': sha(out / 'identity.json'),
         'proof_bytes': (dest / 'proof.bin').stat().st_size, 'vk_bytes': (dest / 'vk.bin').stat().st_size,
-        'hashes': {name: sha(dest / name) for name in ['proof.bin', 'public.json', 'vk.bin', 'guest.elf']}, 'cases': {}, 'full_system_bits': 0}
+        'hashes': {name: sha(dest / name) for name in ['proof.bin', 'public.json', 'vk.bin', 'guest.elf']},
+        'control_hashes': {p.name: sha(p) for p in jail.iterdir() if p.suffix in ['.bin', '.json'] and '-process-' not in p.name and '-helper' not in p.name},
+        'v4_control_origin': {'source': 'b8e9cefd5ce1e19292b0fddebd61926eec734092',
+            'evidence_commit': '1dc3be4180a789766c34284ded2738703703e6f7'},
+        'other_program_elf_sha256': sha(ROOT / 'guests/hot-cell-increment.elf'),
+        'cases': {}, 'full_system_bits': 0}
     for label, flag, value in cases:
         flags = list(base)
         if flag: flags[flags.index(flag) + 1] = value

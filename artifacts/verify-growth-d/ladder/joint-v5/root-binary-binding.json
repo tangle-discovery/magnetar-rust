@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "root_pushed_tip": "bf01850de806d007c7bc2cdd07e66c94d24aa57e",
+  "measured_source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "root_receipt_path": "bench-results/d/joint-v5-e16/identity.json",
+  "matched_binary_hashes": {
+    "magnetar-preprocess": "6204cb55c84c7583eea9be4cc9a669e5454fd1992d02efb4d488ab4c940a612e",
+    "magnetar-prove": "d76adcd5be2d537ad1cd2f59e57cfc3b67a42581bc5e73c001e421737a4d01a7",
+    "magnetar-verify": "e039f822c73ac25ed67409e079c55a04ad0d1c59cf91b5f655b4cf187ab22ddd"
+  },
+  "scope": "exact source/crates/preprocess/prover/verifier match; no hardware timing normalization"
+}

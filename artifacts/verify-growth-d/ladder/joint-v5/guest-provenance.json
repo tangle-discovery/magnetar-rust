@@ -1,0 +1,12 @@
+{
+  "source_files": {
+    "guests/scale/src/fibonacci-scale/main.rs": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+    "guests/link.ld": "f577e287c72365cd6347bf35b0bef2333e7feda3b09c7f142368bb624044cae7"
+  },
+  "source_matches_inherited_b8e9cef": true,
+  "origin": "checked 1dc3be4180a789766c34284ded2738703703e6f7 packet",
+  "guest_compiler": "rustc 1.90.0 (1159e78c4 2025-09-14), inherited compilation; actual ELF bytes preserved",
+  "current_native_check": "current v5 Rust public trace API plus independent official QEMU rv64i on every exact ELF/seed",
+  "e20_iterations": 209709,
+  "no_new_v4_prove": true
+}

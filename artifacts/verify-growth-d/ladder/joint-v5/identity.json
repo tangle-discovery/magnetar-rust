@@ -1084,7 +1084,7 @@
     "magnetar-preprocess": "6204cb55c84c7583eea9be4cc9a669e5454fd1992d02efb4d488ab4c940a612e",
     "magnetar-prove": "d76adcd5be2d537ad1cd2f59e57cfc3b67a42581bc5e73c001e421737a4d01a7",
     "magnetar-verify": "e039f822c73ac25ed67409e079c55a04ad0d1c59cf91b5f655b4cf187ab22ddd",
-    "verify-growth-v5": "b5a405c22593b3cd865ec20d9f194ef131e9cd1e6b45d7b3493ab125732e0962",
+    "verify-growth-v5": "4c43be6eac3310bf6156aef88a38704aea8a80bee59865a8571c98a39b4b629e",
     "verify-growth-trace": "a2bbeaee34b19b31c36bf54705501d3e1a85855c203d95e5033b7c789fccbbbf"
   },
   "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
@@ -1128,5 +1128,18 @@
     "CARGO_ENCODED_RUSTFLAGS": null,
     "RUSTC_WRAPPER": null,
     "CARGO_TARGET_DIR": null
+  },
+  "helper_schema": "full-public-proof-decode-v2",
+  "helper_source_hashes": {
+    "benches/verify-growth-v5/Cargo.toml": "da4090185a8dcc5c1a554b37abf49a653ed71d6d4c6515339874c0594ed511cc",
+    "benches/verify-growth-v5/Cargo.lock": "aec9b7307e10fd00fe2ad5f938b5076e0dd04969609559685c0ff52399d12814",
+    "benches/verify-growth-v5/jailer.c": "5e25608c90b238c3b627e2035a87f7152362055d86d5d593f3ae30ebad2d1d74",
+    "benches/verify-growth-v5/assess.py": "cc0649e5e7b043c1a0d6c92b9d4e95791dd8b5d42107235bec8678254bfcd8a2",
+    "benches/verify-growth-v5/run.py": "e28f21619f5a8eb110ab2b4723b1c51fc0285571890c56095c3137a38acade3c",
+    "benches/verify-growth-v5/.gitignore": "02e7b40893c74a993a139de7b0f85d8cf2eaea57d544effd576920a514872af4",
+    "benches/verify-growth-v5/README.md": "a9f02825b8d3f80fc57876351e8179d7052c73547b13379a328c43fb184e6408",
+    "benches/verify-growth-v5/report.py": "9ac5a6c979c77438df7789080c103233129034afa0abf08aab4a3662fcc0c426",
+    "benches/verify-growth-v5/src/main.rs": "441a6c651af6693485ef81f537cc7a10542fb6257bd6c59b97da73965625e935",
+    "benches/verify-growth-v5/src/trace.rs": "c8b2a02b347d6c3b3afdf29fe9fcff2ab02bdf8e0c3646a1c696e412a74df1be"
   }
 }

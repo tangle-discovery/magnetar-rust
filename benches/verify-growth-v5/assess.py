@@ -7,7 +7,7 @@ import statistics
 import sys
 from pathlib import Path
 
-STAGES = ['vk_parse', 'public_json_parse', 'proof_envelope_parse',
+STAGES = ['vk_parse', 'public_json_parse', 'proof_envelope_parse', 'proof_full_parse',
           'verify_api_including_proof_decode']
 
 
@@ -34,7 +34,9 @@ def assess(text, expected):
                 assert isinstance(r['error'], str) and r['error']
         if stage == STAGES[-1]:
             assert all(r['ok'] is expected for r in samples)
-        elif stage != 'proof_envelope_parse':
+        elif stage not in ['proof_envelope_parse', 'proof_full_parse']:
+            assert all(r['ok'] for r in samples)
+        if expected:
             assert all(r['ok'] for r in samples)
         summary[stage] = {'warmup': samples[0], 'trials': samples[1:], 'median': {
             k: statistics.median(r[k] for r in samples[1:]) for k in ['wall_ns', 'cpu_ns']}}
