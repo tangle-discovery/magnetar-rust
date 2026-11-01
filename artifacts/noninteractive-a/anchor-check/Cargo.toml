@@ -1,0 +1,11 @@
+[package]
+name = "noninteractive-anchor-check-a"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+mfield = { path = "../../../crates/mfield" }
+mpcs = { path = "../../../crates/mpcs" }
+mpoly = { path = "../../../crates/mpoly" }

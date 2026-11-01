@@ -66,6 +66,25 @@
       "url": "https://arxiv.org/abs/2411.05360",
       "status": "primary abstract inspected",
       "scope": "Interactive standard-model theorem, insufficient alone for noninteractive certification"
+    },
+    {
+      "id": "ligerito-readable",
+      "url": "https://angeris.github.io/papers/ligerito.pdf",
+      "version": "May 2025 author-hosted primary paper",
+      "pages": [
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257",
+      "bytes": 217470,
+      "status": "retrieved; native extraction via pypdf 6.21.4; mounted text corrupt",
+      "scope": "terminal-vector base case and subfield-first-round extension; no RBR/QROM theorem inferred"
     }
   ]
 }

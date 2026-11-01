@@ -2,13 +2,23 @@
 kind: evidence
 review_pdf_sources: [{"url":"https://arxiv.org/pdf/2003.05207","page":12,"sha256":"73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa"},{"url":"https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf","page":15,"sha256":"01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"},{"url":"https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf","page":25,"sha256":"01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4"},{"url":"https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf","page":34,"sha256":"5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b"},{"url":"https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf","page":35,"sha256":"5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b"}]
 ---
-# Noninteractive security: theorem applicability at 07ebbc0
+# Constructive noninteractive extraction audit at e51a5ba
 
 **Whole-system knowledge security remains UNKNOWN. Keep `security_bits=0`.**
-The source parameters clear the inherited proximity budget. They do not supply a
-concrete noninteractive extractor bound. The missing premise is a source-compatible
-round-by-round knowledge/extraction theorem for the composed protocol, including
-its transcript chain, Ligerito variant, and oracle-query accounting.
+The source parameters clear the inherited proximity budget. A more concrete
+knowledge-premise gap is now identified: Ligerito's primary base case checks a
+final vector against encoded rows, while the source ends with an unanchored
+proof-supplied scalar. Root and the totalPCS owner have the interface repair
+request. Changing the challenge chain alone cannot supply that endpoint.
+
+The new isolated native prototype implements a conservative terminal anchor and
+a polynomial-time decoder for complete interleaved oracles, using the current
+field, hash and PCS code. It closes local algebra obligations, including the
+fixed pair selector in the G opening. It supplies neither an integrated repair
+nor extraction from sparse Merkle openings or quantum queries. The remaining
+decision is to integrate an authenticated terminal through the PCS owner and
+then establish the composed round-by-round knowledge and oracle interface.
+See the [source argument and repair contract](../artifacts/noninteractive-a/round-by-round.md).
 
 Run `python3 scripts/security-ledger-a.py`. Exit 0 means the audit and its negative
 controls ran. `--require-full` exits 1 while certification remains open; malformed
@@ -17,11 +27,12 @@ parameters, source drift, and unsupported declarations exit 2. The
 numerators and denominators. All comparisons with 2^-120 use integers; displayed
 logarithms are informational.
 
-Audited protocol: `07ebbc0c94480111f20731ffa7e6434ba0b340ff`. The
+Audited protocol: `e51a5ba`, with the checked `43c609c` audit preserved and root's
+later audit integration merged at `2f7ffd8`. The
 [bindings](../artifacts/noninteractive-a/source-bindings.json) name every inspected
 file and its SHA-256. Changes to those files require a fresh audit. This work edits
-only the audit, script, and evidence. Protocol parameters and proof bytes change
-by zero. Virtual discharge, the literal single evaluation argument, and tape field
+only the audit, script, isolated prototype, and evidence. Deployed protocol
+parameters and proof bytes change by zero. Virtual discharge, the literal single evaluation argument, and tape field
 repair remain with their existing teams.
 
 The field is proof-system soundness engineering. The decisive check is whether a
@@ -34,7 +45,7 @@ The task, held to that check, is:
 
 ```text
 Starting from the mounted Magnetar paper and claims, inherited receipts, and
-07ebbc0, identify an applicable primary noninteractive knowledge theorem. Check
+e51a5ba, identify an applicable primary noninteractive knowledge theorem. Check
 its field, code, transcript, hash, extractor, instance and adversary premises
 against active source. Compute the supported terms exactly, reject degraded
 parameters and theorem cases, and preserve UNKNOWN until every premise supports
@@ -89,6 +100,7 @@ analysis is impossible. The scheduled sumcheck challenges themselves use F256.
 | VS, continuity, register/RAM, router, Shout | F256 challenge/claim interfaces in `virtual.rs`, `state_continuity.rs`, `memwire256.rs`, `memwire_stages256.rs`, `shout_stage.rs` | Exact reduction errors and composed witness reconstruction still required |
 | Tape weighting | `memstages::fresh_point` calls the F128 `challenge_field`; direct claims embed those points into F256 | Embedding preserves only 128 bits of sampling entropy; coordinate with tape owner |
 | Ligerito scalar algebra | F256 challenges, folded tables split into two F128 components; RS arithmetic remains F128 | Prove soundness and extraction for that extension/split construction, including the base PCS and both adaptations |
+| Ligerito endpoint | All mu0 rounds end with proof.w; no final vector check | Implement the primary base case or authenticate a terminal table before applying an IOP knowledge theorem |
 | Code basis | Witness commitments use the tensor basis; ROM/RAM0 use Lagrange | Both span degree-<2^μ polynomials on the same distinct tower domain; source tests compare against independent naive evaluation |
 | Query draw | Distinct sorted rows, U32/U64 rejection sampling and duplicate retries | Account for the actual random-message interface and every adversarial and verifier hash call; expected retries are not a worst-case cap |
 | Transcript | SHA-256 absorption chain; challenges hash state/domain/counter and leave state unchanged; counter uses wrapping u32 | Prove correspondence to the selected theorem's hash chain, rejection streams, framing, and counter range |
@@ -101,6 +113,23 @@ establish the entire Ligerito proximity or knowledge argument. The
 `tensor_encode_matches_naive_eval`, `tensor_row_matches_encoder`, and
 `tensor_same_code_as_lagrange` tests check the implemented identities at small
 sizes; finite tests are supporting implementation evidence, not a general theorem.
+
+The readable [author primary paper, §6.2, page 13](https://angeris.github.io/papers/ligerito.pdf#page=13)
+requires the prover's final vector before the last query set, followed by encoded
+row and inner-product checks. Its §6.5 subfield extension covers the first-round
+base-field data, rather than a free terminal scalar. The source's `sample_queries_capped`
+also contains no retry limit: it only checks that the desired subset fits the
+domain. The new ledger distinguishes raw rejection, duplicate retries and uniform
+subset entropy. Its tail estimates assume a fixed prefix and fresh independent
+oracle words before counter wrap. They cannot silently become an overhead cap
+against adversarially chosen prefixes.
+
+The two repair costs are calculated from all actual parameter schedules and
+independently compared with native output. At n=36, retaining the current proof
+and authenticating the full last table adds 33,554,432 bytes per opening. Sending
+the paper's final vector and removing the remaining 15 rounds and scalar adds
+1,047,104 bytes net. The latter changes transcript and wire interfaces and remains
+with root/totalPCS. These are per-opening costs, with no new field or hash.
 
 ## Primary theorem routes
 
@@ -193,20 +222,25 @@ standard-model theorem about SHA-256.
 ## Verification and handoff
 
 The executable audit computes exact parameter and tape-weight terms and rejects
-19 degraded controls, including a coordinated S148 source/manifest change, NaN
+28 degraded controls, including a coordinated S148 source/manifest change, NaN
 and missing inputs, invented additive QROM theorem, missing premises, source
 drift, and a falsely lifted tape field. Its small known-answer arithmetic controls
 exercise the formulas independently of the target rows. The retained default
 receipt is an assessed **partial audit**, not a full soundness result.
 
 Native support checks pass on the bound protocol source: 6 tape checks, 13
-transcript checks, and 9 tensor-code checks. The tape suite includes honest
+transcript checks, 9 tensor-code checks, 3 PCS identities and 1 wrong-statement
+rejection check. The isolated decoder/anchor has 14 positive cases and rejects 21
+degraded controls; all 31 schedule costs agree with independent Python arithmetic.
+The tape suite includes honest
 round-trips and tamper/short-output rejection. Run `python3
 artifacts/noninteractive-a/check-native-a.py`; the [native receipt](../artifacts/noninteractive-a/native-receipt.json)
 binds commands, toolchain, and log hashes. These finite checks support the source
 audit and leave the theorem premises open. Literature access outcomes are in
-[literature.json](../artifacts/noninteractive-a/literature.json). No shared primitive repair is justified by the present theorem evidence.
-The immediate dependency for root is a concrete composed IOP knowledge theorem
-and source interface mapping, followed by explicit adversary/query limits. Keep
+[literature.json](../artifacts/noninteractive-a/literature.json). A terminal-anchor
+repair is now justified by the primary algorithm; the prototype remains isolated
+pending root/PCS coordination. The immediate dependency for root is that endpoint,
+the composed IOP knowledge theorem and source interface mapping, followed by
+explicit adversary/query limits. Keep
 the existing required gaps open while the three implementation teams finish
 their premises. Re-run the audit after integrating their exact source revisions.

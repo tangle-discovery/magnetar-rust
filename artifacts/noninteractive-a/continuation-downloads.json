@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cms-full",
+    "url": "https://eprint.iacr.org/2019/834.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cdhz-core",
+    "url": "https://files01.core.ac.uk/download/690750245.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cms-berkeley",
+    "url": "https://people.eecs.berkeley.edu/~alexch/docs/BCS19.pdf",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "cdhz-epfl",
+    "url": "https://infoscience.epfl.ch/server/api/core/bitstreams/029a1aad-a83a-4e7a-bbf7-03819bb7dd4b/content",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "cdhz-talk",
+    "url": "https://zihanhu.cn/assets/pdf/pq-bcs.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "bytes": 13802289,
+    "sha256": "1be128e0e36877a25bab90093b73b5c72b6ca14d1c10d748f1e97cf354aca120"
+  }
+]

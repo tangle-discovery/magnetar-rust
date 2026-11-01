@@ -6,3 +6,9 @@ cms19-springer.txt
 epfl-page.html
 epfl-bitstreams.json
 __pycache__/
+anchor-check/target/
+*-index.html
+author-page.html
+cdhz-talk.txt
+ligerito-readable.txt
+rustup-init.sh

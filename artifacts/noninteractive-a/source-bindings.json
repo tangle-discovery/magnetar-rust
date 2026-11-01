@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.noninteractive-source.v1",
-  "source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_commit": "e51a5baa3c3d2774850cd75bdf978d1aaeb553ce",
   "files": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
     "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
@@ -29,6 +29,13 @@
     "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
     "docs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
     "docs/sources/ligerito-2025-1187.txt": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
-    "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
-  }
+    "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef",
+    "crates/mprove/src/public_json.rs": "f3cd541906863bb37a57ea792100a1a7158bd950d9fe45352cbf3fa737d57372",
+    "crates/mprove/src/wire.rs": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+    "crates/mprove/src/lib.rs": "bc32adbee2e98f9a8caa647307b2b2f97327982f64e7a4b9f30399bbfed8c46c",
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "crates/mhash/Cargo.toml": "b60ff2ff9c721d040a8dc452c6d2e5268e76f87f2627f573b438055725351ed2",
+    "crates/mpoly/src/lib.rs": "ef8b646232b66dd99f7a2fad151e293531d321bec49540c87f5e9517a053d820"
+  },
+  "preserved_protocol_baseline": "07ebbc0c94480111f20731ffa7e6434ba0b340ff"
 }

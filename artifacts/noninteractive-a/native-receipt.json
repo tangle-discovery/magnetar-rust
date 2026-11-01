@@ -1,14 +1,18 @@
 {
-  "schema": "magnetar.native-support-a.v1",
-  "protocol_source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
-  "audit_head": "75f2026b958252365871951a2f2efd57244d8192",
+  "schema": "magnetar.native-support-a.v2",
+  "protocol_source_commit": "e51a5baa3c3d2774850cd75bdf978d1aaeb553ce",
+  "audit_head": "2f7ffd8fc060d09067a0c9ef75c7ff7de550d323",
   "cargo_version": "cargo 1.90.0 (840b83a10 2025-07-30)",
-  "source_bindings_sha256": "8759157de63d647cbb0b91da4e0b2426f0880bba0673285f9581bdd2066d1f27",
+  "source_bindings_sha256": "0b7ffac3b52260ae76e38d0958b69bc7818a1f8d98930cdb498063cb0494eaee",
+  "runner_sha256": "c4beb457a0b5da9b7509d779f45b0dc62a193c82a3f283fc668a2614c2ff05cc",
+  "ledger_script_sha256": "650d1c2f0b213d14fda5ce6742377457b2d7f9f30dbec98be7040aa4cccff885",
   "environment_adjustment": "RUSTC_WRAPPER removed because inherited sccache was absent",
+  "prototype_source_sha256": "af497446e95dcd3103b685ec9c83a7816e7199fe6dc31de46174bf34677968e8",
+  "prototype_integration": false,
   "checks": [
     {
       "argv": [
-        "/opt/cache/cargo/bin/cargo",
+        "/home/agent/.cargo/bin/cargo",
         "test",
         "--offline",
         "--locked",
@@ -23,12 +27,12 @@
       "passed": 6,
       "failed": 0,
       "ignored": 0,
-      "stdout_sha256": "9e9211ab6a9b04c6c8c50565a8fb2c24cd2a688ecaa85f28eda67919d01e3fa9",
+      "stdout_sha256": "31eb4796390185a5cd3565ba4c789b9944e98eecf08ba52b33f0a0008e70280c",
       "log": "artifacts/noninteractive-a/native-tape.log"
     },
     {
       "argv": [
-        "/opt/cache/cargo/bin/cargo",
+        "/home/agent/.cargo/bin/cargo",
         "test",
         "--offline",
         "--locked",
@@ -43,12 +47,12 @@
       "passed": 13,
       "failed": 0,
       "ignored": 0,
-      "stdout_sha256": "1974cc78c9b2c8e37cd80eb0bb1f265ef16bbc115f076865b55ad9fc7a8c3323",
+      "stdout_sha256": "a6a8afec032c177f2c08a30f72748cca2421c32e8711a007fbddb37b854e309f",
       "log": "artifacts/noninteractive-a/native-transcript.log"
     },
     {
       "argv": [
-        "/opt/cache/cargo/bin/cargo",
+        "/home/agent/.cargo/bin/cargo",
         "test",
         "--offline",
         "--locked",
@@ -63,8 +67,64 @@
       "passed": 9,
       "failed": 0,
       "ignored": 0,
-      "stdout_sha256": "72c7c124afd3771819eb1874fe52cfe4c5ac6adc503570cfd7690e2277bd5bb6",
+      "stdout_sha256": "fcbf49683860990197305f972fd126d21a834587ca22221fd1c9b962ef08e354",
       "log": "artifacts/noninteractive-a/native-rs.log"
+    },
+    {
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "identity_",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "stdout_sha256": "1f7b2d46b7a49ca5b6f5d0cccd29faba0d3cfb20ba15156bb9aeb19d017a3bc1",
+      "log": "artifacts/noninteractive-a/native-pcs-identities.log"
+    },
+    {
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "wrong_v_and_wrong_r_rejected",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "stdout_sha256": "411f20741cfb7bbfdd652be86d2b1b2090ee6ec968c2a573dcea37f2a620145c",
+      "log": "artifacts/noninteractive-a/native-pcs-rejection.log"
+    },
+    {
+      "argv": [
+        "/home/agent/.cargo/bin/cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "artifacts/noninteractive-a/anchor-check/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "positive_cases": 14,
+      "rejected_controls": 21,
+      "cost_schedules_independently_compared": 31,
+      "stdout_sha256": "3f8cd8c189c194fc8bcd0d892848bf982c04bc5fc6e9d2b98139e9a4ce7673b9",
+      "log": "artifacts/noninteractive-a/native-anchor.log"
     }
   ],
   "whole_system_bits": "UNKNOWN"

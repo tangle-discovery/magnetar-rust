@@ -1,0 +1,12 @@
+[
+  {
+    "id": "cms-full-mirror",
+    "url": "https://eprint.iacr.asia/2019/834.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cdhz-full-mirror",
+    "url": "https://eprint.iacr.asia/2025/2166.pdf",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

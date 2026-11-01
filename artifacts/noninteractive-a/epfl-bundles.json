@@ -1,0 +1,45 @@
+{
+  "_links" : {
+    "self" : {
+      "href" : "https://infoscience.epfl.ch/server/api/core/items/029a1aad-a83a-4e7a-bbf7-03819bb7dd4b/bundles"
+    }
+  },
+  "_embedded" : {
+    "bundles" : [ {
+      "uuid" : "d3e39c52-5add-4b3c-b772-28f1acdcf7a4",
+      "name" : "LICENSE",
+      "handle" : null,
+      "metadata" : {
+        "dc.title" : [ {
+          "value" : "LICENSE",
+          "language" : null,
+          "authority" : null,
+          "confidence" : -1,
+          "place" : 0
+        } ]
+      },
+      "type" : "bundle",
+      "uniqueType" : "core.bundle",
+      "_links" : {
+        "item" : {
+          "href" : "https://infoscience.epfl.ch/server/api/core/bundles/d3e39c52-5add-4b3c-b772-28f1acdcf7a4/item"
+        },
+        "bitstreams" : {
+          "href" : "https://infoscience.epfl.ch/server/api/core/bundles/d3e39c52-5add-4b3c-b772-28f1acdcf7a4/bitstreams"
+        },
+        "primaryBitstream" : {
+          "href" : "https://infoscience.epfl.ch/server/api/core/bundles/d3e39c52-5add-4b3c-b772-28f1acdcf7a4/primaryBitstream"
+        },
+        "self" : {
+          "href" : "https://infoscience.epfl.ch/server/api/core/bundles/d3e39c52-5add-4b3c-b772-28f1acdcf7a4"
+        }
+      }
+    } ]
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalPages" : 1,
+    "totalElements" : 1
+  }
+}

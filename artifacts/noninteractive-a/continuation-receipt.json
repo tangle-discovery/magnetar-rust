@@ -1,0 +1,95 @@
+{
+  "schema": "magnetar.noninteractive-continuation-a.v1",
+  "time_utc": "2026-11-01T03:44:15.119746+00:00",
+  "preserved_audit_commit": "43c609cc7553bf3345651af09c04fe9fe8731ddd",
+  "commissioned_root_commit": "e51a5baa3c3d2774850cd75bdf978d1aaeb553ce",
+  "later_root_audit_integration": "22dd98c",
+  "preservation_merge_commit": "2f7ffd8fc060d09067a0c9ef75c7ff7de550d323",
+  "profile": {
+    "path": "artifacts/root-a/staffing/noninteractive-profile.json",
+    "sha256": "6947bc15d9873eda894d78cb44ef96c5c7b249275b6a6708d72938f4806d733d",
+    "configured_model": "gpt-6.1-sol",
+    "configured_reasoning_effort": "xhigh",
+    "configured_credential_source": "subscription",
+    "scope": "copied profile; runtime model/credential selection not independently attestable from exposed tools"
+  },
+  "canonical_skills": {
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "research-director": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "reader-quality": "c0db97048e227d7adc70bcc9b9b0dcab6fe75f32d129eed83cb7a3032f088815"
+  },
+  "resource_note": "343950 tokens against 100000 reservation is operator-reported prior spend; no new token budget or deadline invented",
+  "native_bootstrap": {
+    "initial_command": [
+      "python3",
+      "artifacts/noninteractive-a/check-native-a.py"
+    ],
+    "initial_exit": 1,
+    "initial_error": "NATIVE_SUPPORT_BLOCKED: cargo missing",
+    "resolution": "user-local Rust 1.90.0 installed under /home/agent/.cargo; no privilege escalation"
+  },
+  "source_access": [
+    "continuation-downloads.json",
+    "continuation-downloads2.json",
+    "continuation-downloads3.json",
+    "epfl-bundles.json"
+  ],
+  "report_blocked": [
+    {
+      "tool": "web__run",
+      "source_errors": [
+        "CMS full PDF HTTP403",
+        "CDHZ CORE full PDF HTTP403",
+        "EPFL publication HTTP429"
+      ],
+      "response": {
+        "blocked": false,
+        "error": "unknown-tool",
+        "reason": "no tool named \"web__run\" is served to you, so there is nothing to probe; call the tools you were given"
+      }
+    },
+    {
+      "tool": "exec_command",
+      "error": "NATIVE_SUPPORT_BLOCKED: cargo missing",
+      "response": {
+        "blocked": false,
+        "error": "unknown-tool"
+      }
+    },
+    {
+      "tool": "exec_command",
+      "error": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+      "response": {
+        "blocked": false,
+        "error": "unknown-tool"
+      }
+    }
+  ],
+  "reader": {
+    "words": 2055,
+    "previous_words": 1708,
+    "meta_sentences": 1,
+    "negations_per_100_words": 1,
+    "slop_count": 0,
+    "render": "UNKNOWN: no Chromium",
+    "cold_readers": "not run; no cold-reader pass claimed; continuing worker ownership and root communicator separation"
+  },
+  "deployed_byte_delta": 0,
+  "deployed_source_changes": false,
+  "manifest_security_bits": 0,
+  "whole_system_bits": "UNKNOWN",
+  "completed_local_obligations": [
+    "base-generator/component-split identity and row-distance preservation",
+    "fixed ring-switch selector injectivity",
+    "polynomial-time complete-oracle unique decoder",
+    "isolated authenticated-terminal-table checker",
+    "31 native/independent byte schedule comparisons"
+  ],
+  "remaining": [
+    "root/PCS terminal integration",
+    "composed strong round-by-round knowledge",
+    "vector/rejection oracle interface and finite verifier cap",
+    "concrete QROM extraction constants and commissioned adversary regime"
+  ]
+}

@@ -17,6 +17,11 @@ import sys
 import tempfile
 from fractions import Fraction as F
 
+# The bounded exact stream-tail fractions can exceed Python 3.11's default
+# decimal printing limit; this is output formatting, never a float decision.
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(1000000)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BINDINGS = Path("artifacts/noninteractive-a/source-bindings.json")
@@ -91,6 +96,108 @@ def minimum_hash_bits(total_oracle_queries):
     integer(total_oracle_queries, "total_oracle_queries", 1, 1 << 256)
     numerator = 24 * total_oracle_queries ** 3 * (1 << TARGET)
     return (numerator - 1).bit_length()
+
+
+def query_stream(n, s, attempts_per_new=256):
+    """Exact fixed-prefix sampler calculation, NOT an adaptive/QROM bound.
+
+    Source uses MAX rather than 2^w to form the rejection threshold. For a
+    power-of-two range this rejects an entire residue block. At j distinct
+    indices, each fresh raw oracle word adds a new index with probability
+    (limit/2^w)*(n-j)/n. Duplicate retries and raw-word rejection both count.
+    """
+    integer(n, "query range", 1, 1 << 63)
+    integer(s, "distinct queries", 1, n)
+    integer(attempts_per_new, "attempt cap", 1, 10000)
+    width = 32 if n < (1 << 32) else 64
+    limit = (((1 << width) - 1) // n) * n
+    raw_reject = 1 - F(limit, 1 << width)
+    retry_max = 1 - F(limit, 1 << width) * F(n - s + 1, n)
+    tail = min(F(1), s * retry_max ** attempts_per_new)
+    subsets = math.comb(n, s)
+    return {"rows": n, "distinct_queries": s, "raw_word_bits": width,
+            "raw_rejection_probability": exact(raw_reject),
+            "maximum_retry_probability": exact(retry_max),
+            "fixed_prefix_cap_tail": exact(tail),
+            "hypothetical_raw_hash_cap": s * attempts_per_new,
+            "uniform_subset_count": str(subsets),
+            "minimum_uniform_subset_entropy_bits_ceiling": (subsets - 1).bit_length(),
+            "cap_is_implemented": False,
+            "scope": "fixed prefix, fresh independent words, before counter wrap only; chosen-prefix quantum loss NOT included"}
+
+
+def modeled_bytes(dims, queries, rate_log):
+    """Independent integer implementation; compared to native params.rs output."""
+    return sum(queries * ((16 << (nu + int(i > 0))) + 32 * (mu + rate_log))
+               for i, (mu, nu) in enumerate(dims)) + 96 * dims[0][0] + 32 * len(dims)
+
+
+def source_schedule(n, queries, rate_log):
+    integer(n, "table log length", 6, 36)
+    all_dims = []
+
+    def extend(dims):
+        for nu in range(3, 6):
+            nxt = dims + [(dims[-1][0] - nu, nu)]
+            if nxt[-1][0] <= 15:
+                all_dims.append(nxt)
+            else:
+                extend(nxt)
+
+    for nu in range(6, min(8, n) + 1):
+        top = [(n - nu, nu)]
+        if n - nu <= 12:
+            all_dims.append(top)
+        else:
+            extend(top)
+    all_dims = [d for d in all_dims if len(d) <= (4 if n >= 34 else 3)]
+    return min(all_dims, key=lambda d: (modeled_bytes(d, queries, rate_log), d))
+
+
+def terminal_repair_costs(queries, rate_log):
+    rows = []
+    for n in range(6, 37):
+        dims = source_schedule(n, queries, rate_log)
+        mu, nu = dims[-1]
+        counts = [min(queries, 1 << (m + rate_log)) for m, _ in dims]
+        merkle_calls = sum(s * (m + rate_log + 1) for s, (m, _) in zip(counts, dims))
+        absorbs = len(dims) - 1 + sum(counts) + dims[0][0]
+        field_calls = dims[0][0] + 2 * len(dims)
+        rows.append({"n": n, "dims": dims, "current_modeled_opening_bytes": modeled_bytes(dims, queries, rate_log),
+                     "authenticated_table_extra_bytes": 16 << (mu + nu + int(len(dims) > 1)),
+                     "paper_final_vector_bytes": 32 << mu,
+                     "paper_replaces_round_and_scalar_bytes": 96 * mu + 32,
+                     "paper_route_net_extra_bytes": (32 << mu) - 96 * mu - 32,
+                     "verifier_hash_account": {"merkle_leaf_and_node_calls": merkle_calls,
+                                               "transcript_absorbs": absorbs,
+                                               "field_challenge_calls": field_calls,
+                                               "minimum_raw_query_calls": sum(counts),
+                                               "minimum_total_excluding_statement": merkle_calls + absorbs + field_calls + sum(counts),
+                                               "maximum_total": "UNBOUNDED BY SOURCE RETRY CAP"}})
+    return rows
+
+
+def interface_audit(transcript_src, eval_src):
+    """An exact source-shape observation; never an extractor certificate."""
+    challenge = rust_function(transcript_src, "challenge_hash")
+    sampler = rust_function(eval_src, "sample_queries")
+    capped = rust_function(eval_src, "sample_queries_capped")
+    verifier = rust_function(eval_src, "verify")
+    if "self.counter.wrapping_add(1)" not in challenge or "self.state =" in challenge:
+        raise ValueError("challenge chain changed; repeat source/theorem mapping")
+    if "while set.len() < s" not in sampler or "Some(sample_queries(tr, n, s))" not in capped:
+        raise ValueError("query retry interface changed; repeat source/theorem mapping")
+    if "proof.w.mul(g_final) == claim" not in verifier or "proof.rounds.len() != mu0 as usize" not in verifier:
+        raise ValueError("terminal interface changed; repeat terminal premise audit")
+    return {"terminal_anchor": "ABSENT: proof-supplied scalar; primary final-vector check not implemented",
+            "source_compatible_rbr_knowledge": "UNPROVED",
+            "cms_strong_rbr": "required for external challenge hashes; not supplied by ordinary degree union",
+            "vector_coin_interface": "multiple independently addressable raw oracle calls, variable retries, sorted subset",
+            "counter_bits": 32, "counter_wrap_policy": "wrapping_add; no bound enforced",
+            "verifier_retry_cap": "ABSENT; sample_queries_capped only checks s<=n",
+            "next_constructive_route": "authenticate terminal table or implement paper final vector through PCS owner",
+            "chain_rehash_alone_supplies_terminal_premise": False,
+            "prototype_is_integrated": False}
 
 
 def safe_sum(expression, names):
@@ -246,6 +353,16 @@ def calibrations(root, bindings, manifest, params_src, tape_src):
         raise ValueError("positive CMS database calibration failed")
     if minimum_hash_bits(1) != 125 or minimum_hash_bits(1 << 64) != 317:
         raise ValueError("positive hash-width calibration failed")
+    stream = query_stream(8, 2, 2)
+    # MAX/8 rejects eight raw words; after one distinct word there are seven
+    # fresh accepted residues out of eight. The tail is a union upper bound.
+    retry = 1 - F((1 << 32) - 8, 1 << 32) * F(7, 8)
+    if stream["maximum_retry_probability"] != exact(retry) or stream["fixed_prefix_cap_tail"] != exact(2 * retry ** 2):
+        raise ValueError("positive rejection/duplicate calibration failed")
+    if query_stream(1 << 32, 2)["raw_word_bits"] != 64:
+        raise ValueError("wide query interface changed")
+    if source_schedule(12, 149, 3) != [(6, 6)] or source_schedule(36, 149, 3) != [(30, 6), (25, 5), (20, 5), (15, 5)]:
+        raise ValueError("positive schedule calibration failed")
     for lt in [6, 12, 20, 24]:
         for lq in [0, 6, 7, 20]:
             # Independently collected symbolic row sum, derived in proofs.md.
@@ -287,7 +404,22 @@ def calibrations(root, bindings, manifest, params_src, tape_src):
         "ts.challenge_field(dom::TWIST)", "ts.challenge_field256(dom::TWIST)")))
     reject("nan_query_count", lambda: proximity(float("nan"), 3, 10))
     reject("invalid_theorem_rounds", lambda: dfm_cor13(F(1, 16), 1, 0, 256))
-    return {"positive_formula_controls": 6, "tape_geometry_controls": 16,
+    reject("query_overfull", lambda: query_stream(8, 9))
+    reject("query_empty", lambda: query_stream(8, 0))
+    reject("query_boolean_range", lambda: query_stream(True, 1))
+    reject("query_nan_cap", lambda: query_stream(8, 2, float("nan")))
+    reject("outside_schedule_envelope", lambda: source_schedule(37, 149, 3))
+    ts = (root / "crates/mhash/src/transcript.rs").read_text()
+    ev = (root / "crates/mpcs/src/evalarg.rs").read_text()
+    observed = interface_audit(ts, ev)
+    if observed["prototype_is_integrated"] or observed["chain_rehash_alone_supplies_terminal_premise"]:
+        raise ValueError("unsupported terminal premise accepted")
+    passed.extend(["prototype_not_source_premise", "cosmetic_chain_not_terminal_anchor"])
+    reject("silent_retry_semantics_change", lambda: interface_audit(ts, ev.replace(
+        "Some(sample_queries(tr, n, s))", "sample_queries_bounded(tr, n, s)")))
+    reject("silent_terminal_semantics_change", lambda: interface_audit(ts, ev.replace(
+        "proof.w.mul(g_final) == claim", "anchored_w.mul(g_final) == claim")))
+    return {"positive_formula_controls": 9, "tape_geometry_controls": 16,
             "rejected": passed, "negative_count": len(passed)}
 
 
@@ -320,7 +452,8 @@ def audit(root):
                     "scope": "hypothetical canonical mFS; no current-source round count or interactive certificate"})
     tests = calibrations(root, binding, manifest, params_src, tape_src)
     gates = [theorem_gate(t, set()) for t in ("dfm20-cor13", "cms19-thm8.6", "cdhz25")]
-    return {"schema": "magnetar.noninteractive-ledger.v1", "audited_source_commit": binding["source_commit"],
+    costs = terminal_repair_costs(q, e)
+    return {"schema": "magnetar.noninteractive-ledger.v2", "audited_source_commit": binding["source_commit"],
             "source_files_sha256": hashes,
             "script_sha256": sha(Path(__file__).read_bytes()),
             "parameters": {"queries": q, "rate": str(F(1, 1 << e)), "max_partial_levels": levels,
@@ -329,10 +462,22 @@ def audit(root):
                            "minimum_queries_per_level": min_queries(e, 1),
                            "minimum_queries_union": min_queries(e, levels)},
             "tape_weighting": tape_weighting(tape_src), "theorem_routes": gates,
+            "source_interface": interface_audit((root / "crates/mhash/src/transcript.rs").read_text(),
+                                                 (root / "crates/mpcs/src/evalarg.rs").read_text()),
+            "query_stream_scenarios": [query_stream(n, min(q, n)) for n in [8, 256, 512, 1 << 20, 1 << 31, 1 << 32, 1 << 33]],
+            "terminal_repair_costs": costs,
+            "conditional_local_sumcheck_rbr_error": exact(F(2, 1 << 256)),
+            "field_interface": {"split_commutes_with_base_generator": True,
+                                "interleaved_row_distance_preserved": True,
+                                "G_first_coordinate": "fixed injective K-linear pair selector; not an independent F256 draw",
+                                "complete_oracle_decoder": "implemented in isolated native prototype",
+                                "sparse_or_quantum_extractor": "UNPROVED"},
+            "local_extractor_scope": "complete interleaved oracle within strict unique radius; polynomial-time Berlekamp-Welch plus basis inversion; no extraction from sparse openings asserted",
             "cms_database_scenarios": scenarios, "dfm_cor13_scenarios": dfm,
             "calibration": tests, "manifest_security_bits": manifest["security_bits"],
             "whole_system_bits": "UNKNOWN",
             "missing": ["source-compatible concrete quantum knowledge extractor theorem",
+                        "authenticated Ligerito terminal evaluation or primary final-vector base case",
                         "strong round-by-round/quantum state-restoration knowledge for composed source IOP",
                         "Ligerito F256 component-split/tensor-basis proximity and extraction premises",
                         "hash-chain/query-sampling interface and all oracle overhead constants",
@@ -362,6 +507,8 @@ def main():
             print(f"per_level_bits={p['one_partial_level']['bits']:.12f}; proximity_union_bits={p['partial_level_union']['bits']:.12f}")
             w = result["tape_weighting"]
             print(f"tape_weight_degree_union={w['degree_union']}; field_bits={w['sampling_field_bits']}; conditional_bits={w['conditional_weighting_error']['bits']:.12f}")
+            print("terminal_anchor=" + result["source_interface"]["terminal_anchor"])
+            print("query_stream=uncapped; strong_rbr_vector_mapping=UNPROVED")
             for row in result["cms_database_scenarios"]:
                 print(f"cms_database_scenario_logQ={row['log2_total_query_budget']}; bits={row['bound']['bits']:.12f}; required_S={row['minimum_S_for_this_intermediate_budget']}")
             print(f"negative_calibration={result['calibration']['negative_count']}/{result['calibration']['negative_count']} rejected")

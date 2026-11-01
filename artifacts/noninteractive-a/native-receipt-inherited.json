@@ -1,0 +1,71 @@
+{
+  "schema": "magnetar.native-support-a.v1",
+  "protocol_source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "audit_head": "75f2026b958252365871951a2f2efd57244d8192",
+  "cargo_version": "cargo 1.90.0 (840b83a10 2025-07-30)",
+  "source_bindings_sha256": "8759157de63d647cbb0b91da4e0b2426f0880bba0673285f9581bdd2066d1f27",
+  "environment_adjustment": "RUSTC_WRAPPER removed because inherited sccache was absent",
+  "checks": [
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--lib",
+        "tape_",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "stdout_sha256": "9e9211ab6a9b04c6c8c50565a8fb2c24cd2a688ecaa85f28eda67919d01e3fa9",
+      "log": "artifacts/noninteractive-a/native-tape.log"
+    },
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "mhash",
+        "--lib",
+        "transcript",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0,
+      "stdout_sha256": "1974cc78c9b2c8e37cd80eb0bb1f265ef16bbc115f076865b55ad9fc7a8c3323",
+      "log": "artifacts/noninteractive-a/native-transcript.log"
+    },
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "mpcs",
+        "--lib",
+        "tensor_",
+        "--",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "stdout_sha256": "72c7c124afd3771819eb1874fe52cfe4c5ac6adc503570cfd7690e2277bd5bb6",
+      "log": "artifacts/noninteractive-a/native-rs.log"
+    }
+  ],
+  "whole_system_bits": "UNKNOWN"
+}

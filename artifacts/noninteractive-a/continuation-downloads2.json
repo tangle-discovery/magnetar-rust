@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ligerito-readable",
+    "url": "https://angeris.github.io/papers/ligerito.pdf",
+    "status": 200,
+    "bytes": 217470,
+    "sha256": "829f17f2d00a5201494ce77a88e93e4cf883b467960e749c66b3c3cdeb0d8257"
+  },
+  {
+    "id": "zihan-index",
+    "url": "https://zihanhu.cn/",
+    "status": 200,
+    "bytes": 21416,
+    "sha256": "5d645006a1c54d6cd332f8fae56653daa936bfd8f7f105934bcbe5f45f1ea07f"
+  },
+  {
+    "id": "zijing-index",
+    "url": "https://dizidizidi.github.io/",
+    "status": 200,
+    "bytes": 15819,
+    "sha256": "e897cf25c17d55530b06cba9825c6db1f4886c729404585260bf2e3084d87300"
+  },
+  {
+    "id": "yuxi-index",
+    "url": "https://yuxi-zheng.github.io/",
+    "status": 200,
+    "bytes": 6440,
+    "sha256": "2ac45eaca85ad26bcb9769870c6a8553365e0abe21ab8d7e0979b2afe04646dd"
+  }
+]

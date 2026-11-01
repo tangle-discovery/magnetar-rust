@@ -357,23 +357,23 @@ warning: variable `v_G` should have a snake case name
      |                               ^^^ help: convert the identifier to snake case: `v_g`
 
 warning: `mpcs` (lib test) generated 45 warnings (run `cargo fix --lib -p mpcs --tests` to apply 8 suggestions)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
      Running unittests src/lib.rs (target/debug/deps/mpcs-4f27afdbea8f69e6)
 
 running 9 tests
 test evalarg::tests::lag_tensor_identity_holds_for_rank1_rows ... ok
 MULMODEL mu=4 lir=2: 113 general muls for 64 out-el = 1.77/el (model mu/2 = 2.0)
+test rs::tests::tensor_basis_matches_naive_monomial ... ok
 MULMODEL mu=6 lir=3: 1473 general muls for 512 out-el = 2.88/el (model mu/2 = 3.0)
 MULMODEL mu=8 lir=3: 7937 general muls for 2048 out-el = 3.88/el (model mu/2 = 4.0)
-test rs::tests::tensor_basis_matches_naive_monomial ... ok
 MULMODEL mu=10 lir=2: 19457 general muls for 4096 out-el = 4.75/el (model mu/2 = 5.0)
 test rs::tests::tensor_butterfly_mul_model ... ok
+test rs::tests::tensor_row_matches_encoder ... ok
 test rs::tests::tensor_bf_pass_group4_matches_scalar ... ok
 test rs::tests::tensor_encode_matches_naive_eval ... ok
-test rs::tests::tensor_row_matches_encoder ... ok
 test rs::tests::tensor_same_code_as_lagrange ... ok
 test rs::tests::tensor_butterfly_matches_old_path ... ok
 test rs::tests::tensor_butterfly_par_matches_sequential ... ok
 
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 117 filtered out; finished in 0.43s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 117 filtered out; finished in 0.42s
 

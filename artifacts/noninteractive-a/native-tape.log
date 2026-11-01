@@ -22,29 +22,6 @@ warning: function `push_complement` is never used
     = note: `#[warn(dead_code)]` on by default
 
 warning: `mvm` (lib) generated 1 warning
-warning: unnecessary `unsafe` block
-   --> crates/mhash/src/shani.rs:90:13
-    |
- 90 |             unsafe {
-    |             ^^^^^^ unnecessary `unsafe` block
-...
-182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
-    | ------------------------------------------------- in this macro invocation
-    |
-    = note: `#[warn(unused_unsafe)]` on by default
-    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-warning: unnecessary `unsafe` block
-   --> crates/mhash/src/shani.rs:90:13
-    |
- 90 |             unsafe {
-    |             ^^^^^^ unnecessary `unsafe` block
-...
-184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
-    | ------------------------------------------------- in this macro invocation
-    |
-    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
-
 warning: unused imports: `eq_table` and `eq`
   --> crates/mmem/src/addr.rs:30:23
    |
@@ -176,9 +153,32 @@ warning: function `betas` is never used
    |
    = note: `#[warn(dead_code)]` on by default
 
-warning: `mhash` (lib) generated 2 warnings
 warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
 warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
 warning: unused variable: `k`
     --> crates/msumcheck/src/compact.rs:1487:24
      |
@@ -1106,7 +1106,7 @@ help: use `let _ = ...` to ignore the expression or result
      |
 
 warning: `mprove` (lib test) generated 85 warnings (run `cargo fix --lib -p mprove --tests` to apply 37 suggestions)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
      Running unittests src/lib.rs (target/debug/deps/mprove-bdfca9c4a1bd8af6)
 
 running 6 tests
@@ -1118,5 +1118,5 @@ tape stage: 9 sumchecks, wire 24856B, 61 claims
 test memstages::tape_tests::tape_stage_roundtrip_and_tamper ... ok
 test memstages::pubtab_tests::tape_stage_long_output_roundtrip ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 71 filtered out; finished in 46.49s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 71 filtered out; finished in 29.17s
 
