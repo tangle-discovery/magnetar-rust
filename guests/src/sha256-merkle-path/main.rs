@@ -16,9 +16,10 @@ pub extern "C" fn _start() -> ! {
         seed[2*i] = (input[i] as u32).swap_bytes();
         seed[2*i+1] = ((input[i] >> 32) as u32).swap_bytes();
     }
-    let mut h = word_sha::seed_hash(seed, 0x80000000, 256);
+    let prefix = word_sha::seed_prefix(seed);
+    let mut h = word_sha::seed_hash(seed, prefix, 0x80000000, 256);
     for i in 0..2 {
-        let s = word_sha::seed_hash(seed, (i << 24) | 0x00800000, 264);
+        let s = word_sha::seed_hash(seed, prefix, (i << 24) | 0x00800000, 264);
         h = if input[0] >> i & 1 != 0 {
             word_sha::parent(s, h)
         } else {

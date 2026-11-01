@@ -234,11 +234,134 @@ pub fn parent_padding(state: &mut [u32;8]) {
     let mut i=0; while i<8 { state[i]=state[i].wrapping_add(end[i]); i+=1; }
 }
 
+// The three32/33-byte messages have the same first eight message words.
+// Reuse the exact SHA state after round7; each hash still feeds forward IV.
 #[inline(never)]
-pub fn seed_hash(seed: [u32;8], word8: u32, bits: u32) -> [u32;8] {
-    let mut block=[0u32;16];
-    block[..8].copy_from_slice(&seed); block[8]=word8; block[15]=bits;
-    let mut h=IV; compress(&mut h,block); h
+pub fn seed_prefix(seed: [u32;8]) -> [u32;8] {
+    let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut h]=IV;
+    round!(a,b,c,d,e,f,g,h,K[0].wrapping_add(seed[0]));
+    round!(h,a,b,c,d,e,f,g,K[1].wrapping_add(seed[1]));
+    round!(g,h,a,b,c,d,e,f,K[2].wrapping_add(seed[2]));
+    round!(f,g,h,a,b,c,d,e,K[3].wrapping_add(seed[3]));
+    round!(e,f,g,h,a,b,c,d,K[4].wrapping_add(seed[4]));
+    round!(d,e,f,g,h,a,b,c,K[5].wrapping_add(seed[5]));
+    round!(c,d,e,f,g,h,a,b,K[6].wrapping_add(seed[6]));
+    round!(b,c,d,e,f,g,h,a,K[7].wrapping_add(seed[7]));
+    [a,b,c,d,e,f,g,h]
+}
+
+#[inline(never)]
+pub fn seed_hash(seed:[u32;8],prefix:[u32;8],word8:u32,bits:u32)->[u32;8] {
+    let mut w=[0u32;16]; w[..8].copy_from_slice(&seed); w[8]=word8; w[15]=bits;
+    let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut h]=prefix;
+    round!(a,b,c,d,e,f,g,h,K[8].wrapping_add(w[8]));
+    round!(h,a,b,c,d,e,f,g,K[9].wrapping_add(w[9]));
+    round!(g,h,a,b,c,d,e,f,K[10].wrapping_add(w[10]));
+    round!(f,g,h,a,b,c,d,e,K[11].wrapping_add(w[11]));
+    round!(e,f,g,h,a,b,c,d,K[12].wrapping_add(w[12]));
+    round!(d,e,f,g,h,a,b,c,K[13].wrapping_add(w[13]));
+    round!(c,d,e,f,g,h,a,b,K[14].wrapping_add(w[14]));
+    round!(b,c,d,e,f,g,h,a,K[15].wrapping_add(w[15]));
+    extend!(w,16);
+    round!(a,b,c,d,e,f,g,h,K[16].wrapping_add(w[0]));
+    extend!(w,17);
+    round!(h,a,b,c,d,e,f,g,K[17].wrapping_add(w[1]));
+    extend!(w,18);
+    round!(g,h,a,b,c,d,e,f,K[18].wrapping_add(w[2]));
+    extend!(w,19);
+    round!(f,g,h,a,b,c,d,e,K[19].wrapping_add(w[3]));
+    extend!(w,20);
+    round!(e,f,g,h,a,b,c,d,K[20].wrapping_add(w[4]));
+    extend!(w,21);
+    round!(d,e,f,g,h,a,b,c,K[21].wrapping_add(w[5]));
+    extend!(w,22);
+    round!(c,d,e,f,g,h,a,b,K[22].wrapping_add(w[6]));
+    extend!(w,23);
+    round!(b,c,d,e,f,g,h,a,K[23].wrapping_add(w[7]));
+    extend!(w,24);
+    round!(a,b,c,d,e,f,g,h,K[24].wrapping_add(w[8]));
+    extend!(w,25);
+    round!(h,a,b,c,d,e,f,g,K[25].wrapping_add(w[9]));
+    extend!(w,26);
+    round!(g,h,a,b,c,d,e,f,K[26].wrapping_add(w[10]));
+    extend!(w,27);
+    round!(f,g,h,a,b,c,d,e,K[27].wrapping_add(w[11]));
+    extend!(w,28);
+    round!(e,f,g,h,a,b,c,d,K[28].wrapping_add(w[12]));
+    extend!(w,29);
+    round!(d,e,f,g,h,a,b,c,K[29].wrapping_add(w[13]));
+    extend!(w,30);
+    round!(c,d,e,f,g,h,a,b,K[30].wrapping_add(w[14]));
+    extend!(w,31);
+    round!(b,c,d,e,f,g,h,a,K[31].wrapping_add(w[15]));
+    extend!(w,32);
+    round!(a,b,c,d,e,f,g,h,K[32].wrapping_add(w[0]));
+    extend!(w,33);
+    round!(h,a,b,c,d,e,f,g,K[33].wrapping_add(w[1]));
+    extend!(w,34);
+    round!(g,h,a,b,c,d,e,f,K[34].wrapping_add(w[2]));
+    extend!(w,35);
+    round!(f,g,h,a,b,c,d,e,K[35].wrapping_add(w[3]));
+    extend!(w,36);
+    round!(e,f,g,h,a,b,c,d,K[36].wrapping_add(w[4]));
+    extend!(w,37);
+    round!(d,e,f,g,h,a,b,c,K[37].wrapping_add(w[5]));
+    extend!(w,38);
+    round!(c,d,e,f,g,h,a,b,K[38].wrapping_add(w[6]));
+    extend!(w,39);
+    round!(b,c,d,e,f,g,h,a,K[39].wrapping_add(w[7]));
+    extend!(w,40);
+    round!(a,b,c,d,e,f,g,h,K[40].wrapping_add(w[8]));
+    extend!(w,41);
+    round!(h,a,b,c,d,e,f,g,K[41].wrapping_add(w[9]));
+    extend!(w,42);
+    round!(g,h,a,b,c,d,e,f,K[42].wrapping_add(w[10]));
+    extend!(w,43);
+    round!(f,g,h,a,b,c,d,e,K[43].wrapping_add(w[11]));
+    extend!(w,44);
+    round!(e,f,g,h,a,b,c,d,K[44].wrapping_add(w[12]));
+    extend!(w,45);
+    round!(d,e,f,g,h,a,b,c,K[45].wrapping_add(w[13]));
+    extend!(w,46);
+    round!(c,d,e,f,g,h,a,b,K[46].wrapping_add(w[14]));
+    extend!(w,47);
+    round!(b,c,d,e,f,g,h,a,K[47].wrapping_add(w[15]));
+    extend!(w,48);
+    round!(a,b,c,d,e,f,g,h,K[48].wrapping_add(w[0]));
+    extend!(w,49);
+    round!(h,a,b,c,d,e,f,g,K[49].wrapping_add(w[1]));
+    extend!(w,50);
+    round!(g,h,a,b,c,d,e,f,K[50].wrapping_add(w[2]));
+    extend!(w,51);
+    round!(f,g,h,a,b,c,d,e,K[51].wrapping_add(w[3]));
+    extend!(w,52);
+    round!(e,f,g,h,a,b,c,d,K[52].wrapping_add(w[4]));
+    extend!(w,53);
+    round!(d,e,f,g,h,a,b,c,K[53].wrapping_add(w[5]));
+    extend!(w,54);
+    round!(c,d,e,f,g,h,a,b,K[54].wrapping_add(w[6]));
+    extend!(w,55);
+    round!(b,c,d,e,f,g,h,a,K[55].wrapping_add(w[7]));
+    extend!(w,56);
+    round!(a,b,c,d,e,f,g,h,K[56].wrapping_add(w[8]));
+    extend!(w,57);
+    round!(h,a,b,c,d,e,f,g,K[57].wrapping_add(w[9]));
+    extend!(w,58);
+    round!(g,h,a,b,c,d,e,f,K[58].wrapping_add(w[10]));
+    extend!(w,59);
+    round!(f,g,h,a,b,c,d,e,K[59].wrapping_add(w[11]));
+    extend!(w,60);
+    round!(e,f,g,h,a,b,c,d,K[60].wrapping_add(w[12]));
+    extend!(w,61);
+    round!(d,e,f,g,h,a,b,c,K[61].wrapping_add(w[13]));
+    extend!(w,62);
+    round!(c,d,e,f,g,h,a,b,K[62].wrapping_add(w[14]));
+    extend!(w,63);
+    round!(b,c,d,e,f,g,h,a,K[63].wrapping_add(w[15]));
+    let end=[a,b,c,d,e,f,g,h];
+    let mut h=IV;
+    for i in 0..8 {h[i]=h[i].wrapping_add(end[i]);}
+    h
 }
 #[inline(never)]
 pub fn parent(left: [u32;8], right: [u32;8]) -> [u32;8] {
