@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/agent/workspace/repo/worktrees/public-instance/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/fibonacci.elf",
+    "--input",
+    "/home/agent/workspace/repo/worktrees/public-instance/artifacts/root-a/public-binding/matched-seed-and-cycles/input.bin",
+    "--cycles",
+    "8192",
+    "--proof",
+    "/home/agent/workspace/repo/worktrees/public-instance/artifacts/root-a/public-binding/matched-seed-and-cycles/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/worktrees/public-instance/artifacts/root-a/public-binding/matched-seed-and-cycles/public.json"
+  ],
+  "exit": 0,
+  "source_candidate": "5ae9c5c",
+  "seed_hex": "5103a413df3d4b7434ec2cdd340a786ce602f825a738e2e3bc6c5aad697e073e",
+  "requested_cycles": 8192,
+  "elf_sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+  "old_bytes": 473348,
+  "new_bytes": 473348,
+  "old_hash": "75d25449bed23d0dacdd5271c2ae350409032776988bd177f1fe016c2c933aa2",
+  "new_hash": "75d25449bed23d0dacdd5271c2ae350409032776988bd177f1fe016c2c933aa2",
+  "identical": true
+}

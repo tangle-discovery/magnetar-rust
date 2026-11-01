@@ -1,0 +1,39 @@
+{
+  "source_commit": "5ae9c5c1c1a731c7712120ba4ffce86888c6598f",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/check-release-baseline.py",
+        "--out",
+        "artifacts/root-a/public-binding/baseline"
+      ],
+      "exit": 0,
+      "wall_seconds": 32.3945572199998
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/binding-a/check-native.py",
+        "--out",
+        "artifacts/root-a/public-binding/native",
+        "--phase",
+        "after"
+      ],
+      "exit": 0,
+      "wall_seconds": 1.6033286120000412
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/binding-a/check-json.py",
+        "--out",
+        "artifacts/root-a/public-binding/json"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.5623256599999422
+    }
+  ],
+  "pass": true,
+  "scope": "Independent root native and public-instance controls; not whole-system security or withheld acceptance"
+}

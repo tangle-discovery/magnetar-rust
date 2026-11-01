@@ -1,0 +1,18 @@
+{
+  "source_candidate": "5ae9c5c1c1a731c7712120ba4ffce86888c6598f",
+  "integrated_commit": "5680d9d3c6d4b90aba3662f3f5a78764e3732630",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--workspace"
+  ],
+  "exit": 0,
+  "passed": 560,
+  "failed": 0,
+  "ignored": 2,
+  "log_sha256": "a0a5dfad08751ab192051cb21dbd87a32a0c8e8720ca7ff8dc030f0e45087046",
+  "scope": "Independent full existing workspace regression on detached candidate before main integration"
+}

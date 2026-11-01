@@ -1,0 +1,36 @@
+preprocess exit=0 matched=True
+honest-prove exit=0 matched=True
+honest-verify exit=0 matched=True
+compact-valid exit=0 matched=True
+reordered-valid exit=0 matched=True
+extra-valid exit=0 matched=True
+escaped-key-valid exit=0 matched=True
+no-object exit=1 matched=True
+trailing-junk exit=1 matched=True
+second-object exit=1 matched=True
+wrong-input exit=1 matched=True
+duplicate-input exit=1 matched=True
+wrong-output exit=1 matched=True
+duplicate-output exit=1 matched=True
+wrong-program exit=1 matched=True
+duplicate-program exit=1 matched=True
+duplicate-escaped-input exit=1 matched=True
+trailing-comma exit=1 matched=True
+input-length-0 exit=1 matched=True
+input-length-1 exit=1 matched=True
+input-length-31 exit=1 matched=True
+input-length-33 exit=1 matched=True
+cycles-0 exit=1 matched=True
+cycles-4095 exit=1 matched=True
+cycles-4097 exit=1 matched=True
+other-key exit=0 matched=True
+cross-key exit=1 matched=True
+proof-trailing exit=1 matched=True
+proof-truncated exit=1 matched=True
+proof-version exit=1 matched=True
+proof-section-length exit=1 matched=True
+vk-trailing exit=1 matched=True
+vk-truncated exit=1 matched=True
+vk-flags exit=1 matched=True
+NATIVE_PUBLIC_CONTROLS 34 MISMATCHES 0 
+CURRENT_NATIVE_PUBLIC_BINDING_PASS
