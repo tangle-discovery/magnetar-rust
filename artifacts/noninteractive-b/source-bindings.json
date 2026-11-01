@@ -1,6 +1,6 @@
 {
   "schema": "magnetar.noninteractive-source.v1",
-  "source_commit": "3e4a71c3e20b2f3ec99cbf313e1ad1e1e49f4ebb",
+  "source_commit": "f370db2167d43b529c659c3f6ec1d7cba35a76ed",
   "protocol_continuation": "f1b9fcf",
   "files": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
@@ -39,5 +39,6 @@
     "artifacts/noninteractive-b/check-counter-proposal.py": "326208b3d42231f1759a8530e6c11506b9db7480967bd1cf955d309320f218e1",
     "artifacts/noninteractive-b/counter-cap.patch": "c1228635d4b64877312acdd7bbb4cf8fbe236886aa81a85afda4921b6891d81d",
     "artifacts/noninteractive-b/composition.json": "f9090b8cbe7d1e518e095ee84542626efbc10b55e01c0399d3c2a39883309a2d"
-  }
+  },
+  "scope": "production cryptographic bytes unchanged from f1b9fcf; additional evidence source files exist at source_commit"
 }

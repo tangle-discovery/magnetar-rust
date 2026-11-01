@@ -1,0 +1,30 @@
+{
+  "skills": [
+    "research-director",
+    "be-ambitious"
+  ],
+  "field": "cryptographic knowledge-soundness engineering",
+  "expert_moves": [
+    "recover native committed messages rather than infer extraction from challenge counts",
+    "use per-prefix affine-line proximity and exact pair-selector mapping",
+    "validate counter cap against exact codec vectors and a degraded source control"
+  ],
+  "raw_sources": [
+    "current Rust source at pinned digests",
+    "primary DG published full PDF through web",
+    "raw author Ligerito PDF and CDHZ slides",
+    "Magnetar raw primary full PDF"
+  ],
+  "methods": [
+    "dense Berlekamp-Welch over native F128",
+    "interleaved affine-line proximity",
+    "exact Fraction arithmetic",
+    "native release offline locked verification"
+  ],
+  "outside_check": {
+    "pass": "native26 and counter16 pass; inherited wrapping boundary fails2; calibration19+13 refuses; require-full exits1",
+    "independent_root_review": "PENDING"
+  },
+  "skill_run_log_cli": "UNAVAILABLE; no fabricated successful CLI run",
+  "scope": "same whole-protocol knowledge ledger; no lowered acceptance criterion or changed claim"
+}

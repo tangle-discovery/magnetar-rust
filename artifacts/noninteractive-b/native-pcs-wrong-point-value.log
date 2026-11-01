@@ -359,11 +359,11 @@ warning: variable `v_G` should have a snake case name
      |                               ^^^ help: convert the identifier to snake case: `v_g`
 
 warning: `mpcs` (lib test) generated 45 warnings (run `cargo fix --lib -p mpcs --tests` to apply 12 suggestions)
-    Finished `release` profile [optimized] target(s) in 0.02s
+    Finished `release` profile [optimized] target(s) in 0.01s
      Running unittests src/lib.rs (target/release/deps/mpcs-1b07f25ead26fcee)
 
 running 1 test
 test evalarg::tests::wrong_v_and_wrong_r_rejected ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.04s
 
