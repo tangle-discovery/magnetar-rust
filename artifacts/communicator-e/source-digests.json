@@ -1,0 +1,112 @@
+[
+  {
+    "id": "magnetar-rust-sandbox-handoff",
+    "path": "pages/magnetar-rust-sandbox/handoff.md",
+    "digest": "sha256:7a658dc1f63628d7271556fda7a07c0ecb3c822307b20312bfc15c1d20526430"
+  },
+  {
+    "id": "magnetar-rust-sandbox-glossary",
+    "path": "pages/magnetar-rust-sandbox/glossary.md",
+    "digest": "sha256:f66199851bd77e6465c238a57fae6327db40ff6ebb5a8e051b3708095ebdfea8"
+  },
+  {
+    "id": "magnetar-rust-sandbox-review-plan",
+    "path": "pages/magnetar-rust-sandbox/review/plan.md",
+    "digest": "sha256:1b7aa23765d7745662d785b9ec12921d76ba0fe5335852b54f697d9b6d832c17"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-soundness-current",
+    "path": "pages/magnetar-rust-sandbox/docs/SOUNDNESS-CURRENT.md",
+    "digest": "sha256:663102cc36bd59e896f7c2a7e0465191c7269ec19d67c6912885e7232fa04074"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-noninteractive-security-d",
+    "path": "pages/magnetar-rust-sandbox/docs/noninteractive-security-d.md",
+    "digest": "sha256:914dbbcbebf84ba006e6c1eb2f448bc2c679b6b2037bdda21201463553648e23"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-noninteractive-security-c",
+    "path": "pages/magnetar-rust-sandbox/docs/noninteractive-security-c.md",
+    "digest": "sha256:fd005a06aa8333b50858a2d334966413a5c88b2ecf92add8a832797bc82f2c8e"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-jointpcs-profile-d",
+    "path": "pages/magnetar-rust-sandbox/docs/jointpcs-profile-d.md",
+    "digest": "sha256:28b324899bcf4357247abfd5040b5ba7c264d233d89bbfe9869d66659ec76a26"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-packed-spartan-root-d",
+    "path": "pages/magnetar-rust-sandbox/docs/packed-spartan-root-d.md",
+    "digest": "sha256:cd2f993b9e0e8feb7fee7b832c21b01d1819a95226b4b75e59093ad81f2fd416"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-tape-construction-root-d",
+    "path": "pages/magnetar-rust-sandbox/docs/tape-construction-root-d.md",
+    "digest": "sha256:d80b376f7f7c0b3aa0630bdb134f6aeb76e787cedad0955846e1be13a06e2538"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-keccak4712-d",
+    "path": "pages/magnetar-rust-sandbox/docs/keccak4712-d.md",
+    "digest": "sha256:7fc4e1c03ed80f008d9ba64329e6efa6bcfbcd536c24ca2408cb9f761e753bba"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-prover-profile-d-repaired",
+    "path": "pages/magnetar-rust-sandbox/docs/prover-profile-d-repaired.md",
+    "digest": "sha256:e0508c1141d56a0027d62c10291e81a03f4a3570f6442bd103155eca91638e96"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-prover-profile-d-independent",
+    "path": "pages/magnetar-rust-sandbox/docs/prover-profile-d-independent.md",
+    "digest": "sha256:3b40dfc8a43c75158449fc75c1b969c3b81f44d12acc0600bfa5e046dd10dc41"
+  },
+  {
+    "id": "magnetar-rust-sandbox-gaps-json",
+    "path": "pages/magnetar-rust-sandbox/gaps.json.md",
+    "digest": "sha256:375f1b32a0462f136cab155e2afed095f48e606f1abb3f022e148b4657fcb9b8"
+  },
+  {
+    "id": "magnetar-rust-sandbox-magnetar-json",
+    "path": "pages/magnetar-rust-sandbox/magnetar.json.md",
+    "digest": "sha256:1f2ef0b0d19bb9751f7afb9ca118e20b8a024bdc47f7db344e2aa4b4e6458599"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-library-choices",
+    "path": "pages/magnetar-rust-sandbox/docs/library-choices.md",
+    "digest": "sha256:597f79b702c92dc40bfe492a880d55d0a6bca55cdb2c79f6065faf21cc613d3f"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-reference-jolt-j",
+    "path": "pages/magnetar-rust-sandbox/docs/reference-jolt-j.md",
+    "digest": "sha256:3f4e087d08129d245f69238ef4fec07647a6f0048c0e99a2fadd44d3d9102d93"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-handoff-before-20261031h",
+    "path": "pages/magnetar-rust-sandbox/docs/handoff-before-20261031h.md",
+    "digest": "sha256:a14d34a3c899403801f51c6b3159a22ab2626df5931247fc17b47f827acdfca7"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-architecture",
+    "path": "pages/magnetar-rust-sandbox/docs/ARCHITECTURE.md",
+    "digest": "sha256:416881b424c131668f1ce19a82ecbaa4146d45836562c610ddb6f33651d1d646"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-workloads",
+    "path": "pages/magnetar-rust-sandbox/docs/WORKLOADS.md",
+    "digest": "sha256:3d3d2be4a73ae93c928e6ae0d302985c3b147f550b1ed7de78597697e7550208"
+  },
+  {
+    "id": "magnetar-rust-sandbox-docs-totalpcs-terminal-d",
+    "path": "pages/magnetar-rust-sandbox/docs/totalpcs-terminal-d.md",
+    "digest": "sha256:4fdd31af55f63a97b3954f460b54670136aa512022b893f0311fd7534da08042"
+  },
+  {
+    "id": "magnetar-rust-sandbox-review-memory-address-audit-d",
+    "path": "pages/magnetar-rust-sandbox/review/memory-address-audit-d.md",
+    "digest": "sha256:952e80440a340a6623fd5d9815986194f7e158ebe37c4cdd11a8d19f4052fbf7"
+  },
+  {
+    "id": "magnetar-rust-sandbox-artifacts-communicator-d-outside-feedback-rc3-txt",
+    "path": "pages/magnetar-rust-sandbox/artifacts/communicator-d/outside-feedback-rc3.txt.md",
+    "digest": "sha256:2bc822d07eaeb99668d696db6dae90453b8727972e78da5d37ec80c27c874cfb"
+  }
+]

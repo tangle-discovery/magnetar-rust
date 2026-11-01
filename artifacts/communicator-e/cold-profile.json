@@ -1,0 +1,63 @@
+{
+  "name": "communicator-e-cold-reader",
+  "description": "Fresh first-screen reader; return only the requested answers",
+  "harness": "codex",
+  "model": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "prompt": {
+    "instructions": [
+      "You are the fresh cold reader described by the task. Answer only from its report text.",
+      "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+    ]
+  },
+  "tools": {
+    "web_search": false,
+    "agent_runtime_coordination_submit_result": true
+  },
+  "resources": {
+    "failOnError": true,
+    "skills": [
+      {
+        "kind": "inline",
+        "name": "reader-quality",
+        "path": "skills/reader-quality/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "profile-authoring",
+        "path": "skills/profile-authoring/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "be-ambitious",
+        "path": "skills/be-ambitious/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "research-director",
+        "path": "skills/research-director/SKILL.md"
+      }
+    ]
+  },
+  "metadata": {
+    "role": "cold-reader",
+    "release": "communicator-e-first",
+    "profileReason": "Use inherited working reader transport with current canonical skills and only the generated first-screen task; reverse if it fails to retain the four-line raw reply."
+  },
+  "seats": [
+    {
+      "harness": "codex",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "selector": {
+        "kind": "all-eligible"
+      }
+    }
+  ]
+}
