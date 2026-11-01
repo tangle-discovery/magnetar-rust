@@ -1,0 +1,4 @@
+{"wall_s": 0.040062378000129684, "line": "[mpcs-rss]          enc:m1n6:cols-alloc VmRSS 3700 KiB VmHWM 3700 KiB", "snapshot": {"wall_s": 0.040164723000089, "cpu_s": 0.0, "rss_kib": 3824, "hwm_kib": 3824, "threads": 6, "state": "R"}}
+{"wall_s": 0.052252526999836846, "line": "[mpcs-rss]           enc:m1n6:rs-extend VmRSS 8056 KiB VmHWM 10868 KiB", "snapshot": {"wall_s": 0.052424115000121674, "cpu_s": 0.01, "rss_kib": 8068, "hwm_kib": 10868, "threads": 5, "state": "R"}}
+{"wall_s": 0.054999338000015996, "line": "[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 8160 KiB VmHWM 10868 KiB", "snapshot": {"wall_s": 0.055101681999985885, "cpu_s": 0.01, "rss_kib": 8164, "hwm_kib": 10868, "threads": 3, "state": "R"}}
+{"wall_s": 0.055625992999921436, "line": "[mpcs-rss]           enc:m0n6:rs-extend VmRSS 8164 KiB VmHWM 10868 KiB", "snapshot": {"wall_s": 0.05571035999992091, "cpu_s": 0.02, "rss_kib": 8164, "hwm_kib": 10868, "threads": 2, "state": "R"}}

@@ -1,0 +1,10 @@
+{"wall_s": 0.03587265199985268, "cpu_s": 0.0, "rss_kib": 384, "hwm_kib": 384, "threads": 1, "state": "R"}
+{"wall_s": 0.03999988499981555, "cpu_s": 0.0, "rss_kib": 3764, "hwm_kib": 3764, "threads": 3, "state": "R"}
+{"wall_s": 0.0402831020001031, "cpu_s": 0.0, "rss_kib": 3880, "hwm_kib": 3880, "threads": 9, "state": "R"}
+{"wall_s": 0.052554461999989144, "cpu_s": 0.01, "rss_kib": 8084, "hwm_kib": 10868, "threads": 5, "state": "R"}
+{"wall_s": 0.0549606589997893, "cpu_s": 0.01, "rss_kib": 8164, "hwm_kib": 10868, "threads": 3, "state": "R"}
+{"wall_s": 0.05520241400017767, "cpu_s": 0.01, "rss_kib": 8164, "hwm_kib": 10868, "threads": 3, "state": "R"}
+{"wall_s": 0.05559693899976992, "cpu_s": 0.01, "rss_kib": 8164, "hwm_kib": 10868, "threads": 2, "state": "R"}
+{"wall_s": 0.055805543000133184, "cpu_s": 0.02, "rss_kib": 8164, "hwm_kib": 10868, "threads": 2, "state": "R"}
+{"wall_s": 0.07618988500007617, "cpu_s": 0.04, "rss_kib": 17496, "hwm_kib": 17496, "threads": 1, "state": "R"}
+{"wall_s": 0.09660764799991739, "cpu_s": 0.06, "rss_kib": 39980, "hwm_kib": 39980, "threads": 1, "state": "R"}
