@@ -1,0 +1,65 @@
+{
+  "kind": "process",
+  "at": "2026-11-01T11:51:57.124315+00:00",
+  "state": "native review complete; Knowledge store publication pending",
+  "review_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "checked_commit": "ee91bd9c1a9354ecd046fbe91723398d8d4b3f2d",
+  "evidence_followup": "e320bc3c7a10c9377d3b84a86d9ee7f6b075df9d",
+  "pending_receipt": null,
+  "pending_write_pages": 47,
+  "payload": {
+    "pages": 47,
+    "bytes": 547658,
+    "sha256": "78ff48cc1b5d1d92d36b8178862af6a5eabeb1e0ab49049173e98579ccc6b404"
+  },
+  "counts": {
+    "honest": 20,
+    "modified_rejected": 200,
+    "malformed_lengths_rejected": 140,
+    "direct_MLE": 20,
+    "order_controls": 24,
+    "native_honest": 6,
+    "native_rejected": 30,
+    "selfcheck": "14/14",
+    "current_binding": "PASS"
+  },
+  "known_error": "knowledge_read#8 failed after198950ms; no stable mutation epoch; same256-page writer holding since11:19:15.163Z for1654s,6writersqueued",
+  "next_eligible_route": "report_blocked knowledge_record with exact original payload; coordinator retry, then consume returned receipt. Do not repeat a pending call. Get final required pageDigest after store stabilizes and submit checked page.",
+  "scope": "no production edits; fullsecurity0,target120; requiredgaps/c309bb08b9af open",
+  "local_payload": "artifacts/proof-size-d/shout/terminal-review/knowledge-proposal.txt",
+  "exact_rerun": [
+    "python3",
+    "-c",
+    "from pathlib import Path; p=Path(\"pages/magnetar-rust-sandbox/artifacts/proof-size-d/shout/terminal-review/run.py.md\"); exec(compile(p.read_text().split(\"```python\\n\",1)[1].rsplit(\"```\",1)[0],str(p),\"exec\"))"
+  ],
+  "elapsed_since_start_minutes": 33.08,
+  "latest_external_gate": {
+    "candidate": "rc4",
+    "commit": "3834738947a32bc34fa090731e4a78c4624b8d14",
+    "checked_at": "2026-11-01T11:31:10.121Z",
+    "status": "NOT SOLVED",
+    "literal_line": "NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1",
+    "owner": "verify-growth/root; outside this source-review assignment"
+  },
+  "known_required_gaps": [
+    "correctness-keccak-f1600",
+    "correctness-sha256-merkle-path",
+    "fiat-shamir-standard-hash",
+    "ligerito-evaluation",
+    "mosaic-pcs",
+    "reference-rv64i",
+    "router-shifts",
+    "router-subword-stores",
+    "security-bits",
+    "shout-bytecode",
+    "twist-ram",
+    "twist-registers",
+    "virtual-spartan"
+  ],
+  "payload_sha256_rechecked": "78ff48cc1b5d1d92d36b8178862af6a5eabeb1e0ab49049173e98579ccc6b404",
+  "milestone": "30-minute durable partial check-in; continue after pending publication settles",
+  "checked_branch_head": "dec6558cecd96f1a96ad251978b9adbff0e86fd6",
+  "failed_receipt": "knowledge_record#7",
+  "publication": "47-page batch failed before acquiring store lock",
+  "exact_error": "knowledge store is locked by this process; waited900s behind knowledge_record of256pages holding since2026-11-01T11:19:15.163Z,1823s,7writersqueued"
+}
