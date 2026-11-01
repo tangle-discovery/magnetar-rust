@@ -1,0 +1,134 @@
+[
+  {
+    "case": "7-6",
+    "account": {
+      "scope": "native consumer components only; not C3 proof/key/public bytes",
+      "rom_log": 7,
+      "ram_log": 6,
+      "disclosure_bytes": 24620,
+      "disclosure_codewords": 24576,
+      "disclosure_metadata": 44,
+      "partial_reductions": 0,
+      "joint_framing": 40,
+      "source_rows": 152576,
+      "source_paths": 61984,
+      "joint_rounds": 960,
+      "joint_value": 32,
+      "terminal_roots": 0,
+      "terminal_rows": 152576,
+      "terminal_paths": 38144,
+      "terminal_rounds": 480,
+      "terminal_bottom": 1024,
+      "terminal_w": 32,
+      "joint_total": 407848,
+      "component_total": 432468,
+      "evaluation_arguments": 1,
+      "partial_levels": 2
+    },
+    "sha256": {
+      "account.json": "e138dac0c7bacb892677df9ffc4ad1bb846092bc275426e3ca6eedf761ef2648",
+      "component.bin": "bba69e97fd8a930ae4cc0ceb16fa8a5d9e493172ff344462492385f80549318d",
+      "disclosures.bin": "4b9f2100985c031a7a5159539c6b92ed8959f8201ed2889190e2cd7192740de9",
+      "joint.bin": "15142988d5b69a9287d252a8a8994a86b0e07c2f0d690cca6502570237319153"
+    }
+  },
+  {
+    "case": "16-6",
+    "account": {
+      "scope": "native consumer components only; not C3 proof/key/public bytes",
+      "rom_log": 16,
+      "ram_log": 6,
+      "disclosure_bytes": 8220,
+      "disclosure_codewords": 8192,
+      "disclosure_metadata": 28,
+      "partial_reductions": 12640,
+      "joint_framing": 40,
+      "source_rows": 305152,
+      "source_paths": 123968,
+      "joint_rounds": 1056,
+      "joint_value": 32,
+      "terminal_roots": 0,
+      "terminal_rows": 152576,
+      "terminal_paths": 42912,
+      "terminal_rounds": 576,
+      "terminal_bottom": 2048,
+      "terminal_w": 32,
+      "joint_total": 628392,
+      "component_total": 649252,
+      "evaluation_arguments": 1,
+      "partial_levels": 3
+    },
+    "sha256": {
+      "account.json": "25d75ae7703706211fa4cc15942d9b01c29d0780842c42ba894d753fbe3e7f03",
+      "component.bin": "48e27d47028421f1cef9ab021d654d2ff1a2ce0749ea606b10f014c2f17499d9",
+      "disclosures.bin": "4f569500af6cd992d9466b6f46dd8610f6864cf7a75cfab7360842037e0748bd",
+      "joint.bin": "ebc46b05fe48148487bdd4009ecd389bcce173a9f27fc8c88e0566226741d62a"
+    }
+  },
+  {
+    "case": "7-16",
+    "account": {
+      "scope": "native consumer components only; not C3 proof/key/public bytes",
+      "rom_log": 7,
+      "ram_log": 16,
+      "disclosure_bytes": 16412,
+      "disclosure_codewords": 16384,
+      "disclosure_metadata": 28,
+      "partial_reductions": 12640,
+      "joint_framing": 40,
+      "source_rows": 305152,
+      "source_paths": 123968,
+      "joint_rounds": 1056,
+      "joint_value": 32,
+      "terminal_roots": 0,
+      "terminal_rows": 152576,
+      "terminal_paths": 42912,
+      "terminal_rounds": 576,
+      "terminal_bottom": 2048,
+      "terminal_w": 32,
+      "joint_total": 628392,
+      "component_total": 657444,
+      "evaluation_arguments": 1,
+      "partial_levels": 3
+    },
+    "sha256": {
+      "account.json": "ef41752ca565ec2d05f2db2c95aa586f08518a2b47272c72453131d0758a26fe",
+      "component.bin": "e4767fc4e1587ec14eefe87d064dcf57d54eda6b7b8e1f41b20edab69c048904",
+      "disclosures.bin": "984b641f473d563df7cc69bf0a4f947b357013f6a322464895bc47467b463002",
+      "joint.bin": "72cd5ec73d1356fdf09a2b78faccdfc49e5700a09807f687d47c9ab5a33859de"
+    }
+  },
+  {
+    "case": "16-16",
+    "account": {
+      "scope": "native consumer components only; not C3 proof/key/public bytes",
+      "rom_log": 16,
+      "ram_log": 16,
+      "disclosure_bytes": 12,
+      "disclosure_codewords": 0,
+      "disclosure_metadata": 12,
+      "partial_reductions": 25280,
+      "joint_framing": 40,
+      "source_rows": 457728,
+      "source_paths": 185952,
+      "joint_rounds": 1152,
+      "joint_value": 32,
+      "terminal_roots": 0,
+      "terminal_rows": 152576,
+      "terminal_paths": 47680,
+      "terminal_rounds": 672,
+      "terminal_bottom": 4096,
+      "terminal_w": 32,
+      "joint_total": 849960,
+      "component_total": 875252,
+      "evaluation_arguments": 1,
+      "partial_levels": 4
+    },
+    "sha256": {
+      "account.json": "3e75f49bf456d85c24e0710b1b96455c13805c82677afa06f0ba2758b13bf662",
+      "component.bin": "e34cdbfda6b1720c3d575dad89397cc5d36cfaf8ea34e318392683dd90139e38",
+      "disclosures.bin": "068ce790deeefea41c66fa00a0e5871a711faa97bffa3afc965ad494884a665e",
+      "joint.bin": "d88fde8e764adf7bac6691412ee541dbd2c28ce1c140c627feba0281adbdc189"
+    }
+  }
+]

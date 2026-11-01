@@ -1,0 +1,84 @@
+{
+  "checked_construction_source": "80b45407942462c71d7fd58a9686ed78e78468ee",
+  "handoff": "60c08c26af92d96472bb4a326af6c9648bde08ef",
+  "crates_tree": "6dcf6b2215cc975fbce3ce87b095a8e812d305aa",
+  "source_sha256": {
+    "crates/mprove/src/static_opening.rs": "105ce6b0793a3cbbcbcc0414f41cca6f425687a0d2aaaf8ec72c0a1a7c729f5f",
+    "crates/mprove/src/static_consumer.rs": "f7e95961bca2ea168607837e3e38644ab2cb3c68aa514ba60654283fd6f70346",
+    "crates/mprove/src/static_consumer_tests.rs": "0c29059a057bfe8bf95edaad26c23e8c5b2d241e170f55c6022da0352003fa4a",
+    "benches/proof-size-e-static/prepared-total-owner.rs": "f9c6ab33d35a559ce5de493031c8dffb6fdbff17fad017250d80c23d50eab7aa",
+    "benches/proof-size-e-static/prepared-c3-owner.patch": "a09fd2271994b9f9f2c27dec3709a55a368d18c3b530a1b52a3e91c94dde6d2b",
+    "benches/proof-size-e-static/make_prepared_patch.py": "400a963c4a4b6e3d37d0d12f4f7a677b064f926aa7bdbd573ab8b76676f2766c",
+    "benches/proof-size-e-static/prepared_check.py": "c96f2057759b1ae70a636bce6e0ff1a8911a92d12ebdf255efe78d6a1265c050",
+    "benches/proof-size-e-static/prepared_recheck.py": "84387524ae44ff30ec36ccc4969391f8ef2928acf2664e7c80b76c09d751ea2a"
+  },
+  "artifact_sha256": {
+    "benches/proof-size-e-static/prepared/7-6/component.bin": "bba69e97fd8a930ae4cc0ceb16fa8a5d9e493172ff344462492385f80549318d",
+    "benches/proof-size-e-static/prepared/7-6/joint.bin": "15142988d5b69a9287d252a8a8994a86b0e07c2f0d690cca6502570237319153",
+    "benches/proof-size-e-static/prepared/7-6/disclosures.bin": "4b9f2100985c031a7a5159539c6b92ed8959f8201ed2889190e2cd7192740de9",
+    "benches/proof-size-e-static/prepared/7-6/account.json": "e138dac0c7bacb892677df9ffc4ad1bb846092bc275426e3ca6eedf761ef2648",
+    "benches/proof-size-e-static/prepared/16-6/component.bin": "48e27d47028421f1cef9ab021d654d2ff1a2ce0749ea606b10f014c2f17499d9",
+    "benches/proof-size-e-static/prepared/16-6/joint.bin": "ebc46b05fe48148487bdd4009ecd389bcce173a9f27fc8c88e0566226741d62a",
+    "benches/proof-size-e-static/prepared/16-6/disclosures.bin": "4f569500af6cd992d9466b6f46dd8610f6864cf7a75cfab7360842037e0748bd",
+    "benches/proof-size-e-static/prepared/16-6/account.json": "25d75ae7703706211fa4cc15942d9b01c29d0780842c42ba894d753fbe3e7f03",
+    "benches/proof-size-e-static/prepared/7-16/component.bin": "e4767fc4e1587ec14eefe87d064dcf57d54eda6b7b8e1f41b20edab69c048904",
+    "benches/proof-size-e-static/prepared/7-16/joint.bin": "72cd5ec73d1356fdf09a2b78faccdfc49e5700a09807f687d47c9ab5a33859de",
+    "benches/proof-size-e-static/prepared/7-16/disclosures.bin": "984b641f473d563df7cc69bf0a4f947b357013f6a322464895bc47467b463002",
+    "benches/proof-size-e-static/prepared/7-16/account.json": "ef41752ca565ec2d05f2db2c95aa586f08518a2b47272c72453131d0758a26fe",
+    "benches/proof-size-e-static/prepared/16-16/component.bin": "e34cdbfda6b1720c3d575dad89397cc5d36cfaf8ea34e318392683dd90139e38",
+    "benches/proof-size-e-static/prepared/16-16/joint.bin": "d88fde8e764adf7bac6691412ee541dbd2c28ce1c140c627feba0281adbdc189",
+    "benches/proof-size-e-static/prepared/16-16/disclosures.bin": "068ce790deeefea41c66fa00a0e5871a711faa97bffa3afc965ad494884a665e",
+    "benches/proof-size-e-static/prepared/16-16/account.json": "3e75f49bf456d85c24e0710b1b96455c13805c82677afa06f0ba2758b13bf662",
+    "benches/proof-size-e-static/prepared/checked.json": "9167dacd0aa7e2e81f7d55201c7dd8d46ae072bc32530236e674cbcc9edcc639"
+  },
+  "host": {
+    "source": "80b45407942462c71d7fd58a9686ed78e78468ee",
+    "branch": "runs/magnetar-rust-sandbox-20261101e/sandbox-c27cda3caa96",
+    "crates_tree": "6dcf6b2215cc975fbce3ce87b095a8e812d305aa",
+    "hostname": "e15e33a8a6cf",
+    "uname": [
+      "Linux",
+      "e15e33a8a6cf",
+      "6.8.0-101-generic",
+      "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "cpu_model": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "toolchain": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+    "sha256": {
+      "guests/scale/bin/fibonacci-scale.e16.elf": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+      "benches/proof-size-e-static/e16/input.bin": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "benches/proof-size-e-static/e16/proof.bin": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "benches/proof-size-e-static/e16/proof.dictionary.bin": "8b5a6caeca9c98be0d51b4a8f48eb9188404ab2427f1de8feca27b879dce5514",
+      "benches/proof-size-e-static/e16/joint.native.bin": "1f5d43c82dd535827859129d238500c819d658195f4bc11e5e26dbe1fb0061b6",
+      "benches/proof-size-e-static/e16/joint.dictionary.bin": "96c08968ed080b372673976a67d33fe9ba7cb79d5a884bbf6c0cdf083f227843",
+      "benches/proof-size-e-static/e16/vk.bin": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "benches/proof-size-e-static/e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
+      "benches/proof-size-e-static/run.py": "b8445f0b9e7d1de8c86dce35c00e74341ca7d4947467fe0ad50a75200bf8a233",
+      "benches/proof-size-e-static/check.py": "ec9439a0b02b0fe66d6f05776b6ae431da51be02f57c9f63ba196b08d69b21fc",
+      "target/release/magnetar-prove": "93755f5e044efacfab3bc6edae423f7f376c47366c9820e3477de795c266977f",
+      "target/release/magnetar-preprocess": "caa2c0efcbff91ab7477ae30fbe78edbd65e8ab5f788ce2e0d60e34c1f5850a2",
+      "target/release/magnetar-verify": "5b645c2d288e1ba4b6b104aa0322ad3609a45cbab2f30c28d84ffa51de9a975b",
+      "target/release/examples/canonical_merkle": "b7ed0d4a45ef46a344de6cbd082af317ff7174fa3fb4cfb8947abff239030dc0"
+    },
+    "assumptions": {
+      "queries": 149,
+      "rate": 0.125,
+      "conditional_bits_per_level": 123.68117478509545,
+      "established_bits": 0
+    },
+    "native_proof_source": "fresh current source",
+    "scope": "alternate codec only; production C3 integration pending parent review; fresh e16 native input"
+  },
+  "assumptions": {
+    "queries": 149,
+    "rate": 0.125,
+    "challenge_field": "F256",
+    "established_system_bits": 0,
+    "evaluation_arguments_per_native_cell": 1
+  },
+  "scope": "mixed native PCS consumer scenarios; parent C3 owner patch apply-check only; actual direct-static C3 bytes remain unmeasured"
+}

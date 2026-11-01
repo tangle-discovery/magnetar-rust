@@ -1,0 +1,17 @@
+{
+  "source": "80b45407942462c71d7fd58a9686ed78e78468ee",
+  "crates_tree": "6dcf6b2215cc975fbce3ce87b095a8e812d305aa",
+  "bytes": 2138876,
+  "sha256": "3cdac241beab4575d293bb26567df180817479c018af8c3a27b42c2e05638f51",
+  "parts": [
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part00.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part01.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part02.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part03.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part04.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part05.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part06.base64.md",
+    "pages/magnetar-rust-sandbox/benches/proof-size-e-static/prepared-replay.tar.xz.part07.base64.md"
+  ],
+  "scope": "mixed native PCS consumer scenarios; parent C3 owner patch apply-check only; actual direct-static C3 bytes remain unmeasured"
+}
