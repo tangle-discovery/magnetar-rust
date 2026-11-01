@@ -1,0 +1,11 @@
+Requester's goal (their words, registered; its first sentence, the whole under # Goal in inputs/commission.md): Drew, 2026-10-26: "the first move toward paper speed is to measure where a 2^20 prove spends its time, stage by stage, against the paper's own cost model.
+
+Contract failure on magnetar-rust-sandbox-20261101d/rc3 (commit 856fa6c62a5477b29c51ab67b2fb417e7ad6f2bc), checked 2026-11-01T10:34:12.193Z. The check stopped at a requirement the commission's deliverable states; its line, verbatim:
+NOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1
+The bar, largest gap first:
+- Proving rate: not measured; target 7,200,000–8,700,000, stretch 9,500,000–12,800,000.
+- Proof size: not measured; target ≈613,376.
+- Verify time: not measured; target 11–13, stretch 8–11.
+- Peak RSS: not measured; target ≈6,291,456, stretch ≤4,194,304.
+Required claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.
+Fix what it names as the deliverable states, then release again; the check reruns on the next version. Its hidden probes stay with the requester.

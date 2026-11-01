@@ -1,0 +1,72 @@
+{
+  "key": "communicator-d-expert-terminal-reader-1",
+  "label": "communicator-d-expert-terminal-reader-1",
+  "profile": {
+    "name": "magnetar-d-expert-terminal-reader-1",
+    "description": "Fresh cold reader with explicit retained-result delivery",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the fresh cold reader described by the task. Answer only from its report text.",
+        "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+      ]
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_submit_result": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "cold-reader",
+      "release": "communicator-d-terminal"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar adoption decision\n\nDrew: **keep Magnetar as a research prototype; defer production adoption.** I have high confidence in this decision. Security assurance and performance on genuinely long executions remain unestablished. Engineers should first reproduce the repaired release’s checks.\n\nThe terminal repair fixes a real checking omission: the verifier now independently calculates the final value from data fixed before its random queries. Six honest cases passed; thirty altered cases rejected. That supports this local repair. Compiled-command release gates and actual full-proof byte accounting remain pending: **UNKNOWN**. Old proofs are incompatible, and earlier performance measurements cannot qualify the repair. [Terminal security](../../docs/noninteractive-security-d.md), [verify-growth](../../work/verify-growth-d.md).\n\nWhole-system established security remains **zero; target 120 bits**. Zero records missing assurance, not a measured attack strength. Conditional query calculations exceeding 120 bits cover only part of the argument. Commitment extraction, the theorem converting interactive checks into hash-based proofs, and all combined error losses remain open. [Soundness](../../docs/SOUNDNESS-CURRENT.md).\n\nOther required gaps include checking virtual values without committing them, one combined table-evaluation argument, register/RAM/bytecode checks, shifts/stores, and independent RV64I execution agreement. Local passes do not close these obligations. [Soundness](../../docs/SOUNDNESS-CURRENT.md), [contract feedback](../../artifacts/root-c/contract-feedback-rc2.txt.md).\n\nKeccak and Merkle guests still exceed the unchanged 4,096-instruction ceiling. The earlier candidate failed there; its rate, size, verification time and memory were unmeasured. Current repaired-source scaling is **UNKNOWN**; increasing a halted guest’s budget supplies no evidence of longer execution. [Verify-growth](../../work/verify-growth-d.md), [contract feedback](../../artifacts/root-c/contract-feedback-rc2.txt.md).\n\nI would reconsider after a complete applicable security argument, closure of required gaps, and independent release acceptance. **Next:** finish compiled-command and actual-byte gates, then measure genuine execution growth with honest and tampering controls on the same repaired source. Preserve the fixed acceptance limits. [Plan](../plan.md).\n\nQuestions returned by page:\n\n- **Plan:** Who owns each remaining acceptance receipt?\n- **Soundness:** Where is the complete composed security bound?\n- **Terminal security:** Which extraction/compiler premises remain unsupported?\n- **Verify-growth:** Where are repaired-source scaling and strict-budget guest receipts?\n- **Contract feedback:** Has a newer candidate passed the unchanged check?\n\n",
+  "budget": {
+    "maxTokens": 50000,
+    "maxIterations": 3,
+    "deadlineMs": 180000
+  }
+}

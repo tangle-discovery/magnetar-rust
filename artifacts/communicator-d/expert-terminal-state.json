@@ -1,0 +1,146 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s1:s14",
+  "status": "done",
+  "assignmentId": "key:communicator-d-expert-terminal",
+  "identity": {
+    "profileDigest": "sha256:926749b45b47ecb035847a9e96be043ce1be2089d1d772b0f5f5a905335e8da9",
+    "taskDigest": "sha256:5f7443adec9d761c8715dbb3400892f36b72e357acd4e2f45b98643e22e241d3"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:926749b45b47ecb035847a9e96be043ce1be2089d1d772b0f5f5a905335e8da9",
+    "effectiveProfileDigest": "sha256:8e2216f2bcb0044d8fabf6ff2fee849a87603d6db1784215b9e7877c662f272c",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:a968a7c2ba1fdbea395b11202eb9ca1ff91a2891a1e3d68123eb254613bc71b3",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-bc5f38bdee67"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s1:s14:attempt:888b08f6-457e-474c-9ad0-200a282e9233",
+      "materializationReceiptDigest": "sha256:0f743c9a43c819a1727bc439cfefbf6475e94d40fa8e982bd9b7537d170004b6",
+      "bindingDigest": "sha256:ef878cac0acc0f61a0523c770ad944f78c9894e4d239d3b4921413ee0c36f5b5",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793529030871,
+  "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": null,
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s1:s14",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793528580010,
+    "lastActivityAt": 1793528879186,
+    "idleMs": 244345,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793528757599,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_read",
+        "status": "ok"
+      },
+      {
+        "at": 1793528799366,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793528799366,
+        "kind": "tool",
+        "label": "file_change"
+      },
+      {
+        "at": 1793528799367,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793528835194,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793528837811,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528847252,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793528858992,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793528858993,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528861840,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793528868813,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793528871621,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

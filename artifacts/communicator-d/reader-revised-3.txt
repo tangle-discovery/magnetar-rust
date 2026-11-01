@@ -1,0 +1,4 @@
+1. Keep it as a research prototype; measure each proving stage and require the missing arguments and independent approval before adoption.
+2. High confidence in that recommendation; eventual security and performance remain uncertain.
+3. Passing build and independent checks, all 36 claims and security arguments settled, instruction budgets met, and acceptable costs on our workloads.
+Stuck on: “120-bit bound”; “0 established bits”; “key”; “repairs how proof checks connect”; “arithmetic and error accounting”; “Root”; the unfinished sentence ending “repeated rows added after”.

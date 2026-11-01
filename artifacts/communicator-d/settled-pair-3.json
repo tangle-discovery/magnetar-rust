@@ -1,0 +1,196 @@
+{
+  "magnetar-rust-sandbox-20261101d:s1:s12": {
+    "id": "magnetar-rust-sandbox-20261101d:s1:s12",
+    "status": "done",
+    "assignmentId": "key:communicator-d-revised-reader-3",
+    "identity": {
+      "profileDigest": "sha256:ef0320211e08233fd6ba87acfa1dbe4a12c06b703892912ca28c753f7c77c469",
+      "taskDigest": "sha256:c244894b9fef288949b0e61e2b9950eff0dab7b0694b32a62d6e86fe38077bd2"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:ef0320211e08233fd6ba87acfa1dbe4a12c06b703892912ca28c753f7c77c469",
+      "effectiveProfileDigest": "sha256:0a0adc13c1ae6d9dd8434969a731f6126662a82b45bda0dc613a7766810d3396",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-b59f51e43eb5"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s1:s12:attempt:3dae3285-98f7-439e-ac7a-0cef384e54bb",
+        "materializationReceiptDigest": "sha256:076e263a041013ce12a9813755f7fbe62509f8100b66a4004cdd15391d150ab2",
+        "bindingDigest": "sha256:cfae5c8640cbe8aaff7736e18a93facd5cc50f8425d58d2b04de54dffc64e3cb",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793528468661,
+    "outRef": "sha256:300c3d61aa410d32350e90abafdd7a7302b8d2ca495789d4415a31113df3df56",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": "1. Keep it as a research prototype; measure each proving stage and require the missing arguments and independent approval before adoption.\n2. High confidence in that recommendation; eventual security and performance remain uncertain.\n3. Passing build and independent checks, all 36 claims and security arguments settled, instruction budgets met, and acceptable costs on our workloads.\nStuck on: “120-bit bound”; “0 established bits”; “key”; “repairs how proof checks connect”; “arithmetic and error accounting”; “Root”; the unfinished sentence ending “repeated rows added after”.",
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101d:s1:s12",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793528344437,
+      "lastActivityAt": 1793528439399,
+      "idleMs": 72141,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793528433475,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__submit_result"
+        },
+        {
+          "at": 1793528433757,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__submit_result",
+          "status": "ok"
+        },
+        {
+          "at": 1793528436753,
+          "kind": "turn",
+          "label": "model output"
+        }
+      ]
+    }
+  },
+  "magnetar-rust-sandbox-20261101d:s1:s13": {
+    "id": "magnetar-rust-sandbox-20261101d:s1:s13",
+    "status": "done",
+    "assignmentId": "key:communicator-d-expert-reader-3",
+    "identity": {
+      "profileDigest": "sha256:b71d52059f894e0be62e784542e1b8db23b4db6d1cd8309d06daf3f77d072470",
+      "taskDigest": "sha256:3b828e62b53be8b2d5c30294934ea869b69593ea5f770db6a7eb0b8c7a44d4d1"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:b71d52059f894e0be62e784542e1b8db23b4db6d1cd8309d06daf3f77d072470",
+      "effectiveProfileDigest": "sha256:08613d83f2e2d17bc6b7089bb1bd510134dac2403fa3932415c6d39f026fc7eb",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-90a3bebf1bec"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s1:s13:attempt:24807c9b-e73a-4cc0-8bc3-c8d564e992c6",
+        "materializationReceiptDigest": "sha256:cc24bf5d403078d4880cd441ecc2afea549afb8df0c1aaeddaa0f5aab5e92c54",
+        "bindingDigest": "sha256:bd9de00a09da0137ac0fef7676dcc1265248de2f5f3b62cf3eac022f67c1a5c1",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793528468985,
+    "outRef": "sha256:a70312da0d913a504dbf1e97c247b9368b1d34d776185c784541d2184fc63b72",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": "1. Keep Magnetar as a research prototype; prioritize repairs and measurements, and postpone production adoption and speed tuning.\n2. High confidence in waiting; whether Magnetar will ever be production-ready is unknown.\n3. Reconsider when the gaps close, the full security argument is independently checked, and every required outside check passes.\nStuck on: “120-bit security”; “120.36-bit calculation”; “soundness”; “construction”; “conditional commitment-check levels”; “native selfchecks”; “hash-output cases”; “binding rejection controls”; “witness recovery”; “oracle assumptions”; “noninteractive security”; “Keccak”; “virtual values”; “committing them”; “commitment evaluations”; “complete error ledger”; “implemented transcript”; “extraction”; “finite constants”; “adversary-query budget”; “Merkle-path guests”; “proof size”; “genuinely executed traces”; “true-trace scaling”; “verification without the program”.",
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101d:s1:s13",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793528359056,
+      "lastActivityAt": 1793528445268,
+      "idleMs": 66465,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793528440293,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__submit_result"
+        },
+        {
+          "at": 1793528442042,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__submit_result",
+          "status": "ok"
+        },
+        {
+          "at": 1793528443306,
+          "kind": "turn",
+          "label": "model output"
+        }
+      ]
+    }
+  }
+}

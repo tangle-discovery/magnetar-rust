@@ -1,0 +1,72 @@
+{
+  "key": "communicator-d-expert-reader-2",
+  "label": "communicator-d-expert-reader-2",
+  "profile": {
+    "name": "magnetar-d-expert-reader-2",
+    "description": "Fresh cold reader with explicit retained-result delivery",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the fresh cold reader described by the task. Answer only from its report text.",
+        "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+      ]
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_submit_result": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "cold-reader",
+      "release": "communicator-d-retained-recovery"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar adoption decision\n\n**Keep Magnetar as a research prototype; defer production adoption.** I have high confidence in that recommendation; eventual production readiness remains UNKNOWN. Drew: prioritize construction and security repairs, alongside diagnostic measurement. Defer speed tuning until required gaps close. [Plan](../plan.md), [soundness](../../docs/SOUNDNESS-CURRENT.md).\n\nThe target is 120-bit security. Recorded established security is zero because the complete argument is missing; this reports missing assurance, not measured attack strength. The roughly 120.36-bit calculation covers ten conditional commitment-check levels, not whole-system security. [Soundness](../../docs/SOUNDNESS-CURRENT.md).\n\nNative selfchecks, hash-output cases and binding rejection controls passed on their recorded sources. Six witness-recovery scenarios also passed under stated oracle assumptions. These checks leave construction and noninteractive security obligations open. [Soundness](../../docs/SOUNDNESS-CURRENT.md), [noninteractive security](../../docs/noninteractive-security-c.md).\n\nThe outside check of run c's second candidate failed: Keccak did not halt within 4,096 executed instructions. Speed, proof size, verification time and peak memory were unmeasured there. [Feedback](../../artifacts/root-c/contract-feedback-rc2.txt.md). Current-source million-instruction performance remains UNKNOWN in these pages; historical measurements belong to older code. [Soundness](../../docs/SOUNDNESS-CURRENT.md), [state](../state-20261101c.md).\n\n**Questions for the researchers, by page:**\n\n- [Soundness](../../docs/SOUNDNESS-CURRENT.md): Can virtual values be checked without committing them, all commitment evaluations combined into one argument, and the complete error ledger closed?\n- [Noninteractive security](../../docs/noninteractive-security-c.md): Which exact theorem covers the implemented transcript and witness recovery? Applicable extraction and finite constants remain UNKNOWN; no numeric adversary-query budget was supplied.\n- [Feedback](../../artifacts/root-c/contract-feedback-rc2.txt.md) and [soundness](../../docs/SOUNDNESS-CURRENT.md): Can faithful Keccak and Merkle-path guests meet the unchanged 4,096-instruction limit? The feedback demonstrates Keccak failure; Merkle remains an obligation.\n- [State](../state-20261101c.md) and [plan](../plan.md): Where are independently reproduced current-source measurements of genuinely executed traces, with hardware identified?\n\n**I would reconsider adoption** after these gaps close, a complete 120-bit implementation argument is independently checked, and the unchanged outside check passes, including true-trace scaling and verification without the program. [Plan](../plan.md), [soundness](../../docs/SOUNDNESS-CURRENT.md).\n\n\n",
+  "budget": {
+    "maxTokens": 50000,
+    "maxIterations": 3,
+    "deadlineMs": 180000
+  }
+}

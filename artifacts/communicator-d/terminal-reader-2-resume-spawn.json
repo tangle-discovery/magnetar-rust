@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"error\":\"resume-with-key\",\"reason\":\"A semantic key makes an assignment run-once (a completed key returns its committed result instead of running again); resume explicitly runs the node AGAIN. Drop the key to resume, or keep the key and spawn fresh.\",\"hint\":\"A semantic key makes an assignment run-once (a completed key returns its committed result instead of running again); resume explicitly runs the node AGAIN. Drop the key to resume, or keep the key and spawn fresh.\",\"live\":1,\"freeSlots\":10}"
+    }
+  ],
+  "structuredContent": {
+    "error": "resume-with-key",
+    "reason": "A semantic key makes an assignment run-once (a completed key returns its committed result instead of running again); resume explicitly runs the node AGAIN. Drop the key to resume, or keep the key and spawn fresh.",
+    "hint": "A semantic key makes an assignment run-once (a completed key returns its committed result instead of running again); resume explicitly runs the node AGAIN. Drop the key to resume, or keep the key and spawn fresh.",
+    "live": 1,
+    "freeSlots": 10
+  },
+  "isError": false
+}
