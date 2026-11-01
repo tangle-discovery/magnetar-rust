@@ -1,0 +1,16 @@
+reader 1: stuck on 4; answered 3 of 3
+  1. Keep Magnetar as a research prototype; measure costs and require completed security arguments and independent acceptance before adoption.
+  2. Confidence in that recommendation is high; eventual security and performance remain uncertain.
+  3. Reconsider when the 36 claims are settled, security and independent checks pass, programs fit the budget, and measured costs suit our workload.
+  stuck on: "final proof value against data fixed earlier in the proof"; "matched small proof"; "120-bit bound"; "established bits"
+reader 2: stuck on 3; answered 3 of 3
+  1. Keep Magnetar as a research prototype; measure the proof generator before choosing what to rebuild.
+  2. High confidence in that recommendation; eventual security and performance remain uncertain.
+  3. Reconsider when all 36 claims and security arguments are settled, build and independent checks pass, programs meet the budget, and measured costs fit my workload.
+  stuck on: "matched small proof"; "120-bit bound"; "established bits"
+reader 3: stuck on 8; answered 3 of 3
+  1. Keep Magnetar as a research prototype; measure proof-generation stages to choose what to rebuild.
+  2. High confidence in that recommendation; eventual security and performance remain uncertain.
+  3. Reconsider after all 36 claims and security arguments are settled, independent checks pass, both programs meet the budget, and measured costs suit my workloads.
+  stuck on: "construction arguments"; "proofs and statements"; "final proof value against data fixed earlier in the proof"; "compiled Rust development checks"; "matched small proof"; "120-bit bound"; "0 established bits"; "mathematical error limits"
+stuck per reader: 4/3/8; 3 of 3 answered all three questions
