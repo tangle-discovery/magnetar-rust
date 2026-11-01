@@ -183,6 +183,7 @@ fn tab256(t: Vec<F256>, pos: Vec<usize>) -> msumcheck::CFactor {
 }
 struct ShoutSpec {
     materialize: bool,
+    expected_sum: F256,
     sc: ScSpec,
     publics: Vec<(usize, ShoutPublic)>,
 }
@@ -190,6 +191,7 @@ impl ShoutSpec {
     fn new(n: usize, materialize: bool) -> Self {
         Self {
             materialize,
+            expected_sum: F256::ZERO,
             sc: ScSpec {
                 num_vars: n,
                 claim: K::ZERO,
@@ -239,7 +241,7 @@ impl ShoutSpec {
             &kinds,
             self.sc.num_vars,
             self.sc.num_vars,
-            F256::ZERO,
+            self.expected_sum,
             dom::SHOUT,
             &[],
             p,
@@ -400,6 +402,23 @@ fn lookup_spec(
         Ok(rbit),
         Err(ShoutPublic::Small(gamma.to_vec(), bp)),
     ]);
+    if source.is_some() {
+        // Exact merged factors, not Boolean-only support guesses. OHF and
+        // delta_b use disjoint coordinates, as do delta_m/delta_high_b.
+        // Their products are multilinear, so these sparse factors equal
+        // those products under EVERY partial bind (the pair-closure rule).
+        // The real product factors, degrees and terminal claims stay intact.
+        let sparse = |sup: Vec<u64>, pos: Vec<usize>| {
+            Some(msumcheck::CFactor::sparse8(sup, pos))
+        };
+        s.sc.drivers = vec![
+            sparse(support.to_vec(), (0..cube).collect()),
+            sparse(vec![0], (lt..cube).collect()),
+            sparse(vec![0], (lt..lt + la).chain(lt + la + pc_alloc..cube).collect()),
+            sparse(vec![0], (lt..lt + la).collect()),
+            sparse(support.to_vec(), (0..lt + la).collect()),
+        ];
+    }
     let _ = fetch_alloc;
     s
 }
@@ -547,31 +566,20 @@ pub fn verify_shout(
     Ok((claims, rom_claims))
 }
 pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {
-    let mut b = vec![];
-    put_u32(&mut b, p.scs.len() as u32);
-    for sc in &p.scs {
-        let sub = sc_to_bytes(sc);
-        put_u32(&mut b, sub.len() as u32);
-        b.extend_from_slice(&sub);
-    }
-    b
+    shout_sparse_encode(p)
 }
 pub fn shout_stage_from_bytes(bytes: &[u8]) -> Result<ShoutStageProof, String> {
-    let mut sr = SectionReader::new(bytes);
-    let n = sr.u32().map_err(|e| e.to_string())?;
-    if n != 2 {
-        return Err("shout: unsupported sumcheck count".into());
-    }
-    let mut scs = vec![];
-    for _ in 0..n {
-        let size = sr.u32().map_err(|e| e.to_string())? as usize;
-        scs.push(sc_from_bytes(sr.take(size).map_err(|e| e.to_string())?)?);
-    }
-    if !sr.done() {
-        return Err("shout trailing bytes".into());
-    }
-    Ok(ShoutStageProof { scs })
+    shout_sparse_decode(bytes)
 }
 #[cfg(test)]
 #[path = "shout_j_tests.rs"]
 mod shout_j_tests;
+
+// Virtual Spartan hands its prior segment evaluations to this reduction.
+// Keep this isolated from c3 until the virtual-segment owner wires the seam.
+include!("shout_consumers.rs");
+include!("shout_codec.rs");
+include!("shout_folded.rs");
+
+#[path = "shout_inventory.rs"]
+pub mod inventory;
