@@ -1,0 +1,182 @@
+{
+  "kind": "process",
+  "base": "bf01850de806d007c7bc2cdd07e66c94d24aa57e",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-6d446924fa27",
+  "profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "mounts": {
+    "/home/agent/inputs/claims.json": {
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "bytes": 17720
+    },
+    "/home/agent/inputs/commission.md": {
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "bytes": 37640
+    },
+    "/home/agent/inputs/directors/communicator.json": {
+      "sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "bytes": 4148
+    },
+    "/home/agent/inputs/previous.md": {
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "bytes": 3303
+    },
+    "/home/agent/inputs/profile-examples/codex.json": {
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "bytes": 1593
+    },
+    "/home/agent/inputs/reader-standard.json": {
+      "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "bytes": 381
+    },
+    "/home/agent/inputs/repository.md": {
+      "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "bytes": 1583
+    },
+    "/home/agent/inputs/sources/gaps.json.md": {
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "bytes": 2955
+    },
+    "/home/agent/inputs/sources/handoff.md": {
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "bytes": 17921
+    },
+    "/home/agent/inputs/sources/magnetar-2026-2423.txt": {
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "bytes": 139274
+    },
+    "/home/agent/inputs/sources/open-blockers.md": {
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "bytes": 1905
+    },
+    "/home/agent/inputs/sources/provenance.json": {
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "bytes": 1007
+    },
+    "/home/agent/inputs/sources/v6-battery.md": {
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "bytes": 5265
+    },
+    "/home/agent/skills/be-ambitious/SKILL.md": {
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "bytes": 3085
+    },
+    "/home/agent/skills/profile-authoring/SKILL.md": {
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "bytes": 17241
+    },
+    "/home/agent/skills/profile-authoring/references/acceptance-examples.md": {
+      "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "bytes": 5597
+    },
+    "/home/agent/skills/profile-authoring/references/execution-and-credentials.md": {
+      "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "bytes": 4853
+    },
+    "/home/agent/skills/profile-authoring/references/research-directors.md": {
+      "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "bytes": 10202
+    },
+    "/home/agent/skills/reader-quality/SKILL.md": {
+      "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+      "bytes": 9311
+    },
+    "/home/agent/skills/reader-quality/audit.mjs": {
+      "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "bytes": 72820
+    },
+    "/home/agent/skills/reader-quality/coldread.mjs": {
+      "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "bytes": 5529
+    },
+    "/home/agent/skills/reader-quality/prose.mjs": {
+      "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "bytes": 30459
+    },
+    "/home/agent/skills/research-director/SKILL.md": {
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "bytes": 17314
+    }
+  },
+  "plan": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+  "approaches": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b",
+  "hardware": {
+    "platform": "Linux-6.8.0-146-generic-x86_64-with-glibc2.41",
+    "cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 158\nmodel name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nstepping\t: 13\nmicrocode\t: 0x104\ncpu MHz\t\t: 3900.005\ncache size\t: 16384 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 22\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear flush_l1d arch_capabilities ibpb_exit_to_user\nvmx flags\t: vnmi preemption_timer invvpid ept_x_only ept_ad ept_1gb flexpriority tsc_offset vtpr mtf vapic ept vpid unrestricted_guest ple shadow_vmcs pml ept_mode_based_exec\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs taa itlb_multihit srbds mmio_stale_data retbleed eibrs_pbrsb gds bhi its vmscape\nbogomips\t: 7200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:",
+    "cpu_max": "800000 100000\n",
+    "memory_max": "17179869184\n",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "scope": "small native q-contraction only; no guest ELF, no VM cycles/profile, no byte win",
+  "complete_established_bits": 0,
+  "target_bits": 120,
+  "open_dispute": "c309bb08b9af",
+  "knowledge_start_write": "unconfirmed after1500ms; no retries",
+  "knowledge_reads": "stalled initial search/read terminated; source obtained from git contract",
+  "refs": [
+    "856fa6c62a5477b29c51ab67b2fb417e7ad6f2bc refs/disco/magnetar-rust-sandbox-20261101d/rc/3",
+    "3834738947a32bc34fa090731e4a78c4624b8d14 refs/disco/magnetar-rust-sandbox-20261101d/rc/4",
+    "3373cd26d79e2dca4863ed59ea97d845568a4a6b refs/disco/magnetar-rust-sandbox-20261101d/sandbox-00f2243fea8c",
+    "8b06cd32af58a152c2ed034171b321ff7f3bde98 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-09668c5f2177",
+    "8c80db8cab69c11035b40c4fca2f594e48e18c9a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-13b4e49251ff",
+    "1dc3be4180a789766c34284ded2738703703e6f7 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a",
+    "2fb063100c134f0c0fd480241f4058ceb6a433e7 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1d74053eba75",
+    "394adf607e2644f580d00e46f3074f8835101c0a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1e8409a7bfb0",
+    "c66894b48062e7fd1592846a95acc166b1e8d0fe refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1fb743804677",
+    "fb2b049e5ad04f61b185d3854c4328a9db190566 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-41e340db93fb",
+    "8f875e6f1e6b3a40522160bc2625a7f64741c3bd refs/disco/magnetar-rust-sandbox-20261101d/sandbox-42b839020e3e",
+    "e928eeb78f175168a0f96ca89fbf824ccdee9c03 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-4eba4ad280cd",
+    "07136278340acc4800671f819bdb966e09431bf9 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-51acfdecd100",
+    "237d690868e05db49eedd073dd58cfaea8fd360d refs/disco/magnetar-rust-sandbox-20261101d/sandbox-63dcce7d571d",
+    "60a8d6d650c4813f6ed9de31f3c5c4efae59227a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-6b6505751e5d",
+    "bbe97ef92b6b80b3c779e9fbaf398a4372e1dda4 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-6f06010f5ccb",
+    "4a86fcd7ec789a9f77522510c135d8b6dd67dc5a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-785827e1fc42",
+    "f75bddf18339884609b53a88a31cf062841f3c46 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7b0b05739945",
+    "62c47be1de9e09a0315fc131d96255ba814c40f9 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7eb28a7d190b",
+    "c38a91d9864d995b66b9dfce41add4f6fda1da1b refs/disco/magnetar-rust-sandbox-20261101d/sandbox-80972be4243b",
+    "bffc89825f5b5f677c44bfbf84dfb8238883a4aa refs/disco/magnetar-rust-sandbox-20261101d/sandbox-842a85c41f5b",
+    "214bce7e16f85ae1a292905e355005f6fe8d6f35 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-90375cd91dd9",
+    "4f33fa4d1bf53e28f7e08793d0dda220c7624a9f refs/disco/magnetar-rust-sandbox-20261101d/sandbox-935954559df4",
+    "784916853c4d9917ef870141e52429cb31f8b2b6 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-9f1014fa6d8a",
+    "ddb4898756fb402c3db56f7f2dd1351e5fa842fa refs/disco/magnetar-rust-sandbox-20261101d/sandbox-a766ca38d6a0",
+    "7094e71f553194754c1783adeaabaefa8466b56a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-ad267f829855",
+    "0200e8bc0c6ba9b785d04b7ffcf4078fd49bf10a refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b0e9fef67e28",
+    "7037f88702cf8ee0a30d7bc850c4f4c54867c5ca refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba",
+    "428b675a484529e5839400bfc0b2c92c37148543 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b73b9e6ed736",
+    "1c590ad5e690b4aba93538600bed2119819caccc refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b9e7c48ba4d1",
+    "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb refs/disco/magnetar-rust-sandbox-20261101d/sandbox-ba34b4fbd79c",
+    "adf6053ba24222254b6930010d9d83ff1aa8d2f4 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-bc5f38bdee67",
+    "ffd55310a5f5548682b36c4e24fbc5567d5fee8c refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb",
+    "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebffae7e3ae",
+    "eb52b798fe81f10055bcfb4be6bcf75108519758 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cfffecb9bddd",
+    "24dc1dc37a4019b983b4c2870f6f962f734491c7 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-d85b046510d6",
+    "a92dd3b057dff776e7c15cb941fb1a64e216fb3f refs/disco/magnetar-rust-sandbox-20261101d/sandbox-de99e9a70764",
+    "24e2e377f248e74fcc75bab10883c986193fc88b refs/disco/magnetar-rust-sandbox-20261101d/sandbox-e72e440ad0d6",
+    "2a576d499bbcd3575622e5c1fd722bdbf6d097d0 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-eb89de8bcbcb",
+    "b1fe2fa2d34076641ff29abc7468420b9e9f7bc0 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-f445521deaac",
+    "9d1cb9050207811afa97adc128d01c4132b2c537 refs/disco/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f"
+  ]
+}

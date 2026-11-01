@@ -1,0 +1,1 @@
+NATIVE_QFOLD_PASS {"totals": {"cases": 1152, "rounds": 2880, "degraded_rejected": 9795, "kernel_f256_muls": 62856, "kernel_f256_adds": 107037}, "invalid_rejected": 8, "binary_sha256": "04ac6babac55b3a1dfe531cd75e20feddfcbb35669bd491cde58c75c49814e3a"}

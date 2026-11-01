@@ -363,11 +363,27 @@ fn ticks() -> Option<u64> { None }
 fn arg(args: &[String], name: &str, default: usize) -> Result<usize,String> {
     match args.iter().position(|x|x==name) { Some(i)=>args.get(i+1).ok_or(format!("missing {name}"))?.parse().map_err(|_|format!("invalid {name}")),None=>Ok(default) }
 }
+// Source contract schedule before b is bound: b[3], q[a], j[3], t[n].
+// These are arithmetic prices, not an implemented proof/CPU/PCS certificate.
+fn lookup_degrees(n: usize, a: usize) -> Vec<usize> {
+    let mut degrees = vec![2; 3+a];
+    degrees.extend(std::iter::repeat_n(a+2,n+3));
+    degrees
+}
+fn ledger(n: usize, a: usize) -> Result<(),String> {
+    if n>30 || a>20 { return Err("ledger dimensions outside contract envelope".into()); }
+    let input=lookup_degrees(n,5); let output=lookup_degrees(n,a);
+    let input_sum:usize=input.iter().sum(); let output_sum:usize=output.iter().sum();
+    let local=4*n+1; let successor=6*n+1;
+    println!("{{\"kind\":\"conditional arithmetic only\",\"field\":\"GF(2^256)\",\"ideal_support\":\"2^256 including zero and one\",\"log_rows\":{n},\"output_address_bits\":{a},\"input_lookup_degrees\":{input:?},\"output_lookup_degrees\":{output:?},\"input_lookup_sum\":{input_sum},\"output_lookup_sum\":{output_sum},\"q_kernel_round_degrees\":{:?},\"q_kernel_degree_sum\":{},\"local_block_if_implemented\":{local},\"counter_successor_if_implemented\":{successor},\"accounted_design_subtotal\":{},\"lookup_leaf_occurrences\":{},\"counter_successor_leaf_occurrences\":42,\"exact_counter_boundary_leaf_occurrences\":42,\"full_tape_len_flag_leaf_occurrences\":5,\"local_leaf_occurrences\":null,\"PCS_error\":null,\"complete_bound\":null,\"established_bits\":0,\"target_bits\":120}}", vec![2;a],2*a,input_sum+output_sum+local+successor,7+a);
+    Ok(())
+}
 fn run() -> Result<(),String> {
     let args: Vec<_> = env::args().skip(1).collect();
     let seed = match args.iter().position(|x|x=="--seed") {
         Some(i)=>u64::from_str_radix(args.get(i+1).ok_or("missing seed")?.trim_start_matches("0x"),16).map_err(|_|"invalid hex seed")?,None=>DEFAULT_SEED };
     if args.is_empty() || args[0]=="--self-check" { selfcheck(seed); return Ok(()); }
+    if args[0]=="--ledger" { return ledger(arg(&args,"--log-rows",20)?,arg(&args,"--output-bits",20)?); }
     if args[0]=="--fixture" {
         let f=parse(&fs::read_to_string(args.get(1).ok_or("missing fixture path")?).map_err(|e|e.to_string())?)?;
         println!("{}",output_json(&contract(&f)?)); return Ok(());
@@ -391,6 +407,6 @@ fn run() -> Result<(),String> {
         println!("{{\"kind\":\"construction microfixture only\",\"seed\":\"{seed:016x}\",\"address_bits\":{a},\"rows\":{nr},\"iterations\":{iterations},\"elapsed_ns\":{elapsed},\"tsc_ticks\":{ticks},\"tsc_is_cpu_cycles\":false,\"result\":{}}}",output_json(&want));
         return Ok(());
     }
-    Err("use --self-check [--seed HEX], --fixture FILE, --generate FILE or --micro [--address-bits A --rows R --iterations N --seed HEX]".into())
+    Err("use --ledger [--log-rows N --output-bits A], --self-check [--seed HEX], --fixture FILE, --generate FILE or --micro [--address-bits A --rows R --iterations N --seed HEX]".into())
 }
 fn main() { if let Err(e)=run() { eprintln!("qfold: {e}"); process::exit(2); } }
