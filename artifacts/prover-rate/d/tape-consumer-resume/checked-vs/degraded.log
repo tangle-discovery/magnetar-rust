@@ -1,0 +1,17 @@
+
+running 8 tests
+test actual_earlier_mosaic_root_opens_exact_source_residuals_but_a1_remains_open ... SOURCE PCS OPENED 372 exact residuals; a1 register11 production edge OPEN; root=[9b, d1, 15, bf, 9e, 5b, 57, 26, b7, 10, ac, 91, 1e, d9, 03, 03, 3e, 0f, 3e, 49, ee, 04, c8, 0d, 0c, 81, 68, f5, c9, b2, 58, 60]
+ok
+test exact_current_producer_tape_and_scan_endpoints_round_trip ... OMITTED_ENDPOINT_OBSERVATION
+ok
+test full_claim_points_roots_and_final_messages_fail_closed ... ok
+test full_domain_tape_and_exact_source_points_on_real_generated_cpu ... ok
+test individual_length_valid_padding_and_off_read_obligations_reject ... ok
+test long_public_output_and_halted_tail_preserve_full_tape ... ok
+test proof_codec_full_high_limbs_exact_degrees_and_hostile_lengths ... TAPE CONSUMER LOCAL CODEC 14608bytes exact degree3/7 fullF256
+ok
+test real_c3_transcript_producer_endpoints_lower_without_activation ... ACTUAL C3 ENDPOINTS logT=6 retired=36 proof=474564 VK=155 Tape=2 VS-Tape=1 aux=63 scan=18 source=1116; activation NONE
+ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.11s
+

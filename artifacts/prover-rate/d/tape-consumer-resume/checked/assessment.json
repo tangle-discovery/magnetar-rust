@@ -1,0 +1,21 @@
+{
+  "classification": "verified conditional reduction, not C3 activation or full security",
+  "native_scenario_groups": 8,
+  "producer_tape": 2,
+  "producer_auxiliary": 63,
+  "scan_endpoints": 18,
+  "source_claims_per_call": 372,
+  "new_degree_schedules": [
+    3,
+    7
+  ],
+  "new_rounds_each": "logT",
+  "conditional_error_per_call": "(11*logT+1)/2^256 before source/PCS/NI composition",
+  "a1_register11_third_read": "OPEN",
+  "legacy_equal_size_source_alias": "reject; exact indexed root adapter required",
+  "C3_activation": "NONE",
+  "full_system_established_bits": 0,
+  "target_bits": 120,
+  "full_E20_launched": 0,
+  "field_counts": "UNKNOWN"
+}

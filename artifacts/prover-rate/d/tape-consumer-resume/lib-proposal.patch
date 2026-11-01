@@ -1,0 +1,10 @@
+diff --git a/crates/mprove/src/lib.rs b/crates/mprove/src/lib.rs
+--- a/crates/mprove/src/lib.rs
++++ b/crates/mprove/src/lib.rs
+@@ -24,5 +24,6 @@
+ mod public_json;
+ pub mod regs;
+ pub mod state_continuity;
+ mod tape_construction;
++mod tape_consumer;
+ pub mod wire;

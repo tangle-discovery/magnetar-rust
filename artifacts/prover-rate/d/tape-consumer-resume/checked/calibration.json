@@ -1,0 +1,5 @@
+{
+  "complete_native_packet": "PASS",
+  "missing_endpoint_marker": "REJECT: missing native observation: PRODUCER ENDPOINTS tape=2 auxiliary=63 scan=18 source=744",
+  "wrong_source_identity": "REJECT: source identity changed: crates/mprove/src/tape_consumer.rs"
+}

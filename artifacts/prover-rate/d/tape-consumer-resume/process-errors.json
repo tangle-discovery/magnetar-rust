@@ -1,0 +1,89 @@
+[
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--test",
+      "tape_consumer_props",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 101,
+    "output": "first-native.log",
+    "reason": "fixture assumed requested logT retained by build_vs; actual logT3/6 versus7; repair uses actual full-budget CPU records"
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--test",
+      "tape_consumer_props",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 101,
+    "output": "native-3.log",
+    "reason": "new ALU source requests coerced through legacy (code,length) alias; exact directMLE passed but shared verifier rejected round0"
+  },
+  {
+    "argv": [
+      "target/release/deps/tape_consumer_props-88ebc9f91643cc6f",
+      "actual_earlier_mosaic_root_opens_exact_source_residuals_but_a1_remains_open",
+      "--exact",
+      "--nocapture"
+    ],
+    "env": {
+      "MAGNETAR_MOSAIC_DEBUG": "2",
+      "MAGNETAR_THREADS": "2"
+    },
+    "exit": 101,
+    "output": "source-pcs-diagnostic.log",
+    "reason": "diagnostic showed equal-size ALU groups [13,14] and[12,15] select wrong first component. Consumer now preserves absolute start/exact index, fails legacy mapping; root adapter remains pending"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustfmt",
+      "--edition",
+      "2021",
+      "crates/mprove/src/tape_consumer.rs",
+      "crates/mprove/tests/tape_consumer_props.rs"
+    ],
+    "exit": 1,
+    "stdout": "error: 'rustfmt' is not installed for the toolchain '1.90.0-x86_64-unknown-linux-gnu'.\nhelp: run `rustup component add rustfmt` to install it\n",
+    "next": "installed pinned rustfmt component; format only owned module/test files"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "artifacts/prover-rate/d/tape-consumer-resume/native-2.log:1086: new blank line at EOF.\nartifacts/prover-rate/d/tape-consumer-resume/retained-intervals.patch:8: trailing whitespace.\n+ \n",
+    "next": "preserved immutable raw log/diff; source-only whitespace check passes"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "apply",
+      "--check",
+      "artifacts/prover-rate/d/tape-consumer-resume/lib-proposal.patch"
+    ],
+    "exit": 128,
+    "stdout": "error: corrupt patch at line 11\n",
+    "next": "corrected proposal hunk counts and confirmed apply --check; patch remains unapplied"
+  }
+]

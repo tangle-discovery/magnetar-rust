@@ -1,0 +1,50 @@
+{
+  "format": "base64 of gzip-compressed bytes, deterministic mtime0",
+  "entries": {
+    "checked-vs/packet/c3.proof": {
+      "encoded": "encoded/c3.proof.gz.b64",
+      "sha256": "957a014e34f890d6a8b0cba99b7e7b1f421d2a73947b40fb5ab60d48d320a9e1",
+      "bytes": 474564
+    },
+    "checked-vs/packet/input.bin": {
+      "encoded": "encoded/input.bin.gz.b64",
+      "sha256": "b54474b5576088252401e3fde6fa26fad6d6e1ce2e8a7f71c1fff2c273d955b1",
+      "bytes": 32
+    },
+    "checked-vs/packet/lower-0.bin": {
+      "encoded": "encoded/lower-0.bin.gz.b64",
+      "sha256": "9ff3b8edad809cd237c31b6e6d2420b5c3b65282273ec10d9831e08d9aaf1a46",
+      "bytes": 14224
+    },
+    "checked-vs/packet/lower-1.bin": {
+      "encoded": "encoded/lower-1.bin.gz.b64",
+      "sha256": "7b227a462fe92b51274aca82ba4dbe779c32a94ab908570a6646288301550825",
+      "bytes": 14224
+    },
+    "checked-vs/packet/lower-2.bin": {
+      "encoded": "encoded/lower-2.bin.gz.b64",
+      "sha256": "18c65a61850fbf03d93184fa065d34f05e677dc3f62bbfba49518d43a3ff8bd1",
+      "bytes": 14224
+    },
+    "checked-vs/packet/packet.json": {
+      "encoded": "encoded/packet.json.gz.b64",
+      "sha256": "5b18af8e13c9b13ca0c9caac8838046c4bb847342c2726e446a3f3962c54f026",
+      "bytes": 1307396
+    },
+    "checked-vs/packet/program.elf": {
+      "encoded": "encoded/program.elf.gz.b64",
+      "sha256": "33f978db74995f5d33cadbea40d7b6bb2033b3ef79f6963eb8993c6d736236e2",
+      "bytes": 264
+    },
+    "checked-vs/packet/public.json": {
+      "encoded": "encoded/public.json.gz.b64",
+      "sha256": "51b1aead765f6e9ec05cd29bbef57f245a70c1297f12220a657cb2b5ae6a0eed",
+      "bytes": 189
+    },
+    "checked-vs/packet/vk.bin": {
+      "encoded": "encoded/vk.bin.gz.b64",
+      "sha256": "008753085f3e8d347d9e1faa42657b411a69dc7183d54b76f432f78e0be13cea",
+      "bytes": 155
+    }
+  }
+}

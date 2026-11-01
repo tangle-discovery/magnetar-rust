@@ -1,0 +1,62 @@
+{
+  "kind": "process",
+  "status": "ROOT REVIEW ONLY; do not activate before every authentication edge is tested",
+  "owner": "s0:s10 explicit resume of retained s0:s7; sandbox-b40a1a2cfc91",
+  "baseline": "7f403ca540e152127e816026129b9dec921f5fc9",
+  "private_module": "crates/mprove/src/tape_consumer.rs",
+  "lib_proposal": {
+    "owner": "root",
+    "change": "add private mod tape_consumer; beside mod tape_construction;",
+    "live_behavior": "no production call until authenticated integration"
+  },
+  "inputs": {
+    "vs": "full Tape128 Segment(Tape.code()) VirtualClaim at [cycle(logT),column(7)]; call from_vs_claim(logT,&claim)",
+    "tape_producer": "all exact Tape128 claims returned by existing verify_tape; native PCS order [column(7),cycle(logT)]",
+    "public": "a_rom, logT in 0..24, input[32], exact output bytes (<=1MiB), verifier-selected earlier SourceRoot list",
+    "commitments": "same early cm_G already bound by root before VS/tape challenges; SourceRoot list binds identities, never authenticates them"
+  },
+  "outputs": {
+    "source": "SourceClaim {source: {key: {component,absolute_start,column_vars},root}, point:[column,cycle],value:F256}",
+    "indexed_seam": "ConditionalReduction::indexed_claims(a_rom,logT) -> Vec<(exact Mosaic component index,Vec<F256>,F256)>; absolute_start disambiguates equal-size ALU subcubes",
+    "legacy_seam": "legacy_component_claims rejects repeated (segment code,point length). First-match source mapping is unsafe for this new consumer.",
+    "producer": "ProducerEndpoints::remaining_claims checks every consumed identity/point and forwards all63 tape AUX +18 scan claims for this fixture; source identities remain separate",
+    "a1": "Requests cite EC_A1 bit0..63 at semantic rho, plus low4 bits at tape-contraction rho. Register11 third-read owner must authenticate their register origin through its full64 primitive; this worker adds no port or CPU primitive."
+  },
+  "integration_order": [
+    "Keep existing live committed Tape until root authenticates every replacement source and all semantic premises.",
+    "Verifier derives the complete ordered incoming set from VS and existing nine tape/scan proofs; never accept a prover-supplied list. The saved C3 fixture has1 VS Tape claim and2 tape-producer claims.",
+    "In the ONE root transcript, absorb consumer initialization/rounds/source finals for each incoming claim and preserve original nine argument framing/degrees/fullF256/finals and both routing supports.",
+    "Use existing local proof codec TPC12801 for this module only; root owns C3 wire/domain versioning and singleton transcript/PCS/ROM/RAM0 integration.",
+    "Route exact SourceClaim identities to s9 CPU/virtual consumers or authenticated direct roots. Check the source dependency graph is acyclic, particularly TapeOH/length. A Derived label or registry equality is never a discharge.",
+    "Root/proof-size integrate and test full64 ECALL a1/register11 third read. Do not replace it by host register copies or low4-bit assumptions.",
+    "Root integrates an exact-index source adapter into shared PCS/C3 plumbing; do not coerce ALU requests through (code,length) first match. The shared indexed Mosaic/ring-switch/Ligerito positive control already verifies372 residuals on the real early root.",
+    "Retain/verify every nine-tape and scan residual, CPU flag decode, operand register reads, state transition/continuity, and existing ROM/RAM0 terminal proof.",
+    "Only root may change active C3 snapshots, run full integration gates or promote."
+  ],
+  "new_reduction_account": {
+    "tape_rounds": "logT",
+    "tape_degree": 3,
+    "semantics_rounds": "logT",
+    "semantics_degree": 7,
+    "mixing": "independent F256 per semantic equation",
+    "row_sampling": "independent logT-dimensional F256 point",
+    "per_call_conditional_bound": "(3logT+7logT+logT+1)/2^256=(11logT+1)/2^256",
+    "assumptions": "earlier fixed authenticated bit-source polynomials and independent full-field coins; before source authentication, existing9 tape/scan, batching/ring-switch/PCS, extractor and NI/FS composition",
+    "fixture_calls": 3,
+    "fixture_bound": "201/2^256 for logT6 and3 calls, excluding all other terms"
+  },
+  "construction": "packed cycle-column binding; only logT sumcheck variables, public128 component coefficients and compact sparse-factor supports. No T times2^5..2^13 F256 selector cubes. Global off-read obligations still require execution binding. No field-count or timing gain claim.",
+  "acceptance": "verified conditional reduction and native exact source openings; full Tape virtual discharge and C3 activation OPEN",
+  "preserved": {
+    "retained_candidate": "b78c9f02 ROOT REVIEW, unactivated",
+    "retained_head": "a528b587",
+    "old_E16": "65536 rows/42013 retired/23523 halted,4workers,948888B proof,155B VK;Tape5.826->0.335wall,whole50.449->45.532wall;source-local distinct from root E16;field counts UNKNOWN",
+    "peer_audit": "237d6908/source7a816239:130 endpoints,22 DESIGN factors,884 finite rejections; source graph evidence only",
+    "all14_gaps": "OPEN",
+    "c309bb08b9af": "OPEN",
+    "full_system_established_bits": 0,
+    "target_bits": 120,
+    "E20_launches_here": 0,
+    "root_E20": "s8 sole owner; joint-v5 completion not repeated"
+  }
+}
