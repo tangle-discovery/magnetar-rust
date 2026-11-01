@@ -1,0 +1,348 @@
+{
+  "observedAt": "2026-11-01 11:28:19 UTC",
+  "tree": {
+    "root": "magnetar-rust-sandbox-20261101d",
+    "inFlight": 11,
+    "nodes": [
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0",
+        "parent": "magnetar-rust-sandbox-20261101d",
+        "label": "prover-rate",
+        "status": "running",
+        "runtime": "tangle-sandbox"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1",
+        "parent": "magnetar-rust-sandbox-20261101d",
+        "label": "communicator",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793531748376
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s2",
+        "parent": "magnetar-rust-sandbox-20261101d",
+        "label": "proof-size",
+        "status": "running",
+        "runtime": "tangle-sandbox"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3",
+        "parent": "magnetar-rust-sandbox-20261101d",
+        "label": "verify-growth",
+        "status": "running",
+        "runtime": "tangle-sandbox"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s4",
+        "parent": "magnetar-rust-sandbox-20261101d",
+        "label": "Source-bound extraction and joint PCS review",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s0",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d exact native profile",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529511876
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s1",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d faithful virtual consumer",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529236387
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s2",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d literal one total PCS",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529520869
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s3",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d repaired-source profile continuation",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s4",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d actual virtual discharge continuation",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s0:s5",
+        "parent": "magnetar-rust-sandbox-20261101d:s0",
+        "label": "prover-rate d total PCS terminal-accounting continuation",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s0",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-independent-expert",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527529397
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s1",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-first-reader-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527530029
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s2",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-first-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527530747
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s3",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-first-reader-3",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527531408
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s4",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527532185
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s5",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527532538
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s6",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-3",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527533766
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s7",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-handoff-reader-recovery-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527699156
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s8",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-recovery-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527906729
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s9",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-handoff-revised-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793527907429
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s10",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-revised-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793528309974
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s11",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793528310555
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s12",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-revised-reader-3",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793528468661
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s13",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-reader-3",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793528468985
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s14",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-terminal",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529030871
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s15",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-terminal-reader-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793528787275
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s16",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-terminal-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529428093
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s17",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-expert-terminal-reader-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530129268
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s18",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-pilot-reader-1",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530134940
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s19",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-pilot-reader-2",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530851394
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s20",
+        "parent": "magnetar-rust-sandbox-20261101d:s1",
+        "label": "communicator-d-pilot-reader-3",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530856002
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s2:s0",
+        "parent": "magnetar-rust-sandbox-20261101d:s2",
+        "label": "proof-size-d-bytes",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530663076
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s2:s1",
+        "parent": "magnetar-rust-sandbox-20261101d:s2",
+        "label": "proof-size-d-ledger",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529936261
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s2:s2",
+        "parent": "magnetar-rust-sandbox-20261101d:s2",
+        "label": "proof-size-d-shout",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529550209
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s2:s3",
+        "parent": "magnetar-rust-sandbox-20261101d:s2",
+        "label": "proof-size-d-shout-recovery",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s0",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Current-source true-trace verifier ladder",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793529475700
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s1",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Faithful Keccak strict4096 guest",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793530316583
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s2",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Faithful SHA256-Merkle strict4096 guest",
+        "status": "done",
+        "runtime": "tangle-sandbox",
+        "settledAt": 1793531400295
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s3",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Resume preserved ladder after deadline",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s4",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Resume preserved Keccak strict4096 repair after deadline",
+        "status": "running",
+        "runtime": "driver"
+      },
+      {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s5",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Resume preserved Merkle strict4096 repair after deadline",
+        "status": "running",
+        "runtime": "driver"
+      }
+    ]
+  },
+  "knownCurrentDirectSandboxIds": [
+    "sandbox-4eba4ad280cd",
+    "sandbox-eb89de8bcbcb",
+    "sandbox-842a85c41f5b",
+    "sandbox-f445521deaac"
+  ],
+  "actualLiveBoxCount": null,
+  "limitations": [
+    "Snapshot actor states are from the preceding root tree observation; timestamp is the recording time.",
+    "runtime:driver is not evidence of a separately materialized Sandbox.",
+    "Communicator completed normally with all21 descendants settled; its three final reader Sandbox identities are separately retained.",
+    "Prover lead subsequently confirmed3working descendants; size and verifier recovery continue through explicit retained-session admission.",
+    "Do not count historical execution identities as current live boxes."
+  ]
+}

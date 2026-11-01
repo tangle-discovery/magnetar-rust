@@ -1,0 +1,2018 @@
+diff --git a/crates/mpcs/src/evalarg.rs b/crates/mpcs/src/evalarg.rs
+index 661f352..08d58c7 100644
+--- a/crates/mpcs/src/evalarg.rs
++++ b/crates/mpcs/src/evalarg.rs
+@@ -34,6 +34,8 @@
+ //! is disclosed and absorbed before the last query set; the verifier folds
+ //! it independently to obtain the terminal oracle value.
+ 
++pub mod total;
++
+ use mfield::tower256::F256;
+ use mfield::K;
+ use mhash::{dom, Transcript};
+diff --git a/crates/mpcs/src/evalarg/total.rs b/crates/mpcs/src/evalarg/total.rs
+new file mode 100644
+index 0000000..1cde595
+--- /dev/null
++++ b/crates/mpcs/src/evalarg/total.rs
+@@ -0,0 +1,510 @@
++//! Joint authenticated-fold evaluation argument for several committed tables.
++//!
++//! This is an explicit multi-oracle extension of the canonical evaluation
++//! argument. It authenticates each top oracle, then uses ONE joint sum-check
++//! and ONE shared terminal Ligerito proof. It does not invoke independent
++//! evaluation arguments for the input roots. See totalpcs-a/design.md for the
++//! identities, transcript order and outstanding extraction/security review.
++
++use super::*;
++use crate::mosaic::MosaicLayout;
++use crate::params::{params_for_log_len, MAX_LOG_LEN};
++
++const VERSION: &[u8; 8] = b"MTPCSv01";
++const MAX_TABLES: usize = 64;
++
++/// Verifier-owned ordered statement. Labels distinguish witness/program tables;
++/// the verifier must supply the complete list, including every residual claim.
++#[derive(Clone, Debug)]
++pub struct Statement {
++    pub label: u32,
++    pub params: LigeritoParams,
++    pub root: [u8; 32],
++    pub point: Vec<F256>,
++    pub value: F256,
++}
++
++/// Owned table and canonical encoded matrix, prepared before evaluation draws.
++/// `open` checks that the supplied matrix has the expected root and geometry.
++pub struct ProverInput {
++    pub statement: Statement,
++    pub table: Vec<K>,
++    pub matrix: EncodedMatrix,
++}
++
++#[derive(Clone, Debug)]
++pub struct TopOpening {
++    pub rows: Vec<Vec<K>>,
++    pub paths: Vec<Vec<[u8; 32]>>,
++}
++
++/// There are no independent input-root evaluation proofs in this structure.
++/// `folded_root` is an internal recursive commitment, made before row queries.
++#[derive(Clone, Debug)]
++pub struct TotalProof {
++    pub folded_root: [u8; 32],
++    pub top: Vec<TopOpening>,
++    pub rounds: Vec<[F256; 3]>,
++    pub terminal_value: F256,
++    pub terminal: LigeritoProof,
++}
++
++/// Exact wire bytes derived from the verifier's oracle list, including fully
++/// revealed small oracles (whose query count is clamped to their row count).
++/// This is codec accounting, not an extraction or soundness certificate.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct ByteBreakdown {
++    pub framing: usize,
++    pub source_rows: usize,
++    pub source_paths: usize,
++    pub joint_rounds: usize,
++    pub joint_value: usize,
++    pub terminal: usize,
++    pub total: usize,
++}
++
++pub fn byte_breakdown(statements: &[Statement]) -> Result<ByteBreakdown, String> {
++    let (ml, terminal) = geometry(statements)?;
++    let count = || -> Option<ByteBreakdown> {
++        let mut rows = 0usize;
++        let mut paths = 0usize;
++        for s in statements {
++            let q = query_count(&s.params, 0);
++            rows = rows.checked_add(q.checked_mul(matrix_cols(&s.params, 0))?.checked_mul(16)?)?;
++            let depth = (s.params.dims[0].0 + s.params.log_inv_rate) as usize;
++            paths = paths.checked_add(q.checked_mul(depth)?.checked_mul(32)?)?;
++        }
++        // Reuse the canonical codec model, including its disclosed bottom
++        // oracle. This joint layer must not maintain an older terminal format.
++        let last = usize::try_from(crate::params::modeled_bytes_per_opening(&terminal)).ok()?;
++        let joint_rounds = ml.l().checked_mul(96)?;
++        let total = 40usize.checked_add(rows)?.checked_add(paths)?
++            .checked_add(joint_rounds)?.checked_add(32)?.checked_add(last)?;
++        Some(ByteBreakdown { framing: 40, source_rows: rows, source_paths: paths,
++            joint_rounds, joint_value: 32, terminal: last, total })
++    };
++    count().ok_or_else(|| "total PCS: wire length overflow".into())
++}
++
++fn geometry(statements: &[Statement]) -> Result<(MosaicLayout, LigeritoParams), String> {
++    if statements.is_empty() || statements.len() > MAX_TABLES {
++        return Err("total PCS: table count outside 1..=64".into());
++    }
++    let mut lens = Vec::new();
++    for (i, s) in statements.iter().enumerate() {
++        if s.params.dims.is_empty()
++            || s.params.dims.len() > MAX_LOG_LEN as usize
++            || s.params
++                .dims
++                .iter()
++                .any(|&(m, n)| m > MAX_LOG_LEN || n > MAX_LOG_LEN)
++        {
++            return Err("total PCS: unsupported schedule".into());
++        }
++        s.params.validate()?;
++        let (mu, nu) = s.params.dims[0];
++        // Bound shifts, allocations and canonical terminal schedule lookup.
++        if mu > MAX_LOG_LEN
++            || nu > MAX_LOG_LEN
++            || mu + nu > MAX_LOG_LEN
++            || s.point.len() != (mu + nu) as usize
++            || s.params
++                .dims
++                .iter()
++                .any(|&(m, n)| m > MAX_LOG_LEN || n > MAX_LOG_LEN)
++        {
++            return Err("total PCS: unsupported table/point geometry".into());
++        }
++        if i > 0 && statements[i - 1].label >= s.label {
++            return Err("total PCS: labels must be strictly increasing".into());
++        }
++        lens.push(mu as usize);
++    }
++    let mut l = lens.iter().copied().max().unwrap().max(5);
++    let ml = loop {
++        if l + 1 > MAX_LOG_LEN as usize {
++            return Err("total PCS: joint table outside canonical PCS envelope".into());
++        }
++        if let Ok(layout) = MosaicLayout::with_log_len(&lens, l) {
++            break layout;
++        }
++        l += 1;
++    };
++    let params = params_for_log_len((ml.l() + 1) as u32);
++    Ok((ml, params))
++}
++
++/// Canonical parameters of the ONE shared terminal oracle. Exposed for the
++/// outer verifier's conditional query-error accounting; this is not a complete
++/// soundness certificate.
++pub fn terminal_params(statements: &[Statement]) -> Result<LigeritoParams, String> {
++    Ok(geometry(statements)?.1)
++}
++
++fn absorb_statements(tr: &mut Transcript, statements: &[Statement]) {
++    tr.absorb_bytes(dom::PCS, VERSION);
++    tr.absorb_u32(dom::PCS, statements.len() as u32);
++    for s in statements {
++        tr.absorb_u32(dom::PCS, s.label);
++        tr.absorb_bytes(dom::PCS, &s.root);
++        tr.absorb_u32(dom::PCS, s.params.dims.len() as u32);
++        for &(mu, nu) in &s.params.dims {
++            tr.absorb_u32(dom::PCS, mu);
++            tr.absorb_u32(dom::PCS, nu);
++        }
++        tr.absorb_bytes(dom::PCS, &(s.params.queries as u64).to_le_bytes());
++        tr.absorb_u32(dom::PCS, s.params.log_inv_rate);
++        tr.absorb_u32(
++            dom::PCS,
++            match s.params.basis {
++                PcsBasis::Tensor => 0,
++                PcsBasis::Lagrange => 1,
++            },
++        );
++        tr.absorb_u32(dom::PCS, s.point.len() as u32);
++        absorb_f256s(tr, dom::PCS, &s.point);
++        tr.absorb_field256(dom::PCS, s.value);
++    }
++}
++
++fn fold_input(s: &Statement, t: &[K]) -> Vec<F256> {
++    let (mu, nu) = s.params.dims[0];
++    let weights = eq_table256(&s.point[..nu as usize]);
++    let mut folded = vec![F256::ZERO; 1usize << mu];
++    crate::commit::for_each_chunk_mut_parallel(&mut folded, |start, end, out| {
++        for (b, v) in (start..end).zip(out) {
++            for (c, w) in t[b * weights.len()..(b + 1) * weights.len()]
++                .iter()
++                .zip(&weights)
++            {
++                *v = v.add(F256::from_k(*c).mul(*w));
++            }
++        }
++    });
++    folded
++}
++
++/// Public row-polynomial terms and claimed scalar for a single top oracle.
++/// This creates no sum-check/proof. All such terms feed the same joint identity.
++fn terms(
++    s: &Statement,
++    queries: &[usize],
++    top: &TopOpening,
++    tr: &mut Transcript,
++) -> (LagLevel, F256, F256, F256) {
++    let alpha = tr.challenge_field256(dom::PCS);
++    let lambda = tr.challenge_field256(dom::PCS);
++    let gamma = tr.challenge_field256(dom::PCS);
++    let (mu, nu) = s.params.dims[0];
++    let eqfold = eq_table256(&s.point[..nu as usize]);
++    let enforced = enforced_from_rows(&top.rows, &eqfold, alpha);
++    let level = LagLevel {
++        k: mu as usize,
++        m: 0,
++        alpha,
++        weight: F256::ONE,
++        xs: queries
++            .iter()
++            .map(|&q| tower::point(mu + s.params.log_inv_rate, q as u64))
++            .collect(),
++        qs: queries.iter().map(|&q| q as u64).collect(),
++        basis: s.params.basis,
++    };
++    (level, lambda, gamma, lambda.mul(s.value).add(enforced))
++}
++
++fn shape_ok(statements: &[Statement], ml: &MosaicLayout, proof: &TotalProof) -> bool {
++    if proof.top.len() != statements.len() || proof.rounds.len() != ml.l() {
++        return false;
++    }
++    statements.iter().zip(&proof.top).all(|(s, t)| {
++        let count = query_count(&s.params, 0);
++        let depth = (s.params.dims[0].0 + s.params.log_inv_rate) as usize;
++        t.rows.len() == count
++            && t.paths.len() == count
++            && t.rows.iter().all(|r| r.len() == matrix_cols(&s.params, 0))
++            && t.paths.iter().all(|p| p.len() == depth)
++    })
++}
++
++/// One joint proof, consuming all prepared tables. No challenge is drawn until
++/// the complete statement and the joint folded commitment have been absorbed.
++/// Callers must also bind all original roots in their early protocol prefix.
++pub fn open(mut inputs: Vec<ProverInput>, tr: &mut Transcript) -> Result<TotalProof, String> {
++    let statements: Vec<_> = inputs.iter().map(|i| i.statement.clone()).collect();
++    let (ml, params) = geometry(&statements)?;
++    for input in &inputs {
++        let s = &input.statement;
++        let (mu, nu) = s.params.dims[0];
++        if input.table.len() != 1usize << (mu + nu)
++            || input.matrix.root() != s.root
++            || input.matrix.rows_total() != codeword_rows(&s.params, 0)
++            || input.matrix.row_width() != matrix_cols(&s.params, 0)
++            || input.matrix.is_shed()
++        {
++            return Err("total PCS: stale table/matrix/root or shape".into());
++        }
++    }
++    absorb_statements(tr, &statements);
++    let mut htable = vec![F256::ZERO; 1usize << ml.l()];
++    for (i, input) in inputs.iter().enumerate() {
++        let values = fold_input(&input.statement, &input.table);
++        let start = ml.block_start(i);
++        htable[start..start + values.len()].copy_from_slice(&values);
++    }
++    let split = split_table(&htable);
++    let (folded_root, matrix) = crate::commit::commit(&split, &params);
++    tr.absorb_bytes(dom::PCS, &folded_root);
++    let mut top = Vec::new();
++    let mut queries = Vec::new();
++    // All rows of all original roots are fixed before any mixing coefficient.
++    for input in &mut inputs {
++        let s = &input.statement;
++        let qs = sample_queries(tr, codeword_rows(&s.params, 0), query_count(&s.params, 0));
++        let opened = input.matrix.open_rows(&qs, &input.table);
++        for (row, path) in &opened {
++            tr.absorb_bytes(dom::PCS, &rows_to_bytes(row));
++            for node in path {
++                tr.absorb_bytes(dom::PCS, node);
++            }
++        }
++        top.push(TopOpening {
++            rows: opened.iter().map(|(r, _)| r.clone()).collect(),
++            paths: opened.into_iter().map(|(_, p)| p).collect(),
++        });
++        input.matrix.shed();
++        queries.push(qs);
++    }
++    drop(inputs);
++    let mut gtable = vec![F256::ZERO; htable.len()];
++    let mut claim = F256::ZERO;
++    for (i, s) in statements.iter().enumerate() {
++        let (level, lambda, gamma, ci) = terms(s, &queries[i], &top[i], tr);
++        let nu = s.params.dims[0].1 as usize;
++        let mut gi = eq_table256(&s.point[nu..]);
++        for x in &mut gi {
++            *x = lambda.mul(*x);
++        }
++        add_lagrange_terms(&mut gi, &level.xs, level.alpha, F256::ONE, level.basis);
++        let start = ml.block_start(i);
++        for (j, x) in gi.iter().enumerate() {
++            gtable[start + j] = gamma.mul(*x);
++        }
++        claim = claim.add(gamma.mul(ci));
++    }
++    let mut rounds = Vec::new();
++    let mut r = Vec::new();
++    while htable.len() > 1 {
++        let rp = round_poly(&htable, &gtable);
++        if rp[0].add(rp[1]) != claim {
++            return Err("total PCS: inconsistent joint identity".into());
++        }
++        absorb_f256s(tr, dom::PCS, &rp);
++        let c = tr.challenge_field256(dom::PCS);
++        claim = round_eval(&rp, c);
++        mle_bind256(&mut htable, c);
++        mle_bind256(&mut gtable, c);
++        rounds.push(rp);
++        r.push(c);
++    }
++    let terminal_value = htable[0];
++    if terminal_value.mul(gtable[0]) != claim {
++        return Err("total PCS: inconsistent terminal".into());
++    }
++    tr.absorb_field256(dom::PCS, terminal_value);
++    let (r_eval, v_eval) = crate::ringswitch::pair_fold_claim(&r, terminal_value);
++    // The only call to a terminal evaluation prover in the entire construction.
++    let terminal = LigeritoProver::with_matrix(params, split, matrix).open(tr, &r_eval, v_eval);
++    Ok(TotalProof {
++        folded_root,
++        top,
++        rounds,
++        terminal_value,
++        terminal,
++    })
++}
++
++/// Verifier needs only roots, public geometry and residual evaluation claims.
++/// It evaluates the joint coefficient polynomial without materializing H/h or
++/// accessing a program, witness, ROM or RAM0 table.
++pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript) -> bool {
++    let Ok((ml, params)) = geometry(statements) else {
++        return false;
++    };
++    if !shape_ok(statements, &ml, proof) {
++        return false;
++    }
++    absorb_statements(tr, statements);
++    tr.absorb_bytes(dom::PCS, &proof.folded_root);
++    let mut queries = Vec::new();
++    for (s, t) in statements.iter().zip(&proof.top) {
++        let qs = sample_queries(tr, codeword_rows(&s.params, 0), query_count(&s.params, 0));
++        for ((row, path), &q) in t.rows.iter().zip(&t.paths).zip(&qs) {
++            let rb = rows_to_bytes(row);
++            tr.absorb_bytes(dom::PCS, &rb);
++            for node in path {
++                tr.absorb_bytes(dom::PCS, node);
++            }
++            if !verify_row(&s.root, q, &rb, path) {
++                return false;
++            }
++        }
++        queries.push(qs);
++    }
++    let mut levels = Vec::new();
++    let mut claim = F256::ZERO;
++    for (i, s) in statements.iter().enumerate() {
++        let (level, lambda, gamma, ci) = terms(s, &queries[i], &proof.top[i], tr);
++        claim = claim.add(gamma.mul(ci));
++        levels.push((level, lambda, gamma));
++    }
++    let mut r = Vec::new();
++    for rp in &proof.rounds {
++        if rp[0].add(rp[1]) != claim {
++            return false;
++        }
++        absorb_f256s(tr, dom::PCS, rp);
++        let c = tr.challenge_field256(dom::PCS);
++        r.push(c);
++        claim = round_eval(rp, c);
++    }
++    let mut g_final = F256::ZERO;
++    for (i, (level, lambda, gamma)) in levels.iter().enumerate() {
++        let s = &statements[i];
++        let mu = s.params.dims[0].0 as usize;
++        let nu = s.params.dims[0].1 as usize;
++        let mut suffix_weight = F256::ONE;
++        for (j, &x) in r[mu..].iter().enumerate() {
++            suffix_weight = suffix_weight.mul(if (ml.suffix(i) >> j) & 1 == 0 {
++                F256::ONE.add(x)
++            } else {
++                x
++            });
++        }
++        let gi = lambda
++            .mul(eq_points256(&s.point[nu..], &r[..mu]))
++            .add(lag_level_sum(level, &r[..mu]));
++        g_final = g_final.add(suffix_weight.mul(*gamma).mul(gi));
++    }
++    if proof.terminal_value.mul(g_final) != claim {
++        return false;
++    }
++    tr.absorb_field256(dom::PCS, proof.terminal_value);
++    let (r_eval, v_eval) = crate::ringswitch::pair_fold_claim(&r, proof.terminal_value);
++    super::verify(
++        &params,
++        &proof.folded_root,
++        &r_eval,
++        v_eval,
++        &proof.terminal,
++        tr,
++    )
++}
++
++impl TotalProof {
++    /// Fixed-shape encoding: no proof-controlled allocation counts. Geometry
++    /// and the exact input oracle list come from the verifier's statement.
++    pub fn to_bytes(&self, statements: &[Statement]) -> Option<Vec<u8>> {
++        let (ml, params) = geometry(statements).ok()?;
++        if !shape_ok(statements, &ml, self) {
++            return None;
++        }
++        let mut out = VERSION.to_vec();
++        out.extend_from_slice(&self.folded_root);
++        for t in &self.top {
++            for (row, path) in t.rows.iter().zip(&t.paths) {
++                out.extend_from_slice(&rows_to_bytes(row));
++                for node in path {
++                    out.extend_from_slice(node);
++                }
++            }
++        }
++        for round in &self.rounds {
++            for x in round {
++                out.extend_from_slice(&x.canonical_bytes());
++            }
++        }
++        out.extend_from_slice(&self.terminal_value.canonical_bytes());
++        out.extend_from_slice(&self.terminal.to_bytes(&params));
++        if out.len() != byte_breakdown(statements).ok()?.total {
++            return None;
++        }
++        Some(out)
++    }
++
++    pub fn from_bytes(bytes: &[u8], statements: &[Statement]) -> Option<Self> {
++        // Reject a truncated/extended message before allocating any row vectors.
++        if bytes.len() != byte_breakdown(statements).ok()?.total {
++            return None;
++        }
++        let (ml, params) = geometry(statements).ok()?;
++        let mut c = Cursor {
++            data: bytes,
++            offset: 0,
++        };
++        if c.take(8)? != VERSION {
++            return None;
++        }
++        let folded_root = c.take(32)?.try_into().ok()?;
++        let mut top = Vec::new();
++        for s in statements {
++            let count = query_count(&s.params, 0);
++            let width = matrix_cols(&s.params, 0);
++            let depth = (s.params.dims[0].0 + s.params.log_inv_rate) as usize;
++            // Check available bytes before allocating from public geometry.
++            let needed = count.checked_mul(width.checked_mul(16)?.checked_add(depth * 32)?)?;
++            if c.data.len().checked_sub(c.offset)? < needed {
++                return None;
++            }
++            let mut rows = Vec::new();
++            let mut paths = Vec::new();
++            for _ in 0..count {
++                let mut row = Vec::new();
++                let mut path = Vec::new();
++                for _ in 0..width {
++                    row.push(K(u128::from_le_bytes(c.take(16)?.try_into().ok()?)));
++                }
++                for _ in 0..depth {
++                    path.push(c.take(32)?.try_into().ok()?);
++                }
++                rows.push(row);
++                paths.push(path);
++            }
++            top.push(TopOpening { rows, paths });
++        }
++        let mut rounds = Vec::new();
++        for _ in 0..ml.l() {
++            rounds.push([c.field()?, c.field()?, c.field()?]);
++        }
++        let terminal_value = c.field()?;
++        let terminal = LigeritoProof::from_bytes(c.take(c.data.len() - c.offset)?, &params)?;
++        Some(Self {
++            folded_root,
++            top,
++            rounds,
++            terminal_value,
++            terminal,
++        })
++    }
++}
++
++struct Cursor<'a> {
++    data: &'a [u8],
++    offset: usize,
++}
++impl<'a> Cursor<'a> {
++    fn take(&mut self, n: usize) -> Option<&'a [u8]> {
++        let end = self.offset.checked_add(n)?;
++        let b = self.data.get(self.offset..end)?;
++        self.offset = end;
++        Some(b)
++    }
++    fn field(&mut self) -> Option<F256> {
++        let lo = K(u128::from_le_bytes(self.take(16)?.try_into().ok()?));
++        let hi = K(u128::from_le_bytes(self.take(16)?.try_into().ok()?));
++        Some(F256 { lo, hi })
++    }
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/mpcs/src/evalarg/total/tests.rs b/crates/mpcs/src/evalarg/total/tests.rs
+new file mode 100644
+index 0000000..528a9b5
+--- /dev/null
++++ b/crates/mpcs/src/evalarg/total/tests.rs
+@@ -0,0 +1,327 @@
++use super::*;
++
++fn rng(s: &mut u64) -> u64 {
++    *s ^= *s << 13;
++    *s ^= *s >> 7;
++    *s ^= *s << 17;
++    *s
++}
++fn inputs() -> Vec<ProverInput> {
++    let mut seed = 0x716861726564u64;
++    [6u32, 8, 7]
++        .iter()
++        .enumerate()
++        .map(|(i, &n)| {
++            let table: Vec<K> = (0..1usize << n)
++                .map(|_| K(rng(&mut seed) as u128 | ((rng(&mut seed) as u128) << 64)))
++                .collect();
++            let point: Vec<F256> = (0..n)
++                .map(|_| F256 {
++                    lo: K(rng(&mut seed) as u128),
++                    hi: K(rng(&mut seed) as u128),
++                })
++                .collect();
++            let params = if i == 0 {
++                params_for_log_len(n)
++            } else {
++                params_for_log_len(n).lagrange()
++            };
++            let (root, matrix) = crate::commit::commit(&table, &params);
++            let statement = Statement {
++                label: i as u32,
++                params,
++                root,
++                value: mle_eval256(&table, &point),
++                point,
++            };
++            ProverInput {
++                statement,
++                table,
++                matrix,
++            }
++        })
++        .collect()
++}
++fn transcript() -> Transcript {
++    let mut t = Transcript::new("totalpcs-real-oracle-test");
++    t.absorb_bytes(dom::PROOF_INIT, b"fixed program/input/output test prefix");
++    t
++}
++
++#[test]
++fn mixed_bases_sizes_joint_roundtrip_and_rejections() {
++    let inp = inputs();
++    let statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
++    let (ml, terminal_params) = geometry(&statements).unwrap();
++    let mut tp = transcript();
++    let proof = open(inp, &mut tp).unwrap();
++    assert_eq!(proof.rounds.len(), ml.l());
++    assert_eq!(
++        proof.terminal.rounds.len(),
++        terminal_params.dims[0].0 as usize
++    );
++    let mut tv = transcript();
++    assert!(verify(&statements, &proof, &mut tv));
++    assert_eq!(
++        tp.challenge_field256(dom::PCS),
++        tv.challenge_field256(dom::PCS)
++    );
++    let bytes = proof.to_bytes(&statements).unwrap();
++    let ledger = byte_breakdown(&statements).unwrap();
++    assert_eq!(ledger.total, bytes.len());
++    assert_eq!(ledger.framing + ledger.source_rows + ledger.source_paths
++        + ledger.joint_rounds + ledger.joint_value + ledger.terminal, bytes.len());
++    assert_eq!(ledger.terminal, proof.terminal.to_bytes(&terminal_params).len());
++    let decoded = TotalProof::from_bytes(&bytes, &statements).unwrap();
++    assert_eq!(bytes, decoded.to_bytes(&statements).unwrap());
++    assert!(verify(&statements, &decoded, &mut transcript()));
++    for i in 0..statements.len() {
++        let mut bad = statements.clone();
++        bad[i].value = bad[i].value.add(F256::ONE);
++        assert!(
++            !verify(&bad, &proof, &mut transcript()),
++            "wrong evaluation {i}"
++        );
++        let mut bad = statements.clone();
++        bad[i].point[0].hi = bad[i].point[0].hi.add(K::ONE);
++        assert!(!verify(&bad, &proof, &mut transcript()), "stale point {i}");
++        let mut bad = statements.clone();
++        bad[i].root[0] ^= 1;
++        assert!(!verify(&bad, &proof, &mut transcript()), "stale root {i}");
++        let mut bad = statements.clone();
++        bad[i].params.basis = match bad[i].params.basis {
++            PcsBasis::Tensor => PcsBasis::Lagrange,
++            PcsBasis::Lagrange => PcsBasis::Tensor,
++        };
++        assert!(!verify(&bad, &proof, &mut transcript()), "wrong basis {i}");
++        let mut bad = proof.clone();
++        bad.top[i].rows[0][0] = bad.top[i].rows[0][0].add(K::ONE);
++        assert!(
++            !verify(&statements, &bad, &mut transcript()),
++            "stale table row {i}"
++        );
++        let mut bad = proof.clone();
++        bad.top[i].paths[0][0][0] ^= 1;
++        assert!(
++            !verify(&statements, &bad, &mut transcript()),
++            "wrong path {i}"
++        );
++        let mut missing = statements.clone();
++        missing.remove(i);
++        assert!(
++            !verify(&missing, &proof, &mut transcript()),
++            "dropped table {i}"
++        );
++    }
++    let mut bad = proof.clone();
++    bad.folded_root[0] ^= 1;
++    assert!(!verify(&statements, &bad, &mut transcript()));
++    let mut bad = proof.clone();
++    bad.rounds[0][0] = bad.rounds[0][0].add(F256::ONE);
++    assert!(!verify(&statements, &bad, &mut transcript()));
++    let mut bad = proof.clone();
++    bad.terminal_value = bad.terminal_value.add(F256::ONE);
++    assert!(!verify(&statements, &bad, &mut transcript()));
++    let mut bad = proof.clone();
++    bad.terminal.w = bad.terminal.w.add(F256::ONE);
++    assert!(!verify(&statements, &bad, &mut transcript()));
++    let mut malformed = proof.clone();
++    malformed.terminal.roots.push([0; 32]);
++    assert!(malformed.to_bytes(&statements).is_none());
++    let mut bad_prefix = transcript();
++    bad_prefix.absorb_bytes(dom::PROOF_INIT, b"wrong output");
++    assert!(!verify(&statements, &proof, &mut bad_prefix));
++    for index in [0, 8, 40, bytes.len() / 4, bytes.len() / 2, bytes.len() - 1] {
++        let mut bad = bytes.clone();
++        bad[index] ^= 1;
++        assert!(
++            !TotalProof::from_bytes(&bad, &statements).is_some_and(|p| verify(
++                &statements,
++                &p,
++                &mut transcript()
++            )),
++            "byte flip {index}"
++        );
++    }
++    for len in [0, 7, 39, 40, bytes.len() / 2, bytes.len() - 1] {
++        assert!(TotalProof::from_bytes(&bytes[..len], &statements).is_none());
++    }
++    let mut trailing = bytes.clone();
++    trailing.push(0);
++    assert!(TotalProof::from_bytes(&trailing, &statements).is_none());
++    eprintln!("TOTALPCS joint_tables={} joint_rounds={} terminal_arguments=1 bytes={} actual_S={} actual_rate=1/8",statements.len(),proof.rounds.len(),bytes.len(),statements[0].params.queries);
++}
++
++#[test]
++fn independent_fold_subcube_and_coefficient_identities() {
++    let inp = inputs();
++    let statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
++    let (ml, _) = geometry(&statements).unwrap();
++    let mut h = vec![F256::ZERO; 1 << ml.l()];
++    let mut g = vec![F256::ZERO; h.len()];
++    let r: Vec<_> = (0..ml.l())
++        .map(|i| F256 {
++            lo: K(3 + i as u128),
++            hi: K(37 + i as u128),
++        })
++        .collect();
++    let mut direct_sum = F256::ZERO;
++    let mut implicit_g = F256::ZERO;
++    for (i, input) in inp.iter().enumerate() {
++        let s = &input.statement;
++        let (mu, nu) = s.params.dims[0];
++        let folded = fold_input(s, &input.table);
++        let start = ml.block_start(i);
++        for b in 0..1 << mu {
++            // Independent contiguous-slice MLE, rather than fold_input's dot.
++            assert_eq!(
++                folded[b],
++                mle_eval256(
++                    &input.table[b * (1 << nu)..(b + 1) * (1 << nu)],
++                    &s.point[..nu as usize]
++                )
++            );
++        }
++        assert_eq!(mle_eval_f256(&folded, &s.point[nu as usize..]), s.value);
++        h[start..start + folded.len()].copy_from_slice(&folded);
++        let qs: Vec<_> = (0..5).collect();
++        let opened = input.matrix.open_rows(&qs, &input.table);
++        let top = TopOpening {
++            rows: opened.iter().map(|(r, _)| r.clone()).collect(),
++            paths: opened.iter().map(|(_, p)| p.clone()).collect(),
++        };
++        let (level, lambda, gamma, ci) = terms(s, &qs, &top, &mut transcript());
++        let eqhi = eq_table256(&s.point[nu as usize..]);
++        let mut oracle = vec![F256::ZERO; folded.len()];
++        for b in 0..folded.len() {
++            let mut gp = lambda.mul(eqhi[b]);
++            let mut power = F256::ONE;
++            for &x in &level.xs {
++                let row = match level.basis {
++                    PcsBasis::Tensor => tensor_row(x, mu),
++                    PcsBasis::Lagrange => lagrange_row(x, mu),
++                };
++                gp = gp.add(power.mul(F256::from_k(row[b])));
++                power = power.mul(level.alpha);
++            }
++            oracle[b] = gp;
++            g[start + b] = gamma.mul(gp);
++        }
++        let dot = folded
++            .iter()
++            .zip(&oracle)
++            .fold(F256::ZERO, |a, (v, w)| a.add(v.mul(*w)));
++        assert_eq!(dot, ci, "authenticated row-fold identity");
++        direct_sum = direct_sum.add(gamma.mul(ci));
++        let suffix: Vec<_> = (0..ml.suffix_len(i))
++            .map(|j| F256::from_k(K(((ml.suffix(i) >> j) & 1) as u128)))
++            .collect();
++        let mut lifted = r[..mu as usize].to_vec();
++        lifted.extend_from_slice(&suffix);
++        assert_eq!(
++            mle_eval_f256(&h, &lifted),
++            mle_eval_f256(&folded, &r[..mu as usize])
++        );
++        let gi = lambda
++            .mul(eq_points256(&s.point[nu as usize..], &r[..mu as usize]))
++            .add(lag_level_sum(&level, &r[..mu as usize]));
++        assert_eq!(
++            gi,
++            mle_eval_f256(&oracle, &r[..mu as usize]),
++            "independent dense vs implicit coefficient"
++        );
++        implicit_g = implicit_g.add(eq_points256(&suffix, &r[mu as usize..]).mul(gamma).mul(gi));
++    }
++    assert_eq!(
++        direct_sum,
++        h.iter()
++            .zip(&g)
++            .fold(F256::ZERO, |a, (v, w)| a.add(v.mul(*w)))
++    );
++    assert_eq!(implicit_g, mle_eval_f256(&g, &r));
++    let value = mle_eval_f256(&h, &r);
++    let (pt, v) = crate::ringswitch::pair_fold_claim(&r, value);
++    assert_eq!(
++        mle_eval256(&split_table(&h), &pt),
++        v,
++        "exact pair-selection bridge"
++    );
++}
++fn mle_eval_f256(table: &[F256], point: &[F256]) -> F256 {
++    let mut t = table.to_vec();
++    mpoly::mle_bind_all256(&mut t, point);
++    t[0]
++}
++
++#[test]
++fn malformed_geometry_rejects_without_large_allocation() {
++    let inp = inputs();
++    let mut statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
++    statements[0].params.dims[0] = (u32::MAX, u32::MAX);
++    assert!(geometry(&statements).is_err());
++    assert!(TotalProof::from_bytes(&[0; 100], &statements).is_none());
++    assert!(geometry(&[]).is_err());
++    let mut statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
++    statements[1].label = 0;
++    assert!(geometry(&statements).is_err());
++}
++
++#[test]
++fn joint_terminal_uses_canonical_recursion() {
++    let mut seed = 0x72656375727365u64;
++    let params = LigeritoParams {
++        dims: vec![(17, 1)],
++        queries: 149,
++        log_inv_rate: 3,
++        basis: PcsBasis::Tensor,
++    };
++    let table: Vec<_> = (0..1 << 18).map(|_| K(rng(&mut seed) as u128)).collect();
++    let point: Vec<_> = (0..18)
++        .map(|_| F256 {
++            lo: K(rng(&mut seed) as u128),
++            hi: K(rng(&mut seed) as u128),
++        })
++        .collect();
++    let (root, matrix) = crate::commit::commit(&table, &params);
++    let statement = Statement {
++        label: 0,
++        params,
++        root,
++        value: mle_eval256(&table, &point),
++        point,
++    };
++    let mut inp = vec![ProverInput {
++        statement: statement.clone(),
++        table,
++        matrix,
++    }];
++    let second = inputs().remove(0);
++    inp.push(ProverInput {
++        statement: Statement {
++            label: 1,
++            ..second.statement
++        },
++        table: second.table,
++        matrix: second.matrix,
++    });
++    let statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
++    let mut tp = transcript();
++    let proof = open(inp, &mut tp).unwrap();
++    assert!(
++        !proof.terminal.roots.is_empty(),
++        "exercise shared recursive terminal"
++    );
++    let mut tv = transcript();
++    assert!(verify(&statements, &proof, &mut tv));
++    assert_eq!(
++        tp.challenge_field256(dom::PCS),
++        tv.challenge_field256(dom::PCS)
++    );
++    let bytes = proof.to_bytes(&statements).unwrap();
++    assert_eq!(byte_breakdown(&statements).unwrap().total, bytes.len());
++    assert!(verify(
++        &statements,
++        &TotalProof::from_bytes(&bytes, &statements).unwrap(),
++        &mut transcript()
++    ));
++}
+diff --git a/crates/mprove/src/c3.rs b/crates/mprove/src/c3.rs
+index a163797..5e49cbb 100644
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -46,7 +46,7 @@ type MemField = F256;
+ const MEM_ZERO: F256 = F256::ZERO;
+ fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
+ 
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4";
++pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";
+ 
+ /// Output geometry is public and is always derived from the full output,
+ /// including when a proof has just been decoded from the legacy wire framing.
+@@ -95,8 +95,8 @@ pub fn bind_c3_statement(
+         mpcs::params::params_for_log_len_lagrange(params_logs[1]),
+         mpcs::params::params_for_log_len_lagrange(params_logs[2]),
+     ];
+-    check_derived_proof_union(&[&params[0], &params[1], &params[2]])
+-        .map_err(|e| format!("row-15 union: {e}"))?;
++    crate::pcs::total::check_query_budget(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
++    let terminal = crate::pcs::total::terminal_parameters(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
+ 
+     ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
+     // Vk155 does not serialize these engine constants. Bind their actual
+@@ -130,6 +130,15 @@ pub fn bind_c3_statement(
+             put_u32(&mut geometry, nu);
+         }
+     }
++    geometry.extend_from_slice(b"MPC3T001");
++    put_u32(&mut geometry, terminal.queries as u32);
++    put_u32(&mut geometry, terminal.log_inv_rate);
++    put_u32(&mut geometry, 0); // canonical tensor basis of shared terminal
++    put_u32(&mut geometry, terminal.dims.len() as u32);
++    for &(mu, nu) in &terminal.dims {
++        put_u32(&mut geometry, mu);
++        put_u32(&mut geometry, nu);
++    }
+     ts.absorb_bytes(dom::PROOF_INIT, &geometry);
+     ts.absorb_bytes(dom::PROOF_INIT, input);
+     ts.absorb_bytes(dom::PROOF_INIT, output);
+@@ -1133,37 +1142,20 @@ pub fn prove_c3_with_records(
+     // execution witness now; opening consumes that retained preparation.
+     drop(records);
+     drop(std::mem::take(&mut sys.w_rows));
+-    let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;
+-    tmark("pcs");
+-    rmark("pcs");
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
+-    let (rom_open, _cm) =
+-        crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;
+-    tmark("rom_open");
+     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
+     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+-        .iota
+-        .iter()
+-        .map(|(p, v)| {
+-            (
+-                p.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
+-            )
+-        })
++    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
++        .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let (ram0_open, _cm0) =
+-        crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
+-    tmark("ram0_open");
+-    for e in ledger.entries() {
+-        let _ = e;
+-    }
+-    let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);
+-    let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);
+-    let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);
+-    put_u32(&mut mosaic, rom_open_bytes.len() as u32);
+-    mosaic.extend_from_slice(&rom_open_bytes);
+-    mosaic.extend_from_slice(&ram0_open_bytes);
++    let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
++        crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
++            params_log_len: rom_log - 7, root: vk.cm_rom },
++        crate::pcs::total::ProgramTable { bits: &ram0_bits, claims: &iota_f,
++            params_log_len: ram0_log - 7, root: vk.cm_ram0 }, &mut ts)?;
++    tmark("pcs_total"); rmark("pcs_total");
++    let mosaic = crate::pcs::total::to_bytes(&total, sys.a_rom, sys.log_t,
++        &extra_lens, rom_log - 7, ram0_log - 7)?;
+     tmark("serialize");
+     rmark("serialize");
+     Ok(C3Proof {
+@@ -1585,67 +1577,18 @@ fn verify_c3_inner(
+         .trailing_zeros() as u32;
+     let rom_params_log = rom_log - 7;
+     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+-    // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
+-    // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
+-    // openings' Ligerito params — G from the statement geometry (l - 7),
+-    // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from
+-    // the vk's log_words_ram — and reject when the union of the per-level
+-    // section-6.1 query errors over every PARTIAL level of this proof
+-    // exceeds 2^-120. No typed level count is trusted; this is the gate
+-    // that keeps the extended envelope honest per proof.
+-    {
+-        let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
+-        let rom_params = mpcs::params::params_for_log_len(rom_params_log);
+-        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
+-        check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
+-            .map_err(|e| format!("row-15 union: {e}"))?;
+-    }
+-    let n_rounds = l;
+-    let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
+-        .map_err(|e| format!("pcs split: {e}"))?;
+-    let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+-    tmark("v_pcs_decode");
+-    verify_pcs_after_commit(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+-    tmark("v_pcs");
+-    // ROM opening against vk.cm_rom.
+-    let rom_len = {
+-        let mut tail = SectionReader::new(&p.mosaic_section[pcs_len..]);
+-        tail.u32().map_err(|e| e.to_string())? as usize
+-    };
+-    let rom_open_bytes = &p.mosaic_section[pcs_len + 4..pcs_len + 4 + rom_len];
+-    let ram0_open_bytes = &p.mosaic_section[pcs_len + 4 + rom_len..];
+-    let rom_open = bit_table_opening_from_bytes(rom_open_bytes, rom_params_log, rom_log as usize)?;
+-    crate::pcs::verify_bit_table_claims(
+-        &rom_claims,
+-        &vk.cm_rom,
+-        &rom_open,
+-        rom_params_log,
+-        &mut ts,
+-    )?;
+-    tmark("v_rom_open");
+-    // RAM0 opening against vk.cm_ram0 (the Î claims).
+-    let ram0_bits_log = (log_words as u32) + 6;
+-    let ram0_params_log = ram0_bits_log - 7;
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+-        .iota
+-        .iter()
+-        .map(|(pt, v)| {
+-            (
+-                pt.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
+-            )
+-        })
++    let ram0_params_log = vk.log_words_ram - 1;
++    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
++        .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let ram0_open =
+-        bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
+-    crate::pcs::verify_bit_table_claims(
+-        &iota_f,
+-        &vk.cm_ram0,
+-        &ram0_open,
+-        ram0_params_log,
+-        &mut ts,
+-    )?;
+-    tmark("v_ram0_open");
++    let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
++        &extra, rom_params_log, ram0_params_log)?;
++    crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
++        crate::pcs::total::ProgramClaims { claims: &rom_claims, root: vk.cm_rom,
++            params_log_len: rom_params_log },
++        crate::pcs::total::ProgramClaims { claims: &iota_f, root: vk.cm_ram0,
++            params_log_len: ram0_params_log }, &total, &mut ts)?;
++    tmark("v_pcs_total");
+     Ok(())
+ }
+ 
+diff --git a/crates/mprove/src/pcs.rs b/crates/mprove/src/pcs.rs
+index 944e42d..ff8b798 100644
+--- a/crates/mprove/src/pcs.rs
++++ b/crates/mprove/src/pcs.rs
+@@ -16,6 +16,8 @@
+ //! runs mosaic batching -> ring switch -> ONE evalarg open. The standalone
+ //! prove_pcs/verify_pcs wrappers absorb cm_G immediately before this opening.
+ 
++pub mod total;
++
+ use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+ use mfield::tower256::F256;
+ use mfield::K;
+@@ -503,6 +505,23 @@ pub fn open_prepared_pcs(
+     stage_claims: &[(u32, Vec<F256>, F256)],
+     ts: &mut Transcript,
+ ) -> Result<PcsProof, String> {
++    let (reduced, input) = reduce_prepared_pcs(prepared, vs_claims, stage_claims, ts)?;
++    let mut prover = LigeritoProver::with_matrix(input.statement.params, input.table, input.matrix);
++    let lig = prover.open(ts, &input.statement.point, input.statement.value);
++    Ok(PcsProof {
++        cm_g: reduced.cm_g,
++        batch: reduced.batch,
++        rs: reduced.rs,
++        lig,
++    })
++}
++
++fn reduce_prepared_pcs(
++    prepared: PreparedPcs,
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    ts: &mut Transcript,
++) -> Result<(total::WitnessReduction, mpcs::evalarg::total::ProverInput), String> {
+     let PreparedPcs {
+         cm_g,
+         g,
+@@ -646,6 +665,7 @@ pub fn open_prepared_pcs(
+         claims.push((i, pt.clone(), v));
+     }
+     canonicalize(&mut claims);
++    total::trace_claims(total::WITNESS, &ml, &codes, &claims);
+     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+         for (i, pt, v) in claims.iter() {
+             eprintln!("PIDX {i} {} {:02x}", pt.len(), v.canonical_bytes()[0]);
+@@ -723,15 +743,21 @@ pub fn open_prepared_pcs(
+     let (rs, r_eval, v_eval) = prove_ringswitch_with_eval_packed(ts, &g, &batch.r_G, batch.v_G);
+     crate::c3::tmark("pcs:ringswitch");
+     crate::c3::rmark("pcs:ringswitch");
+-    // the packed G moves into the Ligerito prover as its table `t`
+-    let mut prover = LigeritoProver::with_matrix(params, g, matrix);
+-    let lig = prover.open(ts, &r_eval, v_eval);
+-    Ok(PcsProof {
+-        cm_g,
+-        batch,
+-        rs,
+-        lig,
+-    })
++    let statement = mpcs::evalarg::total::Statement {
++        label: total::WITNESS,
++        params,
++        root: cm_g,
++        point: r_eval,
++        value: v_eval,
++    };
++    Ok((
++        total::WitnessReduction { cm_g, batch, rs },
++        mpcs::evalarg::total::ProverInput {
++            statement,
++            table: g,
++            matrix,
++        },
++    ))
+ }
+ 
+ /// Section 6.1 gate (operator ruling 2026-10-20): the verifier DERIVES the
+@@ -817,6 +843,34 @@ pub fn verify_pcs_after_commit(
+     proof: &PcsProof,
+     ts: &mut Transcript,
+ ) -> Result<(), String> {
++    let s = verify_witness_reduction(
++        a_rom,
++        log_t,
++        extra,
++        vs_claims,
++        stage_claims,
++        &proof.cm_g,
++        &proof.batch,
++        &proof.rs,
++        ts,
++    )?;
++    if !lig_verify(&s.params, &s.root, &s.point, s.value, &proof.lig, ts) {
++        return Err("Ligerito eval argument rejected".into());
++    }
++    Ok(())
++}
++
++fn verify_witness_reduction(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    cm_g: &[u8; 32],
++    batch: &BatchOutput,
++    rs: &RingSwitchProof,
++    ts: &mut Transcript,
++) -> Result<mpcs::evalarg::total::Statement, String> {
+     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+     mpcs::prof::mark("vpcs:layout");
+     let mut comp_lens = seg_comp_lens(a_rom, log_t);
+@@ -861,21 +915,22 @@ pub fn verify_pcs_after_commit(
+         ts.absorb_field256(dom::MOSAIC, *v_i);
+     }
+     mpcs::prof::mark("vpcs:claim_absorbs");
+-    let r_g_derived =
+-        mosaic_verify_batch(ts, &ml, &claims, &proof.batch.round_msgs, proof.batch.v_G)
+-            .map_err(|e| format!("mosaic batch: {e}"))?;
++    let r_g_derived = mosaic_verify_batch(ts, &ml, &claims, &batch.round_msgs, batch.v_G)
++        .map_err(|e| format!("mosaic batch: {e}"))?;
+     mpcs::prof::mark("vpcs:mosaic_batch");
+-    if r_g_derived != proof.batch.r_G {
++    if r_g_derived != batch.r_G {
+         return Err("mosaic: echoed r_G != redrawn round challenges".into());
+     }
+-    let (r_eval, v_eval) = check_ringswitch(ts, &proof.batch.r_G, proof.batch.v_G, &proof.rs)
+-        .map_err(|e| format!("ring switch: {e}"))?;
++    let (r_eval, v_eval) =
++        check_ringswitch(ts, &batch.r_G, batch.v_G, rs).map_err(|e| format!("ring switch: {e}"))?;
+     mpcs::prof::mark("vpcs:ringswitch");
+-    if !lig_verify(&params, &proof.cm_g, &r_eval, v_eval, &proof.lig, ts) {
+-        return Err("Ligerito eval argument rejected".into());
+-    }
+-    mpcs::prof::mark("vpcs:ligerito");
+-    Ok(())
++    Ok(mpcs::evalarg::total::Statement {
++        label: total::WITNESS,
++        params,
++        root: *cm_g,
++        point: r_eval,
++        value: v_eval,
++    })
+ }
+ 
+ // ---- SECTION_MOSAIC codec ----
+@@ -1365,10 +1420,31 @@ pub struct BitTableOpening {
+ 
+ pub fn open_bit_table_claims(
+     bits: &[u8],
+-    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
++    claims: &[(Vec<F256>, F256)],
+     params_log_len: u32,
+     ts: &mut Transcript,
+ ) -> Result<(BitTableOpening, [u8; 32]), String> {
++    let (reduced, input) = reduce_bit_table_claims(total::ROM, bits, claims, params_log_len, ts)?;
++    let s = input.statement;
++    let lig = LigeritoProver::with_matrix(s.params, input.table, input.matrix)
++        .open(ts, &s.point, s.value);
++    Ok((
++        BitTableOpening {
++            batch: reduced.batch,
++            rs: reduced.rs,
++            lig,
++        },
++        s.root,
++    ))
++}
++
++fn reduce_bit_table_claims(
++    label: u32,
++    bits: &[u8],
++    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
++    params_log_len: u32,
++    ts: &mut Transcript,
++) -> Result<(total::BitTableReduction, mpcs::evalarg::total::ProverInput), String> {
+     let log_len = bits.len().trailing_zeros() as usize;
+     if bits.len() != 1usize << log_len {
+         return Err("bit table not a power-of-two length".into());
+@@ -1376,6 +1452,9 @@ pub fn open_bit_table_claims(
+     if log_len < PACK_VARS + 1 {
+         return Err("bit table too small for the ring switch".into());
+     }
++    if params_log_len as usize + PACK_VARS != log_len {
++        return Err("bit table parameter/table length mismatch".into());
++    }
+     let layout = MosaicLayout::with_log_len(&[log_len], log_len)
+         .map_err(|e| format!("bit-table layout: {e}"))?;
+     // Tiny-program geometry: the committed table is zero-padded to the mpcs
+@@ -1412,11 +1491,24 @@ pub fn open_bit_table_claims(
+         }
+         ts.absorb_field256(dom::MOSAIC, *v);
+     }
++    total::trace_claims(label, &layout, &[label], &mclaims);
+     let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
+     let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
+-    let mut prover = LigeritoProver::with_matrix(lig_params, packed, matrix);
+-    let lig = prover.open(ts, &r_eval, v_eval);
+-    Ok((BitTableOpening { batch, rs, lig }, cm))
++    let statement = mpcs::evalarg::total::Statement {
++        label,
++        params: lig_params,
++        root: cm,
++        point: r_eval,
++        value: v_eval,
++    };
++    Ok((
++        total::BitTableReduction { batch, rs },
++        mpcs::evalarg::total::ProverInput {
++            statement,
++            table: packed,
++            matrix,
++        },
++    ))
+ }
+ 
+ pub fn verify_bit_table_claims(
+@@ -1426,6 +1518,30 @@ pub fn verify_bit_table_claims(
+     params_log_len: u32,
+     ts: &mut Transcript,
+ ) -> Result<(), String> {
++    let reduced = total::BitTableReduction {
++        batch: BatchOutput {
++            r_G: opening.batch.r_G.clone(),
++            v_G: opening.batch.v_G,
++            round_msgs: opening.batch.round_msgs.clone(),
++        },
++        rs: RingSwitchProof::from_bytes(&opening.rs.to_bytes()).ok_or("ring clone")?,
++    };
++    let s = verify_bit_table_reduction(total::ROM, claims, cm, &reduced, params_log_len, ts)?;
++    if lig_verify(&s.params, &s.root, &s.point, s.value, &opening.lig, ts) {
++        Ok(())
++    } else {
++        Err("bit-table Ligerito argument rejected".into())
++    }
++}
++
++fn verify_bit_table_reduction(
++    label: u32,
++    claims: &[(Vec<F256>, F256)],
++    cm: &[u8; 32],
++    opening: &total::BitTableReduction,
++    params_log_len: u32,
++    ts: &mut Transcript,
++) -> Result<mpcs::evalarg::total::Statement, String> {
+     let n = claims.len();
+     if n == 0 {
+         return Err("no claims".into());
+@@ -1474,19 +1590,13 @@ pub fn verify_bit_table_claims(
+     }
+     let (r_eval, v_eval) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
+         .map_err(|e| format!("bit-table ring switch: {e}"))?;
+-    let ok = lig_verify(
+-        &params_for_log_len_lagrange(params_log_len),
+-        cm,
+-        &r_eval,
+-        v_eval,
+-        &opening.lig,
+-        ts,
+-    );
+-    if ok {
+-        Ok(())
+-    } else {
+-        Err("bit-table Ligerito argument rejected".into())
+-    }
++    Ok(mpcs::evalarg::total::Statement {
++        label,
++        params: params_for_log_len_lagrange(params_log_len),
++        root: *cm,
++        point: r_eval,
++        value: v_eval,
++    })
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/mprove/src/pcs/total.rs b/crates/mprove/src/pcs/total.rs
+new file mode 100644
+index 0000000..7e568ea
+--- /dev/null
++++ b/crates/mprove/src/pcs/total.rs
+@@ -0,0 +1,378 @@
++//! Construction-3 seam: reduce witness/ROM/RAM0 claims without independent
++//! terminal openings, then prove them jointly using canonical mpcs::evalarg.
++//! C3 call sites/section integration are deliberately owned by the root.
++
++use super::*;
++use mpcs::evalarg::total::{self as joint, ProverInput, Statement, TotalProof};
++
++// Optional exact lifted-claim inventory. It changes no transcript bytes.
++pub(super) fn trace_claims(label: u32, layout: &MosaicLayout, codes: &[u32],
++    claims: &[(usize, Vec<F256>, F256)]) {
++    if std::env::var("MAGNETAR_PCS_INVENTORY").as_deref() != Ok("1") { return; }
++    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
++    for (index, (component, point, value)) in claims.iter().enumerate() {
++        let mut lifted = point.clone();
++        for j in 0..layout.suffix_len(*component) {
++            lifted.push(F256::from_k(K(((layout.suffix(*component) >> j) & 1) as u128)));
++        }
++        let bytes: Vec<u8> = lifted.iter().flat_map(|x| x.canonical_bytes()).collect();
++        eprintln!("PCS_CLAIM oracle={} index={} component={} code={} local_vars={} lifted_vars={} point={} value={}",
++            label, index, component, codes[*component], point.len(), lifted.len(), hex(&bytes), hex(&value.canonical_bytes()));
++    }
++}
++
++pub const WITNESS: u32 = 0;
++pub const ROM: u32 = 1;
++pub const RAM0: u32 = 2;
++
++pub struct WitnessReduction {
++    pub cm_g: [u8; 32],
++    pub batch: BatchOutput,
++    pub rs: RingSwitchProof,
++}
++pub struct BitTableReduction {
++    pub batch: BatchOutput,
++    pub rs: RingSwitchProof,
++}
++pub struct TotalPcsProof {
++    pub witness: WitnessReduction,
++    pub rom: BitTableReduction,
++    pub ram0: BitTableReduction,
++    pub evaluation: TotalProof,
++}
++
++/// Static table roots come from input-free preprocessing's compact VK.
++/// Packed bits/shape must match those roots. No program bytes enter verification.
++pub struct ProgramTable<'a> {
++    pub bits: &'a [u8],
++    pub claims: &'a [(Vec<F256>, F256)],
++    pub params_log_len: u32,
++    pub root: [u8; 32],
++}
++pub struct ProgramClaims<'a> {
++    pub claims: &'a [(Vec<F256>, F256)],
++    pub params_log_len: u32,
++    pub root: [u8; 32],
++}
++
++pub fn open(
++    prepared: PreparedPcs,
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    rom: ProgramTable<'_>,
++    ram0: ProgramTable<'_>,
++    tr: &mut Transcript,
++) -> Result<TotalPcsProof, String> {
++    let (witness, wi) = reduce_prepared_pcs(prepared, vs_claims, stage_claims, tr)?;
++    let (rom_reduction, ri) =
++        reduce_bit_table_claims(ROM, rom.bits, rom.claims, rom.params_log_len, tr)?;
++    if ri.statement.root != rom.root {
++        return Err("total PCS: ROM table differs from VK".into());
++    }
++    let (ram_reduction, ai) =
++        reduce_bit_table_claims(RAM0, ram0.bits, ram0.claims, ram0.params_log_len, tr)?;
++    if ai.statement.root != ram0.root {
++        return Err("total PCS: RAM0 table differs from VK".into());
++    }
++    let evaluation = joint::open(vec![wi, ri, ai], tr)?;
++    Ok(TotalPcsProof {
++        witness,
++        rom: rom_reduction,
++        ram0: ram_reduction,
++        evaluation,
++    })
++}
++
++/// Shared terminal schedule for binding the complete C3 prefix before draws.
++pub fn terminal_parameters(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    rom_n: u32,
++    ram_n: u32,
++) -> Result<mpcs::commit::LigeritoParams, String> {
++    joint::terminal_params(&shapes(a_rom, log_t, extra, rom_n, ram_n)?)
++}
++
++/// Conditional unique-decoding query gate for the ACTUAL joint construction:
++/// one top level per original oracle, plus the shared terminal's levels.
++/// All field, extraction, hash and FS losses remain separate obligations.
++pub fn check_query_budget(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    rom_n: u32,
++    ram_n: u32,
++) -> Result<usize, String> {
++    let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
++    let terminal = joint::terminal_params(&ss)?;
++    let mut levels = mpcs::params::partial_levels(&terminal);
++    for s in &ss {
++        let (mu, _) = s.params.dims[0];
++        if (s.params.queries as u64) < (1u64 << (mu + s.params.log_inv_rate)) {
++            levels += 1;
++        }
++        if s.params.queries != terminal.queries || s.params.log_inv_rate != terminal.log_inv_rate {
++            return Err("total PCS: inconsistent query regime".into());
++        }
++    }
++    let units = mpcs::params::rs_proximity_units(levels, terminal.queries, terminal.log_inv_rate);
++    if units > 256.0 {
++        return Err(format!(
++            "total PCS: conditional query union {levels} levels exceeds 2^-120"
++        ));
++    }
++    Ok(levels)
++}
++
++pub fn verify(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    vs_claims: &[mpoly::VirtualClaim],
++    stage_claims: &[(u32, Vec<F256>, F256)],
++    rom: ProgramClaims<'_>,
++    ram0: ProgramClaims<'_>,
++    proof: &TotalPcsProof,
++    tr: &mut Transcript,
++) -> Result<(), String> {
++    check_query_budget(a_rom, log_t, extra, rom.params_log_len, ram0.params_log_len)?;
++    let w = verify_witness_reduction(
++        a_rom,
++        log_t,
++        extra,
++        vs_claims,
++        stage_claims,
++        &proof.witness.cm_g,
++        &proof.witness.batch,
++        &proof.witness.rs,
++        tr,
++    )?;
++    let r = verify_bit_table_reduction(
++        ROM,
++        rom.claims,
++        &rom.root,
++        &proof.rom,
++        rom.params_log_len,
++        tr,
++    )?;
++    let a = verify_bit_table_reduction(
++        RAM0,
++        ram0.claims,
++        &ram0.root,
++        &proof.ram0,
++        ram0.params_log_len,
++        tr,
++    )?;
++    // The exact complete list is constructed by the verifier, never a proof list.
++    if !joint::verify(&[w, r, a], &proof.evaluation, tr) {
++        return Err("total PCS joint evaluation argument rejected".into());
++    }
++    Ok(())
++}
++
++/// Public lower seam for the virtual-discharge owner: it can supply its own
++/// direct-only witness reduction; ROM/RAM0 reduction and the joint engine stay
++/// canonical. The caller must bind the early witness root before challenges.
++pub fn reduce_witness(
++    prepared: PreparedPcs,
++    vs: &[mpoly::VirtualClaim],
++    stages: &[(u32, Vec<F256>, F256)],
++    tr: &mut Transcript,
++) -> Result<(WitnessReduction, ProverInput), String> {
++    reduce_prepared_pcs(prepared, vs, stages, tr)
++}
++
++pub fn reduce_program_table(
++    label: u32,
++    table: ProgramTable<'_>,
++    tr: &mut Transcript,
++) -> Result<(BitTableReduction, ProverInput), String> {
++    if label != ROM && label != RAM0 {
++        return Err("total PCS: invalid static table label".into());
++    }
++    let result =
++        reduce_bit_table_claims(label, table.bits, table.claims, table.params_log_len, tr)?;
++    if result.1.statement.root != table.root {
++        return Err("total PCS: preprocessed table differs from VK".into());
++    }
++    Ok(result)
++}
++
++pub fn verify_program_table(
++    label: u32,
++    table: ProgramClaims<'_>,
++    proof: &BitTableReduction,
++    tr: &mut Transcript,
++) -> Result<Statement, String> {
++    if label != ROM && label != RAM0 {
++        return Err("total PCS: invalid static table label".into());
++    }
++    verify_bit_table_reduction(
++        label,
++        table.claims,
++        &table.root,
++        proof,
++        table.params_log_len,
++        tr,
++    )
++}
++
++const SECTION_VERSION: &[u8; 8] = b"MPC3T001";
++
++fn shapes(
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    rom_n: u32,
++    ram_n: u32,
++) -> Result<Vec<Statement>, String> {
++    if !(6..=mpcs::params::MAX_LOG_LEN).contains(&rom_n)
++        || !(6..=mpcs::params::MAX_LOG_LEN).contains(&ram_n)
++    {
++        return Err("total PCS: static parameters outside canonical envelope".into());
++    }
++    let (_, _, l) = mosaic_layout_for(a_rom, log_t, extra)?;
++    if l < PACK_VARS + 6 || l > PACK_VARS + mpcs::params::MAX_LOG_LEN as usize {
++        return Err("total PCS: witness parameters outside canonical envelope".into());
++    }
++    Ok([
++        params_for_log_len((l - PACK_VARS) as u32),
++        params_for_log_len_lagrange(rom_n),
++        params_for_log_len_lagrange(ram_n),
++    ]
++    .into_iter()
++    .enumerate()
++    .map(|(i, params)| {
++        let n = (params.dims[0].0 + params.dims[0].1) as usize;
++        Statement {
++            label: i as u32,
++            params,
++            root: [0; 32],
++            point: vec![F256::ZERO; n],
++            value: F256::ZERO,
++        }
++    })
++    .collect())
++}
++
++fn write_reduction(
++    b: &mut Vec<u8>,
++    batch: &BatchOutput,
++    rs: &RingSwitchProof,
++    log_bits: usize,
++) -> Result<(), String> {
++    if batch.r_G.len() != log_bits
++        || batch.round_msgs.len() != log_bits
++        || rs.s.len() != 256
++        || rs.rounds.len() != log_bits - 8
++    {
++        return Err("total PCS: malformed reduction shape".into());
++    }
++    put_fields256(b, &batch.r_G);
++    put_field256(b, batch.v_G);
++    for rp in &batch.round_msgs {
++        put_fields256(b, rp);
++    }
++    let bytes = rs.to_bytes();
++    b.extend_from_slice(&bytes);
++    Ok(())
++}
++fn read_reduction(
++    sr: &mut SectionReader<'_>,
++    log_bits: usize,
++) -> Result<BitTableReduction, String> {
++    let r_G = sr.fields256(log_bits).map_err(|e| e.to_string())?;
++    let v_G = sr.field256().map_err(|e| e.to_string())?;
++    let mut round_msgs = Vec::new();
++    for _ in 0..log_bits {
++        round_msgs.push(
++            sr.fields256(3)
++                .map_err(|e| e.to_string())?
++                .try_into()
++                .unwrap(),
++        );
++    }
++    // Canonical RingSwitchProof has no counts: 256 fields, lp triples,
++    // final field. Its exact size is fixed by the public bit-table geometry.
++    let len = 256 * 32 + (log_bits - 8) * 96 + 32;
++    let bytes = sr.take(len).map_err(|e| e.to_string())?;
++    let rs = RingSwitchProof::from_bytes(bytes).ok_or("total PCS: ring decode")?;
++    Ok(BitTableReduction {
++        batch: BatchOutput {
++            r_G,
++            v_G,
++            round_msgs,
++        },
++        rs,
++    })
++}
++
++/// cm_G remains the first 32 bytes, so C3 can bind it before all challenges.
++/// The following version marker distinguishes the new joint format. No legacy
++/// independent Ligerito opening is present in any of the three reductions.
++pub fn to_bytes(
++    p: &TotalPcsProof,
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    rom_n: u32,
++    ram_n: u32,
++) -> Result<Vec<u8>, String> {
++    let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
++    let mut b = p.witness.cm_g.to_vec();
++    b.extend_from_slice(SECTION_VERSION);
++    write_reduction(
++        &mut b,
++        &p.witness.batch,
++        &p.witness.rs,
++        ss[0].point.len() + PACK_VARS,
++    )?;
++    write_reduction(&mut b, &p.rom.batch, &p.rom.rs, rom_n as usize + PACK_VARS)?;
++    write_reduction(
++        &mut b,
++        &p.ram0.batch,
++        &p.ram0.rs,
++        ram_n as usize + PACK_VARS,
++    )?;
++    let e = p
++        .evaluation
++        .to_bytes(&ss)
++        .ok_or("total PCS: joint encode")?;
++    b.extend_from_slice(&e);
++    Ok(b)
++}
++
++pub fn from_bytes(
++    bytes: &[u8],
++    a_rom: u32,
++    log_t: u32,
++    extra: &[(u32, usize)],
++    rom_n: u32,
++    ram_n: u32,
++) -> Result<TotalPcsProof, String> {
++    let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
++    let mut sr = SectionReader::new(bytes);
++    let cm_g = sr.take(32).map_err(|e| e.to_string())?.try_into().unwrap();
++    if sr.take(8).map_err(|e| e.to_string())? != SECTION_VERSION {
++        return Err("total PCS: section version".into());
++    }
++    let w = read_reduction(&mut sr, ss[0].point.len() + PACK_VARS)?;
++    let rom = read_reduction(&mut sr, rom_n as usize + PACK_VARS)?;
++    let ram0 = read_reduction(&mut sr, ram_n as usize + PACK_VARS)?;
++    let tail = &sr.buf[sr.pos..];
++    let evaluation = TotalProof::from_bytes(tail, &ss).ok_or("total PCS: joint decode")?;
++    Ok(TotalPcsProof {
++        witness: WitnessReduction {
++            cm_g,
++            batch: w.batch,
++            rs: w.rs,
++        },
++        rom,
++        ram0,
++        evaluation,
++    })
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/mprove/src/pcs/total/tests.rs b/crates/mprove/src/pcs/total/tests.rs
+new file mode 100644
+index 0000000..7a538d6
+--- /dev/null
++++ b/crates/mprove/src/pcs/total/tests.rs
+@@ -0,0 +1,185 @@
++use super::*;
++use crate::protocol3::{build_vs, prove_vs, verify_vs};
++
++#[test]
++fn real_guest_vs_and_preprocessed_tables_share_one_argument() {
++    let bytes = std::fs::read(
++        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
++            .join("../../guests/committed/fibonacci.elf"),
++    )
++    .unwrap();
++    let program = mvm::elf::load(&bytes).unwrap();
++    let seed = [0x25u8; 32];
++    let pp = crate::preprocess::preprocess(&program).unwrap();
++    let sys = build_vs(&program, &seed, 4096).unwrap();
++    let prepared = prepare_pcs(&sys.w_rows, sys.a_rom, sys.log_t, Vec::new()).unwrap();
++    let cm = prepared.cm_g;
++    let prefix = || {
++        let mut t = Transcript::new("total-pcs-real-guest-v1");
++        t.absorb_bytes(dom::PROOF_INIT, &pp.vk.to_bytes());
++        t.absorb_bytes(dom::PROOF_INIT, &seed);
++        t.absorb_bytes(dom::PCS, &cm);
++        t
++    };
++    let mut tp = prefix();
++    let mut tv = prefix();
++    let (vsp, _) = prove_vs(&sys, &seed, &mut tp).unwrap();
++    let vs = verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut tv).unwrap();
++    let rom = crate::preprocess::build_rom(&program).unwrap();
++    let rom_bits = crate::memstages::rom_bit_table(&rom);
++    let words = crate::preprocess::ram0_word_list(&program).unwrap();
++    let ram_bits = crate::preprocess::ram0_bit_table(&words);
++    let tables = [&rom_bits, &ram_bits];
++    let mut all_claims = Vec::new();
++    for bits in tables {
++        let n = bits.len().trailing_zeros() as usize;
++        let point: Vec<_> = (0..n).map(|_| tp.challenge_field256(dom::MOSAIC)).collect();
++        let point_v: Vec<_> = (0..n).map(|_| tv.challenge_field256(dom::MOSAIC)).collect();
++        assert_eq!(point, point_v);
++        let oracle: Vec<_> = bits.iter().map(|&b| K(b as u128)).collect();
++        all_claims.push(vec![(point.clone(), mpoly::mle_eval256(&oracle, &point))]);
++    }
++    let rn = rom_bits.len().trailing_zeros() - 7;
++    let an = ram_bits.len().trailing_zeros() - 7;
++    // The preprocessor must return exactly the committed vectors, not legacy views.
++    assert_eq!(pp.rom_table, mpcs::ringswitch::pack_bits(&rom_bits));
++    assert_eq!(pp.ram_table, mpcs::ringswitch::pack_bits(&ram_bits));
++    let proof = open(
++        prepared,
++        &vs,
++        &[],
++        ProgramTable {
++            bits: &rom_bits,
++            claims: &all_claims[0],
++            params_log_len: rn,
++            root: pp.vk.cm_rom,
++        },
++        ProgramTable {
++            bits: &ram_bits,
++            claims: &all_claims[1],
++            params_log_len: an,
++            root: pp.vk.cm_ram0,
++        },
++        &mut tp,
++    )
++    .unwrap();
++    let wire = to_bytes(&proof, sys.a_rom, sys.log_t, &[], rn, an).unwrap();
++    assert_eq!(&wire[..32], &cm);
++    let decoded = from_bytes(&wire, sys.a_rom, sys.log_t, &[], rn, an).unwrap();
++    assert_eq!(
++        wire,
++        to_bytes(&decoded, sys.a_rom, sys.log_t, &[], rn, an).unwrap()
++    );
++    let verify_at = |rroot,
++                     aroot,
++                     rc: &[(Vec<F256>, F256)],
++                     ac: &[(Vec<F256>, F256)],
++                     p: &TotalPcsProof,
++                     t: &mut Transcript| {
++        verify(
++            sys.a_rom,
++            sys.log_t,
++            &[],
++            &vs,
++            &[],
++            ProgramClaims {
++                claims: rc,
++                params_log_len: rn,
++                root: rroot,
++            },
++            ProgramClaims {
++                claims: ac,
++                params_log_len: an,
++                root: aroot,
++            },
++            p,
++            t,
++        )
++    };
++    // Clone the replay point by reconstructing VS/static point draws.
++    let replay = || {
++        let mut t = prefix();
++        verify_vs(sys.a_rom, sys.log_t, &seed, &vsp, &mut t).unwrap();
++        for c in &all_claims {
++            for _ in &c[0].0 {
++                t.challenge_field256(dom::MOSAIC);
++            }
++        }
++        t
++    };
++    verify_at(
++        pp.vk.cm_rom,
++        pp.vk.cm_ram0,
++        &all_claims[0],
++        &all_claims[1],
++        &decoded,
++        &mut tv,
++    )
++    .unwrap();
++    assert_eq!(
++        tp.challenge_field256(dom::PCS),
++        tv.challenge_field256(dom::PCS)
++    );
++    let mut root = pp.vk.cm_rom;
++    root[0] ^= 1;
++    assert!(verify_at(
++        root,
++        pp.vk.cm_ram0,
++        &all_claims[0],
++        &all_claims[1],
++        &decoded,
++        &mut replay()
++    )
++    .is_err());
++    let mut root = pp.vk.cm_ram0;
++    root[1] ^= 1;
++    assert!(verify_at(
++        pp.vk.cm_rom,
++        root,
++        &all_claims[0],
++        &all_claims[1],
++        &decoded,
++        &mut replay()
++    )
++    .is_err());
++    let mut bad = all_claims[0].clone();
++    bad[0].0[0].hi = bad[0].0[0].hi.add(K::ONE);
++    assert!(verify_at(
++        pp.vk.cm_rom,
++        pp.vk.cm_ram0,
++        &bad,
++        &all_claims[1],
++        &decoded,
++        &mut replay()
++    )
++    .is_err());
++    assert!(verify_at(
++        pp.vk.cm_rom,
++        pp.vk.cm_ram0,
++        &[],
++        &all_claims[1],
++        &decoded,
++        &mut replay()
++    )
++    .is_err());
++    let mut bad = wire.clone();
++    let last = bad.len() - 1;
++    bad[last] ^= 1;
++    assert!(
++        !from_bytes(&bad, sys.a_rom, sys.log_t, &[], rn, an).is_ok_and(|p| verify_at(
++            pp.vk.cm_rom,
++            pp.vk.cm_ram0,
++            &all_claims[0],
++            &all_claims[1],
++            &p,
++            &mut replay()
++        )
++        .is_ok())
++    );
++    assert!(from_bytes(&wire[..wire.len() - 1], sys.a_rom, sys.log_t, &[], rn, an).is_err());
++    let mut trailing = wire.clone();
++    trailing.push(0);
++    assert!(from_bytes(&trailing, sys.a_rom, sys.log_t, &[], rn, an).is_err());
++    assert_eq!(pp.vk.to_bytes().len(), 155);
++    eprintln!("TOTALPCS_REAL_GUEST witness+ROM+RAM0=3 terminal_arguments=1 vk_bytes=155 total_section_bytes={}",wire.len());
++}
+diff --git a/crates/mprove/src/preprocess.rs b/crates/mprove/src/preprocess.rs
+index 9c8372e..311cdef 100644
+--- a/crates/mprove/src/preprocess.rs
++++ b/crates/mprove/src/preprocess.rs
+@@ -2,16 +2,16 @@
+ //! into the binding 155-byte Vk layout. Replaces the audit-era Merkle vk.
+ //!
+ //! Committed tables (binding choices, mirrored in docs/SOUNDNESS.md):
+-//! - cm_ROM: the full ROM bitmap (rows x width_bits, row-major bit order from
+-//!   `RomRow::to_bits`), flattened and packed 128 bits per K element
+-//!   (packing basis), committed as ONE Ligerito table. log_rows_rom = a_rom,
+-//!   cols_rom = width_bits(a_rom).
+-//! - cm_RAM0: the initial DMEM word table — dsegs laid out at their byte
+-//!   addresses from word 0, one u64 word per K element (canonical subfield
+-//!   embedding: coordinates above 64 are zero), zero-padded to a power-of-two
+-//!   length >= 2^6 (mpcs minimum). log_words_ram = log2(word count).
+-//!   Addresses above the table are handled by the zero-tail identity at
+-//!   proof time (M̂0(r) = Π_high(1−r_i)·Î(r_low)); nothing extra here.
++//! - cm_ROM: column-major ROM bit table, row index in the low a_rom bits,
++//!   padded bit-column count next_pow2(width_bits) and minimum 2^13 bits.
++//!   Packing uses 128 consecutive row bits per K, with the canonical
++//!   subspace-Lagrange encoder; log_rows_rom=a_rom and cols_rom=logical width.
++//! - cm_RAM0: the initial DMEM bit table indexed bit + 64*word, two u64
++//!   words per K, minimum 128 words, using the same Lagrange encoder.
++//!   log_words_ram is the logical word count, not the packed K table length.
++//! - Returned tables are EXACTLY those committed above. The standalone
++//!   rom_table/ram0_table helpers retain their historical logical views.
++//! Addresses beyond RAM0 use the existing zero-tail identity at proof time.
+ 
+ use crate::wire::Vk;
+ use mfield::K;
+@@ -20,9 +20,9 @@ use mvm::rom::Rom;
+ 
+ pub struct Preprocessed {
+     pub vk: Vk,
+-    /// Packed ROM table (the committed T for cm_ROM).
++    /// Canonical packed column-major ROM bit table committed by cm_ROM.
+     pub rom_table: Vec<K>,
+-    /// RAM0 word table (the committed T for cm_RAM0).
++    /// Canonical packed RAM0 bit table (two words per K), committed by cm_RAM0.
+     pub ram_table: Vec<K>,
+ }
+ 
+@@ -139,29 +139,14 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+     let rom = Rom::build(&exp);
+     rom.selfcheck().map_err(|e| format!("rom selfcheck: {e}"))?;
+     let entry_micro_pc = exp.entry_micro_pc;
+-    let rtable = rom_table(&rom);
+-    let atable = ram0_table(prog)?;
+-    // Pad both committed tables to the mpcs minimum (2^6 K-elements) with
+-    // zero elements. The vk fields describe the LOGICAL structures (a_rom
+-    // rows, width_bits cols; ram words); the committed table is the bitmap
+-    // zero-extended at the end — claims map into the first bits, and the
+-    // Shout->ROM wiring (step C) opens against this same padded table.
+-    let min = 64usize;
+-    let mut rtable = rtable;
+-    if rtable.len() < min {
+-        rtable.resize(rtable.len().next_power_of_two().max(min), K::ZERO);
+-    } else if !rtable.len().is_power_of_two() {
+-        rtable.resize(rtable.len().next_power_of_two(), K::ZERO);
+-    }
+-    // cm_RAM0 commits the initial-RAM BIT table (word k low-coordinates × 64
+-    // bit columns, index = bit c + 64·k — the memory lead's Î-claim geometry:
+-    // a claim at [q(6) ‖ r_low(log_words)] is the MLE of the eq6-compressed
+-    // word table, opened by mprove::pcs::open_bit_table_claims against this
+-    // commitment). Packed 128 bits per K element (two words per element).
++    // Return the exact tables used by the VK commitments. The historical
++    // row-major ROM / one-word-per-K RAM views are different polynomials;
++    // supplying them to the PCS would violate the VK identity obligation.
+     let rom_bits = crate::memstages::rom_bit_table(&rom);
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
++    let rtable = mpcs::ringswitch::pack_bits(&rom_bits);
+     let (cm_rom, _mat) = mpcs::commit::commit(
+-        &mpcs::ringswitch::pack_bits(&rom_bits),
++        &rtable,
+         // [route A] the preprocess bit-table commitments keep the
+         // subspace-Lagrange encoder: cm_ROM/cm_RAM0 are IN THE VK, and the
+         // vk bytes must not move across the tensor landing.
+@@ -170,8 +155,9 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+     let ram0_words = ram0_word_list(prog)?;
+     let ram0_bits = ram0_bit_table(&ram0_words);
+     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
++    let atable = mpcs::ringswitch::pack_bits(&ram0_bits);
+     let (cm_ram0, _mat) = mpcs::commit::commit(
+-        &mpcs::ringswitch::pack_bits(&ram0_bits),
++        &atable,
+         &mpcs::params::params_for_log_len_lagrange(ram0_log - 7),
+     );
+     let width_bits = mvm::rom::RomRow::width_bits(rom.a_rom);
+@@ -184,7 +170,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
+             log_rows_rom: rom.a_rom,
+             cols_rom: width_bits as u32,
+             cm_ram0,
+-            log_words_ram: atable.len().trailing_zeros(),
++            log_words_ram: ram0_words.len().trailing_zeros(),
+             entry_micro_pc,
+             machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
+         },
+@@ -266,5 +252,17 @@ mod tests {
+         assert!(pp.vk.log_words_ram >= 6);
+         assert_ne!(pp.vk.cm_rom, [0u8; 32]);
+         assert_ne!(pp.vk.cm_ram0, [0u8; 32]);
++        let rparams =
++            mpcs::params::params_for_log_len_lagrange(pp.rom_table.len().trailing_zeros());
++        let aparams =
++            mpcs::params::params_for_log_len_lagrange(pp.ram_table.len().trailing_zeros());
++        assert_eq!(
++            mpcs::commit::commit(&pp.rom_table, &rparams).0,
++            pp.vk.cm_rom
++        );
++        assert_eq!(
++            mpcs::commit::commit(&pp.ram_table, &aparams).0,
++            pp.vk.cm_ram0
++        );
+     }
+ }
+diff --git a/scripts/check-current-binding.rs b/scripts/check-current-binding.rs
+index 5b13d24..1e72d7c 100644
+--- a/scripts/check-current-binding.rs
++++ b/scripts/check-current-binding.rs
+@@ -12,17 +12,15 @@ fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
+ 
+ fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Proof) -> F {
+     let extra = c3::stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
+-    let (_, _, l) = pcs::mosaic_layout_for(vk.log_rows_rom, p.log2_t, &extra).unwrap();
+     let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
+-    let len = pcs::pcs_wire_len(&p.mosaic_section, l, rom_log as usize + 6).unwrap();
+-    let opening = pcs::pcs_proof_from_bytes(&p.mosaic_section[..len], p.log2_t, vk.log_rows_rom, &extra).unwrap();
++    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram - 1).unwrap();
+     let vs = protocol3::vs_proof_from_bytes(&p.vs_section).unwrap();
+     let (dual, _, _) = protocol3::build_dual_relation(vk.log_rows_rom, p.log2_t).unwrap();
+     let s = dual.log_q();
+     let m = dual.log_m();
+     assert!(s > 0, "fixture must have an instance round");
+     let mut ts = Transcript::new(c3::C3_TRANSCRIPT);
+-    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.cm_g).unwrap();
++    c3::bind_c3_statement(&mut ts, vk, input, output, p.log2_t, p.retired, p.requested_cycles, &opening.witness.cm_g).unwrap();
+     ts.absorb_u32(dom::VSO, vk.log_rows_rom);
+     ts.absorb_u32(dom::VSO, p.log2_t);
+     ts.absorb_bytes(dom::VSO, input);

@@ -10,7 +10,19 @@
     "ignored": 1
   },
   "native_development_controls": "4pass",
-  "full_workspace": "pending",
+  "full_workspace": {
+    "configuration": "release/offline/locked",
+    "passed": 577,
+    "failed": 0,
+    "ignored": 2
+  },
   "security_bits_established": 0,
-  "main": "41389e8"
+  "main": "41389e8",
+  "matched_proof": {
+    "before_bytes": 504564,
+    "after_bytes": 680412,
+    "delta_bytes": 175848,
+    "all_delta": "Mosaic",
+    "same_vk_public_instance": true
+  }
 }
