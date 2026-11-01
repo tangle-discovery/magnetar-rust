@@ -91,6 +91,7 @@ def main():
     ap.add_argument("--rebuild-guests", action="store_true", help="calibrate production Fibonacci source against final native retired counts")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--production-commit", required=False, help="root source whose production bytes must match HEAD")
+    ap.add_argument("--shape", choices=["fibonacci-scale", "memrotate-scale"], default="fibonacci-scale")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -125,7 +126,7 @@ def main():
     require_ok(execute(cmd, out/"inspector-build", env=env))
     source_hashes = {str(p.relative_to(ROOT)):sha(p) for p in ROOT.rglob("*.rs") if "target" not in p.parts and ".git" not in p.parts}
     metadata = dict(source_commit=commit, production_commit=production, production_crates_tree=shell(["git", "rev-parse", "HEAD:crates"], cwd=ROOT), source_dirty=dirty, source_hashes=source_hashes,
-                    binary_hashes={p.name:sha(p) for p in bin_dir.iterdir()}, seed_sha256=hashlib.sha256(SEED).hexdigest(),
+                    shape=a.shape, binary_hashes={p.name:sha(p) for p in bin_dir.iterdir()}, seed_sha256=hashlib.sha256(SEED).hexdigest(),
                     cpu=shell(["lscpu"]), uname=shell(["uname", "-a"]), rustc=shell(["rustc", "-Vv"]),
                     cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text(), memory_max=Path("/sys/fs/cgroup/memory.max").read_text(),
                     cpus_allowed=[s for s in Path("/proc/self/status").read_text().splitlines() if s.startswith("Cpus_allowed_list")],
@@ -139,29 +140,42 @@ def main():
             # Calibrate the FINAL compiled ELF, rather than extrapolating a
             # two-point fit from tiny loops to million-instruction execution.
             target = int(.9795 * 2**e) if e == 12 else int(.98 * 2**e)
-            iters = max(1, target//5)
-            for attempt in range(8):
+            iters = max(1, target//5) if a.shape == "fibonacci-scale" else 1
+            slope = 5.0
+            previous = None
+            for attempt in range(16):
                 prefix = guests/f"build-e{e}-{attempt}"
-                raw = guests/f"fibonacci-scale.e{e}.raw.elf"
-                elf = guests/f"fibonacci-scale.e{e}.elf"
+                raw = guests/f"{a.shape}.e{e}.raw.elf"
+                elf = guests/f"{a.shape}.e{e}.elf"
                 cmd = ["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
                        "-C", "panic=abort", "-C", "code-model=small", "--target", "riscv64imac-unknown-none-elf",
                        "-C", f"link-arg=-T{ROOT}/guests/link.ld", "-C", "link-arg=--build-id=none",
-                       ROOT/"guests/scale/src/fibonacci-scale/main.rs", "-o", raw]
+                       ROOT/f"guests/scale/src/{a.shape}/main.rs", "-o", raw]
                 require_ok(execute(cmd, prefix, env=dict(env, SCALE_ITERS=str(iters))))
                 require_ok(execute([bin_dir/"normalize", raw, elf], guests/f"normalize-e{e}-{attempt}", env=env))
                 require_ok(execute([bin_dir/"rvrun", elf, SEED.hex(), "--cycles", 2**(e+1)], guests/f"calibrate-e{e}-{attempt}", env=env))
                 count = int(re.search(r"cycles: (\d+)", (guests/f"calibrate-e{e}-{attempt}.stderr").read_text()).group(1))
-                if target-12 <= count <= target:
+                if previous and previous[0] != iters and previous[1] != count:
+                    measured_slope = (count-previous[1])/(iters-previous[0])
+                    if measured_slope > 0:
+                        slope = measured_slope
+                tolerance = 12 if a.shape == "fibonacci-scale" else max(12, math.ceil(slope)+2)
+                if target-tolerance <= count <= target and count > 2**(e-1):
                     (guests/f"e{e}.json").write_text(json.dumps(dict(iterations=iters, retired=count, target=target, elf_sha256=sha(elf)), indent=2)+"\n")
                     break
-                iters = max(1, iters + (target-count)//5)
+                previous = (iters, count)
+                delta = math.floor((target-count)/slope)
+                if a.shape == "memrotate-scale" and attempt == 0:
+                    delta = 1  # direct compiled second point, never an assumed loop cost
+                if delta == 0:
+                    delta = 1 if count < target else -1
+                iters = max(1, iters + delta)
             else:
                 raise RuntimeError("final ELF calibration did not converge")
     rows = []
     for exponent in a.points:
         rung = out/f"e{exponent}"; rung.mkdir(exist_ok=True)
-        guest = guests/f"fibonacci-scale.e{exponent}.elf"
+        guest = guests/f"{a.shape}.e{exponent}.elf"
         (rung/"seed.bin").write_bytes(SEED)
         requested = 2**exponent
         require_ok(execute([bin_dir/"rvrun", guest, SEED.hex(), "--cycles", requested], rung/"reference", env=env))
