@@ -1,0 +1,57 @@
+total: 1,307 words
+  about itself   0 of 98 sentences (0%); names itself: none
+  negations      6 (0.5 per 100 words); does not / is not / not a: 4; "not X, but Y": 0
+  jargon         5 uses (0.4 per 100 words); no glossary entry: hash 5
+  figures        0 percent signs, 0 percentiles (0 per 100 words)
+  slop           0 (0 per 100 words)
+  author debris  27
+  numbers        0 of 67 trace to a source (0%)
+assessment.md: 725 words
+  about itself   0 of 50 sentences (0%); names itself: none
+  negations      3 (0.4 per 100 words); does not / is not / not a: 1; "not X, but Y": 0
+  jargon         2 uses (0.3 per 100 words); no glossary entry: hash 2
+  figures        0 percent signs, 0 percentiles (0 per 100 words)
+  slop           0 (0 per 100 words)
+  author debris  8
+  numbers        0 of 46 trace to a source (0%)
+    negations: Applicability: this is an explicit multi-oracle extension, not a theorem attributed to the paper.
+    negations: Its arithmetic cannot establish adaptive multi-oracle knowledge soundness.
+    negations: Full native binary/proof identities and commands are retained; active binaries were never rebuilt.
+    jargon: Mosaic/ring-switch, hash and NI losses remain additional obligations.
+    debris: Message order: bind the complete C3 VK/input/output/request/geometry and early G root; perform each…
+    debris: Source identity is base 40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e (containing root terminal 442edfac0…
+    debris: …e34c1fb761c8e (containing root terminal 442edfac066b3a0321770fbd220f60770e9b51fd) plus the four prop…
+    untraced: 480244
+    untraced: 608572
+    untraced: 273544
+interface.md: 285 words
+  about itself   0 of 20 sentences (0%); names itself: none
+  negations      3 (1.1 per 100 words); does not / is not / not a: 3; "not X, but Y": 0
+  jargon         1 uses (0.4 per 100 words); no glossary entry: hash 1
+  figures        0 percent signs, 0 percentiles (0 per 100 words)
+  slop           0 (0 per 100 words)
+  author debris  7
+  numbers        0 of 1 trace to a source (0%)
+    negations: Each point is the packed-table point after the complete per-table Mosaic batching and ring switching, not a virtual claim that has yet to be discharged. adds th…
+    negations: G's current mapping still requires coverage of all current components. does not itself implement a residual-only virtual migration.
+    negations: The proposal retains all current G claims; it does not independently land that worker's C3 patch or claim virtual removal.
+    jargon: This worker owns the joint module; root owns evalarg export, C3, terminal serialization, params and shared VK/field/hash/transcript seams.
+    debris: …joint module; root owns evalarg export, C3, terminal serialization, params and shared VK/field/hash/…
+    debris: …26bcf9ca8952a0165c5c, reporting archive 60a8d6d650c4813f6ed9de31f3c5c4efae59227a and checked product…
+    debris: …f3c5c4efae59227a and checked production bdc650b28400a946b69f16a9f92c903b2cb87790. Its MissingConsume…
+    untraced: nges. VK has no added field and remains capped at 4096 bytes.
+state.md: 297 words
+  about itself   0 of 28 sentences (0%); names itself: none
+  negations      0 (0 per 100 words); does not / is not / not a: 0; "not X, but Y": 0
+  jargon         2 uses (0.7 per 100 words); no glossary entry: hash 2
+  figures        0 percent signs, 0 percentiles (0 per 100 words)
+  slop           0 (0 per 100 words)
+  author debris  12
+  numbers        0 of 20 trace to a source (0%)
+    jargon: Root owns evalarg export, terminal serde, params, C3/VK/shared field/hash/transcript integration and the extractor/NI theorem.
+    debris: Checked source packet 0267230c6ed102a62325a9569377aee456fec91f; pushed executables/evidence 927467ce…
+    debris: …e456fec91f; pushed executables/evidence 927467cedca992e9e9d3c370918021123755f3de; configured restric…
+    debris: …f3de; configured restricted ref sandbox-13b4e49251ff. Actual source is base 40cb0bb plus hashed prop…
+    untraced: Current 2^20 profile: UNKNOWN until complete native receipt an
+    untraced: 480244
+    untraced: 608572

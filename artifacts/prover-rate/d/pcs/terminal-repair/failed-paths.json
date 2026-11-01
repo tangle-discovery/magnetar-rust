@@ -38,5 +38,12 @@
     "exit": 1,
     "error": "No such file or directory; no source/check verdict produced",
     "resolution": "Corrected cwd/path and reran successfully; final named receipts are complete."
+  },
+  {
+    "command": "git -C repo push (archive commit 927467c)",
+    "exit": 1,
+    "error": "remote rejected ... (failed), no detailed reason",
+    "resolution": "Same configured restricted-ref push --verbose succeeded; archive 927467cedca992e9e9d3c370918021123755f3de is published.",
+    "evidence": "archive-push-retry.log"
   }
 ]
