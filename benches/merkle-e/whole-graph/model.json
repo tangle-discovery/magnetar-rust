@@ -1,0 +1,505 @@
+{
+  "sha_invocations": 5,
+  "compression_blocks": 7,
+  "all_rounds": 448,
+  "full_output_bits": 256,
+  "graph_sha256": "38a1378b613d6121f16731f394cca60517280589a56064bfc3f819d7e6cdc029",
+  "blocks": [
+    {
+      "node_kinds": {
+        "small0": 40,
+        "add": 311,
+        "small1": 46,
+        "and": 189,
+        "xor": 251,
+        "big1": 63,
+        "big0": 63
+      },
+      "dynamic_nodes": 963,
+      "direct_dirty_sigma8_core": 2702,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "seed0",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 8,
+      "partial_known_dynamic_words": 6
+    },
+    {
+      "node_kinds": {
+        "small0": 40,
+        "add": 311,
+        "small1": 46,
+        "and": 189,
+        "xor": 251,
+        "big1": 63,
+        "big0": 63
+      },
+      "dynamic_nodes": 963,
+      "direct_dirty_sigma8_core": 2702,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "seed1",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 8,
+      "partial_known_dynamic_words": 6
+    },
+    {
+      "node_kinds": {
+        "small0": 40,
+        "add": 311,
+        "small1": 46,
+        "and": 189,
+        "xor": 251,
+        "big1": 63,
+        "big0": 63
+      },
+      "dynamic_nodes": 963,
+      "direct_dirty_sigma8_core": 2702,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "seed2",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 8,
+      "partial_known_dynamic_words": 6
+    },
+    {
+      "node_kinds": {
+        "select": 16,
+        "small0": 48,
+        "small1": 48,
+        "add": 311,
+        "and": 189,
+        "xor": 251,
+        "big1": 63,
+        "big0": 63
+      },
+      "dynamic_nodes": 989,
+      "direct_dirty_sigma8_core": 2937,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "parent0-data",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 0,
+      "partial_known_dynamic_words": 6
+    },
+    {
+      "node_kinds": {
+        "xor": 256,
+        "and": 192,
+        "big1": 64,
+        "add": 264,
+        "big0": 64
+      },
+      "dynamic_nodes": 840,
+      "direct_dirty_sigma8_core": 1864,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "parent0-padding",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 64,
+      "partial_known_dynamic_words": 0
+    },
+    {
+      "node_kinds": {
+        "select": 16,
+        "small0": 48,
+        "small1": 48,
+        "add": 311,
+        "and": 189,
+        "xor": 251,
+        "big1": 63,
+        "big0": 63
+      },
+      "dynamic_nodes": 989,
+      "direct_dirty_sigma8_core": 2937,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "parent1-data",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 0,
+      "partial_known_dynamic_words": 6
+    },
+    {
+      "node_kinds": {
+        "xor": 256,
+        "and": 192,
+        "big1": 64,
+        "add": 264,
+        "big0": 64
+      },
+      "dynamic_nodes": 840,
+      "direct_dirty_sigma8_core": 1864,
+      "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+      "representations": {
+        "C": "u64 with upper32 zero",
+        "P": "u32 duplicated in both halves",
+        "D": "u64 exact modulo2^32, upper unconstrained"
+      },
+      "rv64i_costs": {
+        "binary_low_word_op": 1,
+        "D_to_C": 2,
+        "D_to_P": 3,
+        "C_to_P": 2,
+        "P_to_C": 1,
+        "sigma_from_P_to_D": 5,
+        "u64_spill_bytes": 8,
+        "u32_boundary_bytes": 4
+      },
+      "label": "parent1-padding",
+      "rounds": 64,
+      "feed_forward_words": 8,
+      "constant_schedule_words": 64,
+      "partial_known_dynamic_words": 0
+    }
+  ],
+  "total": {
+    "node_kinds": {
+      "small0": 192,
+      "add": 2009,
+      "small1": 224,
+      "and": 1281,
+      "xor": 1703,
+      "big1": 427,
+      "big0": 427,
+      "select": 32
+    },
+    "dynamic_nodes": 6295,
+    "direct_dirty_sigma8_core": 16949,
+    "scope": "graph-specific expression prices, not a general algorithm lower bound; memory/constants/ABI excluded",
+    "representations": {
+      "C": "u64 with upper32 zero",
+      "P": "u32 duplicated in both halves",
+      "D": "u64 exact modulo2^32, upper unconstrained"
+    },
+    "rv64i_costs": {
+      "binary_low_word_op": 1,
+      "D_to_C": 2,
+      "D_to_P": 3,
+      "C_to_P": 2,
+      "P_to_C": 1,
+      "sigma_from_P_to_D": 5,
+      "u64_spill_bytes": 8,
+      "u32_boundary_bytes": 4
+    }
+  },
+  "checks": [
+    {
+      "name": "zero",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+    },
+    {
+      "name": "ff",
+      "input_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+    },
+    {
+      "name": "seq",
+      "input_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "name": "alt",
+      "input_sha256": "291f6bb98d3fa955d8212c01d925fbee9064b498f62c9438958f6da7f65a8d11",
+      "output": "809e2acc95d777524e73938af32ca5de25179ac425810b19f8d93d130986c457"
+    },
+    {
+      "name": "fresh-bits-0",
+      "input_sha256": "ec5bf921e8e7b2cf2b74a240887629a0d8fafccbf3581c7148a0733f25da5a24",
+      "output": "1330c22f4f4030955c422c313481c291a591ba043d4be69c7dc7d4d27fccdac1"
+    },
+    {
+      "name": "fresh-bits-1",
+      "input_sha256": "0c23df62510e8c9546b21d04b0be671f8cf8c7af8223c90dc50dee79830acf06",
+      "output": "87a5b84c400eda5ad7cb678d79ad74001ab54909c0c87c00742344f2f497cb7f"
+    },
+    {
+      "name": "fresh-bits-2",
+      "input_sha256": "fde081cef373f2605bdc3d976516914af77c03bee3c340716f486015be91f21c",
+      "output": "3427bc0934601e694831d986604967a08b4693163d387ce3ea38c05ad6efb142"
+    },
+    {
+      "name": "fresh-bits-3",
+      "input_sha256": "672619fbbed7e7a1f2410b6a64e0184294368e6c2b83fea4883ad22fdcce79b6",
+      "output": "9cac40f91b52c67c48033e84dae73a48de9ee71ac805c625e35beb94c4f6444d"
+    },
+    {
+      "name": "input-one-bit-0",
+      "input_sha256": "01d0fabd251fcbbe2b93b4b927b26ad2a1a99077152e45ded1e678afa45dbec5",
+      "output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8"
+    },
+    {
+      "name": "input-one-bit-1",
+      "input_sha256": "5778f985db754c6628691f56fadae50c65fddbe8eb2e93039633fefa05d45e31",
+      "output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c"
+    },
+    {
+      "name": "input-one-bit-7",
+      "input_sha256": "84b3f13b0a4fbcce4c3f811e0313e00dcbd27431c229eff576598be8d1afb848",
+      "output": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b"
+    },
+    {
+      "name": "input-one-bit-8",
+      "input_sha256": "36258e205d83bfad1642d88f39a6cc128ca554016de9cf414bef5c5c4df31019",
+      "output": "ed9cb48b8cc1cf6148c9661476e250839ae84d08459c29db42afce7e482c5b19"
+    },
+    {
+      "name": "input-one-bit-31",
+      "input_sha256": "f7b7700280839e9e0ff8aeccb3be5c586df0bd6b7bdb4ac8c8ed45ae3eef3686",
+      "output": "035aafea2469e92a1812344f7feffe28377ed79e4d58d97bcff0a92ca81ec28a"
+    },
+    {
+      "name": "input-one-bit-32",
+      "input_sha256": "909f22c2b34103bf854580c5f2c4f64c2520aa57b492e422d1801a160b6c6e67",
+      "output": "fa1a5c3ca18d0c1c27b160c5e3495c3e4ec151ae1e1fea48bf5efb53eb0aafad"
+    },
+    {
+      "name": "input-one-bit-63",
+      "input_sha256": "afe22988ec899e95704b9e87082ee375f78db2687478ccfbc2dfdc1e121c49f4",
+      "output": "b08db32816291d13a4ca4509087ddf03fa9243c71c6bf7287b1fb1a09d84d244"
+    },
+    {
+      "name": "input-one-bit-64",
+      "input_sha256": "49293309d25cafc914c11063c2d1cd286a4500d519b11b4fc98500efb85f6d9c",
+      "output": "368d10e4b71936b7e7d454c3a55f80aba13f6426b190c23cf28da34c05836483"
+    },
+    {
+      "name": "input-one-bit-127",
+      "input_sha256": "715623d0a82109017f74e8de00bf5b700bc6c161ca403cdeb9a09b659268b779",
+      "output": "8808a62a385f5217e13118757499699d2593c085bc3418c7d051d424fda7dd2c"
+    },
+    {
+      "name": "input-one-bit-128",
+      "input_sha256": "6cc4f0e930b34481d03a4134331852eaed66667e3b3d8605f7cd3777551d2b6f",
+      "output": "631742c09ff2becba064037a9c4e2886cee0f3cd552b551587b1885bab7a8780"
+    },
+    {
+      "name": "input-one-bit-191",
+      "input_sha256": "9e36673a278e023992b653aa0683ce64ba7cce51239e091c80d98bc627b45a00",
+      "output": "2f32b3a6d607465a774e3b444b6fbadbdce0d16939162bcc6330b4a9a37f67d4"
+    },
+    {
+      "name": "input-one-bit-192",
+      "input_sha256": "013f21dd7052786e2c338b57f23ec2c7feb0c12f7b3b28fbb5affaca27103f51",
+      "output": "e51212d5fad290c60f9941111ca7e340fc89444191226575c0d7aa29e7bd0866"
+    },
+    {
+      "name": "input-one-bit-255",
+      "input_sha256": "63794a3bf8875ac2c32ba6238d27e7e15e56a3b794b8d2d6aec82faef2360e3a",
+      "output": "17275805ebd9a9d08cafcb3d0a0988c09c8d7f1f2db568466b62a68e02857246"
+    },
+    {
+      "name": "fresh-first-byte-0",
+      "input_sha256": "7c3c2c5b5164cc0886c9ae803b7cb55d1736f15c672f39a9c7c126de6e2cb20c",
+      "output": "f8401dd7391320d0b7bb284ef0edaf814ff7e8026e4a430f2ec3eee530ec364d"
+    },
+    {
+      "name": "fresh-first-byte-1",
+      "input_sha256": "60129b392fdd018b0a721405a122e7c56da0801cb432a5b807f17df46e45866c",
+      "output": "600566457e53f65b674e4f8e20597fba5f5dbd5e498b4191e5eea62394ca6eaf"
+    },
+    {
+      "name": "fresh-first-byte-2",
+      "input_sha256": "ada35e1416c7a3b355311d1494aff8f6ec2709b468039369068594a49bcefcbe",
+      "output": "ac85f15cf052897495df55cc59ef17070cc37d4900969940035f3cc5a3069bb0"
+    },
+    {
+      "name": "fresh-first-byte-3",
+      "input_sha256": "02e735203b33c93439914d42a5eee4a22f9caaa82a778b953f4382f3253c6d91",
+      "output": "8883ae9af7cf65de5833bd2bc874ac60cab689bd2cbde4a3d164e953adc181af"
+    },
+    {
+      "name": "fresh-first-byte-127",
+      "input_sha256": "77ef574b283987fd283e4b9dfe074060c10aad051542c15a188461a778b0f80c",
+      "output": "0def0fecc29965859be34e059b9d372923fe58107359909887b717673d1f01ec"
+    },
+    {
+      "name": "fresh-first-byte-128",
+      "input_sha256": "df0b335c6b595f900b52df53c4f390730f75bbc8ef6572569cbca565b7d7f236",
+      "output": "0d4484e208c31e0feeb623adf64cd68e9136171681739038a59b712c93909455"
+    },
+    {
+      "name": "fresh-first-byte-254",
+      "input_sha256": "d6a262a7845e6967d1765c603fbe8f9b18c79018117b6adf74dd8160a12deedf",
+      "output": "cfda56e7dc4a692576d975952c34bc6c2b3251d28764872f7051d67fb3b50eb9"
+    },
+    {
+      "name": "fresh-first-byte-255",
+      "input_sha256": "dd5fa3df5431173f7f0179f81654895d4956c4b17bab0a7287339c6edba8d269",
+      "output": "58b275369becbc40d4778fef112b9849c428947004bf9fbad77d57cb9e064087"
+    },
+    {
+      "name": "fresh-0",
+      "input_sha256": "5ce98fe3832493d922ff644f40e983297449f3817b4a45e0dc35a989fb298629",
+      "output": "9f4b5febb85a846a82eb2d39471d83cc38acee60e18c5317320518f9714b71f1"
+    },
+    {
+      "name": "fresh-1",
+      "input_sha256": "d2cf0784cb2ff437de1b1e317287b74ac283ff50c9e435cd09dd47ca626cfec4",
+      "output": "b2c4f269809b3dba300b32252c7d103ec9a62e590421935b604454b10637d2cf"
+    },
+    {
+      "name": "fresh-2",
+      "input_sha256": "90caef213aa09144ec26665831bc2374109539c4323b9eeb4eccb85b7ec5ec2b",
+      "output": "2931261177231b082e9da45ed884ed1fe2e8e1b0db7191f578083e819a867054"
+    },
+    {
+      "name": "fresh-3",
+      "input_sha256": "5cef45eadcbfd06b3e52e5af80ba3ef277fc9ab04b52fc93a96880edf09c6cff",
+      "output": "4d5755d9ca1b2dcc1b06b4d6bdb0a4d05543f9edbfae7613a377bc09ac34e99e"
+    },
+    {
+      "name": "fresh-4",
+      "input_sha256": "d550c572ed8b1f56b496c2ea53b3de5862a046d23fc133d8b3ee87db06a4a9b0",
+      "output": "cabaf2997f488119d6d4c06365efac0cf0405e1c5473175181da95658e8f9b2a"
+    },
+    {
+      "name": "fresh-5",
+      "input_sha256": "0cb8c5fbff8f0c00866a8003847223223ac1e56760243ce36b33951837e873d2",
+      "output": "fa31e466d49a288a1c8f3f360d0f69d1038fd9e7eaa5a1ca2d5b06711ae2035b"
+    },
+    {
+      "name": "fresh-6",
+      "input_sha256": "736752c44ba2a21dbcadffa9ed67ce87270c38a4b7e604b7d6f74931c1b35747",
+      "output": "77b2cc2f5d97f835603650acbcdbd7d7204673348140bae6ec2783b292b218c2"
+    },
+    {
+      "name": "fresh-7",
+      "input_sha256": "c718b3f61c3a3ba995009798194769da21118660533049745284b27c9d02151e",
+      "output": "80484389d9a9645a4fd3f001646d552f1d6e651ee493d89dbb132414e1523926"
+    },
+    {
+      "name": "fresh-8",
+      "input_sha256": "110c45891befee391be6f06412f8b79c8722a32bfba2d7cc8aad16a96df023cf",
+      "output": "af3626cda0ae417a9e0290e5b2da2369b0827dcc9935f6c3d4e071772a66866a"
+    },
+    {
+      "name": "fresh-9",
+      "input_sha256": "e30609d951939067c5cee3dda74d2a09a39c6cb9ee6b2d14329eee33d747ecea",
+      "output": "576341655b9865b252b67aa27d95cd656afd029591a7b5cc654e03e5bbdb76a1"
+    },
+    {
+      "name": "fresh-10",
+      "input_sha256": "d98b7955d00b0564cf18f723de2309457d6736359953193d06ff2b555c7c04b8",
+      "output": "8da5f9d0d0fb9e858ff7b5d901ac77bec8aa8296a1fb55d5e7181db0396490ac"
+    },
+    {
+      "name": "fresh-11",
+      "input_sha256": "01e3bdd4560466c11c793dde5046a8151e12d9a36775c5376762de6de039853f",
+      "output": "dc225ae5e5d34793310e9be7f9939400adad14ee14b77409eea40372aabb9895"
+    },
+    {
+      "name": "fresh-12",
+      "input_sha256": "c48b6308fe17c90b07a609d0f246fb70750d121858736654be6bb034b5de4edb",
+      "output": "c66f0908689398f15e36469a3a4b30739d7be572dc682bc6e7ddc10161a3e65e"
+    },
+    {
+      "name": "fresh-13",
+      "input_sha256": "120aa45d6a8bf10720d83ca9fa422ae0e2f5f69741a7b6210fb13b8ebb2bd260",
+      "output": "d0357d0d6d0951afd9803bfb614d67f19d1f1cd00a6d9bec4388779e339933b3"
+    },
+    {
+      "name": "fresh-14",
+      "input_sha256": "6e35fdd915b576fc5616184797a8f33fb10862735daa101f7ae6a8c3bfb34b94",
+      "output": "87f2c300283cdeadfad2a49945d8765d2b72ced09cebd3195139bca3b2cf68d2"
+    },
+    {
+      "name": "fresh-15",
+      "input_sha256": "f95938be81c64a8e692fbfcb13a15cc195626b98c3fd2297d27e2ce44da1b993",
+      "output": "326a0ed7a5406fcebb0464ac2e1a740d3af4e42420a1d81e82aca7f5ab0e32a5"
+    }
+  ],
+  "known_bits": "Conservative per-bit carry/Boolean propagation; no input-derived partial evaluation",
+  "abi": "Four input ECALL2, eight output ECALL3 and exit ECALL93; normalizer and layout unchanged",
+  "register_memory": "27 allocatable integer registers upper bound excluding zero/ra/sp/gp/tp; data compression requires16 schedule+8 working+8 feed-forward words before temporaries, so allocation/storage must be costed. State cut payload8*u32=32bytes. Clean boundary eight loads/stores each at most one instruction when base displacement fits; codegen and call saves measured separately."
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "shared",
+    "nodes": 132,
+    "initial_model": 388,
+    "final_model": 388,
+    "sweeps": 1,
+    "labels": {
+      "D": 132
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  },
+  {
+    "name": "lane0",
+    "nodes": 843,
+    "initial_model": 2269,
+    "final_model": 2269,
+    "sweeps": 1,
+    "labels": {
+      "D": 843
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  },
+  {
+    "name": "lane1",
+    "nodes": 831,
+    "initial_model": 2208,
+    "final_model": 2208,
+    "sweeps": 1,
+    "labels": {
+      "D": 831
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  },
+  {
+    "name": "lane2",
+    "nodes": 831,
+    "initial_model": 2208,
+    "final_model": 2208,
+    "sweeps": 1,
+    "labels": {
+      "D": 831
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  },
+  {
+    "name": "data_block",
+    "nodes": 973,
+    "initial_model": 2689,
+    "final_model": 2689,
+    "sweeps": 1,
+    "labels": {
+      "D": 973
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  },
+  {
+    "name": "padding_block",
+    "nodes": 840,
+    "initial_model": 1862,
+    "final_model": 1862,
+    "sweeps": 1,
+    "labels": {
+      "D": 840
+    },
+    "scope": "Coordinate descent in the declared node-template model; constants/registers/memory/ABI excluded. No optimality or universal lower-bound claim."
+  }
+]
