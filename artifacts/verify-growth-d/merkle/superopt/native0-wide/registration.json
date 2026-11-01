@@ -1,0 +1,36 @@
+{
+  "scope": "finite local deletion/rewire neighborhood, exact3/4 shift-mutation cells; allu32 represented as32x32 linear maps; no universal lower bound",
+  "sigma": 0,
+  "minimum_mutations": 3,
+  "maximum_mutations": 4,
+  "duplicate_policy": "program instances across overlapping cells, not unique programs",
+  "native_source_sha256": "bc48c67d53cf04ac09dd289974075da4e876b334722f6165d0ea30ba56c9913b",
+  "driver_sha256": "2e8d2be6ee3cd9525ffeaba4b078caed9096b8fa67ed05a9504b4a8e05b28f71",
+  "binary_sha256": "bef61d4fcd8c37eeade7991737eece5a3abf691a78c23533e0789c36c4010cdf",
+  "compiler_version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "host": {
+    "system": "Linux",
+    "node": "cab0300c2a97",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "compile": {
+    "argv": [
+      "c++",
+      "-O3",
+      "-std=c++17",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/linear-sweep.cpp",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/native0-wide/linear-sweep"
+    ],
+    "exit": 0,
+    "wall_s": 1.8428926579654217,
+    "cpu_s": 1.570276,
+    "peak_rss_kib": 100012
+  }
+}

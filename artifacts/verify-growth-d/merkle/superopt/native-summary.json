@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-01T13:33:16.107170+00:00",
+  "kind": "evidence",
+  "outcome": "finite local null; no new guest gain",
+  "scope": "single instruction deleted from known7 kernels; all uses rewired to one prior SSA value; unchanged remaining opcodes; all legal remaining shift-immediate assignments, with overlapping cells counted as instances",
+  "excluded": "other DAG wiring/topologies, arithmetic, nonlinear Boolean operations, constants/memory, alternate state representations and full guest algorithms; no universal lower bound",
+  "arms": [
+    {
+      "sigma": 0,
+      "old_cells": 317,
+      "new_cells": 107,
+      "union_cells": 424,
+      "old_instances": 490211,
+      "new_instances": 165412864,
+      "union_instances": 165903075,
+      "matches": 0,
+      "native_resource": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/native0-wide/linear-sweep",
+          "search",
+          "0",
+          "3",
+          "4"
+        ],
+        "exit": 0,
+        "wall_s": 12.335740026086569,
+        "cpu_s": 11.813146999999999,
+        "peak_rss_kib": 20608
+      },
+      "native_source_sha256": "bc48c67d53cf04ac09dd289974075da4e876b334722f6165d0ea30ba56c9913b",
+      "driver_sha256": "2e8d2be6ee3cd9525ffeaba4b078caed9096b8fa67ed05a9504b4a8e05b28f71",
+      "new_receipt_sha256": "4d4120d10ae2c23bb7da677edd98b93045bca24351de77c089aad13c50dd58ed",
+      "old_receipt_sha256": "e08da1a3ba44614ca8acbed09fe41c9bdea1f69d1ba9429f875f46fcbd73b7ae",
+      "calibration": "2 known7 accepted,2 degraded6 rejected,200 random DAGs\u00d732 basis inputs agree with separate scalar evaluator;317 prior coverage rows match"
+    },
+    {
+      "sigma": 1,
+      "old_cells": 317,
+      "new_cells": 107,
+      "union_cells": 424,
+      "old_instances": 490211,
+      "new_instances": 165412864,
+      "union_instances": 165903075,
+      "matches": 0,
+      "native_resource": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/native1-wide/linear-sweep",
+          "search",
+          "1",
+          "3",
+          "4"
+        ],
+        "exit": 0,
+        "wall_s": 12.646122314035892,
+        "cpu_s": 12.102419,
+        "peak_rss_kib": 20128
+      },
+      "native_source_sha256": "bc48c67d53cf04ac09dd289974075da4e876b334722f6165d0ea30ba56c9913b",
+      "driver_sha256": "2e8d2be6ee3cd9525ffeaba4b078caed9096b8fa67ed05a9504b4a8e05b28f71",
+      "new_receipt_sha256": "c2fded681c6cf6d175bf8f7770ca59577d60394f166a64642622a4750d121cec",
+      "old_receipt_sha256": "ce0dd1dffb7221f52073d70f956e65c3b631df069d513dab798470cb42afc485",
+      "calibration": "2 known7 accepted,2 degraded6 rejected,200 random DAGs\u00d732 basis inputs agree with separate scalar evaluator;317 prior coverage rows match"
+    }
+  ],
+  "broad_smt_result": "both six-op linear SSA searches UNKNOWN after first30s query,9 samples,no proposed candidate",
+  "best_guest_source_commit": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "best_guest_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "best_guest_retired": [
+    17376,
+    17378
+  ],
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "literal_status": "Merkle retired=18278-18280; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "native_calibration_guest": "10 QEMU/native/Python/hashlib seeds;17376-17378retired;strict4096 rejects; calibration only, no gain or integration",
+  "pending": "knowledge_record#6,#7,#8; main-page refresh read deferred, no failures/retries",
+  "next": "seek a topology or state/message representation outside the fully covered local deletion neighborhood; do not rerun the covered cells as new research",
+  "publication_policy": "source/evidence in restricted Git; bounded code/certificate pages pending Knowledge; no scientific completion submission"
+}
