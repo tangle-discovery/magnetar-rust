@@ -356,19 +356,11 @@ impl PublicJson {
         )
     }
 
-    /// Minimal std-only parser for the exact shape we write (order fixed).
+    /// Parse one complete JSON object. Required public fields are strings;
+    /// JSON whitespace, key order and extra metadata are unrestricted. Duplicate
+    /// keys (including escaped aliases) and trailing content are rejected.
     pub fn from_json(s: &str) -> Result<PublicJson, WireError> {
-        let get = |key: &str| -> Result<String, WireError> {
-            let pat = format!("\"{key}\": \"");
-            let i = s.find(&pat).ok_or(WireError::Json)? + pat.len();
-            let j = s[i..].find('"').ok_or(WireError::Json)? + i;
-            Ok(s[i..j].to_string())
-        };
-        Ok(PublicJson {
-            program_hex: get("program")?,
-            input_hex: get("input")?,
-            output_hex: get("output")?,
-        })
+        crate::public_json::parse(s)
     }
 }
 
