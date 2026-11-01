@@ -1,0 +1,110 @@
+{
+  "utc": "2026-11-01T04:20:45.595187+00:00",
+  "argv": [
+    "artifacts/verify-growth/recovery-b/keccak/build-arms.py",
+    "theta-cycle",
+    "theta-cycle"
+  ],
+  "rows": [
+    {
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-Tguests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/keccak-f1600.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-O",
+        "-C",
+        "panic=abort",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/native-run.rs",
+        "--extern",
+        "mvm=target/release/libmvm.rlib",
+        "-L",
+        "dependency=target/release/deps",
+        "-o",
+        "/home/agent/workspace/repo/target/recovery-b-keccak-native"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-O",
+        "-C",
+        "panic=abort",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/native-normalize-run.rs",
+        "--extern",
+        "normalize=target/release/libnormalize.rlib",
+        "-L",
+        "dependency=target/release/deps",
+        "-o",
+        "/home/agent/workspace/repo/target/recovery-b-keccak-normalize-native"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "hashes": {
+    "artifacts/verify-growth/recovery-b/keccak/theta-cycle/main.rs": "58b480ea010fe75b0e536a2c96c608639a2016d5056130debfd2a3405a1d8ad4",
+    "artifacts/verify-growth/recovery-b/keccak/theta-cycle/keccak-f1600.elf": "01197a57b3230022c50d54fcaea3d11f8e236d0dda2a7ec85320f383b5932640",
+    "artifacts/verify-growth/recovery-b/keccak/native-run.rs": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7",
+    "target/recovery-b-keccak-native": "7b71762cb23388306327eb1d3cda6a6cd0a5539537ff6f6de6d94c1d8de903ef",
+    "artifacts/verify-growth/recovery-b/keccak/native-normalize-run.rs": "4c769523139bb596ba4eb1ff14434cfd7f421d212bbc64e76fee863cd0d9f784",
+    "target/recovery-b-keccak-normalize-native": "8a40237d99f712def7d9e6222a57196acd4697b93e739639780738427266d64b"
+  }
+}
