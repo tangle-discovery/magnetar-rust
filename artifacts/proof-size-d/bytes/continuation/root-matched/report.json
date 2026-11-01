@@ -185,6 +185,14 @@
       "cpuset.cpus.effective": "0-15\n"
     }
   },
+  "replay_compiler": {
+    "identity": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "compiler_file_sha256": "b719e7d28d3ca805366086ead0c02d14f3ccf60b8cde178209a216198d829e66"
+  },
+  "replay_geometry_diagnostic": {
+    "binary_sha256": "36514b6461b571de2b83978bab586cd029c4508c6fe3bb593cae1a2cc19d7276",
+    "source_sha256": "9dd9c0d9b7ff89ee7a7b12ae6fcb64bd73ab182dc22f632dc3762fa060969397"
+  },
   "scope": "source-bound byte cost and local verifier controls only; no speed or codec gain; original after verifier hash differs from fresh same-code replay binary",
   "security_bits_established": 0,
   "security_bits_target": 120,

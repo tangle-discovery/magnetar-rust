@@ -1,0 +1,140 @@
+{
+  "source_commit": "2df14394bb5985d1d5a8541a771b995ee8f378c9",
+  "crates_tree": "5d8a9daad3a4860177f9655170b4601b4c5e56e9",
+  "rustc_vv": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cargo_version": "cargo 1.90.0 (840b83a10 2025-07-30)\n",
+  "compiler": {
+    "path": "/home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa"
+  },
+  "frozen_binaries": {
+    "magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed"
+  },
+  "build_command": [
+    "env",
+    "-u",
+    "RUSTC_WRAPPER",
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "protocol_source": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61 including52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "production_diff_command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "3d17c0b",
+    "2df14394",
+    "--",
+    "crates",
+    "guests",
+    "Cargo.toml",
+    "Cargo.lock",
+    ".cargo",
+    "vendor",
+    "scripts/check-current-binding.py"
+  ],
+  "production_diff_exit": 0,
+  "proof_files": {
+    "proof.bin": {
+      "bytes": 905332,
+      "sha256": "600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f"
+    },
+    "public.json": {
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b"
+    }
+  },
+  "seed32_hex": "cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "prover_argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/frozen-bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/e20/public.json"
+  ],
+  "original_host": "f2169e384587",
+  "original_uname": [
+    "Linux",
+    "f2169e384587",
+    "6.8.0-147-generic",
+    "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "original_cpu_models": [
+    "AMD EPYC-Genoa Processor"
+  ],
+  "original_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "original_cgroup": {
+    "cpu.max": "800000 100000",
+    "cpu.stat": "usage_usec 210798646\nuser_usec 176451285\nsystem_usec 34347360\ncore_sched.force_idle_usec 0\nnr_periods 2567\nnr_throttled 7\nthrottled_usec 202051\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "17179869184",
+    "memory.current": "1943592960",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "original_input_files": [
+    {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "bytes": 4228,
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/input.bin",
+      "bytes": 32,
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/freeze.json",
+      "bytes": 217026,
+      "sha256": "b93a5e21ef5e818dbeb836d4feda3db4967a0889885cdb0c1ea99c3b65ddb9da"
+    }
+  ],
+  "metadata_receipt_sha256": "68d49243120682a8b08f0650d38a1b74c9c15337d60678fd73ca3fadf5e2afdf",
+  "freeze_receipt_sha256": "b93a5e21ef5e818dbeb836d4feda3db4967a0889885cdb0c1ea99c3b65ddb9da",
+  "scope": "original saved native run metadata bound to exact byte accounting; no duplicate prove, no normalized timing or security claim"
+}

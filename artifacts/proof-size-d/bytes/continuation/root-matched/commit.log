@@ -1,0 +1,34 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba ced1d73] Independently bind root terminal pair and reuse immutable proof evidence
+ 32 files changed, 34989 insertions(+)
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/commit-publication-state.log
+ mode change 100644 => 100755 artifacts/proof-size-d/bytes/continuation/current-verify
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/push-publication-state.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-anatomy.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-anatomy.json.gz.b64
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-honest.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-modified-prefix.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-wrong-budget.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-wrong-key.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-wrong-output.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/after-wrong-output.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-anatomy.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-anatomy.json.gz.b64
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-honest.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-modified-prefix.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-wrong-budget.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-wrong-key.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-wrong-output.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/before-wrong-output.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/commands.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/first-native-error.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/knowledge-rerun.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/measure.py
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/params.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/publication-process.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/report.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/rerun.py
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/resume.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/run.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/source-mpcs-identity.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/trace.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/trace.log

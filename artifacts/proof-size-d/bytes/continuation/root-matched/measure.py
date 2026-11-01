@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import time
 
@@ -89,10 +90,13 @@ def main():
     assert before['total_bytes']==489492 and after['total_bytes']==504564
     assert delta['Mosaic']==15072 and sum(delta.values())==15072
     assert all(v==0 for k,v in delta.items() if k!='Mosaic')
+    compiler=run('replay-compiler',['rustc','-Vv']).decode()
     report=dict(cases=rows,elf=dict(path='guests/fibonacci.elf',sha256=sha(elf),bytes=elf.stat().st_size),
         requested_cycles=8192,retired_rv64i=258,padded_micro_rows=512,halted_rows=254,
         delta_bytes=15072,section_delta=delta,terminal_oracle_bytes=sum(x['bytes'] for x in ad['leaves'] if 'disclosed_terminal_oracle' in x['label']),
         replay_host=dict(affinity=sorted(os.sched_getaffinity(0)),cgroup={n:(Path('/sys/fs/cgroup')/n).read_text() for n in ['cpu.max','memory.max','cpuset.cpus.effective']}),
+        replay_compiler=dict(identity=compiler,compiler_file_sha256=sha(Path(shutil.which('rustc')).resolve())),
+        replay_geometry_diagnostic=dict(binary_sha256=sha(BYTES/'continuation/native_receipt'),source_sha256=sha(BYTES/'native_receipt.rs')),
         scope='source-bound byte cost and local verifier controls only; no speed or codec gain; original after verifier hash differs from fresh same-code replay binary',
         security_bits_established=0,security_bits_target=120,dispute='c309bb08b9af remains open')
     dump(HERE/'report.json',report)

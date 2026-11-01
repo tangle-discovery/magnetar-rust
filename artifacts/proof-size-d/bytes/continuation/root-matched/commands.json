@@ -14,7 +14,7 @@
     "cwd": "/home/agent/workspace/repo",
     "exit_code": 0,
     "expected_exit": 0,
-    "elapsed_s": 0.0075984200011589564,
+    "elapsed_s": 0.010173965001740726,
     "log": "source-mpcs-identity.log"
   },
   {
@@ -28,7 +28,7 @@
     "cwd": "/home/agent/workspace/repo",
     "exit_code": 0,
     "expected_exit": 0,
-    "elapsed_s": 0.0026326209990656935,
+    "elapsed_s": 0.0030763030008529313,
     "log": "trace.log"
   },
   {
@@ -47,7 +47,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 0,
     "expected_exit": 0,
-    "elapsed_s": 0.038210491999052465,
+    "elapsed_s": 0.036554300000716466,
     "log": "before-honest.log"
   },
   {
@@ -66,7 +66,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.008909195999876829,
+    "elapsed_s": 0.02255693400002201,
     "log": "before-modified-prefix.log"
   },
   {
@@ -85,7 +85,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.020814072999201017,
+    "elapsed_s": 0.02044549700076459,
     "log": "before-wrong-output.log"
   },
   {
@@ -104,7 +104,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.004395288000523578,
+    "elapsed_s": 0.010560359001829056,
     "log": "before-wrong-budget.log"
   },
   {
@@ -123,7 +123,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.0038314890007313807,
+    "elapsed_s": 0.0033181180006067734,
     "log": "before-wrong-key.log"
   },
   {
@@ -142,7 +142,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 0,
     "expected_exit": 0,
-    "elapsed_s": 0.04198648700185004,
+    "elapsed_s": 0.05478009700163966,
     "log": "after-honest.log"
   },
   {
@@ -161,7 +161,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.008564798001316376,
+    "elapsed_s": 0.019964151000749553,
     "log": "after-modified-prefix.log"
   },
   {
@@ -180,7 +180,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.008357694998267107,
+    "elapsed_s": 0.013826277001498966,
     "log": "after-wrong-output.log"
   },
   {
@@ -199,7 +199,7 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.004348318998381728,
+    "elapsed_s": 0.010279433998221066,
     "log": "after-wrong-budget.log"
   },
   {
@@ -218,7 +218,19 @@
     "cwd": "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/continuation/root-matched",
     "exit_code": 1,
     "expected_exit": 1,
-    "elapsed_s": 0.004710995999630541,
+    "elapsed_s": 0.002317337999556912,
     "log": "after-wrong-key.log"
+  },
+  {
+    "label": "replay-compiler",
+    "argv": [
+      "rustc",
+      "-Vv"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "elapsed_s": 0.022516313001688104,
+    "log": "replay-compiler.log"
   }
 ]

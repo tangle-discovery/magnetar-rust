@@ -1,0 +1,64 @@
+# Proof bytes: inherited 2²⁰ bound; root terminal cost reproduced
+
+Inherited byte anatomy is historical until exact source and workload are bound.
+
+Continue the protocol premise repairs before size tuning. The inherited-source 2²⁰ proof is **905,332 B**, including **566,152 B of Mosaic**, or **291,956 B above 599 KiB** (613,376 B). The root's exact terminal-repair pair independently reproduces **489,492 → 504,564 B**, an increase of **15,072 B entirely in Mosaic**. No codec gain or paper-scale qualification is claimed. Complete established security remains **0**, target **120**; required gaps and dispute **c309bb08b9af** remain open.
+
+| Diagnostic | Request | Retired | Padded rows | Halted rows | Full proof B | Mosaic B |
+|---|---:|---:|---:|---:|---:|---:|
+| Historical scale e20 | 1,048,576¹ | 732,652 | 1,048,576 | 315,924 | 956,804 | 595,112 |
+| Inherited occupied scale e12 | 4,096 | 3,141 | 4,096 | 955 | 537,876 | 287,016 |
+| Inherited occupied scale e14 | 16,384 | 11,727 | 16,384 | 4,657 | 675,060 | 402,120 |
+| Inherited occupied scale e20 | 1,048,576 | 732,652 | 1,048,576 | 315,924 | **905,332** | **566,152** |
+| Root matched, before | 8,192 | 258 | 512 | 254 | **489,492** | **271,752** |
+| Root matched, repaired | 8,192 | 258 | 512 | 254 | **504,564** | **286,824** |
+| Separate small case, before | 8,192 | 108 | 128 | 20 | 457,236 | 261,576 |
+| Separate small case, repaired | 8,192 | 108 | 128 | 20 | 460,020 | 264,360 |
+
+¹ The historical request is runner metadata, not a field in the old proof. The inherited short commission proofs at requests 4096 and 16384 both occupy 128 rows and have 457,236 B; they exercise budget binding, not occupied-trace growth. Scale e12/e14 use separately calibrated ELFs. The e20 execution is 69.87% active, so requested rows must not be reported as retirements. No duplicate e20 prove was run.
+
+The earlier 2,784 B repair cost belongs to the separate 108-retirement case. The root pair uses seed32 `1e4d995c752dd3888a5f6dfabe648af6a5b40ed2fb52f046d0ce6a0d03d7c2da`, the same ELF/input/public/request on both sides, and changed VK roots; both keys are 155 B. It is not the zero or sequence-seed baseline.
+
+## Exact byte conservation
+
+| Payload B | Historical e20 | Inherited e20 | Root before | Root repaired |
+|---|---:|---:|---:|---:|
+| requested_cycles | absent | 4 | 4 | 4 |
+| VS | 12,216 | 11,788 | 8,884 | 8,884 |
+| registers | 96,560 | 96,564 | 56,216 | 56,216 |
+| RAM | 118,204 | 118,208 | 81,512 | 81,512 |
+| tape | 51,800 | 40,316 | 27,248 | 27,248 |
+| scan | 43,820 | 43,824 | 25,784 | 25,784 |
+| state | 2,344 | 4,344 | 2,584 | 2,584 |
+| shift | 7,936 | 7,940 | 5,784 | 5,784 |
+| store | 8,524 | 8,528 | 4,964 | 4,964 |
+| Shout | 20,232 | 7,604 | 4,700 | 4,700 |
+| Mosaic | 595,112 | 566,152 | 271,752 | 286,824 |
+| Frame | 56 | 60 | 60 | 60 |
+| **Full file** | **956,804** | **905,332** | **489,492** | **504,564** |
+
+Frame includes the 16-byte MAGP header and every top-level u32 length prefix. Every nested count, round coefficient, point, terminal, root, opened row and Merkle path is a leaf range. There is zero unpartitioned remainder. The inherited e20 proof has 4,227 ranges; the root pair has 2,816 and 2,818.
+
+The root Mosaic partition is G **223,148 → 239,532** (+16,384), ROM **29,196 → 27,852** (−1,344), RAM0 **19,404 → 19,436** (+32), plus its unchanged 4-byte ROM subframe. Explicit terminal vectors add 16,448 B; the ROM schedule removes 96 B of round coefficients and 1,280 B of Merkle paths. Net **+15,072 B**. Equivalently, all F256 bytes grow **246,336 → 262,688** and paths shrink **60,032 → 58,752**; every other encoding category is unchanged.
+
+The inherited e20 proof independently sums as magic 4 + all u32 8,752 + F256 368,480 + F128 329,728 + roots 64 + paths 198,304 = **905,332 B**. Mosaic is G 517,548 + ROM 29,196 + RAM0 19,404 + subframe 4 = **566,152 B**. It carries three complete evaluation arguments, preserving the literal-one-total-PCS gap. With Mosaic fixed, the total bar leaves only 47,224 B for measured non-Mosaic 339,180 B. This is an accounting constraint, not an optimization certificate.
+
+## Source, machine and checks
+
+The historical artifact was recovered from archive `6cbfd793a75c591e596f41ef25798c22c4b566b2`, `benches/scale/diet6-rebase`, naming source `8c23ae4c71cc275f7bd0620b6081d53868bf5dd5`. Exact-source replay accepted it. Recorded hardware: AMD RYZEN AI MAX+395, Linux 7.0.0-38, 24 reported cores, 16 GiB cgroup. Original compiler/binary hash, reserved cores and CPU quota remain **UNKNOWN**. The historical-to-inherited difference −51,472 B spans source versions and hardware; it is not a codec or speed claim. [Historical recovery](../artifacts/proof-size-d/bytes/historical-25b/recovery.json.md) and [replay](../artifacts/proof-size-d/bytes/historical-25b/replay-receipt.json.md) are retained, along with the predecessor `1c590ad5e690b4aba93538600bed2119819caccc` and parent's independent old-partition check `27aeec391097f47fb8f0f92aeb77499a74c19c0b`.
+
+The inherited e20 source is `2df14394bb5985d1d5a8541a771b995ee8f378c9`, crates tree `5d8a9daad3a4860177f9655170b4601b4c5e56e9`, identical in production inputs to `3d17c0b` including tape `52c1519`. Original prover SHA256 `a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5`; proof SHA256 `600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f`. Original rustc 1.90.0 / LLVM 20.1.8; compiler SHA256 `e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa`. ELF SHA256 `a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66`; seed32 `cdbacda67bc49a768568ae200f1dc78f40532597d874a09d6650bee19eae03a2`. Original AMD EPYC-Genoa, quota 800000/100000, affinity 0–15, memory cap 17,179,869,184 B, eight Magnetar threads. [Frozen binding](../artifacts/proof-size-d/bytes/continuation/root-matched/inherited-e20-binding.json.md) retains the exact command and compiler identity.
+
+The root pair binds source **fcb98c5541c7782a44e5a4944f538a75579559dd → 442edfac066b3a0321770fbd220f60770e9b51fd**, proof hashes **81260ba99e19adca18545506932c1ae1e27e3283431872ce58b1d3ce9392bf68 → f3f04ca6195bbb3dc9eb9351a68a10ad03377585b926a86500c59f43cdafcfb8**. Both original receipts record host `947a2fce6346`, AMD EPYC-Genoa, rustc 1.90.0 / LLVM 20.1.8, quota 800000/100000, cpuset 0–11, 16 GiB cap. Original compiler-file SHA is **UNKNOWN**. Exact original prover/preprocessor/verifier hashes, ELF, native commands and hardware are in the [pair binding](../artifacts/proof-size-d/bytes/continuation/root-matched/report.json.md).
+
+Independent native replay accepts both root proofs and rejects each modified-prefix proof, wrong output, wrong budget and cross-program VK: **10 controls**. The after replay uses rustc 1.99.1 with byte-identical PCS source to 442edfa; its binary differs from the original and is recorded separately. A copied verifier's missing execute bit was repaired without changing its bytes; the exact first error is retained. No production file, shared interface or acceptance check was edited.
+
+The required locked offline build passed; selfcheck was **14/14**, help and the supported current-binding invocation passed. Raw [gate commands](../artifacts/proof-size-d/bytes/continuation/root-matched/required-gates.json.md) and [logs](../artifacts/proof-size-d/bytes/continuation/root-matched/required-gate-logs.json.md) retain scope. Keccak and Merkle still fail at 4096 instructions. The external rc4 verdict remains NOT SOLVED on strict Keccak; these diagnostics do not qualify the paper metrics. Paper per-round statistical error, a composed interactive bound, and concrete-adversary noninteractive scenarios remain separate.
+
+## Rerun and next route
+
+The frontmatter argv was executed from a local materialized Knowledge store root. It reuses immutable owner proof pages, reproduces these three complete partitions and refuses nine degraded cases. Native verifier logs are separate observations. New [rerun code](../artifacts/proof-size-d/bytes/continuation/root-matched/rerun.py.md), [native replay code](../artifacts/proof-size-d/bytes/continuation/root-matched/measure.py.md), [commands](../artifacts/proof-size-d/bytes/continuation/root-matched/commands.json.md), [output](../artifacts/proof-size-d/bytes/continuation/root-matched/knowledge-rerun.json.md) and compressed full leaf maps accompany this page. Unchanged binary pages are linked, not republished.
+
+Runtime actor `magnetar-rust-sandbox-20261101d:s2:s4`; authenticated nativeSandboxID `sandbox-b443c9e3a5ba`. [Resume receipt](../artifacts/proof-size-d/bytes/continuation/root-matched/resume.json.md) confirms all 23 canonical file digests still match the early receipt. Native gpt-6.1-sol/OAuth is observed; xhigh/subscription is declared. Billing and other workers' live status remain UNKNOWN. The early Knowledge write and several reads failed behind the shared mutation lock; a coordinator retry also failed after returning a pending receipt. [Exact process evidence](../artifacts/proof-size-d/bytes/continuation/root-matched/publication-process.json.md) is preserved; pending requests are not successes. Source and evidence are committed on the configured worker branch.
+
+Next: consume the prover/PCS owner's checked terminal-repair e20 proof and receipt when available; use this terminal-aware partition and the same native rejection gates. Its size remains **UNKNOWN**. Regime closure precedes tuning, and no primitive edit or duplicate e20 prove is authorized by this accounting handoff.
