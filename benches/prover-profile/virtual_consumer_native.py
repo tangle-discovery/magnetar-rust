@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import struct
 import subprocess
 import time
 
@@ -34,8 +35,8 @@ def main():
     parser.add_argument("--repo", default=".")
     parser.add_argument("--bin", default="target/release")
     parser.add_argument("--out", required=True)
-    parser.add_argument("--guest", default="guests/committed/fibonacci.elf")
-    parser.add_argument("--other-guest", default="guests/committed/hot-cell-increment.elf")
+    parser.add_argument("--guest", default="guests/fibonacci.elf")
+    parser.add_argument("--other-guest", default="guests/hot-cell-increment.elf")
     parser.add_argument("--cycles", type=int, default=8192)
     args = parser.parse_args()
     root = Path(args.repo).resolve()
@@ -58,6 +59,10 @@ def main():
     assert call("preprocess", [pp, "--program", guest, "--vk", vk]) == 0
     assert call("prove", [prover, "--program", guest, "--input", seed, "--cycles", args.cycles,
                           "--proof", proof, "--public", public]) == 0
+    header = proof.read_bytes()[:16]
+    assert header[:4] == b"MAGP" and len(header) == 16
+    version, log_t, retired = struct.unpack_from("<III", header, 4)
+    assert version == 1 and log_t <= 24 and retired <= args.cycles
 
     def verify_args(key=vk, pf=proof, instance=public, cycles=args.cycles):
         return [verifier, "--vk", key, "--proof", pf, "--public", instance, "--cycles", cycles]
@@ -108,6 +113,7 @@ def main():
                   cpu=Path("/proc/cpuinfo").read_text().split("model name", 1)[-1].splitlines()[0],
                   cgroup=cgroup, affinity=sorted(os.sched_getaffinity(0))),
         controls=records, seed_hex=seed.read_bytes().hex(), requested_cycles=args.cycles,
+        trace_header=dict(proof_version=version, log2_t=log_t, padded_rows=1 << log_t, retired=retired),
         files={str(path): dict(bytes=path.stat().st_size, sha256=sha(path)) for path in files},
         threads={key: env[key] for key in ("MAGNETAR_THREADS", "RAYON_NUM_THREADS")},
         CPU_us_per_cycle="UNKNOWN", whole_budget_us=1.6666667, security="conditional")
