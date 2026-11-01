@@ -1,0 +1,38 @@
+{
+  "route": "ledger",
+  "nativeSandboxID": "sandbox-00f2243fea8c",
+  "at_utc": "2026-11-01T10:29:28.634774+00:00",
+  "calls": [
+    {
+      "argv": [
+        "tangle",
+        "sandbox",
+        "get",
+        "sandbox-00f2243fea8c",
+        "--profile",
+        "--json"
+      ],
+      "exit": 1,
+      "response_keys": [
+        "ok",
+        "error"
+      ],
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tangle",
+        "backend",
+        "status",
+        "sandbox-00f2243fea8c",
+        "--json"
+      ],
+      "exit": 1,
+      "response_keys": [
+        "ok",
+        "error"
+      ],
+      "stderr": ""
+    }
+  ]
+}

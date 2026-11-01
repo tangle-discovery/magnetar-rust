@@ -1,0 +1,38 @@
+{
+  "route": "bytes",
+  "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+  "at_utc": "2026-11-01T10:29:28.634224+00:00",
+  "calls": [
+    {
+      "argv": [
+        "tangle",
+        "sandbox",
+        "get",
+        "sandbox-b9e7c48ba4d1",
+        "--profile",
+        "--json"
+      ],
+      "exit": 1,
+      "response_keys": [
+        "ok",
+        "error"
+      ],
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tangle",
+        "backend",
+        "status",
+        "sandbox-b9e7c48ba4d1",
+        "--json"
+      ],
+      "exit": 1,
+      "response_keys": [
+        "ok",
+        "error"
+      ],
+      "stderr": ""
+    }
+  ]
+}

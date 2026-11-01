@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-b9e7c48ba4d1",
+    "--profile",
+    "--json"
+  ],
+  "exit": 1,
+  "response": {
+    "ok": false,
+    "error": {
+      "code": "SANDBOX_KEY_RESOURCE_FORBIDDEN",
+      "subject": {},
+      "what": "This credential is restricted to its sandbox",
+      "cause": "This credential is restricted to its sandbox",
+      "fix": {
+        "command": "tangle --help"
+      },
+      "retryable": null,
+      "status": 403
+    }
+  },
+  "stderr": ""
+}

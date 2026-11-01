@@ -1,0 +1,109 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s2:s2",
+  "status": "running",
+  "assignmentId": "key:proof-size-d-shout",
+  "identity": {
+    "profileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "taskDigest": "sha256:4f01b93d6b8411025dbcba62aca3a4f696cae88a06080387d8be82dd677ab303"
+  },
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "outRef": null,
+  "output": null,
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s2:s2",
+    "status": "running",
+    "live": true,
+    "steerable": true,
+    "startedAt": 1793527345789,
+    "lastActivityAt": 1793529009736,
+    "idleMs": 41708,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793528913140,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528973820,
+        "kind": "turn",
+        "label": "model output"
+      },
+      {
+        "at": 1793528973820,
+        "kind": "tool",
+        "label": "file_change"
+      },
+      {
+        "at": 1793528973821,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793528973821,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528976477,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793528991543,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793529009731,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793529009731,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793529009732,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793529009734,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793529009736,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      }
+    ]
+  }
+}

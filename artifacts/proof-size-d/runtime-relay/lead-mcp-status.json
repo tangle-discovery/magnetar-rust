@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "tangle",
+    "backend",
+    "mcp-status",
+    "sandbox-842a85c41f5b",
+    "--json"
+  ],
+  "exit": 0,
+  "reportedServerNames": [
+    "No MCP servers configured yet. Try `codex mcp add my-tool -- my-command`."
+  ],
+  "scope": "Native backend configuration only; no asserted cause for transient injected Runtime tool availability."
+}

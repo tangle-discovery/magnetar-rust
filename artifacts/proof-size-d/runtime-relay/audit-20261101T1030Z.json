@@ -1,0 +1,90 @@
+{
+  "kind": "one-time-runtime-audit",
+  "requestedBy": "root lead-message50320a35-fea3-40b2-aa7a-eac35713d35b",
+  "scope": "Only this lead's three existing children; no ongoing fleet monitor and no session replacement",
+  "observation": {
+    "bytes": {
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s0",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "idleMs": 3774,
+      "stalled": false,
+      "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+      "physicalEvidence": "Worker authenticated self-identity and own-Sandbox get receipt;8CPU/16384MiB/100GiB. Prior snapshot, not current fleet census.",
+      "servedModel": "gpt-6.1-sol;OAuth observed in native identity receipt",
+      "refSHA": "096ab7a481aec03a4003a78f18db672ceb99e4b0"
+    },
+    "ledger": {
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s1",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "idleMs": 281355,
+      "stalled": true,
+      "nativeSandboxID": "sandbox-00f2243fea8c",
+      "physicalEvidence": "Updated worker materialization records tangle sandbox get exact own ID returned running;25 mounted input/skill hashes.",
+      "refSHA": "16da9ac008ed86e932d5ebae9e1be84c0a638cdd",
+      "action": "Delivered request for current blocker/active command/next route; keep same live session"
+    },
+    "shout": {
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s2",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "idleMs": 41708,
+      "stalled": false,
+      "nativeSandboxID": "sandbox-fe6434786a4f",
+      "physicalEvidence": "Registration is branch-derived;24 mount hashes. Independent own-platform confirmation requested, not yet received in committed registration.",
+      "modelActivity": "Runtime recentActivity records model output at1793528973820",
+      "refSHA": "ae7014e28e6977ad4ba4f0d2febd326dd08172e2"
+    }
+  },
+  "assessment": "Owned Runtime view reports running, not acquiring, for all three, with committed source/evidence work and tool activity. This is not a current independently platform-confirmed three-box census: ledger is flagged stalled and Shout's platform mapping still needs its own receipt.",
+  "blockers": [
+    {
+      "tool": "mcp__agent_runtime_coordination__read_journal",
+      "firstError": "TypeError: tools.mcp__agent_runtime_coordination__read_journal is not a function",
+      "resolution": "Runtime tools returned later in this turn; observe/steer/knowledge tools became available. No native worker was restarted."
+    },
+    {
+      "command": [
+        "tangle",
+        "sandbox",
+        "get",
+        "sandbox-b9e7c48ba4d1",
+        "--profile",
+        "--json"
+      ],
+      "exit": 1,
+      "errorCode": "SANDBOX_KEY_RESOURCE_FORBIDDEN",
+      "status": 403,
+      "what": "This credential is restricted to its sandbox",
+      "resolution": "Do not cross sandbox credential scope; use owned Runtime view and child-own platform receipts."
+    },
+    {
+      "tool": "knowledge_read",
+      "scope": "Batch of7 child work/materialization pages",
+      "result": "Read-only exec batch terminated after it remained pending for multiple waits; no claim those pages were refreshed",
+      "resolution": "Used previously recorded materialization and exact fetched worker-ref files; root can read linked pages later."
+    }
+  ],
+  "instrumentation": "All three Runtime spent/turn/token/USD counters returned0 despite recorded model/tool activity and committed work. Treat cost and true turn counts as UNKNOWN rather than zero.",
+  "rootReportedNativeRepair": {
+    "sourceSHA": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "gate": "PASS all4commands, rootreported",
+    "beforeBytes": 489492,
+    "afterBytes": 504564,
+    "deltaBytes": 15072,
+    "deltaSection": "all Mosaic, rootreported",
+    "rows": 512,
+    "retired": 258,
+    "requested": 8192,
+    "vkBytes": 155,
+    "vkContentsChanged": true,
+    "scope": "Matched root case; independent byte accounting and Shout review remain pending"
+  },
+  "next": "Root resolves ledger's concrete blocker and Shout physical mapping before full concurrency claim. Existing sessions remain live. Byte/ledger/Shout continue source tasks and independent terminal review; no performance qualification.",
+  "establishedBits": 0,
+  "targetBits": 120
+}

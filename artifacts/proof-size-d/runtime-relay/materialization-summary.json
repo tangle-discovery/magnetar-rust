@@ -1,0 +1,68 @@
+[
+  {
+    "role": "bytes",
+    "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b9e7c48ba4d1",
+    "materializationSourcePath": "artifacts/proof-size-d/bytes/identity.json",
+    "reportedIdentity": {
+      "runtime_node": "magnetar-rust-sandbox-20261101d:s2:s0",
+      "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-b9e7c48ba4d1",
+      "HEAD": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "inherited_base": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61",
+      "tape_repair": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+      "served_model": "gpt-6.1-sol",
+      "auth_mode": "oauth",
+      "scope": "native Codex turn observed; full admission and billing unknown; mounted files accessed",
+      "native_identity_evidence": {
+        "nativeSandboxID": "sandbox-b9e7c48ba4d1",
+        "status": "running",
+        "resources": {
+          "cpuCores": 8,
+          "memoryMB": 16384,
+          "diskGB": 100
+        },
+        "source": "authenticated GET /v1/sandboxes/self/identity followed by exact bound sandbox get"
+      },
+      "resources": {
+        "cpuCores": 8,
+        "memoryMB": 16384,
+        "diskGB": 100
+      },
+      "status": "running (authenticated receipt at observation; not a live fleet census)"
+    },
+    "mountsCount": 23,
+    "materializationReceiptCount": 24
+  },
+  {
+    "role": "ledger",
+    "nativeSandboxID": "sandbox-00f2243fea8c",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-00f2243fea8c",
+    "materializationSourcePath": "artifacts/proof-size-d/ledger/materialization.json",
+    "reportedIdentity": {
+      "nativeSandboxID": "sandbox-00f2243fea8c",
+      "identity_basis": "tangle sandbox get sandbox-00f2243fea8c --json, returned id/name/status running",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-00f2243fea8c",
+      "base": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "inherited_base": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61"
+    },
+    "mountsCount": 25,
+    "materializationReceiptCount": 0
+  },
+  {
+    "role": "shout",
+    "nativeSandboxID": "sandbox-fe6434786a4f",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f",
+    "materializationSourcePath": "artifacts/proof-size-d/shout/registration.json",
+    "reportedIdentity": {
+      "nativeSandboxID": "sandbox-fe6434786a4f",
+      "nativeIdentitySource": "configured branch suffix; not an independent platform query",
+      "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f",
+      "checkout": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+      "inherited_base": "3d17c0b2ec5716e6bed9bb5248314d0c178aae61",
+      "tape_base": "52c15195e372abcd736577d2a987f2ce7631dbd6"
+    },
+    "mountsCount": 24,
+    "materializationReceiptCount": 0
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s2:s1",
+  "status": "running",
+  "assignmentId": "key:proof-size-d-ledger",
+  "identity": {
+    "profileDigest": "sha256:efa320a6c57ca98a2f29063b49bfa56d2f29df33a81d37e23acf483501aae4a4",
+    "taskDigest": "sha256:7bb7884e7647e6bc276dab732804980b6be384ac539ecd8e4bb97af344508b6b"
+  },
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "outRef": null,
+  "output": null,
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s2:s1",
+    "status": "running",
+    "live": true,
+    "steerable": true,
+    "startedAt": 1793527292110,
+    "lastActivityAt": 1793528769059,
+    "idleMs": 281355,
+    "stalled": true,
+    "stallAfterMs": 180000,
+    "turns": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793528769051,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769052,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769052,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769053,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769054,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769055,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769055,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769057,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769057,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769058,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769058,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793528769059,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      }
+    ]
+  }
+}
