@@ -10,6 +10,7 @@ pub mod address_bind;
 pub mod budget;
 pub mod c3;
 pub mod engine;
+pub mod ecall_a1;
 pub mod ledger;
 pub mod memshape256;
 pub mod memstages;
@@ -30,6 +31,7 @@ pub mod state_continuity;
 pub mod virtual_batch;
 pub mod virtual_consumer;
 pub mod virtual_state;
+pub mod virtual_memory;
 mod tape_construction;
 pub mod wire;
 

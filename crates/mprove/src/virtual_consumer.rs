@@ -82,6 +82,26 @@ impl Inventory {
     /// Stage queries on real segments are column-first. Auxiliaries use
     /// their own existing PCS coordinate convention and pass through.
     pub fn add_stage(&mut self, claim: StageClaim) -> Result<(), String> {
+        if claim.0 & crate::address_bind::EXACT_COMPONENT != 0 {
+            let index=(claim.0 & !crate::address_bind::EXACT_COMPONENT) as usize;
+            let cubes=self.layout.seg_subcubes();
+            let cube=cubes.get(index).ok_or("virtual consumer exact source index")?;
+            let segment=cube.id.ok_or("virtual consumer exact source is padding")?;
+            let k=cube.log_len as usize;
+            if claim.1.len()!=k+self.layout.log_t as usize {
+                return Err("virtual consumer exact source dimensions".into());
+            }
+            if let Some(own)=owner(segment)? {
+                if self.closed[own.index()] {return Err("exact virtual request arrived after its owner closed".into());}
+                if cube.start!=self.layout.col_base(segment) ||
+                    1u64<<k!=self.layout.alloc_width(segment) as u64 {
+                    return Err("virtual consumer exact virtual source must be whole".into());
+                }
+                self.pending[own.index()].push(VirtualClaim{poly:PolyId::Segment(segment.code()),
+                    point:claim.1[k..].iter().chain(&claim.1[..k]).copied().collect(),value:claim.2});
+            } else {self.direct_stage.push(claim);}
+            return Ok(());
+        }
         let Some(segment)=SegId::from_code(claim.0) else {
             if claim.0 < 100 { return Err("virtual consumer unknown component code".into()); }
             self.direct_stage.push(claim);return Ok(());

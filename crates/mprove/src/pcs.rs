@@ -388,6 +388,14 @@ fn stage_claim_to_component(
     code: u32,
     pt_len: usize,
 ) -> Result<usize, String> {
+    // The same full-layout selector ABI as the root A1 companion. A
+    // direct-only layout must remap these indices through its public map.
+    if code & crate::address_bind::EXACT_COMPONENT != 0 {
+        let i = (code & !crate::address_bind::EXACT_COMPONENT) as usize;
+        return if i < codes.len() && comp_lens.get(i) == Some(&pt_len) {
+            Ok(i)
+        } else { Err("exact Mosaic component index/dimension".into()) };
+    }
     codes
         .iter()
         .zip(comp_lens.iter())
