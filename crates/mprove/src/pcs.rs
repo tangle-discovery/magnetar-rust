@@ -388,6 +388,13 @@ fn stage_claim_to_component(
     code: u32,
     pt_len: usize,
 ) -> Result<usize, String> {
+    // Exact selectors are derived by the verifier from its own layout.
+    if code & crate::ecall_a1::EXACT_COMPONENT != 0 {
+        let i = (code & !crate::ecall_a1::EXACT_COMPONENT) as usize;
+        return if i < codes.len() && comp_lens.get(i) == Some(&pt_len) {
+            Ok(i)
+        } else { Err("exact Mosaic component index/dimension".into()) };
+    }
     codes
         .iter()
         .zip(comp_lens.iter())

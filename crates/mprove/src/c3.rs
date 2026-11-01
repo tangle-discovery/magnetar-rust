@@ -46,7 +46,7 @@ type MemField = F256;
 const MEM_ZERO: F256 = F256::ZERO;
 fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-v1";
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.
@@ -934,6 +934,14 @@ pub fn prove_c3_with_records(
     // ---- STAGE 2: TwistRegs ----
     let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
     regs.aux.clear();
+    // Authenticate all64 x11 bits before each cycle from the same register writes.
+    let a1_base = layout.col_base(marith::layout::SegId::Alu) as usize
+        + marith::visa::alu_bits::EC_A1 as usize;
+    let a1_words: Vec<u64> = (0..t).map(|u| (0..64).fold(0u64, |v, b| {
+        v | ((wb(u, a1_base + b) as u64) << b)
+    })).collect();
+    let (a1_proof, a1_claims) = crate::ecall_a1::prove(&mut ts, &layout, &a1_words, &w_mem.regs)?;
+    drop(a1_words);
     tmark("twist_regs");
     rmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
@@ -1109,6 +1117,7 @@ pub fn prove_c3_with_records(
     tmark("assemble");
     rmark("assemble");
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(a1_claims.iter().map(f_claim));
     stage_claims.extend(continuity_claims);
     stage_claims.extend(
         scan.claims
@@ -1164,7 +1173,7 @@ pub fn prove_c3_with_records(
         retired: retired as u32,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
-        regs_section: memwire::twist_stage_to_bytes(&regs.proof),
+        regs_section: crate::ecall_a1::register_section(&regs.proof, &a1_proof),
         ram_section: memwire::twist_stage_to_bytes(&ram.proof),
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
@@ -1367,7 +1376,8 @@ fn verify_c3_inner(
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let lt = log_t as usize;
     // TwistRegs.
-    let regs_proof = memwire::twist_stage_from_bytes(&p.regs_section)?;
+    let (regs_bytes, a1_proof) = crate::ecall_a1::split_register_section(&p.regs_section, &layout)?;
+    let regs_proof = memwire::twist_stage_from_bytes(regs_bytes)?;
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
@@ -1385,6 +1395,7 @@ fn verify_c3_inner(
     ];
     let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
         .map_err(|e| format!("TwistRegs: {e}"))?;
+    let a1_claims = crate::ecall_a1::verify(&mut ts, &layout, &a1_proof)?;
     tmark("v_twist_regs");
     // TwistRam.
     let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
@@ -1542,6 +1553,7 @@ fn verify_c3_inner(
         &st.lb,
     );
     let mut stage_claims = asm.claims.clone();
+    stage_claims.extend(a1_claims.iter().map(f_claim));
     stage_claims.extend(continuity_claims);
     stage_claims.extend(
         scan_claims

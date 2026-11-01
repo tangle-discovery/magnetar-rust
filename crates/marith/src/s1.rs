@@ -927,6 +927,8 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         );
     }
 
+    b.rows.extend(crate::ecall_output::length_rows(c, b.one, b.reg));
+
     // ---------- binds ----------
     b.lin(
         "bind.valid",
