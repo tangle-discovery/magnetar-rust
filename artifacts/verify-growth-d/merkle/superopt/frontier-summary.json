@@ -1,0 +1,182 @@
+{
+  "utc": "2026-11-01T13:54:46.475031+00:00",
+  "kind": "evidence",
+  "outcome": "scoped finite nulls; no new guest gain",
+  "arms": [
+    {
+      "sigma": 0,
+      "single_deletion_unchanged_opcodes": {
+        "cells": 424,
+        "instances": 165903075
+      },
+      "one_shift_opcode_changed": {
+        "cells": 615,
+        "instances": 2829189120
+      },
+      "combined_instances": 2995092195,
+      "combined_cells": 1039,
+      "hits": 0,
+      "scope": "only registered deletion/rewire families; instances overlap, not unique programs",
+      "opcode_arm_resources": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/opcode0/linear-opcode-sweep",
+          "search",
+          "0",
+          "0",
+          "4",
+          "1"
+        ],
+        "exit": 0,
+        "wall_s": 241.29798716306686,
+        "cpu_s": 221.590897,
+        "peak_rss_kib": 20944
+      },
+      "compact_certificate_sha256": "8ff46d1e2e60d7545be775993c4ebf1f8638fbba56a04784d1965b274b0290ed"
+    },
+    {
+      "sigma": 1,
+      "single_deletion_unchanged_opcodes": {
+        "cells": 424,
+        "instances": 165903075
+      },
+      "one_shift_opcode_changed": {
+        "cells": 615,
+        "instances": 2829189120
+      },
+      "combined_instances": 2995092195,
+      "combined_cells": 1039,
+      "hits": 0,
+      "scope": "only registered deletion/rewire families; instances overlap, not unique programs",
+      "opcode_arm_resources": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/opcode1/linear-opcode-sweep",
+          "search",
+          "1",
+          "0",
+          "4",
+          "1"
+        ],
+        "exit": 0,
+        "wall_s": 241.0203152783215,
+        "cpu_s": 220.81102,
+        "peak_rss_kib": 21068
+      },
+      "compact_certificate_sha256": "26a0b9e3e646d8379f9c5dce631a39d27776363a6543935fa9f10b0121a68516"
+    }
+  ],
+  "broad_six_op_smt": "UNKNOWN timeouts; no candidates or UNSAT verdict",
+  "best_guest_commit": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "best_guest_elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+  "best_guest_retired": [
+    17376,
+    17378
+  ],
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "literal_status": "Merkle retired=18278-18280; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "incumbent_elf_sha256": "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+  "framework_source_base": "017746a9ffdcb19e0018a2963940618de987879d",
+  "framework_unchanged": true,
+  "trace_route_selection": {
+    "scope": "unchanged delivered guest dynamic cost ledger only; hypothetical subtraction does not compute SHA, change ISA costs or prove a universal lower bound",
+    "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+    "recognized_static_sites": 254,
+    "rows": [
+      {
+        "direction": 0,
+        "retired": 17376,
+        "operations": {
+          "add/sub/compare": 3845,
+          "store": 254,
+          "lui": 73,
+          "ecall": 9,
+          "shift": 5538,
+          "bitwise": 6903,
+          "jal": 11,
+          "load": 714,
+          "jalr": 11,
+          "branch": 18
+        },
+        "sigma0_dynamic_calls": 421,
+        "sigma1_dynamic_calls": 421,
+        "if_each_kernel_saved_one_instruction": 16534,
+        "other_instruction_count_excluding_shift_and_bitwise": 4935
+      },
+      {
+        "direction": 1,
+        "retired": 17378,
+        "operations": {
+          "add/sub/compare": 3847,
+          "store": 254,
+          "lui": 73,
+          "ecall": 9,
+          "shift": 5538,
+          "bitwise": 6903,
+          "jal": 11,
+          "load": 714,
+          "jalr": 11,
+          "branch": 18
+        },
+        "sigma0_dynamic_calls": 421,
+        "sigma1_dynamic_calls": 421,
+        "if_each_kernel_saved_one_instruction": 16536,
+        "other_instruction_count_excluding_shift_and_bitwise": 4937
+      },
+      {
+        "direction": 2,
+        "retired": 17376,
+        "operations": {
+          "add/sub/compare": 3844,
+          "store": 254,
+          "lui": 73,
+          "ecall": 9,
+          "shift": 5538,
+          "bitwise": 6903,
+          "jal": 12,
+          "load": 714,
+          "jalr": 11,
+          "branch": 18
+        },
+        "sigma0_dynamic_calls": 421,
+        "sigma1_dynamic_calls": 421,
+        "if_each_kernel_saved_one_instruction": 16534,
+        "other_instruction_count_excluding_shift_and_bitwise": 4935
+      },
+      {
+        "direction": 3,
+        "retired": 17378,
+        "operations": {
+          "add/sub/compare": 3846,
+          "store": 254,
+          "lui": 73,
+          "ecall": 9,
+          "shift": 5538,
+          "bitwise": 6903,
+          "jal": 12,
+          "load": 714,
+          "jalr": 11,
+          "branch": 18
+        },
+        "sigma0_dynamic_calls": 421,
+        "sigma1_dynamic_calls": 421,
+        "if_each_kernel_saved_one_instruction": 16536,
+        "other_instruction_count_excluding_shift_and_bitwise": 4937
+      }
+    ],
+    "decision": "kernel-only shortening cannot close this fixed-trace deficit; next source route must change joint round/state/message dataflow, rather than repeat covered sigma neighborhoods",
+    "strict4096fit": false,
+    "universal_feasibility": "UNKNOWN"
+  },
+  "next_route": "joint SHA round/state/message dataflow and arithmetic reuse, rather than more isolated sigma-neighborhood sweeps; current isolated kernel savings cannot close the strict4096 deficit",
+  "calibration": "all known7/degraded6 controls and200 random DAGs\u00d732 basis inputs; native/Python317 cells match; compiled guest injector independently matches10 QEMU/native/hashlib seeds",
+  "pending_at_checkpoint": [
+    "knowledge_record#6",
+    "#7",
+    "#8",
+    "#10",
+    "#11",
+    "knowledge_read#9"
+  ],
+  "no_tool_failure": "deferred Knowledge operations are not failed and not retried",
+  "scientific_completion_submitted": false
+}

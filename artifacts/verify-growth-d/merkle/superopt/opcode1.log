@@ -1,0 +1,2 @@
+NATIVE_OPCODE_CALIBRATION_PASS known7=2 broken6=2 random=200 python_cells=317
+OPCODE_LOCAL_SEARCH status=FINITE_LOCAL_NULL sigma=1 cells=615 program_instances=2829189120 matches=0 universal_feasibility=UNKNOWN

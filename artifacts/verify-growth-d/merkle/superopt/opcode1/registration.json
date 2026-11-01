@@ -1,0 +1,36 @@
+{
+  "scope": "finite single-deletion/one-prior-node rewiring neighborhood with exactly one remaining shift opcode changed to another slli/srli/srai/srliw/slliw/sraiw, and all legal shift-immediate assignments",
+  "sigma": 1,
+  "remaining_xor_wiring": "unchanged except rewiring the removed node",
+  "opcode_variation": "one existing unary op replaced by one of other five, no XOR change",
+  "duplicate_policy": "program instances across cells, not unique programs",
+  "native_source_sha256": "821177eae316b4a02c6f413399c0dbc94e08c2d2370fc831bd27bf0358e01164",
+  "driver_sha256": "d4cccdfbf308232d697f35de5c6b0ce11ff1dbcb2d7c192797c4454d846732d7",
+  "base_driver_sha256": "2e8d2be6ee3cd9525ffeaba4b078caed9096b8fa67ed05a9504b4a8e05b28f71",
+  "binary_sha256": "29ada18b96f038c620cefa53e79d5b7d1714ac77fdb3fb77896ef124ffe6a7cb",
+  "compiler_version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "host": {
+    "system": "Linux",
+    "node": "cab0300c2a97",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "compile": {
+    "argv": [
+      "c++",
+      "-O3",
+      "-std=c++17",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/linear-opcode-sweep.cpp",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/superopt/opcode1/linear-opcode-sweep"
+    ],
+    "exit": 0,
+    "wall_s": 2.133346788585186,
+    "cpu_s": 1.890623,
+    "peak_rss_kib": 107392
+  },
+  "universal_feasibility": "UNKNOWN"
+}
