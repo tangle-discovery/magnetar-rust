@@ -1,0 +1,65 @@
+{
+  "protocol_source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "protocol_changed": false,
+  "parser_repair": "Add requested_cycles as leading C3 section and locate Shout by name, not stale numeric index",
+  "before_bytes": 457220,
+  "after_bytes": 457220,
+  "delta_bytes": 0,
+  "byte_identical": true,
+  "proof_sha256": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+  "requested_cycles": 4096,
+  "actual_log_t": 7,
+  "retired": 108,
+  "true_2p20_bytes": "UNKNOWN",
+  "Mosaic_bytes": 261576,
+  "Shout_bytes": 4172,
+  "selfcheck": "PASS=14 FAIL=0 SKIP=0",
+  "honest_native": "ACCEPT",
+  "shout_high_limb_flip": "REJECT",
+  "truncated_proof": "REJECT",
+  "manifest_security_bits": 0,
+  "queries": 149,
+  "rate": 0.125,
+  "hardware": {
+    "machine": "x86_64",
+    "cpuinfo": "AMD EPYC-Genoa Processor",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184"
+  },
+  "binary_and_input_sha256": {
+    "guest": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "seed": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "proof": "555a0e2ef168b683d1cbea7910dc3f1a035267ae1df7630ca863f89fd0e58eb3",
+    "vk": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141"
+  },
+  "source_files_sha256": {
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/wire.rs": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
+    "crates/mprove/src/memstages.rs": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+    "crates/mprove/src/memstages_stages.rs": "8ea6548631874758eb49f54e5f06e5e53a541758f7f6ae8d7a0b116693aff73f",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+  },
+  "conditional_algebraic_premise": "REFINEMENT_BASIS_PASS; IMPLEMENTATION_COMPOSITION_OPEN",
+  "initial_build_failure": {
+    "exit": 127,
+    "stderr": "cargo: command not found"
+  },
+  "second_build_failure": {
+    "exit": 101,
+    "reason": "RUSTC_WRAPPER=sccache executable absent"
+  },
+  "repaired_build_argv": [
+    "env",
+    "-u",
+    "RUSTC_WRAPPER",
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+}

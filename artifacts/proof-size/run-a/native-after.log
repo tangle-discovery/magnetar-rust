@@ -1,0 +1,1 @@
+{"requested_cycles": 4096, "retired": 108, "header_log_t": 7, "manifest_security_bits": 0, "proof_bytes": 457220, "shout_bytes": 4172, "controls": "HONEST_ACCEPT_MODIFIED_REJECT", "label": "native-after-parser-repair"}
