@@ -6,7 +6,7 @@
 //! This is not an algorithm for obtaining the missing rows, a prefix extractor,
 //! or a proof that the recorded fold coordinates have fresh uniform support.
 
-use super::certificate::{self, RecoveredOracle};
+use super::certificate::{self, NearFold, RecoveredOracle};
 use crate::{
     commit::{verify_row, LigeritoParams},
     rs::PcsBasis,
@@ -275,6 +275,37 @@ impl OracleObservation {
     }
     pub fn paths(&self) -> &[Vec<[u8; 32]>] {
         &self.paths
+    }
+    /// Weights for the ACTUAL physical K columns at this verified fold.
+    /// Recursive levels fold E-valued rows: expand each E weight w to
+    /// (w,tau*w) for adjacent (lo,hi) components. Joint terminal level zero
+    /// already has the pair selector in its supplied point; do not add it twice.
+    pub fn native_fold_weights(&self) -> Vec<F256> {
+        let weights = mpoly::eq_table256(&self.fold_point);
+        if self.level == 0 {
+            return weights;
+        }
+        let tau = F256 {
+            lo: K::ZERO,
+            hi: K::ONE,
+        };
+        weights.into_iter().flat_map(|w| [w, tau.mul(w)]).collect()
+    }
+    /// Connect the SAME authenticated full oracle to the native near-branch
+    /// distance certificate at the recorded coordinates. The caller must first
+    /// obtain all missing rows; this function supplies no such extraction game.
+    pub fn recover_near_fold(
+        &self,
+        full: &FullOracle,
+        radius: usize,
+    ) -> Result<NearFold, CoverageError> {
+        if self.root != full.root || self.shape != full.shape {
+            return Err(CoverageError::Geometry);
+        }
+        let recovered = full.recover(radius)?;
+        recovered
+            .fold(&self.native_fold_weights())
+            .ok_or(CoverageError::Geometry)
     }
     pub fn coverage(&self) -> Result<RowCoverage, CoverageError> {
         let mut coverage = RowCoverage::new(self.root, self.shape.clone());

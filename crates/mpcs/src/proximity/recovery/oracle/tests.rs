@@ -194,6 +194,7 @@ fn authenticated_far_oracle_can_fold_to_codeword_at_a_supplied_point() {
 #[test]
 fn canonical_verifier_records_sampled_indices_without_changing_transcript() {
     let mut cases = 0;
+    let mut bridges = 0;
     for basis in [PcsBasis::Lagrange, PcsBasis::Tensor] {
         for dims in [vec![(2, 2)], vec![(4, 2), (2, 2)], vec![(6, 2)]] {
             let p = params(dims, basis);
@@ -234,7 +235,7 @@ fn canonical_verifier_records_sampled_indices_without_changing_transcript() {
             assert_eq!(top.root(), root);
             let coverage = top.coverage().unwrap();
             assert_eq!(coverage.observed_rows(), 149.min(top.shape().domain_rows()));
-            if top.shape().domain_rows() > 149 {
+            let full = if top.shape().domain_rows() > 149 {
                 assert!(matches!(
                     coverage.finish(),
                     Err(CoverageError::Incomplete { observed: 149, .. })
@@ -247,10 +248,22 @@ fn canonical_verifier_records_sampled_indices_without_changing_transcript() {
                 for (&q, (row, path)) in qs.iter().zip(matrix.open_rows(&qs, &t)) {
                     coverage.observe(q, &row, &path).unwrap();
                 }
-                assert_eq!(coverage.finish().unwrap().recover(0).unwrap().table(), t);
+                coverage.finish().unwrap()
             } else {
-                assert_eq!(coverage.finish().unwrap().recover(0).unwrap().table(), t);
-            }
+                coverage.finish().unwrap()
+            };
+            assert_eq!(full.recover(0).unwrap().table(), t);
+            let near = top.recover_near_fold(&full, 0).unwrap();
+            let expected: Vec<_> = t
+                .chunks_exact(1 << nu)
+                .map(|row| mpoly::mle_eval256(row, &point[..nu as usize]))
+                .collect();
+            assert_eq!(near.recovered_message(), expected);
+            assert!(!near.check_successor(&expected).unwrap().wrong_message);
+            let mut wrong = expected.clone();
+            wrong[0].hi = wrong[0].hi.add(K::ONE);
+            assert!(near.check_successor(&wrong).unwrap().wrong_message);
+            bridges += 1;
             if p.dims.len() > 1 {
                 let recursive = &log.observations()[1];
                 assert_eq!(recursive.fold_origin(), FoldOrigin::VerifiedSumcheckRounds);
@@ -259,17 +272,30 @@ fn canonical_verifier_records_sampled_indices_without_changing_transcript() {
                     .chunks_exact(1 << nu)
                     .map(|row| mpoly::mle_eval256(row, &point[..nu as usize]))
                     .collect();
+                let full = recursive.coverage().unwrap().finish().unwrap();
                 assert_eq!(
-                    recursive
-                        .coverage()
-                        .unwrap()
-                        .finish()
-                        .unwrap()
-                        .recover(0)
-                        .unwrap()
-                        .table(),
+                    full.recover(0).unwrap().table(),
                     evalarg::split_table(&folded)
                 );
+                assert!(matches!(
+                    top.recover_near_fold(&full, 0),
+                    Err(CoverageError::Geometry)
+                ));
+                let near = recursive.recover_near_fold(&full, 0).unwrap();
+                let expected: Vec<_> = folded
+                    .chunks_exact(1 << p.dims[1].1)
+                    .map(|row| mpoly::fold_table256(row, recursive.fold_point()))
+                    .collect();
+                assert_eq!(
+                    recursive.native_fold_weights().len(),
+                    recursive.shape().row_width()
+                );
+                assert_eq!(near.recovered_message(), expected);
+                assert!(!near.check_successor(&expected).unwrap().wrong_message);
+                let mut wrong = expected.clone();
+                wrong[0].hi = wrong[0].hi.add(K::ONE);
+                assert!(near.check_successor(&wrong).unwrap().wrong_message);
+                bridges += 1;
             }
             let mut changed = proof.clone();
             changed.w = changed.w.add(F256::ONE);
@@ -309,5 +335,5 @@ fn canonical_verifier_records_sampled_indices_without_changing_transcript() {
             cases += 1;
         }
     }
-    println!("CANONICAL_VERIFIER_ORACLE_LOG_CASES={cases}");
+    println!("CANONICAL_VERIFIER_ORACLE_LOG_CASES={cases} NATIVE_VERIFIED_FOLD_BRIDGES={bridges}");
 }

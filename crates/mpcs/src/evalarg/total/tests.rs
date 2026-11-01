@@ -110,6 +110,14 @@ fn one_total_verifier_records_actual_source_and_terminal_oracles() {
         }
         let full=coverage.finish().unwrap();
         assert_eq!(full.recover(0).unwrap().table(),table);
+        let near=observation.recover_near_fold(&full,0).unwrap();
+        let expected:Vec<_>=table.chunks_exact(observation.shape().row_width())
+            .map(|row|mpoly::mle_eval256(row,observation.fold_point())).collect();
+        assert_eq!(observation.native_fold_weights().len(),observation.shape().row_width());
+        assert_eq!(near.recovered_message(),expected);
+        assert!(!near.check_successor(&expected).unwrap().wrong_message);
+        let mut wrong=expected;wrong[0].hi=wrong[0].hi.add(K::ONE);
+        assert!(near.check_successor(&wrong).unwrap().wrong_message);
     }
     assert!(incomplete > 0, "partial native source must remain visibly incomplete");
     let mut bad=proof.clone();bad.terminal_value=bad.terminal_value.add(F256::ONE);
