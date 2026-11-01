@@ -1,8 +1,23 @@
-# Magnetar Rust
+# Magnetar Rust: finish the proof repairs, then rebuild the costly stages
 
-**Keep Magnetar as research code while we finish proof-security and execution-limit repairs.** Honest executions verify and the checked modifications reject, but these tests do not establish the required 120-bit security. Adoption remains blocked. The current declaration stays at [0 established bits](magnetar.json), pending a complete derivation.
+**Keep Magnetar as research code. Next, finish the proof-security repairs and make the two over-budget guests fit the fixed instruction limit. In parallel, measure where the current release spends its proving time. Use that evidence to choose the major redesign before tuning small kernels.** This is the engineering order in the [current plan](review/plan.md).
 
-The next decision is whether the repaired proof system is ready for performance redesign. That requires a valid security derivation, enforcement of the requested instruction budget, independent execution references, and acceptance by the withheld check. The [gap ledger](gaps.json) records those obligations. Three engineering teams are working concurrently on proving speed, proof bytes and verifier growth; their baseline measurements remain diagnostics until the security gate clears.
+Magnetar aims to let someone check a program's execution from a compact proof, without receiving or rerunning the program. Working proofs and reproduced rejection checks support further engineering, while acceptance remains open. The manifest reports [0 established security bits against a target of 120](magnetar.json): the team has yet to establish a security bound for the whole system. This describes missing assurance, rather than a measured attack strength. The [open obligations](gaps.json) remain the reason to keep it in research.
+
+**Confidence is high that repairs must come first; confidence in eventual security and speed is still limited.** Successful examples and rejection tests support the repaired paths. They cannot settle the remaining mathematical arguments. The [plan](review/plan.md) also requires new measurements before crediting performance gains.
+
+The next work has concrete owners:
+
+- **Proving team:** check intermediate values through the arguments that produce them, without committing those values; combine separate proof openings into the single evaluation argument the paper requires. Publish the current release's stage costs.
+- **Proof-size team:** finish checking arithmetic and encodings, including the public input/output tape, and review how the repaired bytecode lookup joins the rest of the proof.
+- **Verifier team:** measure verification on genuinely longer executions; improve the Keccak and SHA-256 Merkle-path guests to meet the [4,096-instruction ceiling](gaps.json).
+- **Root:** finish the security argument for challenges derived from hashes, account for every loss, and integrate independently checked repairs. [Ownership and dependencies](review/plan.md).
+
+**What changes this recommendation:** a complete [120-bit security derivation](review/plan.md), both guests meeting the fixed ceiling, and acceptance by the withheld correctness check would clear the way for performance redesign. Choosing that redesign also needs the measured breakdown of the current release. Until then, current large-execution costs and performance gains remain unknown.
+
+## Evidence and detail
+
+The results below are inherited from the preceding work. This continuation starts from the source named in the [current plan](review/plan.md); it has not remeasured these results. Current large-trace metrics and actual admitted box count remain unknown. The plan's fourteen-box target is requested capacity.
 
 ## Reproduced baseline
 
@@ -18,6 +33,8 @@ python3 scripts/check-release-baseline.py --out artifacts/recheck-baseline
 The selfcheck uses a short halted guest. Its flat proof size and verification timings settle only those executions. True-trace growth remains a separate measurement. Running verification from a directory without programs also leaves OS-enforced file-read denial to the external jail.
 
 ## Machine and proof construction
+
+The [architecture contract](docs/ARCHITECTURE.md), [workload input/output rules](docs/WORKLOADS.md) and [plain-language glossary](glossary.md) provide the detailed interfaces and terms. Historical declarations should be read with the [current gap ledger](gaps.json).
 
 The intended RV64I machine follows the commission's Harvard architecture: immutable public instructions and separate mutable byte-addressed data memory. Deterministic preprocessing expands the program into virtual instructions. BinaryRouter covers immediate and register shifts, their word variants, and byte, halfword and word stores. Guest sources and the exact seed/output ABI are preserved in the [previous full account](docs/handoff-before-20261031h.md) and [guest sources](guests/).
 
@@ -41,4 +58,4 @@ The prover-rate team owns the first exact-release, true-trace stage profile at 2
 
 The [bound pre-field-repair release profile](work/prover-rate/current-release-j.md) completed at 2^20: 447.895 seconds, 1579.820 CPU seconds, 6.529 GiB peak RSS and 914816 bytes. Virtual Spartan, tape, PCS and RAM occupy two-thirds of elapsed time. The later field and Shout repairs pass the native gate; their matched small proof changes from [479248 to 473348 bytes](artifacts/root-j/field-shout-byte-account/receipt.json). Their current 2^20 and 2^22 metrics remain **UNKNOWN pending remeasurement**. The paper bar remains [7.2–8.7 million cycles/s, about 599 KiB, and 11–13 ms](https://eprint.iacr.org/2026/2423) at its stated workload, scale and hardware. No cross-machine normalization or new speedup is claimed. The historical 1.92x-per-doubling calculation and roughly 1000x diagnosis retain their attribution caveats; referee dispute `c309bb08b9af` stays open.
 
-All three gap leads started together in run j, each assigned three independent sandbox workers using Codex gpt-6.1-sol/xhigh subscriptions and canonical skills. A separate engineer owns the noninteractive theorem. Actual admitted nodes and sandbox receipts accompany each candidate; requested capacity is kept separate from observed execution. Soundness and correctness gate dominant-stage redesign; micro-kernels follow the resulting measured bottlenecks. The [dependency plan](review/plan.md), [current registration](review/registration-20261031j.md) and [previous account](docs/handoff-before-20261031h.md) preserve the open work.
+The [current dependency plan](review/plan.md) assigns concurrent teams to proving speed, proof size and verifier growth, each with three workers planned. Actual admissions remain pending. Root owns the noninteractive theorem and integration. The [previous registration](review/registration-20261031j.md) and [previous account](docs/handoff-before-20261031h.md) preserve the earlier work.

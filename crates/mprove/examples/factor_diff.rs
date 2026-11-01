@@ -11,8 +11,15 @@ use std::sync::Arc;
 struct Replay {
     chal: Vec<F256>,
     next: usize,
+    absorbed: mhash::Transcript,
 }
 impl ChallengeSource for Replay {
+    fn absorb_bytes(&mut self, dom: u32, bytes: &[u8]) {
+        // Preserve message framing while replaying the capture's fixed draws.
+        // This diagnostic compares arithmetic; its draws do not certify a proof.
+        self.absorbed.absorb_bytes(dom, bytes);
+    }
+
     fn challenge_field(&mut self, _d: u32) -> K {
         K::ONE
     }
@@ -230,6 +237,7 @@ fn main() {
         let mut rp = Replay {
             chal: rho.clone(),
             next: 0,
+            absorbed: mhash::Transcript::new("factor-diff-replay"),
         };
         let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
         // materialized replay
@@ -254,6 +262,7 @@ fn main() {
             let mut rp = Replay {
                 chal: rho.clone(),
                 next: 0,
+                absorbed: mhash::Transcript::new("factor-diff-replay"),
             };
             let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
             eprintln!("  eng round2 = {:02x?}", fmt(&er[2]));
