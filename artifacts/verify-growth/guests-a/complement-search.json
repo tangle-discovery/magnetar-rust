@@ -1,0 +1,17 @@
+{
+  "seed": 20261101,
+  "method": "annealing, 20 restarts x 4000 proposals; no global optimum claim",
+  "chi_gate_cost": 61,
+  "lanes": [
+    0,
+    1,
+    2,
+    9,
+    10,
+    13,
+    14,
+    16,
+    23,
+    24
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "fe26cdb0f45240cbefd2341c0905e608a93ba2646afc52255f4dab6e8921597d",
+  "bytes": 1831444,
+  "parts": [
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part000",
+      "sha256": "04244abacd157481d2398618d026548eb5aa99d31e46b1e8a5c542cd57146f9e",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part001",
+      "sha256": "020e35016382c63c499ddf1b969381681649b8f401a677cf4a61c029ad92d91e",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part002",
+      "sha256": "ac69dab2b25d9099e12974957ec76cfd63a505b807ba56735d44f826a6e3b399",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part003",
+      "sha256": "8d132024f0d6915c15545d60f22af9fba89ca3a5a6429b66605296cde5d28850",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part004",
+      "sha256": "c495e212f65b1c150a577393746ebaddb90c3cd98c8bbf625a1cb53fd0f97287",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part005",
+      "sha256": "1854062dc7938232d390f114b69527913b55bd1a6333505b3be675690b762cd3",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part006",
+      "sha256": "646dd5c65deea50fe87a1459480435785e8dbe078696228d5a323653e0cc09f1",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part007",
+      "sha256": "00870a21a6b1c8a9342e9c7d80826bfecb7e7fc83629434a0e5126016587cb11",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part008",
+      "sha256": "c224a4d320feb0a2f7a02564372b9f57547bcbdf43a3e6bb2983358b1a1c80ec",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part009",
+      "sha256": "83b68d28ccaecfe277dbc83778f867fec52bb6fb022a89ce3892bc38c6e1e347",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part010",
+      "sha256": "7759cde362593131fff2f852c07c074afb8e56016a0931b94dd3b355602a57f1",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part011",
+      "sha256": "3281617184a516080f759efd52fac5e45e0ba60406ffe721d473e9e751d5ff45",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part012",
+      "sha256": "17d26b1053d07b00bb390a71c0eff31ec965cab561591ab93b96c720ec158772",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part013",
+      "sha256": "1b975f38dd7af09cf91cbb30914ac93ccdf1c8096334135be4e94c3aad7bd6a3",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part014",
+      "sha256": "996d2f7b49a0304d6a97b1adf77b35ce2be3b20a876a450a45310faf8e3d4223",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part015",
+      "sha256": "28479e872b9c77657bf585ef8f8e19daf0510a04eba6542076cd64d322777ae7",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part016",
+      "sha256": "40b79bf098b002897303cfbff0adc8440339402d38d745ddbde79e7c0d063989",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part017",
+      "sha256": "365bb960f11dc97143be87c0cd00cb47b077d124ea8f9bd641a6f13c1cfcfa31",
+      "bytes": 98304
+    },
+    {
+      "path": "artifacts/verify-growth/guests-a/transport/evidence-kit.tar.xz.part018",
+      "sha256": "b63d5b757611cca7add99bc9de9a5c5beba1baf610155fc7aef64f55b904d9b3",
+      "bytes": 61972
+    }
+  ]
+}

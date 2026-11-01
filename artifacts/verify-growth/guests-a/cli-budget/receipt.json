@@ -1,0 +1,83 @@
+{
+  "host": "e0611c5d4063",
+  "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+  "rows": [
+    {
+      "guest": "keccak-f1600",
+      "kind": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/keccak-f1600.vk"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7"
+    },
+    {
+      "guest": "keccak-f1600",
+      "kind": "prove4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/keccak-f1600.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/keccak-f1600.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "kind": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/sha256-merkle-path.vk"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "kind": "prove4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/sha256-merkle-path.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/cli-budget/sha256-merkle-path.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+    }
+  ],
+  "source_commit": "da8358f50f449ea9436e8987d30bc8712126dbec",
+  "binary_sha256": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  }
+}
