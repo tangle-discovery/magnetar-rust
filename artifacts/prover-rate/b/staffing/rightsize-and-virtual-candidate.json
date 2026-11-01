@@ -1,0 +1,72 @@
+{
+  "kind": "process",
+  "utc": "2026-11-01T05:28:24Z admission clock",
+  "cancellation": {
+    "eventSeq": 26,
+    "worker": "s0:s2",
+    "status": "down",
+    "reason": "cancelled by manager",
+    "trace": "execution-did-not-start"
+  },
+  "source_replacement": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s0:s5",
+    "key": "prover-b-joint-pcs-rightsized",
+    "status": "queued",
+    "reservationTokens": 150000,
+    "profileDigest": "sha256:8f60dc2f00bcda1f8e2c809aebea4a39dd4c80e6712fbea7c0d65f964f8ffbe7",
+    "taskDigest": "sha256:2917f86a0f2e4010ef368d2e0e295e06f6cefc4420ba16ace072311d29ec200b"
+  },
+  "other_workers": [
+    {
+      "worker": "s0:s1",
+      "status": "working",
+      "reservationTokens": 500000,
+      "checkpointSteerDelivered": true,
+      "checkpointAcknowledged": "UNKNOWN",
+      "next": "retain source and explicitly resume at150000 after settlement"
+    },
+    {
+      "worker": "s0:s3",
+      "status": "queued",
+      "reservationTokens": 100000
+    },
+    {
+      "worker": "s0:s4",
+      "status": "queued",
+      "reservationTokens": 100000,
+      "nativeContinuity": "UNVERIFIED"
+    }
+  ],
+  "queueCause": "UNKNOWN; slot-free and smaller-budget observations do not prove conserved-budget cause",
+  "virtual_candidate": {
+    "commit": "6cf2b71c",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-92d5fe0215eb",
+    "integrationPatch": "artifacts/prover-rate/b/virtual/integration.patch",
+    "sha256": "922576aeb1c4d8cee0044e597cbaeacb45efea40d4b7c660ac255a8307b29b6b",
+    "applyBase": "0aac4a76329f8ae971def83f1818ffa360fdefe3",
+    "filesMatched": 16,
+    "applyCheck": true,
+    "appliedSourceHashesMatch": true,
+    "nativeProofBytes": 3727688,
+    "vkBytes": 155,
+    "targetedRejections": 17,
+    "selfcheck": "14/14,0skips reported in committed obligations",
+    "scope": "checked disposable integration candidate; root owns production C3; full composition/NI/otherfield gates open; no sizegain"
+  },
+  "communication_failures": [
+    {
+      "tool": "read_continuation",
+      "error": "unknown-tool; not served"
+    },
+    {
+      "tool": "ask_parent via coordinator",
+      "errors": [
+        "from must be non-empty",
+        "level must be worker,driver,loop",
+        "reason must be non-empty"
+      ],
+      "delivered": false
+    }
+  ],
+  "profile": "exact f1b9fcf e20 wall/CPU/RSS UNKNOWN; collect existingcontroller8537/native8624; nosecondlaunch"
+}
