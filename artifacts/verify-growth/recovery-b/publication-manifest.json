@@ -626,8 +626,8 @@
     {
       "path": "artifacts/verify-growth/recovery-b/publish-packet.py",
       "page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publish-packet.py.md",
-      "sha256": "993c2b19a504823d7c9f24baedee0363d23048492bfd0231d23ba8ccb53d6fd4",
-      "bytes": 3207,
+      "sha256": "b63a4402ec684869f4ed351fb17e18e9ceeee5d57cbbd682a0493afa3af492f7",
+      "bytes": 3883,
       "encoding": "utf-8"
     }
   ],

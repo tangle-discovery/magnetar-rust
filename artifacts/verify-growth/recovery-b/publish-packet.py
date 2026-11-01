@@ -68,6 +68,23 @@ def main():
     assert json.loads(manifest_path.read_text()) == manifest, "packet changed since --prepare"
     records.append(artifact(manifest_path))
     pages = {work_page: WORK.read_text(), **{r[0]: r[1] for r in records}}
+    groups = []
+    current, size = {}, 0
+    for page, content in pages.items():
+        length = len(content.encode("utf-8")) + len(page) + 64
+        if current and size + length > 310000:
+            groups.append(current)
+            current, size = {}, 0
+        current[page] = content
+        size += length
+    if current:
+        groups.append(current)
+    if "--summary" in sys.argv:
+        print(json.dumps({"groups": len(groups), "pages": len(pages),
+                          "sizes": [sum(len(c.encode()) for c in g.values()) for g in groups]}))
+        return
+    if "--group" in sys.argv:
+        pages = groups[int(sys.argv[sys.argv.index("--group") + 1])]
     proposal = "\n".join("---FILE: " + p + "---\n" + s.rstrip("\n")
                          + "\n---END FILE---" for p, s in pages.items())
     print(json.dumps({"proposal": proposal,
