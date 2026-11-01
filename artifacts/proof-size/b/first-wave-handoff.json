@@ -1,0 +1,151 @@
+{
+  "kind": "checked-partial-handoff",
+  "active_workers": 0,
+  "runtime_tokens_free": 0,
+  "runtime_tokens_held": 0,
+  "continuation_error": "budget-exhausted: tokens has nothing free and none held by running workers; asked350000; live0; freeSlots12",
+  "coordinator_probe": "transport ok; same nested budget-exhausted result, no worker admitted",
+  "same_key_continuation": "anatomy and tape returned resumed:completed; explicit continuity=resume plus successorOf needs caller budget",
+  "workers": [
+    {
+      "runtime": "magnetar-rust-sandbox-20261101b:s2:s0",
+      "sandbox": "sandbox-dd1ee9f52f8e",
+      "model": "gpt-6.1-sol",
+      "result": "assessed-partial; manager-reproduced byte ledger",
+      "ref": "e41adee"
+    },
+    {
+      "runtime": "magnetar-rust-sandbox-20261101b:s2:s1",
+      "sandbox": "sandbox-88599cc7ffa9",
+      "native_session": "01a1957f-3ba3-7a61-8f13-e95efc97c23d",
+      "model": "gpt-6.1-sol",
+      "result": "Runtime unassessed/null; retained source and development receipts",
+      "ref": "e87e637"
+    },
+    {
+      "runtime": "magnetar-rust-sandbox-20261101b:s2:s3",
+      "sandbox": "sandbox-9580f53c9d08",
+      "native_session": "01a19589-0650-7ac3-957b-2b93f5570c8e",
+      "model": "gpt-6.1-sol",
+      "result": "Runtime unassessed/null; retained source and development receipts",
+      "ref": "1f59459"
+    }
+  ],
+  "tape": {
+    "status": "tapeF256=PARTIAL; point/weight/codec support individually audited; root integration pending; established0",
+    "source_commit": "e4f37af05a946c757d7cf9246049c57fdece11e1",
+    "source_sha256": {
+      "crates/mprove/src/memstages.rs": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+      "crates/mprove/src/tape_f256_tests.rs": "57d81c48b0350358ef496cb8d4d17779d30f2b73a1164bf51f945464044c923d",
+      "crates/msumcheck/src/compact.rs": "44517d51f8bcbb00c52bb55ae41447c3e71d7a163a90b7301b9a237d8e70c6c9",
+      "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+      "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+      "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+      "crates/mprove/src/wire.rs": "166e47d014e0e8d86a90b091389c54b7390560b5aa9e3442e13a985138beace5",
+      "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+      "crates/mprove/examples/factor_diff.rs": "23ccff70e49ca2febdb1cd303a85a7a43253d85b2cc5e0c7e3ba403b521d3472"
+    },
+    "checks": {
+      "locked_offline_release": "PASS",
+      "tape_scenarios": 9,
+      "canonical_compact_engine": 29,
+      "dual_spartan": 31,
+      "legacy_public_shapes": 1,
+      "fips_guest_cases": 34,
+      "native_current_binding": "PASS; impossible relation and adaptive-message change rejected",
+      "native_tape": "PASS; D4 high limb mosaic batch rejects; SC coefficient high limb tape SC rejects; wrong output and cross-key VS rejects",
+      "selfcheck": "PARTIAL exit77; 17 proof byte flips, wrong-output, cross-key and small-proof scaling passed; e20 prove blocked before launch"
+    },
+    "security_declaration": {
+      "established": 0,
+      "target": 120,
+      "certificate": false
+    },
+    "integration_patch": "artifacts/proof-size/b/tape/c3-integration.patch",
+    "c3_source_unchanged_from_f1b9fcf": true,
+    "limitations": [
+      "No root C3 domain integration applied here",
+      "No new 2^20 prove: reuse prover-rate frozen f1b9fcf artifact for baseline only",
+      "No end-to-end 120-bit certificate, no performance improvement claimed",
+      "Native program-free verification directory is not an OS read-denial jail"
+    ],
+    "selfcheck_exit": 77
+  },
+  "shout": {
+    "source_commit": "1efca173e41abaaf99763ed340a56475d4a88f0f",
+    "conditional_interactive_budget": "PARTIAL",
+    "whole_NI_theorem": "ROOT",
+    "checks": [
+      {
+        "name": "locked_offline_release",
+        "log": "build.log",
+        "expected": "Finished `release` profile",
+        "observed": true,
+        "sha256": "3c4c488c07ece16db11d27f70fefa36a1ed532234fb40eaf2a6c5721c381e19e"
+      },
+      {
+        "name": "shout_invariants",
+        "log": "shout-tests.log",
+        "expected": "7 passed; 0 failed",
+        "observed": true,
+        "sha256": "66a05815dde18927d4fa853434ecb17f5013cb2997620762044fa8a07ff230f2"
+      },
+      {
+        "name": "canonical_common_pcs",
+        "log": "common-pcs-tests.log",
+        "expected": "prepared_pcs_early_vs_roundtrip_and_rejections ... ok",
+        "observed": true,
+        "sha256": "e550101ee93d324ec10950ab333b1ed8642b578fa7c4bc1d9d04144fca632bd7"
+      },
+      {
+        "name": "dual_virtual_spartan",
+        "log": "dual-vs-tests.log",
+        "expected": "fibonacci_vs_roundtrip_and_tamper ... ok",
+        "observed": true,
+        "sha256": "000735f77780cfd2108b70f9c710ca4967a72958e005bf761e4ecade1b522a0e"
+      },
+      {
+        "name": "state_router_high_limbs",
+        "log": "dual-vs-router-tests.log",
+        "expected": "3 passed; 0 failed",
+        "observed": true,
+        "sha256": "5ecef3db6a31cf7760946d04fe98081e1daa3e4dbff2baa6e518aa7da8328096"
+      },
+      {
+        "name": "native_current_binding",
+        "log": "current-binding.log",
+        "expected": "NATIVE_CURRENT_BINDING_PASS",
+        "observed": true,
+        "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+      },
+      {
+        "name": "native_honest_and_rejections",
+        "log": "native-rejections.log",
+        "expected": "NATIVE_SHOUT_BINDINGS_PASS honest=1 rejected=15",
+        "observed": true,
+        "sha256": "2d918ecd966b1f98d3ddc87f0c57d8f5efe5b3fd21f1003e297f3ab8ba296634"
+      },
+      {
+        "name": "FIPS_guest_output",
+        "log": "fips.log",
+        "expected": "FIPS_GUESTS_PASS cases=34 failed=0",
+        "observed": true,
+        "sha256": "e81443205e55fb24def26a5a11c5c741d1734e6494dfc54964c2f3e77980784d"
+      },
+      {
+        "name": "conditional_arithmetic",
+        "log": "conditional-budget.log",
+        "expected": "CONDITIONAL_BUDGET_PARTIAL",
+        "observed": true,
+        "sha256": "c4fa36b0286f61604a04946bdca8c268a70a82a1057f71a5db59fa4b4f2dc165"
+      }
+    ],
+    "selfcheck": "pending frozen f1b9fcf e20 fixture; no duplicate e20 prove launched",
+    "notes": "Native scenario evidence is not a mathematical security certificate."
+  },
+  "current_e20_bytes": "UNKNOWN",
+  "target_bits": 120,
+  "established_bits": 0,
+  "local_manager_action": "review of immutable refs and source/receipt consistency; no production integration",
+  "remaining": "root C3 domain integration, joint PCS and virtual-consumer/common-table obligations, full NI theorem, frozen e20 baseline and after-source ledger, full native selfcheck; further Runtime admissions require larger caller budget"
+}
