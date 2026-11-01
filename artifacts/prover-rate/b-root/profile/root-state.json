@@ -1,6 +1,7 @@
 {
   "phase": "e20",
-  "status": "RUNNING",
+  "status": "COMPLETE",
   "pid": 232661,
-  "utc": "2026-11-01T06:11:27.580987+00:00"
+  "utc": "2026-11-01T06:20:07.092045+00:00",
+  "full_security_bits": "UNKNOWN"
 }

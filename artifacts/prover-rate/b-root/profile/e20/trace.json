@@ -1,0 +1,12 @@
+{
+  "records": 1048576,
+  "log_t": 20,
+  "active_micro_rows": 732652,
+  "first_halt_index": 732652,
+  "halted_rows": 315924,
+  "retired_rv64i": 732652,
+  "active_fraction": 0.6987113952636719,
+  "a_rom": 6,
+  "step_record_bytes": 144,
+  "output": "675a5699197c6c8f"
+}

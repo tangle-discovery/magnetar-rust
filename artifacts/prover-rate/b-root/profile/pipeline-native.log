@@ -142,3 +142,8 @@ To https://github.com/tangle-discovery/magnetar-rust.git
  1 file changed, 75 insertions(+)
 To https://github.com/tangle-discovery/magnetar-rust.git
    b452969..97ad7b7  HEAD -> refs/disco/magnetar-rust-sandbox-20261101b/root-profile
+[runs/magnetar-rust-sandbox-20261101b/root-profile 68f3e94] Preserve root profile before single e20 launch
+ 2 files changed, 10 insertions(+)
+ create mode 100644 artifacts/prover-rate/b-root/profile/root-state.json
+To https://github.com/tangle-discovery/magnetar-rust.git
+   97ad7b7..68f3e94  HEAD -> refs/disco/magnetar-rust-sandbox-20261101b/root-profile

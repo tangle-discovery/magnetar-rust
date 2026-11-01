@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/ruler/account.py",
+    "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/e20/native",
+    "--trace",
+    "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/e20/trace.json",
+    "--source",
+    "68f3e946807a5f3efa7d832a5ab10e4aab6182bd",
+    "--target-log",
+    "20"
+  ],
+  "cwd": "/home/agent/workspace/profile-root",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.2626101149999158,
+  "stdout": {
+    "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/e20/account.stdout.log",
+    "bytes": 5424,
+    "sha256": "70ae0e0a44ccb086c332533c6c306d39c767be924be45a7ee1ecd41539b0f586"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/e20/account.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
