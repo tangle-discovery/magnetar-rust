@@ -1,0 +1,7 @@
+{
+  "prior_retained_knowledge_record_4": "unconfirmed; never repeated",
+  "new_identity_receipt": "knowledge_record#2; running receipt returned after45001ms; not repeated",
+  "new_disjoint_code_pages_receipt": "knowledge_record#3; running receipt returned after45193ms; not repeated",
+  "prior_retrieval": "knowledge_search#1 pending; not repeated",
+  "publication_claim": "UNKNOWN; submitted is not confirmed published"
+}
