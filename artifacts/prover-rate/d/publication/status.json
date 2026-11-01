@@ -1,0 +1,18 @@
+{
+  "failed": [
+    "knowledge_record#15",
+    "knowledge_record#16"
+  ],
+  "running": "knowledge_record#18",
+  "recovery": "report_blocked accepted exact #16 arguments, publication NOT yet acknowledged",
+  "next_proposal": "independent-reviews-next-args.json",
+  "next_page_count": 14,
+  "next_submitted": false,
+  "worker_publications_unknown": [
+    "profile35-page batch",
+    "virtual22-page batch",
+    "PCS67-page batch"
+  ],
+  "instructions": "Resolve original pending publication outcomes before retrying mutations or CAS-update main. Do not infer publication from blocked:false/running:true. Root alone monitors; virtuals0:s6 remains live.",
+  "full_established_security_bits": 0
+}
