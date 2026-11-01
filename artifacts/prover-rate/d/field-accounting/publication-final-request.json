@@ -1,0 +1,19 @@
+{
+  "status": "KNOWLEDGE_FINAL_MUTATION_AWAITING_REPLY",
+  "utc": "2026-11-01T13:16:06.039683+00:00",
+  "tool": "mcp__agent_runtime_coordination__knowledge_record",
+  "function_cell": "66",
+  "proposal_file": "artifacts/prover-rate/d/field-accounting/knowledge-proposal-final.txt",
+  "proposal_bytes": 17969814,
+  "proposal_sha256": "6a8451e630e72baa361426fd93cac73637aab22bc1f50fdf8850f33d03a5114f",
+  "page_count": 262,
+  "expectedPageDigests": {
+    "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting.md": "sha256:ee06105544c4579ddb7767606655019a29805add2dab80883a943382bd575c3e"
+  },
+  "repeated_requests": 0,
+  "instruction": "Do not duplicate this pending mutation. Consume its original reply/Runtime settlement before recovery. All source work and raw/cold-page replay passed; canonical partial publication was read-confirmed.",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb",
+  "checked_code_commit": "4acca47a",
+  "raw_recheck": "artifacts/prover-rate/d/field-accounting/recheck.json",
+  "cold_page_recheck": "artifacts/prover-rate/d/field-accounting/cold-pages-recheck-final.json"
+}

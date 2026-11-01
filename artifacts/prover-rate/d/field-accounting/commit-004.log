@@ -1,0 +1,5 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb 4acca47a] Freeze nonrecursive final Knowledge proposal and confirmed early publication receipt
+ 7 files changed, 260 insertions(+), 495 deletions(-)
+ create mode 100644 artifacts/prover-rate/d/field-accounting/commit-003.log
+ create mode 100644 artifacts/prover-rate/d/field-accounting/knowledge-field-page-read-receipt.json
+ create mode 100644 artifacts/prover-rate/d/field-accounting/push-003.log
