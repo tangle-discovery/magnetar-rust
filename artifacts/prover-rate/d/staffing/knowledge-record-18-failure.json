@@ -1,0 +1,20 @@
+{
+  "receipt": "knowledge_record#18",
+  "tool": "knowledge_record",
+  "ok": false,
+  "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 13 writer(s) still queued",
+  "elapsedMs": 855000,
+  "eventSeq": 86,
+  "recovery_attempt": "Maintained report_blocked retry of exact failed knowledge_record#16 arguments. Async launch was accepted, but this final outcome is failure; no publication success claimed.",
+  "previous_failures": ["knowledge_record#15", "knowledge_record#16"],
+  "next_path": "Preserve restricted Git source/evidence and exact Knowledge proposals. Root must resolve global reader/writer locking before a further publication retry; no new mutation queued here.",
+  "confirmed_prior_publication": "knowledge_record#11 succeeded for recovered inherited profile, original settlement bindings and independent inherited-profile review.",
+  "latest_checked_lead_commit": "56eecb78f9941d2951d98b00ea66ee1bd85d9324",
+  "next_payload": "artifacts/prover-rate/d/publication/independent-reviews-next-args.json",
+  "next_payload_pages": 20,
+  "next_payload_submitted": false,
+  "live_worker": "magnetar-rust-sandbox-20261101d:s0:s6",
+  "monitoring": "Root alone monitors; manager consumes settlements and remains open while descendant is live.",
+  "full_established_security_bits": 0,
+  "dispute": "c309bb08b9af OPEN"
+}
