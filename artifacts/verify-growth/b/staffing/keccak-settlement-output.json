@@ -1,0 +1,160 @@
+{
+  "id": "magnetar-rust-sandbox-20261101b:s3:s3",
+  "status": "done",
+  "assignmentId": "key:verify-growth-b-keccak-budget-recovery",
+  "identity": {
+    "profileDigest": "sha256:b12fccf0afbf060cc35fccf63d91a7fce9326553db5173db983f401b6a325e65",
+    "taskDigest": "sha256:8222baabfbc73ece96143292fdf4e94bc87947778796de8bbd0f60965ad094c9"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:b12fccf0afbf060cc35fccf63d91a7fce9326553db5173db983f401b6a325e65",
+    "effectiveProfileDigest": "sha256:d90222a050bb02702f9659a18c5ea38ee16d115af4d0e057f5980d27b623024b",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-c9797b3e0ed7"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101b:s3:s3:attempt:892aaaae-abf3-4e20-960e-c1f57d0d0f3c",
+      "materializationReceiptDigest": "sha256:f0498c2c7ddcbda081cadb1a3fea58ae9ad79b5af41ab2fd0d9a7e1353afcdd5",
+      "bindingDigest": "sha256:7d63652650e3d9762a4a4842585dc1b7426180b9084542d48878ad1d9aa8c644",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793511502872,
+  "outRef": "sha256:1f4c074f27ccc65665e93059f8fdc9e7371f8b18b1a930dc69719c6e51c2f5d0",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "PARTIAL",
+    "milestone": "Native all-register representation",
+    "source_start": "f1b9fcf3122136e84f94ad21f80607b042316412",
+    "ref": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-c9797b3e0ed7",
+    "page": "pages/magnetar-rust-sandbox/work/verify-growth/b-keccak.md",
+    "elf": "artifacts/verify-growth/b-keccak/all-registers/keccak-f1600.elf",
+    "elf_sha256": "2bf9de7bb7302c7f2e9dd21a32f9b35074bbe6e6e9bca1561a840f3c771e0af5",
+    "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "native_retired": 4946,
+    "full_outputs": "artifacts/verify-growth/b-keccak/all-registers/first-native.json",
+    "assessment": "189 saved vs5135, still >4096; QEMU, FIPS, fresh/boundary and binding controls in progress. No acceptance or universal impossibility claim.",
+    "initial_knowledge_publication": "knowledge_record#1 pending; do not duplicate. Git source and receipts already recoverable."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101b:s3:s3",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793510932598,
+    "lastActivityAt": 1793511498708,
+    "idleMs": 46571,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793511362819,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793511362837,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793511372705,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_read",
+        "status": "ok"
+      },
+      {
+        "at": 1793511411195,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793511438511,
+        "kind": "tool",
+        "label": "file_change"
+      },
+      {
+        "at": 1793511438512,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793511438664,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793511445124,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793511445245,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793511445886,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793511491452,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793511493690,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

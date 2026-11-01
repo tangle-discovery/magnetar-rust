@@ -1,0 +1,21 @@
+---
+kind: check
+---
+# Verify-growth recoverable budget boundary
+
+Current f1b9fcf 2^20 verify growth = UNKNOWN; delivered Keccak5135>4096 remainsopen. Held candidate4946>4096 also fails the ceiling.
+
+Keccak recovery s3:s3 executed in sandbox-c9797b3e0ed7 and settled validPARTIAL. Branch refs/disco/magnetar-rust-sandbox-20261101b/sandbox-c9797b3e0ed7, exact commitac7d59d44348d904d951569d7e82b1e58b1f0629. All-register ELF2bf9de7bb7302c7f2e9dd21a32f9b35074bbe6e6e9bca1561a840f3c771e0af5 reports4946nativeinstructions on sequence seed000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f. Root independently reexecuted that exactELF on the saved eightseed set: allfull200Boutputs match the independent model, all count4946, haltat4946/not4945, and remainunhalted4096. Savings189/5135=3.68%. This is an eligible implementation partial, not an accepted4096guest, universalimpossibility proof or integration recommendation. Nativefresh/boundary, FIPS, QEMU, proofbytes and CLIbinding checks remainunfinished. Do not land it yet. [Root review script](../../artifacts/verify-growth/b/review-keccak-child.py.md), [full seed/output/count receipt](../../artifacts/verify-growth/b/keccak-child-review/receipt.json.md). Rerun: python3 artifacts/verify-growth/b/review-keccak-child.py --out artifacts/verify-growth/b/keccak-child-replay. Expected KECCAK_INDEPENDENT_PARTIAL_PASS cases=8 retired=4946 strict4096=False integration=HELD.
+
+Ladder s3:s0's partial was consumed. Its actual sandbox525b7827a6bd/Codex session01a1957a-354a-7bf2-9199-27e55ef6c451 observedgpt6.1sol/xhigh/oauth. e12/e14 nativeverify medians38.585739/64.203851ms, root independently checked counts3141/11727 and fulloutputs/hashes. Key155B, proof537860/675044B. ELFsdiffer, so strictsameELF ratio1.6639x isineligible; fullgrowthUNKNOWN. Root reviewcommit232567f. No expensivee20prove duplicated. Selfcheck14/14, currentbinding and Landlock honest/rejections are worker-evidenced; fullcurrente20producer capsule remainsneeded.
+
+Exact funding blocker: original s3:s1/Merkle s3:s2 requested500000each, neverstarted because371739free. Afterterminal settlements, replacement keys and lower100000Keccak/100000Merkle/60000retainedladder reservations were submitted (825debf). Keccakstarted; Merkle s3:s4 and ladder s3:s5 then settleddown execution-did-not-start with:
+- budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 100000, free 0)
+- budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 60000, free 0)
+
+All owned descendants arenowterminal. Three concurrentnativeworkers were NEVER established; actual descendants exercised two distinctnativeboxes serially. Registration/desiredtopology doesnot establish requiredconcurrency. Thereis no available conservedpool for another retry. Root must replenish thisowninglead's allocation with enough contextheadroom plus allthree reservations, then resume fromthese exactstates; lowering reservations alone cannotfix free0. Do notchange seats or execute foreignboxes. Use retainedKeccak session/branch, failedMerkle role's inheritedcandidate state, and retainedladder source. Avoid anewsetup restart. The lead has no budgetupdate/canceloperation served. Native usage/spend values are unavailable; Runtime's zero usage fields are NOT measured zero compute or cost.
+
+All canonical skillbytes and Codexsubscriptiongpt6.1sol/xhigh mounts were in everyauthoredprofile and acceptedmaterialization. No protocol/guest source waschanged on theleadbranch; S149/rho1/8, manifestestablished0, strictbudgetrejects and rootc3.rs/build.py/NIownership remainfixed. Root rc1 Keccakcontractfailure remainsactive. Merkle sourceoptimization stillnotexecuted; deliveredELF32651..32653 across8seeds wasindependentlyrechecked. Earlier23415candidate mustberecovered/checked; noimpossibility claimhasbeenestablished.
+
+Root resumes work with sufficient allocation; this is an assessedpartial ataconservedbudgetboundary, notgoalcompletion oroperatorstop. PendingKnowledge writes#15native-review,#18budgetrecovery,#19fullrecoveryargs remainasynchronous; do notduplicate. Fullrootcandidateaudit andterminalreceipt publication isalsoqueued. Gitsteps are already recoverable at leadconfigured disco sandbox-7f32f2389808. Every failure/source/control partial isretained.
+

@@ -1,0 +1,211 @@
+{
+  "entries": [
+    {
+      "row": 42,
+      "seq": 42,
+      "at": 1793511224246,
+      "priority": 0,
+      "event": {
+        "type": "acknowledgement",
+        "acknowledgement": {
+          "seqs": [
+            33,
+            35,
+            36,
+            37
+          ],
+          "by": "turn-completed",
+          "attempt": 8
+        }
+      }
+    },
+    {
+      "row": 43,
+      "seq": 43,
+      "at": 1793511254694,
+      "priority": 0,
+      "event": {
+        "type": "acknowledgement",
+        "acknowledgement": {
+          "seqs": [
+            38,
+            39,
+            40,
+            41
+          ],
+          "by": "turn-completed",
+          "attempt": 9
+        }
+      }
+    },
+    {
+      "row": 44,
+      "seq": 44,
+      "at": 1793511505056,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101b:s3:s3",
+          "assignmentId": "key:verify-growth-b-keccak-budget-recovery",
+          "identity": {
+            "profileDigest": "sha256:b12fccf0afbf060cc35fccf63d91a7fce9326553db5173db983f401b6a325e65",
+            "taskDigest": "sha256:8222baabfbc73ece96143292fdf4e94bc87947778796de8bbd0f60965ad094c9"
+          },
+          "materialization": {
+            "status": "known",
+            "authoredProfileDigest": "sha256:b12fccf0afbf060cc35fccf63d91a7fce9326553db5173db983f401b6a325e65",
+            "effectiveProfileDigest": "sha256:d90222a050bb02702f9659a18c5ea38ee16d115af4d0e057f5980d27b623024b",
+            "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+            "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+            "runtime": "tangle-sandbox",
+            "backend": "tangle-sandbox",
+            "model": {
+              "status": "known",
+              "id": "gpt-6.1-sol"
+            },
+            "execution": {
+              "kind": "environment",
+              "id": "sandbox-c9797b3e0ed7"
+            },
+            "materializer": "environment-provider-create"
+          },
+          "executionBindings": [
+            {
+              "status": "known",
+              "attemptId": "magnetar-rust-sandbox-20261101b:s3:s3:attempt:892aaaae-abf3-4e20-960e-c1f57d0d0f3c",
+              "materializationReceiptDigest": "sha256:f0498c2c7ddcbda081cadb1a3fea58ae9ad79b5af41ab2fd0d9a7e1353afcdd5",
+              "bindingDigest": "sha256:7d63652650e3d9762a4a4842585dc1b7426180b9084542d48878ad1d9aa8c644",
+              "descriptor": {
+                "kind": "agent-environment",
+                "transport": "provider",
+                "backend": "tangle-sandbox",
+                "coordination": true
+              }
+            }
+          ],
+          "settledAt": 1793511502872,
+          "trace": {
+            "status": "unavailable",
+            "reason": "trace-source-unavailable"
+          },
+          "status": "done",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "score": 1,
+          "valid": true,
+          "outRef": "sha256:1f4c074f27ccc65665e93059f8fdc9e7371f8b18b1a930dc69719c6e51c2f5d0"
+        }
+      }
+    },
+    {
+      "row": 45,
+      "seq": 45,
+      "at": 1793511509617,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101b:s3:s4",
+          "assignmentId": "key:verify-growth-b-merkle-budget-recovery",
+          "identity": {
+            "profileDigest": "sha256:993e0e514065ce7a3e8fe6fbba21556dc13da4b89c27d1866cb0180ac5eee20f",
+            "taskDigest": "sha256:b96a94abf09ccef461ac700706ba0986ac21e74cd568b86f3843a727a88d03be"
+          },
+          "settledAt": 1793511507300,
+          "trace": {
+            "status": "unavailable",
+            "reason": "execution-did-not-start"
+          },
+          "status": "down",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "reason": "budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 100000, free 0)",
+          "failure": {
+            "code": "budget-exhausted",
+            "owner": "caller",
+            "cause": "budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 100000, free 0)"
+          }
+        }
+      }
+    },
+    {
+      "row": 46,
+      "seq": 46,
+      "at": 1793511511722,
+      "priority": 0,
+      "event": {
+        "type": "settled",
+        "worker": {
+          "id": "magnetar-rust-sandbox-20261101b:s3:s5",
+          "assignmentId": "ordinal:0",
+          "identity": {
+            "profileDigest": "sha256:718a14ea0a605efdf1f4961ef5f06faf0870a095af93e678100f9ed1dcf86f03",
+            "taskDigest": "sha256:4751fe31d32c82f5c1f836e296b41f698bbfeb418b7909689a1a0faa811ef7b5"
+          },
+          "settledAt": 1793511509617,
+          "trace": {
+            "status": "unavailable",
+            "reason": "execution-did-not-start"
+          },
+          "status": "down",
+          "spent": {
+            "iterations": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "usd": 0,
+            "ms": 0
+          },
+          "reason": "budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 60000, free 0)",
+          "failure": {
+            "code": "budget-exhausted",
+            "owner": "caller",
+            "cause": "budget-exhausted: nothing left running could return enough budget for this worker (tokens requested 60000, free 0)"
+          }
+        }
+      }
+    },
+    {
+      "row": 47,
+      "seq": 47,
+      "at": 1793511576173,
+      "priority": 0,
+      "event": {
+        "type": "tool-outcome",
+        "outcome": {
+          "receipt": "knowledge_record#15",
+          "tool": "knowledge_record",
+          "ok": false,
+          "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101b/knowledge/runs/magnetar-rust-sandbox-20261101b/knowledge-base; waited 900 s behind 1 reader(s) of this process; 18 writer(s) still queued",
+          "elapsedMs": 855174
+        }
+      }
+    }
+  ],
+  "nextRow": 48,
+  "remaining": 0,
+  "truncated": false,
+  "bounds": {
+    "sinceRow": 42,
+    "limit": 20,
+    "maxBytes": 12000,
+    "usedBytes": 4239
+  },
+  "priorRows": 0
+}
