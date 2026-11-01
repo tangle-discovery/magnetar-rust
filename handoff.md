@@ -22,7 +22,7 @@ For the next engineering decision, require completed measurements tied to the ex
 
 The intended machine proves the RV64I fetch-decode-execute loop with public, immutable instructions and separate mutable byte-addressed data memory. Program preprocessing fixes virtual-instruction expansion. BinaryRouter covers immediate/register shifts, word variants and subword stores. Guest sources are retained in the workspace; the [workload contract](docs/WORKLOADS.md) gives each seed expansion and exact output bytes. The [architecture](docs/ARCHITECTURE.md) supplies module seams; its historical completion and field statements are superseded by the [current assessment](docs/SOUNDNESS-CURRENT.md).
 
-BinarySpartan and Virtual Spartan check execution arithmetic; BinaryTwist checks registers and memory; BinaryShout checks instruction lookups. MosaicPCS uses Ligerito and ring switching. The early common witness commitment binds the key, proof geometry, public input/output and requested instruction count before dependent challenges; round messages enter the transcript before their dependent challenges. [Source assessment](docs/SOUNDNESS-CURRENT.md).
+[BinarySpartan and Virtual Spartan](glossary.md) check execution arithmetic; BinaryTwist checks registers and memory; BinaryShout checks instruction lookups. MosaicPCS uses Ligerito and ring switching. The early common witness commitment binds the key, proof geometry, public input/output and requested instruction count before dependent challenges; round messages enter the transcript before their dependent challenges. [Source assessment](docs/SOUNDNESS-CURRENT.md).
 
 | Required construction or security obligation | Current position |
 |---|---|
