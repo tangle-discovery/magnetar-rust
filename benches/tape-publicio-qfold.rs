@@ -26,6 +26,13 @@
 use mfield::{tower256::F256 as F, K};
 use std::{env, fs, hint::black_box, process, time::Instant};
 
+// Immutable parent-owned oracle, copied byte-for-byte from commit4dd28480.
+// The archived source is checked against that Git object by run-native.py.
+#[allow(dead_code)]
+#[path = "../artifacts/proof-size-d/tape-qfold/oracle-4dd28480.rs"]
+mod dense_reference;
+const INDEPENDENT_ORACLE: &str = "4dd28480c426bc68d8fe98699cb6b2304a2ac3ed";
+
 const DEFAULT_SEED: u64 = 0x7166_6f6c_642d_7631;
 const MAX_A: usize = 10;
 const MAX_ROWS: usize = 512;
@@ -312,6 +319,14 @@ fn check_counts(f: &Fixture, c: Counts) {
         +f.rows.len()*std::mem::size_of::<(usize,F)>()
         +f.challenges.len()*std::mem::size_of::<[F;3]>());
 }
+fn independent(f: &Fixture) -> (Vec<[F;3]>, F) {
+    let addresses: Vec<_> = f.rows.iter().map(|r| r.address).collect();
+    let weights: Vec<_> = f.rows.iter().map(|r| r.weight).collect();
+    dense_reference::dense_rounds(&f.table,&addresses,&weights,&f.challenges)
+}
+fn matches_independent(out: &Output, expected: &(Vec<[F;3]>, F)) -> bool {
+    out.rounds == expected.0 && out.final_value == expected.1
+}
 fn selfcheck(seed: u64) {
     let mixed = Fixture { table: vec![F::ZERO,F::ONE], rows: vec![Row {address:0,weight:F::ONE}], challenges: vec![F {lo:K(2),hi:K(1)}] };
     let m = contract(&mixed).unwrap();
@@ -319,13 +334,31 @@ fn selfcheck(seed: u64) {
     assert_eq!(poly(m.rounds[0],F::ZERO),F::ZERO);
     assert_eq!(poly(m.rounds[0],F::ONE),F::ZERO);
     assert_ne!(m.final_value,F::ZERO);
+    let mixed_independent = independent(&mixed);
+    assert!(matches_independent(&m,&mixed_independent));
     let mut endpoint_only = m.clone(); endpoint_only.rounds[0] = [F::ZERO;3];
     assert!(!consistent(&mixed,&endpoint_only),"endpoint-only canary must fail");
+    assert!(!matches_independent(&endpoint_only,&mixed_independent));
+    let mut independent_cases = 1; let mut independent_rounds = 1;
+    // Parent's own fixture family tests a separately authored generator too.
+    let mut peer_fixture_cases = 1;
+    for a in 0..=5 { for nr in [0,1,7] { for peer_seed in [0x5eed_a11_u64,0xc0ff_ee_u64] {
+        let (table,addresses,weights,challenges) = dense_reference::fixture(a,nr,peer_seed);
+        let rows = addresses.into_iter().zip(weights).map(|(address,weight)|Row{address,weight}).collect();
+        let fixture = Fixture {table,rows,challenges};
+        let actual = contract(&fixture).unwrap();
+        assert!(matches_independent(&actual,&independent(&fixture)));
+        assert!(consistent(&fixture,&actual)); check_counts(&fixture,actual.counts);
+        independent_cases += 1; independent_rounds += a; peer_fixture_cases += 1;
+    }}}
     let mut cases = 0; let mut rounds = 0; let mut degraded = 1;
     let mut total_muls = 0; let mut total_adds = 0;
     for a in 0..=5 { for nr in [0,1,2,3,7,8,9,17] { for variant in 0..8 {
         let f = generated(a,nr,seed ^ ((a as u64)<<32) ^ ((nr as u64)<<8) ^ variant as u64,variant);
         let actual = contract(&f).unwrap(); let reference = dense(&f);
+        let outside = independent(&f);
+        assert!(matches_independent(&actual,&outside),"parent oracle a={a} R={nr} variant={variant}");
+        independent_cases += 1; independent_rounds += a;
         assert_eq!(actual.rounds,reference.rounds,"coefficients a={a} R={nr} variant={variant}");
         assert_eq!(actual.final_value,reference.final_value);
         assert!(consistent(&f,&actual)); check_counts(&f,actual.counts);
@@ -335,10 +368,10 @@ fn selfcheck(seed: u64) {
         // including ones not detectable from Boolean endpoint sums alone.
         for i in 0..a { for k in 0..3 {
             let mut bad = actual.clone(); bad.rounds[i][k] = bad.rounds[i][k].add(F::ONE);
-            assert_ne!(bad.rounds,reference.rounds); degraded += 1;
+            assert!(!matches_independent(&bad,&outside)); degraded += 1;
         }}
         let mut bad = actual.clone(); bad.final_value = bad.final_value.add(F::ONE);
-        assert!(!consistent(&f,&bad)); degraded += 1;
+        assert!(!consistent(&f,&bad)); assert!(!matches_independent(&bad,&outside)); degraded += 1;
         cases += 1; rounds += a;
         total_muls += actual.counts.muls(); total_adds += actual.counts.adds;
     }}}
@@ -354,7 +387,7 @@ fn selfcheck(seed: u64) {
     for bad in ["", "qfold-v2 0 0", "qfold-v1 1000 0", "qfold-v1 0 513", "qfold-v1 0 0 ff"] { assert!(parse(bad).is_err()); }
     assert!(parse(&(fixture_text(&mixed)+" extra")).is_err());
     assert!(field(&"é".repeat(32)).is_err());
-    println!("{{\"gate\":\"qfold dense differential PASS\",\"seed\":\"{seed:016x}\",\"cases\":{cases},\"rounds\":{rounds},\"degraded_rejected\":{degraded},\"kernel_f256_muls\":{total_muls},\"kernel_f256_adds\":{total_adds},\"mixed_zero\":{}}}",output_json(&m));
+    println!("{{\"gate\":\"qfold dense differential PASS\",\"seed\":\"{seed:016x}\",\"cases\":{cases},\"rounds\":{rounds},\"independent_oracle_commit\":\"{INDEPENDENT_ORACLE}\",\"independent_cases\":{independent_cases},\"independent_rounds\":{independent_rounds},\"peer_fixture_cases\":{peer_fixture_cases},\"degraded_rejected\":{degraded},\"kernel_f256_muls\":{total_muls},\"kernel_f256_adds\":{total_adds},\"mixed_zero\":{}}}",output_json(&m));
 }
 #[cfg(target_arch="x86_64")]
 fn ticks() -> Option<u64> { unsafe { core::arch::x86_64::_mm_lfence(); let t=core::arch::x86_64::_rdtsc(); core::arch::x86_64::_mm_lfence(); Some(t) } }
@@ -375,7 +408,11 @@ fn ledger(n: usize, a: usize) -> Result<(),String> {
     let input=lookup_degrees(n,5); let output=lookup_degrees(n,a);
     let input_sum:usize=input.iter().sum(); let output_sum:usize=output.iter().sum();
     let local=4*n+1; let successor=6*n+1;
-    println!("{{\"kind\":\"conditional arithmetic only\",\"field\":\"GF(2^256)\",\"ideal_support\":\"2^256 including zero and one\",\"log_rows\":{n},\"output_address_bits\":{a},\"input_lookup_degrees\":{input:?},\"output_lookup_degrees\":{output:?},\"input_lookup_sum\":{input_sum},\"output_lookup_sum\":{output_sum},\"q_kernel_round_degrees\":{:?},\"q_kernel_degree_sum\":{},\"local_block_if_implemented\":{local},\"counter_successor_if_implemented\":{successor},\"accounted_design_subtotal\":{},\"lookup_leaf_occurrences\":{},\"counter_successor_leaf_occurrences\":42,\"exact_counter_boundary_leaf_occurrences\":42,\"full_tape_len_flag_leaf_occurrences\":5,\"local_leaf_occurrences\":null,\"PCS_error\":null,\"complete_bound\":null,\"established_bits\":0,\"target_bits\":120}}", vec![2;a],2*a,input_sum+output_sum+local+successor,7+a);
+    // Conditional repair scenarios, NOT implemented production predicates.
+    // Current Twist verifier rejects p>2; an expansion can keep p=2 but
+    // requires new authenticated rows/links and complete geometry repricing.
+    let ecout = format!("{{\"current_authenticated_register_reads\":2,\"full_a1_read_bound\":false,\"guarded_local_predicates_if_added\":125,\"guarded_local_degree\":3,\"guarded_local_error_numerator_if_separate\":{},\"guarded_local_forwarded_evaluations_if_unrolled\":137,\"generic_p3_currently_accepted\":false,\"generic_p3_extra_Q_numerator\":{},\"generic_p3_extra_Qminus2_numerator\":18,\"generic_p3_extra_stage_claim_occurrences\":14,\"virtual_expansion_fixed_n_extra_read_sequences\":0,\"actual_repair_price\":null,\"read_leaf_adapter_error\":null,\"new_geometry_PCS_error\":null}}",4*n+1,29*n+67);
+    println!("{{\"kind\":\"conditional arithmetic only\",\"field\":\"GF(2^256)\",\"ideal_support\":\"2^256 including zero and one\",\"log_rows\":{n},\"output_address_bits\":{a},\"input_lookup_degrees\":{input:?},\"output_lookup_degrees\":{output:?},\"input_lookup_sum\":{input_sum},\"output_lookup_sum\":{output_sum},\"q_kernel_round_degrees\":{:?},\"q_kernel_degree_sum\":{},\"local_block_if_implemented\":{local},\"counter_successor_if_implemented\":{successor},\"accounted_design_subtotal\":{},\"lookup_leaf_occurrences\":{},\"counter_successor_leaf_occurrences\":42,\"exact_counter_boundary_leaf_occurrences\":42,\"full_tape_len_flag_leaf_occurrences\":5,\"local_leaf_occurrences\":null,\"PCS_error\":null,\"ecout_repair\":{ecout},\"complete_bound\":null,\"established_bits\":0,\"target_bits\":120}}", vec![2;a],2*a,input_sum+output_sum+local+successor,7+a);
     Ok(())
 }
 fn run() -> Result<(),String> {

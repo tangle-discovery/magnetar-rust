@@ -1,0 +1,1 @@
+DENSE_PAIR_REFERENCE_PASS fixtures=37 mixed_zero=1; complete_F256_coefficients; scope=q_round_kernel_only

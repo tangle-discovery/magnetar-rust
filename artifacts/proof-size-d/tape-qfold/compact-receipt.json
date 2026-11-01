@@ -1,8 +1,8 @@
 {
   "kind": "evidence",
   "construction_commit": "c215af32d68bcc20252f8bdd988f3ab3c97d64f5",
-  "final_source_sha256": "53a226a5bb923d82ceb603d4ba0af05d4bfb63f4a925574a525de86dd2c55dd9",
-  "native_binary_sha256": "04ac6babac55b3a1dfe531cd75e20feddfcbb35669bd491cde58c75c49814e3a",
+  "final_source_sha256": "83b9ee0349f3bf843e0f2c5936c3e4f9d0f58eeca47a00ec74891b96b488657f",
+  "native_binary_sha256": "93ec52c58ddd734e62028e372366e13a14a60b5b6d0cc466f9ed05358d732ed3",
   "mfield_rlib_sha256": "8ddf036b1f22c9972cd84030c36b3cc67b79b9a74bf499d7d16624f712a1bf89",
   "compiler": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
   "seeds": [
@@ -15,10 +15,13 @@
     "rounds": 2880,
     "degraded_rejected": 9795,
     "kernel_f256_muls": 62856,
-    "kernel_f256_adds": 107037
+    "kernel_f256_adds": 107037,
+    "independent_cases": 1263,
+    "independent_rounds": 3153,
+    "peer_fixture_cases": 111
   },
   "invalid_fixtures_rejected": 8,
-  "ledger_stdout": "QFOLD_LEDGER_PASS; native_schedule_cases=20; frozen_nonPCS_continuity=15; current_joint_geometries=9; full_system=UNKNOWN; established0 target120",
+  "ledger_stdout": "QFOLD_LEDGER_PASS; native_schedule_cases=20; frozen_nonPCS_continuity=15; current_joint_geometries=9; root=2b2a908759c1c9e8cad31d8b4a48e024160504ca; root_schedule_functions=9; ECOUT_read_range=OPEN; p3_currently_rejected; full_system=UNKNOWN; established0 target120",
   "main_base": "bf01850de806d007c7bc2cdd07e66c94d24aa57e",
   "profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
   "mounts_manifest": "materialization.json",
@@ -46,13 +49,15 @@
     ]
   },
   "raw_evidence": {
-    "native-receipt.json": "de20f802646947a5f86b896dc1774f68bdbf2f34eaa6fca4f394951778987446",
-    "ledger-receipt.json": "ec8f0d9cd6a4e0913b65e8f393f7fbcac2aa7168decad2b058f003b0b6a1b208",
-    "run-native.py": "9ffa3f7c303553019cdd858fd024ddae70a393dfb011e7f021c2adb176429b84",
-    "check-ledger.py": "d852b4e25ab393a696d04438aad4ef1b3074211ce26f9275c172b83df891ddee",
+    "native-receipt.json": "fbb8b744fa1f9981134ef33d764d9841ee3ef4efe33f53baf6c7e23053eda7f8",
+    "ledger-receipt.json": "01b510d514d4126f9fea5914f904e6799f70e193326b5762d6865a8e9dde3bc6",
+    "run-native.py": "ba390c93cf4c70cee0e56dee9ed95e2bcb1cd6fd1fda94b06ad2c389ea6fd05a",
+    "check-ledger.py": "a7404aec080b83b79a7b8411c1c347a389699a6903bca723bc69a00b2f877a42",
     "random.qfold": "f5f185a123dba5dcac31f158514b3f68117c191ba07a11055cd5eab829525bdc",
     "mixed-zero.qfold": "5a4c0f63520a8c782dbd4d69d92f20fc763ab60ecb29bcd3d52fea18b055f03c",
-    "report.md": "6e841c652a0492ceb5d5f6589ceedb7cd893a25beeda3cfad65e8e39d9140a9b"
+    "report.md": "6e841c652a0492ceb5d5f6589ceedb7cd893a25beeda3cfad65e8e39d9140a9b",
+    "peer-update.md": "9578f8fdf486f8f0ea244eb6088de9117f2bbbb7433ed52c666ce5f2a5b29d98",
+    "oracle-4dd28480.rs": "eb1d81514f54800e7e282a97b95911b7efd3e043603f9b1a074d609732be29a6"
   },
   "micro_largest": {
     "kind": "construction microfixture only",
@@ -60,8 +65,8 @@
     "address_bits": 10,
     "rows": 512,
     "iterations": 5,
-    "elapsed_ns": 4387356,
-    "tsc_ticks": 15792310,
+    "elapsed_ns": 2341543,
+    "tsc_ticks": 8428980,
     "tsc_is_cpu_cycles": false,
     "result": {
       "rounds": [
@@ -136,5 +141,11 @@
   "established_bits": 0,
   "target_bits": 120,
   "open_dispute": "c309bb08b9af",
-  "Knowledge": "start/source writes unconfirmed; no retries"
+  "Knowledge": "start/source writes unconfirmed; no retries",
+  "source_checkout_parent_commit": "3a61acec5775d54c5d3928422f056037f9052a13",
+  "independent_oracle_commit": "4dd28480c426bc68d8fe98699cb6b2304a2ac3ed",
+  "independent_oracle_sha256": "eb1d81514f54800e7e282a97b95911b7efd3e043603f9b1a074d609732be29a6",
+  "inspected_root_source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "root_schedule_functions_unchanged": 9,
+  "ECOUT_read_range": "OPEN; current p3 rejected; local/virtual-expansion/third-port alternatives conditional"
 }

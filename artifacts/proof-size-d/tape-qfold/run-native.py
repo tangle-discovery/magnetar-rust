@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse, hashlib, json, os, platform, shutil, struct, subprocess, time
 
 SEED = '71666f6c642d7631'
+ORACLE='4dd28480c426bc68d8fe98699cb6b2304a2ac3ed'
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -27,6 +28,9 @@ def main():
     rustc=str(Path(cargo).with_name('rustc'))
     env=dict(os.environ, RUSTC=rustc, RUSTC_WRAPPER='')
     env['PATH']=str(Path(cargo).parent)+':'+env.get('PATH','')
+    oracle=out/'oracle-4dd28480.rs'
+    expected=subprocess.check_output(['git','show',ORACLE+':benches/tape-publicio-pair-reference.rs'],cwd=root)
+    assert oracle.read_bytes()==expected,'immutable parent oracle drift'
     cmds=[]
     cmds.append(execute([cargo,'build','--release','--offline','--locked'],root,out,'rebuild-workspace',env))
     assert cmds[-1]['exit']==0,cmds[-1]
@@ -35,14 +39,23 @@ def main():
         '-L','dependency=target/release/deps','-o','target/release/tape-publicio-qfold']
     cmds.append(execute(build,root,out,'rebuild-kernel',env)); assert cmds[-1]['exit']==0
     binary='target/release/tape-publicio-qfold'
+    oracle_build=[rustc,'--edition=2021','-C','opt-level=3','-C','panic=abort',
+        'artifacts/proof-size-d/tape-qfold/oracle-4dd28480.rs','--crate-name','dense_pair_reference',
+        '--extern','mfield=target/release/libmfield.rlib','-L','dependency=target/release/deps',
+        '-o','target/release/tape-publicio-independent-reference']
+    cmds.append(execute(oracle_build,root,out,'peer-oracle-build',env));assert cmds[-1]['exit']==0
+    cmds.append(execute(['target/release/tape-publicio-independent-reference','--self-check'],root,out,'peer-oracle-selfcheck',env));assert cmds[-1]['exit']==0
+    assert 'DENSE_PAIR_REFERENCE_PASS fixtures=37' in (out/'peer-oracle-selfcheck.stdout').read_text()
     seeds=[SEED,'1','deadbeef01234567']
-    totals={'cases':0,'rounds':0,'degraded_rejected':0,'kernel_f256_muls':0,'kernel_f256_adds':0}
+    totals={'cases':0,'rounds':0,'degraded_rejected':0,'kernel_f256_muls':0,'kernel_f256_adds':0,'independent_cases':0,'independent_rounds':0,'peer_fixture_cases':0}
     for i,seed in enumerate(seeds):
         c=execute([binary,'--self-check','--seed',seed],root,out,f'seed-{i}',env); cmds.append(c)
         assert c['exit']==0
         row=json.loads((out/c['stdout']).read_text())
         assert row['gate']=='qfold dense differential PASS' and row['cases']==384 and row['rounds']==960
         assert row['degraded_rejected']==3265
+        assert row['independent_oracle_commit']==ORACLE
+        assert (row['independent_cases'],row['independent_rounds'],row['peer_fixture_cases'])==(421,1051,37)
         for key in totals: totals[key]+=row[key]
     micro=[]
     for a,nr in [(0,0),(1,1),(3,17),(5,17),(8,128),(10,512)]:
@@ -69,12 +82,12 @@ def main():
         path=out/f'invalid-{i}.qfold';path.write_text(s)
         c=execute([binary,'--fixture',str(path)],root,out,f'invalid-{i}',env);cmds.append(c)
         assert c['exit']==2 and (out/c['stderr']).read_text().startswith('qfold:')
-    sources=['benches/tape-publicio-qfold.rs','Cargo.lock','Cargo.toml','crates/mfield/Cargo.toml']
+    sources=['artifacts/proof-size-d/tape-qfold/oracle-4dd28480.rs','benches/tape-publicio-qfold.rs','Cargo.lock','Cargo.toml','crates/mfield/Cargo.toml']
     sources+=sorted(str(p.relative_to(root)) for p in (root/'crates/mfield/src').rglob('*') if p.is_file())
     elf=(root/binary).read_bytes()
     assert elf[:4]==b'\x7fELF' and elf[4]==2 and elf[5]==1 and struct.unpack_from('<H',elf,18)[0]==62
-    receipt={'kind':'evidence','construction_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
-        'seed':SEED,'seeds':seeds,'compiler':subprocess.check_output([rustc,'-Vv'],text=True),
+    receipt={'kind':'evidence','source_checkout_parent_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
+        'source_version_binding':'checkout parent plus exact recorded source SHA256; source content is committed with these receipts','independent_oracle_commit':ORACLE,'independent_oracle_sha256':digest(oracle),'seed':SEED,'seeds':seeds,'compiler':subprocess.check_output([rustc,'-Vv'],text=True),
         'binary':binary,'binary_sha256':digest(root/binary),'binary_bytes':len(elf),'native_elf_machine':62,
         'mfield_rlib_sha256':digest(root/'target/release/libmfield.rlib'),
         'source_sha256':{p:digest(root/p) for p in sources},'fixture_sha256':{'random.qfold':digest(generated),'mixed-zero.qfold':digest(out/'mixed-zero.qfold')},
