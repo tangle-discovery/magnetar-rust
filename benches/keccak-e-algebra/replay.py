@@ -57,6 +57,7 @@ def main():
         assert g.evaluate(roots,words)==alg.reference(words+[0]*21,rounds)
     _,candidate=source('candidate.rs','rust')
     assert hashlib.sha256(candidate.encode()).hexdigest()=='44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215'
+    assert rew.calibration_check()==2
     result,report=rew.transform(candidate);assert result==candidate and report['changes']==[]
     print(f'DIAGNOSTIC_REPLAY_PASS cse_replacements=0 theta=65 quadratic_rank=1600 orbit_shared{rounds}=0 global_frame=24')
 

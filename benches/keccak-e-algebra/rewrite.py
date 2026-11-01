@@ -89,6 +89,19 @@ def parse(source):
 def tokens(ln):return ln.replace(',',' ').split()
 
 
+def dead_after(reg,lines,start):
+    """Scratch writes may disappear only if no later instruction reads them."""
+    for line in lines[start:]:
+        p=tokens(line);op=p[0]
+        if op=='ecall':reads={'x10','x11','x17'};writes={'x10'}
+        elif op=='sd':reads={p[1],p[2].split('(')[1].split(')')[0]};writes=set()
+        elif op=='ld':reads={p[2].split('(')[1].split(')')[0]};writes={p[1]}
+        else:reads={v for v in p[2:] if re.fullmatch(r'x\d+',v)};writes={p[1]}
+        if reg in reads:return False
+        if reg in writes:return True
+    return True
+
+
 def transform(source):
     prefix,lines,suffix=parse(source)
     g=Affine();regs={f'x{i}':g.const(0) for i in range(32)}
@@ -135,13 +148,15 @@ def transform(source):
         if value is not None:
             max_terms=max(max_terms,len(value[0]))
             equivalent=sorted(k for k,v in regs.items() if v==value)
-            if dest in equivalent:
+            scratch={tokens(ln)[1] for ln in lines[i:i+width-1]}-{dest} if width==3 else set()
+            may_remove=all(dead_after(r,lines,i+width) for r in scratch)
+            if dest in equivalent and may_remove:
                 replacement=[]
-            elif width>1 and equivalent:
+            elif width>1 and equivalent and may_remove:
                 replacement=[f'mv {dest}, {equivalent[0]}']
             # Account for internal scratch values even if their source-level
             # expressions are compressed into a rotate node.
-            if width==3:
+            if width==3 and replacement==lines[i:i+width]:
                 for ln in lines[i:i+2]:
                     z=tokens(ln)
                     regs[z[1]]=g.shift(regs[z[2]],int(z[3]),z[0]=='slli')
@@ -156,10 +171,19 @@ def transform(source):
         atoms=len(g.ids),ecalls=scopes)
 
 
+def calibration_check():
+    calibration='_start:\nli x17, 2\nli x10, 0\necall\nsrli x2, x10, 63\nslli x3, x10, 1\nor x3, x3, x2\nsrli x4, x10, 63\nslli x5, x10, 1\nor x5, x5, x4\nli x17, 93\nli x10, 0\necall\n"#);'
+    _,cal=transform(calibration)
+    assert any(c['kind']=='rot' and c['after']==['mv x5, x3'] for c in cal['changes'])
+    return 2
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--report',type=Path,required=True)
     a=p.parse_args();source=a.source.read_text();candidate,report=transform(source)
+    calibration_check()
+    report['calibration_rotate_saved']=2
     a.out.write_text(candidate)
     report.update(source_sha256=hashlib.sha256(source.encode()).hexdigest(),
                   candidate_sha256=hashlib.sha256(candidate.encode()).hexdigest())
