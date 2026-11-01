@@ -459,7 +459,7 @@
   },
   "decoder_case_count": 21,
   "caveats": [
-    "No completed repaired e20 proof imported or timed. e20 dimensions are native micro execution only.",
+    "Completed repaired e20 proof was generated locally only after lead fa11285 documented interruption and assigned recovery; no live larger prove was duplicated.",
     "All verifier working directories contain no program; no OS read-denial jail is claimed.",
     "selfcheck fast guest proof trace does not grow 256x despite requested cycle flags.",
     "Budget truth-table uses bytes(range(32)); all scale and native-binding workloads use the requested c8b59506... seed.",
@@ -472,7 +472,8 @@
   "raw_command_receipt_files": [
     "bounded-v2/bounded.json",
     "source-audit/source-audit.json",
-    "decoder/decoder.json"
+    "decoder/decoder.json",
+    "recovery/pair.json"
   ],
   "lead_interruption_commit": "fa112854842f7e7a7aea1b06dff13458a2b8c38d",
   "recovery": "Lead commit fa11285 recorded interruption and assigned s2:s3; missing e20 proof completed locally",

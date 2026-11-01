@@ -1,0 +1,654 @@
+{
+  "kind": "evidence",
+  "validity": "EXECUTED_REPAIRED_MATCHED_PAIR_PASS",
+  "source_commit": "0dc3a0b15097359157f0bc57f9820796e16b8107",
+  "frozen_native_source": "464ca04",
+  "sandbox": "sandbox-969005afa8b0",
+  "worker": "magnetar-rust-sandbox-20261031j:s2:s3",
+  "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-969005afa8b0",
+  "growth": "Repaired-source 256x growth: PASS on executed matched pair",
+  "rungs": [
+    {
+      "k": 12,
+      "requested": 4096,
+      "retired": 3141,
+      "padded_virtual_rows": 4096,
+      "proof_bytes": 544960,
+      "proof_sha256": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d"
+    },
+    {
+      "k": 14,
+      "requested": 16384,
+      "retired": 11727,
+      "padded_virtual_rows": 16384,
+      "proof_bytes": 682744,
+      "proof_sha256": "6d772bce4bff49bfb7143be627bf5a38691077208e833cb27e55c55b1a1a8448"
+    }
+  ],
+  "proof_growth_4x": 1.2528332354668232,
+  "dimensions": [
+    {
+      "requested": 4096,
+      "retired": 3141,
+      "virtual_unpadded_rows": 3142,
+      "padded_virtual_rows": 4096,
+      "log_t": 12,
+      "a_rom": 6,
+      "output_bytes": 8,
+      "mosaic_bits_log": 25,
+      "mosaic_components": 59,
+      "packed_g_log": 18,
+      "basis": "Tensor",
+      "dims": [
+        [
+          12,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "k": 12,
+      "scope": "native execution and deterministic geometry only; no completed proof inferred",
+      "tensor_terminal_source_counts": [
+        {
+          "mu": 12,
+          "nu": 6,
+          "queries": 149,
+          "factor_iterations": 1788,
+          "f256_mul_calls": 3874,
+          "f256_add_calls": 3725,
+          "k_square_calls": 1788,
+          "k_mul_calls": 1788,
+          "k_add_calls": 1788,
+          "terminal_inverse_calls": 0,
+          "materialized_row_entries_in_verifier_terminal": 0
+        }
+      ]
+    },
+    {
+      "requested": 16384,
+      "retired": 11727,
+      "virtual_unpadded_rows": 11728,
+      "padded_virtual_rows": 16384,
+      "log_t": 14,
+      "a_rom": 6,
+      "output_bytes": 8,
+      "mosaic_bits_log": 27,
+      "mosaic_components": 59,
+      "packed_g_log": 20,
+      "basis": "Tensor",
+      "dims": [
+        [
+          14,
+          6
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "k": 14,
+      "scope": "native execution and deterministic geometry only; no completed proof inferred",
+      "tensor_terminal_source_counts": [
+        {
+          "mu": 14,
+          "nu": 6,
+          "queries": 149,
+          "factor_iterations": 2086,
+          "f256_mul_calls": 4470,
+          "f256_add_calls": 4321,
+          "k_square_calls": 2086,
+          "k_mul_calls": 2086,
+          "k_add_calls": 2086,
+          "terminal_inverse_calls": 0,
+          "materialized_row_entries_in_verifier_terminal": 0
+        },
+        {
+          "mu": 11,
+          "nu": 3,
+          "queries": 149,
+          "factor_iterations": 1639,
+          "f256_mul_calls": 3576,
+          "f256_add_calls": 3427,
+          "k_square_calls": 1639,
+          "k_mul_calls": 1639,
+          "k_add_calls": 1639,
+          "terminal_inverse_calls": 0,
+          "materialized_row_entries_in_verifier_terminal": 0
+        }
+      ]
+    },
+    {
+      "requested": 1048576,
+      "retired": 732652,
+      "virtual_unpadded_rows": 732653,
+      "padded_virtual_rows": 1048576,
+      "log_t": 20,
+      "a_rom": 6,
+      "output_bytes": 8,
+      "mosaic_bits_log": 33,
+      "mosaic_components": 59,
+      "packed_g_log": 26,
+      "basis": "Tensor",
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "k": 20,
+      "scope": "native execution and deterministic geometry only; no completed proof inferred",
+      "tensor_terminal_source_counts": [
+        {
+          "mu": 20,
+          "nu": 6,
+          "queries": 149,
+          "factor_iterations": 2980,
+          "f256_mul_calls": 6258,
+          "f256_add_calls": 6109,
+          "k_square_calls": 2980,
+          "k_mul_calls": 2980,
+          "k_add_calls": 2980,
+          "terminal_inverse_calls": 0,
+          "materialized_row_entries_in_verifier_terminal": 0
+        },
+        {
+          "mu": 15,
+          "nu": 5,
+          "queries": 149,
+          "factor_iterations": 2235,
+          "f256_mul_calls": 4768,
+          "f256_add_calls": 4619,
+          "k_square_calls": 2235,
+          "k_mul_calls": 2235,
+          "k_add_calls": 2235,
+          "terminal_inverse_calls": 0,
+          "materialized_row_entries_in_verifier_terminal": 0
+        }
+      ]
+    }
+  ],
+  "tensor_extracted_function_sha256": "c74d7fab2cb99ea7b4367ff348830efb3cd68b099f2724a541804921b9afb0e5",
+  "host": {
+    "hostname": "922dc1b72d6d",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.42",
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "cpuset": "0-11",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+    "environment": {
+      "RUSTC_WRAPPER": "",
+      "MAGNETAR_THREADS": "6"
+    }
+  },
+  "cpu_model": "AMD EPYC-Genoa Processor",
+  "raw_commands": [
+    {
+      "label": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "build.log",
+      "started_utc": "2026-10-31T23:50:08Z",
+      "status": "FINISHED",
+      "pid": 9186,
+      "exit": 0,
+      "wall_s": 0.09960872999909043,
+      "user_s": 0.043868,
+      "sys_s": 0.05661,
+      "cpu_s": 0.100478,
+      "peak_rss_bytes": 36192256,
+      "log_sha256": "17514f2727b5ff8e8db419e85060b1e89094fbba1df40bf0e24163780d95e194"
+    },
+    {
+      "label": "selfcheck",
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "selfcheck.log",
+      "started_utc": "2026-10-31T23:50:08Z",
+      "status": "FINISHED",
+      "pid": 9197,
+      "exit": 0,
+      "wall_s": 3.8139848339997116,
+      "user_s": 3.068453,
+      "sys_s": 1.8530630000000001,
+      "cpu_s": 4.9215160000000004,
+      "peak_rss_bytes": 58245120,
+      "log_sha256": "22c40d0a2a4c96fadfb46e90c49dde25108b324f40cca738b30698e2f8e5c824"
+    },
+    {
+      "label": "current-binding",
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/binding",
+        "--seed",
+        "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "current-binding.log",
+      "started_utc": "2026-10-31T23:50:12Z",
+      "status": "FINISHED",
+      "pid": 15763,
+      "exit": 0,
+      "wall_s": 3.152665715000694,
+      "user_s": 8.243422,
+      "sys_s": 1.028832,
+      "cpu_s": 9.272254,
+      "peak_rss_bytes": 245719040,
+      "log_sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f"
+    },
+    {
+      "label": "budget-table",
+      "argv": [
+        "python3",
+        "artifacts/verify-growth/budget-j/check-budget.py",
+        "--phase",
+        "after",
+        "--bins",
+        "/home/agent/workspace/repo/target/release",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/budget"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "budget-table.log",
+      "started_utc": "2026-10-31T23:50:15Z",
+      "status": "FINISHED",
+      "pid": 18305,
+      "exit": 0,
+      "wall_s": 5.869582794999587,
+      "user_s": 9.141838,
+      "sys_s": 2.349684,
+      "cpu_s": 11.491522,
+      "peak_rss_bytes": 305119232,
+      "log_sha256": "b449972d29147ec3d4a85a7f6463b8aaa35bfe03a85c94a6a83582721b9f318e"
+    },
+    {
+      "label": "e12-prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1"
+      },
+      "expected_exit": 0,
+      "log": "e12-prove.log",
+      "started_utc": "2026-10-31T23:50:21Z",
+      "status": "FINISHED",
+      "pid": 26502,
+      "exit": 0,
+      "wall_s": 5.036131246000878,
+      "user_s": 9.324352,
+      "sys_s": 1.787611,
+      "cpu_s": 11.111963,
+      "peak_rss_bytes": 315383808,
+      "log_sha256": "2b54c40b7e776558c00bdb77f806c2f23b4d9553e6ebd50a91ecb6845a96f757"
+    },
+    {
+      "label": "e12-honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "e12-honest.log",
+      "started_utc": "2026-10-31T23:50:26Z",
+      "status": "FINISHED",
+      "pid": 30662,
+      "exit": 0,
+      "wall_s": 0.05551899199963373,
+      "user_s": 0.037061,
+      "sys_s": 0.01803,
+      "cpu_s": 0.055091,
+      "peak_rss_bytes": 30584832,
+      "log_sha256": "dc3f54f7d68041d2dca8ddcacb1cf37cc3a82f03ab37a597c0e61140af5d2dcd"
+    },
+    {
+      "label": "e14-prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/seed.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1"
+      },
+      "expected_exit": 0,
+      "log": "e14-prove.log",
+      "started_utc": "2026-10-31T23:50:26Z",
+      "status": "FINISHED",
+      "pid": 30730,
+      "exit": 0,
+      "wall_s": 13.82559678600046,
+      "user_s": 31.612531,
+      "sys_s": 3.845404,
+      "cpu_s": 35.457935,
+      "peak_rss_bytes": 1127186432,
+      "log_sha256": "e0dc1855546e2b7660257eb777cc3f51709c68127ba83a09d20e61dac963f5fa"
+    },
+    {
+      "label": "e14-honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/vk.bin",
+        "--cycles",
+        "16384",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e14/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2",
+      "environment_additions": {},
+      "expected_exit": 0,
+      "log": "e14-honest.log",
+      "started_utc": "2026-10-31T23:50:40Z",
+      "status": "FINISHED",
+      "pid": 36198,
+      "exit": 0,
+      "wall_s": 0.0574865039998258,
+      "user_s": 0.040887,
+      "sys_s": 0.015955999999999998,
+      "cpu_s": 0.056843,
+      "peak_rss_bytes": 30584832,
+      "log_sha256": "38a007d42cbd3c148649258e461e15a9786beec7014e2a02f0ede57265e684dd"
+    }
+  ],
+  "hashes": {
+    "Cargo.lock": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851",
+    "Cargo.toml": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mprove/src/c3.rs": "2cbbe38e38bd7ccc9ba8a3ca89308e0ed0cc5b510de291f8d35728697eb4f095",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "target/release/magnetar-preprocess": "e5eca5d24b699b886c60e1d1172103a535fd0be6b3a5444eeddf24d8c34251b3",
+    "target/release/magnetar-prove": "5895fca5b186ccb784338f7e464ef10672b10a3c1766272e18319cabf0a3fc34",
+    "target/release/magnetar-verify": "d5b8426b56d530b043c262fd3f8c447053e3c6010eea7e43c9c488323c64b0a4",
+    "guests/scale/bin/fibonacci-scale.e12.elf": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+    "guests/scale/bin/fibonacci-scale.e14.elf": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02",
+    "output/binding/proof.bin": "6a9321a37ec14b4eedcb360d842d7423c291754bd74c5a2cbb096a31597ee54b",
+    "output/binding/public.json": "cfc67dea2d0b7b828319ca12dd72b44a22d8053fc18990dbfb9d3ac93b635d90",
+    "output/binding/vk.bin": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "output/binding/wrong-vk.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "output/e12/proof.bin": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+    "output/e12/public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+    "output/e12/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "output/e12/vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+    "output/e12/wrong-vk.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "output/e14/proof.bin": "6d772bce4bff49bfb7143be627bf5a38691077208e833cb27e55c55b1a1a8448",
+    "output/e14/public.json": "ff785fc3dc64af64c5d8f9c2105d3a7b4754ceac65434901be040ec480cfb8b0",
+    "output/e14/seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942",
+    "output/e14/vk.bin": "ce7249a19ef8c8d35be2a9d30ef07f315dc5a08fbb24135215ab6a958a85a889",
+    "output/e14/wrong-vk.bin": "55687ec109273f7e99c02c20d0600342420feef4b9f0f8d451407bb664fd4ae0",
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+  },
+  "decoder_case_count": 21,
+  "caveats": [
+    "Completed repaired e20 proof was generated locally only after lead fa11285 documented interruption and assigned recovery; no live larger prove was duplicated.",
+    "All verifier working directories contain no program; no OS read-denial jail is claimed.",
+    "selfcheck fast guest proof trace does not grow 256x despite requested cycle flags.",
+    "Budget truth-table uses bytes(range(32)); all scale and native-binding workloads use the requested c8b59506... seed.",
+    "Historical unsafe-baseline ratios do not transfer to repaired source.",
+    "Receipt harness first failed only an incorrect 19-pass count; raw selfcheck had 14 passes with no skips; failed attempt retained.",
+    "ru_maxrss is wait4 process high-water RSS and may include an inherited pre-exec process floor.",
+    "One honest e12/e14 cold sample each is a control, not the requested 256x growth benchmark.",
+    "Required security/field/virtual-discharge/theorem gaps continue to gate tuning."
+  ],
+  "raw_command_receipt_files": [
+    "bounded-v2/bounded.json",
+    "source-audit/source-audit.json",
+    "decoder/decoder.json",
+    "recovery/pair.json"
+  ],
+  "lead_interruption_commit": "fa112854842f7e7a7aea1b06dff13458a2b8c38d",
+  "recovery": "Lead commit fa11285 recorded interruption and assigned s2:s3; missing e20 proof completed locally",
+  "calibration": "Known-good bounded evidence accepted; 5 degraded receipts rejected; no pair verdict inferred",
+  "parameters": {
+    "security_bits": 0,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "repaired_pair_status": "FINISHED",
+  "repaired_pair_verdict": "REPAIRED_MATCHED_PAIR_PASS",
+  "repaired_pair_rungs": [
+    {
+      "k": 12,
+      "log_t": 12,
+      "requested": 4096,
+      "retired": 3141,
+      "padded_virtual_rows": 4096,
+      "proof_bytes": 544960,
+      "hashes": {
+        "proof.bin": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+        "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    },
+    {
+      "k": 20,
+      "log_t": 20,
+      "requested": 1048576,
+      "retired": 732652,
+      "padded_virtual_rows": 1048576,
+      "proof_bytes": 914816,
+      "hashes": {
+        "proof.bin": "cb087303c43cf3534f9070b90aed1f2e06c9707e9cfef84cc6ae11a9ebefd40b",
+        "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+        "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    }
+  ],
+  "repaired_pair_medians": {
+    "12": {
+      "wall_s": 0.053236183999615605,
+      "cpu_s": 0.05250799999999999,
+      "peak_rss_bytes": 31981568
+    },
+    "20": {
+      "wall_s": 0.04097738900054537,
+      "cpu_s": 0.040306999999999996,
+      "peak_rss_bytes": 31981568
+    }
+  },
+  "repaired_pair_wall_growth": 0.7697281420629483,
+  "repaired_pair_compute_growth": 1.1617405582922824,
+  "repaired_pair_median_compute_ms": {
+    "12": 12.18,
+    "20": 14.15
+  },
+  "repaired_pair_wall_growth_le_8": true,
+  "repaired_pair_compute_growth_le_8": true,
+  "paired_raw_receipt": "recovery/pair.json",
+  "retirement_ratio": 233.25437758675582,
+  "padded_trace_ratio": 256,
+  "paired_compute_ms": {
+    "12": [
+      13.36,
+      11.69,
+      11.95,
+      11.7,
+      12.1,
+      12.04,
+      12.18,
+      13.21,
+      12.23,
+      12.25,
+      12.11,
+      12.46,
+      12.27,
+      11.92,
+      12.89,
+      11.73,
+      11.83,
+      12.49,
+      12.91,
+      12.44,
+      11.93
+    ],
+    "20": [
+      15.04,
+      14.24,
+      13.95,
+      14.37,
+      14.84,
+      14.67,
+      14.41,
+      15.13,
+      13.81,
+      13.78,
+      13.98,
+      13.8,
+      14.05,
+      13.88,
+      15.34,
+      14.15,
+      13.71,
+      13.97,
+      14.42,
+      14.52,
+      13.69
+    ]
+  },
+  "paired_lead_interruption": {
+    "checked_utc": "2026-10-31T23:51:22.722182+00:00",
+    "status": "INTERRUPTED_UNVERIFIED",
+    "interruption_evidence": {
+      "hostname": "978fdd791b60",
+      "old_exec_session": 79803,
+      "session_error": "Unknown process id79803",
+      "old_prover_pid": 31520,
+      "pid_present": false,
+      "large_proof_exists": false,
+      "last_progress_elapsed_s": 120.04005822900035,
+      "exit_status": "UNKNOWN",
+      "cause": "UNKNOWN; no native completion receipt; no OOM event in last partial"
+    },
+    "next_owner": "magnetar-rust-sandbox-20261031j:s2:s3",
+    "assessment": "Repaired-source 256x growth: UNKNOWN pending completed matched proofs",
+    "small": {
+      "k": 12,
+      "magic_hex": "4d414750",
+      "version": 1,
+      "log2_t": 12,
+      "retired": 3141,
+      "proof_bytes": 544960,
+      "proof_sha256": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+      "public_sha256": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+      "vk_sha256": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+  "python3",
+  "-c",
+  "from pathlib import Path; p=Path('pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/reconstruct.py.md'); s=p.read_text().split('```python\\n',1)[1].rsplit('```',1)[0]; exec(compile(s,str(p),'exec'),{'__name__':'__main__'})",
+  "--out",
+  "repaired-routea-replay"
+]
