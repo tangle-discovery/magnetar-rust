@@ -87,6 +87,7 @@ def main():
               'memory_max': Path('/sys/fs/cgroup/memory.max').read_text().strip(), 'threads': 8,
               'program': str(program), 'program_sha256': sha(program), 'input_sha256': sha(seed),
               'binary_sha256': {k: sha(base / ('bench-' + k)) for k in ['baseline', 'candidate']},
+              'source_sha256': {str(p.relative_to(repo)): sha(p) for p in sorted((repo / 'crates/mspartan/src').glob('*.rs'))},
               'source_parent': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip(),
               'source_diff_sha256': hashlib.sha256(subprocess.check_output(['git', 'diff', 'HEAD'], cwd=repo)).hexdigest(),
               'warmups': warm, 'pairs': pairs, 'baseline_median_vs_seconds': b,

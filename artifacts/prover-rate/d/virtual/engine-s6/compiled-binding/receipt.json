@@ -1,0 +1,117 @@
+{
+  "source_commit": "3e0f34ec0496178c0e060a452ba9029037cdb5ae",
+  "input_hex": "de448e17da82c96ff2f26b1f5c018458c108016fea2ed771ec98d9206290fdcd",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/repo/target/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/repo/target/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/repo/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/repo/target/release/libmhash.rlib",
+        "/home/agent/workspace/repo/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/check-binding",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/vk.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/public.json",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/proof.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/virtual/engine-s6/compiled-binding/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "3bdc217554eb795b329b4f2cfdbd979b29a347c4a40f08f64c6159a98de89c4c",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "402aa72db775b3c8de54deeb06b9da70503f0778d1daf28f8affc5e2ba23efbb",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "f54f0f363c50b601373da7aaab9d4438dfd75e5607002d2a9a160bf0c83a1924",
+    "public.json": "d6264637d023ff01101d3ea26635e315676c97eccc19a8eabad03ecf20e8f064",
+    "command-3.log": "e616ed2e2aff109e3d5775510078f29494122a1f285e68c1fcd30bf33f272630",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "edf1324412758a9f86e2c750c5db27ffcde0a76bbe7429ac4f361c3b473d24d3",
+    "command-5.log": "c8b4e454aa56e1df135603614ddcf71bf37008df6f12e52dc594fd1a585a89ef",
+    "magnetar-preprocess": "f07fdb24cefb1e1d82b727ba25933ddc5928e3634cd75addab04118e44f21cc6",
+    "magnetar-prove": "4d7aa007a49e54431bc0b274e1e80941b0aaf184c3aba6150227a144c16d0732",
+    "magnetar-verify": "702a01a03aa27a004b044209ac14d5ad2c51eba27443fcdf1c0405cb0c823149",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}

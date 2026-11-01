@@ -256,6 +256,28 @@ impl<'a> ZLazy<'a> {
         self.w.bit(u, j)
     }
 
+    /// Original binary window in the native K bit basis, width1..128.
+    /// Reads at most two stored u128 words; no field-valued cube is built.
+    pub(crate) fn word_bits(&self, u: usize, column: usize, width: usize) -> u128 {
+        debug_assert!((1..=128).contains(&width) && column + width <= self.w.w_vars);
+        let word = u * self.w.row_words + column / 128;
+        let shift = column % 128;
+        let mut value = self.w.words[word] >> shift;
+        if shift != 0 && width > 128 - shift {
+            value |= self.w.words[word + 1] << (128 - shift);
+        }
+        if width < 128 {
+            value &= (1u128 << width) - 1;
+        }
+        value
+    }
+    pub(crate) fn same_source_and_point(&self, other: &Self) -> bool {
+        std::ptr::eq(self.w, other.w)
+            && self.log_q == other.log_q
+            && self.suffix == other.suffix
+            && self.challenges == other.challenges
+    }
+
     /// Transpose at most128 original binary instances into one u128 per
     /// witness column. This bounded binary matrix is never lifted to an
     /// instances*columns F256 cube. Lane0 is the first instance. Public
@@ -742,6 +764,27 @@ mod tests {
                     &folded[start..start + (1 << log_len)],
                     fold_segment_w(&w, &eqw, log_len, start)
                 );
+            }
+        }
+    }
+    #[test]
+    fn binary_word_windows_match_bits_for_cross_word_and_128_bit_slices() {
+        let mut rng = XorShift::new(0x7712);
+        let rows: Vec<_> = (0..8).map(|_| rand_bits(&mut rng, 300)).collect();
+        let witness = WitnessBits::from_bits(&rows, 300);
+        let view = ZLazy::new(&witness, vec![K::ZERO; 300], 3);
+        for row in 0..8 {
+            for first in [0, 1, 63, 64, 127, 128, 171] {
+                for width in [1, 2, 63, 64, 65, 127, 128] {
+                    if first + width > 300 {
+                        continue;
+                    }
+                    let mut expected = 0u128;
+                    for bit in 0..width {
+                        expected |= (rows[row][first + bit] as u128) << bit;
+                    }
+                    assert_eq!(view.word_bits(row, first, width), expected);
+                }
             }
         }
     }
