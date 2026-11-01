@@ -1,0 +1,20 @@
+{
+  "kind": "knowledge-record-18-blocker",
+  "observedUTC": "2026-11-01T12:07:44.284922+00:00",
+  "tool": "knowledge_record",
+  "receipt": "knowledge_record#18",
+  "ok": false,
+  "elapsedMs": 851348,
+  "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2469 s); 10 writer(s) still queued",
+  "sourceWorkContinued": {
+    "bytes": "e8b4820062b516cd87166fa06975698f5a96038d",
+    "ledger": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
+    "shout": "9b39dde4a48a1f19905ac35ddd5383436a62a167"
+  },
+  "sourceWorkParentCheck": "artifacts/proof-size-d/continuation-evidence-check.json",
+  "nextEligibleRoute": "Root resolves global writer; recover last failed proposal once, then update main work only on a fresh digest. Existing workers retain code and evidence in current d restricted refs; consume source/proof artifacts while store is blocked.",
+  "rootAloneMonitors": true,
+  "establishedBits": 0,
+  "targetBits": 120,
+  "dispute": "c309bb08b9af open"
+}

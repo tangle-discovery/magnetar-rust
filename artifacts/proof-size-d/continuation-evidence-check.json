@@ -1,0 +1,372 @@
+{
+  "refs": {
+    "bytes": "e8b4820062b516cd87166fa06975698f5a96038d",
+    "ledger": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
+    "shout": "9b39dde4a48a1f19905ac35ddd5383436a62a167"
+  },
+  "scope": "Independent byte/framing coverage, source/log binding and ledger replay; child native executions are attributed to their retained receipts. No new native execution, decoder theorem, full-system certificate or performance claim.",
+  "established_bits": 0,
+  "target_bits": 120,
+  "open_dispute": "c309bb08b9af",
+  "bytes": {
+    "e20": {
+      "total_bytes": 905332,
+      "leaf_count": 4227,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 11788
+        },
+        {
+          "name": "registers",
+          "offset": 11820,
+          "bytes": 96564
+        },
+        {
+          "name": "RAM",
+          "offset": 108388,
+          "bytes": 118208
+        },
+        {
+          "name": "tape",
+          "offset": 226600,
+          "bytes": 40316
+        },
+        {
+          "name": "scan",
+          "offset": 266920,
+          "bytes": 43824
+        },
+        {
+          "name": "state",
+          "offset": 310748,
+          "bytes": 4344
+        },
+        {
+          "name": "shift",
+          "offset": 315096,
+          "bytes": 7940
+        },
+        {
+          "name": "store",
+          "offset": 323040,
+          "bytes": 8528
+        },
+        {
+          "name": "Shout",
+          "offset": 331572,
+          "bytes": 7604
+        },
+        {
+          "name": "Mosaic",
+          "offset": 339180,
+          "bytes": 566152
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 8752,
+        "F256": 368480,
+        "hash": 64,
+        "F128": 329728,
+        "merkle_path": 198304
+      },
+      "proof_sha256": "600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f",
+      "controls": {
+        "wrong_total": "REJECTED",
+        "dropped_leaf": "REJECTED",
+        "leaf_overlap": "REJECTED",
+        "boolean_width": "REJECTED",
+        "wrong_digest": "REJECTED",
+        "wrong_section_payload": "REJECTED",
+        "wrong_framing": "REJECTED"
+      },
+      "requested_cycles": 1048576,
+      "retired_rv64i": 732652,
+      "padded_micro_rows": 1048576,
+      "evaluation_arguments_total": 3
+    },
+    "before-binding": {
+      "total_bytes": 457236,
+      "leaf_count": 2560,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 8356
+        },
+        {
+          "name": "registers",
+          "offset": 8388,
+          "bytes": 48880
+        },
+        {
+          "name": "RAM",
+          "offset": 57272,
+          "bytes": 74840
+        },
+        {
+          "name": "tape",
+          "offset": 132116,
+          "bytes": 24872
+        },
+        {
+          "name": "scan",
+          "offset": 156992,
+          "bytes": 22504
+        },
+        {
+          "name": "state",
+          "offset": 179500,
+          "bytes": 2264
+        },
+        {
+          "name": "shift",
+          "offset": 181768,
+          "bytes": 5392
+        },
+        {
+          "name": "store",
+          "offset": 187164,
+          "bytes": 4316
+        },
+        {
+          "name": "Shout",
+          "offset": 191484,
+          "bytes": 4172
+        },
+        {
+          "name": "Mosaic",
+          "offset": 195660,
+          "bytes": 261576
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 5424,
+        "F256": 224128,
+        "hash": 32,
+        "F128": 177152,
+        "merkle_path": 50496
+      },
+      "proof_sha256": "d908577cc69f7cee8a3903ab4f1eeb7a99c8c1df00d44e66ce7e3b9d82b024c7",
+      "controls": {
+        "wrong_total": "REJECTED",
+        "dropped_leaf": "REJECTED",
+        "leaf_overlap": "REJECTED",
+        "boolean_width": "REJECTED",
+        "wrong_digest": "REJECTED",
+        "wrong_section_payload": "REJECTED",
+        "wrong_framing": "REJECTED"
+      },
+      "requested_cycles": 8192,
+      "retired_rv64i": 108,
+      "padded_micro_rows": 128,
+      "evaluation_arguments_total": 3
+    },
+    "current-binding": {
+      "total_bytes": 460020,
+      "leaf_count": 2562,
+      "framing_bytes": 60,
+      "sections": [
+        {
+          "name": "requested_cycles",
+          "offset": 20,
+          "bytes": 4
+        },
+        {
+          "name": "VS",
+          "offset": 28,
+          "bytes": 8356
+        },
+        {
+          "name": "registers",
+          "offset": 8388,
+          "bytes": 48880
+        },
+        {
+          "name": "RAM",
+          "offset": 57272,
+          "bytes": 74840
+        },
+        {
+          "name": "tape",
+          "offset": 132116,
+          "bytes": 24872
+        },
+        {
+          "name": "scan",
+          "offset": 156992,
+          "bytes": 22504
+        },
+        {
+          "name": "state",
+          "offset": 179500,
+          "bytes": 2264
+        },
+        {
+          "name": "shift",
+          "offset": 181768,
+          "bytes": 5392
+        },
+        {
+          "name": "store",
+          "offset": 187164,
+          "bytes": 4316
+        },
+        {
+          "name": "Shout",
+          "offset": 191484,
+          "bytes": 4172
+        },
+        {
+          "name": "Mosaic",
+          "offset": 195660,
+          "bytes": 264360
+        }
+      ],
+      "codec_bytes": {
+        "magic": 4,
+        "u32": 5424,
+        "F256": 228192,
+        "hash": 32,
+        "F128": 177152,
+        "merkle_path": 49216
+      },
+      "proof_sha256": "c4946acd0d5c486b4090583dfa161c1908c1ddc3c15e553e793fb52d3d8a4a5b",
+      "controls": {
+        "wrong_total": "REJECTED",
+        "dropped_leaf": "REJECTED",
+        "leaf_overlap": "REJECTED",
+        "boolean_width": "REJECTED",
+        "wrong_digest": "REJECTED",
+        "wrong_section_payload": "REJECTED",
+        "wrong_framing": "REJECTED"
+      },
+      "requested_cycles": 8192,
+      "retired_rv64i": 108,
+      "padded_micro_rows": 128,
+      "evaluation_arguments_total": 3
+    }
+  },
+  "matched_repair": {
+    "delta": 2784,
+    "section_delta": {
+      "requested_cycles": 0,
+      "VS": 0,
+      "registers": 0,
+      "RAM": 0,
+      "tape": 0,
+      "scan": 0,
+      "state": 0,
+      "shift": 0,
+      "store": 0,
+      "Shout": 0,
+      "Mosaic": 2784
+    },
+    "same_input_public_sha256": {
+      "input.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "public.json": "ac88bf943a985e63c544dcf59c8015f955f3c4ca1c7b497cd60da8a6347f3a78"
+    },
+    "different_vk": true,
+    "terminal_and_current_protocol_diff_empty": true,
+    "current_repaired_e20_bytes": "UNKNOWN"
+  },
+  "physical_identity": {
+    "bytes": {
+      "runtime_node": "magnetar-rust-sandbox-20261101d:s2:s4",
+      "nativeSandboxID": "sandbox-b443c9e3a5ba",
+      "native_identity_source": "authenticated GET /v1/sandboxes/self/identity",
+      "served_model": "gpt-6.1-sol"
+    },
+    "ledger": "sandbox-935954559df4: branch-derived, independent binding UNKNOWN",
+    "shout": "sandbox-1e8409a7bfb0: branch-derived, independent binding UNKNOWN",
+    "fleet_status": "UNKNOWN; root alone monitors"
+  },
+  "ledger": {
+    "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+    "source_hashes_checked": 23,
+    "exact_receipt_recomputed": true,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "<materialized-bundle>/security-ledger-d.py",
+          "--bundle",
+          "<materialized-bundle>",
+          "--receipt",
+          "<materialized-bundle>/recomputed.json"
+        ],
+        "exit": 0,
+        "stdout": "paper_per_level_bits=123.681174785095; ten_level_bits=120.359246690208\ngeometry={\"a_rom\": 6, \"label\": \"source-audit-4096-row-shape\", \"log_output\": 3, \"log_t\": 12, \"log_words_ram\": 7}; tape_weight_degree=186; tape_sc=569; partial_levels=1; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"label\": \"tape-inherited-audit-corner\", \"log_output\": 20, \"log_t\": 20, \"log_words_ram\": 7}; tape_weight_degree=309; tape_sc=1652; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"label\": \"maximum-request-example\", \"log_output\": 20, \"log_t\": 24, \"log_words_ram\": 7}; tape_weight_degree=345; tape_sc=1896; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 30, \"label\": \"envelope-PCS-and-ROM-corner\", \"log_output\": 20, \"log_t\": 12, \"log_words_ram\": 34}; tape_weight_degree=237; tape_sc=1164; partial_levels=10; interactive=UNKNOWN\nComplete established security remains 0 bits; target 120 bits.\nLEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN; controls=complete/degraded/missing-field\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "<materialized-bundle>/check-receipt.py",
+          "<materialized-bundle>/recomputed.json"
+        ],
+        "exit": 0,
+        "stdout": "INDEPENDENT_RECEIPT_PASS; geometries=4; degraded_rejected=6; complete_system=UNKNOWN\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "<materialized-bundle>/security-ledger-d.py",
+          "--bundle",
+          "<materialized-bundle>",
+          "--require-full"
+        ],
+        "exit": 1,
+        "stdout": "paper_per_level_bits=123.681174785095; ten_level_bits=120.359246690208\ngeometry={\"a_rom\": 6, \"label\": \"source-audit-4096-row-shape\", \"log_output\": 3, \"log_t\": 12, \"log_words_ram\": 7}; tape_weight_degree=186; tape_sc=569; partial_levels=1; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"label\": \"tape-inherited-audit-corner\", \"log_output\": 20, \"log_t\": 20, \"log_words_ram\": 7}; tape_weight_degree=309; tape_sc=1652; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 6, \"label\": \"maximum-request-example\", \"log_output\": 20, \"log_t\": 24, \"log_words_ram\": 7}; tape_weight_degree=345; tape_sc=1896; partial_levels=3; interactive=UNKNOWN\ngeometry={\"a_rom\": 30, \"label\": \"envelope-PCS-and-ROM-corner\", \"log_output\": 20, \"log_t\": 12, \"log_words_ram\": 34}; tape_weight_degree=237; tape_sc=1164; partial_levels=10; interactive=UNKNOWN\nComplete established security remains 0 bits; target 120 bits.\nLEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN; controls=complete/degraded/missing-field\n",
+        "stderr": ""
+      }
+    ],
+    "complete_system_bound": "UNKNOWN"
+  },
+  "terminal_review": {
+    "source_commit": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "source_files_checked": 6,
+    "hash_bound_logs": [
+      "build.log",
+      "native-terminal.log",
+      "model.log",
+      "independent-compile.log",
+      "independent.log",
+      "selfcheck.log",
+      "current-binding.log",
+      "cycles-compile.log",
+      "cycles.log",
+      "current-binding/command-0.log",
+      "current-binding/command-1.log",
+      "current-binding/command-2.log",
+      "current-binding/command-3.log",
+      "current-binding/command-4.log",
+      "current-binding/command-5.log"
+    ],
+    "child_native_commands_exit_zero": 9,
+    "independent_honest": 20,
+    "modified_rejected": 200,
+    "malformed_lengths_rejected": 140,
+    "direct_MLE": 20,
+    "order_controls": 24,
+    "native_honest": 6,
+    "native_rejected": 30,
+    "scope": "child native receipts and log hashes checked; no parent native rerun or full-system conclusion"
+  }
+}
