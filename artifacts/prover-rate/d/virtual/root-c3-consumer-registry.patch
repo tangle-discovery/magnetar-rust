@@ -1,6 +1,6 @@
 --- a/crates/mprove/src/c3.rs
 +++ b/crates/mprove/src/c3.rs
-@@ -2785,3 +2785,60 @@
+@@ -2785,3 +2785,98 @@
          assert_eq!(bad, 0, "regs sim write values differ from Rdv witness");
      }
  }
@@ -44,7 +44,8 @@
 +            }
 +            SegId::Rs1v | SegId::Rs2v | SegId::Rdv => SegmentRoute::Pending(
 +                "TwistRegs must consume exact VS value and point, then authenticate every leaf".into()),
-+            SegId::RamR | SegId::RamWv => SegmentRoute::Pending(
++            SegId::RamWv => SegmentRoute::Store(virtual_store_spec(layout)?),
++            SegId::RamR => SegmentRoute::Pending(
 +                "TwistRam must consume exact VS value and point, then authenticate every leaf".into()),
 +            SegId::RamWa => SegmentRoute::Pending(
 +                "RAM address virtualization must bind address bits to authenticated one-hot components".into()),
@@ -60,4 +61,41 @@
 +    }
 +    ConsumerPlan::new(&segment_layout, layout.log_t as usize, routes)
 +        .map_err(|e| format!("virtual consumer registry: {e:?}"))
++}
++
++/// Verifier-owned computing-argument identity. LowBits=4+1 columns and
++/// Flags=32+16 columns in registry v2; derive rather than assuming widths.
++pub fn virtual_store_spec(layout: &marith::layout::Layout)
++    -> Result<mspartan::store_consumer::StoreRouter, String> {
++    use marith::layout::SegId;
++    use mspartan::store_consumer::{ColumnTarget, StoreRouter};
++    let column = |id: SegId, bit: usize| -> Result<ColumnTarget, String> {
++        let absolute = layout.col_base(id) + bit as u64;
++        let cube = layout.seg_subcubes().into_iter().find(|c|
++            c.id == Some(id) && absolute >= c.start && absolute < c.start + (1u64 << c.log_len))
++            .ok_or("store consumer column has no exact subcube")?;
++        ColumnTarget::new(mpoly::PolyId::Segment(id.code()), cube.log_len as usize,
++            cube.start >> cube.log_len, (absolute-cube.start) as usize)
++            .map_err(|e| format!("store column: {e:?}"))
++    };
++    let low = (0..5).map(|b| column(SegId::LowBits,b)).collect::<Result<Vec<_>,_>>()?;
++    StoreRouter::new(mpoly::PolyId::Segment(SegId::RamWv.code()),
++        mpoly::PolyId::Segment(SegId::StoreCopy.code()),layout.log_t as usize,
++        low.try_into().map_err(|_| "store lowbits shape")?,
++        column(SegId::Flags, marith::layout::flags_bits::STORE_EN as usize)?)
++        .map_err(|e| format!("store consumer: {e:?}"))
++}
++
++/// These are RESIDUAL claims, not virtual claims. Only call after the
++/// exact consumer verified; existing PCS must authenticate every tuple.
++pub fn virtual_store_residuals(receipt: &mspartan::consumer::ReductionReceipt,
++    log_t: u32) -> Result<Vec<(u32,Vec<mfield::tower256::F256>,mfield::tower256::F256)>,String> {
++    receipt.outputs().iter().map(|c| {
++        let code = match c.poly { mpoly::PolyId::Segment(code) => code,
++            _ => return Err("store consumer emitted nonsegment leaf".into()) };
++        let n=log_t as usize;
++        if c.point.len()<n { return Err("short store leaf".into()); }
++        let point=c.point[n..].iter().chain(&c.point[..n]).copied().collect();
++        Ok((code,point,c.value))
++    }).collect()
 +}
