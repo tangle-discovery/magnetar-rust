@@ -40,11 +40,12 @@ def main():
     run(["target/release/magnetar-preprocess", "--program", str(elf), "--vk", str(OUT / "vk.bin")], "preprocess.log")
     run(["target/release/magnetar-prove", "--program", str(elf), "--input", str(OUT / "input.bin"), "--cycles", "65536", "--proof", str(OUT / "proof.bin"), "--public", str(OUT / "public.json")], "prove.log")
     run(["target/release/examples/canonical_merkle", str(OUT)], "native-controls.log")
+    run([sys.executable, "benches/proof-size-e-static/check.py", str(OUT)], "byte-conservation.log")
     report = json.loads((OUT / "codec-accounting.json").read_text())
     assert report["before_bytes"] == (OUT / "proof.bin").stat().st_size
     assert report["after_bytes"] == (OUT / "proof.dictionary.bin").stat().st_size
     assert report["native_controls"] == "PASS"
-    files = [elf, OUT / "input.bin", OUT / "proof.bin", OUT / "proof.dictionary.bin", OUT / "joint.native.bin", OUT / "joint.dictionary.bin", OUT / "vk.bin", OUT / "public.json", Path(__file__),
+    files = [elf, OUT / "input.bin", OUT / "proof.bin", OUT / "proof.dictionary.bin", OUT / "joint.native.bin", OUT / "joint.dictionary.bin", OUT / "vk.bin", OUT / "public.json", Path(__file__), ROOT / "benches/proof-size-e-static/check.py",
              *(ROOT / "target/release" / n for n in ["magnetar-prove", "magnetar-preprocess", "magnetar-verify"]), ROOT / "target/release/examples/canonical_merkle"]
     identity = {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "branch": subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip(),
