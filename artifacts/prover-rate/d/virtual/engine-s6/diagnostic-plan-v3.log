@@ -1,0 +1,48 @@
+[vsr] engine m=8192 nnz=7454,7336,811 bool=[true, true, true] tau_len=29 union_rows=4288
+[vsr] engine m=8192 nnz=68,3138,192 bool=[false, false, false] tau_len=29 union_rows=30
+[vsr] packed-K plan rows=30 scalar_coefficients=3398 dynamic_field_forms=60
+[vsr] exact binary instance summands active=771 total=4288 all_original_instances=65536
+[vsr] instance   536870912     0.036 s
+[vsr] instance   536870912     0.182 s
+[vsr] instance  268435456     0.861 s (fused)
+[vsr] instance  134217728     0.528 s (fused)
+[vsr] instance   67108864     0.300 s (fused)
+[vsr] instance   33554432     0.192 s (fused)
+[vsr] instance   16777216     0.113 s (fused)
+[vsr] instance    8388608     0.092 s (fused)
+[vsr] instance    4194304     0.089 s (fused)
+[vsr] instance    2097152     0.031 s (fused)
+[vsr] instance    1048576     0.071 s (fused)
+[vsr] instance     524288     0.022 s (fused)
+[vsr] instance     262144     0.055 s (fused)
+[vsr] instance     131072     0.020 s (fused)
+[vsr] instance      65536     0.034 s (fused)
+[vsr] instance      32768     0.075 s (fused)
+[vsr] instance      16384     0.070 s (fused)
+[vsr] row             8192     0.002 s
+[vsr] row             8192     0.003 s
+[vsr] row             4096     0.001 s
+[vsr] row             4096     0.001 s
+[vsr] row             2048     0.001 s
+[vsr] row             2048     0.001 s
+[vsr] row             1024     0.001 s
+[vsr] row             1024     0.001 s
+[vsr] row              512     0.001 s
+[vsr] row              512     0.001 s
+[vsr] row              256     0.001 s
+[vsr] row              256     0.001 s
+[vsr] row              128     0.001 s
+[vsr] row              128     0.001 s
+[vsr] row               64     0.001 s
+[vsr] row               64     0.001 s
+[vsr] row               32     0.001 s
+[vsr] row               32     0.001 s
+[vsr] row               16     0.001 s
+[vsr] row               16     0.001 s
+[vsr] row                8     0.000 s
+[vsr] row                8     0.000 s
+[vsr] row                4     0.000 s
+[vsr] row                4     0.000 s
+[vsr] row                2     0.000 s
+[vsr] row                2     0.000 s
+VS_ENGINE_NATIVE_PASS padded_rows=65536 retired=46057 prove_seconds=2.987470213 controls=4

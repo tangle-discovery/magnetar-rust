@@ -1,3 +1,4 @@
 compile-baseline.log: rustc failed exit1 E0603 private build_vs_from_dual. Fixed harness to use public build_vs_with_records, no production interface change.
 packed-properties.log: cargo test failed101 E0596 missing mut in new reference property. Fixed property binding.
 baseline-first.log: attempted missing bench-baseline after failed compilation, exit127. No measurement was made. Retained exact logs.
+Source lookup sed crates/mprove/tests/gate.rs printed No such file; workspace tests were advancing in a different crate. No implementation or gate failure followed. Workspace ultimately passed.
