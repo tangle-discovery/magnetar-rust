@@ -1,0 +1,613 @@
+{
+  "source": "017746a9 + max32 geometry guard",
+  "field_order": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "established_bits": 0,
+  "target_bits": 120,
+  "shared_query_count": 149,
+  "shared_rate": "1/8",
+  "scope": "Allowed verifier degree and packed component bytes only; excludes virtual residual, PCS, initial-image and noninteractive composition.",
+  "rows": [
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "log_t": 3,
+      "real_word_bits": 29,
+      "dummy_word": null,
+      "address_components": 6,
+      "component_log_bits": 12,
+      "component_packed_bytes": 3072,
+      "increment_packed_bytes": 64,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 894,
+      "onehot_collision_numerator_over_q_minus_2": 162,
+      "onehot_cycle_test_numerator_over_q": 18,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 30,
+      "address_component_point_fields": 12,
+      "field_bytes": 32
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "log_t": 3,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 6,
+      "component_log_bits": 13,
+      "component_packed_bytes": 6144,
+      "increment_packed_bytes": 64,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 972,
+      "onehot_collision_numerator_over_q_minus_2": 180,
+      "onehot_cycle_test_numerator_over_q": 18,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 33,
+      "address_component_point_fields": 13,
+      "field_bytes": 32
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "log_t": 3,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 8,
+      "component_log_bits": 11,
+      "component_packed_bytes": 2048,
+      "increment_packed_bytes": 64,
+      "identity_round_degrees": {
+        "k": 5,
+        "j": 6,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 5,
+        "j": 5,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 8
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 8
+      },
+      "sumcheck_degree_numerator": 1270,
+      "onehot_collision_numerator_over_q_minus_2": 192,
+      "onehot_cycle_test_numerator_over_q": 24,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 35,
+      "address_component_point_fields": 11,
+      "field_bytes": 32
+    },
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "log_t": 12,
+      "real_word_bits": 29,
+      "dummy_word": null,
+      "address_components": 6,
+      "component_log_bits": 21,
+      "component_packed_bytes": 1572864,
+      "increment_packed_bytes": 32768,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 1470,
+      "onehot_collision_numerator_over_q_minus_2": 162,
+      "onehot_cycle_test_numerator_over_q": 72,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 39,
+      "address_component_point_fields": 21,
+      "field_bytes": 32
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "log_t": 12,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 6,
+      "component_log_bits": 22,
+      "component_packed_bytes": 3145728,
+      "increment_packed_bytes": 32768,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 1548,
+      "onehot_collision_numerator_over_q_minus_2": 180,
+      "onehot_cycle_test_numerator_over_q": 72,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 42,
+      "address_component_point_fields": 22,
+      "field_bytes": 32
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "log_t": 12,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 8,
+      "component_log_bits": 20,
+      "component_packed_bytes": 1048576,
+      "increment_packed_bytes": 32768,
+      "identity_round_degrees": {
+        "k": 5,
+        "j": 6,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 5,
+        "j": 5,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 8
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 8
+      },
+      "sumcheck_degree_numerator": 2008,
+      "onehot_collision_numerator_over_q_minus_2": 192,
+      "onehot_cycle_test_numerator_over_q": 96,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 44,
+      "address_component_point_fields": 20,
+      "field_bytes": 32
+    },
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "log_t": 20,
+      "real_word_bits": 29,
+      "dummy_word": null,
+      "address_components": 6,
+      "component_log_bits": 29,
+      "component_packed_bytes": 402653184,
+      "increment_packed_bytes": 8388608,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 1982,
+      "onehot_collision_numerator_over_q_minus_2": 162,
+      "onehot_cycle_test_numerator_over_q": 120,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 47,
+      "address_component_point_fields": 29,
+      "field_bytes": 32
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "log_t": 20,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 6,
+      "component_log_bits": 30,
+      "component_packed_bytes": 805306368,
+      "increment_packed_bytes": 8388608,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 2060,
+      "onehot_collision_numerator_over_q_minus_2": 180,
+      "onehot_cycle_test_numerator_over_q": 120,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 50,
+      "address_component_point_fields": 30,
+      "field_bytes": 32
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "log_t": 20,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 8,
+      "component_log_bits": 28,
+      "component_packed_bytes": 268435456,
+      "increment_packed_bytes": 8388608,
+      "identity_round_degrees": {
+        "k": 5,
+        "j": 6,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 5,
+        "j": 5,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 8
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 8
+      },
+      "sumcheck_degree_numerator": 2664,
+      "onehot_collision_numerator_over_q_minus_2": 192,
+      "onehot_cycle_test_numerator_over_q": 160,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 52,
+      "address_component_point_fields": 28,
+      "field_bytes": 32
+    },
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "log_t": 22,
+      "real_word_bits": 29,
+      "dummy_word": null,
+      "address_components": 6,
+      "component_log_bits": 31,
+      "component_packed_bytes": 1610612736,
+      "increment_packed_bytes": 33554432,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 2110,
+      "onehot_collision_numerator_over_q_minus_2": 162,
+      "onehot_cycle_test_numerator_over_q": 132,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 49,
+      "address_component_point_fields": 31,
+      "field_bytes": 32
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "log_t": 22,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 6,
+      "component_log_bits": 32,
+      "component_packed_bytes": 3221225472,
+      "increment_packed_bytes": 33554432,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 2188,
+      "onehot_collision_numerator_over_q_minus_2": 180,
+      "onehot_cycle_test_numerator_over_q": 132,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 52,
+      "address_component_point_fields": 32,
+      "field_bytes": 32
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "log_t": 22,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 8,
+      "component_log_bits": 30,
+      "component_packed_bytes": 1073741824,
+      "increment_packed_bytes": 33554432,
+      "identity_round_degrees": {
+        "k": 5,
+        "j": 6,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 5,
+        "j": 5,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 8
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 8
+      },
+      "sumcheck_degree_numerator": 2828,
+      "onehot_collision_numerator_over_q_minus_2": 192,
+      "onehot_cycle_test_numerator_over_q": 176,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 54,
+      "address_component_point_fields": 30,
+      "field_bytes": 32
+    },
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "log_t": 24,
+      "real_word_bits": 29,
+      "dummy_word": null,
+      "address_components": 6,
+      "component_log_bits": 33,
+      "component_packed_bytes": 6442450944,
+      "increment_packed_bytes": 134217728,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 2238,
+      "onehot_collision_numerator_over_q_minus_2": 162,
+      "onehot_cycle_test_numerator_over_q": 144,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 51,
+      "address_component_point_fields": 33,
+      "field_bytes": 32
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "log_t": 24,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 6,
+      "component_log_bits": 34,
+      "component_packed_bytes": 12884901888,
+      "increment_packed_bytes": 134217728,
+      "identity_round_degrees": {
+        "k": 4,
+        "j": 5,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 4,
+        "j": 4,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 6
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 6
+      },
+      "sumcheck_degree_numerator": 2316,
+      "onehot_collision_numerator_over_q_minus_2": 180,
+      "onehot_cycle_test_numerator_over_q": 144,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 54,
+      "address_component_point_fields": 34,
+      "field_bytes": 32
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "log_t": 24,
+      "real_word_bits": 29,
+      "dummy_word": 536870912,
+      "address_components": 8,
+      "component_log_bits": 32,
+      "component_packed_bytes": 4294967296,
+      "increment_packed_bytes": 134217728,
+      "identity_round_degrees": {
+        "k": 5,
+        "j": 6,
+        "count": 4
+      },
+      "bitbind_round_degrees": {
+        "k": 5,
+        "j": 5,
+        "count": 2
+      },
+      "onehot_round_degrees": {
+        "j": 4,
+        "count": 8
+      },
+      "nonempty_round_degrees": {
+        "k": 1,
+        "j": 2,
+        "count": 8
+      },
+      "sumcheck_degree_numerator": 2992,
+      "onehot_collision_numerator_over_q_minus_2": 192,
+      "onehot_cycle_test_numerator_over_q": 192,
+      "gamma_batch_numerator_over_q": 2,
+      "residual_point_bits": 56,
+      "address_component_point_fields": 32,
+      "field_bytes": 32
+    }
+  ],
+  "native": [
+    {
+      "a": 27,
+      "d": 3,
+      "w": 9,
+      "n": 3,
+      "twist_bytes": 61496,
+      "claims": 42,
+      "aux_bits": 25088,
+      "honest": true
+    },
+    {
+      "a": 30,
+      "d": 3,
+      "w": 10,
+      "n": 3,
+      "twist_bytes": 66008,
+      "claims": 42,
+      "aux_bits": 49664,
+      "honest": true
+    },
+    {
+      "a": 32,
+      "d": 4,
+      "w": 8,
+      "n": 3,
+      "twist_bytes": 76208,
+      "claims": 54,
+      "aux_bits": 16896,
+      "honest": true
+    }
+  ]
+}

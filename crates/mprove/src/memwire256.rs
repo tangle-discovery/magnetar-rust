@@ -1906,7 +1906,7 @@ pub fn twist_stage_verify(
 ) -> Result<Vec<StageClaim>, String> {
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
-    if d == 0 || a == 0 || a % d != 0 || a > 27 || n > 24 || p > 2 {
+    if d == 0 || a == 0 || a % d != 0 || a > 32 || n > 24 || p > 2 {
         return Err("unsupported Twist geometry".into());
     }
     validate_shape(proof, a, d, n, p)?;
@@ -2390,7 +2390,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         .gamma
         .len();
     let d = proof.onehot.first().ok_or("missing one-hot proof")?.len();
-    if d == 0 || a == 0 || a % d != 0 || a > 27 || proof.r_j.len() > 24 || p > 2 {
+    if d == 0 || a == 0 || a % d != 0 || a > 32 || proof.r_j.len() > 24 || p > 2 {
         return Err("unsupported Twist geometry".into());
     }
     validate_shape(&proof, a, d, proof.r_j.len(), p)?;
