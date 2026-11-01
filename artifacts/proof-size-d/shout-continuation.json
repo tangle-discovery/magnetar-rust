@@ -1,0 +1,52 @@
+{
+  "kind": "shout-continuation",
+  "priorWorkerId": "magnetar-rust-sandbox-20261101d:s2:s2",
+  "assignmentKey": "proof-size-d-shout",
+  "termination": "Runtime deadline budgetStop,2204420ms spent versus1800000ms reserved; assessmentunassessed; outputnull",
+  "savedWorkerSHA": "9d1cb9050207811afa97adc128d01c4132b2c537",
+  "savedResultScope": "Baseline Shout exact-one/commonPCS/endpoint contracts and deferred transcript diagnostic; independent442edfa terminal repair review remains incomplete",
+  "materialization": {
+    "status": "known",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-fe6434786a4f"
+    },
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "authoredProfileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+    "effectiveProfileDigest": "sha256:648fb47b42b290273352c7a7d83e77fed20099f854458b48b0305730dd70c7fa",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+    "materializer": "environment-provider-create"
+  },
+  "executionBinding": {
+    "attemptId": "magnetar-rust-sandbox-20261101d:s2:s2:attempt:95f051bc-c1c6-4f04-8f46-71dc72b8e70d",
+    "materializationReceiptDigest": "sha256:b7cf71396c40cd0e8a5a30eb7067cfb65ff611fd05cc9e231bc4d23f441cd402",
+    "bindingDigest": "sha256:fd5fc6c94152fe434af40d8012be15830f7231d53ba1818d27731a6fceb39193",
+    "descriptor": {
+      "kind": "agent-environment",
+      "transport": "provider",
+      "backend": "tangle-sandbox",
+      "coordination": true
+    }
+  },
+  "resume": {
+    "status": "pending",
+    "receipt": "spawn_worker#5",
+    "continuity": "resume",
+    "sameKey": true,
+    "deadlineMs": 7200000,
+    "profileSource": "artifacts/proof-size-d/staffing/shout-profile.json",
+    "nextCheckIn": "Durable partial every30min; continue usefulwork",
+    "independentReviewSourceSHA": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "page": "pages/magnetar-rust-sandbox/work/proof-size-d-terminal-review.md"
+  },
+  "censusCaveat": "Settlementconfirms previously missing physical mapping; third active worker not claimed until continued admission/execution receipt. Other two sessions remain reportedrunning by Runtime user event.",
+  "establishedBits": 0,
+  "targetBits": 120,
+  "otherPendingReceipt": "knowledge_record#4 audit write; not duplicated"
+}
