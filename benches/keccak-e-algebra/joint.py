@@ -56,8 +56,8 @@ def pair_key(a,b):
     return (a[0],b[0],(b[1]-a[1])%64),a[1]
 
 
-def paar(seed):
-    rng=random.Random(seed);sets=target_terms();nodes=[]
+def paar(seed,targets=None):
+    rng=random.Random(seed);sets=[set(s)for s in (targets if targets is not None else target_terms())];nodes=[]
     while True:
         counts=Counter()
         for s in sets:
