@@ -1,0 +1,39 @@
+{
+  "state": "assessed partial; full Knowledge artifact publication incomplete and not acknowledged",
+  "large_proposal_chars": 6402016,
+  "large_proposal_sha256": "b0a0626ef32106fea27a95c2a8df7a6848e8338b674c08dfbeaba7e0dfa47ad4",
+  "error": "tool call error: tool call failed for agent-runtime-coordination/knowledge_record; Transport send error; unexpected server response: HTTP 502",
+  "attempts": [
+    {
+      "proposal": "full112pages",
+      "chars": 6402016,
+      "result": "HTTP502"
+    },
+    {
+      "proposal": "split batch0",
+      "chars": 1025578,
+      "result": "deferred knowledge_record#7; not failed; do not retry until receipt resolves"
+    },
+    {
+      "proposal": "split batch1",
+      "chars": 1084249,
+      "result": "HTTP502"
+    },
+    {
+      "proposal": "split batch2",
+      "chars": 588074,
+      "result": "HTTP502"
+    },
+    {
+      "proposal": "split batch3",
+      "chars": 907813,
+      "result": "call initiated; batch loop terminated after repeated failures; outcome UNKNOWN, do not overwrite without read"
+    },
+    {
+      "proposal": "split batches4..7",
+      "result": "not attempted in interrupted loop"
+    }
+  ],
+  "preserved": "All source, binary proof data, traces, receipts, full ledgers and Knowledge proposal remain in this sandbox. Git worker refs/disco pushed through d322f47. Local and reconstructed-store recheck pass. No expensive e20 scale prove repeated.",
+  "next_viable_route": "Record small assessed check-in page now; drain deferred Knowledge reads/writes at next Runtime wake; retry only unacknowledged artifacts in smaller page groups after checking existence. Current exact-source e20 proof still waits for prover-rate."
+}
