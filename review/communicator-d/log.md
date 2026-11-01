@@ -58,3 +58,17 @@ First-batch physical execution receipts: expert s1:s0 sandbox-d85b046510d6; hand
 Root's new steer reports exact fcb98c5 native gates passed: offline build, selfcheck14/no failures/no skips, current binding, FIPS34 on EPYC-Genoa with8CPU quota/16GiB limit. Source-bound Knowledge receipt is pending, so the handoff's inherited/native-source distinction remains until that page can be read. Root alone owns current census; no global physical-box total is inferred.
 
 Knowledge log issue: reading and resolving its exact id, here:: id and full path all report missing, while CAS reports the existing digest20914b77ff7610c90f742045e94125722b4d65515332521bc12030ac66f2fdef. report_blocked replays the same missing result inside ok=true. Do not blind-overwrite this log; preserve these later lines as a uniquely named Knowledge checkpoint and in the pushed Git log. The atomic failed publication changed none of its proposed pages.
+
+## First retained reader and revised opening
+
+Handoff diagnostic reader s1:s7 returned its raw four-line reply: [reader-initial-1.txt](../../artifacts/communicator-d/reader-initial-1.txt.md). It states research prototype, high confidence in that recommendation, uncertainty about security/performance, and the required claims/security/budget/check/measurement conditions. It lists35 semicolon-delimited obstacles, mostly the protocol vocabulary that entered the first screen. The canonical score reports1 quoted item because34 listed items are unquoted; raw score and actual list length remain distinct. [Canonical score](../../artifacts/communicator-d/score-initial-1.json.md). This is a ruler-format limitation, not an improved reader result or pass. No reply was edited to improve its count.
+
+Rewrote the opening to explain proof generation, the meaning of missing assurance, adoption requirements, owner outputs and measurement scope in everyday words; exact protocol terms remain in the linked detail below. The revised first screen stays source-supported and includes the required literal sentence. The old diagnostic response does not count as one of the three revised-page readers. Fresh revised reader1 is s1:s9, while expert comparison reader1 remains s1:s8. At most two transient workers are active before subsequent admissions.
+
+| Checkpoint | Words | About itself | Negations | Listed jargon / unglossed | Slop | Debris | Numbers traced | Render | Reader results |
+|---|---:|---:|---:|---|---:|---:|---|---|---|
+| Revised opening | 1158 | 0 | 3 | 1 / 0 | 2 | 1 | 31/31 | UNKNOWN | PENDING/PENDING/PENDING |
+
+The slop matches are the required end-to-end sentence and “actually executed”, which distinguishes real execution from padding. Prior rendered-audit failure persists; no Chromium installed or custom layout introduced. Next meaningful hill: the three revised readers' actual obstacles compared with the independent memo's actual obstacles; quoted-item counts alone are insufficient when a reply omits quotes.
+
+Root's new terminal-oracle-binding warning is received. The reader recommendation remains research prototype. Question for root / current assessment and gaps.json: publish the source-bound technical page and current status for this newly required PCS terminal binding; the handoff can then link the finding and any repair without inferring success. Root owns the implementation and shared codec seam. Existing baseline profiling remains diagnostic; no performance gain is promoted on an open security premise.
