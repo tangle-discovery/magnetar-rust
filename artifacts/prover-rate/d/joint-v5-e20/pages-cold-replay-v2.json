@@ -1,0 +1,60 @@
+{
+  "status": "JOINT_E20_ARCHIVED_REPLAY_PASS",
+  "wall_s": 473.06978218600125,
+  "CPU_s": 2027.4225270000002,
+  "proof_bytes": 1189212,
+  "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "controls": [
+    {
+      "control": "honest",
+      "exit_code": 0,
+      "stderr": "[verify-warm] run 1/1 38.87 ms ACCEPT\n"
+    },
+    {
+      "control": "byteflip",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 27.49 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    },
+    {
+      "control": "output",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 13.42 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "control": "input",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 6.91 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "control": "request",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 6.43 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 1048576; verifier requested 1048575\n"
+    },
+    {
+      "control": "cross-key",
+      "exit_code": 1,
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "control": "source-G",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 36.93 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    },
+    {
+      "control": "source-ROM",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 27.41 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    },
+    {
+      "control": "source-RAM0",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 52.41 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    },
+    {
+      "control": "shared-terminal",
+      "exit_code": 1,
+      "stderr": "[verify-warm] run 1/1 64.89 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+    }
+  ],
+  "scope": "no new proof; established0/target120; inherited required claims and c309bb08b9af OPEN"
+}

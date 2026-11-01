@@ -1,0 +1,351 @@
+{
+  "status": "PACKED_VS_EXACT_SOURCE_COUNTS_AND_IDENTICAL_PROOF_PASS",
+  "stages": "VS only",
+  "baseline": {
+    "source": "86f390bf07225840b4fa70e6985431fddb2fab26",
+    "prove_vs": {
+      "f256_square_calls": 1277,
+      "addmul_zero_skipped_products": 0,
+      "f256_small_one_bypass": 0,
+      "k_mul_calls": 3006118127,
+      "k_arg_one": 36427509,
+      "backend_pclmul_products": 3006118127,
+      "backend_pmull_products": 0,
+      "bf_zero_twiddle_skipped_products": 0,
+      "backend_arg_one": 36427510,
+      "f256_small_shift_add": 933858,
+      "arith_unit_operand_generic": 0,
+      "bf_pair4_x86_calls": 0,
+      "f256_arg_zero": 806223894,
+      "backend_inside_k_mul": 3006118127,
+      "addmul_slice_calls": 0,
+      "k_mul_x_calls": 2457524,
+      "f256_small_zero_bypass": 0,
+      "k_arg_zero": 2719056251,
+      "arith_generic_products": 0,
+      "k_arg_other": 250634367,
+      "arith_zero_bypass": 0,
+      "k_pow_x_unit_bypass": 0,
+      "f256_mul_x_calls": 1228762,
+      "backend_arg_other": 250638446,
+      "backend_portable_products": 4096,
+      "k_square_calls": 3096,
+      "f256_full": 31122752,
+      "f256_small_generic": 0,
+      "bf_tail_zero_copy_only": 0,
+      "f256_both_k": 361,
+      "f256_mixed_k": 36496,
+      "backend_arg_zero": 2719056267,
+      "addmul_requested_elements": 0,
+      "f256_mul_calls": 850632030,
+      "f256_mul_small_calls": 933858,
+      "bf_tail_one_add_only": 0,
+      "k_pow_x_calls": 850632030,
+      "f256_arg_one": 13248527,
+      "arith_mul_calls": 0,
+      "k_inside_f256_mul": 2551896090,
+      "base_backend_generic_products_inclusive": 3006122223,
+      "backend_nontrivial_products": 250638446
+    },
+    "vs_proof_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+    "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7",
+    "metadata": {
+      "requested_cycles": 65536,
+      "retired": 46057,
+      "nonhalted_virtual_rows": 46057,
+      "padded_rows": 65536,
+      "log_t": 16,
+      "witness_columns": 4096,
+      "a_rom": 6,
+      "build_seconds": 0.650616612,
+      "prove_vs_seconds": 10.572362089,
+      "verify_vs_seconds": 0.005805682,
+      "vs_bytes": 10732,
+      "claim_count": 28,
+      "rejection_controls": 4,
+      "established_bits": 0,
+      "scope": "VS stage only; other protocols and PCS excluded"
+    }
+  },
+  "candidate": {
+    "source": "3e0f34ec0496178c0e060a452ba9029037cdb5ae",
+    "prove_vs": {
+      "f256_square_calls": 1277,
+      "addmul_zero_skipped_products": 0,
+      "f256_small_one_bypass": 0,
+      "k_mul_calls": 3005921522,
+      "k_arg_one": 36427507,
+      "backend_pclmul_products": 3005921522,
+      "backend_pmull_products": 0,
+      "bf_zero_twiddle_skipped_products": 0,
+      "backend_arg_one": 36427508,
+      "f256_small_shift_add": 933858,
+      "arith_unit_operand_generic": 0,
+      "bf_pair4_x86_calls": 0,
+      "f256_arg_zero": 806223894,
+      "backend_inside_k_mul": 3005921522,
+      "addmul_slice_calls": 0,
+      "k_mul_x_calls": 2457524,
+      "f256_small_zero_bypass": 0,
+      "k_arg_zero": 2719056250,
+      "arith_generic_products": 0,
+      "k_arg_other": 250437765,
+      "arith_zero_bypass": 0,
+      "k_pow_x_unit_bypass": 0,
+      "f256_mul_x_calls": 1228762,
+      "backend_arg_other": 250441844,
+      "backend_portable_products": 4096,
+      "k_square_calls": 3096,
+      "f256_full": 31057218,
+      "f256_small_generic": 0,
+      "bf_tail_zero_copy_only": 0,
+      "f256_both_k": 361,
+      "f256_mixed_k": 36496,
+      "backend_arg_zero": 2719056266,
+      "addmul_requested_elements": 0,
+      "f256_mul_calls": 850566495,
+      "f256_mul_small_calls": 933858,
+      "bf_tail_one_add_only": 0,
+      "k_pow_x_calls": 850566495,
+      "f256_arg_one": 13248526,
+      "arith_mul_calls": 0,
+      "k_inside_f256_mul": 2551699485,
+      "base_backend_generic_products_inclusive": 3005925618,
+      "backend_nontrivial_products": 250441844
+    },
+    "vs_proof_sha256": "05f2532e3841038f310b07f5ff6243ac8d43275335a56e2a34761ffb366122f9",
+    "claims_sha256": "93b416ca62eb23784198d1bfcbe43a60c0ae63856d92d2a032bb0881ce8ca7b7",
+    "metadata": {
+      "requested_cycles": 65536,
+      "retired": 46057,
+      "nonhalted_virtual_rows": 46057,
+      "padded_rows": 65536,
+      "log_t": 16,
+      "witness_columns": 4096,
+      "a_rom": 6,
+      "build_seconds": 0.653253229,
+      "prove_vs_seconds": 10.166206861,
+      "verify_vs_seconds": 0.005786533,
+      "vs_bytes": 10732,
+      "claim_count": 28,
+      "rejection_controls": 4,
+      "established_bits": 0,
+      "scope": "VS stage only; other protocols and PCS excluded"
+    }
+  },
+  "comparison": {
+    "f256_square_calls": {
+      "base": 1277,
+      "candidate": 1277,
+      "delta_candidate_minus_base": 0
+    },
+    "addmul_zero_skipped_products": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_small_one_bypass": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_mul_calls": {
+      "base": 3006118127,
+      "candidate": 3005921522,
+      "delta_candidate_minus_base": -196605
+    },
+    "k_arg_one": {
+      "base": 36427509,
+      "candidate": 36427507,
+      "delta_candidate_minus_base": -2
+    },
+    "backend_pclmul_products": {
+      "base": 3006118127,
+      "candidate": 3005921522,
+      "delta_candidate_minus_base": -196605
+    },
+    "backend_pmull_products": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "bf_zero_twiddle_skipped_products": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "backend_arg_one": {
+      "base": 36427510,
+      "candidate": 36427508,
+      "delta_candidate_minus_base": -2
+    },
+    "f256_small_shift_add": {
+      "base": 933858,
+      "candidate": 933858,
+      "delta_candidate_minus_base": 0
+    },
+    "arith_unit_operand_generic": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "bf_pair4_x86_calls": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_arg_zero": {
+      "base": 806223894,
+      "candidate": 806223894,
+      "delta_candidate_minus_base": 0
+    },
+    "backend_inside_k_mul": {
+      "base": 3006118127,
+      "candidate": 3005921522,
+      "delta_candidate_minus_base": -196605
+    },
+    "addmul_slice_calls": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_mul_x_calls": {
+      "base": 2457524,
+      "candidate": 2457524,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_small_zero_bypass": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_arg_zero": {
+      "base": 2719056251,
+      "candidate": 2719056250,
+      "delta_candidate_minus_base": -1
+    },
+    "arith_generic_products": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_arg_other": {
+      "base": 250634367,
+      "candidate": 250437765,
+      "delta_candidate_minus_base": -196602
+    },
+    "arith_zero_bypass": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_pow_x_unit_bypass": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_mul_x_calls": {
+      "base": 1228762,
+      "candidate": 1228762,
+      "delta_candidate_minus_base": 0
+    },
+    "backend_arg_other": {
+      "base": 250638446,
+      "candidate": 250441844,
+      "delta_candidate_minus_base": -196602
+    },
+    "backend_portable_products": {
+      "base": 4096,
+      "candidate": 4096,
+      "delta_candidate_minus_base": 0
+    },
+    "k_square_calls": {
+      "base": 3096,
+      "candidate": 3096,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_full": {
+      "base": 31122752,
+      "candidate": 31057218,
+      "delta_candidate_minus_base": -65534
+    },
+    "f256_small_generic": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "bf_tail_zero_copy_only": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_both_k": {
+      "base": 361,
+      "candidate": 361,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_mixed_k": {
+      "base": 36496,
+      "candidate": 36496,
+      "delta_candidate_minus_base": 0
+    },
+    "backend_arg_zero": {
+      "base": 2719056267,
+      "candidate": 2719056266,
+      "delta_candidate_minus_base": -1
+    },
+    "addmul_requested_elements": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "f256_mul_calls": {
+      "base": 850632030,
+      "candidate": 850566495,
+      "delta_candidate_minus_base": -65535
+    },
+    "f256_mul_small_calls": {
+      "base": 933858,
+      "candidate": 933858,
+      "delta_candidate_minus_base": 0
+    },
+    "bf_tail_one_add_only": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_pow_x_calls": {
+      "base": 850632030,
+      "candidate": 850566495,
+      "delta_candidate_minus_base": -65535
+    },
+    "f256_arg_one": {
+      "base": 13248527,
+      "candidate": 13248526,
+      "delta_candidate_minus_base": -1
+    },
+    "arith_mul_calls": {
+      "base": 0,
+      "candidate": 0,
+      "delta_candidate_minus_base": 0
+    },
+    "k_inside_f256_mul": {
+      "base": 2551896090,
+      "candidate": 2551699485,
+      "delta_candidate_minus_base": -196605
+    },
+    "base_backend_generic_products_inclusive": {
+      "base": 3006122223,
+      "candidate": 3005925618,
+      "delta_candidate_minus_base": -196605
+    },
+    "backend_nontrivial_products": {
+      "base": 250638446,
+      "candidate": 250441844,
+      "delta_candidate_minus_base": -196602
+    }
+  },
+  "timing": "instrumented times are not release speed; frozen fullE20 binary and author timing binaries remain untouched",
+  "hierarchies": "F256, inclusiveK, backend categories must not be added",
+  "security": "0 established/120target; required claims OPEN"
+}

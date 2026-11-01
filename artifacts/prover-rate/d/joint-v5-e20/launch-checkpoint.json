@@ -1,5 +1,5 @@
 {
-  "status": "ACTIVE_NATIVE_JOINT_V5_E20",
+  "status": "COMPLETE_AND_HONESTLY_VERIFIED",
   "utc": "2026-11-01T14:05:38Z",
   "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
   "crates_tree": "36f3fe2b8932ceaf181920702fc5c860c89d2282",
@@ -52,6 +52,10 @@
     "sampled_peak_rss_kib": 6842516,
     "max_threads": 17
   },
-  "resume_rule": "If once-launch.json exists NEVER invoke run again. Wait for native/final.json and use finalize only; resume quick_release --resume only for completed native postprocessing, never reproving.",
-  "security": "established0 target120; currente20 performance UNKNOWN until complete receipt+honest verification"
+  "resume_rule": "Genuine E20 already completed; never launch again. Recheck archived proof and postprocess only.",
+  "security": "established0 target120; currente20 performance UNKNOWN until complete receipt+honest verification",
+  "receipt": "receipt.json",
+  "wall_s": 473.06978218600125,
+  "CPU_s": 2027.4225270000002,
+  "proof_bytes": 1189212
 }

@@ -1,0 +1,18 @@
+{
+  "batches": [
+    {
+      "batch": "priority",
+      "pages": 25,
+      "proposal": "knowledge-priority-proposal.txt",
+      "sha256": "8828a48f0d085fd84d40a321acd3eb4f537d30b95dc684b7acd5b887fe5f2e45",
+      "bytes": 566790
+    },
+    {
+      "batch": "archive",
+      "pages": 55,
+      "proposal": "knowledge-archive-proposal.txt",
+      "sha256": "53129c7b916913f5811cd441cd5cf03db5af7ed52d65a8c6f8342c11b858e04e",
+      "bytes": 12244618
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Initial discovery: git -C repo show -s --oneline 3e0f34ec
+exit128 ambiguous argument / unknown revision. Resolved by fetching the maintained restricted worker refs once; actual commit3e0f34ec0496178c0e060a452ba9029037cdb5ae.
+Optional seed display pipeline used xxd, which was unavailable; bash: xxd: command not found. Read the exact same artifact with Python bytes.hex instead. No measurement changed.
