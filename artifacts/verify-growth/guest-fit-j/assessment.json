@@ -35,7 +35,9 @@
   "round_boundary_cases": 37,
   "field_hash_transcript_pcs_changes": false,
   "full_acceptance": "UNKNOWN; root theorem/security gaps remain gated",
-  "publication_transport": "knowledge_record HTTP502; single report_blocked recovery HTTP502; smaller batch recovery pending",
+  "publication_transport": "knowledge_record HTTP502; single report_blocked recovery HTTP502; smaller batches recovered publication; named result and all30 artifact pages resolved",
+  "knowledge_pages_resolved": 31,
+  "evidence_commit": "db0f06a",
   "known_failures": [
     "receipt reader initially assumed a raw u64 budget instead of framed u32; corrected and resumed with exact ELF/source binding",
     "an initial Cargo filter selected zero tests; replaced with four continuity and one early-prefix test"

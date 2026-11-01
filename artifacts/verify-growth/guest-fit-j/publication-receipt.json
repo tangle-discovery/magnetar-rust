@@ -1,0 +1,348 @@
+{
+  "pages": [
+    {
+      "pageId": "magnetar-rust-sandbox-work-verify-growth-guest-fit-j",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-work-verify-growth-guest-fit-j",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/work/verify-growth/guest-fit-j.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-baseline-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-baseline-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/baseline.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-calibration-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-calibration-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/calibration.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-audit-guest-costs-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-audit-guest-costs-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/audit-guest-costs.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-baseline-rs",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-baseline-rs",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/baseline.rs.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-check-guest-fit-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-check-guest-fit-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/check-guest-fit.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-final-rs",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-final-rs",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/final.rs.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-gen-keccak-rv64i-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-gen-keccak-rv64i-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/gen-keccak-rv64i.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-models-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-models-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/models.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-native-controls-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-native-controls-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/native-controls.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-qemu-abi-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-qemu-abi-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/qemu_abi.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rerun-receipt-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rerun-receipt-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/rerun-receipt.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rows-rs",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rows-rs",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/rows.rs.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rvasm-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rvasm-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/rvasm.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rvref-py",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-code-rvref-py",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/code/rvref.py.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-compile-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-compile-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/compile.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-continuity-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-continuity-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/continuity.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-early-prefix-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-early-prefix-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/early-prefix.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-final-selfcheck-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-final-selfcheck-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/final-selfcheck.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-fips-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-fips-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/fips.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-fs-binding-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-fs-binding-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/fs-binding.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-guest-build-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-guest-build-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/guest-build.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-header-check-failure-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-header-check-failure-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/header-check-failure.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-native-binding-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-native-binding-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/native-binding.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-native-controls-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-native-controls-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/native-controls.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-packet-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-packet-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/packet.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-portable-rerun-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-portable-rerun-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/portable-rerun.log.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-provenance-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-provenance-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/provenance.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-receipt-json",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-receipt-json",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/receipt.json.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-search-mask-c",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-search-mask-c",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/search-mask.c.md"
+        }
+      ]
+    },
+    {
+      "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-search-mask-log",
+      "status": "resolved",
+      "candidates": [
+        {
+          "pageId": "magnetar-rust-sandbox-artifacts-verify-growth-guest-fit-j-search-mask-log",
+          "origin": "here",
+          "path": "pages/magnetar-rust-sandbox/artifacts/verify-growth/guest-fit-j/search-mask.log.md"
+        }
+      ]
+    }
+  ],
+  "mainPublication": "written",
+  "transportRecovery": "smaller page batches after HTTP502",
+  "evidence_commit": "db0f06a"
+}
