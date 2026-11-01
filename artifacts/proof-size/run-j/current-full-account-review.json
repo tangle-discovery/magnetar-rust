@@ -1,0 +1,263 @@
+{
+  "format": "MAGP/v1 C3 eleven-section budget-u32; state-wrapper-v1; six F256 inner-v2 tags; Shout-two-SC; exact pinned source required",
+  "proof_bytes": 905316,
+  "proof_KiB": 884.09765625,
+  "proof_KB": 905.316,
+  "log_t": 20,
+  "T": 1048576,
+  "retired": 732652,
+  "requested_cycles": 1048576,
+  "sections": [
+    {
+      "name": "RequestedCycles",
+      "length_offset": 16,
+      "start": 20,
+      "end": 24,
+      "bytes": 4,
+      "rounds": 0,
+      "categories": {
+        "internal_framing": 4
+      }
+    },
+    {
+      "name": "VS",
+      "length_offset": 24,
+      "start": 28,
+      "end": 11816,
+      "bytes": 11788,
+      "rounds": 79,
+      "categories": {
+        "internal_framing": 332,
+        "field256": 11456
+      }
+    },
+    {
+      "name": "TwistRegs",
+      "length_offset": 11816,
+      "start": 11820,
+      "end": 108384,
+      "bytes": 96564,
+      "rounds": 492,
+      "categories": {
+        "internal_framing": 2548,
+        "field256": 94016
+      }
+    },
+    {
+      "name": "TwistRAM",
+      "length_offset": 108384,
+      "start": 108388,
+      "end": 226596,
+      "bytes": 118208,
+      "rounds": 576,
+      "categories": {
+        "internal_framing": 2816,
+        "field256": 115392
+      }
+    },
+    {
+      "name": "Tape",
+      "length_offset": 226596,
+      "start": 226600,
+      "end": 266900,
+      "bytes": 40300,
+      "rounds": 267,
+      "categories": {
+        "field128": 16,
+        "internal_framing": 1180,
+        "field256": 39104
+      }
+    },
+    {
+      "name": "TapeScan",
+      "length_offset": 266900,
+      "start": 266904,
+      "end": 310728,
+      "bytes": 43824,
+      "rounds": 208,
+      "categories": {
+        "internal_framing": 1136,
+        "field256": 42688
+      }
+    },
+    {
+      "name": "State",
+      "length_offset": 310728,
+      "start": 310732,
+      "end": 315076,
+      "bytes": 4344,
+      "rounds": 40,
+      "categories": {
+        "internal_framing": 24,
+        "field256": 4320
+      }
+    },
+    {
+      "name": "RouterShift",
+      "length_offset": 315076,
+      "start": 315080,
+      "end": 323020,
+      "bytes": 7940,
+      "rounds": 41,
+      "categories": {
+        "internal_framing": 196,
+        "field256": 7744
+      }
+    },
+    {
+      "name": "RouterStore",
+      "length_offset": 323020,
+      "start": 323024,
+      "end": 331552,
+      "bytes": 8528,
+      "rounds": 32,
+      "categories": {
+        "internal_framing": 176,
+        "field256": 8352
+      }
+    },
+    {
+      "name": "Shout",
+      "length_offset": 331552,
+      "start": 331556,
+      "end": 339160,
+      "bytes": 7604,
+      "rounds": 54,
+      "categories": {
+        "internal_framing": 244,
+        "field256": 7360
+      }
+    },
+    {
+      "name": "Mosaic",
+      "length_offset": 339160,
+      "start": 339164,
+      "end": 905316,
+      "bytes": 566152,
+      "rounds": 117,
+      "categories": {
+        "hash": 198368,
+        "field256": 38016,
+        "internal_framing": 40,
+        "field128": 329728
+      }
+    }
+  ],
+  "categories": {
+    "file_framing": 60,
+    "internal_framing": 8696,
+    "field256": 368448,
+    "field128": 329744,
+    "hash": 198368
+  },
+  "geometry": {
+    "log_t": 20,
+    "retired": 732652,
+    "requested_cycles": 1048576,
+    "g_log": 33,
+    "rom_log": 14,
+    "ram_log": 13,
+    "G": {
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 1,
+      "native_row_fields": 19072,
+      "native_path_nodes": 6109,
+      "native_rounds": 20
+    },
+    "ROM": {
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 1024,
+      "native_path_nodes": 64,
+      "native_rounds": 1
+    },
+    "RAM0": {
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 512,
+      "native_path_nodes": 24,
+      "native_rounds": 0
+    },
+    "opening_ranges": {
+      "G": [
+        339164,
+        856712
+      ],
+      "ROM": [
+        856716,
+        885912
+      ],
+      "RAM0": [
+        885912,
+        905316
+      ]
+    }
+  },
+  "sum_to_length": true,
+  "proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+  "producer_source": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "validation_source": "8fc3d505ac5fa3814ebae44ad3aea876d89c1780",
+  "validation_difference": "test-only commit25f49c1 and this decoder example; production source identical",
+  "worker_reference": "e4b82d3e71da117b95e9c665ef567f5a6572dcec",
+  "command": [
+    "/home/agent/workspace/review-current/target/release/examples/accounting_current_decode",
+    "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/proof.bin",
+    "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/vk.bin",
+    "/home/agent/workspace/repo/artifacts/proof-size/run-j/native-current-e20/public.json"
+  ],
+  "exit": 0,
+  "decoder_sha256": "50453f61e3f33072711d68eff7599e4d94505b5d78a415fdebcc8ab509613cb0",
+  "parser_sha256": "d7ef40af5892c1325ec4aea3fcfe0566cf127fb050e9af3dcb63f4b7cf7133e5",
+  "decoder_source_sha256": "edc143e661dc5eabb5c2abff7ceed02484247a8062ac4c864202987fa14e5a1a",
+  "controls_reviewed": {
+    "account-controls": {
+      "count": 63,
+      "verdict": "ACCOUNTING_CONTROLS_PASS",
+      "scope": "worker-executed receipts reviewed here; not rerun here"
+    },
+    "table-controls": {
+      "count": 31,
+      "verdict": "MALFORMED_TABLE_CONTROLS_PASS",
+      "scope": "worker-executed receipts reviewed here; not rerun here"
+    },
+    "proof-controls": {
+      "count": 34,
+      "verdict": "BOUND_NATIVE_CONTROLS_PASS",
+      "scope": "worker-executed receipts reviewed here; not rerun here"
+    },
+    "format-controls": {
+      "count": 39,
+      "verdict": "CURRENT_FORMAT_CONTROLS_PASS",
+      "scope": "worker-executed receipts reviewed here; not rerun here"
+    }
+  },
+  "leaf_count": 4221,
+  "scope": "fresh native verification and every-byte partition; independent execution of worker parser; no new prove",
+  "target_bits": 120,
+  "manifest_security_bits": 0
+}

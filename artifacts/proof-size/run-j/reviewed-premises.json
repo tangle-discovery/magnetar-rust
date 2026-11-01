@@ -1,0 +1,47 @@
+{
+  "source_scope": "repaired production source9a12003 and coherent root464 rebases; no whole-system theorem",
+  "field_rebase": [
+    "99234bf",
+    "67edaea",
+    "62d53a9",
+    "42e5afc",
+    "02eb8e9"
+  ],
+  "field_test_commit": "25f49c1",
+  "field_evidence_tip": "61b1987",
+  "field_public_coin_sumcheck_only": {
+    "Q": "2^256",
+    "n": "log2T",
+    "six_path_sum": "(962+174*n)/Q",
+    "at_n20_numerator": 4442,
+    "scope": "register/RAM/scan/final-XOR/shift/store permitted round degrees; excludes identity detection, adjacent-state continuity, batching, PCS, virtual-consumer and noninteractive terms",
+    "independent_algebra": "register180+69n; RAM702+64n; scan14+28n; state n; shift42+4n; store24+8n"
+  },
+  "Shout_rebase": [
+    "88c411a",
+    "c30a09a"
+  ],
+  "Shout_regression": "b8ea0a0",
+  "Shout_evidence_tip": "e16f8af",
+  "at_most_one_universal_proof": "Choose two selected Boolean addresses of minimum positive Hamming distance. Restrict common coordinates. Only those two selected vertices remain on the resulting face; a third would contradict minimality. The restricted collision polynomial is f*g*(f+g), nonzero in the polynomial ring. Thus D_A is identically zero iff the Boolean row has weight at most one.",
+  "exact_one_premises": [
+    "Boolean coefficients and correct address component layout",
+    "fixed same early committed witness and sound terminal evaluation discharge",
+    "at-most-one collision plus nonzero-constant affine lookup supplies nonemptiness; parity alone is insufficient"
+  ],
+  "Shout_public_coin_local_bound": "3*a/(Q-2)+(8*n+2*a+2*w+1)/Q; w=log2 padded metadata-bit lanes, not number of value columns",
+  "remaining_Tape_gap": {
+    "source": "crates/mprove/src/memstages.rs:1235,1240,2155-2175,2833-2843,2889-2903",
+    "facts": "D4 is K/F128 and is encoded in16bytes; outer weighting points use challenge_field K; compact sumcheck rounds use F256",
+    "whole_path_F256_claim": false
+  },
+  "remaining_Shout_transcript_premise": {
+    "source": "Shout audit at e16f8af; production shout_stage.rs collision-to-lookup boundary",
+    "facts": "Collision terminal values are not separately absorbed before lookup coefficients. They enter later PCS claim absorption.",
+    "scope": "fixed-extracted-witness public-coin argument remains conditional; generic Fiat-Shamir premise not established",
+    "passing_complete_proof_counterexample": "UNKNOWN; none claimed",
+    "root_decision": "justify the exact compiled transcript in the noninteractive theorem or review terminal framing before applying an absorb-all theorem"
+  },
+  "target_bits": 120,
+  "manifest_security_bits": 0
+}

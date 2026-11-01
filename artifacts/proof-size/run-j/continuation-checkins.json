@@ -1,0 +1,62 @@
+{
+  "observed_utc": "2026-11-01T00:05:38.669162+00:00",
+  "run": "magnetar-rust-sandbox-20261031j",
+  "roles": [
+    {
+      "role": "accounting",
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s3",
+      "sandbox": "sandbox-b95e24b0dcb1",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-b95e24b0dcb1",
+      "checkin_page": "pages/magnetar-rust-sandbox/work/proof-size/accounting-current-j.md",
+      "checked_commit_tip": "e4b82d3",
+      "assessment": "lead independently reran native full decode and raw partition on the retained905316-byte proof; worker controls reviewed"
+    },
+    {
+      "role": "F256",
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s4",
+      "sandbox": "sandbox-99ed376214a6",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-99ed376214a6",
+      "checkin_utc": "2026-10-31T23:51:00Z",
+      "checkin_page": "pages/magnetar-rust-sandbox/work/proof-size/f256-current-j.md",
+      "checked_commit_tip": "61b1987",
+      "rebased_protocol_commits": [
+        "99234bf",
+        "67edaea",
+        "62d53a9",
+        "42e5afc",
+        "02eb8e9"
+      ],
+      "test_commit": "25f49c1",
+      "assessment": "lead independently executed1+3 replay/router tests on composed production source; all pass"
+    },
+    {
+      "role": "Shout",
+      "worker": "magnetar-rust-sandbox-20261031j:s1:s5",
+      "sandbox": "sandbox-3c57169dd8d3",
+      "branch": "runs/magnetar-rust-sandbox-20261031j/sandbox-3c57169dd8d3",
+      "checkin_page": "pages/magnetar-rust-sandbox/work/proof-size/shout-current-j.md",
+      "checked_commit_tip": "e16f8af",
+      "assessment": "Runtime continuity resume admitted a new box; Git recovery confirmed; old box process/session state UNKNOWN after scoped credential403; current audit in progress"
+    }
+  ],
+  "mounts": "All roles received canonical Codex gpt-6.1-sol/xhigh/subscription, four canonical skills and full inputs; profile code pages preserve authoring bytes",
+  "terminal_outrefs": "Current workers are live with null outrefs; old budget-stopped outrefs hash null and do not establish success",
+  "source_review_recipe": {
+    "base": "464ca04",
+    "isolated_original_commits": [
+      "c520cbb",
+      "0c2ad8e",
+      "49e9505",
+      "ac105ac",
+      "02cbbd6",
+      "45a8a1b",
+      "416b854"
+    ],
+    "expected_tree": "5d4161788c3fbfeb513b9f2ea1024f366823ee94",
+    "expected_protocol_fingerprint": "10f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7",
+    "scope": "9a12003 is a local detached review composition; recreate exact source tree from fetched isolated commits rather than requiring that local commit ID to be reachable on a remote ref"
+  },
+  "open_gap": "Tape still uses F128 weighting points and F128 D4; six repaired paths and Shout do not establish a full-system120-bit theorem",
+  "manifest_security_bits": 0,
+  "target_bits": 120
+}

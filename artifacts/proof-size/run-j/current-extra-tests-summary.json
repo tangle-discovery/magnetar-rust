@@ -1,0 +1,23 @@
+{
+  "validation_source": "8fc3d505ac5fa3814ebae44ad3aea876d89c1780",
+  "production_base": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "isolated_test_commit": "25f49c18ab2538c1218b15d08e9c8bb0eef4052c",
+  "production_source_difference": "none",
+  "managed_process": 313339,
+  "exit": 0,
+  "result": "one transcript-replay and three state/router tests PASS;zero failed;zero ignored",
+  "log_sha256": "c051611c5db4b4ff6184afe37fd27e96935105d57605bf10b790d1fdf2b14f2b",
+  "result_lines": [
+    "F256_SCHEDULE a=6 d=2 n=3 p=2: all draws and terminal binding PASS",
+    "F256_SCHEDULE a=27 d=3 n=3 p=1: all draws and terminal binding PASS",
+    "F256_SCHEDULE a=1 d=1 n=3 p=1: all draws and terminal binding PASS",
+    "test every_twist_draw_replays_full_field_message_order ... ok",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+    "test final_state_high_limb_column_binding_and_codec ... ok",
+    "test store_high_limb_weights_claims_and_canonical_decode ... ok",
+    "test shift_high_limb_claims_match_source_and_public_routes ... ok",
+    "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s"
+  ],
+  "command": "env -u RUSTC_WRAPPER -u RUSTC_WORKSPACE_WRAPPER CARGO_TARGET_DIR=/home/agent/workspace/review-current/target cargo test --release --offline --locked -p mprove --test memwire256_challenge_audit --test memwire_stages256_props -- --test-threads=2 --nocapture",
+  "scope": "independent lead execution on composed production source; test-only changes, no proof-size change"
+}
