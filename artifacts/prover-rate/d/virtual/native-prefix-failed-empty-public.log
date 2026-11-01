@@ -1,0 +1,5 @@
+
+thread 'main' (26455) panicked at artifacts/prover-rate/d/virtual/native-prefix.rs:29:6:
+called `Result::unwrap()` on an `Err` value: "vs verify: RoundSumMismatch"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+artifacts/prover-rate/d/virtual/run-native-prefix.sh: line 18: 26455 Aborted                    (core dumped) "$out/native-prefix" guests/fibonacci.elf "$out/input.bin" "$out/vk.bin" "$out/proof.bin"
