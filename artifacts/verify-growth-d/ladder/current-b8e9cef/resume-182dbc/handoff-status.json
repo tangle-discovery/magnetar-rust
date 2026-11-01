@@ -31,8 +31,14 @@
     }
   ],
   "pending_writes": [
-    "knowledge_record#4",
-    "bounded text proposal pending; see publication-requests/text-result.json"
+    "knowledge_record#6",
+    "knowledge_record#7",
+    "knowledge_record#8",
+    "knowledge_record#9",
+    "knowledge_record#10",
+    "knowledge_record#11",
+    "knowledge_record#12",
+    "knowledge_record#13"
   ],
   "command": "knowledge_read(pageId=magnetar-rust-sandbox-work-verify-growth-ladder-d); knowledge_resolve(exact references in resolve-args.json)",
   "next_test": "coordinator must settle retry#5; writer#1 terminal failed after900s behind reader. No pending writes repeated.",
@@ -55,7 +61,8 @@
     "knowledge_record#9",
     "knowledge_record#10",
     "knowledge_record#11",
-    "knowledge_record#12"
+    "knowledge_record#12",
+    "knowledge_record#13"
   ],
   "utc": "2026-11-01T12:16:41.095169+00:00",
   "next": [
@@ -71,5 +78,36 @@
   "publication_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-resume-182dbc-publication.md",
   "canonical_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d.md",
   "original_epoch_pending": "Prior original-lineage knowledge_record#7/#9/#11 remain separately unresolved per mounted settlement. They are not the current native session #7/#9/#11.",
-  "instruction": "Native experiment is complete. Await external Knowledge settlement, consume pending receipts without duplicates, CAS-update canonical page only after its digest is known. No further e20 prove; use --verify-only. Root alone monitors."
+  "instruction": "Native experiment is complete. Await external Knowledge settlement, consume pending receipts without duplicates, CAS-update canonical page only after its digest is known. No further e20 prove; use --verify-only. Root alone monitors.",
+  "ownership_relay_acknowledged": {
+    "message_id": "3ed65359-3a66-4c75-a122-f6a9f96966f7",
+    "canonical_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+    "canonical_receipt_sha256": "810bb6f8bcbaa0933dfc2d9ba25bd7c43122cc305c7f9bc4f99b4e1031e17a77",
+    "field_mapping": {
+      "owner": "owner",
+      "decision": "decision",
+      "source": "source",
+      "seed_hex": "seed_hex",
+      "elf_sha256": "elf_sha256",
+      "proverSha256": "prover_sha256",
+      "verifierSha256": "verifier_sha256",
+      "retired": "retired",
+      "haltedRows": "halted_rows",
+      "scaleIters": "iterations",
+      "outputHex": "output_hex"
+    },
+    "comparison": "PASS; applied to already complete once-launched e20, no additional prove"
+  },
+  "receipt_drain_utc": "2026-11-01T12:23:06.986578+00:00",
+  "journal_since_row": 5,
+  "new_terminal_outcomes": "none after row4; five delivered events now consumed",
+  "native_proof_hash_recheck": "PASS unchanged",
+  "local_diagnostic": {
+    "command": "canonical ownership reentry comparison",
+    "error": "KeyError prover_sha256: canonical receipt uses proverSha256/verifierSha256; the follow-on file read failed before any network call",
+    "next_test": "explicit canonical-to-mounted key mapping",
+    "result": "PASS all11 mapped fields"
+  },
+  "checkin": "Durable reentry checkpoint around30min from materialization; native scientific experiment already complete, external publication unresolved; this is not a time-based scientific completion.",
+  "receipt_drain_record": "knowledge_record#13 pending; do not repeat"
 }

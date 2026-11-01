@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"entries\":[],\"nextRow\":5,\"remaining\":0,\"truncated\":false,\"bounds\":{\"sinceRow\":5,\"limit\":100,\"maxBytes\":24000,\"usedBytes\":2},\"priorRows\":0}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "entries": [],
+      "nextRow": 5,
+      "remaining": 0,
+      "truncated": false,
+      "bounds": {
+        "sinceRow": 5,
+        "limit": 100,
+        "maxBytes": 24000,
+        "usedBytes": 2
+      },
+      "priorRows": 0
+    }
+  }
+}
