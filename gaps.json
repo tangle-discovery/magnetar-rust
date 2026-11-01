@@ -40,7 +40,7 @@
       "router-subword-stores",
       "shout-bytecode"
     ],
-    "evidence": "Active reg/RAM/scan/state/router arithmetic/challenges are F128; tape/Shout F256 sums retain F128 weighting/gamma. Existing conservative F128 rows alone4866/2^128 certify only115.751bits conditionally, not actual security or a full proof bound. Proof-size team owns actual F256 field/point/codec lift and exact byte accounting."
+    "evidence": "Run j integrated fullF256 register/RAM/scan/state/router arithmetic,points,weights,codecs (7f7493c..ef4e46d), independently passing4Twist+3state/router+77library tests and native14selfcheck/binding/FIPS34. NewShout also uses fullF256. This narrows the mismatch; tape weighting/other active supports and complete per-reduction/PCS/noninteractive ledger still require audit. The prior4866/F128 charge is an inherited bound, not a current complete certificate. Manifest0 stays."
   },
   {
     "id": "virtual-segment-discharge",
@@ -55,7 +55,7 @@
     "claims": [
       "shout-bytecode"
     ],
-    "evidence": "Source H1 Boolean square-sum alone admits odd-weight bit rows. Sufficiency of H2/H4 and the complete source one-hotness refinement needs independent proof or repair; do not treat H1 alone as exact-one."
+    "evidence": "Run j reproduced an invalid3hot source-relation witness passing all6oldsumchecks and dischargedtableclaims, then integrated the source cubic collision identity and directPC/Fetch/OHF/ROM lookup (a942afb,b435054). Root independently passed77library+4Twist+3state/router tests and merged native14/binding/FIPS34. Exact-one argument now conditional on Boolean committedOHF and all commonPCS claims; interaction with forthcoming uncommittedvirtual consumers and final whole-system extraction still requires composition review. No full120bit claim follows."
   },
   {
     "id": "noninteractive-soundness-loss",
@@ -64,5 +64,13 @@
       "fiat-shamir-standard-hash"
     ],
     "evidence": "Historical SOUNDNESS.md350-360 multiplies rows1-15 byN_ch, later D6/extended notes exempt query/binding row15 using unnamed additive QROM treatment. Exact theorem/adversary regime and all loss terms remain unestablished; parameter arithmetic alone is not an end-to-end certificate."
+  },
+  {
+    "id": "single-evaluation-argument",
+    "claims": [
+      "mosaic-pcs",
+      "ligerito-evaluation"
+    ],
+    "evidence": "Construction3Step7 and commission require onePCS evaluationargument. ActiveC3 calls open_prepared_pcs plus open_bit_table_claims forROM andRAM0; eachBitTableOpening owns a separateLigeritoProof. Prior wording one witness opening plus key-table openings does not settle literal total1. PCS lane assigned audit and faithful preprocessing/multi-oracle redesign preserving succinctVK and program-free verifier; native correctness alone does not close source mismatch."
   }
 ]

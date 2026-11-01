@@ -1,0 +1,46 @@
+Auto-merging crates/mprove/src/lib.rs
+[runs/magnetar-rust-sandbox-20261031j/main 7f7493c] Lift coupled register RAM and scan Twist paths to shared F256
+ Author: Codex F256 repair <codex@users.noreply.github.com>
+ Date: Sat Oct 31 22:58:40 2026 +0000
+ 4 files changed, 3449 insertions(+)
+ create mode 100644 crates/mprove/src/memshape256.rs
+ create mode 100644 crates/mprove/src/memwire256.rs
+ create mode 100644 crates/mprove/tests/memwire256_props.rs
+Auto-merging crates/mprove/src/lib.rs
+[runs/magnetar-rust-sandbox-20261031j/main e76c35a] Lift final-state and shift store router paths to shared F256
+ Author: Codex F256 repair <codex@users.noreply.github.com>
+ Date: Sat Oct 31 23:04:12 2026 +0000
+ 3 files changed, 2087 insertions(+)
+ create mode 100644 crates/mprove/src/memwire_stages256.rs
+ create mode 100644 crates/mprove/tests/memwire_stages256_props.rs
+Auto-merging crates/mprove/src/c3.rs
+[runs/magnetar-rust-sandbox-20261031j/main 86041ab] Activate shared F256 memory paths in Construction 3 integration
+ Author: Codex F256 repair <codex@users.noreply.github.com>
+ Date: Sat Oct 31 23:04:27 2026 +0000
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+[runs/magnetar-rust-sandbox-20261031j/main 08cecd2] Validate F256 Twist proof geometry before reading points
+ Author: Codex F256 repair <codex@users.noreply.github.com>
+ Date: Sat Oct 31 23:08:19 2026 +0000
+ 2 files changed, 99 insertions(+), 13 deletions(-)
+[runs/magnetar-rust-sandbox-20261031j/main ef4e46d] Retain RouterStore degree eight in canonical F256 decoding
+ Author: Codex F256 repair <codex@users.noreply.github.com>
+ Date: Sat Oct 31 23:09:21 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[runs/magnetar-rust-sandbox-20261031j/main a942afb] Isolate active Shout and reproduce all-check multihot counterexample
+ Author: Magnetar Shout Engineer <magnetar-shout@localhost>
+ Date: Sat Oct 31 22:56:31 2026 +0000
+ 6 files changed, 3326 insertions(+), 953 deletions(-)
+ create mode 100644 artifacts/proof-size/shout-j/build-baseline.log
+ create mode 100644 artifacts/proof-size/shout-j/legacy-falsifier.log
+ create mode 100644 artifacts/proof-size/shout-j/native_controls.py
+ create mode 100644 crates/mprove/src/shout_j_legacy_tests.rs
+ create mode 100644 crates/mprove/src/shout_stage.rs
+[runs/magnetar-rust-sandbox-20261031j/main b435054] Repair Shout exact-one with bound F256 collision and combined lookup
+ Author: Magnetar Shout Engineer <magnetar-shout@localhost>
+ Date: Sat Oct 31 23:02:39 2026 +0000
+ 7 files changed, 2747 insertions(+), 845 deletions(-)
+ create mode 100644 artifacts/proof-size/shout-j/build-repair.log
+ create mode 100644 artifacts/proof-size/shout-j/focused.log
+ create mode 100644 artifacts/proof-size/shout-j/selfcheck.log
+ delete mode 100644 crates/mprove/src/shout_j_legacy_tests.rs
+ create mode 100644 crates/mprove/src/shout_j_tests.rs

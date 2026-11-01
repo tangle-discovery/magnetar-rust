@@ -1,0 +1,49 @@
+{
+  "before_source": "bfe2588c083f193b00674b6f27de7903a187f5af",
+  "after_source": "b4350547aa5322c5d4e6d7fa9e954a1a13e12281",
+  "seed_sha256": "ae8aab7736856dc07c90538e436834e251a7863dd6ad4dc7f97015166a1d2e49",
+  "requested_cycles": 8192,
+  "before_bytes": 479248,
+  "after_bytes": 473348,
+  "before_sections": {
+    "requested_cycles": 4,
+    "VS": 8620,
+    "registers": 52544,
+    "RAM": 78172,
+    "tape": 26044,
+    "scan": 24140,
+    "state": 2420,
+    "shift": 5584,
+    "store": 4636,
+    "Shout": 10360,
+    "Mosaic": 266664
+  },
+  "after_sections": {
+    "requested_cycles": 4,
+    "VS": 8620,
+    "registers": 52548,
+    "RAM": 78176,
+    "tape": 26044,
+    "scan": 24144,
+    "state": 2424,
+    "shift": 5588,
+    "store": 4640,
+    "Shout": 4436,
+    "Mosaic": 266664
+  },
+  "deltas": {
+    "requested_cycles": 0,
+    "VS": 0,
+    "registers": 4,
+    "RAM": 4,
+    "tape": 0,
+    "scan": 4,
+    "state": 4,
+    "shift": 4,
+    "store": 4,
+    "Shout": -5924,
+    "Mosaic": 0
+  },
+  "delta_total": -5900,
+  "scope": "Matched source family, ELF and input; both exact requested-budget framing. Before-before budget repair adds8B; these are separate field/Shout section deltas, no paper-scale claim."
+}
