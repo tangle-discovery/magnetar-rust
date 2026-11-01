@@ -1,0 +1,24 @@
+{
+  "group": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.rs.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/built.elf.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":1232,\"lockHoldMs\":25190}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/native-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/built.elf.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 1232,
+        "lockHoldMs": 25190
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "group": 7,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/recovery-a.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/manifest.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/fips.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/lead-identity.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/native-census.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/qemu-provision.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/real-failures.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/release-build.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/riscv-target-install.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/runtime-path-mapping.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rust-bootstrap.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rustup-init.sh.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-build-initial-sccache-failure.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-initial-sccache-failure.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/source-binary-binding.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/workload-tests.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth-task.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak-task.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle-task.txt.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publish-packet.py.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publication-manifest.json.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":129,\"lockHoldMs\":17157}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/recovery-a.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/manifest.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/be-ambitious/SKILL.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/profile-authoring/SKILL.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/mounts/skills/research-director/SKILL.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/fips.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/lead-identity.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/native-census.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/qemu-provision.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/real-failures.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/release-build.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/riscv-target-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/runtime-path-mapping.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rust-bootstrap.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/rustup-init.sh.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-build-initial-sccache-failure.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck-initial-sccache-failure.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/selfcheck.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/source-binary-binding.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/native-evidence/workload-tests.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth-task.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/growth.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak-task.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/keccak.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle-task.txt.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/profiles/merkle.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publish-packet.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/publication-manifest.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 129,
+        "lockHoldMs": 17157
+      }
+    },
+    "isError": false
+  }
+}

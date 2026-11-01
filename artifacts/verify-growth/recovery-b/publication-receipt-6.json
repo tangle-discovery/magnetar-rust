@@ -1,0 +1,35 @@
+{
+  "group": 6,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/receipt.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/run.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/source-manifest.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/growth.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-admission.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-first-native.log.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak.md.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":335,\"lockHoldMs\":13221}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-3.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-sequence.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-zero.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/receipt.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/run.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/source-manifest.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/growth.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-admission.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak-b-first-native.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/keccak.md.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/inherited/merkle-ledger.json.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 335,
+        "lockHoldMs": 13221
+      }
+    },
+    "isError": false
+  }
+}

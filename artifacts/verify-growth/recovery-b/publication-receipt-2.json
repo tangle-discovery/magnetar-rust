@@ -1,0 +1,28 @@
+{
+  "group": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.stderr.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":1606,\"lockHoldMs\":8824}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/main.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/partial-shared/rebuilt.raw.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-boundary-msb.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-ff.jsonl.stderr.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 1606,
+        "lockHoldMs": 8824
+      }
+    },
+    "isError": false
+  }
+}

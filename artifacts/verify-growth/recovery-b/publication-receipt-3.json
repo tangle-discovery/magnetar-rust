@@ -1,0 +1,29 @@
+{
+  "group": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.stderr.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":377,\"lockHoldMs\":6101}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-0.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-1.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-2.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-fresh-order-3.jsonl.stderr.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 377,
+        "lockHoldMs": 6101
+      }
+    },
+    "isError": false
+  }
+}

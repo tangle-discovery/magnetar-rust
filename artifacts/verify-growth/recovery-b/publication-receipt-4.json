@@ -1,0 +1,29 @@
+{
+  "group": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.stderr.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":588,\"lockHoldMs\":4639}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-sequence.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-inherited-zero.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-boundary-msb.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-ff.jsonl.stderr.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 588,
+        "lockHoldMs": 4639
+      }
+    },
+    "isError": false
+  }
+}

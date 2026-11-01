@@ -1,0 +1,39 @@
+{
+  "group": 0,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/work/verify-growth/recovery-b.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/concurrency-replay.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/growth.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-invalid-absolute-mounts.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-mounted-file-not-found.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/materialized-file-refusal-replay.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/merkle.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/check.py.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/common/mod.rs.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fips-merkle-candidate.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fresh-seeds.json.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/gen-partial.py.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/gen-merkle.py.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":31009,\"lockHoldMs\":9964}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/work/verify-growth/recovery-b.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/concurrency-replay.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/growth.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-invalid-absolute-mounts.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak-mounted-file-not-found.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/keccak.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/materialized-file-refusal-replay.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/admissions/merkle.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/check.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/common/mod.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fips-merkle-candidate.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/fresh-seeds.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/gen-partial.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/gen-merkle.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 31009,
+        "lockHoldMs": 9964
+      }
+    },
+    "isError": false
+  }
+}

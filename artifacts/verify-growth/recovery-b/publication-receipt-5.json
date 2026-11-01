@@ -1,0 +1,27 @@
+{
+  "group": 5,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.stderr.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.md\",\"pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.stderr.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":248,\"lockHoldMs\":4240}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-0.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-1.jsonl.stderr.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/independent-merkle/qemu-partial-shared-fresh-order-2.jsonl.stderr.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 248,
+        "lockHoldMs": 4240
+      }
+    },
+    "isError": false
+  }
+}
