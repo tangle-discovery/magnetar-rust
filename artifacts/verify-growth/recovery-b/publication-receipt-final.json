@@ -1,0 +1,59 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"written\":[\"pages/magnetar-rust-sandbox/work/verify-growth/recovery-b.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":253,\"lockHoldMs\":11387}}"
+      }
+    ],
+    "structuredContent": {
+      "written": [
+        "pages/magnetar-rust-sandbox/work/verify-growth/recovery-b.md"
+      ],
+      "warnings": [],
+      "timing": {
+        "lockWaitMs": 253,
+        "lockHoldMs": 11387
+      }
+    },
+    "isError": false
+  },
+  "owned_tree": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"tree\":{\"root\":\"magnetar-rust-sandbox-20261101a:s11\",\"inFlight\":3,\"nodes\":[{\"id\":\"magnetar-rust-sandbox-20261101a:s11:s0\",\"parent\":\"magnetar-rust-sandbox-20261101a:s11\",\"label\":\"verify-growth-recovery-b-keccak\",\"status\":\"running\",\"runtime\":\"tangle-sandbox\"},{\"id\":\"magnetar-rust-sandbox-20261101a:s11:s1\",\"parent\":\"magnetar-rust-sandbox-20261101a:s11\",\"label\":\"verify-growth-recovery-b-merkle\",\"status\":\"queued\",\"runtime\":\"driver\"},{\"id\":\"magnetar-rust-sandbox-20261101a:s11:s2\",\"parent\":\"magnetar-rust-sandbox-20261101a:s11\",\"label\":\"verify-growth-recovery-b-growth\",\"status\":\"queued\",\"runtime\":\"driver\"}]}}"
+      }
+    ],
+    "structuredContent": {
+      "tree": {
+        "root": "magnetar-rust-sandbox-20261101a:s11",
+        "inFlight": 3,
+        "nodes": [
+          {
+            "id": "magnetar-rust-sandbox-20261101a:s11:s0",
+            "parent": "magnetar-rust-sandbox-20261101a:s11",
+            "label": "verify-growth-recovery-b-keccak",
+            "status": "running",
+            "runtime": "tangle-sandbox"
+          },
+          {
+            "id": "magnetar-rust-sandbox-20261101a:s11:s1",
+            "parent": "magnetar-rust-sandbox-20261101a:s11",
+            "label": "verify-growth-recovery-b-merkle",
+            "status": "queued",
+            "runtime": "driver"
+          },
+          {
+            "id": "magnetar-rust-sandbox-20261101a:s11:s2",
+            "parent": "magnetar-rust-sandbox-20261101a:s11",
+            "label": "verify-growth-recovery-b-growth",
+            "status": "queued",
+            "runtime": "driver"
+          }
+        ]
+      }
+    },
+    "isError": false
+  }
+}

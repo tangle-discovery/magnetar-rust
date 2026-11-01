@@ -1,6 +1,3 @@
----
-kind: process
----
 # Verify-growth fresh recovery B
 
 Keccak budget pass=False; counted instructions=5081; true-trace growth=UNKNOWN.
@@ -41,3 +38,6 @@ OwnKeccakchilds11:s0confirmedsandbox-765848a73a83/providersession01a1954b-f965-7
 Authorized s10producerref0715fa5 now includes exact78aee20proof.bin/VK/publicunderartifacts/prover-rate/recovery-b/profile/e20/. Trace1048576rows/732652retired/315924halted, fulloutput7f511615282440b6. Its calibratione12traceis4096rows/3141retired/955halted, fulloutput1b18980793231835. Nativee20finalexit0/476.853835484s is producer-side context only, never a verifiergrowthratio. The matchedverifierworker remainsQUEUED; growthUNKNOWN. No duplicate largeprove initiated.
 
 QueuedMerkle/growthsteerswiththesetwonewfactsreturnedruntime-has-no-inbox despiteprogress.steerabletrue, whilebothqueued/turns0. Neitherinstructionwasdelivered; no active-sessionresumptionclaim. Existingtasksmountthefullrawledgerandallowpublishedreffetch,sofutureexecutioncanrecoverthisstate. THREEconcurrentworkersstillNOTrestored:1nativeworkerRUNNING,2QUEUED,11reportedfreeslots. Requiredcallerresourceadmissionrepairremainsexplicit; noextraunownedchildorscratchpublicref. Allfixedchecks/securityclaimsremainopen. EndturnforRuntime/callerre-entryafterpublicationcheckpoint.
+
+
+Publication checkpoint: all 92 Knowledge pages are written, with all eight mutation receipts consumed and retained in commit 0000cdd on the configured sandbox-61f9d2ed9c28 disco ref. No publication call is pending. The Merkle 301-instruction gain is independently reproduced; the Keccak 5078 arm is author evidence awaiting independent checks. Keccak and Merkle still fail 4096. True-trace verifier growth remains UNKNOWN. Staffing at the last owned-tree check is one running native worker and two queued roles; three-way concurrency has not been restored. The caller needs to repair conserved budget or iteration admission; the precise queue limit is not exposed by the available tools. Ending this turn permits Runtime and caller re-entry while the Keccak worker remains active.
