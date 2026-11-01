@@ -1,7 +1,7 @@
 {
   "schema": "magnetar.terminal-premise-b.v1",
   "protocol_source_commit": "f1b9fcf",
-  "evidence_head": "5a26e85b39421ef1d507cdd5577aa8dca0229cb0",
+  "evidence_binding": "content hashes below; independent of checkout HEAD",
   "source_premise": {
     "terminal_scalar_uses": [
       "proof.w.mul(g_final) == claim"
@@ -14,13 +14,13 @@
   },
   "native_terminal_controls": 6,
   "native_receipt_refusals": 3,
-  "native_receipt_sha256": "ab5bfe75e98a49ef8254979e1508a31fd28ca4384d688c152164225cd290eeb0",
+  "native_receipt_sha256": "d295a3575cf3d06a2f032871567913c014a263243b25bcf9fab8377c04cea720",
   "files_sha256": {
     "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
-    "artifacts/noninteractive-b/terminal-consumer.rs": "17300ea1888551c8a0baec28f33206a1aa715a6e186fc673e78a6c0bd7c20fb4",
-    "crates/mpcs/tests/noninteractive_terminal_b.rs": "47106b084c4681db1db065bbee8bab3429af446370a8090d9337d691dfdab2a3",
-    "artifacts/noninteractive-b/native-terminal.log": "2c6f334f3906dc8b97cd9f944903eb9c4eab82282bdaae0ebca15b346f0476c5",
-    "artifacts/noninteractive-b/check-terminal-b.py": "a8087b4b8dc1baefec712d422a2b82d256d9f2ba2ca5e3f604542d73b56442e7"
+    "artifacts/noninteractive-b/terminal-consumer.rs": "2ba0ca37179548e7391ad122a79e42b9a98ee3fcc1ae33502cf13aa29e8bef16",
+    "crates/mpcs/tests/noninteractive_terminal_b.rs": "599d07f11f3d81d1b95c988c1206a53103804e8cdc8d4da296bc372d8b1d9632",
+    "artifacts/noninteractive-b/native-terminal.log": "205215796e127d17d940149f4960ef60593dd599f679ffa2a07f32d2b845f4f8",
+    "artifacts/noninteractive-b/check-terminal-b.py": "18b098bc5ba7277a0474049529bac96b58d91d4d5ef5dabc1a960117aab39e44"
   },
   "native_schedule_costs": [
     {

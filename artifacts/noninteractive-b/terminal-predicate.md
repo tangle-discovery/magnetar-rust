@@ -65,9 +65,12 @@ last query set, checks the corresponding matrix-vector equalities and then
 checks the remaining inner product against that vector (PDF page 13).
 The proposed `TerminalTable` follows precisely that consumer contract:
 
-1. Fix the prior root, geometry, public weights and running claim; absorb the
+1. Fix the prior root, geometry, public target weights, running claim, prior
+   fold weights and row representation; absorb the
    terminal table before drawing queries. Private fields and an exclusive
-   transcript borrow prevent table replacement through this API.
+   transcript borrow prevent their replacement through this API. The caller
+   must derive the fixed context from the preceding honest verifier state;
+   this API alone does not prove upstream challenge/target provenance.
 2. Draw the same distinct sorted U32/U64 query distribution as the current
    sampler. Its finite retry/oracle budget remains a separate premise.
 3. Verify each genuine Merkle row opening with the existing shared primitives.

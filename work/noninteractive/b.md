@@ -33,7 +33,13 @@ miss fractions, local affine proximity, quadratic sumcheck and power-weight glue
 terms. Its premises and scope are in the ledger; it is not a full knowledge
 certificate. The inherited coarse ten-level proximity budget remains
 120.359246690208 bits. Tape weighting remains 309/2^128 at the inherited
-logT20/logOutput20 geometry, or 119.728536972096 conditional bits. The tape and
+logT20/logOutput20 geometry, or 119.728536972096 conditional bits, on the frozen
+f1b9fcf snapshot. Root's canonical tape integration 52c1519 changes that separate
+conditional budget to 309/2^256. The [read-only shared-source audit](../../artifacts/noninteractive-b/shared-source-delta.json)
+binds all 28 inherited core hashes at that revision: only tape, C3 domain and
+compact-factor files differ; terminal/PCS/hash/field dependencies remain unchanged.
+This does not lift the old snapshot's ledger or certify the new whole system.
+The tape and
 jointPCS teams retain their required changes.
 
 The whole interactive equation is epsilonI <= epsilonStat+epsilonPCS, where
@@ -91,3 +97,11 @@ consumers while integrating the other teams. The checked counter patch has zero
 proof/VK byte delta before exhaustion and no extra hash; its performance delta
 is unmeasured. No transcript-chain, hash-width or security-parameter inflation
 is proposed. Root owns cross-team review and the full check.
+
+The source terminal premise has a concrete proposed repair: an isolated typed
+full-table consumer and strict canonical codec, with six native controls and
+three degraded-receipt refusals. At the current final mu=15, its exact raw PCS
+payload delta is +1,047,104 bytes; verifier work is O(S*2^mu) and its measured
+time delta is UNKNOWN. See the [terminal interface and integration hooks](b-terminal-seam.md).
+The proposal changes proof/transcript version and awaits root/PCS-owner review.
+No production source change is integrated by this leaf.

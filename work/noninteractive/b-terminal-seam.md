@@ -39,6 +39,8 @@ and exact codec are implemented. Six native release tests pass using genuine
 Merkle openings, both bases and both field representations, with tamper, phase
 and strict-length refusal controls. The [prefix-predicate argument](../../artifacts/noninteractive-b/terminal-predicate.md)
 explains the local base-case closure and its classical row-oracle scope.
+The constructor also freezes prior fold weights and row representation before
+query selection; upstream verifier-state provenance remains an explicit premise.
 
 Root and the PCS/proof-size owners must review integration: this changes the PCS
 codec and transcript schedule. The exact raw PCS payload change is
@@ -75,3 +77,10 @@ The oracle-to-commitment extraction and finite ROM/QROM compiler obligations
 remain independent unknowns after this repair. In particular, a full classical
 row oracle is not being substituted for quantum commitment extraction. Root owns
 integration and independent review; manifest established security stays 0.
+
+Root's canonical tape integration 52c1519 was read directly from committed git
+objects. Its mpcs/mhash/mfield files match the frozen source, so this isolated
+terminal proposal needs no alternate primitive. The separate
+[shared-source receipt](../../artifacts/noninteractive-b/shared-source-delta.json)
+records the tape/C3/compact-factor changes and conditional 309/2^256 tape budget.
+The terminal premise remains MISSING at that canonical source as well.

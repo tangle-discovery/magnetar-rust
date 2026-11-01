@@ -1,0 +1,3 @@
+SHARED_BOUNDARY_PASS; canonical_root=52c1519; audited_production_deltas=3
+conditional_tape_weighting=309/2^256; degraded_refusals=2; terminal_premise=MISSING
+complete bound=UNKNOWN; frozen local protocol files unchanged

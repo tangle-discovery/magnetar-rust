@@ -317,7 +317,8 @@ warning: variable `r_G` should have a snake case name
 warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 9 suggestions)
 warning: `mhash` (lib) generated 2 warnings (2 duplicates)
 warning: `mpcs` (lib) generated 37 warnings (37 duplicates)
-    Finished `release` profile [optimized] target(s) in 0.03s
+   Compiling mpcs v0.1.0 (/home/agent/workspace/repo/crates/mpcs)
+    Finished `release` profile [optimized] target(s) in 2.90s
      Running tests/noninteractive_terminal_b.rs (target/release/deps/noninteractive_terminal_b-dcb77cb4939c97f2)
 
 running 6 tests
@@ -328,5 +329,5 @@ test direct_terminal_rejects_changed_table_and_changed_merkle_row ... ok
 test terminal_codec_uses_exact_geometry_and_rejects_extra_or_short_bytes ... ok
 test direct_terminal_accepts_genuine_openings_in_both_bases_and_representations ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 

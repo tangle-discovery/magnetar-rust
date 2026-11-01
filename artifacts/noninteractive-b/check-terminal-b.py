@@ -113,7 +113,7 @@ def main():
     files=[SOURCE,'artifacts/noninteractive-b/terminal-consumer.rs','crates/mpcs/tests/noninteractive_terminal_b.rs',
            'artifacts/noninteractive-b/native-terminal.log','artifacts/noninteractive-b/check-terminal-b.py']
     receipt={'schema':'magnetar.terminal-premise-b.v1','protocol_source_commit':'f1b9fcf',
-             'evidence_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+             'evidence_binding':'content hashes below; independent of checkout HEAD',
              'source_premise':source,'native_terminal_controls':count,'native_receipt_refusals':3,
              'native_receipt_sha256':sha((OUT/'terminal-native-receipt.json').read_bytes()),
              'files_sha256':{f:sha((ROOT/f).read_bytes()) for f in files},'native_schedule_costs':cost,

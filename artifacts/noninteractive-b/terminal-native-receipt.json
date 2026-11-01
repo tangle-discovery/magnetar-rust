@@ -13,7 +13,7 @@
     "--nocapture"
   ],
   "exit": 0,
-  "log_sha256": "2c6f334f3906dc8b97cd9f944903eb9c4eab82282bdaae0ebca15b346f0476c5",
+  "log_sha256": "205215796e127d17d940149f4960ef60593dd599f679ffa2a07f32d2b845f4f8",
   "files_sha256": {
     "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
     "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
@@ -43,7 +43,7 @@
     "docs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
     "docs/sources/ligerito-2025-1187.txt": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
     "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef",
-    "artifacts/noninteractive-b/terminal-consumer.rs": "17300ea1888551c8a0baec28f33206a1aa715a6e186fc673e78a6c0bd7c20fb4",
-    "crates/mpcs/tests/noninteractive_terminal_b.rs": "47106b084c4681db1db065bbee8bab3429af446370a8090d9337d691dfdab2a3"
+    "artifacts/noninteractive-b/terminal-consumer.rs": "2ba0ca37179548e7391ad122a79e42b9a98ee3fcc1ae33502cf13aa29e8bef16",
+    "crates/mpcs/tests/noninteractive_terminal_b.rs": "599d07f11f3d81d1b95c988c1206a53103804e8cdc8d4da296bc372d8b1d9632"
   }
 }

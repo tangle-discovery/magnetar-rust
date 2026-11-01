@@ -24,8 +24,10 @@ pub enum RowRepresentation { BaseField, ComponentSplit }
 
 /// Exclusive transcript borrow prevents the caller from drawing the terminal
 /// query set through this transcript before the constructor absorbs the table.
-/// Fields are private: the terminal values and public target cannot be changed
-/// between construction, query selection, and verification.
+/// Fields are private: the terminal values, public target, prior fold weights
+/// and row representation cannot change between construction and verification.
+/// Root, geometry, target and fold weights must come from the preceding honest
+/// verifier state; this API does not itself prove that upstream provenance.
 pub struct TerminalTable<'a> {
     transcript: &'a mut Transcript,
     root: [u8;32],
@@ -35,6 +37,8 @@ pub struct TerminalTable<'a> {
     mu: u32,
     rate_log: u32,
     basis: PcsBasis,
+    fold_weights: Vec<F256>,
+    representation: RowRepresentation,
     queries: Option<Vec<usize>>,
 }
 
@@ -49,31 +53,34 @@ impl<'a> TerminalTable<'a> {
     /// length derived from authenticated geometry, with no trailing bytes.
     pub fn from_bytes(transcript:&'a mut Transcript,root:[u8;32],mu:u32,rate_log:u32,
                       basis:PcsBasis,bytes:&[u8],target_weights:Vec<F256>,
-                      target_claim:F256)->Result<Self,TerminalError> {
+                      target_claim:F256,fold_weights:Vec<F256>,
+                      representation:RowRepresentation)->Result<Self,TerminalError> {
         if mu>=usize::BITS { return Err(TerminalError::Geometry); }
         let length=(1usize<<mu).checked_mul(32).ok_or(TerminalError::Geometry)?;
         if length>u32::MAX as usize { return Err(TerminalError::Geometry); }
         if bytes.len()!=length { return Err(TerminalError::OpeningShape); }
         let values=bytes.chunks_exact(32).map(|b|F256::from_canonical_bytes(b.try_into().unwrap())).collect();
-        Self::new(transcript,root,mu,rate_log,basis,values,target_weights,target_claim)
+        Self::new(transcript,root,mu,rate_log,basis,values,target_weights,target_claim,fold_weights,representation)
     }
 
     pub fn new(transcript: &'a mut Transcript, root: [u8;32], mu: u32, rate_log: u32,
                basis: PcsBasis, values: Vec<F256>, target_weights: Vec<F256>,
-               target_claim: F256) -> Result<Self,TerminalError> {
+               target_claim: F256, fold_weights: Vec<F256>,
+               representation: RowRepresentation) -> Result<Self,TerminalError> {
         if mu.checked_add(rate_log).filter(|&n|n<=36 && n<usize::BITS).is_none()
             || !(2..=4).contains(&rate_log) {
             return Err(TerminalError::Geometry);
         }
         let k=1usize<<mu;
-        if values.len()!=k || target_weights.len()!=k
+        if values.len()!=k || target_weights.len()!=k || fold_weights.is_empty()
             || values.len().checked_mul(32).filter(|&n|n<=u32::MAX as usize).is_none() {
             return Err(TerminalError::Geometry);
         }
         // New proof/transcript version is required before production use.
         let bytes=Self::encode_values(&values);
         transcript.absorb_bytes(dom::PCS,&bytes);
-        Ok(Self{transcript,root,values,target_weights,target_claim,mu,rate_log,basis,queries:None})
+        Ok(Self{transcript,root,values,target_weights,target_claim,mu,rate_log,basis,
+                fold_weights,representation,queries:None})
     }
 
     /// Uses the existing U32/U64 and distinct-sorted set distribution. A finite
@@ -97,14 +104,13 @@ impl<'a> TerminalTable<'a> {
 
     /// Consume genuine prior-oracle row openings and the known fold weights.
     /// Each opening must individually equal the encoding of the fixed table.
-    pub fn finish(self, openings: &[(Vec<K>,Vec<[u8;32]>)], fold_weights: &[F256],
-                  representation: RowRepresentation) -> Result<(),TerminalError> {
+    pub fn finish(self, openings: &[(Vec<K>,Vec<[u8;32]>)]) -> Result<(),TerminalError> {
         let queries=self.queries.ok_or(TerminalError::NotQueried)?;
-        if openings.len()!=queries.len() || fold_weights.is_empty() {
+        if openings.len()!=queries.len() {
             return Err(TerminalError::OpeningShape);
         }
-        let paired=matches!(representation,RowRepresentation::ComponentSplit);
-        let width=fold_weights.len().checked_mul(if paired {2}else{1})
+        let paired=matches!(self.representation,RowRepresentation::ComponentSplit);
+        let width=self.fold_weights.len().checked_mul(if paired {2}else{1})
             .ok_or(TerminalError::OpeningShape)?;
         for ((row,path),q) in openings.iter().zip(queries) {
             if row.len()!=width || path.len()!=(self.mu+self.rate_log) as usize {
@@ -113,7 +119,7 @@ impl<'a> TerminalTable<'a> {
             let mut bytes=Vec::with_capacity(16*row.len());
             for v in row { bytes.extend_from_slice(&v.canonical_bytes()); }
             if !verify_row(&self.root,q,&bytes,path) { return Err(TerminalError::MerkleOpening); }
-            let observed=fold_weights.iter().enumerate().fold(F256::ZERO,|acc,(j,&w)| {
+            let observed=self.fold_weights.iter().enumerate().fold(F256::ZERO,|acc,(j,&w)| {
                 let v=if paired { F256{lo:row[2*j],hi:row[2*j+1]} }
                     else { F256::from_k(row[j]) };
                 acc+w*v
