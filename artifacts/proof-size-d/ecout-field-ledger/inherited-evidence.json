@@ -1,0 +1,476 @@
+{
+  "source": "eeab4e3454f45019fcc68b04259174fda73e0e9b",
+  "native_sandbox": "sandbox-6d446924fa27",
+  "files": [
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/check-ledger.py",
+      "bytes": 19755,
+      "sha256": "a7404aec080b83b79a7b8411c1c347a389699a6903bca723bc69a00b2f877a42"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/compact-receipt.json",
+      "bytes": 6550,
+      "sha256": "4cea75079cb1b458fff8d34323a07bea0291cc16aa63170989018aa61a05ac26"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/generate.stdout",
+      "bytes": 1344,
+      "sha256": "d5ed27a0e70e60732ddbc17dfde85ab97242380410487ab8ac272b4fbfc7b70b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-0.qfold",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-0.stderr",
+      "bytes": 33,
+      "sha256": "c779a6dbca7a1afc2e58bcaeaa7d3f6b8b4262743d4355518ca6e25f9bf8ef36"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-1.qfold",
+      "bytes": 12,
+      "sha256": "5bf8314e7dbb880129ca96b93ad3605c053a0c2538edbeecf5202a8452c5ab68"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-1.stderr",
+      "bytes": 33,
+      "sha256": "c779a6dbca7a1afc2e58bcaeaa7d3f6b8b4262743d4355518ca6e25f9bf8ef36"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-2.qfold",
+      "bytes": 15,
+      "sha256": "feac4f8d597616829809f4c19a3c3e11ec0802c898fb503729d800c9f2744321"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-2.stderr",
+      "bytes": 44,
+      "sha256": "ec51d16883375965484553e9dd758252d6bd874ac705962b94a7a577d8d4f742"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-2.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-3.qfold",
+      "bytes": 14,
+      "sha256": "e283ed71c67c92e2c458d418f59128493a3340b5d8810704a850c46fd6ac8a3a"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-3.stderr",
+      "bytes": 44,
+      "sha256": "ec51d16883375965484553e9dd758252d6bd874ac705962b94a7a577d8d4f742"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-4.qfold",
+      "bytes": 15,
+      "sha256": "9320513103abd5c59ad45cecd9efc47877ea40cb0c04b98ccfa6293cb024969b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-4.stderr",
+      "bytes": 53,
+      "sha256": "882cddfaff705e32eade191e84b3016e6e74bf138f368d0a2449f0279d855d5f"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-4.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-5.qfold",
+      "bytes": 280,
+      "sha256": "e6e2af9956c2b87738c359db408d34c6d9011c3b2ecde2f30b596c7fb0eda315"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-5.stderr",
+      "bytes": 28,
+      "sha256": "4021aec8bdb7e97e9b64671a0a179ec75591b99a4063e8b0691d83c86825fc5b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-6.qfold",
+      "bytes": 275,
+      "sha256": "493a1075b19e19a525bf5c94854b5a4342b57fc284e0a79a283fa99ef3b8ce4b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-6.stderr",
+      "bytes": 40,
+      "sha256": "1eb9a6f043944a635f6fa090a20a8e738e2206ba495b013704f1292034762328"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-7.qfold",
+      "bytes": 275,
+      "sha256": "fd33e172eadd05e482b2b9600c2a58f901ac594ab8ed3419f4edd241a5e8d08b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-7.stderr",
+      "bytes": 53,
+      "sha256": "882cddfaff705e32eade191e84b3016e6e74bf138f368d0a2449f0279d855d5f"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/invalid-7.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/kernel-build-native.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/kernel-build.log",
+      "bytes": 161,
+      "sha256": "9b294421e628a12b81447596051997d5c3f78a9ea50382c49e9be3e77ac2e612"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/ledger-receipt.json",
+      "bytes": 66198,
+      "sha256": "01b510d514d4126f9fea5914f904e6799f70e193326b5762d6865a8e9dde3bc6"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/ledger.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/ledger.stdout",
+      "bytes": 266,
+      "sha256": "0cee55eaca65b6aa416c9757b1989ad6fd4500ad6b975f1459c42685a3f4bbc6"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/materialization.json",
+      "bytes": 11421,
+      "sha256": "634e11bb6813524520cfd83bfad52b9a38978aac5b83f5dcaa657c8f81a46815"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-0-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-0-0.stdout",
+      "bytes": 493,
+      "sha256": "946a579d5925db6dea970c9af74907c8be45508313f71049672d1aa78a5d9016"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-1-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-1-1.stdout",
+      "bytes": 697,
+      "sha256": "a496abe45695b5d444500e59b20148da8c39dc6ab01a9b1ffd2a549013db3cc2"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-10-512.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-10-512.stdout",
+      "bytes": 2566,
+      "sha256": "1a164b89a206bd40bf6c38f609e42a0fe189291c856c530699a4015542e07da3"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-3-17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-3-17.stdout",
+      "bytes": 1118,
+      "sha256": "14272a55f0b65a690902d986c5296d88ef54e81e5a9c11c3113069e07a3fe0e2"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-5-17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-5-17.stdout",
+      "bytes": 1527,
+      "sha256": "e4bdbea567a48ac84a6791e9615c40e1800acb7f7054cd943465ba86e2574233"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-8-128.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/micro-8-128.stdout",
+      "bytes": 2151,
+      "sha256": "e43d08b483675b807f10ce055be41956d0bfadd06b5457a18ea7b75495e5cec0"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/mixed-zero.qfold",
+      "bytes": 275,
+      "sha256": "5a4c0f63520a8c782dbd4d69d92f20fc763ab60ecb29bcd3d52fea18b055f03c"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/mixed-zero.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/mixed-zero.stdout",
+      "bytes": 518,
+      "sha256": "fd487770acc4d31347cdeaf1dc61970c9be0dc51a101de170fb61c78a8451ace"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/native-receipt.json",
+      "bytes": 27531,
+      "sha256": "fbb8b744fa1f9981134ef33d764d9841ee3ef4efe33f53baf6c7e23053eda7f8"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/oracle-4dd28480.rs",
+      "bytes": 7943,
+      "sha256": "eb1d81514f54800e7e282a97b95911b7efd3e043603f9b1a074d609732be29a6"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-kernel-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-oracle-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-oracle-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-oracle-selfcheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-oracle-selfcheck.stdout",
+      "bytes": 106,
+      "sha256": "93a1fd18219b86cb03470a68d0100a50b5a6d37c07f4b0c00bb7bf4b2f66247a"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-selfcheck.json",
+      "bytes": 843,
+      "sha256": "54ce78b8bf783f2013fdd777dab6e27226022eb81ea23606b7cb13632c05d5fc"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/peer-update.md",
+      "bytes": 5751,
+      "sha256": "9578f8fdf486f8f0ea244eb6088de9117f2bbbb7433ed52c666ce5f2a5b29d98"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/prose.json",
+      "bytes": 4918,
+      "sha256": "f87cb33ef132552b0ae85bc948bb6d8ab1bdd26a1e4b6d4aaeb9daabe7792940"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/prose.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/random.qfold",
+      "bytes": 3569,
+      "sha256": "f5f185a123dba5dcac31f158514b3f68117c191ba07a11055cd5eab829525bdc"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rebuild-kernel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rebuild-kernel.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rebuild-workspace.stderr",
+      "bytes": 36875,
+      "sha256": "eec7369b87b63bfaa06dc69897ab1cbe359b7dc0db56642cb664a072e52b5085"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rebuild-workspace.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/render.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/render.stderr",
+      "bytes": 69,
+      "sha256": "2d2bd74413f96dbffa9c14c304585e34f62734b8c30ef77474ba3e31e27a4f69"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/replay-fixture.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/replay-fixture.stdout",
+      "bytes": 1344,
+      "sha256": "d5ed27a0e70e60732ddbc17dfde85ab97242380410487ab8ac272b4fbfc7b70b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/report.md",
+      "bytes": 7973,
+      "sha256": "6e841c652a0492ceb5d5f6589ceedb7cd893a25beeda3cfad65e8e39d9140a9b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rerun.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rerun.stdout",
+      "bytes": 334,
+      "sha256": "d5031c837d8f11551eda15348f0962d9e3af44125c7dabe1c652cb3ac166de0e"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/run-native.py",
+      "bytes": 7839,
+      "sha256": "ba390c93cf4c70cee0e56dee9ed95e2bcb1cd6fd1fda94b06ad2c389ea6fd05a"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rust-install.log",
+      "bytes": 1531,
+      "sha256": "efe802f5666f5abc1f0b3468a071598ef9683a118b061698499bc33266012496"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/rustup-init.sh",
+      "bytes": 29915,
+      "sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-0.stdout",
+      "bytes": 843,
+      "sha256": "54ce78b8bf783f2013fdd777dab6e27226022eb81ea23606b7cb13632c05d5fc"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-1.stdout",
+      "bytes": 843,
+      "sha256": "8afbfbc8071e62e068c629da8782d61f2dcdde2c25260882dc3430327e73ff8a"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/seed-2.stdout",
+      "bytes": 843,
+      "sha256": "114c553c9b1ee7345f499062ea3824bfea74277cf23458f6066ae64f6c15ff6d"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/selfcheck.json",
+      "bytes": 698,
+      "sha256": "6e9f21fc011ce23e5e0f7578811ade280e765695ebeece3ed837edee8095a1c5"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/workspace-build-native.log",
+      "bytes": 38118,
+      "sha256": "9dc31fe042e5aa92a4b4642e90b2a8cb2f92ec0c4e2030a3c9cb9126d74b2b7b"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/workspace-build-repaired.log",
+      "bytes": 190,
+      "sha256": "a63555ef68d20078b0f953e36b2cb9bc6fcaed9200625ca49212891b3ace3ce3"
+    },
+    {
+      "path": "artifacts/proof-size-d/tape-qfold/workspace-build.log",
+      "bytes": 190,
+      "sha256": "a63555ef68d20078b0f953e36b2cb9bc6fcaed9200625ca49212891b3ace3ce3"
+    },
+    {
+      "path": "benches/tape-publicio-qfold.rs",
+      "bytes": 26529,
+      "sha256": "83b9ee0349f3bf843e0f2c5936c3e4f9d0f58eeca47a00ec74891b96b488657f"
+    }
+  ],
+  "frozen_tape": {
+    "source": "442edfac066b3a0321770fbd220f60770e9b51fd; Tape52c1519",
+    "fresh_direct_n20_h20": 309,
+    "nine_SC_n20_h20": 1652,
+    "scan_Q_n20": 748,
+    "scan_collision": {
+      "numerator": 6,
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639934"
+    },
+    "full_old_Tape_scan_Q_numerator": 2709,
+    "scope": "separate old-source subtotal; not transplanted into publicIO or current joint PCS"
+  },
+  "obsolete_lookup338": "obsolete v0 lookup-only comparator; not a complete Tape price",
+  "prior_unknown": [
+    "ECOUT_full_a1_authenticated_register_read_and_range_1_to_8",
+    "ECOUT_read_leaf_adapter_and_expanded_trace_ROM_CPU_PCS_geometry",
+    "mask_bitness_range_lane_and_inactive_zero_constraints_to_G",
+    "integer_counter_carry_no_wrap_successor_and_exact_boundaries_to_G",
+    "CPU_decode_flags_halt_a0_a1_result_aliases_same_authenticated_W",
+    "ECIN_read_mask_change_vs_existing_off_read_constraints_CPU_bind",
+    "every_affine_match_final_rebuilt_from_A_final_at_exact_point",
+    "full_virtual_Tape_byte_len_valid_claim_consumed_at_producer_point",
+    "all_local_auxiliary_and_forwarded_leaves_in_common_early_G",
+    "joint_multi_oracle_proximity_folding_and_terminal_extraction",
+    "Merkle_binding_and_commitment_extraction",
+    "adaptive_prefix_and_interactive_knowledge_composition",
+    "root_NI_compiler_theorem_and_extractor_applicability",
+    "required_roots_and_full_RV64I_semantics_ABI32_vs_proof30"
+  ],
+  "q_kernel": "actual degree2 per q coordinate; all exact q-fold evidence preserved at immutable source; no rerun/no speed or byte claim",
+  "optimized_tape": {
+    "source": [
+      "61bb34e1",
+      "b776cd79"
+    ],
+    "receipt": "7a3b293b",
+    "polynomials": "unchanged",
+    "e16_proof_bytes": 957404,
+    "measurement": "inherited root receipt; not remeasured"
+  }
+}

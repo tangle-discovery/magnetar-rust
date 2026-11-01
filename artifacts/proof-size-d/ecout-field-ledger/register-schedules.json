@@ -1,0 +1,353 @@
+{
+  "scope": "verified current small p2 register stage; not whole-system bound",
+  "sumchecks": [
+    {
+      "type": "register_sumcheck",
+      "name": "I2/0",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "I2/1",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "I3",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "I1/0",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "I1/1",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "I1/2",
+      "round_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/0/0",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/0/1",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/1/0",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/1/1",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/2/0",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "onehot/2/1",
+      "round_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/0/0",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/0/1",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/1/0",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/1/1",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/2/0",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "nonempty/2/1",
+      "round_degrees": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "bitbind/0",
+      "round_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "bitbind/1",
+      "round_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "type": "register_sumcheck",
+      "name": "bitbind/2",
+      "round_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "degree_sum": 645,
+  "challenge_support": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+  "support_premise": "ideal fresh independent public coins, transcript application owned by root"
+}

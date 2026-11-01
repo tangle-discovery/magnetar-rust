@@ -1,0 +1,105 @@
+[
+  {
+    "name": "honest-random-access",
+    "expected": "halted",
+    "actual": {
+      "outcome": "halted",
+      "cycles": 74,
+      "retired": 73,
+      "output_hex": "08090a0b0c0d0e0f00010203040506071f000000000000000000000000000000000000000000000008090a0b0c0d0e0f222303240300250300002603000000270300000000280300000000002903000000000000"
+    },
+    "elf_sha256": "507ea9d812a17391439c379de97a10b36ba7735eea21fe6848293fc47a20ec4a",
+    "ceiling": 256
+  },
+  {
+    "name": "strict-retired-cap",
+    "expected": "not_halted",
+    "actual": {
+      "outcome": "not_halted",
+      "cycles": 2,
+      "retired": 2
+    },
+    "elf_sha256": "ece92e46e57e8be46d4ad5d0f0acec01aa2907b2552d37e9eb5cdca3093cc8cc",
+    "ceiling": 2
+  },
+  {
+    "name": "fault-length-0",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 0 }"
+    },
+    "elf_sha256": "020916b8bc475cc99e2fbab124d05b133be1f3bbe728cc881f977ec4390c6e7a",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-length-9",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 9 }"
+    },
+    "elf_sha256": "1678191f8f8e20e8423e300bea2f9e0437b66cb8b6f6f6926df7202e34c6ee99",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-length--1",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 18446744073709551615 }"
+    },
+    "elf_sha256": "ee06c0cea96446d587ad19effacb5f2bd6b1443837d35fed8f09836bd20cac52",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-high-length-bit-4",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 16 }"
+    },
+    "elf_sha256": "7fabb8a62f7ebf52a9325572e9743d1194c18a611fb2c50485aff379dd222c26",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-high-length-bit-32",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 4294967296 }"
+    },
+    "elf_sha256": "c84d0e93664d5293c8b61cd4986239b7c622729328470c6a1f2e379c3041a5c6",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-high-length-bit-63",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallBadLen { a1: 9223372036854775808 }"
+    },
+    "elf_sha256": "33e1e141b478b62b1fd0099f8d7cc33b8e5e8c5e80f8049259174f14ab286725",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-nonzero-exit",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "ExitNonzero { a0: 1 }"
+    },
+    "elf_sha256": "c20ec134f8703f7fee91337441629ee8204ca2f9e0b6f00e9a528b70136c49a8",
+    "ceiling": 256
+  },
+  {
+    "name": "fault-unknown-ecall",
+    "expected": "fault",
+    "actual": {
+      "outcome": "fault",
+      "fault": "EcallInvalidA7 { a7: 4 }"
+    },
+    "elf_sha256": "3eac372195cf1d25d872d2422e1f85ec896cfb6dcaca01c849390d49116579d2",
+    "ceiling": 256
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "current_source": "b8dc4a934c62acc9bc0d963743b202cfc35027ef",
+  "actual": {
+    "type": "summary",
+    "retired": 73,
+    "virtual_cycles_before_padding": 74,
+    "trace_rows": 128,
+    "log_t": 7,
+    "a_rom": 7,
+    "rom_rows": 128,
+    "rom_width": 228,
+    "w_columns": 4096,
+    "s1_rows": 4296,
+    "s2_rows": 30,
+    "local_checks": 553728,
+    "register_p": 2,
+    "register_leaves": 43,
+    "output_hex": "08090a0b0c0d0e0f00010203040506071f000000000000000000000000000000000000000000000008090a0b0c0d0e0f222303240300250300002603000000270300000000280300000000002903000000000000",
+    "cryptographic_gate": "OPEN"
+  },
+  "hypothetical_fixed_n_p3": {
+    "status": "NOT IMPLEMENTED; current verifier rejects p3 parameter",
+    "additional_stage_claim_occurrences": 14,
+    "local_separate_predicates": 125,
+    "local_forwarded_unrolled_evaluations": 137,
+    "delta": "(29n+67)/q+18/(q-2) for register extrapolation ONLY; excludes read adapter and local range/bind block",
+    "complete_price": null
+  },
+  "hypothetical_expanded_rows_p2": {
+    "status": "NO REPAIR AVAILABLE AT INSPECTED ENDPOINT",
+    "consumer_ref": "fc8ca5477187638a8a49a6c2b8af8bffaadad3e5",
+    "expanded_trace_rows": null,
+    "expanded_rom_rows": null,
+    "delta": null,
+    "required": "Re-execute expansion to obtain n/a_rom; rebuild FULL matrices, bridges, all stage leaves, early G geometry and actual joint PCS. Never add p3 delta to p2 expansion."
+  },
+  "supports": {
+    "general": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "collision": "115792089237316195423570985008687907853269984665640564039457584007913129639934",
+    "shout_alpha0": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "row_queries": "distinct unbiased integer indices in actual 2^(mu+3) domain; not field draws"
+  },
+  "exclusions": [
+    "ECOUT authentication/full-width range",
+    "CPU aliases and mask/counter constraints to common G",
+    "all local auxiliary and forwarded leaves rooted before independent batch",
+    "full Tape69/alloc128 producer-point consumption including length/valid/zero padding",
+    "affine match rebuilt from same A final at same point rooted in common G",
+    "multi-oracle far/proximity and terminal knowledge extraction",
+    "Merkle binding/extraction",
+    "adaptive prefix and interactive composition",
+    "root NI/compiler/extractor applicability",
+    "ABI32vsproof30",
+    "all 14 required gaps including correctness-stream-copy"
+  ],
+  "paper_per_round": {
+    "queries": 149,
+    "rate": "1/8",
+    "single_partial": {
+      "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+      "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336"
+    },
+    "ten_partial": {
+      "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+      "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168"
+    }
+  },
+  "interactive_bound": null,
+  "noninteractive_bound": null,
+  "established_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af OPEN",
+  "RC5": "b8dc4a934c62acc9bc0d963743b202cfc35027ef NOT SOLVED; Keccak4096 not halted, retired4096 virtualcap16777216; metrics unmeasured"
+}

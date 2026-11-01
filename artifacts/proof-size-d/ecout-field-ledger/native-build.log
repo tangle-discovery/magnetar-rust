@@ -1,0 +1,25 @@
+error[E0615]: attempted to take value of method `total_cols` on type `marith::layout::Layout`
+  --> repo/benches/ecout-field-ledger.rs:42:40
+   |
+42 |     let zc=ZCols::new(exp.a_rom,layout.total_cols);
+   |                                        ^^^^^^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+42 |     let zc=ZCols::new(exp.a_rom,layout.total_cols());
+   |                                                  ++
+
+error[E0615]: attempted to take value of method `total_cols` on type `marith::layout::Layout`
+  --> repo/benches/ecout-field-ledger.rs:84:414
+   |
+84 | ...,exp.a_rom,rom.rows.len(),cols.f.width_total,layout.total_cols,s1.mats.num_rows(),s2.mats.num_rows(),claims.len(),output.iter().map(|x...
+   |                                                        ^^^^^^^^^^ method, not a field
+   |
+help: use parentheses to call the method
+   |
+84 |     println!("{{\"type\":\"summary\",\"retired\":{retired},\"virtual_cycles_before_padding\":{cycles},\"trace_rows\":{len},\"log_t\":{n},\"a_rom\":{},\"rom_rows\":{},\"rom_width\":{},\"w_columns\":{},\"s1_rows\":{},\"s2_rows\":{},\"local_checks\":{checks},\"register_p\":{param_p2},\"register_leaves\":{},\"output_hex\":\"{}\",\"cryptographic_gate\":\"OPEN\"}}",exp.a_rom,rom.rows.len(),cols.f.width_total,layout.total_cols(),s1.mats.num_rows(),s2.mats.num_rows(),claims.len(),output.iter().map(|x|format!("{x:02x}")).collect::<String>());
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                        ++
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0615`.
