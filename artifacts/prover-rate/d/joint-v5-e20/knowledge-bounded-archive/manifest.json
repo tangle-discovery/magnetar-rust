@@ -1,0 +1,204 @@
+{
+  "source_sha256": "53129c7b916913f5811cd441cd5cf03db5af7ed52d65a8c6f8342c11b858e04e",
+  "source_pages": 55,
+  "batches": [
+    {
+      "file": "000.txt",
+      "bytes": 459163,
+      "unicode_characters": 459163,
+      "sha256": "18b6ac388ab00e2f9db50c58c40769097d4a5f1d9b8ec7d92bb7729cd6f416bd",
+      "pages": 2
+    },
+    {
+      "file": "001.txt",
+      "bytes": 447013,
+      "unicode_characters": 447013,
+      "sha256": "fb7ae78d2ab6482af93b637bceb8980d90922d92eb111cc8c618b8d27f05ab43",
+      "pages": 2
+    },
+    {
+      "file": "002.txt",
+      "bytes": 461816,
+      "unicode_characters": 461816,
+      "sha256": "48d4a85f75866a8e6aa8d5ea113d37c6a74f6b4ad0b5eced32d24d18c3c609fd",
+      "pages": 2
+    },
+    {
+      "file": "003.txt",
+      "bytes": 472689,
+      "unicode_characters": 472689,
+      "sha256": "defdc5d8a6b9712214c7de243c7bd52916d82fb54744b3786dd15c23365d46b6",
+      "pages": 2
+    },
+    {
+      "file": "004.txt",
+      "bytes": 472344,
+      "unicode_characters": 472344,
+      "sha256": "237e024193f3dbc72a2eb7ac54c317fe52dcb0b0fe2c4260ee24a1c38e4d8044",
+      "pages": 2
+    },
+    {
+      "file": "005.txt",
+      "bytes": 443045,
+      "unicode_characters": 443045,
+      "sha256": "8b182e256d863197062c4d0af6e7bedb7341244101abcefdaa8295ebf2496566",
+      "pages": 2
+    },
+    {
+      "file": "006.txt",
+      "bytes": 471726,
+      "unicode_characters": 471726,
+      "sha256": "1bd37db64504acbe4df22ef4622ebf65cb0186f2a41854e71ba543466d74a68d",
+      "pages": 2
+    },
+    {
+      "file": "007.txt",
+      "bytes": 445723,
+      "unicode_characters": 445723,
+      "sha256": "d513804f372459c5e0c73ba596084dceec7b0b66ce30b6647311df83a298f063",
+      "pages": 2
+    },
+    {
+      "file": "008.txt",
+      "bytes": 422465,
+      "unicode_characters": 422465,
+      "sha256": "d1f6c443edc444d0a5f38b78d5b2d55c2a405fd9b90e6cdd6c320279b6d425c9",
+      "pages": 2
+    },
+    {
+      "file": "009.txt",
+      "bytes": 418218,
+      "unicode_characters": 418218,
+      "sha256": "98980bf1178cfe6ca4ab46a99f6e64f2b6dde6bcc56c6806ff7ec2b97d36f915",
+      "pages": 2
+    },
+    {
+      "file": "010.txt",
+      "bytes": 472224,
+      "unicode_characters": 472224,
+      "sha256": "8755f37231fcaca8f81a0877e66c04a69b70bafedc77bd2f2a67d386097b9e68",
+      "pages": 2
+    },
+    {
+      "file": "011.txt",
+      "bytes": 423618,
+      "unicode_characters": 423618,
+      "sha256": "4050fd27d3ab9ff759c5ae451f7eaadf66a660d9baad31c5d19c836a1b8bcf54",
+      "pages": 2
+    },
+    {
+      "file": "012.txt",
+      "bytes": 436202,
+      "unicode_characters": 436202,
+      "sha256": "580765609648824c751932c7a8a9fa4448edc4f68bddd5cced5ce270164410ec",
+      "pages": 2
+    },
+    {
+      "file": "013.txt",
+      "bytes": 443767,
+      "unicode_characters": 443767,
+      "sha256": "1234a6548fc447e53cbff1e71b734ac1452d3e6842ae2fa74b2a226fbcab3dcd",
+      "pages": 2
+    },
+    {
+      "file": "014.txt",
+      "bytes": 460700,
+      "unicode_characters": 460700,
+      "sha256": "379c9369853ef229b87b949f351f1b48f03bc0439c7f19733668f63129d545b7",
+      "pages": 2
+    },
+    {
+      "file": "015.txt",
+      "bytes": 450757,
+      "unicode_characters": 450757,
+      "sha256": "54da5233476f9ab31dbfdacfd49437b083bcaff35f37bdeda3a751f7490eb7fe",
+      "pages": 2
+    },
+    {
+      "file": "016.txt",
+      "bytes": 449110,
+      "unicode_characters": 449110,
+      "sha256": "0d3aa868cc8e3d781fe52d58cfccd4a9a640526943c1c8499b66a0206792850d",
+      "pages": 2
+    },
+    {
+      "file": "017.txt",
+      "bytes": 472428,
+      "unicode_characters": 472428,
+      "sha256": "4ab9be60f1667d8d36a7fae5f2f1881c7eb8bada975431386cd67017e1ec40a8",
+      "pages": 2
+    },
+    {
+      "file": "018.txt",
+      "bytes": 457946,
+      "unicode_characters": 457946,
+      "sha256": "742b608728a1d2ec4b890608cc0dfa2ed7bfc35f55d055b3bc6d76496932f6d6",
+      "pages": 2
+    },
+    {
+      "file": "019.txt",
+      "bytes": 384995,
+      "unicode_characters": 384995,
+      "sha256": "035b4ea81a653270b16b36905a97d5ecc736db10d289c32b7a5a7cf607621542",
+      "pages": 2
+    },
+    {
+      "file": "020.txt",
+      "bytes": 461745,
+      "unicode_characters": 461745,
+      "sha256": "cb45b3d549df3d84dc6734e50d715b0ee40637a87f0ea9917080e009edabb900",
+      "pages": 2
+    },
+    {
+      "file": "021.txt",
+      "bytes": 475837,
+      "unicode_characters": 475837,
+      "sha256": "aa0eee8c585f85c5aa9513fe4a660cfcf37583972b6332a68fbbf4d09713fb13",
+      "pages": 2
+    },
+    {
+      "file": "022.txt",
+      "bytes": 402583,
+      "unicode_characters": 402583,
+      "sha256": "df598d952998cd4835dab89f11cb2fa850042221fb5fe01a1213222c262ef647",
+      "pages": 2
+    },
+    {
+      "file": "023.txt",
+      "bytes": 406049,
+      "unicode_characters": 406049,
+      "sha256": "6fa73d01707bb6df592b7c64f9e1e8223aa284f307df531b679d75eb6c70b2b4",
+      "pages": 2
+    },
+    {
+      "file": "024.txt",
+      "bytes": 453824,
+      "unicode_characters": 453824,
+      "sha256": "dd5bf12b5d127e4e89323f1ac73589fcec249fe4f34b933a275fcd2a070d6aa7",
+      "pages": 2
+    },
+    {
+      "file": "025.txt",
+      "bytes": 454137,
+      "unicode_characters": 454137,
+      "sha256": "0978779867699e24364f00e3899528c64be72e12df29bc878ad4abb4fc868d0f",
+      "pages": 2
+    },
+    {
+      "file": "026.txt",
+      "bytes": 450359,
+      "unicode_characters": 450359,
+      "sha256": "7afdd01614926ec063ef81b0f134a32fad59807325fbff33d19cc1130cf7f9ba",
+      "pages": 2
+    },
+    {
+      "file": "027.txt",
+      "bytes": 174135,
+      "unicode_characters": 174135,
+      "sha256": "f2ba4954395a500ae5f296eda692c5f292eaf5da15f919e8be438bf8a7eb35e6",
+      "pages": 1
+    }
+  ],
+  "status": "BOUNDED_EXACT_ROUNDTRIP_PASS",
+  "online_attempts": 0
+}

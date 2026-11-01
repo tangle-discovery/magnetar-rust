@@ -1,0 +1,32 @@
+[
+  {
+    "part": 0,
+    "file": "knowledge-archive-part-0.txt",
+    "bytes": 2756070,
+    "sha256": "70f22be104109df8c4a38d56e06713b857487e79f1aa626855c5bef4ea649fd1"
+  },
+  {
+    "part": 1,
+    "file": "knowledge-archive-part-1.txt",
+    "bytes": 2863049,
+    "sha256": "2c9dbb7d3473970a740dbdb46fd243cf7944b1cd530960b62f4c1cf6e2955a1e"
+  },
+  {
+    "part": 2,
+    "file": "knowledge-archive-part-2.txt",
+    "bytes": 2735500,
+    "sha256": "045959a6c1a9fb7dab9a36619a9a670e44be8f4128490df325ba12be2f52d6ca"
+  },
+  {
+    "part": 3,
+    "file": "knowledge-archive-part-3.txt",
+    "bytes": 2811368,
+    "sha256": "82e9f657bd5cdbd7cdaa7cd8641d1db3405b8f9ac78190b29b5cd32db7c0132f"
+  },
+  {
+    "part": 4,
+    "file": "knowledge-archive-part-4.txt",
+    "bytes": 1078631,
+    "sha256": "b98432a2184b3bd1eafe0a85b0cca6722ce505dcbf447fb7c7e6de59668680db"
+  }
+]

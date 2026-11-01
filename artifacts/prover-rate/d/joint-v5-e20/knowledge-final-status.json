@@ -1,0 +1,17 @@
+{
+  "status": "NATIVE_E20_CHECKED_PUBLICATION_PARTIAL",
+  "priority": "knowledge_record#6 queued once; exact627KB result/source/count proposal",
+  "early_page": "joint-v5-e20 main early checkpoint written; read5 pending before overwrite",
+  "archive_attempt": {
+    "transport": "HTTP502",
+    "actual_text_bytes": 1048608,
+    "actual_sha256": "07401d78b4576e27293d2ba232578fd92b5d46db4d7d3d275a749b0b7ea0c1c9",
+    "expected_original_bytes": 2756070,
+    "exact_transmitted_body": "knowledge-archive-part-0-truncated-actual.txt",
+    "receipt": "knowledge-archive-part-0-error-receipt.json",
+    "mutation_status": "UNCONFIRMED; truncation may leave syntactically valid but corrupt data blocks; never blindly resend these paths"
+  },
+  "safe_delivery": "knowledge-bounded-archive/manifest.json preserves exact safe <=500KB groups; no automatic online repeats; reconcile uncertain pages first",
+  "source_work": "genuine joint-v5E20 complete; postprofile packedVS exact-source comparison complete; no active native prove or counter job",
+  "resume_rule": "Do not re-prove or rerun full profile. Use saved final receipt/archived recheck and continue only delivery reconciliation or new root source work."
+}
