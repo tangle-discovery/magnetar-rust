@@ -31,30 +31,52 @@ pub fn prove(
     } else {
         twist::twist_stage_prove(ts, trace, params, &[], codes)
     };
-    finish_prove(ts, stage, params, initial, layout, rows)
+    finish_prove(ts, stage, params, initial, layout, rows, false)
 }
 
 /// Actual caller-point variant: every supplied virtual prior is consumed
 /// by the existing sparse I1/I2/I3 identities before source address and
 /// initializer obligations are reduced. No prior is re-emitted for PCS.
 pub fn prove_at(
-    ts: &mut Transcript, trace: &mmem::twist::TwistTrace,
-    params: &TwistStageParams, initial: Option<&SparseRam0>, codes: Vec<u32>,
-    layout: &Layout, rows: &impl address_bind::TraceBits,
+    ts: &mut Transcript,
+    trace: &mmem::twist::TwistTrace,
+    params: &TwistStageParams,
+    initial: Option<&SparseRam0>,
+    codes: Vec<u32>,
+    layout: &Layout,
+    rows: &impl address_bind::TraceBits,
     request: &twist::TwistRequest,
 ) -> Result<(TwistStageOut, MemorySection, Vec<InitClaim>), String> {
     let entries = initial.map(|ram| ram.entries.as_slice()).unwrap_or(&[]);
-    let stage = twist::twist_stage_prove_at(ts, trace, params, entries, codes,
-        initial.is_some(), request)?;
-    finish_prove(ts, stage, params, initial, layout, rows)
+    let stage = twist::twist_stage_prove_at(
+        ts,
+        trace,
+        params,
+        entries,
+        codes,
+        initial.is_some(),
+        request,
+    )?;
+    finish_prove(ts, stage, params, initial, layout, rows, true)
 }
 
-fn finish_prove(ts: &mut Transcript, mut stage: TwistStageOut,
-    params: &TwistStageParams, initial: Option<&SparseRam0>, layout: &Layout,
+fn finish_prove(
+    ts: &mut Transcript,
+    mut stage: TwistStageOut,
+    params: &TwistStageParams,
+    initial: Option<&SparseRam0>,
+    layout: &Layout,
     rows: &impl address_bind::TraceBits,
+    caller_owned: bool,
 ) -> Result<(TwistStageOut, MemorySection, Vec<InitClaim>), String> {
     let mut addresses = Vec::new();
     for q in &stage.addresses {
+        let requested = if caller_owned {
+            address_bind::for_caller(q)
+        } else {
+            q.clone()
+        };
+        let q = &requested;
         let (proof, residual) = address_bind::prove(layout, rows, q, ts)?;
         stage
             .claims
@@ -104,22 +126,50 @@ pub fn verify(
 ) -> Result<(Vec<StageClaim>, Vec<InitClaim>), String> {
     let (mut residual, queries) =
         twist::twist_stage_verify_queries(ts, params, codes, &section.twist, sparse_initial)?;
-    finish_verify(ts, params, section, layout, sparse_initial, residual, queries)
+    finish_verify(
+        ts,
+        params,
+        section,
+        layout,
+        sparse_initial,
+        residual,
+        queries,
+        false,
+    )
 }
 
 pub fn verify_at(
-    ts: &mut Transcript, params: &TwistStageParams, codes: &[u32],
-    section: &MemorySection, layout: &Layout, sparse_initial: bool,
+    ts: &mut Transcript,
+    params: &TwistStageParams,
+    codes: &[u32],
+    section: &MemorySection,
+    layout: &Layout,
+    sparse_initial: bool,
     request: &twist::TwistRequest,
 ) -> Result<(Vec<StageClaim>, Vec<InitClaim>), String> {
-    let (residual, queries) = twist::twist_stage_verify_at(ts, params, codes,
-        &section.twist, sparse_initial, request)?;
-    finish_verify(ts, params, section, layout, sparse_initial, residual, queries)
+    let (residual, queries) =
+        twist::twist_stage_verify_at(ts, params, codes, &section.twist, sparse_initial, request)?;
+    finish_verify(
+        ts,
+        params,
+        section,
+        layout,
+        sparse_initial,
+        residual,
+        queries,
+        true,
+    )
 }
 
-fn finish_verify(ts: &mut Transcript, params: &TwistStageParams,
-    section: &MemorySection, layout: &Layout, sparse_initial: bool,
-    mut residual: Vec<StageClaim>, queries: Vec<address_bind::AddressQuery>,
+fn finish_verify(
+    ts: &mut Transcript,
+    params: &TwistStageParams,
+    section: &MemorySection,
+    layout: &Layout,
+    sparse_initial: bool,
+    mut residual: Vec<StageClaim>,
+    queries: Vec<address_bind::AddressQuery>,
+    caller_owned: bool,
 ) -> Result<(Vec<StageClaim>, Vec<InitClaim>), String> {
     if queries.len() != section.addresses.len()
         || section.initial.len() != if sparse_initial { params.p + 1 } else { 0 }
@@ -127,6 +177,12 @@ fn finish_verify(ts: &mut Transcript, params: &TwistStageParams,
         return Err("architectural memory reduction count".into());
     }
     for (query, proof) in queries.iter().zip(&section.addresses) {
+        let requested = if caller_owned {
+            address_bind::for_caller(query)
+        } else {
+            query.clone()
+        };
+        let query = &requested;
         residual.extend(
             address_bind::verify(layout, query, proof, ts)?
                 .into_iter()

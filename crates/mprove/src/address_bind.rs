@@ -59,6 +59,10 @@ pub enum Port {
     /// Compressed byte-address query on virtual RamWa. `bits` contains
     /// its single claimed value; gamma holds the 32 column weights.
     RamWriteByte,
+    /// Caller-owned memory composition reads the direct low32 SUM view,
+    /// rather than emitting a circular query on virtual RamWa.
+    RamReadSum,
+    RamWriteSum,
 }
 
 #[derive(Clone, Debug)]
@@ -133,8 +137,12 @@ fn expressions(layout: &Layout, query: &AddressQuery) -> Result<Vec<Vec<Expr>>, 
     let weff = Expr::column(c.fl(flags_bits::WEFF));
     let g = &query.gamma;
     if query.point.len() != layout.log_t as usize
-        || if matches!(query.port, Port::RamWriteByte) { query.bits.len() != 1 }
-           else { query.bits.len() != g.len() } {
+        || if matches!(query.port, Port::RamWriteByte) {
+            query.bits.len() != 1
+        } else {
+            query.bits.len() != g.len()
+        }
+    {
         return Err("address binding query shape".into());
     }
     match query.port {
@@ -165,7 +173,7 @@ fn expressions(layout: &Layout, query: &AddressQuery) -> Result<Vec<Vec<Expr>>, 
                 vec![weff, ecall, Expr::constant(packed_constant(g, 10))],
             ])
         }
-        Port::RamRead if g.len() == crate::ram_init::SELECTOR_BITS => {
+        Port::RamRead | Port::RamReadSum if g.len() == crate::ram_init::SELECTOR_BITS => {
             let load = Expr::column(c.fclass(class::LOAD));
             let store = Expr::column(c.fclass(class::STORE));
             let idle = Expr {
@@ -175,16 +183,26 @@ fn expressions(layout: &Layout, query: &AddressQuery) -> Result<Vec<Vec<Expr>>, 
                     (c.fclass(class::STORE), F::ONE),
                 ],
             };
+            let store_column = if matches!(query.port, Port::RamReadSum) {
+                c.a(alu_bits::SUM, 3)
+            } else {
+                c.ram_wa + 3
+            };
             Ok(vec![
                 vec![load, weighted(c.a(alu_bits::SUM, 3), &g[..29])],
-                vec![store, weighted(c.a(alu_bits::SUM, 3), &g[..29])],
+                vec![store, weighted(store_column, &g[..29])],
                 vec![idle, Expr::constant(g[29])],
             ])
         }
-        Port::RamWrite if g.len() == crate::ram_init::SELECTOR_BITS => {
+        Port::RamWrite | Port::RamWriteSum if g.len() == crate::ram_init::SELECTOR_BITS => {
             let store = Expr::column(c.fl(flags_bits::STORE_EN));
+            let store_column = if matches!(query.port, Port::RamWriteSum) {
+                c.a(alu_bits::SUM, 3)
+            } else {
+                c.ram_wa + 3
+            };
             Ok(vec![
-                vec![store.clone(), weighted(c.a(alu_bits::SUM, 3), &g[..29])],
+                vec![store.clone(), weighted(store_column, &g[..29])],
                 vec![store.complement(), Expr::constant(g[29])],
             ])
         }
@@ -212,6 +230,8 @@ fn bind(ts: &mut Transcript, layout: &Layout, q: &AddressQuery) {
         Port::RamRead => 4,
         Port::RamWrite => 5,
         Port::RamWriteByte => 6,
+        Port::RamReadSum => 7,
+        Port::RamWriteSum => 8,
     };
     msumcheck::absorb_frame(
         ts,
@@ -233,7 +253,9 @@ fn absorb_final(ts: &mut Transcript, proof: &AddressProof) {
     );
 }
 fn claim(q: &AddressQuery) -> F {
-    if matches!(q.port, Port::RamWriteByte) { return q.bits[0]; }
+    if matches!(q.port, Port::RamWriteByte) {
+        return q.bits[0];
+    }
     q.bits
         .iter()
         .zip(&q.gamma)
@@ -243,13 +265,34 @@ fn claim(q: &AddressQuery) -> F {
 /// Convert a verifier-owned [cycle,byte-address-bit] query into the
 /// Store-gated, aligned 32-bit SUM projection. This discharges RamWa
 /// without citing RamWa again or committing a second copy of its bits.
-pub fn ram_write_byte_query(layout: &Layout, point: &[F], value: F)
-    -> Result<AddressQuery, String>
-{
+pub fn ram_write_byte_query(
+    layout: &Layout,
+    point: &[F],
+    value: F,
+) -> Result<AddressQuery, String> {
     let n = layout.log_t as usize;
-    if point.len() != n + 5 { return Err("RamWa query geometry".into()); }
-    Ok(AddressQuery { port: Port::RamWriteByte, point: point[..n].to_vec(),
-        bits: vec![value], gamma: mpoly::eq_table256(&point[n..]) })
+    if point.len() != n + 5 {
+        return Err("RamWa query geometry".into());
+    }
+    Ok(AddressQuery {
+        port: Port::RamWriteByte,
+        point: point[..n].to_vec(),
+        bits: vec![value],
+        gamma: mpoly::eq_table256(&point[n..]),
+    })
+}
+
+/// Selected by the calling API, never by a proof-supplied port label.
+/// Low32 projection implements the preserved modulo2^32 data-address ABI;
+/// this adds no rejection of upper effective-address bits.
+pub(crate) fn for_caller(query: &AddressQuery) -> AddressQuery {
+    let mut out = query.clone();
+    out.port = match out.port {
+        Port::RamRead => Port::RamReadSum,
+        Port::RamWrite => Port::RamWriteSum,
+        other => other,
+    };
+    out
 }
 
 /// Prove the port-selection relation at the address argument's own query.
@@ -394,7 +437,8 @@ fn column_claims(
         .map(|(&column, &value)| {
             let (index, cube) = layout
                 .seg_subcubes()
-                .into_iter().enumerate()
+                .into_iter()
+                .enumerate()
                 .find(|(_, sc)| {
                     sc.id.is_some()
                         && column as u64 >= sc.start
@@ -415,4 +459,115 @@ fn column_claims(
 }
 
 /// Shared with the root's already checked A1 component-selector ABI.
-pub const EXACT_COMPONENT: u32 = 0x8000_0000;
+pub const EXACT_COMPONENT: u32 = crate::ecall_a1::EXACT_COMPONENT;
+
+#[cfg(test)]
+mod caller_mode_tests {
+    use super::*;
+    #[test]
+    fn legacy_ramwa_and_caller_low32_sum_are_distinct_bound_relations() {
+        use marith::layout::SegId;
+        let layout = Layout::new(6, 30, 1);
+        let c = Cols::new(layout.clone());
+        let mut rows = PackedBits::new(2, layout.total_cols() as usize);
+        let wa = [0x2000u64, 0x2010];
+        let sum = [0x1_0000_4000u64, 0x1_0000_4010];
+        for j in 0..2 {
+            let mut row = vec![0u8; layout.total_cols() as usize];
+            row[c.fclass(class::STORE) as usize] = 1;
+            row[c.fl(flags_bits::STORE_EN) as usize] = 1;
+            for b in 0..32 {
+                row[c.ram_wa as usize + b] = ((wa[j] >> b) & 1) as u8;
+            }
+            for b in 0..64 {
+                row[c.a(alu_bits::SUM, b) as usize] = ((sum[j] >> b) & 1) as u8;
+            }
+            rows.pack_row(j, &row);
+        }
+        let point = vec![F {
+            lo: K(13),
+            hi: K(29),
+        }];
+        let bits = |words: [u64; 2]| {
+            (0..30)
+                .map(|b| {
+                    mpoly::fold_table256(
+                        &[
+                            field(((words[0] >> 3 >> b) & 1) as usize),
+                            field(((words[1] >> 3 >> b) & 1) as usize),
+                        ],
+                        &point,
+                    )
+                })
+                .collect()
+        };
+        let query = AddressQuery {
+            port: Port::RamWrite,
+            point: point.clone(),
+            bits: bits(wa),
+            gamma: (0..30)
+                .map(|b| F {
+                    lo: K(101 + b),
+                    hi: K(307 + 17 * b),
+                })
+                .collect(),
+        };
+        // Deliberately different isolated port relations: this test does
+        // not assert that these rows satisfy the complete CPU R1CS.
+        let (legacy, _) = prove(
+            &layout,
+            &rows,
+            &query,
+            &mut Transcript::new("address-api-mode"),
+        )
+        .unwrap();
+        verify(
+            &layout,
+            &query,
+            &legacy,
+            &mut Transcript::new("address-api-mode"),
+        )
+        .unwrap();
+        let mut caller = for_caller(&query);
+        assert!(prove(
+            &layout,
+            &rows,
+            &caller,
+            &mut Transcript::new("address-api-mode")
+        )
+        .is_err());
+        caller.bits = bits([sum[0] as u32 as u64, sum[1] as u32 as u64]);
+        let (proof, claims) = prove(
+            &layout,
+            &rows,
+            &caller,
+            &mut Transcript::new("address-api-mode"),
+        )
+        .unwrap();
+        verify(
+            &layout,
+            &caller,
+            &proof,
+            &mut Transcript::new("address-api-mode"),
+        )
+        .unwrap();
+        assert!(verify(
+            &layout,
+            &query,
+            &proof,
+            &mut Transcript::new("address-api-mode")
+        )
+        .is_err());
+        assert!(verify(
+            &layout,
+            &caller,
+            &legacy,
+            &mut Transcript::new("address-api-mode")
+        )
+        .is_err());
+        assert!(claims.iter().any(|(code, _, _)| {
+            layout.seg_subcubes()[(*code & !EXACT_COMPONENT) as usize].id == Some(SegId::Alu)
+        }));
+        println!("ADDRESS_CALLER_MODE legacy_ramwa=PASS caller_low32_sum=PASS upper_data_bits=WRAP distinct_modes=BOUND");
+    }
+}
