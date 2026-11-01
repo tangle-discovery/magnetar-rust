@@ -28,11 +28,15 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--bin-dir', type=Path, required=True)
     ap.add_argument('--probe', type=Path, required=True)
+    ap.add_argument('--other-program', type=Path, default=ROOT / 'guests/stream-copy.elf',
+                    help='different program for the cross-key rejection control')
     ap.add_argument('--freeze', type=Path, required=True, help='verified source/binary freeze receipt')
     ap.add_argument('--cycles', type=int, default=65536)
     ap.add_argument('--protocol', choices=['terminal-v4', 'totalpcs-v5'], default='terminal-v4')
     ap.add_argument('--tape-mode', choices=['auto', 'legacy', 'contracted'], default='auto',
                     help='explicit matched construction arm; auto uses the compiled default')
+    ap.add_argument('--paper-rate', type=float, default=7_200_000,
+                    help='whole-prover comparison rate in cycles/s')
     ap.add_argument('--resume', action='store_true', help='finalize an existing completed native run without reproving')
     args = ap.parse_args()
     out = args.out.resolve()
@@ -106,6 +110,11 @@ def main():
     verify = [frozen / 'magnetar-verify', '--vk', jail / 'vk.bin', '--cycles', args.cycles,
               '--proof', jail / 'proof.bin', '--public', jail / 'public.json']
     assert ' ACCEPT' in run(verify, 'honest.log', jail)
+    public = json.loads((out / 'public.json').read_text())
+    trace = json.loads((out / 'trace.json').read_text())
+    assert public['input'] == seed.read_bytes().hex()
+    assert public['output'] == trace['output'], 'public output differs from the execution receipt'
+    assert (out / 'vk.bin').stat().st_size <= 4096
     raw = bytearray((out / 'proof.bin').read_bytes())
     raw[len(raw) // 2] ^= 1
     (jail / 'changed.bin').write_bytes(raw)
@@ -115,8 +124,24 @@ def main():
     changed = verify.copy()
     changed[changed.index('--cycles') + 1] = args.cycles - 1
     assert 'magnetar-verify: REJECT' in run(changed, 'changed-request.log', jail, True)
+    output = bytearray.fromhex(public['output'])
+    assert output, 'changed-output control requires an output byte'
+    output[0] ^= 1
+    public['output'] = output.hex()
+    (jail / 'changed-public.json').write_text(json.dumps(public) + '\n')
+    changed = verify.copy()
+    changed[changed.index('--public') + 1] = jail / 'changed-public.json'
+    assert 'magnetar-verify: REJECT' in run(changed, 'changed-output.log', jail, True)
+    other = args.other_program.resolve()
+    assert sha(other) != sha(program), 'cross-key control requires a different program'
+    run([frozen / 'magnetar-preprocess', '--program', other, '--vk', jail / 'other-vk.bin'],
+        'other-preprocess.log')
+    assert (jail / 'other-vk.bin').read_bytes() != (jail / 'vk.bin').read_bytes()
+    changed = verify.copy()
+    changed[changed.index('--vk') + 1] = jail / 'other-vk.bin'
+    assert 'magnetar-verify: REJECT' in run(changed, 'changed-key.log', jail, True)
     run([sys.executable, ROOT / 'benches/prover-profile/core_costs.py', out / 'stages.json',
-         '--out', out / 'core-costs.json'], 'core-costs.log')
+         '--out', out / 'core-costs.json', '--paper-rate', args.paper_rate], 'core-costs.log')
     print('QUICK_RELEASE_PROFILE_PASS', out)
 
 
