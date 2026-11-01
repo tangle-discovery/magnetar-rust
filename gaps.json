@@ -28,7 +28,7 @@
       "correctness-keccak-f1600",
       "correctness-sha256-merkle-path"
     ],
-    "evidence": "Strict requested-cycle binding was repaired and independently reproduced in run j: under-budget programs reject; exact halting boundary accepts; altered flags or jointly changed encoded request+flag reject cryptographically. Root truth table23commands/6cases plus current-binding controls and merged native14check gate pass. The remaining workload gap is different: existing delivered keccak and SHA256-Merkle guests exceed4096 retired instructions on known inputs; no faithful instruction-ceiling bypass is used. Optimize those guest implementations or obtain a proven check dispute; their mandated check-length fits remain open."
+    "evidence": "Strict requested-cycle binding was repaired and independently reproduced in run j: under-budget programs reject; exact halting boundary accepts; altered flags or jointly changed encoded request+flag reject cryptographically. Root truth table23commands/6cases plus current-binding controls and merged native14check gate pass. The remaining workload gap is different: existing delivered keccak and SHA256-Merkle guests exceed4096 retired instructions on known inputs; no faithful instruction-ceiling bypass is used. Optimize those guest implementations or obtain a proven check dispute; their mandated check-length fits remain open. Current run rc1/6539be1 independently failed the withheld check2026-11-01T05:10:25.859Z atKeccak4096. Guest semantics and fixed ceiling remain unchanged."
   },
   {
     "id": "active-field-ledger-mismatch",
@@ -40,7 +40,7 @@
       "router-subword-stores",
       "shout-bytecode"
     ],
-    "evidence": "Run j integrated fullF256 register/RAM/scan/state/router arithmetic,points,weights,codecs (7f7493c..ef4e46d), independently passing4Twist+3state/router+77library tests and native14selfcheck/binding/FIPS34. NewShout also uses fullF256. This narrows the mismatch; tape weighting/other active supports and complete per-reduction/PCS/noninteractive ledger still require audit. The prior4866/F128 charge is an inherited bound, not a current complete certificate. Manifest0 stays. Run a source-bound audit43c609c, independently rerun on unchanged cryptographic files after wrapper repair: tape fresh-weight/direct-check degree union309/2^128 atlogT20/logOutput20/tapeAlloc7 yields119.728536972096conditional bits. This upper-bound budget does not certify120bits and is not an attack. Root manifest0 retained; tape lift and complete composition still open."
+    "evidence": "Root52c1519 integrates the tape F256 point/weight/equality/direct-check/codec repair after563workspace tests and native14/current-binding/FIPS34, including full-width high-limb verification controls. Source audit now prices the inherited weighting/direct-check sub-budget as309/2^256 atlogT20/logOutput20/tapeAlloc7, conditional on fixed committed residuals and downstream binding. Old309/2^128 atf1b9fcf is historical. Exact full-system reduction/PCS/noninteractive accounting and consumer composition remain open; establishedsecurity stays0. Native matched control proof grows by16bytes in Tape, key155unchanged. artifacts/root-b/tape-byte-ledger.json and tape-source-audit.json."
   },
   {
     "id": "virtual-segment-discharge",
