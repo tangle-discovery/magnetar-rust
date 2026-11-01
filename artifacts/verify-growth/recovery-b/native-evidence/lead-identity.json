@@ -1,0 +1,13 @@
+{
+  "id": "retained-session-2ebcc42b3784e2f421649e930c6144a62daf3b48a1ceb50cfd016bbbd31db2ef",
+  "workspaceRoot": "/home/agent/workspace",
+  "createdAt": "2026-11-01T04:04:12.583Z",
+  "lastAccessedAt": "2026-11-01T04:04:13.329Z",
+  "providerSessionId": "01a19547-7e32-77d0-a56a-51579df3263f",
+  "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/7ae85a674c1013b2a82510ed45a5fb0a0b8baf076a5ac82bed423533a2a8b7fd",
+  "runtime": "magnetar-rust-sandbox-20261101a:s11",
+  "sandbox": "sandbox-61f9d2ed9c28",
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "recovery": "fresh-source-state",
+  "currencyCost": "UNKNOWN"
+}
