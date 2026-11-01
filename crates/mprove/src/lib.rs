@@ -68,6 +68,9 @@ pub(crate) fn rayon_pool_init() {
 pub mod virtual_batch;
 
 pub mod virtual_consumer;
+pub mod virtual_layout;
+pub mod virtual_registers;
+pub mod virtual_shift;
 
 pub mod virtual_state;
 

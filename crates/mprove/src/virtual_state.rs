@@ -34,6 +34,51 @@ pub struct StateEvaluationProof {
 
 pub type DirectClaim = (u32, Vec<F>, F);
 
+fn inventory_requests(layout: &marith::layout::Layout, initial: u32,
+    inventory: &mut crate::virtual_consumer::Inventory) -> Result<Vec<StateRequest>,String> {
+    if layout.a_rom>30 || initial as u64>=1u64<<layout.a_rom {
+        return Err("virtual state entry micro-PC outside layout".into());
+    }
+    let (_,requests)=inventory.take(crate::virtual_consumer::Owner::State)?;
+    let n=layout.log_t as usize;
+    let columns=(layout.a_rom+33).next_power_of_two().trailing_zeros() as usize;
+    requests.iter().map(|r| {
+        let output=match r.poly {
+            mpoly::PolyId::Segment(c) if c==SegId::StateIn.code()=>false,
+            mpoly::PolyId::Segment(c) if c==SegId::StateOut.code()=>true,
+            _=>return Err("virtual state owner identity".into()),
+        };
+        if r.point.len()!=n+columns {return Err("virtual state owner point dimensions".into());}
+        Ok(StateRequest{output,point:[&r.point[n..],&r.point[..n]].concat(),value:r.value})
+    }).collect()
+}
+
+/// Activate the complete state's incoming VS/downstream inventory from
+/// the existing direct IncState, without materializing StateIn/StateOut.
+pub fn prove_inventory(ts: &mut Transcript, layout: &marith::layout::Layout, initial: u32,
+    inventory: &mut crate::virtual_consumer::Inventory, witness: &mspartan::WitnessBits)
+    -> Result<Vec<StateEvaluationProof>,String> {
+    if witness.rows()!=1usize<<layout.log_t || witness.w_vars()!=layout.total_cols() as usize {
+        return Err("virtual state owner witness dimensions".into());
+    }
+    let requests=inventory_requests(layout,initial,inventory)?;
+    let base=layout.col_base(SegId::IncState) as usize;let width=layout.a_rom+33;
+    let increments:Vec<_>=(0..witness.rows()).map(|j|(0..width as usize).fold(0u128,|v,b|
+        v|((witness.bit(j,base+b) as u128)<<b))).collect();
+    let (proof,claims)=prove(ts,layout.log_t,width,initial as u128,&increments,&requests)?;
+    for claim in claims {inventory.add_stage(claim)?;}
+    Ok(proof)
+}
+
+pub fn verify_inventory(ts: &mut Transcript, layout: &marith::layout::Layout, initial: u32,
+    inventory: &mut crate::virtual_consumer::Inventory, proofs: &[StateEvaluationProof]) -> Result<(),String> {
+    let requests=inventory_requests(layout,initial,inventory)?;
+    for claim in verify(ts,layout.log_t,layout.a_rom+33,initial as u128,&requests,proofs)? {
+        inventory.add_stage(claim)?;
+    }
+    Ok(())
+}
+
 fn geometry(log_t: u32, width: u32, initial: u128) -> Result<usize, String> {
     if log_t > 24 || width == 0 || width > 128 {
         return Err("virtual state geometry outside supported range".into());

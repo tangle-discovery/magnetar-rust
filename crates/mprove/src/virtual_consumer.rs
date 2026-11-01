@@ -37,6 +37,19 @@ pub fn owner(segment: SegId) -> Result<Option<Owner>, String> {
 
 pub type StageClaim = (u32, Vec<F>, F);
 
+/// Exact full-layout identity for one absolute arithmetic column. Used by
+/// owner adapters; the receiving inventory decides whether it is virtual.
+pub fn column_claim(layout: &Layout, column: u32, row: &[F], value: F) -> Result<StageClaim,String> {
+    if row.len()!=layout.log_t as usize {return Err("virtual column cycle dimensions".into());}
+    let (i,cube)=layout.seg_subcubes().into_iter().enumerate().find(|(_,c)|
+        column as u64>=c.start && (column as u64)<c.start+(1u64<<c.log_len))
+        .ok_or("virtual column outside full layout")?;
+    let offset=column as u64-cube.start;
+    let mut point:Vec<_>=(0..cube.log_len).map(|b|if offset>>b&1==0{F::ZERO}else{F::ONE}).collect();
+    point.extend_from_slice(row);
+    Ok((crate::ecall_a1::EXACT_COMPONENT|i as u32,point,value))
+}
+
 pub struct Inventory {
     layout: Layout,
     pending: [Vec<VirtualClaim>; 5],
@@ -44,6 +57,7 @@ pub struct Inventory {
     /// Direct VS subcube claims retain exact layout order, including
     /// repeated ids on decomposed Alu/Flags components.
     pub direct_vs: Vec<VirtualClaim>,
+    direct_vs_indices: Vec<usize>,
     /// Direct stage queries retain their column-first PCS point order.
     pub direct_stage: Vec<StageClaim>,
 }
@@ -59,8 +73,8 @@ impl Inventory {
         let subcubes=layout.seg_subcubes();
         if claims.len()!=subcubes.len() { return Err("virtual consumer VS inventory is incomplete".into()); }
         let mut out=Self{layout,pending:std::array::from_fn(|_|Vec::new()),closed:[false;5],
-            direct_vs:Vec::new(),direct_stage:Vec::new()};
-        for (claim,subcube) in claims.iter().zip(subcubes) {
+            direct_vs:Vec::new(),direct_vs_indices:Vec::new(),direct_stage:Vec::new()};
+        for (index,(claim,subcube)) in claims.iter().zip(subcubes).enumerate() {
             let segment=subcube.id.ok_or("virtual consumer padding listed as real segment")?;
             if claim.poly!=PolyId::Segment(segment.code()) ||
                 claim.point.len()!=log_t as usize+subcube.log_len as usize {
@@ -74,14 +88,33 @@ impl Inventory {
                     return Err("virtual consumer requires an exact whole segment subcube".into());
                 }
                 out.pending[own.index()].push(claim.clone());
-            } else { out.direct_vs.push(claim.clone()); }
+            } else { out.direct_vs.push(claim.clone()); out.direct_vs_indices.push(index); }
         }
         Ok(out)
     }
 
     /// Stage queries on real segments are column-first. Auxiliaries use
     /// their own existing PCS coordinate convention and pass through.
-    pub fn add_stage(&mut self, claim: StageClaim) -> Result<(), String> {
+    pub fn add_stage(&mut self, mut claim: StageClaim) -> Result<(), String> {
+        if claim.0 & crate::ecall_a1::EXACT_COMPONENT != 0 {
+            let index=(claim.0 & !crate::ecall_a1::EXACT_COMPONENT) as usize;
+            let cubes=self.layout.seg_subcubes();
+            let cube=cubes.get(index).ok_or("virtual consumer exact component index")?;
+            if claim.1.len()!=cube.log_len as usize+self.layout.log_t as usize {
+                return Err("virtual consumer exact component dimensions".into());
+            }
+            let segment=cube.id.ok_or("virtual consumer exact padding component")?;
+            if owner(segment)?.is_none() {
+                // Keep the verifier-owned FULL-layout index. Only DirectLayout
+                // may remap it, after checking the target is actually direct.
+                self.direct_stage.push(claim);return Ok(());
+            }
+            if cube.start!=self.layout.col_base(segment) ||
+                1u64<<cube.log_len!=self.layout.alloc_width(segment) as u64 {
+                return Err("virtual consumer exact partial virtual component".into());
+            }
+            claim.0=segment.code();
+        }
         let Some(segment)=SegId::from_code(claim.0) else {
             if claim.0 < 100 { return Err("virtual consumer unknown component code".into()); }
             self.direct_stage.push(claim);return Ok(());
@@ -142,5 +175,20 @@ impl Inventory {
             return Err("virtual consumer still has an unprocessed owner".into());
         }
         Ok((self.direct_vs,self.direct_stage))
+    }
+
+    /// Complete direct obligations with explicit FULL-layout indices. The
+    /// verifier derives every index from the original VS inventory; repeated
+    /// Alu subcubes are never recovered by segment code or width alone.
+    pub fn finish_exact(self) -> Result<Vec<StageClaim>,String> {
+        if self.closed.iter().any(|c|!*c) || self.pending.iter().any(|g|!g.is_empty()) {
+            return Err("virtual consumer still has an unprocessed owner".into());
+        }
+        let n=self.layout.log_t as usize;
+        let mut direct:Vec<_>=self.direct_vs.into_iter().zip(self.direct_vs_indices)
+            .map(|(c,i)|(crate::ecall_a1::EXACT_COMPONENT|i as u32,
+                c.point[n..].iter().chain(&c.point[..n]).copied().collect(),c.value)).collect();
+        direct.extend(self.direct_stage);
+        Ok(direct)
     }
 }
