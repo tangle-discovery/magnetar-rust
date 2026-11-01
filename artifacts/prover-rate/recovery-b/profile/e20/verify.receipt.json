@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/verifier-files-only",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.04647438699976192,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/verify.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/verify.stderr.log",
+    "bytes": 2844,
+    "sha256": "bc6be87d73474af13409667192214f675f1d90b9b3803734ede29bc07661f7e1"
+  }
+}

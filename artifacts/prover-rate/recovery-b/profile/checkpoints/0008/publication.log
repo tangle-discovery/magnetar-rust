@@ -1,1 +1,49 @@
 ["git", "-C", "/home/agent/workspace/repo", "add", "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/checkpoints/0008"]
+exit=0
+["git", "-C", "/home/agent/workspace/repo", "commit", "-m", "Preserve current-release e20 checkpoint 8"]
+[runs/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7 16c3c24] Preserve current-release e20 checkpoint 8
+ 39 files changed, 25416 insertions(+)
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/account.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/account.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/account.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/checkpoint.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/controller.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/controller.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/controller.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/honest.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/launch.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/events.jsonl
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/final.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/meta.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/partial.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/samples.jsonl
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/native/stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/preprocess.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/preprocess.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/preprocess.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/public.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/publication.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-budget.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-budget.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-budget.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-output.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-output.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-output.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-proof.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-proof.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/reject-proof.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/trace.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/trace.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/trace.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/trace.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/verifier-files-only/bad-public.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/verifier-files-only/public.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/verify.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/verify.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0008/verify.stdout.log
+exit=0
+["git", "-C", "/home/agent/workspace/repo", "push"]
+To https://github.com/tangle-discovery/magnetar-rust.git
+   2b69b86..16c3c24  runs/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7 -> refs/disco/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7
+exit=0

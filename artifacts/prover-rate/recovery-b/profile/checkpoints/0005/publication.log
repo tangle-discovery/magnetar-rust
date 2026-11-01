@@ -1,1 +1,28 @@
 ["git", "-C", "/home/agent/workspace/repo", "add", "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/checkpoints/0005"]
+exit=0
+["git", "-C", "/home/agent/workspace/repo", "commit", "-m", "Preserve current-release e20 checkpoint 5"]
+[runs/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7 3fd0d11] Preserve current-release e20 checkpoint 5
+ 18 files changed, 16019 insertions(+)
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/checkpoint.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/controller.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/controller.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/launch.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/events.jsonl
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/meta.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/partial.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/samples.jsonl
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/native/stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/preprocess.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/preprocess.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/preprocess.stdout.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/publication.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/trace.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/trace.receipt.json
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/trace.stderr.log
+ create mode 100644 artifacts/prover-rate/recovery-b/profile/checkpoints/0005/trace.stdout.log
+exit=0
+["git", "-C", "/home/agent/workspace/repo", "push"]
+To https://github.com/tangle-discovery/magnetar-rust.git
+   30b1e86..3fd0d11  runs/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7 -> refs/disco/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7
+exit=0

@@ -59,5 +59,21 @@
   {
     "kind": "freeze ordering limitation",
     "detail": "frozen.json with source manifest, rustc -Vv, binary/seed/ELF hashes was written before first calibration proof; additional compiler executable byte hashes were written just after starting small calibration. All recorded identities were validated before e20 launch. No claim of pre-calibration executable-byte-hash capture."
+  },
+  {
+    "argv": [
+      "python3",
+      "calibrate.py",
+      "e20/native",
+      "--trace",
+      "e20/trace.json",
+      "--source",
+      "78ae09dd3286bb623dd6389ac119350f58335773",
+      "--target-log",
+      "20"
+    ],
+    "exit": 1,
+    "error": "RuntimeError: degraded data accepted: small_trace_relabelled_e20",
+    "assessment": "The original calibrate.py is a SMALL e12 ruler calibration. Its wrong_target mutator sets log_t=20, so no degradation occurs for e20. Required e12 50-control calibration already passed; independent e20 9-control calibration passed. Failure preserved; no source repair."
   }
 ]

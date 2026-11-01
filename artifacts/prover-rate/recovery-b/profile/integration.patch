@@ -1,0 +1,991 @@
+diff --git a/artifacts/prover-rate/recovery-b/profile/account.py b/artifacts/prover-rate/recovery-b/profile/account.py
+new file mode 100644
+index 0000000..74201be
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/account.py
+@@ -0,0 +1,164 @@
++#!/usr/bin/env python3
++"""Strict native receipt accounting; no proof-security or performance verdicts.
++
++Reuses native-j stage vocabulary and reconciles e20 with reconcile_j.py. This
++wrapper additionally refuses empty samples, missing/blank/NaN data, bad trace
++occupancy, and artifacts whose bytes differ from the frozen metadata. Smaller
++native calibrations have their own explicit target_log; never relabel them e20.
++"""
++import argparse
++import hashlib
++import importlib.util
++import json
++import math
++from pathlib import Path
++import re
++
++ROOT = Path(__file__).resolve().parents[5] / "frozen-78ae09d"
++spec = importlib.util.spec_from_file_location("reconcile_j", ROOT / "benches/prover-profile/reconcile_j.py")
++inherited = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(inherited)
++STAGES = inherited.STAGES
++
++
++def numeric(value, positive=False, integer=False):
++    inherited.number(value)
++    if positive and value <= 0:
++        raise ValueError("required positive measurement")
++    if integer and (not isinstance(value, int) or isinstance(value, bool)):
++        raise ValueError("required integer measurement")
++    return value
++
++
++def read_json(path):
++    def invalid_constant(value):
++        raise ValueError(f"invalid JSON numeric constant {value}")
++    return json.loads(Path(path).read_bytes(), parse_constant=invalid_constant)
++
++
++def read_lines(path):
++    data = Path(path).read_bytes()
++    if not data or not data.endswith(b"\n"):
++        raise ValueError("empty or incomplete JSONL file")
++    return [json.loads(line, parse_constant=lambda v: (_ for _ in ()).throw(ValueError(v))) for line in data.splitlines()]
++
++
++def check(meta, final, events, samples, trace, expected_source, target_log, identities=True):
++    if meta["source"] != expected_source or not re.fullmatch(r"[a-f0-9]{40}", expected_source):
++        raise ValueError("source identity mismatch")
++    if not samples or not events:
++        raise ValueError("missing samples or events")
++    if final.get("complete") is not True or type(final["exit_code"]) is not int or final["exit_code"] != 0:
++        raise ValueError("incomplete or failed native child")
++    elapsed = numeric(final["elapsed_s"], positive=True)
++    cpu = numeric(final["cpu_s"], positive=True)
++    peak = numeric(final["rss_kib_lifetime_peak"], positive=True, integer=True)
++    user = numeric(final["cpu_user_s"])
++    system = numeric(final["cpu_system_s"])
++    if not math.isclose(cpu, user + system, rel_tol=1e-10, abs_tol=1e-7):
++        raise ValueError("child user/system CPU does not reconcile")
++    if len(samples) != numeric(final["samples"], positive=True, integer=True):
++        raise ValueError("sample count mismatch")
++    numeric(meta["tick_hz"], positive=True, integer=True)
++    numeric(meta["sample_period_s"], positive=True)
++    for item in [meta["binary"], meta["runner"], *meta["inputs"]]:
++        if not re.fullmatch(r"[a-f0-9]{64}", item["sha256"]):
++            raise ValueError("missing SHA256 identity")
++        numeric(item["bytes"], positive=True, integer=True)
++        if identities:
++            contents = Path(item["path"]).read_bytes()
++            if len(contents) != item["bytes"] or hashlib.sha256(contents).hexdigest() != item["sha256"]:
++                raise ValueError("artifact bytes changed: " + item["path"])
++    if len(meta["inputs"]) < 2 or not meta["argv"] or meta["argv"][0] != meta["binary"]["path"]:
++        raise ValueError("missing argv/program/seed identity")
++    rows = numeric(trace["records"], positive=True, integer=True)
++    active = numeric(trace["active_micro_rows"], positive=True, integer=True)
++    halted = numeric(trace["halted_rows"], integer=True)
++    retired = numeric(trace["retired_rv64i"], positive=True, integer=True)
++    if type(trace["log_t"]) is not int or trace["log_t"] != target_log or rows != 1 << target_log:
++        raise ValueError("wrong target trace bucket")
++    if active <= rows / 2 or retired <= rows / 2:
++        raise ValueError("short padded trace, not a true target-bucket workload")
++    if active > rows or active + halted != rows or trace["first_halt_index"] != active:
++        raise ValueError("trace occupancy does not reconcile")
++    if not math.isclose(numeric(trace["active_fraction"]), active / rows, rel_tol=1e-12):
++        raise ValueError("active fraction mismatch")
++    if not re.fullmatch(r"(?:[a-f0-9]{2})+", trace["output"]):
++        raise ValueError("missing output bytes")
++    all_samples = list(samples)
++    for event in events:
++        if event.get("truncated_line") or not isinstance(event["line"], str):
++            raise ValueError("incomplete event line")
++        if event.get("snapshot"):
++            all_samples.append(event["snapshot"])
++    for sample in all_samples:
++        for key in ("wall_s", "cpu_s", "rss_kib", "threads"):
++            numeric(sample[key], integer=key in ("rss_kib", "threads"))
++        if sample["wall_s"] > elapsed or sample["cpu_s"] > cpu + 1.0 / meta["tick_hz"]:
++            raise ValueError("sample exceeds child lifetime")
++    last_wall = last_cpu = 0
++    for sample in samples:
++        if sample["wall_s"] < last_wall or sample["cpu_s"] < last_cpu:
++            raise ValueError("nonmonotone samples")
++        last_wall, last_cpu = sample["wall_s"], sample["cpu_s"]
++    boundaries = []
++    last_wall = 0
++    for event in events:
++        wall = numeric(event["wall_s"])
++        if not last_wall <= wall <= elapsed:
++            raise ValueError("nonmonotone event clock")
++        last_wall = wall
++        match = inherited.MARK.match(event["line"])
++        if match and match[1] in STAGES:
++            boundaries.append((match[1], wall, numeric(event["snapshot"]["cpu_s"])))
++    if [s[0] for s in boundaries] != STAGES:
++        raise ValueError("missing/repeated/out-of-order stage boundaries")
++    result = []
++    pw = pc = 0
++    for label, wall, stage_cpu in boundaries + [("cli_tail_selfverify_io", elapsed, cpu)]:
++        if wall <= pw or stage_cpu < pc:
++            raise ValueError("nonpositive stage window or decreasing CPU")
++        window = [s for s in all_samples if pw <= s["wall_s"] <= wall]
++        if not window or max(s["rss_kib"] for s in window) == 0:
++            raise ValueError("missing stage RSS samples")
++        result.append({"stage": label, "wall_s_arrival": wall - pw,
++                       "cpu_s_sampled": stage_cpu - pc,
++                       "observed_cpu_parallelism": (stage_cpu - pc) / (wall - pw),
++                       "rss_kib_sampled_peak": max(s["rss_kib"] for s in window),
++                       "threads_max_observed": max(s["threads"] for s in window)})
++        pw, pc = wall, stage_cpu
++    if target_log == 20:
++        other = inherited.reconcile(meta, final, events, samples, trace, expected_source)
++        if other["stages"] != result:
++            raise ValueError("independent inherited accounting disagrees")
++    return {"status": "DIAGNOSTIC_ACCOUNTING_COMPLETE", "target_log": target_log,
++            "security_bits_established": 0, "meta_source": expected_source,
++            "binary_sha256": meta["binary"]["sha256"], "trace": trace,
++            "elapsed_s": elapsed, "child_cpu_s_wait4": cpu,
++            "lifetime_peak_rss_kib_wait4": peak, "average_parallelism": cpu / elapsed,
++            "stage_rss": "sampled current RSS; lower bounds; asynchronous counters",
++            "stage_cpu": "process-wide thread CPU ticks; 10ms resolution on this host",
++            "stage_wall": "external marker arrivals; pipe/scheduling uncertainty; nested clocks excluded",
++            "stages": result}
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("receipt", type=Path)
++    ap.add_argument("--trace", required=True, type=Path)
++    ap.add_argument("--source", required=True)
++    ap.add_argument("--target-log", type=int, default=20)
++    a = ap.parse_args()
++    try:
++        result = check(read_json(a.receipt / "meta.json"), read_json(a.receipt / "final.json"),
++                       read_lines(a.receipt / "events.jsonl"), read_lines(a.receipt / "samples.jsonl"),
++                       read_json(a.trace), a.source, a.target_log)
++    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
++        print(json.dumps({"status": "UNKNOWN", "reason": str(error)}, allow_nan=False))
++        return 2
++    print(json.dumps(result, indent=2, allow_nan=False))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/artifacts/prover-rate/recovery-b/profile/calibrate.py b/artifacts/prover-rate/recovery-b/profile/calibrate.py
+new file mode 100644
+index 0000000..7ba0a1f
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/calibrate.py
+@@ -0,0 +1,71 @@
++#!/usr/bin/env python3
++"""Calibrate the receipt ruler on real native small-run output frozen as data."""
++import argparse
++import copy
++import json
++from pathlib import Path
++import account
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("receipt", type=Path)
++    ap.add_argument("--trace", type=Path, required=True)
++    ap.add_argument("--source", required=True)
++    ap.add_argument("--target-log", type=int, default=12)
++    a = ap.parse_args()
++    original = [account.read_json(a.receipt / "meta.json"), account.read_json(a.receipt / "final.json"),
++                account.read_lines(a.receipt / "events.jsonl"), account.read_lines(a.receipt / "samples.jsonl"),
++                account.read_json(a.trace)]
++    good = account.check(*original, a.source, a.target_log)
++    print(json.dumps({"case": "native_honest_complete", "status": "ACCEPTED", "target_log": good["target_log"]}))
++    cases = []
++    def probe(name, mutate):
++        data = copy.deepcopy(original)
++        mutate(data)
++        try:
++            account.check(*data, a.source, a.target_log)
++        except (ValueError, KeyError, TypeError, OSError, IndexError) as e:
++            print(json.dumps({"case": name, "status": "REJECTED", "reason": str(e)}))
++            cases.append(name)
++            return
++        raise RuntimeError("degraded data accepted: " + name)
++    for field in ("elapsed_s", "cpu_s", "cpu_user_s", "cpu_system_s", "rss_kib_lifetime_peak", "samples"):
++        probe("missing_" + field, lambda d, k=field: d[1].pop(k))
++        for label, value in [("blank", ""), ("NaN", float("nan")), ("null", None)]:
++            probe(label + "_" + field, lambda d, k=field, v=value: d[1].__setitem__(k, v))
++    probe("incomplete", lambda d: d[1].__setitem__("complete", False))
++    probe("failed_child", lambda d: d[1].__setitem__("exit_code", 1))
++    probe("no_samples", lambda d: d[3].clear())
++    probe("no_events", lambda d: d[2].clear())
++    probe("missing_stage", lambda d: d[2].__setitem__(slice(None), [e for e in d[2] if not e["line"].startswith("[c3-timing]          prepare_pcs") and not (account.inherited.MARK.match(e["line"]) and account.inherited.MARK.match(e["line"])[1] == "prepare_pcs")]))
++    probe("sample_blank_cpu", lambda d: d[3][0].__setitem__("cpu_s", ""))
++    probe("sample_nan_rss", lambda d: d[3][0].__setitem__("rss_kib", float("nan")))
++    for field in ("wall_s", "cpu_s", "rss_kib", "threads"):
++        probe("sample_missing_" + field, lambda d, k=field: d[3][0].pop(k))
++        probe("sample_blank_" + field, lambda d, k=field: d[3][0].__setitem__(k, ""))
++        probe("sample_nan_" + field, lambda d, k=field: d[3][0].__setitem__(k, float("nan")))
++    probe("missing_event_wall", lambda d: d[2][0].pop("wall_s"))
++    probe("incomplete_event_line", lambda d: d[2][-1].__setitem__("truncated_line", True))
++    probe("wrong_source", lambda d: d[0].__setitem__("source", "0" * 40))
++    probe("changed_binary_hash", lambda d: d[0]["binary"].__setitem__("sha256", "0" * 64))
++    def short(d):
++        t = d[4]
++        t.update(active_micro_rows=200, retired_rv64i=200, first_halt_index=200,
++                 halted_rows=t["records"] - 200, active_fraction=200 / t["records"])
++    probe("short_padded_trace", short)
++    def wrong_target(d):
++        t = d[4]
++        t.update(log_t=20, records=1 << 20, halted_rows=(1 << 20) - t["active_micro_rows"],
++                 active_fraction=t["active_micro_rows"] / (1 << 20))
++    probe("small_trace_relabelled_e20", wrong_target)
++    # Delivered verdict strings have no authority: changing this field cannot
++    # turn incomplete measurements into acceptance.
++    def self_report(d):
++        d[1].update(complete=False, status="DIAGNOSTIC_ACCOUNTING_COMPLETE", verdict="PASS")
++    probe("self_reported_verdict_with_incomplete_data", self_report)
++    print(json.dumps({"status": "CALIBRATION_PASS", "native_positive": 1, "degraded_rejected": len(cases)}))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/driver.py b/artifacts/prover-rate/recovery-b/profile/driver.py
+new file mode 100644
+index 0000000..6f2acec
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/driver.py
+@@ -0,0 +1,190 @@
++#!/usr/bin/env python3
++"""Frozen native baseline/calibration and durable true-trace experiment driver.
++
++No timeouts or repeated status checks. Each child runs to completion. Receipts
++are data; account.py recomputes accounting and verifier returncodes decide the
++limited native acceptance controls. No security certificate is inferred.
++"""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import time
++
++ROOT = Path(__file__).resolve().parents[5] / "frozen-78ae09d"
++OUT = Path(__file__).resolve().parent
++BASE = "78ae09dd3286bb623dd6389ac119350f58335773"
++ENV = dict(os.environ)
++ENV["PATH"] = "/opt/cache/cargo/bin:" + ENV["PATH"]
++ENV.pop("RUSTC_WRAPPER", None)
++ENV.update(MAGNETAR_THREADS="8", RAYON_NUM_THREADS="8", MAGNETAR_TIMING="1", MAGNETAR_RSS="1")
++
++
++def digest(path):
++    p = Path(path).resolve()
++    return {"path": str(p), "bytes": p.stat().st_size,
++            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
++
++
++def put(path, value):
++    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
++
++
++def command(argv, label, cwd=ROOT, expected=0, env=ENV):
++    dest = OUT / label
++    dest.parent.mkdir(parents=True, exist_ok=True)
++    start = time.monotonic()
++    with Path(str(dest) + ".stdout.log").open("wb") as stdout, Path(str(dest) + ".stderr.log").open("wb") as stderr:
++        result = subprocess.run([str(x) for x in argv], cwd=cwd, env=env, stdout=stdout, stderr=stderr)
++    receipt = {"argv": [str(x) for x in argv], "cwd": str(cwd), "exit_code": result.returncode,
++               "elapsed_s_controller": time.monotonic() - start,
++               "stdout": digest(str(dest) + ".stdout.log"), "stderr": digest(str(dest) + ".stderr.log")}
++    put(str(dest) + ".receipt.json", receipt)
++    if expected == "nonzero":
++        if result.returncode == 0:
++            raise RuntimeError("native negative control accepted: " + label)
++    elif result.returncode != expected:
++        raise RuntimeError("native command failed: " + label + " rc=" + str(result.returncode))
++    return receipt
++
++
++def git(*argv):
++    return subprocess.check_output(["git", *argv], cwd=ROOT, text=True).strip()
++
++
++def freeze():
++    tracked = ["Cargo.toml", "Cargo.lock", ".cargo", "crates", "vendor", "guests"]
++    if git("diff", BASE, "--", *tracked):
++        raise RuntimeError("frozen code differs from78ae09d")
++    bindir = OUT / "bin"
++    bindir.mkdir(exist_ok=False)
++    for name in ["magnetar-prove", "magnetar-preprocess", "magnetar-verify"]:
++        shutil.copy2(ROOT / "target/release" / name, bindir / name)
++        (bindir / name).chmod(0o555)
++    assert digest(OUT / "input.bin")["sha256"] == "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272"
++    assert (OUT / "trace_receipt.rs").read_bytes() == (OUT / "original/trace_receipt.rs").read_bytes()
++    command(["rustc", "--edition=2021", "-O", "-C", "panic=abort", OUT / "trace_receipt.rs",
++             "--extern", "mvm=target/release/libmvm.rlib", "--extern", "mprove=target/release/libmprove.rlib",
++             "--extern", "mpcs=target/release/libmpcs.rlib", "-L", "dependency=target/release/deps",
++             "-o", bindir / "trace-receipt"], "compile-trace")
++    (bindir / "trace-receipt").chmod(0o555)
++    files = {}
++    for item in git("ls-files", "-z", *tracked).split("\0"):
++        if item:
++            files[item] = digest(ROOT / item)
++    put(OUT / "source-sha256.json", {"baseline_commit": BASE, "files": files})
++    put(OUT / "frozen.json", {"baseline_source": BASE, "harness_commit_at_freeze": git("rev-parse", "HEAD"),
++        "baseline_crates_tree": git("rev-parse", BASE + ":crates"), "actual_crates_tree": git("rev-parse", "HEAD:crates"),
++        "build_argv": ["cargo", "build", "--release", "--offline", "--locked"],
++        "build_cwd": str(ROOT), "release": {"opt_level": 3, "lto": "thin", "codegen_units": 4, "panic": "abort"},
++        "build_env": {k: ENV.get(k) for k in ["CARGO_HOME", "RUSTUP_HOME", "RUSTC_WRAPPER", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CARGO_TARGET_DIR"]},
++        "measurement_env": {k: ENV[k] for k in ["MAGNETAR_THREADS", "RAYON_NUM_THREADS", "MAGNETAR_TIMING", "MAGNETAR_RSS"]},
++        "binaries": [digest(p) for p in sorted(bindir.iterdir())], "seed": digest(OUT / "input.bin"),
++        "elf_e12": digest(ROOT / "guests/scale/bin/fibonacci-scale.e12.elf"),
++        "elf_e20": digest(ROOT / "guests/scale/bin/fibonacci-scale.e20.elf"),
++        "rustc_Vv": (OUT / "rustc-Vv.log").read_text(), "cargo_V": (OUT / "cargo-V.log").read_text(),
++        "source_manifest": digest(OUT / "source-sha256.json"),
++        "scope": "exact frozen current release78ae09d; artifacts-only commits may change harness HEAD; established security0"})
++
++
++def native_run(log_t, label):
++    elf = ROOT / f"guests/scale/bin/fibonacci-scale.e{log_t}.elf"
++    work = OUT / label
++    resuming = work.exists()
++    if resuming and not (work / "native/final.json").exists():
++        raise RuntimeError("existing run has no final receipt; leave process alive; do not launch another")
++    work.mkdir(exist_ok=True)
++    # Source-bound independent execution/geometry probe, outside proof stopwatch.
++    if not resuming:
++        command([OUT / "bin/trace-receipt", elf, OUT / "input.bin", 1 << log_t], label + "/trace")
++    lines = (work / "trace.stdout.log").read_text().splitlines()
++    trace = json.loads(lines[0])
++    if not resuming:
++        put(work / "trace.json", trace)
++        command([OUT / "bin/magnetar-preprocess", "--program", elf, "--vk", work / "vk.bin"], label + "/preprocess")
++    native_argv = [OUT / "bin/magnetar-prove", "--program", elf, "--input", OUT / "input.bin",
++                   "--cycles", 1 << log_t, "--proof", work / "proof.bin", "--public", work / "public.json"]
++    runner_argv = [sys.executable, OUT / "native-j.py", "--out", work / "native",
++                   "--identity", elf, "--identity", OUT / "input.bin", "--", *native_argv]
++    if not resuming:
++        put(work / "launch.json", {"native_argv": [str(x) for x in native_argv],
++            "controller_argv": [str(x) for x in runner_argv], "harness_source": git("rev-parse", "HEAD"),
++            "baseline_source": BASE, "start_utc": time.strftime("%FT%TZ", time.gmtime()),
++            "operator_stop_only": True, "no_timeout": True})
++        command(runner_argv, label + "/controller")
++    # External verifier working directory contains no guest. This is file-set
++    # separation, not a kernel-enforced filesystem jail.
++    verify_dir = work / "verifier-files-only"
++    verify_dir.mkdir(exist_ok=True)
++    for name in ("proof.bin", "public.json", "vk.bin"):
++        shutil.copy2(work / name, verify_dir / name)
++    verify_argv = [OUT / "bin/magnetar-verify", "--vk", "vk.bin", "--cycles", 1 << log_t,
++                   "--proof", "proof.bin", "--public", "public.json"]
++    command(verify_argv, label + ("/verify-resume" if resuming else "/verify"), cwd=verify_dir)
++    public = json.loads((work / "public.json").read_bytes())
++    seed = (OUT / "input.bin").read_bytes()
++    iterations = {12: 623, 20: 146525}[log_t]
++    x, y = int.from_bytes(seed[8:16], "little"), int.from_bytes(seed[16:24], "little")
++    for _ in range(iterations):
++        x, y = y, (x + y) % (1 << 64)
++    expected_output = x.to_bytes(8, "little").hex()
++    if public["output"] != expected_output or trace["output"] != expected_output or public["input"] != seed.hex():
++        raise RuntimeError("independent Fibonacci output/seed mismatch")
++    proof = (work / "proof.bin").read_bytes()
++    # Canonical wire.rs: magic4/version_u32/log_t_u32/retired_u32.
++    if proof[:4] != b"MAGP" or int.from_bytes(proof[4:8], "little") != 1 or int.from_bytes(proof[8:12], "little") != log_t or int.from_bytes(proof[12:16], "little") != trace["retired_rv64i"]:
++        raise RuntimeError("native proof header/trace mismatch")
++    if (work / "vk.bin").stat().st_size > 4096:
++        raise RuntimeError("VK exceeds compact cap")
++    source = json.loads((work / "native/meta.json").read_bytes())["source"]
++    command([sys.executable, OUT / "account.py", work / "native", "--trace", work / "trace.json",
++             "--source", source, "--target-log", log_t], label + "/account")
++    put(work / "honest.json", {"native_verifier_exit": 0, "prover_self_verification": "required by source CLI before file writes",
++        "independent_expected_output": expected_output, "trace": trace, "vk_bytes": (work / "vk.bin").stat().st_size,
++        "files": [digest(work / name) for name in ["proof.bin", "public.json", "vk.bin", "trace.json"]],
++        "scope": "native controls and diagnostic profile, not soundness certificate"})
++    # Negative controls cover wire, public binding and budget equality. Selfcheck
++    # separately covers its cross-program key and 16 distributed proof flips.
++    bad = bytearray(proof)
++    bad[len(bad) // 2] ^= 1
++    (verify_dir / "bad-proof.bin").write_bytes(bad)
++    bad_proof_argv = list(verify_argv)
++    bad_proof_argv[6] = "bad-proof.bin"
++    command(bad_proof_argv, label + "/reject-proof", cwd=verify_dir, expected="nonzero")
++    altered = dict(public)
++    altered["output"] = (bytes([int(public["output"][:2], 16) ^ 1]) + bytes.fromhex(public["output"])[1:]).hex()
++    put(verify_dir / "bad-public.json", altered)
++    command([*verify_argv[:-1], "bad-public.json"], label + "/reject-output", cwd=verify_dir, expected="nonzero")
++    command([OUT / "bin/magnetar-verify", "--vk", "vk.bin", "--cycles", (1 << log_t) - 1,
++             "--proof", "proof.bin", "--public", "public.json"], label + "/reject-budget", cwd=verify_dir, expected="nonzero")
++    return work, source
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("stage", choices=["freeze", "calibrate", "e20"])
++    a = ap.parse_args()
++    if a.stage == "freeze":
++        freeze()
++    elif a.stage == "calibrate":
++        work, source = native_run(12, "calibration-e12")
++        command([sys.executable, OUT / "calibrate.py", work / "native", "--trace", work / "trace.json",
++                 "--source", source, "--target-log", 12], "calibration-canaries")
++        env = dict(ENV, GUEST_ELF=str(ROOT / "guests/fibonacci.elf"), GUEST_ELF2=str(ROOT / "guests/hot-cell-increment.elf"))
++        command(["bash", ROOT / "scripts/selfcheck.sh"], "selfcheck", env=env)
++    else:
++        for item in json.loads((OUT / "frozen.json").read_bytes())["binaries"]:
++            if digest(item["path"]) != item:
++                raise RuntimeError("frozen native binary changed")
++        work, _ = native_run(20, "e20")
++        put(OUT / "completed.json", {"status": "NATIVE_DIAGNOSTIC_COMPLETE", "receipt": str(work),
++            "security_bits_established": 0, "stop": "operator controls continuation; no tuning while gates open"})
++    print(json.dumps({"stage": a.stage, "status": "DONE"}), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/hierarchy.py b/artifacts/prover-rate/recovery-b/profile/hierarchy.py
+new file mode 100644
+index 0000000..fb7c51f
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/hierarchy.py
+@@ -0,0 +1,88 @@
++#!/usr/bin/env python3
++"""Hierarchical arrival-window accounting of original native-j output as data.
++
++Parents are inclusive. Siblings partition their parent, including residual tail.
++Never sum a parent with its descendants. Printed internal deltas have separate
++clocks, so use external event arrivals and independently sampled aggregate CPU.
++"""
++import argparse
++import json
++from pathlib import Path
++import re
++import account
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("run", type=Path)
++    ap.add_argument("--source", required=True)
++    ap.add_argument("--log", type=int, required=True)
++    ap.add_argument("--model", type=Path, required=True)
++    args = ap.parse_args()
++    run = args.run
++    meta = account.read_json(run / "native/meta.json")
++    final = account.read_json(run / "native/final.json")
++    events = account.read_lines(run / "native/events.jsonl")
++    samples = account.read_lines(run / "native/samples.jsonl")
++    trace = account.read_json(run / "trace.json")
++    top = account.check(meta, final, events, samples, trace, args.source, args.log)
++    models = {m["stage"]: m for m in account.read_json(args.model)["stage_models"]}
++    observations = samples + [e["snapshot"] for e in events if e.get("snapshot")]
++    marks = [(i, e, account.inherited.MARK.match(e["line"])) for i, e in enumerate(events)]
++    boundaries = [(i, e) for i, e, m in marks if m and m[1] in account.STAGES]
++    boundaries.append((len(events), dict(wall_s=final["elapsed_s"], snapshot=dict(cpu_s=final["cpu_s"]))))
++    before = dict(wall_s=0, snapshot=dict(cpu_s=0))
++    before_index = -1
++    output = []
++
++    def interval(label, left, right):
++        wall = right["wall_s"] - left["wall_s"]
++        cpu = right["snapshot"]["cpu_s"] - left["snapshot"]["cpu_s"]
++        if wall <= 0 or cpu < 0:
++            raise ValueError("nonpositive wall/decreasing CPU")
++        points = [s for s in observations if left["wall_s"] <= s["wall_s"] <= right["wall_s"]]
++        return dict(stage=label, inclusive=True, wall_s_arrival=wall, child_cpu_s_sampled=cpu,
++                    busy_parallelism=cpu / wall,
++                    stage_peak_rss_kib_lower_bound=max((s["rss_kib"] for s in points), default=None),
++                    threads_present_max=max((s["threads"] for s in points), default=None),
++                    exact_stage_peak_rss="UNKNOWN; sampled lower bound only")
++
++    for stage, (end_index, end) in zip(top["stages"], boundaries):
++        label = stage["stage"]
++        parent = interval(label, before, end)
++        parent["work_units_and_paper_construction_model"] = models[label]
++        child_marks = [(i, e, m[1]) for i, e, m in marks
++                       if before_index < i < end_index and m and m[1] not in account.STAGES]
++        # Mark arrival boundaries, not global sums of printed C3/VS deltas.
++        if child_marks:
++            children = []
++            left = before
++            previous_index = before_index
++            for index, marker, name in child_marks + [(end_index, end, "residual_tail")]:
++                child = interval(name, left, marker)
++                grand = [(i, e) for i, e, m in marks if previous_index < i < index
++                         and e["line"].startswith("[mpcs-timing]")
++                         and re.search(r"\s(?:[0-9]+\.[0-9]+\s+s|start)\s*$", e["line"])]
++                if grand:
++                    gleft = left
++                    grandchildren = []
++                    for _, e in grand:
++                        grandchildren.append(interval(e["line"].strip(), gleft, e))
++                        gleft = e
++                    grandchildren.append(interval("residual_tail", gleft, marker))
++                    child["children"] = grandchildren
++                children.append(child)
++                left, previous_index = marker, index
++            parent["children"] = children
++        output.append(parent)
++        before, before_index = end, end_index
++    print(json.dumps(dict(source=args.source, prover_sha256=meta["binary"]["sha256"],
++        trace=trace, whole_wall_s=final["elapsed_s"], whole_cpu_s=final["cpu_s"],
++        wait4_lifetime_peak_rss_kib=final["rss_kib_lifetime_peak"],
++        scope="inclusive asynchronous marker windows, CPU ticks and sampled RSS lower bounds; no exact stage RSS, security or speedup claim",
++        clock_resolution_s=1 / meta["tick_hz"], stage_models_scale="model ledger is e20 geometry; e12 receipt remains explicitly e12",
++        stages=output), indent=2, allow_nan=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/model_ledger.py b/artifacts/prover-rate/recovery-b/profile/model_ledger.py
+new file mode 100644
+index 0000000..4848a55
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/model_ledger.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""Source geometry and historical-diagnosis ledger; no timing extrapolation."""
++import csv
++import hashlib
++import json
++import math
++from pathlib import Path
++import re
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[5] / "frozen-78ae09d"
++OUT = Path(__file__).resolve().parent
++
++
++def identity(path):
++    p = Path(path)
++    return {"path": str(p), "bytes": p.stat().st_size,
++            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
++
++
++def main():
++    trace_lines = (OUT / "e20/trace.stdout.log").read_text().splitlines()
++    trace = json.loads(trace_lines[0])
++    if trace["log_t"] != 20 or trace["records"] != 1 << 20 or trace["retired_rv64i"] <= 1 << 19:
++        raise ValueError("not true e20 source work")
++    rel = {}
++    for line in trace_lines:
++        if line.startswith("REL "):
++            name = line.split()[1]
++            rel[name] = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", line)}
++    witness_line = next(line for line in trace_lines if line.startswith("WITNESS "))
++    witness = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", witness_line)}
++    mosaic_line = next(line for line in trace_lines if line.startswith("MOSAIC "))
++    mosaic = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", mosaic_line)}
++    components = [{k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", line)}
++                  for line in trace_lines if line.startswith("COMPONENT ")]
++    if len(components) != mosaic["components"] or sum(1 << c["log_bits"] for c in components) != mosaic["component_bits"]:
++        raise ValueError("source component counts do not reconcile")
++    stages = [
++        ("guest_exec", "retired RV64I instructions and padded micro rows", "guest execution/trace construction outside proof-only stopwatch", "mprove/src/protocol3.rs"),
++        ("build_vs", "rows * witness columns; sparse binary/field relation nonzeros", "dual SIMD R1CS shares one witness; paper5.1", "mprove/src/protocol3.rs"),
++        ("prepare_pcs", "components; logical/packed bits; packed F128 slots", "Mosaic packs direct+auxiliary segments before first challenge; virtual segments uncommitted; paper5.2,5.5step1", "mprove/src/pcs.rs"),
++        ("prove_vs", "T; two relation nonzero counts; logT instance rounds + row rounds", "two lockstep outer reductions, six terminal batch, shared inner, per-segment consistency; paper4.3,5.3", "mspartan/src/sparse_outer.rs"),
++        ("twist_regs", "T; address-bit domain6, split2, two reads/one write", "BinaryTwist one-hot register addresses and increments consume virtual values; paper4.4,5.5step3", "mprove/src/memwire.rs"),
++        ("twist_ram", "T; address-bit domain27, split3, one read/one write", "BinaryTwist mutable RAM and increments; paper4.4,5.5step4", "mprove/src/memwire.rs"),
++        ("tape", "T; input32bytes/output8bytes; tape components source geometry", "public-input/output consistency; no separate paper tape timing row", "mprove/src/memstages.rs"),
++        ("scan", "T; synthetic2-cell link", "I/O consistency implementation step; no separate paper stopwatch", "mprove/src/c3.rs"),
++        ("state", "T; state width a_rom+33; adjacency and boundary binding", "fetch/decode/execute adjacency and public boundaries; paper5.1 next MLE/lemma5", "mprove/src/state_continuity.rs"),
++        ("shift", "T;64bit source words; routing selectors", "BinaryRouter shift outputs consume VS claim and reduce to source/selector claims; paper5.4", "mprove/src/memwire_stages.rs"),
++        ("store", "T; four width cases;three low address bits", "BinaryRouter subword store consumes RAM increment claim; paper5.4", "mprove/src/memwire_stages.rs"),
++        ("shout", "T;ROM address bits6;one-hot support", "BinaryShout lookup and exact-one refinement, consuming bytecode/register-index/selectors; paper4.4,5.5step6", "mprove/src/memstages.rs"),
++        ("assemble", "source claim/component geometry; actual claim count UNKNOWN", "lift all remaining claims and batch into one evaluation; paper5.2,5.5step7", "mprove/src/c3.rs"),
++        ("pcs", "packed F128 slots;S149;rho1/8;source-derived dims", "Mosaic batch+ring switching+one Ligerito evaluation; paper5.2", "mprove/src/pcs.rs"),
++        ("rom_open", "ROM key/table geometry", "current separate preprocessed ROM evaluation; literal-one-total-evaluation gap stays open", "mprove/src/c3.rs"),
++        ("ram0_open", "initial memory key/table geometry", "current separate preprocessed RAM0 evaluation; literal-one-total-evaluation gap stays open", "mprove/src/c3.rs"),
++        ("serialize", "actual proof bytes UNKNOWN pending proof completion", "canonical proof encoding; no paper separate timing row", "mprove/src/wire.rs"),
++        ("cli_tail_selfverify_io", "native internal verification/file writes", "outside paper proving-only stopwatch", "mprove/src/bin/magnetar-prove.rs")]
++    historical = list(csv.DictReader((ROOT / "benches/after-vsouter/stages.csv").open()))
++    values = {int(r["point_log2_t"]): float(r["seconds"]) for r in historical
++              if r["guest"] == "verify-scale" and r["stage"] == "vs:outer"}
++    raw_ratio = values[16] / values[14]
++    rc3 = (OUT / "historical-rc3-Cargo.toml").read_text()
++    if not re.search(r"(?m)^opt-level\s*=\s*3\s*$", rc3):
++        raise ValueError("rc3 opt3 source not confirmed")
++    sources = [ROOT / "crates" / path for _, _, _, path in stages]
++    sources += [ROOT / "Cargo.toml", ROOT / "Cargo.lock", ROOT / "crates/mpcs/src/params.rs",
++                ROOT / "benches/after-vsouter/stages.csv", ROOT / "benches/after-vsouter/summary.csv",
++                ROOT / "benches/c3-scale-20261020/table.md", ROOT / "CHECK-DISPUTE.md",
++                OUT / "historical-rc3-Cargo.toml", Path('/home/agent/inputs/sources/magnetar-2026-2423.txt')]
++    ledger = {"kind": "evidence", "baseline_source": "78ae09dd3286bb623dd6389ac119350f58335773",
++        "actual_parameters": {"queries": 149, "rate": "1/8", "established_security_bits": 0,
++            "per_level_query_bits_conditional": 149 * math.log2(16/9),
++            "ten_level_union_bits_conditional": 149 * math.log2(16/9) - math.log2(10)},
++        "trace": trace, "relations": rel, "witness": witness, "mosaic": mosaic,
++        "mosaic_source_line": mosaic_line, "components": components,
++        "work_unit_scope": "logical geometry; not measured arithmetic operation counts; F256 multiply counts UNKNOWN",
++        "paper": {"version": "mounted revised2026-10-15 Magnetar ePrint2026/2423", "url": "https://eprint.iacr.org/2026/2423.pdf",
++            "text_sha256": identity('/home/agent/inputs/sources/magnetar-2026-2423.txt')["sha256"], "pdf_sha256": "UNKNOWN; PDF bytes not mounted",
++            "printed_pages": {"Mosaic": [26, 27, 28], "VirtualSpartan": [28, 29, 30], "Router": [30, 31, 32], "Construction3": [33,34], "setup": [35], "tables2and3": [36,37]},
++            "hardware": "12M4Max performance cores;128GiB;single prover;median3afterwarmup;120bit proven proximity regime",
++            "fibonacci_e20_cycles_per_s": 7540000, "fibonacci_e22_cycles_per_s": 8730000,
++            "fibonacci_e20_proof_s_derived_from_rounded_rate": (1 << 20) / 7540000,
++            "stage_stopwatches": "UNKNOWN; paper does not publish per-stage CPU/RSS stopwatch data",
++            "scope": "proof-only rate versus end-to-end rate separate; baseline runs fill>=98.8%;our trace69.87%active"},
++        "stage_models": [{"stage": s, "source_work_units": w, "paper_model": m, "code": "crates/" + c,
++                          "wall_s": "UNKNOWN; run pending", "cpu_s": "UNKNOWN; run pending",
++                          "stage_peak_rss_exact": "UNKNOWN; only samples planned"} for s, w, m, c in stages],
++        "diagnosis_independent_lines": {
++            "rc3_opt_level3": {"source": "112c26573e242ca91f60ab1f885e1ca956c6faac:Cargo.toml", "opt_level": 3,
++                "artifact": identity(OUT/'historical-rc3-Cargo.toml'), "binary_compiler_hardware": "UNKNOWN; source configuration only"},
++            "outer_1_92": {"workload": "historical verify-scale;seed_a2640/10576;retired15867/63483;T2^14/2^16",
++                "seconds_by_logT": values, "raw_fourfold_step_ratio": raw_ratio,
++                "doublings": 2, "per_true_doubling": raw_ratio ** 0.5,
++                "historical_hardware_description": "32core Ryzen;16GiB cgroup;shared/noisy host;exact CPU quota UNKNOWN",
++                "source_commit_binary_elf_seed_sha256_binding": "UNKNOWN;cannot attribute to exact22a rc3",
++                "dispute": "c309bb08b9af unresolved;this arithmetic is not referee ruling"},
++            "roughly_1000x": {"status": "UNBOUND historical diagnosis", "exact_source_workload_hardware_stopwatch": "UNKNOWN",
++                "not_confirmed_by_new_different_host_point": True},
++            "current_vs_paper": {"status": "UNKNOWN; native proof pending; only descriptive ratios allowed later",
++                "controlled_speedup": "UNESTABLISHED; different source/hardware/security/occupancy/stopwatch"}},
++        "source_identities": [identity(p) for p in dict.fromkeys(sources)]}
++    print(json.dumps(ledger, indent=2, allow_nan=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/publication.py b/artifacts/prover-rate/recovery-b/profile/publication.py
+new file mode 100644
+index 0000000..138593f
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/publication.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""Prepare complete immutable Knowledge-page blocks without sending messages.
++
++Transport is performed by the harness knowledge_record tool. Binary artifacts
++are deduplicated by SHA256 and represented as base64 parts. Every text/code
++file has one fenced block on its own <file>.md page. This script never reads a
++foreign sandbox or alters a live native receipt.
++"""
++import base64
++import hashlib
++import gzip
++import json
++from pathlib import Path
++import tarfile
++
++OUT = Path(__file__).resolve().parent
++PREFIX = "pages/magnetar-rust-sandbox/artifacts/prover-rate/recovery-b/profile/"
++
++
++def main():
++    dest = OUT / "knowledge-export"
++    dest.mkdir(exist_ok=True)
++    for stale in dest.glob("packet-*.txt"):
++        stale.unlink()
++    # Freeze executable bytes as well as their exact rerun identities.
++    archive = OUT / "frozen-native-binaries.tar.gz"
++    if not archive.exists():
++        with tarfile.open(archive, "w:gz") as tar:
++            for p in sorted((OUT / "bin").iterdir()):
++                tar.add(p, arcname="bin/" + p.name)
++    manifest = []
++    pages = []
++    binary_seen = {}
++    for path in sorted(OUT.rglob("*")):
++        rel = str(path.relative_to(OUT))
++        if not path.is_file() or any(s in path.parts for s in ("__pycache__", "knowledge-export", "bin")):
++            continue
++        # The owned live run is persisted through immutable checkpoints.
++        if rel.startswith("e20/") or rel.startswith("e20-controller.") or rel.startswith("supervisor."):
++            continue
++        data = path.read_bytes()
++        entry = dict(file=rel, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
++        try:
++            text = data.decode("utf-8")
++            if "\x00" in text:
++                raise UnicodeError("binary")
++        except UnicodeError:
++            compressed = gzip.compress(data, mtime=0)
++            if len(compressed) < len(data):
++                data = compressed
++                entry["compression"] = "gzip"
++            entry["transport_bytes"] = len(data)
++            if entry["sha256"] in binary_seen:
++                entry["binary_parts"] = binary_seen[entry["sha256"]]
++            else:
++                parts = []
++                for i in range(0, len(data), 48000):
++                    name = f"binary-parts/{entry['sha256']}.part{i // 48000:04d}.b64"
++                    content = base64.b64encode(data[i:i + 48000]).decode() + "\n"
++                    pages.append((name, content))
++                    parts.append(name)
++                binary_seen[entry["sha256"]] = parts
++                entry["binary_parts"] = parts
++        else:
++            pages.append((rel, text))
++            entry["text_page"] = rel + ".md"
++        manifest.append(entry)
++    pages.append(("delivery-manifest.json", json.dumps(manifest, indent=2) + "\n"))
++    # Keep transport packets comfortably below individual tool output limits.
++    packets = []
++    current = ""
++    index = []
++    for name, text in pages:
++        fence = "```"
++        while fence in text:
++            fence += "`"
++        block = f"---FILE: {PREFIX}{name}.md---\n{fence}\n{text}\n{fence}\n---END FILE---\n"
++        if len(current) + len(block) > 130000 and current:
++            packets.append(current)
++            current = ""
++        current += block
++        index.append(dict(path=PREFIX + name + ".md", packet=len(packets), sha256=hashlib.sha256(text.encode()).hexdigest()))
++    if current:
++        packets.append(current)
++    for i, text in enumerate(packets):
++        (dest / f"packet-{i:04d}.txt").write_text(text)
++    (dest / "index.json").write_text(json.dumps(index, indent=2) + "\n")
++    print(json.dumps(dict(files=len(manifest), pages=len(pages), packets=len(packets))))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/rehydrate.py b/artifacts/prover-rate/recovery-b/profile/rehydrate.py
+new file mode 100644
+index 0000000..0c9bf2a
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/rehydrate.py
+@@ -0,0 +1,42 @@
++#!/usr/bin/env python3
++"""Restore fenced Knowledge exports with exact byte lengths and hashes.
++
++Usage: rehydrate.py EXPORTED_PROFILE_PAGE_DIRECTORY OUTPUT_DIRECTORY
++The export directory contains <file>.md plus binary-parts/*.b64.md.
++"""
++import base64
++import hashlib
++import gzip
++import json
++from pathlib import Path
++import sys
++
++
++def body(path):
++    lines = path.read_text().splitlines(keepends=True)
++    start = next(i for i, s in enumerate(lines) if s.startswith("```"))
++    fence = lines[start].strip()
++    end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == fence)
++    return "".join(lines[start + 1:end])
++
++
++def main():
++    exported, out = map(Path, sys.argv[1:])
++    manifest = json.loads(body(exported / "delivery-manifest.json.md"))
++    for item in manifest:
++        if "text_page" in item:
++            data = body(exported / item["text_page"]).encode()[:item["bytes"]]
++        else:
++            data = b"".join(base64.b64decode(body(exported / (p + ".md"))) for p in item["binary_parts"])
++            if item.get("compression") == "gzip":
++                data = gzip.decompress(data)
++        if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
++            raise ValueError("restored byte/hash mismatch: " + item["file"])
++        target = out / item["file"]
++        target.parent.mkdir(parents=True, exist_ok=True)
++        target.write_bytes(data)
++    print("KNOWLEDGE_REHYDRATION_PASS files=" + str(len(manifest)))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/supervise.py b/artifacts/prover-rate/recovery-b/profile/supervise.py
+new file mode 100644
+index 0000000..3ae8680
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/supervise.py
+@@ -0,0 +1,124 @@
++#!/usr/bin/env python3
++"""Own one current native run; retain immutable checkpoints while it continues.
++
++The measurement engine is the recovered native-j.py. This supervisor never
++alters protocol source, duplicates an existing run, or reads another process.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import time
++
++OUT = Path(__file__).resolve().parent
++REPO = OUT.parents[3]
++SOURCE = REPO.parent / "frozen-78ae09d"
++BASE = "78ae09dd3286bb623dd6389ac119350f58335773"
++
++
++def digest(path):
++    p = Path(path)
++    data = p.read_bytes()
++    return dict(path=str(p), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
++
++
++def put(path, data):
++    path.write_text(json.dumps(data, indent=2) + "\n")
++
++
++def git(*args):
++    return subprocess.check_output(["git", "-C", str(SOURCE), *args], text=True).strip()
++
++
++def checkpoint(index, child):
++    dest = OUT / "checkpoints" / f"{index:04d}"
++    dest.mkdir(parents=True, exist_ok=False)
++    files = []
++    run = OUT / "e20"
++    # Capture completed JSONL records, preserving live files separately.
++    for p in sorted(run.rglob("*")) if run.exists() else []:
++        if not p.is_file() or p.name.endswith(".bin"):
++            continue
++        data = p.read_bytes()
++        truncated = False
++        if p.suffix == ".jsonl" and data and not data.endswith(b"\n"):
++            data = data[:data.rfind(b"\n") + 1]
++            truncated = True
++        target = dest / p.relative_to(run)
++        target.parent.mkdir(parents=True, exist_ok=True)
++        target.write_bytes(data)
++        files.append(dict(relative=str(p.relative_to(run)), bytes=len(data),
++                          sha256=hashlib.sha256(data).hexdigest(),
++                          removed_inflight_jsonl_tail=truncated))
++    put(dest / "checkpoint.json", dict(
++        utc=time.strftime("%FT%TZ", time.gmtime()), controller_pid=child.pid,
++        controller_exit=child.returncode, final_receipt_present=(run / "native/final.json").exists(),
++        status="2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; reason=run pending"
++        if not (run / "native/final.json").exists() else "native final receipt available; assess it",
++        files=files, sampling="non-atomic sequential snapshot; source native receipts authoritative"))
++    # Publish only this immutable checkpoint; configured disco refspec only.
++    commands = [["git", "-C", str(REPO), "add", str(dest)],
++                ["git", "-C", str(REPO), "commit", "-m", f"Preserve current-release e20 checkpoint {index}"],
++                ["git", "-C", str(REPO), "push"]]
++    with (dest / "publication.log").open("w") as log:
++        for argv in commands:
++            log.write(json.dumps(argv) + "\n")
++            log.flush()
++            result = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT)
++            log.write(f"exit={result.returncode}\n")
++            log.flush()
++            if result.returncode:
++                break
++
++
++def main():
++    if (OUT / "e20").exists() or (OUT / "supervisor-launch.json").exists():
++        raise RuntimeError("existing run/launch; refuse any duplicate proof")
++    if git("rev-parse", "HEAD") != BASE or git("diff", BASE, "--", "Cargo.toml", "Cargo.lock", ".cargo", "crates", "vendor", "guests"):
++        raise RuntimeError("frozen source changed")
++    frozen = json.loads((OUT / "frozen.json").read_text())
++    for item in frozen["binaries"]:
++        if digest(item["path"]) != item:
++            raise RuntimeError("frozen binary changed")
++    put(OUT / "pre-e20-freeze.json", dict(
++        source=BASE, source_tree=git("rev-parse", "HEAD^{tree}"),
++        crates_tree=git("rev-parse", "HEAD:crates"), source_status=git("status", "--porcelain"),
++        compiler_and_hardware=json.loads((OUT / "hardware-build-freeze.json").read_text()),
++        binaries=frozen["binaries"], seed=digest(OUT / "input.bin"),
++        elf=digest(SOURCE / "guests/scale/bin/fibonacci-scale.e20.elf"),
++        freeze=digest(OUT / "frozen.json"), source_manifest=digest(OUT / "source-sha256.json"),
++        scripts=[digest(OUT / n) for n in ["driver.py", "native-j.py", "account.py", "calibrate.py", "supervise.py"]],
++        utc=time.strftime("%FT%TZ", time.gmtime()),
++        proof_count_scope="one true e20 workload; selfcheck previously used a short padded e20 budget"))
++    argv = [sys.executable, str(OUT / "driver.py"), "e20"]
++    with (OUT / "e20-controller.stdout.log").open("wb") as so, (OUT / "e20-controller.stderr.log").open("wb") as se:
++        child = subprocess.Popen(argv, cwd=SOURCE, stdout=so, stderr=se)
++        put(OUT / "supervisor-launch.json", dict(argv=argv, cwd=str(SOURCE),
++            supervisor_pid=os.getpid(), controller_pid=child.pid,
++            utc=time.strftime("%FT%TZ", time.gmtime()), no_timeout=True, source=BASE))
++        # Wait for own sampler metadata, then preserve the first checkpoint.
++        while not (OUT / "e20/native/meta.json").exists():
++            try:
++                child.wait(timeout=0.2)
++                break
++            except subprocess.TimeoutExpired:
++                pass
++        index = 0
++        checkpoint(index, child)
++        while child.returncode is None:
++            try:
++                child.wait(timeout=60)
++            except subprocess.TimeoutExpired:
++                pass
++            index += 1
++            checkpoint(index, child)
++        put(OUT / "supervisor-final.json", dict(controller_exit=child.returncode,
++            final_checkpoint=index, utc=time.strftime("%FT%TZ", time.gmtime())))
++        return child.returncode
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/artifacts/prover-rate/recovery-b/profile/trace_receipt.rs b/artifacts/prover-rate/recovery-b/profile/trace_receipt.rs
+new file mode 100644
+index 0000000..89759b1
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/trace_receipt.rs
+@@ -0,0 +1,60 @@
++//! Source-bound execution receipt, not a proof or soundness claim.
++use std::process::ExitCode;
++
++fn main() -> ExitCode {
++    match run() {
++        Ok(()) => ExitCode::SUCCESS,
++        Err(e) => {
++            eprintln!("trace receipt: {e}");
++            ExitCode::FAILURE
++        }
++    }
++}
++
++fn run() -> Result<(), String> {
++    let args: Vec<_> = std::env::args().collect();
++    if args.len() != 4 {
++        return Err("usage: trace_receipt_j ELF INPUT CYCLES".into());
++    }
++    let bytes = std::fs::read(&args[1]).map_err(|e| e.to_string())?;
++    let input = std::fs::read(&args[2]).map_err(|e| e.to_string())?;
++    let budget: u64 = args[3].parse().map_err(|e| format!("{e}"))?;
++    if input.len() != 32 {
++        return Err("expected 32 input bytes".into());
++    }
++    let seed: [u8; 32] = input.try_into().unwrap();
++    let prog = mvm::elf::load(&bytes).map_err(|e| format!("{e:?}"))?;
++    let exp = mvm::virt::expand(&prog).map_err(|e| format!("{e:?}"))?;
++    let (records, output) = mprove::protocol3::run_guest_with_end(&prog, &exp, seed, budget)?;
++    let first_halt = records.iter().position(|r| r.halted).ok_or("no halt")?;
++    let retired = records[first_halt].retired;
++    let output_hex: String = output.iter().map(|b| format!("{b:02x}")).collect();
++    println!("{{\"records\":{},\"log_t\":{},\"active_micro_rows\":{},\"first_halt_index\":{},\"halted_rows\":{},\"retired_rv64i\":{},\"active_fraction\":{},\"a_rom\":{},\"step_record_bytes\":{},\"output\":\"{}\"}}",
++        records.len(), records.len().trailing_zeros(), first_halt, first_halt,
++        records.iter().filter(|r| r.halted).count(), retired,
++        first_halt as f64 / records.len() as f64, exp.a_rom,
++        std::mem::size_of::<mvm::micro::StepRecord>(), output_hex);
++    let log_t = records.len().trailing_zeros();
++    let (dual, _, w_vars) = mprove::protocol3::build_dual_relation(exp.a_rom, log_t)?;
++    for (name, rel) in [("binary", &dual.bin), ("field", &dual.fld)] {
++        println!("REL {name} log_q={} log_m={} w_vars={} x_vars={} nnz_a={} nnz_b={} nnz_c={}",
++            rel.log_q, rel.base.log_m, rel.base.w_vars, rel.base.x_vars,
++            rel.base.a.entries.len(), rel.base.b.entries.len(), rel.base.c.entries.len());
++    }
++    println!("WITNESS rows={} columns={} bits={}", records.len(), w_vars,
++        records.len() as u128 * w_vars as u128);
++    let extras = mprove::c3::stage_extra_lens(log_t,
++        output.len().max(1).next_power_of_two().trailing_zeros(), exp.a_rom);
++    let (ml, codes, l) = mprove::pcs::mosaic_layout_for(exp.a_rom, log_t, &extras)?;
++    let total_component_bits: u128 = (0..ml.n_components()).map(|i| 1u128 << ml.log_len(i)).sum();
++    println!("MOSAIC log_bits={} bits={} packed_f128={} components={} component_bits={} params={:?}",
++        l, 1u128 << l, 1u128 << (l - mpcs::ringswitch::PACK_VARS), ml.n_components(),
++        total_component_bits, mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32));
++    for (i, code) in codes.iter().enumerate() {
++        println!("COMPONENT index={i} code={code} log_bits={}", ml.log_len(i));
++    }
++    if records.len() != budget as usize || first_halt <= records.len() / 2 {
++        return Err("trace is not a full-length active target bucket".into());
++    }
++    Ok(())
++}

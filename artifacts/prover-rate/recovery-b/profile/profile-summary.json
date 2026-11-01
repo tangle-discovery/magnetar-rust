@@ -1,0 +1,22 @@
+{
+  "status": "CURRENT_RELEASE_NATIVE_PROFILE_COMPLETE",
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "wall_s": 476.8538354839998,
+  "child_cpu_s": 2047.9362390000001,
+  "lifetime_peak_rss_kib": 6846404,
+  "average_parallelism": 4.294683373829581,
+  "proof_bytes": 905316,
+  "stage_count": 18,
+  "hierarchical_second_level_count": 87,
+  "true_e20_runs": 1,
+  "native_honest_and_five_rejections": "PASS",
+  "established_security_bits": 0,
+  "outside_soundness": "UNKNOWN",
+  "rerun_argv": [
+    "python3",
+    "artifacts/prover-rate/recovery-b/profile/check_delivered.py",
+    "--profile",
+    "artifacts/prover-rate/recovery-b/profile"
+  ],
+  "expected": "CURRENT_RELEASE_PROFILE_DELIVERED_PASS"
+}

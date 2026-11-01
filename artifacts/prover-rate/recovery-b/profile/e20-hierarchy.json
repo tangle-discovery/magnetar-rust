@@ -1,0 +1,1772 @@
+{
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "prover_sha256": "696bef0a540a342019058203133054d95c594cc5ea74bac2323c330740338b26",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "whole_wall_s": 476.8538354839998,
+  "whole_cpu_s": 2047.9362390000001,
+  "wait4_lifetime_peak_rss_kib": 6846404,
+  "scope": "inclusive asynchronous marker windows, CPU ticks and sampled RSS lower bounds; no exact stage RSS, security or speedup claim",
+  "clock_resolution_s": 0.01,
+  "stage_models_scale": "model ledger is e20 geometry; e12 receipt remains explicitly e12",
+  "stages": [
+    {
+      "stage": "guest_exec",
+      "inclusive": true,
+      "wall_s_arrival": 0.17234727400000338,
+      "child_cpu_s_sampled": 0.14,
+      "busy_parallelism": 0.812313399282412,
+      "stage_peak_rss_kib_lower_bound": 129956,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "guest_exec",
+        "source_work_units": "retired RV64I instructions and padded micro rows",
+        "paper_model": "guest execution/trace construction outside proof-only stopwatch",
+        "code": "crates/mprove/src/protocol3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "build_vs",
+      "inclusive": true,
+      "wall_s_arrival": 10.834202243000163,
+      "child_cpu_s_sampled": 10.83,
+      "busy_parallelism": 0.9996121317559049,
+      "stage_peak_rss_kib_lower_bound": 749964,
+      "threads_present_max": 1,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "build_vs",
+        "source_work_units": "rows * witness columns; sparse binary/field relation nonzeros",
+        "paper_model": "dual SIMD R1CS shares one witness; paper5.1",
+        "code": "crates/mprove/src/protocol3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "prepare_pcs",
+      "inclusive": true,
+      "wall_s_arrival": 27.692160525999952,
+      "child_cpu_s_sampled": 75.8,
+      "busy_parallelism": 2.7372367688260355,
+      "stage_peak_rss_kib_lower_bound": 6846816,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "prepare_pcs",
+        "source_work_units": "components; logical/packed bits; packed F128 slots",
+        "paper_model": "Mosaic packs direct+auxiliary segments before first challenge; virtual segments uncommitted; paper5.2,5.5step1",
+        "code": "crates/mprove/src/pcs.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "pcs:build_g",
+          "inclusive": true,
+          "wall_s_arrival": 16.978144583999892,
+          "child_cpu_s_sampled": 16.990000000000002,
+          "busy_parallelism": 1.0006982751231417,
+          "stage_peak_rss_kib_lower_bound": 2787420,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "pcs:pack",
+          "inclusive": true,
+          "wall_s_arrival": 0.027731622999908723,
+          "child_cpu_s_sampled": 0.019999999999999574,
+          "busy_parallelism": 0.7211983229422022,
+          "stage_peak_rss_kib_lower_bound": 2290872,
+          "threads_present_max": 1,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "pcs:commit",
+          "inclusive": true,
+          "wall_s_arrival": 10.647565485000086,
+          "child_cpu_s_sampled": 58.75,
+          "busy_parallelism": 5.517693230698128,
+          "stage_peak_rss_kib_lower_bound": 6846816,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.03871883400006482,
+          "child_cpu_s_sampled": 0.03999999999999204,
+          "busy_parallelism": 1.0330889613030465,
+          "stage_peak_rss_kib_lower_bound": 2815880,
+          "threads_present_max": 1,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "prove_vs",
+      "inclusive": true,
+      "wall_s_arrival": 84.50839646299983,
+      "child_cpu_s_sampled": 627.88,
+      "busy_parallelism": 7.429794272275698,
+      "stage_peak_rss_kib_lower_bound": 2885704,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "prove_vs",
+        "source_work_units": "T; two relation nonzero counts; logT instance rounds + row rounds",
+        "paper_model": "two lockstep outer reductions, six terminal batch, shared inner, per-segment consistency; paper4.3,5.3",
+        "code": "crates/mspartan/src/sparse_outer.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "vs:z_tables",
+          "inclusive": true,
+          "wall_s_arrival": 0.03991760999997496,
+          "child_cpu_s_sampled": 0.04000000000000625,
+          "busy_parallelism": 1.002064001327518,
+          "stage_peak_rss_kib_lower_bound": 2816788,
+          "threads_present_max": 1,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "vs:outer",
+          "inclusive": true,
+          "wall_s_arrival": 83.36721471200008,
+          "child_cpu_s_sampled": 625.98,
+          "busy_parallelism": 7.50870713580281,
+          "stage_peak_rss_kib_lower_bound": 2885704,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "vs:minner_prep",
+          "inclusive": true,
+          "wall_s_arrival": 0.01048540099964157,
+          "child_cpu_s_sampled": 0.009999999999990905,
+          "busy_parallelism": 0.9537069684156803,
+          "stage_peak_rss_kib_lower_bound": 2821004,
+          "threads_present_max": 1,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "vs:vw",
+          "inclusive": true,
+          "wall_s_arrival": 0.017985121000037907,
+          "child_cpu_s_sampled": 0.05000000000006821,
+          "busy_parallelism": 2.7800758193377084,
+          "stage_peak_rss_kib_lower_bound": 2821112,
+          "threads_present_max": 8,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "vs:segs",
+          "inclusive": true,
+          "wall_s_arrival": 1.0718425459999708,
+          "child_cpu_s_sampled": 1.7999999999999545,
+          "busy_parallelism": 1.6793511385766577,
+          "stage_peak_rss_kib_lower_bound": 2853852,
+          "threads_present_max": 8,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.0009510730001238699,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2819056,
+          "threads_present_max": 1,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "twist_regs",
+      "inclusive": true,
+      "wall_s_arrival": 41.78425633200004,
+      "child_cpu_s_sampled": 97.75999999999999,
+      "busy_parallelism": 2.3396371883046174,
+      "stage_peak_rss_kib_lower_bound": 3425460,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "twist_regs",
+        "source_work_units": "T; address-bit domain6, split2, two reads/one write",
+        "paper_model": "BinaryTwist one-hot register addresses and increments consume virtual values; paper4.4,5.5step3",
+        "code": "crates/mprove/src/memwire.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "ram:presims",
+          "inclusive": true,
+          "wall_s_arrival": 0.07230492400003641,
+          "child_cpu_s_sampled": 0.08000000000004093,
+          "busy_parallelism": 1.106425338335196,
+          "stage_peak_rss_kib_lower_bound": 2841800,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:priors",
+          "inclusive": true,
+          "wall_s_arrival": 0.5844143519998397,
+          "child_cpu_s_sampled": 0.5900000000000318,
+          "busy_parallelism": 1.009557684511132,
+          "stage_peak_rss_kib_lower_bound": 2933752,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:i1i2i3",
+          "inclusive": true,
+          "wall_s_arrival": 14.06945501500013,
+          "child_cpu_s_sampled": 40.59999999999991,
+          "busy_parallelism": 2.8856839128960057,
+          "stage_peak_rss_kib_lower_bound": 3179604,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:incw",
+          "inclusive": true,
+          "wall_s_arrival": 3.3815491360001033,
+          "child_cpu_s_sampled": 21.040000000000077,
+          "busy_parallelism": 6.222000377284902,
+          "stage_peak_rss_kib_lower_bound": 3425460,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.0007354889999078296,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2901396,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[0]",
+          "inclusive": true,
+          "wall_s_arrival": 5.635461230000146,
+          "child_cpu_s_sampled": 5.639999999999986,
+          "busy_parallelism": 1.0008053945923145,
+          "stage_peak_rss_kib_lower_bound": 3228828,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[0]",
+          "inclusive": true,
+          "wall_s_arrival": 1.2496680519998336,
+          "child_cpu_s_sampled": 1.240000000000009,
+          "busy_parallelism": 0.9922635039086157,
+          "stage_peak_rss_kib_lower_bound": 2966652,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.9306931549999717,
+          "child_cpu_s_sampled": 4.7999999999999545,
+          "busy_parallelism": 5.1574463336416185,
+          "stage_peak_rss_kib_lower_bound": 3228828,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.0007819070001460204,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2902156,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[1]",
+          "inclusive": true,
+          "wall_s_arrival": 5.667785295999693,
+          "child_cpu_s_sampled": 5.669999999999959,
+          "busy_parallelism": 1.000390752981033,
+          "stage_peak_rss_kib_lower_bound": 3228828,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[1]",
+          "inclusive": true,
+          "wall_s_arrival": 1.2884984380002606,
+          "child_cpu_s_sampled": 1.3000000000000682,
+          "busy_parallelism": 1.008926329796455,
+          "stage_peak_rss_kib_lower_bound": 2966652,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.9635717050000494,
+          "child_cpu_s_sampled": 4.909999999999968,
+          "busy_parallelism": 5.095624928089515,
+          "stage_peak_rss_kib_lower_bound": 3275184,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[2]",
+          "inclusive": true,
+          "wall_s_arrival": 0.0010108229998877505,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2902676,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[2]",
+          "inclusive": true,
+          "wall_s_arrival": 5.57619630399995,
+          "child_cpu_s_sampled": 5.580000000000041,
+          "busy_parallelism": 1.000682130935269,
+          "stage_peak_rss_kib_lower_bound": 3228828,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[2]",
+          "inclusive": true,
+          "wall_s_arrival": 1.3027874949998477,
+          "child_cpu_s_sampled": 1.3099999999999454,
+          "busy_parallelism": 1.0055362098790321,
+          "stage_peak_rss_kib_lower_bound": 2966652,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[2]",
+          "inclusive": true,
+          "wall_s_arrival": 0.9484854070001347,
+          "child_cpu_s_sampled": 4.8799999999999955,
+          "busy_parallelism": 5.145044893663084,
+          "stage_peak_rss_kib_lower_bound": 3294372,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.11085760400010258,
+          "child_cpu_s_sampled": 0.12000000000000455,
+          "busy_parallelism": 1.0824697239523011,
+          "stage_peak_rss_kib_lower_bound": 2912200,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "twist_ram",
+      "inclusive": true,
+      "wall_s_arrival": 62.53324529800011,
+      "child_cpu_s_sampled": 221.16999999999996,
+      "busy_parallelism": 3.5368386679121104,
+      "stage_peak_rss_kib_lower_bound": 3441132,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "twist_ram",
+        "source_work_units": "T; address-bit domain27, split3, one read/one write",
+        "paper_model": "BinaryTwist mutable RAM and increments; paper4.4,5.5step4",
+        "code": "crates/mprove/src/memwire.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "ram:presims",
+          "inclusive": true,
+          "wall_s_arrival": 0.05133333100002346,
+          "child_cpu_s_sampled": 0.04000000000007731,
+          "busy_parallelism": 0.779220814641057,
+          "stage_peak_rss_kib_lower_bound": 2819236,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:priors",
+          "inclusive": true,
+          "wall_s_arrival": 0.28802925799982404,
+          "child_cpu_s_sampled": 0.2999999999999545,
+          "busy_parallelism": 1.0415608542106434,
+          "stage_peak_rss_kib_lower_bound": 2916460,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:i1i2i3",
+          "inclusive": true,
+          "wall_s_arrival": 21.49075147900021,
+          "child_cpu_s_sampled": 91.54999999999995,
+          "busy_parallelism": 4.259972020497211,
+          "stage_peak_rss_kib_lower_bound": 3195332,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:incw",
+          "inclusive": true,
+          "wall_s_arrival": 2.47956573700003,
+          "child_cpu_s_sampled": 15.620000000000005,
+          "busy_parallelism": 6.299490175605623,
+          "stage_peak_rss_kib_lower_bound": 3408356,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.9241936929997792,
+          "child_cpu_s_sampled": 5.3700000000000045,
+          "busy_parallelism": 5.81047029499831,
+          "stage_peak_rss_kib_lower_bound": 3441132,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[0]",
+          "inclusive": true,
+          "wall_s_arrival": 9.182993812999939,
+          "child_cpu_s_sampled": 9.180000000000064,
+          "busy_parallelism": 0.9996739829013456,
+          "stage_peak_rss_kib_lower_bound": 3211740,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[0]",
+          "inclusive": true,
+          "wall_s_arrival": 3.4884887309999613,
+          "child_cpu_s_sampled": 3.490000000000009,
+          "busy_parallelism": 1.000433215961576,
+          "stage_peak_rss_kib_lower_bound": 2949576,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[0]",
+          "inclusive": true,
+          "wall_s_arrival": 6.522771541000111,
+          "child_cpu_s_sampled": 41.629999999999995,
+          "busy_parallelism": 6.382256336639537,
+          "stage_peak_rss_kib_lower_bound": 3408384,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.0003352550002091448,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2884240,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[1]",
+          "inclusive": true,
+          "wall_s_arrival": 8.436569406999752,
+          "child_cpu_s_sampled": 8.449999999999932,
+          "busy_parallelism": 1.0015919495653098,
+          "stage_peak_rss_kib_lower_bound": 3211768,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[1]",
+          "inclusive": true,
+          "wall_s_arrival": 3.428596665999976,
+          "child_cpu_s_sampled": 3.4200000000000728,
+          "busy_parallelism": 0.9974926575397005,
+          "stage_peak_rss_kib_lower_bound": 2949604,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[1]",
+          "inclusive": true,
+          "wall_s_arrival": 5.969357392000347,
+          "child_cpu_s_sampled": 41.84999999999991,
+          "busy_parallelism": 7.010804891006177,
+          "stage_peak_rss_kib_lower_bound": 3394884,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.2702589949999492,
+          "child_cpu_s_sampled": 0.2699999999999818,
+          "busy_parallelism": 0.9990416785203858,
+          "stage_peak_rss_kib_lower_bound": 3277296,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "tape",
+      "inclusive": true,
+      "wall_s_arrival": 74.50236625999969,
+      "child_cpu_s_sampled": 407.26,
+      "busy_parallelism": 5.466403557958639,
+      "stage_peak_rss_kib_lower_bound": 4820408,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "tape",
+        "source_work_units": "T; input32bytes/output8bytes; tape components source geometry",
+        "paper_model": "public-input/output consistency; no separate paper tape timing row",
+        "code": "crates/mprove/src/memstages.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "tp:S1",
+          "inclusive": true,
+          "wall_s_arrival": 6.758542999999918,
+          "child_cpu_s_sampled": 35.75,
+          "busy_parallelism": 5.289601619757459,
+          "stage_peak_rss_kib_lower_bound": 3766832,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S1",
+          "inclusive": true,
+          "wall_s_arrival": 1.1811020199997984,
+          "child_cpu_s_sampled": 1.6900000000000546,
+          "busy_parallelism": 1.4308670812368462,
+          "stage_peak_rss_kib_lower_bound": 3239996,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S1",
+          "inclusive": true,
+          "wall_s_arrival": 0.14850034000028245,
+          "child_cpu_s_sampled": 0.4900000000000091,
+          "busy_parallelism": 3.299655744889723,
+          "stage_peak_rss_kib_lower_bound": 2712984,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S2",
+          "inclusive": true,
+          "wall_s_arrival": 3.0380610919996798,
+          "child_cpu_s_sampled": 4.420000000000073,
+          "busy_parallelism": 1.4548752859643084,
+          "stage_peak_rss_kib_lower_bound": 3784140,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S3",
+          "inclusive": true,
+          "wall_s_arrival": 3.257435545000135,
+          "child_cpu_s_sampled": 5.329999999999927,
+          "busy_parallelism": 1.636256474262703,
+          "stage_peak_rss_kib_lower_bound": 3786368,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S4",
+          "inclusive": true,
+          "wall_s_arrival": 19.683457033000195,
+          "child_cpu_s_sampled": 110.04999999999995,
+          "busy_parallelism": 5.590989418957057,
+          "stage_peak_rss_kib_lower_bound": 4029720,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S4",
+          "inclusive": true,
+          "wall_s_arrival": 11.281692869999915,
+          "child_cpu_s_sampled": 76.8900000000001,
+          "busy_parallelism": 6.815466516063797,
+          "stage_peak_rss_kib_lower_bound": 3242356,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S6",
+          "inclusive": true,
+          "wall_s_arrival": 5.579646377999779,
+          "child_cpu_s_sampled": 26.930000000000064,
+          "busy_parallelism": 4.826470743053446,
+          "stage_peak_rss_kib_lower_bound": 2977948,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "tp:S7",
+          "inclusive": true,
+          "wall_s_arrival": 23.199161826000363,
+          "child_cpu_s_sampled": 145.33999999999992,
+          "busy_parallelism": 6.2648815112410965,
+          "stage_peak_rss_kib_lower_bound": 4820408,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.37476615599962315,
+          "child_cpu_s_sampled": 0.36999999999989086,
+          "busy_parallelism": 0.9872823201256811,
+          "stage_peak_rss_kib_lower_bound": 2713120,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "scan",
+      "inclusive": true,
+      "wall_s_arrival": 17.60094313000036,
+      "child_cpu_s_sampled": 43.700000000000045,
+      "busy_parallelism": 2.4828214986681316,
+      "stage_peak_rss_kib_lower_bound": 3335540,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "scan",
+        "source_work_units": "T; synthetic2-cell link",
+        "paper_model": "I/O consistency implementation step; no separate paper stopwatch",
+        "code": "crates/mprove/src/c3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "ram:presims",
+          "inclusive": true,
+          "wall_s_arrival": 0.04394601500007411,
+          "child_cpu_s_sampled": 0.040000000000190994,
+          "busy_parallelism": 0.9102076718474595,
+          "stage_peak_rss_kib_lower_bound": 2713696,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:priors",
+          "inclusive": true,
+          "wall_s_arrival": 0.27510596299998724,
+          "child_cpu_s_sampled": 0.2799999999999727,
+          "busy_parallelism": 1.0177896434763418,
+          "stage_peak_rss_kib_lower_bound": 2811032,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:i1i2i3",
+          "inclusive": true,
+          "wall_s_arrival": 6.288963199000136,
+          "child_cpu_s_sampled": 12.490000000000009,
+          "busy_parallelism": 1.9860189358375888,
+          "stage_peak_rss_kib_lower_bound": 3024208,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "ram:incw",
+          "inclusive": true,
+          "wall_s_arrival": 2.5408316019997983,
+          "child_cpu_s_sampled": 15.829999999999927,
+          "busy_parallelism": 6.230243668073357,
+          "stage_peak_rss_kib_lower_bound": 3302768,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.9739915550003388,
+          "child_cpu_s_sampled": 5.519999999999982,
+          "busy_parallelism": 5.667400268165633,
+          "stage_peak_rss_kib_lower_bound": 3335540,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[0]",
+          "inclusive": true,
+          "wall_s_arrival": 2.8427987420000136,
+          "child_cpu_s_sampled": 2.849999999999909,
+          "busy_parallelism": 1.0025331578678092,
+          "stage_peak_rss_kib_lower_bound": 3106148,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.4587985299999673,
+          "child_cpu_s_sampled": 0.4600000000000364,
+          "busy_parallelism": 1.0026187311456058,
+          "stage_peak_rss_kib_lower_bound": 2843972,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[0]",
+          "inclusive": true,
+          "wall_s_arrival": 0.46003269899983934,
+          "child_cpu_s_sampled": 1.5499999999999545,
+          "busy_parallelism": 3.369325709606777,
+          "stage_peak_rss_kib_lower_bound": 2876744,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:comps[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.0013297820000843785,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 2780504,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:onehot[1]",
+          "inclusive": true,
+          "wall_s_arrival": 2.799590400999932,
+          "child_cpu_s_sampled": 2.800000000000182,
+          "busy_parallelism": 1.0001463067597687,
+          "stage_peak_rss_kib_lower_bound": 3106148,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:nonempty[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.4779269020000356,
+          "child_cpu_s_sampled": 0.4800000000000182,
+          "busy_parallelism": 1.00433768844421,
+          "stage_peak_rss_kib_lower_bound": 2843980,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "seq:bitbind[1]",
+          "inclusive": true,
+          "wall_s_arrival": 0.4063160659998175,
+          "child_cpu_s_sampled": 1.3799999999998818,
+          "busy_parallelism": 3.396370745528191,
+          "stage_peak_rss_kib_lower_bound": 2876756,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.03131167400033519,
+          "child_cpu_s_sampled": 0.01999999999998181,
+          "busy_parallelism": 0.6387394043438148,
+          "stage_peak_rss_kib_lower_bound": 2778704,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "state",
+      "inclusive": true,
+      "wall_s_arrival": 3.565596386999914,
+      "child_cpu_s_sampled": 3.5699999999999363,
+      "busy_parallelism": 1.0012350284558504,
+      "stage_peak_rss_kib_lower_bound": 2918532,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "state",
+        "source_work_units": "T; state width a_rom+33; adjacency and boundary binding",
+        "paper_model": "fetch/decode/execute adjacency and public boundaries; paper5.1 next MLE/lemma5",
+        "code": "crates/mprove/src/state_continuity.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "shift",
+      "inclusive": true,
+      "wall_s_arrival": 18.090423865000048,
+      "child_cpu_s_sampled": 71.73000000000002,
+      "busy_parallelism": 3.96508122392741,
+      "stage_peak_rss_kib_lower_bound": 3013388,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "shift",
+        "source_work_units": "T;64bit source words; routing selectors",
+        "paper_model": "BinaryRouter shift outputs consume VS claim and reduce to source/selector claims; paper5.4",
+        "code": "crates/mprove/src/memwire_stages.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "shift:lohi",
+          "inclusive": true,
+          "wall_s_arrival": 0.4362662039998213,
+          "child_cpu_s_sampled": 0.4700000000000273,
+          "busy_parallelism": 1.0773238809032748,
+          "stage_peak_rss_kib_lower_bound": 2872528,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "shift:u_r",
+          "inclusive": true,
+          "wall_s_arrival": 8.469530059000135,
+          "child_cpu_s_sampled": 62.080000000000155,
+          "busy_parallelism": 7.329804554389759,
+          "stage_peak_rss_kib_lower_bound": 2970844,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "shift:o_r",
+          "inclusive": true,
+          "wall_s_arrival": 2.7930932320000466,
+          "child_cpu_s_sampled": 2.7899999999999636,
+          "busy_parallelism": 0.9988925425171475,
+          "stage_peak_rss_kib_lower_bound": 3003616,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "shift:j_r",
+          "inclusive": true,
+          "wall_s_arrival": 1.2886464369998976,
+          "child_cpu_s_sampled": 1.2899999999999636,
+          "busy_parallelism": 1.0010503757750786,
+          "stage_peak_rss_kib_lower_bound": 3013388,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 5.102887933000147,
+          "child_cpu_s_sampled": 5.099999999999909,
+          "busy_parallelism": 0.9994340590978763,
+          "stage_peak_rss_kib_lower_bound": 3003740,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    },
+    {
+      "stage": "store",
+      "inclusive": true,
+      "wall_s_arrival": 41.59981376399992,
+      "child_cpu_s_sampled": 41.590000000000146,
+      "busy_parallelism": 0.9997640911554209,
+      "stage_peak_rss_kib_lower_bound": 5201796,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "store",
+        "source_work_units": "T; four width cases;three low address bits",
+        "paper_model": "BinaryRouter subword store consumes RAM increment claim; paper5.4",
+        "code": "crates/mprove/src/memwire_stages.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "shout",
+      "inclusive": true,
+      "wall_s_arrival": 54.96563123399983,
+      "child_cpu_s_sampled": 308.45000000000005,
+      "busy_parallelism": 5.611688487427096,
+      "stage_peak_rss_kib_lower_bound": 4806044,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "shout",
+        "source_work_units": "T;ROM address bits6;one-hot support",
+        "paper_model": "BinaryShout lookup and exact-one refinement, consuming bytecode/register-index/selectors; paper4.4,5.5step6",
+        "code": "crates/mprove/src/memstages.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "assemble",
+      "inclusive": true,
+      "wall_s_arrival": 0.04137714700027573,
+      "child_cpu_s_sampled": 0.049999999999954525,
+      "busy_parallelism": 1.2083965093006857,
+      "stage_peak_rss_kib_lower_bound": 2835932,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "assemble",
+        "source_work_units": "source claim/component geometry; actual claim count UNKNOWN",
+        "paper_model": "lift all remaining claims and batch into one evaluation; paper5.2,5.5step7",
+        "code": "crates/mprove/src/c3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "pcs",
+      "inclusive": true,
+      "wall_s_arrival": 38.753594399999656,
+      "child_cpu_s_sampled": 137.76,
+      "busy_parallelism": 3.554767038589876,
+      "stage_peak_rss_kib_lower_bound": 3087852,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "pcs",
+        "source_work_units": "packed F128 slots;S149;rho1/8;source-derived dims",
+        "paper_model": "Mosaic batch+ring switching+one Ligerito evaluation; paper5.2",
+        "code": "crates/mprove/src/pcs.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "pcs:batch",
+          "inclusive": true,
+          "wall_s_arrival": 24.491428688999804,
+          "child_cpu_s_sampled": 70.02999999999997,
+          "busy_parallelism": 2.859367695093001,
+          "stage_peak_rss_kib_lower_bound": 3087852,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "pcs:ringswitch",
+          "inclusive": true,
+          "wall_s_arrival": 6.25291247999985,
+          "child_cpu_s_sampled": 42.159999999999854,
+          "busy_parallelism": 6.7424580361311675,
+          "stage_peak_rss_kib_lower_bound": 2952628,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 8.009253231000002,
+          "child_cpu_s_sampled": 25.570000000000164,
+          "busy_parallelism": 3.192557316209067,
+          "stage_peak_rss_kib_lower_bound": 2739240,
+          "threads_present_max": 17,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+          "children": [
+            {
+              "stage": "[mpcs-timing]     lig:m20n6:open-enter     start",
+              "inclusive": true,
+              "wall_s_arrival": 0.029719363000367593,
+              "child_cpu_s_sampled": 0.03000000000020009,
+              "busy_parallelism": 1.009442900907029,
+              "stage_peak_rss_kib_lower_bound": 2166440,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]            lig:fold-done     0.188 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.18786944799967387,
+              "child_cpu_s_sampled": 1.209999999999809,
+              "busy_parallelism": 6.440642759550289,
+              "stage_peak_rss_kib_lower_bound": 2198964,
+              "threads_present_max": 17,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:cm1-encoded     0.481 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.4812389080002504,
+              "child_cpu_s_sampled": 1.790000000000191,
+              "busy_parallelism": 3.7195662492012382,
+              "stage_peak_rss_kib_lower_bound": 2551000,
+              "threads_present_max": 17,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]        lig:q0-open s=149     0.004 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.004110788999696524,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 2505600,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "residual_tail",
+              "inclusive": true,
+              "wall_s_arrival": 7.306314723000014,
+              "child_cpu_s_sampled": 22.539999999999964,
+              "busy_parallelism": 3.0850026113773694,
+              "stage_peak_rss_kib_lower_bound": 2739240,
+              "threads_present_max": 17,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "rom_open",
+      "inclusive": true,
+      "wall_s_arrival": 0.06365584300010596,
+      "child_cpu_s_sampled": 0.07999999999992724,
+      "busy_parallelism": 1.256758158081326,
+      "stage_peak_rss_kib_lower_bound": 610432,
+      "threads_present_max": 17,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "rom_open",
+        "source_work_units": "ROM key/table geometry",
+        "paper_model": "current separate preprocessed ROM evaluation; literal-one-total-evaluation gap stays open",
+        "code": "crates/mprove/src/c3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "ram0_open",
+      "inclusive": true,
+      "wall_s_arrival": 0.021938698000212753,
+      "child_cpu_s_sampled": 0.029999999999972715,
+      "busy_parallelism": 1.3674466916715744,
+      "stage_peak_rss_kib_lower_bound": 611444,
+      "threads_present_max": 15,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "ram0_open",
+        "source_work_units": "initial memory key/table geometry",
+        "paper_model": "current separate preprocessed RAM0 evaluation; literal-one-total-evaluation gap stays open",
+        "code": "crates/mprove/src/c3.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "serialize",
+      "inclusive": true,
+      "wall_s_arrival": 0.0006335439998110814,
+      "child_cpu_s_sampled": 0.0,
+      "busy_parallelism": 0.0,
+      "stage_peak_rss_kib_lower_bound": 611652,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "serialize",
+        "source_work_units": "actual proof bytes UNKNOWN pending proof completion",
+        "paper_model": "canonical proof encoding; no paper separate timing row",
+        "code": "crates/mprove/src/wire.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      }
+    },
+    {
+      "stage": "cli_tail_selfverify_io",
+      "inclusive": true,
+      "wall_s_arrival": 0.12325307599985535,
+      "child_cpu_s_sampled": 0.13623900000015965,
+      "busy_parallelism": 1.1053598370260516,
+      "stage_peak_rss_kib_lower_bound": 610996,
+      "threads_present_max": 9,
+      "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+      "work_units_and_paper_construction_model": {
+        "stage": "cli_tail_selfverify_io",
+        "source_work_units": "native internal verification/file writes",
+        "paper_model": "outside paper proving-only stopwatch",
+        "code": "crates/mprove/src/bin/magnetar-prove.rs",
+        "wall_s": "UNKNOWN; run pending",
+        "cpu_s": "UNKNOWN; run pending",
+        "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+      },
+      "children": [
+        {
+          "stage": "v_parse",
+          "inclusive": true,
+          "wall_s_arrival": 0.08848007500000676,
+          "child_cpu_s_sampled": 0.09000000000014552,
+          "busy_parallelism": 1.0171781612994637,
+          "stage_peak_rss_kib_lower_bound": 610996,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_verify_vs",
+          "inclusive": true,
+          "wall_s_arrival": 0.005422865000127786,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 83156,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_twist_regs",
+          "inclusive": true,
+          "wall_s_arrival": 0.0010843529998965096,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_twist_ram",
+          "inclusive": true,
+          "wall_s_arrival": 0.0009452220001548994,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_tape",
+          "inclusive": true,
+          "wall_s_arrival": 0.0009943279997060017,
+          "child_cpu_s_sampled": 0.009999999999990905,
+          "busy_parallelism": 10.057043553985867,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_scan",
+          "inclusive": true,
+          "wall_s_arrival": 0.00041257100019720383,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_state",
+          "inclusive": true,
+          "wall_s_arrival": 0.00045380299980024574,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_shift",
+          "inclusive": true,
+          "wall_s_arrival": 0.0025367190000906703,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84008,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_store",
+          "inclusive": true,
+          "wall_s_arrival": 0.0009628890002204571,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84020,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_shout",
+          "inclusive": true,
+          "wall_s_arrival": 0.00036650199990617693,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84088,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_assemble",
+          "inclusive": true,
+          "wall_s_arrival": 0.0004155359997639607,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84088,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_pcs_decode",
+          "inclusive": true,
+          "wall_s_arrival": 0.0009111809999922116,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 84088,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        },
+        {
+          "stage": "v_pcs",
+          "inclusive": true,
+          "wall_s_arrival": 0.006684704000235797,
+          "child_cpu_s_sampled": 0.01999999999998181,
+          "busy_parallelism": 2.991905101448969,
+          "stage_peak_rss_kib_lower_bound": 84088,
+          "threads_present_max": 9,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+          "children": [
+            {
+              "stage": "[mpcs-timing]              vpcs:layout     0.105 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00043422400040071807,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]         vpcs:claims_prep     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0003940939996027737,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]              vpcs:params     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00036526000030789874,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       vpcs:claim_absorbs     0.001 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.000322774999858666,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]        vpcs:mosaic_batch     0.001 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0007969200000843557,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          rs:setup+alphas     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0003799619998972048,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]                rs:rounds     0.001 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00039076800021575764,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]             rs:transpose     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00026918599996861303,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          vpcs:ringswitch     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00024057199971139198,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       lig0:queries s=149     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002997810001943435,
+              "child_cpu_s_sampled": 0.009999999999990905,
+              "busy_parallelism": 33.35768442132108,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       lig0:absorb+merkle     0.001 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00025152799980787677,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]     lig0:enforced+eqfold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0004987120000805589,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing] lig1:rounds+queries s=149     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0003243480000492127,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84088,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       lig1:absorb+merkle     0.001 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002485740001247905,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 84004,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]     lig1:enforced+eqfold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00025861999984044814,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 83448,
+              "threads_present_max": 9,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:finalrounds     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0003158949998578464,
+              "child_cpu_s_sampled": 0.009999999999990905,
+              "busy_parallelism": 31.656088271390594,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]         lig:lag_sum k=20     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002625550000630028,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]         lig:lag_sum k=15     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00022041200008970918,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]            vpcs:ligerito     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00020865399983449606,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "residual_tail",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002018640002461325,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            }
+          ]
+        },
+        {
+          "stage": "v_rom_open",
+          "inclusive": true,
+          "wall_s_arrival": 0.0027154780000273604,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 0,
+          "threads_present_max": 2,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+          "children": [
+            {
+              "stage": "[mpcs-timing]          rs:setup+alphas     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.000259249999999156,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]                rs:rounds     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00020962600001439569,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]             rs:transpose     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00018523900007494376,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]        lig0:queries s=16     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00018274500007464667,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       lig0:absorb+merkle     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00018267499990543,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]     lig0:enforced+eqfold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00026073199978782213,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:finalrounds     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002016940002249612,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lag1:polys s=14     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001889949999167584,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]        lag1:ffts clen=16     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00018829300006473204,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lag1:invert+psi     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00022288599984676694,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]                lag1:fold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002327900001546368,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:lag_sum k=1     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00020699199967566528,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "residual_tail",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001935610002874455,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            }
+          ]
+        },
+        {
+          "stage": "v_ram0_open",
+          "inclusive": true,
+          "wall_s_arrival": 0.003005023999776313,
+          "child_cpu_s_sampled": 0.0,
+          "busy_parallelism": 0.0,
+          "stage_peak_rss_kib_lower_bound": 0,
+          "threads_present_max": 2,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only",
+          "children": [
+            {
+              "stage": "[mpcs-timing]          rs:setup+alphas     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002508479997231916,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]                rs:rounds     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00026100300010512,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]             rs:transpose     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00020221400018272107,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]         lig0:queries s=8     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001868919998742058,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]       lig0:absorb+merkle     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001806220002436021,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]     lig0:enforced+eqfold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00018132299965145648,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:finalrounds     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0002534610002840054,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]           lag0:polys s=7     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00020017199994981638,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]         lag0:ffts clen=8     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0004334619998189737,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lag0:invert+psi     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00024847400027283584,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]                lag0:fold     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.00022914499959370005,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "[mpcs-timing]          lig:lag_sum k=0     0.000 s",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001912380002977443,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            },
+            {
+              "stage": "residual_tail",
+              "inclusive": true,
+              "wall_s_arrival": 0.0001861699997789401,
+              "child_cpu_s_sampled": 0.0,
+              "busy_parallelism": 0.0,
+              "stage_peak_rss_kib_lower_bound": 0,
+              "threads_present_max": 2,
+              "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+            }
+          ]
+        },
+        {
+          "stage": "residual_tail",
+          "inclusive": true,
+          "wall_s_arrival": 0.007861825999952998,
+          "child_cpu_s_sampled": 0.016239000000041415,
+          "busy_parallelism": 2.0655506748862793,
+          "stage_peak_rss_kib_lower_bound": 0,
+          "threads_present_max": 2,
+          "exact_stage_peak_rss": "UNKNOWN; sampled lower bound only"
+        }
+      ]
+    }
+  ]
+}

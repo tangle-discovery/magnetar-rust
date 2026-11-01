@@ -36,7 +36,8 @@ def main():
         if not path.is_file() or any(s in path.parts for s in ("__pycache__", "knowledge-export", "bin")):
             continue
         # The owned live run is persisted through immutable checkpoints.
-        if rel.startswith("e20/") or rel.startswith("e20-controller.") or rel.startswith("supervisor."):
+        complete = (OUT / "e20/native/final.json").exists()
+        if not complete and (rel.startswith("e20/") or rel.startswith("e20-controller.") or rel.startswith("supervisor.")):
             continue
         data = path.read_bytes()
         entry = dict(file=rel, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
@@ -44,6 +45,8 @@ def main():
             text = data.decode("utf-8")
             if "\x00" in text:
                 raise UnicodeError("binary")
+            if len(data) > 100000:
+                raise UnicodeError("large data transported with lossless compression")
         except UnicodeError:
             compressed = gzip.compress(data, mtime=0)
             if len(compressed) < len(data):
