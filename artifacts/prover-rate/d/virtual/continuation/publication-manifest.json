@@ -1,0 +1,14 @@
+{
+  "pages": 22,
+  "bytes": 2312655,
+  "proposal_sha256": "e2b098341f0d5e923bdd816293ebf32ac39847d98587ce9481f0f34d391c9fcf",
+  "parts": 97,
+  "archive_bytes": 1618128,
+  "archive_sha256": "a6e70da712dbb2ec0cee1ade03297ef48e1be8231f7d40638a5bb2dc4aeb445e",
+  "canonical_state_update": "pending knowledge_read#1 digest; no duplicate read or blind overwrite",
+  "new_page_prefix": "pages/magnetar-rust-sandbox/artifacts/prover-rate/d/virtual/continuation-20261101t1106",
+  "text_parts": 386,
+  "characters": 2312648,
+  "publication_pages_tar_sha256": "a9a207b3321c3fc48708c1c417053056bd5a4a4e97cd912a798d71975526e484",
+  "publication_status": "HTTP502, unknown mutation outcome; read#1 pending"
+}
