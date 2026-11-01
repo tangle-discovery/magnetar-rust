@@ -1493,8 +1493,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1572,8 +1572,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1618,8 +1618,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1717,8 +1717,8 @@ pub fn prove_tape(
                 Some(msumcheck::CFactor::sparse8(vec![0], (jq..cube).collect())),
             ],
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1805,8 +1805,8 @@ pub fn prove_tape(
             // free, (q,j,u) rides the support).
             drivers: vec![Some(router.clone()), Some(router)],
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1891,8 +1891,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -1979,8 +1979,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -2057,8 +2057,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );
@@ -2120,8 +2120,8 @@ pub fn prove_tape(
             public_tabs: Vec::new(),
             drivers: Vec::new(),
         };
-        let (scf, cls) = sc_prove(
-            &spec,
+        let (scf, cls) = crate::tape_construction::prove_or_legacy(
+            &spec, st.lt,
             tape_map_opt(scs.len(), tape_code, st.lt, st.lq, tape_alloc_vars),
             ts,
         );

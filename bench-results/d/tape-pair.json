@@ -1,0 +1,46 @@
+{
+  "source": "61bb34e166db5547b8b552f0b1f8ac85460f258a",
+  "order": [
+    "contracted",
+    "legacy"
+  ],
+  "rows": 65536,
+  "retired": 46057,
+  "repetitions": 1,
+  "scope": "Single serial pair on one frozen executable; source-bound controls and message equivalence, no paper-normalized speedup. Stage CPU/RSS sampled; lifetime CPU/RSS wait4.",
+  "arms": {
+    "legacy": {
+      "wall_s": 39.35077826199995,
+      "cpu_s": 139.05196899999999,
+      "rss_kib": 1592504,
+      "core_us_per_row": 2121.764663696289,
+      "tape": {
+        "stage": "tape",
+        "wall_s_arrival": 3.8408467339904746,
+        "cpu_s_sampled": 15.739999999999995,
+        "observed_cpu_parallelism": 4.098054697341909,
+        "rss_kib_sampled_peak": 780768,
+        "threads_max_observed": 17
+      },
+      "proof_bytes": 957404,
+      "proof_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc"
+    },
+    "contracted": {
+      "wall_s": 35.67679647600744,
+      "cpu_s": 121.86343099999999,
+      "rss_kib": 1592384,
+      "core_us_per_row": 1859.4883880615232,
+      "tape": {
+        "stage": "tape",
+        "wall_s_arrival": 0.5485048049886245,
+        "cpu_s_sampled": 0.5699999999999932,
+        "observed_cpu_parallelism": 1.0391887086783396,
+        "rss_kib_sampled_peak": 708968,
+        "threads_max_observed": 9
+      },
+      "proof_bytes": 957404,
+      "proof_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc"
+    }
+  },
+  "complete_proof_key_and_public_instance_byte_identical": true
+}

@@ -1,0 +1,16 @@
+{
+  "source": "2b2a9087",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--workspace"
+  ],
+  "passed": 588,
+  "failed": 0,
+  "ignored": 2,
+  "suites": 64,
+  "scope": "Native tests; no full-system soundness certificate."
+}
