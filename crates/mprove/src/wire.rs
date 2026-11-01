@@ -97,12 +97,11 @@ impl Vk {
                 self.entry_micro_pc, self.log_rows_rom
             ));
         }
-        // RAM0 opening geometry: the committed bit table is 2^(log_words+6)
-        // bits and the Ligerito params index is log_words - 1, which must
-        // land in the proven envelope [6, MAX_LOG_LEN].
-        if !(7..=34).contains(&self.log_words_ram) {
+        // Sparse RAM0: 128-bit records, one K per slot; log_words_ram is
+        // the packed length logarithm. There are at most 2^29 real words.
+        if !(6..=29).contains(&self.log_words_ram) {
             return Err(format!(
-                "vk log_words_ram {} outside the RAM0 envelope 7..=34",
+                "vk log_words_ram {} outside the sparse RAM0 envelope 6..=29",
                 self.log_words_ram
             ));
         }

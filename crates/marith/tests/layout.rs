@@ -96,7 +96,7 @@ fn assert_layout_invariants(l: &Layout) {
 
     // Contract widths.
     assert_eq!(l.a_ram, 30);
-    assert_eq!(l.width(SegId::RamWa), 30);
+    assert_eq!(l.width(SegId::RamWa), 32);
     for s in [
         SegId::Rs1v,
         SegId::Rs2v,

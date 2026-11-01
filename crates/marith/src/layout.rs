@@ -41,7 +41,7 @@
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
 //! | ram_r    | 64    | "RAM word read this cycle" |
-//! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
+//! | ram_wa   | 32    | full byte write address; low three bits zero |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out | 64 | routed shift result (BinaryRouter output) |
 //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
@@ -332,7 +332,7 @@ pub struct AuxSpec {
 pub struct Layout {
     /// log2 of ROM rows (micro-PC width).
     pub a_rom: u32,
-    /// log2 of RAM words; contract fixes a_ram = 30.
+    /// RAM selector width: 29 real word bits plus an isolated idle-cell bit.
     pub a_ram: u32,
     /// log2 of the trace length T (instances = cycles, C=1).
     pub log_t: u32,
@@ -469,7 +469,7 @@ impl Layout {
             | SegId::RamR
             | SegId::RamWv
             | SegId::ShiftOut => 64,
-            SegId::RamWa => a_ram,
+            SegId::RamWa => 32,
             SegId::StateIn | SegId::StateOut | SegId::IncState => a_rom + 33,
             SegId::Alu => ALU_WIDTH,
             SegId::Flags => FLAGS_WIDTH,

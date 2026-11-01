@@ -6,6 +6,7 @@
 //! binding stage order, ledger.rs for the claim graph.
 
 pub mod audit;
+pub mod address_bind;
 pub mod budget;
 pub mod c3;
 pub mod engine;
@@ -18,10 +19,12 @@ pub mod memwire;
 pub mod memwire256;
 pub mod memwire_stages;
 pub mod memwire_stages256;
+pub mod memory_construction;
 pub mod pcs;
 pub mod preprocess;
 pub mod protocol;
 pub mod protocol3;
+pub mod ram_init;
 mod public_json;
 pub mod regs;
 pub mod state_continuity;
