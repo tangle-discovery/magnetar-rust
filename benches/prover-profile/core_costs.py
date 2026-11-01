@@ -19,11 +19,15 @@ def summarize(stages, counts=None, paper_rate=7_540_000, paper_cores=12):
         assert counts['trace_rows'] == trace_rows
         assert counts['timing_scope'] == 'separate-instrumented-run'
         assert counts['production_source'] == stages['source']
+        labels = [stage['stage'] for stage in stages['stages']]
+        assert len(labels) == len(set(labels)), 'duplicate timing stage'
+        assert set(counts['stages']) == set(labels), 'field counts and timing stages differ'
     rows = []
     for stage in stages['stages']:
         us = stage['cpu_s_sampled'] * 1_000_000 / trace_rows
         c = None if counts is None else counts['stages'][stage['stage']]
         if c is not None:
+            assert c, 'empty field-count stage'
             assert all(type(v) is int and v >= 0 for v in c.values())
         rows.append({'stage': stage['stage'], 'wall_s': stage['wall_s_arrival'],
             'cpu_s': stage['cpu_s_sampled'], 'core_us_per_trace_cycle': us,
