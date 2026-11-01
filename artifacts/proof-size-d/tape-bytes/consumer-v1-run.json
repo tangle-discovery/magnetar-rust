@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "repo/artifacts/proof-size-d/tape-bytes/recheck-consumer-v1.py",
+    "repo/artifacts/proof-size-d/tape-bytes"
+  ],
+  "exit": 0,
+  "stdout": "CONSUMER_V1_BYTES_PASS Base=56 Public=114 direct=5 Tape_e16_MODEL=35564 named_G_scenarios=4 G_log=29 affine_A_maps=8 degraded=4\nSCOPE lookup_codec_hypotheses_only new_full_Tape=UNKNOWN actual_owner_pair=UNKNOWN established_bits=0 target=120 dispute=OPEN\n",
+  "stderr": ""
+}

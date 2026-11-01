@@ -1,0 +1,59 @@
+{
+  "errors": [
+    {
+      "receipt": "knowledge_record#5",
+      "tool": "knowledge_record",
+      "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 14 writer(s) still queued",
+      "state": "failed and completed; coordinator retry pending as knowledge_record#13; never duplicated",
+      "proposal_artifact": "failed-batch-3.txt.gz.b64"
+    },
+    {
+      "receipt": "knowledge_record#6",
+      "tool": "knowledge_record",
+      "error": "knowledge store is locked by this process: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 900 s behind 1 reader(s) of this process; 13 writer(s) still queued",
+      "state": "failed and completed; coordinator retry pending as knowledge_record#14; never duplicated",
+      "proposal_artifact": "failed-batch-4.txt.gz.b64"
+    },
+    {
+      "receipt": "knowledge_read#9",
+      "tool": "knowledge_read",
+      "arguments": {
+        "pageId": "magnetar-rust-sandbox-work-proof-size-d-tape-ledger"
+      },
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s2:s7 of pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/native-e16-diagnostic.json.md, pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/source/native_receipt.rs.md, pages/magnetar-rust-sandbox/artifacts/proof-size-d/tape-bytes/baseline/fibonacci-scale.e16.elf.gz.b64.md and 5 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T13:29:11.417Z, 120 s); 8 writer(s) still queued",
+      "state": "failed; not reissued; Consumer immutable Git ref supplies shared source contract"
+    },
+    {
+      "tool": "mcp__agent_runtime_coordination__knowledge_read",
+      "error": "TypeError: tools.mcp__agent_runtime_coordination__knowledge_read is not a function",
+      "state": "warm-turn metadata initially omitted coordination tools; next discovery restored tools; no tool receipt issued by this failure"
+    }
+  ],
+  "acknowledged_after_reentry": [
+    "knowledge_record#7",
+    "knowledge_record#8",
+    "knowledge_record#10",
+    "knowledge_record#11"
+  ],
+  "coordinator_retry_scope": "report_blocked returns blocked=false and a pending inner call; this is not a confirmed completed Knowledge write",
+  "pending": [
+    "knowledge_read#12 Consumer contract",
+    "knowledge_record#13 source batch3 recovery",
+    "knowledge_record#14 source batch4 recovery"
+  ],
+  "archives": [
+    {
+      "file": "failed-batch-3.txt.gz.b64",
+      "raw_sha256": "fbf0cc8953a65b544491fa9ae398eb6f85b4e5811fb9c8aa9da69151e8ba7ed1",
+      "raw_bytes": 77792,
+      "scope": "Exact failed call proposal; do not replay while coordinator retry13/14 pending."
+    },
+    {
+      "file": "failed-batch-4.txt.gz.b64",
+      "raw_sha256": "e4ba72a884d55b1ec8373ed5cc1a9b8ee7590df0d3f431b4cbe23812bd4a278c",
+      "raw_bytes": 38744,
+      "scope": "Exact failed call proposal; do not replay while coordinator retry13/14 pending."
+    }
+  ],
+  "next_eligible_route": "Consume exact Consumer sourcef75 through the known restricted Git ref, continue byte/geometry diagnostics without source mutations; return control for pending Knowledge outcomes and owner2^16 pair."
+}

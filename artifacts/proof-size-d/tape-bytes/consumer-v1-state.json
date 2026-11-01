@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-01T14:00:59.189096+00:00",
+  "state": "durable checked Consumer-v1 byte/leaf/geometry partial; new owner2^16 proof pair absent",
+  "consumer_source": "f75bddf18339884609b53a88a31cf062841f3c46",
+  "production_source": "017746a9ffdcb19e0018a2963940618de987879d",
+  "current_terminal_wire": {
+    "Base_occurrences": 56,
+    "Base_bytes": 1792,
+    "Public_finals": 114,
+    "Public_bytes": 3648,
+    "direct_claims": 5,
+    "direct_new_scalar_bytes": 32
+  },
+  "old_tape_e16_MODEL": {
+    "coefficients_bytes": 29056,
+    "Base_final_bytes": 1792,
+    "Public_final_bytes": 3648,
+    "D4_bytes": 32,
+    "metadata_bytes": 1036,
+    "total_bytes": 35564
+  },
+  "new_lookup_codec_models_only": {
+    "input_replace_match_with_A": 6072,
+    "output_replace_match_with_A": 4592,
+    "input_retain_match_and_A": 6232,
+    "output_retain_match_and_A": 4688,
+    "full_new_Tape": "UNKNOWN"
+  },
+  "G_named_incomplete_models_bits_per_cycle": [
+    208,
+    848,
+    976,
+    240
+  ],
+  "G_log_bits_all_named_models": 29,
+  "critical_remaining_bindings": [
+    "explicit affine match closing and A-to-G forwards",
+    "all69 bits at exact virtual Tape producer point",
+    "ECIN read masking requires CPU bind",
+    "complete local carry/range/decode occurrence list"
+  ],
+  "Knowledge_repairs": "failed5/6 repaired once through coordinator;13/14 pending, no duplicate; read12 pending; source/summary/evidence delivery continues compactly",
+  "next_eligible_route": "Publish exact Consumer-v1 source/summary/receipt pages; consume Ledger and producer actual2^16 before/after proof source/stage/native gates on re-entry",
+  "security_established_bits": 0,
+  "target_bits": 120,
+  "dispute": "c309bb08b9af open",
+  "no_production_mutation": true,
+  "no_prove_or_field_counter_run": true
+}

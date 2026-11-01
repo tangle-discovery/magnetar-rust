@@ -1,0 +1,47 @@
+{
+  "source_commit": "f75bddf18339884609b53a88a31cf062841f3c46",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7b0b05739945",
+  "scope": "Exact unchanged Consumer-owned artifacts consumed through Git while Knowledge read#12 is pending; no producer source mutated",
+  "artifacts": [
+    {
+      "path": "contract.md",
+      "sha256": "a96e7c488a78d3435549331c1c1e968a0913fa022b0d78f9000be8cedc281fcc",
+      "bytes": 20418
+    },
+    {
+      "path": "current-leaves.json",
+      "sha256": "d8431401b6ac5c4010b59bda60263afe00a102f1fcf24a81f984ef4300e2de4f",
+      "bytes": 31412
+    },
+    {
+      "path": "current-kinds.rs",
+      "sha256": "3300e2951c04254be0f0bdfc557060104f2d8c7937a8f48540a2cf264545de2d",
+      "bytes": 8887
+    },
+    {
+      "path": "design-schedules.json",
+      "sha256": "8f4a6b5bc935b3f06b561253e8eb78cdbd17b2fa163846203ef36e2bfaed4348",
+      "bytes": 42265
+    },
+    {
+      "path": "source-anchors.json",
+      "sha256": "453b4e162a33bdb4667a1fc74d37db82c4e2aed9feaaabf31bff18dafc49e847",
+      "bytes": 27280
+    },
+    {
+      "path": "geometry-receipt.json",
+      "sha256": "dfebca8fdeebec7bf3ddc2c40fb634479418369f17d03183814ef6963fed40f6",
+      "bytes": 1114
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "f9e1891568a5affd98a38f45b79542f67a212a19d96df01c5439c734e2ecc932",
+      "bytes": 17255
+    },
+    {
+      "path": "settlement.json",
+      "sha256": "7ee8d817f4f879fcf2d986cd76fa02fe7e43402630f355652de2d9db34c75aeb",
+      "bytes": 2177
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "process",
+  "status": "consumer DESIGN and host diagnostic complete; production integration open",
+  "runtime_actor": "magnetar-rust-sandbox-20261101d:s2:s6",
+  "nativeSandboxID": "sandbox-7b0b05739945",
+  "identity_scope": "configured branch suffix, not independent provisioning receipt",
+  "commands_active": [],
+  "commits": [
+    "c25455ea0635d49609e3c2a929f300a2e59411e5",
+    "f3a9916504a277233a15406a2bb89155d2d4f30e",
+    "45a3701e1c60a6fe8be5ebf9b9e2dff321336f51"
+  ],
+  "push_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7b0b05739945",
+  "publication_batch_bytes": [
+    88087,
+    47475,
+    86505,
+    87755,
+    59608,
+    87016,
+    81422
+  ],
+  "publication_status": "all7 acknowledged; delayed batch3 knowledge_record#5 confirmed by own journal row6",
+  "diagnostic": {
+    "honest": 16,
+    "malformed_rejected": 240,
+    "vm_faults": 4,
+    "reads": 68,
+    "writes": 109,
+    "events": 177,
+    "production_authentication": "UNPROVEN"
+  },
+  "current_leaf_occurrences": {
+    "base": 56,
+    "direct": 5,
+    "public_finals": 114,
+    "n": 20,
+    "a": 3
+  },
+  "pending_coordination_reads": [
+    "knowledge_read#6",
+    "knowledge_read#7",
+    "knowledge_read#8"
+  ],
+  "prior_terminal_counts_retained": {
+    "target": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "honest": 20,
+    "changed_claim_rejections": 200,
+    "wire_length_rejections": 140,
+    "direct_MLE_matches": 20,
+    "absorption_order_controls": 24,
+    "rerun": false
+  },
+  "required_gaps": "all preserved; target120 established0; c309bb08b9af open",
+  "next_eligible_route": "prover owner confirms ABI/consumer interface, implements explicit affine finals and local/counter/VS discharges; Ledger prices source; Bytes counts all before/after committed and wire bytes; native honest/rejection proof gates precede root integration",
+  "reader": "technical appendix; prose measured; render UNKNOWN: no Chromium; root communicator owns primary reader page",
+  "retained_error": "git author identity absent, exit128; repaired repository-local using existing Codex identity; toolchain absent initially and installed official minimal1.90.0; exact logs retained"
+}
