@@ -1,0 +1,149 @@
+{
+  "utc": "2026-11-01T05:18:59.446480+00:00",
+  "current_release_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "original_audit_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "scope": "Exact hashes of the listed protocol/source files only; wrapper, CLI, wire/publicJSON and guest changes have separate native controls. This does not certify a complete soundness bound.",
+  "files": [
+    {
+      "path": "magnetar.json",
+      "expected": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+      "observed": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+    },
+    {
+      "path": "crates/mpcs/src/params.rs",
+      "expected": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+      "observed": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f"
+    },
+    {
+      "path": "crates/mhash/src/transcript.rs",
+      "expected": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+      "observed": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258"
+    },
+    {
+      "path": "crates/mhash/src/merkle.rs",
+      "expected": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+      "observed": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870"
+    },
+    {
+      "path": "crates/mhash/src/sha2.rs",
+      "expected": "768420beee65da6fafc5b7f8492b6967212fb4e2e5c1814004fb93a2423d72d3",
+      "observed": "768420beee65da6fafc5b7f8492b6967212fb4e2e5c1814004fb93a2423d72d3"
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "expected": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+      "observed": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9"
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "expected": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "observed": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969"
+    },
+    {
+      "path": "crates/mprove/src/memstages.rs",
+      "expected": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+      "observed": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00"
+    },
+    {
+      "path": "crates/mprove/src/memwire256.rs",
+      "expected": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+      "observed": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003"
+    },
+    {
+      "path": "crates/mprove/src/memwire_stages256.rs",
+      "expected": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c",
+      "observed": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c"
+    },
+    {
+      "path": "crates/mprove/src/shout_stage.rs",
+      "expected": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+      "observed": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201"
+    },
+    {
+      "path": "crates/mprove/src/protocol3.rs",
+      "expected": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+      "observed": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a"
+    },
+    {
+      "path": "crates/mprove/src/state_continuity.rs",
+      "expected": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+      "observed": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1"
+    },
+    {
+      "path": "crates/mspartan/src/virtual.rs",
+      "expected": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+      "observed": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442"
+    },
+    {
+      "path": "crates/msumcheck/src/lib.rs",
+      "expected": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+      "observed": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc"
+    },
+    {
+      "path": "crates/msumcheck/src/compact.rs",
+      "expected": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+      "observed": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3"
+    },
+    {
+      "path": "crates/mpcs/src/evalarg.rs",
+      "expected": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+      "observed": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d"
+    },
+    {
+      "path": "crates/mpcs/src/commit.rs",
+      "expected": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+      "observed": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9"
+    },
+    {
+      "path": "crates/mpcs/src/ringswitch.rs",
+      "expected": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "observed": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30"
+    },
+    {
+      "path": "crates/mpcs/src/mosaic.rs",
+      "expected": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+      "observed": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43"
+    },
+    {
+      "path": "crates/mpcs/src/rs.rs",
+      "expected": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+      "observed": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920"
+    },
+    {
+      "path": "crates/mpcs/src/tower.rs",
+      "expected": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
+      "observed": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a"
+    },
+    {
+      "path": "crates/mfield/src/lib.rs",
+      "expected": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854",
+      "observed": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854"
+    },
+    {
+      "path": "crates/mfield/src/tower256.rs",
+      "expected": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+      "observed": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4"
+    },
+    {
+      "path": "crates/marith/src/layout.rs",
+      "expected": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+      "observed": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61"
+    },
+    {
+      "path": "docs/sources/magnetar-2026-2423.txt",
+      "expected": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "observed": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    },
+    {
+      "path": "docs/sources/ligerito-2025-1187.txt",
+      "expected": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
+      "observed": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2"
+    },
+    {
+      "path": "docs/sources/binius-pcs-2024-504.txt",
+      "expected": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef",
+      "observed": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
+    }
+  ],
+  "pass": true
+}
