@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--out", type=Path)
     ap.add_argument("--require-fit", action="store_true")
+    ap.add_argument("--guests", nargs="+", choices=["keccak-f1600", "sha256-merkle-path"],
+                    default=["keccak-f1600", "sha256-merkle-path"])
     args = ap.parse_args()
     root = args.repo.resolve()
     commands = []
@@ -80,7 +82,7 @@ def main():
               for i in range(4)]
     with tempfile.TemporaryDirectory(prefix="strict-guests-") as directory:
         staging = Path(directory)
-        for name in ["keccak-f1600", "sha256-merkle-path"]:
+        for name in args.guests:
             main_rs = root / "guests/src" / name / "main.rs"
             raw, rebuilt = staging / (name + ".raw.elf"), staging / (name + ".elf")
             report["source_files"][str(main_rs.relative_to(root))] = sha(main_rs)
@@ -127,10 +129,10 @@ def main():
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=2) + "\n")
+    block_note = " merkle_compression_blocks=7" if "sha256-merkle-path" in args.guests else ""
     print(f"STRICT_GUEST_DIAGNOSTIC outputs={len(rows)}/{len(rows)} "
-          f"rebuilds={sum(g['source_identity'] for g in report['guests'])}/2 "
-          f"fit={sum(row['fits'] for row in rows)}/{len(rows)} "
-          "merkle_compression_blocks=7")
+          f"rebuilds={sum(g['source_identity'] for g in report['guests'])}/{len(report['guests'])} "
+          f"fit={sum(row['fits'] for row in rows)}/{len(rows)}{block_note}")
     return int(not report["all_rebuilds_match"] or (args.require_fit and not report["all_fit"]))
 
 
