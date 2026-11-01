@@ -1,0 +1,25 @@
+{
+  "kind": "check",
+  "source_artifact_commit": "846d1ee06f96a17bc65dab749173d6735d502861",
+  "argv": [
+    "python3",
+    "repo/artifacts/prover-rate/recovery-b/calibration/independent-profile-calibration.py",
+    "repo/artifacts/prover-rate/recovery-b/calibration/profile-calibration-packet.json",
+    "--source",
+    "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+    "--prover-hash",
+    "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  ],
+  "exit": 0,
+  "elapsed_s": 0.08962810299999546,
+  "input_hashes": {
+    "independent-profile-calibration.py": "b4897bcc0355334446e083b1b1ac209c8a4063f2be1946c69d860b7213abdbe6",
+    "profile-calibration-packet.json": "797084018113fa682048786392eb04539a9063f1f9fdb69cabf5e14139254107"
+  },
+  "expected_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "expected_prover_sha256": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+  "historical_packet_only": true,
+  "new_current_release_native_measurement": false,
+  "scope": "Historical independent ruler reproduction; current-release native e12/e20 still pending",
+  "decisive_stdout": "INDEPENDENT_PROFILE_CALIBRATION_PASS"
+}
