@@ -1,0 +1,259 @@
+diff --git a/crates/marith/src/layout.rs b/crates/marith/src/layout.rs
+index ca8b4af..9e19475 100644
+--- a/crates/marith/src/layout.rs
++++ b/crates/marith/src/layout.rs
+@@ -46,7 +46,7 @@
+ //! | shift_out | 64 | routed shift result (BinaryRouter output) |
+ //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
+ //! | state_out | a_rom+33 | CPU state written this cycle (Twist-state chains in[j+1]=out[j]) |
+-//! | alu      | 1743  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, data-derived decodes LDSEL/WEO/RS2Z, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS + RSELG arm gate, taken TAKJ/TAKB, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OH32/ECIN; [DIET#1] select products OFFP/TAPEP/LDSELPT/LDPT/SELT removed — select-equality rows bind the anchors; [DIET#1b] T1/T2/D1/TAKP/RSELT/WDEL/WEFFP removed too, anchors RAW/A/TAKEN/WEFF/state_out.pc/OUT bound by select-equality, +RSELG; [DIET#2] instruction-derived one-hots OPOH/CONDOH/SUBOH/LDKOH + trees moved to the public ROM row); finalized with s1/s2 |
++//! | alu      | 1746  | bit-level temporaries per visa.rs alu_bits, including three source store-alignment gates; finalized with s1/s2 |
+ //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
+ //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
+ //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
+@@ -81,7 +81,7 @@ pub const FETCH_FIXED_W: u32 = 214;
+ /// (OPOH/CONDOH/SUBOH/LDKOH + trees, 120 bits) left the witness — they are
+ /// pre-decoded fields of the PUBLIC ROM row (fetch segment) per paper
+ /// SS5.4; the s1 eq-decode trees die.
+-pub const ALU_WIDTH: u32 = 1743;
++pub const ALU_WIDTH: u32 = 1746;
+ /// Flags width (15 used bits + retired u32 @16..48).
+ pub const FLAGS_WIDTH: u32 = 48;
+ 
+diff --git a/crates/marith/src/s1.rs b/crates/marith/src/s1.rs
+index 3e42516..fe116af 100644
+--- a/crates/marith/src/s1.rs
++++ b/crates/marith/src/s1.rs
+@@ -930,6 +930,30 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
+     b.rows.extend(crate::ecall_output::length_rows(c, b.one, b.reg));
+ 
+     // ---------- binds ----------
++    // Natural alignment is a source constraint even when all loaded or
++    // stored bits are zero. Extracting a zero window cannot prove it.
++    for (bit, kinds) in [
++        (0, vec![crate::visa::loadk::LH, crate::visa::loadk::LHU,
++            crate::visa::loadk::LW, crate::visa::loadk::LWU, crate::visa::loadk::LD]),
++        (1, vec![crate::visa::loadk::LW, crate::visa::loadk::LWU, crate::visa::loadk::LD]),
++        (2, vec![crate::visa::loadk::LD]),
++    ] {
++        b.zeq("load.aligned", "gated load kind forbids low SUM address bit",
++            kinds.into_iter().map(|k| c.fldkoh(k)).collect(), vec![c.a(ab::SUM, bit)]);
++    }
++    for (target, lhs, rhs) in [
++        (ab::STORE_ALIGN0, c.fclass(class::STORE), c.fwidth(0)),
++        (ab::STORE_ALIGN1, c.fclass(class::STORE), c.fwidth(1)),
++        (ab::STORE_ALIGN2, c.a(ab::STORE_ALIGN0, 0), c.fwidth(1)),
++    ] {
++        b.prod("store.align_gate", "store alignment gate from authenticated width bits",
++            vec![lhs], vec![rhs], c.a(target, 0));
++    }
++    for (gate, bit) in [(ab::STORE_ALIGN0, 0), (ab::STORE_ALIGN1, 0),
++        (ab::STORE_ALIGN1, 1), (ab::STORE_ALIGN2, 2)] {
++        b.zeq("store.aligned", "gated store width forbids low SUM address bit",
++            vec![c.a(gate, 0)], vec![c.a(ab::SUM, bit)]);
++    }
+     b.lin(
+         "bind.valid",
+         "flags.VALID = ROM retire",
+diff --git a/crates/marith/src/trace.rs b/crates/marith/src/trace.rs
+index 5388fa2..b0a2f27 100644
+--- a/crates/marith/src/trace.rs
++++ b/crates/marith/src/trace.rs
+@@ -778,6 +778,9 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
+         put(&mut r, cols.fl_retired(0) as u64, retired, 32);
+ 
+         // store_copy / lowbits / tape
++        r[cols.a(alu_bits::STORE_ALIGN0, 0) as usize] = ((c == class::STORE) as u8) & (row.width & 1);
++        r[cols.a(alu_bits::STORE_ALIGN1, 0) as usize] = ((c == class::STORE) as u8) & ((row.width >> 1) & 1);
++        r[cols.a(alu_bits::STORE_ALIGN2, 0) as usize] = ((c == class::STORE) as u8) & (row.width & (row.width >> 1) & 1);
+         put(&mut r, cols.store_old(0) as u64, rec.store_copy.0, 64);
+         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
+         put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
+diff --git a/crates/marith/src/visa.rs b/crates/marith/src/visa.rs
+index ea5080d..4f8a140 100644
+--- a/crates/marith/src/visa.rs
++++ b/crates/marith/src/visa.rs
+@@ -287,7 +287,10 @@ pub mod alu_bits {
+     pub const INC: u32 = 1709; // 32 (INCG·DTGT1: pc+1 on non-final non-HALT rows)
+     pub const RETNE: u32 = 1741; // 1 ((1⊕class[JALR])·RETIRE)
+     pub const INCG: u32 = 1742; // 1 ((1⊕RETIRE)·(1⊕class[HALT]))
+-    pub const WIDTH: u32 = 1743;
++    pub const STORE_ALIGN0: u32 = 1743; // class[STORE] * width[0]
++    pub const STORE_ALIGN1: u32 = 1744; // class[STORE] * width[1]
++    pub const STORE_ALIGN2: u32 = 1745; // class[STORE] * width[0] * width[1]
++    pub const WIDTH: u32 = 1746;
+ }
+ 
+ /// Machine config: which classes the emitted matrices cover.
+@@ -445,6 +448,9 @@ mod tests {
+             (INC, 32),
+             (RETNE, 1),
+             (INCG, 1),
++            (STORE_ALIGN0, 1),
++            (STORE_ALIGN1, 1),
++            (STORE_ALIGN2, 1),
+         ];
+         let mut sorted = blocks.to_vec();
+         sorted.sort();
+diff --git a/crates/marith/tests/memory_faults.rs b/crates/marith/tests/memory_faults.rs
+new file mode 100644
+index 0000000..4db2586
+--- /dev/null
++++ b/crates/marith/tests/memory_faults.rs
+@@ -0,0 +1,156 @@
++//! Fault constraints must reject otherwise internally consistent rows,
++//! including all-zero memory where window extraction would hide a fault.
++use marith::{
++    cols::Cols,
++    layout::Layout,
++    r1cs::{build_z, check_row, ZCols},
++    s1::build_s1,
++    s2::build_s2,
++    trace::build_trace,
++    visa::MachineConfig,
++};
++use mvm::{
++    elf::{load, testutil::build_test_elf, PF_R, PF_X},
++    micro::{run_micro_with, StepRecord},
++    virt::expand,
++};
++
++fn fixture(store: bool, kind: u32) -> (Vec<StepRecord>, usize, u32) {
++    let access = if store {
++        (kind << 12) | 0x23
++    } else {
++        (kind << 12) | (5 << 7) | 3
++    };
++    let words = [access, 0x05d0_0893, 0x0000_0513, 0x0000_0073];
++    let code: Vec<u8> = words.into_iter().flat_map(u32::to_le_bytes).collect();
++    let program = load(&build_test_elf(0x1000, &[(0x1000, PF_R | PF_X, code)])).unwrap();
++    let expanded = expand(&program).unwrap();
++    let a = expanded
++        .rows
++        .len()
++        .next_power_of_two()
++        .trailing_zeros()
++        .max(1);
++    let mut records = Vec::new();
++    run_micro_with(&program, &expanded, [0; 32], 128, &mut |r| {
++        records.push(r.clone())
++    })
++    .unwrap();
++    let cls = if store {
++        mvm::rom::class_lane::STORE
++    } else {
++        mvm::rom::class_lane::LOAD
++    };
++    let i = records.iter().position(|r| r.row.class == cls).unwrap();
++    (records, i, a)
++}
++
++fn violations(records: &[StepRecord], index: usize, a: u32) -> Vec<String> {
++    let l = Layout::new(a, 30, records.len().next_power_of_two().trailing_zeros());
++    let c = Cols::new(l.clone());
++    let zc = ZCols::new(a, l.total_cols());
++    let s1 = build_s1(&c, &MachineConfig::FULL, &zc);
++    let s2 = build_s2(&c, &MachineConfig::FULL, &zc);
++    let t = build_trace(records, &[0; 32], l);
++    let z = build_z(
++        &t.w_bits.to_row_bytes(index),
++        &Layout::public_input_poly(&[0; 32]),
++    );
++    let mut out = Vec::new();
++    for r in &s1.mats.rows {
++        if check_row::<u8>(r, &z, &z).is_err() {
++            out.push(s1.reg.info(r.id).unwrap().name.to_string());
++        }
++    }
++    for r in &s2.mats.rows {
++        if check_row::<u128>(r, &z, &z).is_err() {
++            out.push(s2.reg.info(r.id).unwrap().name.to_string());
++        }
++    }
++    out
++}
++
++#[test]
++fn zero_data_cannot_hide_misalignment_and_data_addresses_keep_modulo32_abi() {
++    let mut faults = 0;
++    let mut wrapped = 0;
++    for store in [false, true] {
++        for kind in 0..if store { 4 } else { 7 } {
++            let (records, index, a) = fixture(store, kind);
++            assert!(violations(&records, index, a).is_empty());
++            let width = if store {
++                1 << kind
++            } else {
++                [1, 2, 4, 8, 1, 2, 4][kind as usize]
++            };
++            for low in 0..8 {
++                let mut changed = records.clone();
++                changed[index].rs1v = low;
++                let bad = violations(&changed, index, a);
++                if low % width == 0 {
++                    assert!(bad.is_empty(), "{store}/{kind}/{low}: {bad:?}");
++                } else {
++                    assert!(!bad.is_empty());
++                    assert!(
++                        bad.iter().all(|s| s
++                            == if store {
++                                "store.aligned"
++                            } else {
++                                "load.aligned"
++                            }),
++                        "{bad:?}"
++                    );
++                    faults += 1;
++                }
++            }
++            for high in 32..64 {
++                let mut changed = records.clone();
++                changed[index].rs1v = 1 << high;
++                assert!(
++                    violations(&changed, index, a).is_empty(),
++                    "{store}/{kind}/{high}"
++                );
++                wrapped += 1;
++            }
++        }
++    }
++    println!(
++        "MEMORY_ALIGNMENT rejected={faults} modulo32_rows={wrapped} widths=1,2,4,8 zero_data=BOUND"
++    );
++}
++
++#[test]
++fn both_executors_preserve_modulo32_data_effective_addresses() {
++    for store in [false, true] {
++        // t0=1; slli t0,t0,32; load/store zero at (t0).
++        let access = if store {
++            (5 << 15) | 0x23
++        } else {
++            (5 << 15) | (6 << 7) | 3
++        };
++        let words = [
++            0x0010_0293u32,
++            0x0202_9293,
++            access,
++            0x05d0_0893,
++            0x0000_0513,
++            0x0000_0073,
++        ];
++        let bytes: Vec<u8> = words.into_iter().flat_map(u32::to_le_bytes).collect();
++        let program = load(&build_test_elf(0x1000, &[(0x1000, PF_R | PF_X, bytes)])).unwrap();
++        assert!(matches!(
++            mvm::interp::run(&program, [0; 32], 128),
++            Ok(mvm::interp::RunEnd::Halted { .. })
++        ));
++        assert!(matches!(
++            run_micro_with(
++                &program,
++                &expand(&program).unwrap(),
++                [0; 32],
++                128,
++                &mut |_| {}
++            ),
++            Ok(mvm::micro::MicroEnd::Halted { .. })
++        ));
++    }
++}
