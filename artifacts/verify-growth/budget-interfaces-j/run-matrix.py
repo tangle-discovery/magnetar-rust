@@ -29,6 +29,8 @@ def main():
     (out/'output7.elf').write_bytes(elf([0x02a00513,0x00800593,0x00300893,0x00000073,0x00000513,0x05d00893,0x00000073]))
     (out/'input.bin').write_bytes(bytes(range(32)))
     (out/'legacy-c3.proof').write_bytes((ROOT/'artifacts/root-g/current-binding/proof.bin').read_bytes())
+    (out/'legacy-c3.vk').write_bytes((ROOT/'artifacts/root-g/current-binding/vk.bin').read_bytes())
+    (out/'legacy-c3.json').write_bytes((ROOT/'artifacts/root-g/current-binding/public.json').read_bytes())
     target=Path(os.environ.get('CARGO_TARGET_DIR',ROOT/'target')).resolve()/'release'
     cmd=['rustc','--edition=2021','-C','opt-level=3','-C','panic=abort','-L','dependency='+str(target/'deps')]
     for lib in ['mprove','mvm','mhash']:cmd+=['--extern',lib+'='+str(target/('lib'+lib+'.rlib'))]
@@ -39,6 +41,13 @@ def main():
         if line.startswith('CASE\t'):
             values=line.split('\t')[1:];assert len(values)==len(keys),(line,values)
             row=dict(zip(keys,values));row['argv_index']=1;cases.append(row)
+            if row['rejection_stage']=='typed-budget':
+                for k in ['retired','active_virtual','unpadded_virtual','padded']:row[k]=None
+            if row['id'].startswith('c3-legacy-'):
+                data=(out/'legacy-c3.proof').read_bytes();row.update(encoded_N='absent',retired=struct.unpack_from('<I',data,12)[0],padded=1<<struct.unpack_from('<I',data,8)[0],active_virtual='unknown',unpadded_virtual='unknown')
+            if row['id']=='audit-legacy':row['encoded_N']='absent'
+            if row['interface'] in ['verify_c3','c3_from_bytes']:row['requested_N']=None
+            if row['interface'].startswith('run_guest') or row['rejection_stage'] in ['execution-ceiling','typed-budget']:row['encoded_N']=None
     def cli(engine,role,n,proof=None,stage='accept',expect=0,contains=None):
         if role=='prove':
             argv=[target/'magnetar-prove','--program',out/'output7.elf','--input',out/'input.bin','--cycles',str(n),'--proof',out/f'cli-{n}.proof','--public',out/f'cli-{n}.json']

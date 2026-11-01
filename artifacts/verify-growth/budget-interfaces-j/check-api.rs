@@ -108,5 +108,11 @@ fn main() {
     let old_c3=fs::read(dest.join("legacy-c3.proof")).unwrap();
     let (reader,_,_)=wire::ProofReader::new(&old_c3).unwrap(); drop(reader);
     row("c3-legacy-decode","C3","c3_from_bytes",0,0,0,"legacy-section",mprove::c3::c3_from_bytes(&old_c3),Some("requested cycles section must contain exactly four bytes"));
+    let old_vk=wire::Vk::from_bytes(&fs::read(dest.join("legacy-c3.vk")).unwrap()).unwrap();
+    let old_public=wire::PublicJson::from_json(&fs::read_to_string(dest.join("legacy-c3.json")).unwrap()).unwrap();
+    let old_input=mprove::audit::decode_hex64(&old_public.input_hex).unwrap();
+    let old_output=mprove::audit::decode_hex(&old_public.output_hex).unwrap();
+    row("c3-legacy-budgeted","C3","verify_c3_for_cycles",8192,0,0,"legacy-section",mprove::c3::verify_c3_for_cycles(&old_vk,&old_input,&old_output,&old_c3,8192),Some("requested cycles section must contain exactly four bytes"));
+    row("c3-legacy-encoded","C3","verify_c3",0,0,0,"legacy-section",mprove::c3::verify_c3(&old_vk,&old_input,&old_output,&old_c3),Some("requested cycles section must contain exactly four bytes"));
     println!("PUBLIC_API_MATRIX_PASS");
 }
