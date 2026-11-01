@@ -2446,7 +2446,7 @@ pub fn twist_stage_from_bytes(bytes: &[u8]) -> Result<TwistStageProof, String> {
         .gamma
         .len();
     let d = proof.onehot.first().ok_or("missing one-hot proof")?.len();
-    if d == 0 || a == 0 || a % d != 0 || a > 27 || proof.r_j.len() > 24 || p > 2 {
+    if d == 0 || a == 0 || a % d != 0 || a > RAM_A || proof.r_j.len() > 24 || p > 3 {
         return Err("unsupported Twist geometry".into());
     }
     validate_shape(&proof, a, d, proof.r_j.len(), p)?;
