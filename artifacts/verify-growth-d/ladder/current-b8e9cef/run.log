@@ -1,0 +1,4 @@
+e12: retired=4091; T=4096; halted_rows=5; honest=PASS; rejection=PASS; verify_wall_s=0.042097; proof_bytes=667636
+e14: retired=16382; T=16384; halted_rows=2; honest=PASS; rejection=PASS; verify_wall_s=0.045339; proof_bytes=739284
+e16: retired=65532; T=65536; halted_rows=4; honest=PASS; rejection=PASS; verify_wall_s=0.043250; proof_bytes=879988
+e18: retired=262142; T=262144; halted_rows=2; honest=PASS; rejection=PASS; verify_wall_s=0.048839; proof_bytes=1124372

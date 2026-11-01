@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "16384",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e14/verify-inputs",
+  "exit": 0,
+  "wall_s": 0.09344179,
+  "user_s": 0.079097,
+  "system_s": 0.012013999999999999,
+  "cpu_s": 0.091111,
+  "rss_kib": 32688,
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "environment": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_VERIFY_REPEAT": "4",
+    "MAGNETAR_TIMING": null
+  },
+  "landlock": true
+}

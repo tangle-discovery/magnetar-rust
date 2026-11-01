@@ -1,0 +1,2 @@
+RECEIPT_RULER_CALIBRATION_PASS good=1 degraded_rejected=10
+LADDER_RECEIPTS_CHECK_PASS completed=4/5 verdict=UNKNOWN

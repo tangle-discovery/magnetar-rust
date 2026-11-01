@@ -1,0 +1,393 @@
+{
+  "k": 18,
+  "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "frozen_binary_hashes": {
+    "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+    "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+    "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b"
+  },
+  "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "elf_sha256": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+  "trace": {
+    "requested_cycles": 262144,
+    "T": 262144,
+    "retired": 262142,
+    "active_micro_rows": 262142,
+    "halted_rows": 2,
+    "occupancy": 0.9999923706054688,
+    "a_rom": 6,
+    "output": "d3dcc7951f4a9a36"
+  },
+  "status": "NATIVE_HONEST_AND_REJECTION_COMPLETE",
+  "hardware_identity": "identity.json and cpuinfo.txt",
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "independent_qemu": {
+    "output_hex": "d3dcc7951f4a9a36",
+    "ecalls": 6,
+    "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+    "elf_sha256": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+    "adapter_sha256": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "engine_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f"
+  },
+  "preprocess": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/guest.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.017751111,
+    "user_s": 0.0064979999999999994,
+    "system_s": 0.018411,
+    "cpu_s": 0.024909,
+    "rss_kib": 42660,
+    "quota": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-15"
+    },
+    "environment": {
+      "RAYON_NUM_THREADS": "8",
+      "MAGNETAR_VERIFY_REPEAT": "1",
+      "MAGNETAR_TIMING": null
+    },
+    "landlock": false
+  },
+  "prove": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/guest.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/input.bin",
+      "--cycles",
+      "262144",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 140.773812244,
+    "user_s": 467.324185,
+    "system_s": 19.821397,
+    "cpu_s": 487.145582,
+    "rss_kib": 2764672,
+    "quota": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-15"
+    },
+    "environment": {
+      "RAYON_NUM_THREADS": "8",
+      "MAGNETAR_VERIFY_REPEAT": "1",
+      "MAGNETAR_TIMING": null
+    },
+    "landlock": false
+  },
+  "landlock_canary": "LANDLOCK_ALLOWED_PROOF_DENIED_PROGRAM",
+  "landlock_allowed_paths": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+    "/usr/lib",
+    "/usr/lib64",
+    "/lib",
+    "/lib64",
+    "/etc/ld.so.cache",
+    "/proc/cpuinfo",
+    "/dev/null",
+    "/dev/urandom"
+  ],
+  "program_absence": "kernel denies program reads; verifier directory contains only key/proof/public variants",
+  "honest": {
+    "warmup": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "262144",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+      "exit": 0,
+      "wall_s": 0.04514593,
+      "user_s": 0.030733999999999997,
+      "system_s": 0.012485,
+      "cpu_s": 0.043218999999999994,
+      "rss_kib": 32844,
+      "quota": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-15"
+      },
+      "environment": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_VERIFY_REPEAT": "1",
+        "MAGNETAR_TIMING": null
+      },
+      "landlock": true
+    },
+    "trials": [
+      {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "262144",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+        "exit": 0,
+        "wall_s": 0.043633681,
+        "user_s": 0.032979,
+        "system_s": 0.008994,
+        "cpu_s": 0.041973,
+        "rss_kib": 32844,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "262144",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+        "exit": 0,
+        "wall_s": 0.051368122,
+        "user_s": 0.036918,
+        "system_s": 0.012971,
+        "cpu_s": 0.049889,
+        "rss_kib": 32844,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true
+      },
+      {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "262144",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+        "exit": 0,
+        "wall_s": 0.048838757,
+        "user_s": 0.032171,
+        "system_s": 0.014622999999999999,
+        "cpu_s": 0.046793999999999995,
+        "rss_kib": 32844,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-15"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true
+      }
+    ],
+    "medians": {
+      "wall_s": 0.048838757,
+      "cpu_s": 0.046793999999999995,
+      "rss_kib": 32844
+    }
+  },
+  "internal_wall_ms": {
+    "warmup": 39.28,
+    "trials": [
+      19.92,
+      18.55,
+      18.14
+    ],
+    "median": 18.55,
+    "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+  },
+  "rejection": {
+    "modified-proof": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "262144",
+        "--proof",
+        "modified-proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+      "exit": 1,
+      "wall_s": 0.037176937,
+      "user_s": 0.025838999999999997,
+      "system_s": 0.009937999999999999,
+      "cpu_s": 0.035776999999999996,
+      "rss_kib": 32844,
+      "quota": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-15"
+      },
+      "environment": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_VERIFY_REPEAT": "1",
+        "MAGNETAR_TIMING": null
+      },
+      "landlock": true,
+      "reason": "[verify-warm] run 1/1 30.35 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected"
+    },
+    "modified-public": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "262144",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "modified-public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+      "exit": 1,
+      "wall_s": 0.014405167,
+      "user_s": 0.004928,
+      "system_s": 0.007885,
+      "cpu_s": 0.012813,
+      "rss_kib": 32844,
+      "quota": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-15"
+      },
+      "environment": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_VERIFY_REPEAT": "1",
+        "MAGNETAR_TIMING": null
+      },
+      "landlock": true,
+      "reason": "[verify-warm] run 1/1 7.57 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch"
+    },
+    "different-key": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+        "--vk",
+        "other-vk.bin",
+        "--cycles",
+        "262144",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+      "exit": 1,
+      "wall_s": 0.00669298,
+      "user_s": 0.0,
+      "system_s": 0.005192,
+      "cpu_s": 0.005192,
+      "rss_kib": 32844,
+      "quota": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-15"
+      },
+      "environment": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_VERIFY_REPEAT": "1",
+        "MAGNETAR_TIMING": null
+      },
+      "landlock": true,
+      "reason": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key"
+    },
+    "different-request": {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "262143",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/e18/verify-inputs",
+      "exit": 1,
+      "wall_s": 0.009407112,
+      "user_s": 0.001004,
+      "system_s": 0.0070279999999999995,
+      "cpu_s": 0.008032,
+      "rss_kib": 32844,
+      "quota": {
+        "cpu.max": "800000 100000",
+        "memory.max": "17179869184",
+        "cpuset.cpus.effective": "0-15"
+      },
+      "environment": {
+        "RAYON_NUM_THREADS": "8",
+        "MAGNETAR_VERIFY_REPEAT": "1",
+        "MAGNETAR_TIMING": null
+      },
+      "landlock": true,
+      "reason": "[verify-warm] run 1/1 3.14 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 262144; verifier requested 262143"
+    }
+  },
+  "proof_bytes": 1124372,
+  "vk_bytes": 155,
+  "hashes": {
+    "proof.bin": "74c213f6457b42da4a91b90c1f4985cec2a118eea659cc1508dcfc970a2e9642",
+    "public.json": "f00eca649a4bef0ceda632bb8f9bd6f36ec207715ff41c70c064e40727873aa8",
+    "vk.bin": "51886630c47bfcc1da3ded55cc03d3b8220271ae95dca06d3477da917e231a17",
+    "guest.elf": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+    "trace.json": "8ab6771371e286b9eed5a60abb707508f3abfd8d22a34e85346fd0d290bab288"
+  },
+  "security_bits_established": 0
+}

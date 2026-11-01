@@ -21,7 +21,7 @@ import subprocess
 import time
 
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[2]
+ROOT = next(p for p in OUT.parents if (p / 'Cargo.toml').exists())
 SOURCE = 'b8e9cefd5ce1e19292b0fddebd61926eec734092'
 SEED = '6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01'
 ENV = dict(os.environ, RAYON_NUM_THREADS='8', MAGNETAR_VERIFY_REPEAT='1')
@@ -108,21 +108,34 @@ def jail_canary(jail, binary, forbidden):
 
 
 def measure(argv, prefix, cwd=ROOT, allowed=None, env=None):
-    # Parent opens the log before the child's Landlock rules apply.
+    # Native launcher avoids inheriting the Python parent's RSS high-water mark.
+    original_argv = [str(x) for x in argv]
+    if allowed:
+        argv = [OUT / 'jailer', argv[0], cwd, Path(cwd).parent / 'guest.elf', *argv]
     with prefix.with_suffix('.log').open('w') as log:
         t0 = time.perf_counter_ns()
         p = subprocess.Popen([str(x) for x in argv], cwd=cwd, env=env or ENV,
-                             stdout=log, stderr=subprocess.STDOUT,
-                             preexec_fn=(lambda: confine(allowed)) if allowed else None)
+                             stdout=log, stderr=subprocess.STDOUT)
         _, status, use = os.wait4(p.pid, 0)
         wall = (time.perf_counter_ns() - t0) / 1e9
         p.returncode = os.waitstatus_to_exitcode(status)
     row = {'argv': [str(x) for x in argv], 'cwd': str(cwd), 'exit': p.returncode,
+           'verifier_argv': original_argv if allowed else None,
            'wall_s': wall, 'user_s': use.ru_utime, 'system_s': use.ru_stime,
            'cpu_s': use.ru_utime + use.ru_stime, 'rss_kib': use.ru_maxrss,
            'quota': quota(), 'environment': {k: (env or ENV).get(k) for k in
                  ['RAYON_NUM_THREADS', 'MAGNETAR_VERIFY_REPEAT', 'MAGNETAR_TIMING']},
            'landlock': bool(allowed)}
+    if allowed:
+        logtext = prefix.with_suffix('.log').read_text()
+        assert 'LANDLOCK_PROGRAM_READ_DENIED' in logtext
+        native = re.search(r'NATIVE_WAIT4 wall_ns=(\d+) user_s=([0-9.]+) system_s=([0-9.]+) rss_kib=(\d+)', logtext)
+        assert native, 'native resource receipt missing'
+        row['outer_python_wait4'] = {key: row[key] for key in ['wall_s', 'user_s', 'system_s', 'cpu_s', 'rss_kib']}
+        row.update(wall_s=int(native[1])/1e9, user_s=float(native[2]), system_s=float(native[3]),
+                   cpu_s=float(native[2])+float(native[3]), rss_kib=int(native[4]),
+                   resource_scope='verifier child forked from native launcher after confinement; outer scope retained',
+                   jailer_sha256=sha(OUT / 'jailer'), jailer_source_sha256=sha(OUT / 'jailer.c'))
     write(prefix.with_suffix('.json'), row)
     return row
 

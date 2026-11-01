@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-01T11:23:32.795731+00:00",
+  "tool": "knowledge_record",
+  "proposal_bytes": 9941630,
+  "proposal_pages": 17,
+  "error": "Transport send error, unexpected server response HTTP502",
+  "state": "commit outcome UNKNOWN; resolve all17 paths before any retry",
+  "next_test": "send <=1.8MB batches only after absence resolved"
+}

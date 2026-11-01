@@ -1,0 +1,8 @@
+{
+  "output_hex": "73b6bcb27291f042",
+  "ecalls": 6,
+  "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "elf_sha256": "b9f92916b8551b3de8c3b20d29c6afac547be7db72f426ced713cbfb4a924971",
+  "adapter_sha256": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+  "engine_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f"
+}

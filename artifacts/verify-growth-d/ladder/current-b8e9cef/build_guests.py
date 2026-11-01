@@ -11,8 +11,8 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
+ROOT = next(p for p in OUT.parents if (p / 'Cargo.toml').exists())
 SEED = '6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01'
 
 
