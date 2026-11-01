@@ -1,0 +1,69 @@
+{
+  "key": "communicator-d-reader-first-1",
+  "label": "communicator-d-first-reader-1",
+  "profile": {
+    "name": "magnetar-d-cold-reader-1",
+    "description": "Fresh first-screen reader",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": []
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_submit_result": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "cold-reader",
+      "release": "communicator-d-first"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar Rust: keep it as a research prototype\n\n**Keep Magnetar as a research prototype. Before adopting it, require the missing proof arguments, programs that finish within the fixed instruction budget, and independent acceptance of the repaired build.** Measure the current prover stage by stage in parallel, then use those measurements to choose the expensive stages to rebuild. [Engineering plan](review/plan.md).\n\n**Confidence is high in this recommendation. Confidence in eventual security and performance remains limited.** Native examples and rejection checks support continued engineering, while required construction and security claims remain open. [Current assessment](docs/SOUNDNESS-CURRENT.md).\n\nA complete end-to-end 120-bit bound remains open. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero means the complete security argument is missing; it is not a measured attack strength. The conditional calculations for one part of the proof cannot establish security for the whole system. [Security obligations](docs/noninteractive-security-c.md).\n\n**Reconsider adoption when** the current build passes its native build, honest-proof and rejection checks; all [36 required claims](review/plan.md) are settled; the complete security bound is established; and the independent correctness check passes. This includes making Keccak and the SHA-256 Merkle-path program fit the [4,096-instruction ceiling](docs/SOUNDNESS-CURRENT.md). Adoption also needs measured proving cost, proof size, verification time and memory on the workloads and machine you intend to use. Current large-run costs remain **UNKNOWN**. [Measurement requirements](review/plan.md).\n\nThe latest retained outside check **failed** because Keccak did not halt within its instruction budget. It reported no performance measurements. A new successful outside verdict is **UNKNOWN**. [Outside-check receipt](artifacts/root-c/contract-feedback-rc2.txt.md).\n\nNext, the proving team measures current costs and repairs the handling of intermediate values and the combined evaluation proof. The proof-size team completes the field and error accounting and instruction-lookup review. The verifier team measures growth on genuinely longer executions and repairs both over-budget programs. Root completes the extraction and noninteractive security argument and integrates checked changes. [Owners and dependencies](review/plan.md). [Technical terms](glossary.md).\n\n## What works, and what still needs proof\n\nThe intended machine proves the RV64I fetch-decode-execute loop with public, immutable instructions and separate mutable byte-addressed data memory. Program preprocessing fixes virtual-instruction expansion. BinaryRouter covers immediate/register shifts, word variants and subword stores. Guest sources are retained in the workspace; the [workload contract](docs/WORKLOADS.md) gives each seed expansion and exact output bytes. The [architecture](docs/ARCHITECTURE.md) supplies module seams; its historical completion and field statements are superseded by the [current assessment](docs/SOUNDNESS-CURRENT.md).\n\nBinarySpartan and Virtual Spartan check execution arithmetic; BinaryTwist checks registers and memory; BinaryShout checks instruction lookups. MosaicPCS uses Ligerito and ring switching. The early common witness commitment\n",
+  "budget": {
+    "maxTokens": 12000,
+    "maxIterations": 3,
+    "deadlineMs": 180000
+  }
+}

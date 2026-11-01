@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"written\":[\"pages/magnetar-rust-sandbox/handoff.md\",\"pages/magnetar-rust-sandbox/glossary.md\"],\"warnings\":[],\"timing\":{\"lockWaitMs\":332,\"lockHoldMs\":4308}}"
+    }
+  ],
+  "structuredContent": {
+    "written": [
+      "pages/magnetar-rust-sandbox/handoff.md",
+      "pages/magnetar-rust-sandbox/glossary.md"
+    ],
+    "warnings": [],
+    "timing": {
+      "lockWaitMs": 332,
+      "lockHoldMs": 4308
+    }
+  },
+  "isError": false
+}

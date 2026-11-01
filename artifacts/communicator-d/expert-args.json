@@ -1,0 +1,74 @@
+{
+  "key": "communicator-d-expert-first",
+  "label": "communicator-d-independent-expert",
+  "profile": {
+    "name": "magnetar-d-independent-expert-memo",
+    "description": "Independent zkVM adoption memo from research evidence",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are an independent zkVM practitioner writing a plain-language adoption memo from the research evidence named in the task. Choose your own words and recommendation."
+      ]
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "expert-memo",
+      "release": "communicator-d-first"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "budget": {
+    "maxTokens": 24000,
+    "maxIterations": 8,
+    "deadlineMs": 240000
+  },
+  "task": "Write an independent practitioner memo of at most 350 words for a zkVM engineer deciding whether to adopt, and for Drew, who is not a specialist in binary fields and decides what to do next from the first screen. Use only these team Knowledge pages, read by id: magnetar-rust-sandbox-review-plan; magnetar-rust-sandbox-docs-soundness-current; magnetar-rust-sandbox-docs-noninteractive-security-c; magnetar-rust-sandbox-review-state-20261101c; magnetar-rust-sandbox-artifacts-root-c-contract-feedback-rc2-txt. Do not consult the communicator handoff. Choose wording independently. Make the recommendation, confidence, next work and what evidence would change it clear. Preserve unknowns and source scopes. Record Markdown at pages/magnetar-rust-sandbox/review/communicator-d/expert-memo.md with source links for every claim. Example first line: '# Magnetar adoption decision'. Check: memo will be coldread.mjs input for three fresh readers; do not score it yourself or spawn readers. If source evidence is missing say UNKNOWN and return questions by page. Check in within 4 minutes: record the memo, then submit_result with its full text, path and digest; end the round. Research page ownership stays with researchers."
+}

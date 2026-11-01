@@ -1,0 +1,36 @@
+---
+kind: process
+---
+# Communicator d: reader round
+
+Root merges these entries into global review/log.md; this worker leaves that shared file untouched. Reader decision: a zkVM engineer deciding whether to adopt. The full canonical commission's Output standard and exact inputs/reader-standard.json also require Drew, not a specialist in binary fields, to understand the first screen. Both are preserved; no custom easier reader standard is substituted.
+
+Read canonical commission, reader-standard, previous, the mounted reader-quality and profile-authoring skills, root plan fcb98c5, current handoff/glossary, current source assessment, compiler-premise/theorem audits, current inherited state, tape source/byte/native evidence and latest outside-check failure. The visible Knowledge snapshot has 4,313 pages including code/artifact pages. This is a source-linked review of current decision evidence, not a claim to have read every inherited code page. Additional narrative evidence index remains a question for root.
+
+No exemplars are named by the canonical reader standard. Practitioner choices: recommendation/confidence/change conditions first; concrete owner outputs; conditional component security and historical measurements retain their scope. Single-source Markdown template: [handoff.md](../../handoff.md); glossary: [glossary.md](../../glossary.md). No chart or custom layout is authored.
+
+## Early draft published
+
+Handoff and glossary accepted in Knowledge using fresh CAS reads of both pages, preserving inherited evidence links. Prior handoff retained locally at artifacts/communicator-d/inherited-handoff.md. Publication receipt: [initial-publication.json](../../artifacts/communicator-d/initial-publication.json). Updated wording preserves the literal sentence “A complete end-to-end 120-bit bound remains open.” It credits the integrated full-F256 tape repair without claiming complete field/extraction composition, and retains prior c rc2's Keccak4096 failure as failure.
+
+| Checkpoint | Words | About itself | Negations | Listed jargon / unglossed | Slop | Debris | Numbers traced | Render | Reader stuck counts |
+|---|---:|---:|---:|---|---:|---:|---|---|---|
+| Inherited handoff, previously measured | 1261 | 0 | 3 | 0 / 0 | 0 | 1 | 24/24 | UNKNOWN | PENDING / PENDING / PENDING |
+| d early first-screen draft | 1039 | 0 | 5 | 1 / 0 | 1 | 1 | 31/31 | UNKNOWN | PENDING / PENDING / PENDING |
+
+[Prose output](../../artifacts/communicator-d/prose-handoff.json). Exact command: node /home/agent/skills/reader-quality/prose.mjs repo/handoff.md --standard /home/agent/inputs/reader-standard.json --glossary repo/glossary.md --json. The initial directory-wide command also ran; it scanned the entire repo, so its total is not the reader-page measure. Retained raw output: prose-initial.json. The page-level invocation above corrects the scope without changing the standard. Slop match is the explicitly required “end-to-end” sentence; debris is the paper's actual M4 Max hardware label. Retain both for accuracy. Five negations preserve necessary limits; no contrasts reported. Largest meaningful next hill is the readers' quoted obstacles.
+
+Audit command: node /home/agent/skills/reader-quality/audit.mjs repo --standard /home/agent/inputs/reader-standard.json --json. Exit 2: `audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH`. [Raw stderr](../../artifacts/communicator-d/audit-initial.stderr). All render measurements UNKNOWN. Markdown also needs an audit path matching its hosted renderer. No render pass asserted.
+
+Cold prompt: node /home/agent/skills/reader-quality/coldread.mjs repo/handoff.md --standard /home/agent/inputs/reader-standard.json. [Exact prompt](../../artifacts/communicator-d/coldread-prompt.txt). Three fresh Runtime readers s1:s1, s1:s2, s1:s3 admitted sequentially with metadata.role=cold-reader, gpt-6.1-sol/xhigh/subscription, only that prompt as task, no task files and all four canonical skill resources byte-preserved. Their receipts prove admission and skill hashes; physical boxes and native execution remain UNKNOWN until actual receipts. Root owns census. Profiles drop the example's research/manager tools because the readers only answer the prompt and submit their replies. Raw replies and counts remain PENDING, not zero.
+
+Independent expert memo writer s1:s0 received current technical page ids and no handoff. Its memo and a separate three-reader reference band remain PENDING. No cold-reader pass line is justified yet. No cold-reader band is borrowed from another field or old run.
+
+## Questions for root and research owners
+
+- Root / [plan](../../review/plan.md): supply the canonical current narrative-page index if evidence beyond the current assessment, native/tape receipts, compiler audit and retained outside verdict should alter the reader recommendation. Exhaustive reading of all 4,313 visible code/artifact pages is not claimed.
+- Security owner / [assessment](../../docs/SOUNDNESS-CURRENT.md), [compiler audit](../../docs/noninteractive-security-c.md): the assessment title still names an older source; which complete active-field/reduction/extraction ledger is bound to the present production tree? Current handoff says UNKNOWN and credits only the integrated tape repair.
+- Prover owner / [plan](../../review/plan.md): provide the completed exact-source 2^20 stage profile with source/binary/ELF/input/host/quota/active-row bindings, or the launch/failure receipt. Current costs remain UNKNOWN.
+- Verifier owner / [budget assessment](../../docs/SOUNDNESS-CURRENT.md): provide current native strict4096 results for Keccak and Merkle, distinguishing seed counts from any all-input ceiling proof. No new success inferred from the older 5,135 count.
+- Root / [native scope](../../artifacts/root-c/baseline/gates-receipt.json): provide this release's native gate and outside-check receipts after integration. The inherited baseline supports only its recorded source/binary.
+- Root / render audit: Chromium and a hosted-Markdown audit path are unavailable here. Render numbers remain UNKNOWN; reader-wording pass will be assessed independently.
