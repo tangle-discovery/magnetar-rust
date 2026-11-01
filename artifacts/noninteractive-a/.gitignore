@@ -1,0 +1,8 @@
+# Local primary-paper caches; public URLs and verified byte hashes are recorded.
+*.pdf
+dfm20.txt
+magnetar.txt
+cms19-springer.txt
+epfl-page.html
+epfl-bitstreams.json
+__pycache__/

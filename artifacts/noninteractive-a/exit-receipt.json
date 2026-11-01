@@ -1,0 +1,5 @@
+{
+  "audit_exit": 0,
+  "require_full_exit": 1,
+  "scope": "Audit passes; full-system certification remains open."
+}

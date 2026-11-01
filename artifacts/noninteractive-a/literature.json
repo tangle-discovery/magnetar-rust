@@ -1,0 +1,71 @@
+{
+  "retrieved_date": "2026-11-01",
+  "sources": [
+    {
+      "id": "dfm20",
+      "url": "https://arxiv.org/pdf/2003.05207",
+      "version": "arXiv:2003.05207v3, 7 March 2022",
+      "pages": [
+        11,
+        12
+      ],
+      "sha256": "73c54083050c9170769ca3cfbe38f05395e4a6db39e4fffa1b8992b59ef824aa",
+      "bytes": 405689,
+      "status": "retrieved",
+      "scope": "Exact Corollary13 inversion; full PDF retrieved"
+    },
+    {
+      "id": "cms19-springer",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf",
+      "version": "TCC2019 published version, pages1-29",
+      "pages": [
+        15,
+        16,
+        17,
+        25
+      ],
+      "sha256": "01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4",
+      "bytes": 495110,
+      "status": "retrieved",
+      "scope": "Published BCS knowledge scope and exact lifting lemma; full-version appendix uses official indexed text"
+    },
+    {
+      "id": "magnetar",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf",
+      "version": "PDF internally October5,2026; mounted ePrint revised2026-10-15",
+      "pages": [
+        34,
+        35
+      ],
+      "sha256": "5118d39ec5cd6e34952862497485aad0d9a34ac0a429baec16349d155fa4395b",
+      "bytes": 553724,
+      "status": "retrieved",
+      "scope": "Interactive composition and per-round target"
+    },
+    {
+      "id": "cms19-full",
+      "url": "https://eprint.iacr.org/2019/834.pdf",
+      "version": "January14,2020 indexed full version",
+      "pages": [
+        42,
+        45,
+        47
+      ],
+      "status": "PDF HTTP403; official indexed text inspected",
+      "scope": "Theorem8.6, exact intermediate database bound, stronger round-by-round chain premise; no local PDF digest verified"
+    },
+    {
+      "id": "cdhz25",
+      "url": "https://eprint.iacr.org/2025/2166",
+      "version": "metadata latest revision2026-03-02; Eurocrypt2026",
+      "status": "primary abstract and publisher metadata inspected; full PDF HTTP403; publisher subscription preview",
+      "scope": "Next theorem route only; no concrete bound imported"
+    },
+    {
+      "id": "quantum-ibcs",
+      "url": "https://arxiv.org/abs/2411.05360",
+      "status": "primary abstract inspected",
+      "scope": "Interactive standard-model theorem, insufficient alone for noninteractive certification"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "kind": "evidence",
+  "prose": {
+    "words": 1708,
+    "visibleWords": 1708,
+    "budget": null,
+    "ratio": null,
+    "overBy": null,
+    "sentences": 141,
+    "meta": {
+      "sentences": 1,
+      "share": 0.7,
+      "selfReferences": {}
+    },
+    "negations": {
+      "count": 20,
+      "per100Words": 1.2,
+      "core": 9,
+      "byPhrase": {
+        "do not": 4,
+        "does not": 3,
+        "is not": 3,
+        "are not": 1,
+        "not a": 3,
+        "never": 1,
+        "cannot": 5
+      },
+      "contrasts": 0
+    },
+    "jargon": {
+      "uses": 10,
+      "per100Words": 0.6,
+      "terms": {
+        "Mode A": {
+          "uses": 0,
+          "glossed": false
+        },
+        "Mode B": {
+          "uses": 0,
+          "glossed": false
+        },
+        "release candidate": {
+          "uses": 0,
+          "glossed": false
+        },
+        "success check": {
+          "uses": 0,
+          "glossed": false
+        },
+        "checker": {
+          "uses": 0,
+          "glossed": false
+        },
+        "readback": {
+          "uses": 0,
+          "glossed": false
+        },
+        "hash": {
+          "uses": 9,
+          "glossed": false
+        },
+        "handoff": {
+          "uses": 1,
+          "glossed": false
+        },
+        "Knowledge page": {
+          "uses": 0,
+          "glossed": false
+        },
+        "run id": {
+          "uses": 0,
+          "glossed": false
+        },
+        "subagent": {
+          "uses": 0,
+          "glossed": false
+        }
+      },
+      "unglossed": [
+        {
+          "term": "hash",
+          "uses": 9
+        },
+        {
+          "term": "handoff",
+          "uses": 1
+        }
+      ]
+    },
+    "figures": {
+      "percentSigns": 0,
+      "percentiles": 0,
+      "per100Words": 0
+    },
+    "slop": {
+      "count": 0,
+      "per100Words": 0,
+      "byWord": {}
+    },
+    "debris": {
+      "count": 2
+    },
+    "numbers": {
+      "total": 75,
+      "traced": 7,
+      "untraced": 68,
+      "share": 9.3
+    }
+  },
+  "render": {
+    "status": "UNKNOWN",
+    "exit_code": 2,
+    "reason": "Chromium unavailable; reader-quality audit reports no Chromium found"
+  },
+  "cold_readers": {
+    "status": "NOT_RUN",
+    "reason": "This theorem worker was explicitly assigned no extra children; root owns communicator/readers"
+  },
+  "skill_run_log": {
+    "status": "UNAVAILABLE",
+    "reason": "skill-run-log not found on PATH"
+  },
+  "next_reader_action": "Root communicator can fold the first-screen finding into its reader page; technical uncertainty statements are intentional."
+}
