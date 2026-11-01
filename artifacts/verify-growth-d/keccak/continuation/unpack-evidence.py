@@ -2,7 +2,7 @@
 """Restore the immutable native/QEMU/proof evidence from the published parts."""
 import base64,hashlib,json,pathlib,tarfile,io
 D=pathlib.Path(__file__).resolve().parent;R=D.parents[3]
-m=json.loads((D/'evidence-manifest.json').read_text());b=bytearray()
+m=json.loads((D/'evidence-manifest-v2.json').read_text());b=bytearray()
 for p in m['parts']:
  raw=(R/p['path']).read_bytes();assert hashlib.sha256(raw).hexdigest()==p['sha256'];b.extend(base64.b64decode(raw))
 assert len(b)==m['archive_bytes'] and hashlib.sha256(b).hexdigest()==m['archive_sha256']

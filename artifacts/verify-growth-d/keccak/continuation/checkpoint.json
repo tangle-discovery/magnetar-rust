@@ -1,0 +1,43 @@
+{
+  "checkpoint_utc": "2026-11-01T11:27:34.302560+00:00",
+  "exact_current_time": "see checkpoint timestamp from native clock",
+  "checked_code_commit": "8914de6586a06378e81ec6a91c0cf7daefda96ab",
+  "retired": 4759,
+  "strict4096fit": false,
+  "remaining": 663,
+  "current_source_hash": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "universal_feasibility": "UNKNOWN",
+  "publication_issues": [
+    {
+      "tool": "knowledge_read",
+      "arguments": {
+        "pageId": "magnetar-rust-sandbox-guests-src-keccak-f1600-main.rs"
+      },
+      "error": "could not observe stable mutation epoch; waited120 s behind shared knowledge_record holding248 s;2 writers queued",
+      "next_test": "report_blocked rerun under own identity"
+    },
+    {
+      "tool": "knowledge_record",
+      "argument_description": "combined4907573-byte remaining proposal",
+      "error": "HTTP502 Transport send error",
+      "next_test": "split binary packet into666668-byte base64 pages and retry individual transactions"
+    },
+    {
+      "tool": "exec_command",
+      "argument_description": "cat4907573-byte publication file, max_output_tokens3500000",
+      "error": "output truncated at1048607 bytes",
+      "next_test": "read700000-character chunks; succeeded"
+    }
+  ],
+  "approach_ledger": [
+    "5135 and4781 reproduced on9 QEMU seeds",
+    "RC bases4761,shared-shift4760,low-byte representative4759;proofbytesflat935480",
+    "All-seed symbolic source equivalence to4781;wrongconstantreject",
+    "332 additional native/model inputs passed",
+    "10-gate chi integer selector timeout60000ms",
+    "10-gate chi bitvector selector timeout240000ms;11-gate pinned calibration SAT",
+    "Persistent row rotations with explicit theta restore: finite cost-model min72 equals baseline72",
+    "Next: cross-round linear basis synthesis rather than more scalar scheduling. No rigorous universal lower bound exists."
+  ],
+  "publication_probe": "report_blocked returned blocked=false with pending knowledge_read#7; no recovered digest yet"
+}
