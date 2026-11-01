@@ -1,0 +1,74 @@
+{
+  "scope": "exact argv already executed together; exit0 and TERMINAL_BYTE_PARTITION_PASS 460020 2562 observed before this record",
+  "cwd": "/home/agent/workspace/repo",
+  "source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=target/release/deps",
+        "--extern",
+        "mpcs=target/release/libmpcs.rlib",
+        "--extern",
+        "mprove=target/release/libmprove.rlib",
+        "--extern",
+        "mvm=target/release/libmvm.rlib",
+        "artifacts/proof-size-d/bytes/native_receipt.rs",
+        "-o",
+        "artifacts/proof-size-d/bytes/continuation/native_receipt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "artifacts/proof-size-d/bytes/continuation/native_receipt",
+        "params"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "artifacts/proof-size-d/bytes/continuation/native_receipt",
+        "guests/fibonacci.elf",
+        "artifacts/proof-size-d/bytes/continuation/current-binding/input.bin",
+        "8192"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/proof-size-d/bytes/continuation/account_terminal.py",
+        "--proof",
+        "artifacts/proof-size-d/bytes/continuation/current-binding/proof.bin",
+        "--vk",
+        "artifacts/proof-size-d/bytes/continuation/current-binding/vk.bin",
+        "--params",
+        "artifacts/proof-size-d/bytes/continuation/current-params.jsonl",
+        "--mosaic-log-bits",
+        "20",
+        "--out",
+        "artifacts/proof-size-d/bytes/continuation/current-binding/anatomy.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "hashes": {
+    "artifacts/proof-size-d/bytes/native_receipt.rs": "9dd9c0d9b7ff89ee7a7b12ae6fcb64bd73ab182dc22f632dc3762fa060969397",
+    "artifacts/proof-size-d/bytes/continuation/native_receipt": "36514b6461b571de2b83978bab586cd029c4508c6fe3bb593cae1a2cc19d7276",
+    "artifacts/proof-size-d/bytes/continuation/account_terminal.py": "ccdb320953c296b16d480548978c6fb00dd8034cce0196bc4fa283976935a87e",
+    "artifacts/proof-size-d/bytes/continuation/current-params.jsonl": "13b51826fe13b1719f12739e717b21b869d8d7d29e89271926400ef9b1661cd2",
+    "artifacts/proof-size-d/bytes/continuation/current-binding/trace.json": "9843eddc92f2a2f4cce3e145b66f2b7dc9d97f9c23676f5fee425bf4f49e7016",
+    "artifacts/proof-size-d/bytes/continuation/current-binding/anatomy.json": "314dd73d38ba6bacacbc0ba9f0af2a7b9677c7c949c9ec6073990fc0cb8ebcaf",
+    "guests/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
+    "target/release/libmpcs.rlib": "ec575504d8e237bfcc56b8b0603fcfc261f5d9aa3959cf066ec7c939a4e60bdf",
+    "target/release/libmprove.rlib": "78ab2b48bbdf363e43bd2bd8db0406c9caa87562560ae807c25ba7ffd37df08c",
+    "target/release/libmvm.rlib": "fcd66133c783216aa0cc1909bf2603c410d1321c45cb6ca6ddc34d947cb0ee3f"
+  }
+}
