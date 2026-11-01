@@ -55,7 +55,11 @@
     "first_retry_error": "key-conflict: this key is already recorded for a different profile or task",
     "cause": "profile description/instructions changed on same key; one prior-turn JS store was also unavailable after wake",
     "repair": "restored exact original profile bytes and original task text from transcript",
-    "pending_receipt": "spawn_worker#10"
+    "pending_receipt": null,
+    "admitted_workerId": "magnetar-rust-sandbox-20261101b:s2:s3",
+    "resumed": "retried",
+    "original_profile_and_task_digests_matched": true,
+    "actual_native_identity": "UNKNOWN; awaiting worker evidence"
   },
   "git_setup": {
     "first_commit_error": "Author identity unknown; unable to auto-detect email address",

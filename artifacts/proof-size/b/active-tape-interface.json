@@ -1,0 +1,175 @@
+{
+  "kind": "source-interface-diagnostic",
+  "baseline": "f1b9fcf",
+  "certificate": false,
+  "files": {
+    "crates/mprove/src/c3.rs": {
+      "sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+      "matches_frozen_baseline": true,
+      "entrypoints": [
+        {
+          "line": 20,
+          "source": [
+            "    build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,",
+            "    shout_stage_to_bytes, shout_witness_bits, tape_stage_from_bytes, tape_stage_to_bytes,",
+            "    verify_tape, ShoutStage, TapeStageProof,",
+            "};",
+            "use crate::memwire256::{self as memwire, col_weights, StageClaim, TwistStageParams, TwistStageProof};",
+            "use crate::memwire_stages256::{",
+            "    self as memwire_stages, shift_stage_from_bytes, shift_stage_prove, shift_stage_to_bytes, shift_stage_verify,",
+            "    state_stage_from_bytes, state_stage_prove, state_stage_to_bytes, state_stage_verify,"
+          ]
+        },
+        {
+          "line": 938,
+          "source": [
+            "    let (tape_proof, tape_claims) = prove_tape(&tt, tape_code, tape_alloc, &tape_bits, &mut ts)?;",
+            "    drop(tape_bits);",
+            "    tmark(\"tape\");",
+            "    rmark(\"tape\");",
+            "    // ---- STAGE 4b: the OFF/OFFS SCAN LINK (tape scan twist stage) ----",
+            "    // One synthetic cell: read at u sees m0 ^ incs[<u] = OFFS(u-1)",
+            "    // (telescoping), forced to equal the OFF(u) prior; the write value",
+            "    // OFF(u) ^ inc[u] = OFFS(u) is bound by the OFFS prior. Kills the"
+          ]
+        },
+        {
+          "line": 1427,
+          "source": [
+            "    let tape_proof = tape_stage_from_bytes(&p.tape_section)?;",
+            "    let tape_claims = verify_tape(",
+            "        log_t,",
+            "        log_l2,",
+            "        output.len(),",
+            "        tape_code,",
+            "        tape_alloc,",
+            "        output,"
+          ]
+        },
+        {
+          "line": 1428,
+          "source": [
+            "    let tape_claims = verify_tape(",
+            "        log_t,",
+            "        log_l2,",
+            "        output.len(),",
+            "        tape_code,",
+            "        tape_alloc,",
+            "        output,",
+            "        &tape_proof,"
+          ]
+        }
+      ]
+    },
+    "crates/mprove/src/memstages.rs": {
+      "sha256": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+      "matches_frozen_baseline": true,
+      "entrypoints": [
+        {
+          "line": 54,
+          "source": [
+            "pub(crate) fn embed_point(pt: &[K]) -> Vec<F256> {",
+            "    pt.iter().map(|&x| F256::from_k(x)).collect()",
+            "}",
+            "",
+            "pub const AUX_OFF: u32 = 101;",
+            "pub const AUX_OFFS: u32 = 102;",
+            "pub const AUX_LF: u32 = 103;",
+            "/// [removed 2026-10-22, bit-sliced EQM routing] AUX_WPJ = 104 \u2014 the one-hot"
+          ]
+        },
+        {
+          "line": 628,
+          "source": [
+            "pub struct ScProof {",
+            "    pub rounds: Vec<Vec<F256>>,",
+            "    pub finals: Vec<F256>,",
+            "}",
+            "",
+            "pub struct TsBridge<'a>(pub &'a mut Transcript);",
+            "impl msumcheck::ChallengeSource for TsBridge<'_> {",
+            "    fn absorb_bytes(&mut self, domv: u32, bytes: &[u8]) {"
+          ]
+        },
+        {
+          "line": 1232,
+          "source": [
+            "pub struct TapeStageProof {",
+            "    pub scs: Vec<ScProof>,",
+            "    /// D4 paired-claim value (PB8 == tape bytes at the transcript point).",
+            "    pub d4: K,",
+            "}",
+            "",
+            "/// Draw a fresh point of n challenges.",
+            "pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {"
+          ]
+        },
+        {
+          "line": 1239,
+          "source": [
+            "pub fn fresh_point(n: usize, ts: &mut Transcript) -> Vec<K> {",
+            "    (0..n).map(|_| ts.challenge_field(dom::TWIST)).collect()",
+            "}",
+            "",
+            "/// Field-value table over the (u) cube replicated into `cube`.",
+            "pub fn rep_u(tab: &[K], lt: usize, cube: usize) -> Vec<K> {",
+            "    replicate(tab, lt, cube)",
+            "}"
+          ]
+        },
+        {
+          "line": 1426,
+          "source": [
+            "pub fn prove_tape(",
+            "    tt: &TapeTables,",
+            "    tape_code: u32,",
+            "    tape_alloc_vars: usize, // 7 for the 128-wide tape alloc",
+            "    tape_bits: &std::sync::Arc<msumcheck::BitTab>,",
+            "    ts: &mut Transcript,",
+            ") -> Result<(TapeStageProof, Vec<(u32, Vec<F256>, F256)>), String> {",
+            "    let st = TapeStage::new(tt.log_t, tt.log_l2, tt.out_len);"
+          ]
+        },
+        {
+          "line": 2759,
+          "source": [
+            "pub fn verify_tape(",
+            "    log_t: u32,",
+            "    log_l2: u32,",
+            "    out_len: usize,",
+            "    tape_code: u32,",
+            "    tape_alloc: usize,",
+            "    output: &[u8],",
+            "    proof: &TapeStageProof,"
+          ]
+        },
+        {
+          "line": 2889,
+          "source": [
+            "pub fn tape_stage_to_bytes(p: &TapeStageProof) -> Vec<u8> {",
+            "    let mut b = Vec::new();",
+            "    put_field(&mut b, p.d4);",
+            "    put_u32(&mut b, p.scs.len() as u32);",
+            "    for sc in &p.scs {",
+            "        let scb = sc_to_bytes(sc);",
+            "        put_u32(&mut b, scb.len() as u32);",
+            "        b.extend_from_slice(&scb);"
+          ]
+        },
+        {
+          "line": 2901,
+          "source": [
+            "pub fn tape_stage_from_bytes(bytes: &[u8]) -> Result<TapeStageProof, String> {",
+            "    let mut sr = SectionReader::new(bytes);",
+            "    let d4 = sr.field().map_err(|e| e.to_string())?;",
+            "    let n = sr.u32().map_err(|e| e.to_string())? as usize;",
+            "    let mut scs = Vec::with_capacity(n);",
+            "    for _ in 0..n {",
+            "        let m = sr.u32().map_err(|e| e.to_string())? as usize;",
+            "        let sub = sr.take(m).map_err(|e| e.to_string())?;"
+          ]
+        }
+      ]
+    }
+  }
+}
