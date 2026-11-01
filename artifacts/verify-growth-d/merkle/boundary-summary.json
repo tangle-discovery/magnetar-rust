@@ -1,0 +1,2789 @@
+{
+  "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+  "native_runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "source_commit": "caffa3b62d95d7ec548b51a42bb855def7b0ed3b",
+  "scope": "guest outputs/counts; larger-budget diagnostics are not strict4096 acceptance or a lower bound",
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "python_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "native_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "python_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "native_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "expected": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "python_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "native_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "alternating",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "expected": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "python_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "native_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "fresh-direction-0",
+      "seed_hex": "60a150da4fc5e0911837add027eb6b52170673d5ba0af2c21677465154c64e82",
+      "expected": "a1b655e32c5f8032809b74dcd0c639dfa472346184b3b53b339e9044ec37c1a7",
+      "python_output": "a1b655e32c5f8032809b74dcd0c639dfa472346184b3b53b339e9044ec37c1a7",
+      "native_output": "a1b655e32c5f8032809b74dcd0c639dfa472346184b3b53b339e9044ec37c1a7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "fresh-direction-1",
+      "seed_hex": "b952f5ea22771783bba76fafb7a9823154830d6689a3cfcdc19ad3cbd40ac7a7",
+      "expected": "26b113198c69b1ce5bce7c515c73f88eb7f5b98df1b1b5920ca52acbc498bf3d",
+      "python_output": "26b113198c69b1ce5bce7c515c73f88eb7f5b98df1b1b5920ca52acbc498bf3d",
+      "native_output": "26b113198c69b1ce5bce7c515c73f88eb7f5b98df1b1b5920ca52acbc498bf3d",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "fresh-direction-2",
+      "seed_hex": "a21277dca887fa5f6335b39efa0ca6e96c78ac51c4253d1bec4c5142e91fec2e",
+      "expected": "9f620ae3fc29efe312b25a3d344b934fd102714fe05e09449dc2c39c3af144f7",
+      "python_output": "9f620ae3fc29efe312b25a3d344b934fd102714fe05e09449dc2c39c3af144f7",
+      "native_output": "9f620ae3fc29efe312b25a3d344b934fd102714fe05e09449dc2c39c3af144f7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "fresh-direction-3",
+      "seed_hex": "2fa007e1d5349cc28ef3528e575e11770142c7f3e0c9de543ea10d51a35006f8",
+      "expected": "7f4780caec88fbf5326c85666c69f6fdde497eab0cbc4d738b0cff1335dae72c",
+      "python_output": "7f4780caec88fbf5326c85666c69f6fdde497eab0cbc4d738b0cff1335dae72c",
+      "native_output": "7f4780caec88fbf5326c85666c69f6fdde497eab0cbc4d738b0cff1335dae72c",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-0",
+      "seed_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+      "expected": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+      "python_output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+      "native_output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-1",
+      "seed_hex": "0200000000000000000000000000000000000000000000000000000000000000",
+      "expected": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+      "python_output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+      "native_output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-2",
+      "seed_hex": "0400000000000000000000000000000000000000000000000000000000000000",
+      "expected": "e7ddef0a7f22d585186ec546238a4c77bd487c563ccb6489f6374b0092e997e7",
+      "python_output": "e7ddef0a7f22d585186ec546238a4c77bd487c563ccb6489f6374b0092e997e7",
+      "native_output": "e7ddef0a7f22d585186ec546238a4c77bd487c563ccb6489f6374b0092e997e7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-3",
+      "seed_hex": "0800000000000000000000000000000000000000000000000000000000000000",
+      "expected": "97d7cf870076723c848abea629dce7deb5242dd143208683d43bc26d47d31b4b",
+      "python_output": "97d7cf870076723c848abea629dce7deb5242dd143208683d43bc26d47d31b4b",
+      "native_output": "97d7cf870076723c848abea629dce7deb5242dd143208683d43bc26d47d31b4b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-4",
+      "seed_hex": "1000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "003c4c941e98fd7fff2fc5c7610319a69f1f1d6f448edd1b81cd38a8ec17bd8a",
+      "python_output": "003c4c941e98fd7fff2fc5c7610319a69f1f1d6f448edd1b81cd38a8ec17bd8a",
+      "native_output": "003c4c941e98fd7fff2fc5c7610319a69f1f1d6f448edd1b81cd38a8ec17bd8a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-5",
+      "seed_hex": "2000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "72749f49c9c2516edbb7334af74868ec5a0e91f9ce5519763c727d688a5d567c",
+      "python_output": "72749f49c9c2516edbb7334af74868ec5a0e91f9ce5519763c727d688a5d567c",
+      "native_output": "72749f49c9c2516edbb7334af74868ec5a0e91f9ce5519763c727d688a5d567c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-6",
+      "seed_hex": "4000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "e54a3068b964b4f3776de77f3636b06f51d94eebaaf28f6a79afabcb7392ae84",
+      "python_output": "e54a3068b964b4f3776de77f3636b06f51d94eebaaf28f6a79afabcb7392ae84",
+      "native_output": "e54a3068b964b4f3776de77f3636b06f51d94eebaaf28f6a79afabcb7392ae84",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-7",
+      "seed_hex": "8000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b",
+      "python_output": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b",
+      "native_output": "65a50240f6f3a7ca10111e3e1cc1ebd3cf4c9726775f5a0ec57342d9d0b9a62b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-8",
+      "seed_hex": "0001000000000000000000000000000000000000000000000000000000000000",
+      "expected": "ed9cb48b8cc1cf6148c9661476e250839ae84d08459c29db42afce7e482c5b19",
+      "python_output": "ed9cb48b8cc1cf6148c9661476e250839ae84d08459c29db42afce7e482c5b19",
+      "native_output": "ed9cb48b8cc1cf6148c9661476e250839ae84d08459c29db42afce7e482c5b19",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-9",
+      "seed_hex": "0002000000000000000000000000000000000000000000000000000000000000",
+      "expected": "7e9dff14184bc7756ba6879f4022af3411a51bf7fe973c154ab6d63ddbf6f34e",
+      "python_output": "7e9dff14184bc7756ba6879f4022af3411a51bf7fe973c154ab6d63ddbf6f34e",
+      "native_output": "7e9dff14184bc7756ba6879f4022af3411a51bf7fe973c154ab6d63ddbf6f34e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-10",
+      "seed_hex": "0004000000000000000000000000000000000000000000000000000000000000",
+      "expected": "abab68f979c86f8f1ada4dbd8ffd29fe890bbb46eb82b8a74bc304318110b1ff",
+      "python_output": "abab68f979c86f8f1ada4dbd8ffd29fe890bbb46eb82b8a74bc304318110b1ff",
+      "native_output": "abab68f979c86f8f1ada4dbd8ffd29fe890bbb46eb82b8a74bc304318110b1ff",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-11",
+      "seed_hex": "0008000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2a453272d95cdabe475e7662c6bd3f46d968b6ec0e850d5345db04ba59f6011b",
+      "python_output": "2a453272d95cdabe475e7662c6bd3f46d968b6ec0e850d5345db04ba59f6011b",
+      "native_output": "2a453272d95cdabe475e7662c6bd3f46d968b6ec0e850d5345db04ba59f6011b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-12",
+      "seed_hex": "0010000000000000000000000000000000000000000000000000000000000000",
+      "expected": "163be3d15ab4324d26fa36fa5cba20ba187af6c2b256f77b2b5dc2af5c19ba5e",
+      "python_output": "163be3d15ab4324d26fa36fa5cba20ba187af6c2b256f77b2b5dc2af5c19ba5e",
+      "native_output": "163be3d15ab4324d26fa36fa5cba20ba187af6c2b256f77b2b5dc2af5c19ba5e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-13",
+      "seed_hex": "0020000000000000000000000000000000000000000000000000000000000000",
+      "expected": "c07df6cbc974708c22866ce512fcb3fb88771988bd7757d665fae5b87f337804",
+      "python_output": "c07df6cbc974708c22866ce512fcb3fb88771988bd7757d665fae5b87f337804",
+      "native_output": "c07df6cbc974708c22866ce512fcb3fb88771988bd7757d665fae5b87f337804",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-14",
+      "seed_hex": "0040000000000000000000000000000000000000000000000000000000000000",
+      "expected": "18b6ee0c01ad7115712bdae5649fc48c3bb8a85003b4cd3f466ef847985b5c9a",
+      "python_output": "18b6ee0c01ad7115712bdae5649fc48c3bb8a85003b4cd3f466ef847985b5c9a",
+      "native_output": "18b6ee0c01ad7115712bdae5649fc48c3bb8a85003b4cd3f466ef847985b5c9a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-15",
+      "seed_hex": "0080000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6f57888e3280cf6c8bab8ccad1349a6fc5dcfd9083639dcf31ba348dfe45a40b",
+      "python_output": "6f57888e3280cf6c8bab8ccad1349a6fc5dcfd9083639dcf31ba348dfe45a40b",
+      "native_output": "6f57888e3280cf6c8bab8ccad1349a6fc5dcfd9083639dcf31ba348dfe45a40b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-16",
+      "seed_hex": "0000010000000000000000000000000000000000000000000000000000000000",
+      "expected": "ad502fa3798dcb0064ac6e619535c67c7cdd490c5ac64240d895ecbcde0a8570",
+      "python_output": "ad502fa3798dcb0064ac6e619535c67c7cdd490c5ac64240d895ecbcde0a8570",
+      "native_output": "ad502fa3798dcb0064ac6e619535c67c7cdd490c5ac64240d895ecbcde0a8570",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-17",
+      "seed_hex": "0000020000000000000000000000000000000000000000000000000000000000",
+      "expected": "9ed3d652938c4b09cfd46bd6c1212b95f8a9648b1ca07fdbe402fb1467fc03ed",
+      "python_output": "9ed3d652938c4b09cfd46bd6c1212b95f8a9648b1ca07fdbe402fb1467fc03ed",
+      "native_output": "9ed3d652938c4b09cfd46bd6c1212b95f8a9648b1ca07fdbe402fb1467fc03ed",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-18",
+      "seed_hex": "0000040000000000000000000000000000000000000000000000000000000000",
+      "expected": "23a1a3315dc6afb7bc1fa22d9797e96c7bbcdf49ff932b67a762e076bdb702f1",
+      "python_output": "23a1a3315dc6afb7bc1fa22d9797e96c7bbcdf49ff932b67a762e076bdb702f1",
+      "native_output": "23a1a3315dc6afb7bc1fa22d9797e96c7bbcdf49ff932b67a762e076bdb702f1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-19",
+      "seed_hex": "0000080000000000000000000000000000000000000000000000000000000000",
+      "expected": "d1dab72be40d018f8ab2afc630e04ec2ef46f66ba3aa0840ee2b6d0e4a7f83b2",
+      "python_output": "d1dab72be40d018f8ab2afc630e04ec2ef46f66ba3aa0840ee2b6d0e4a7f83b2",
+      "native_output": "d1dab72be40d018f8ab2afc630e04ec2ef46f66ba3aa0840ee2b6d0e4a7f83b2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-20",
+      "seed_hex": "0000100000000000000000000000000000000000000000000000000000000000",
+      "expected": "ff39bd1c1bb05652d7a13dfa3de747003b2bd18bbfa3a12288cdf446d52ee1dd",
+      "python_output": "ff39bd1c1bb05652d7a13dfa3de747003b2bd18bbfa3a12288cdf446d52ee1dd",
+      "native_output": "ff39bd1c1bb05652d7a13dfa3de747003b2bd18bbfa3a12288cdf446d52ee1dd",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-21",
+      "seed_hex": "0000200000000000000000000000000000000000000000000000000000000000",
+      "expected": "b10e2b123dca616beb3daff0cd174b6a2837d9e986ba5f71c840877c1127acc6",
+      "python_output": "b10e2b123dca616beb3daff0cd174b6a2837d9e986ba5f71c840877c1127acc6",
+      "native_output": "b10e2b123dca616beb3daff0cd174b6a2837d9e986ba5f71c840877c1127acc6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-22",
+      "seed_hex": "0000400000000000000000000000000000000000000000000000000000000000",
+      "expected": "97e5e3ecd2f898036f0113bea12487d9fc82c53a654bdfbc8dcfe2142440b205",
+      "python_output": "97e5e3ecd2f898036f0113bea12487d9fc82c53a654bdfbc8dcfe2142440b205",
+      "native_output": "97e5e3ecd2f898036f0113bea12487d9fc82c53a654bdfbc8dcfe2142440b205",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-23",
+      "seed_hex": "0000800000000000000000000000000000000000000000000000000000000000",
+      "expected": "dc3da858ba1db968bbb2550b00214d4360efc253177cd8c584609bec886b6874",
+      "python_output": "dc3da858ba1db968bbb2550b00214d4360efc253177cd8c584609bec886b6874",
+      "native_output": "dc3da858ba1db968bbb2550b00214d4360efc253177cd8c584609bec886b6874",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-24",
+      "seed_hex": "0000000100000000000000000000000000000000000000000000000000000000",
+      "expected": "5bebf3d390c75400a8c0afd983746a2fc7b711bd85fd748d0484dbb657abcfe3",
+      "python_output": "5bebf3d390c75400a8c0afd983746a2fc7b711bd85fd748d0484dbb657abcfe3",
+      "native_output": "5bebf3d390c75400a8c0afd983746a2fc7b711bd85fd748d0484dbb657abcfe3",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-25",
+      "seed_hex": "0000000200000000000000000000000000000000000000000000000000000000",
+      "expected": "5514739d58117e7d7f1cb4030f8ba551f5468d2192c5ddeab79a3f383390f6e7",
+      "python_output": "5514739d58117e7d7f1cb4030f8ba551f5468d2192c5ddeab79a3f383390f6e7",
+      "native_output": "5514739d58117e7d7f1cb4030f8ba551f5468d2192c5ddeab79a3f383390f6e7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-26",
+      "seed_hex": "0000000400000000000000000000000000000000000000000000000000000000",
+      "expected": "f3b06d33b70f649d68a816cf06c79a66d965f3400fa0f496868a814d9f1f9d5d",
+      "python_output": "f3b06d33b70f649d68a816cf06c79a66d965f3400fa0f496868a814d9f1f9d5d",
+      "native_output": "f3b06d33b70f649d68a816cf06c79a66d965f3400fa0f496868a814d9f1f9d5d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-27",
+      "seed_hex": "0000000800000000000000000000000000000000000000000000000000000000",
+      "expected": "a14198534954d2eeec7c862d097dbb03d6c02179a1b7d374e02012bae4d88fcb",
+      "python_output": "a14198534954d2eeec7c862d097dbb03d6c02179a1b7d374e02012bae4d88fcb",
+      "native_output": "a14198534954d2eeec7c862d097dbb03d6c02179a1b7d374e02012bae4d88fcb",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-28",
+      "seed_hex": "0000001000000000000000000000000000000000000000000000000000000000",
+      "expected": "aeeacb8b785bd2dd11d88520a9d3f0050a89069880fa97223aa0b99e9b0edb08",
+      "python_output": "aeeacb8b785bd2dd11d88520a9d3f0050a89069880fa97223aa0b99e9b0edb08",
+      "native_output": "aeeacb8b785bd2dd11d88520a9d3f0050a89069880fa97223aa0b99e9b0edb08",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-29",
+      "seed_hex": "0000002000000000000000000000000000000000000000000000000000000000",
+      "expected": "275155ff387667c7cd0a3098a16e22516a41ecd06258b3692637cf74aad65dd9",
+      "python_output": "275155ff387667c7cd0a3098a16e22516a41ecd06258b3692637cf74aad65dd9",
+      "native_output": "275155ff387667c7cd0a3098a16e22516a41ecd06258b3692637cf74aad65dd9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-30",
+      "seed_hex": "0000004000000000000000000000000000000000000000000000000000000000",
+      "expected": "565cd2a9d77c8abf122b685e5ba65b0d53b2191864fa92f7443c8b5771e68a03",
+      "python_output": "565cd2a9d77c8abf122b685e5ba65b0d53b2191864fa92f7443c8b5771e68a03",
+      "native_output": "565cd2a9d77c8abf122b685e5ba65b0d53b2191864fa92f7443c8b5771e68a03",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-31",
+      "seed_hex": "0000008000000000000000000000000000000000000000000000000000000000",
+      "expected": "035aafea2469e92a1812344f7feffe28377ed79e4d58d97bcff0a92ca81ec28a",
+      "python_output": "035aafea2469e92a1812344f7feffe28377ed79e4d58d97bcff0a92ca81ec28a",
+      "native_output": "035aafea2469e92a1812344f7feffe28377ed79e4d58d97bcff0a92ca81ec28a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-32",
+      "seed_hex": "0000000001000000000000000000000000000000000000000000000000000000",
+      "expected": "fa1a5c3ca18d0c1c27b160c5e3495c3e4ec151ae1e1fea48bf5efb53eb0aafad",
+      "python_output": "fa1a5c3ca18d0c1c27b160c5e3495c3e4ec151ae1e1fea48bf5efb53eb0aafad",
+      "native_output": "fa1a5c3ca18d0c1c27b160c5e3495c3e4ec151ae1e1fea48bf5efb53eb0aafad",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-33",
+      "seed_hex": "0000000002000000000000000000000000000000000000000000000000000000",
+      "expected": "cfe27b3f87f03178df221e58ccdd861eb3c5cbb59030ae9c93372cdcc2892c92",
+      "python_output": "cfe27b3f87f03178df221e58ccdd861eb3c5cbb59030ae9c93372cdcc2892c92",
+      "native_output": "cfe27b3f87f03178df221e58ccdd861eb3c5cbb59030ae9c93372cdcc2892c92",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-34",
+      "seed_hex": "0000000004000000000000000000000000000000000000000000000000000000",
+      "expected": "f7645f55d1996ca22d8b637a594ea1ee96e6d2d7f07b9ab06d3e09e2e8878ad9",
+      "python_output": "f7645f55d1996ca22d8b637a594ea1ee96e6d2d7f07b9ab06d3e09e2e8878ad9",
+      "native_output": "f7645f55d1996ca22d8b637a594ea1ee96e6d2d7f07b9ab06d3e09e2e8878ad9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-35",
+      "seed_hex": "0000000008000000000000000000000000000000000000000000000000000000",
+      "expected": "cdf773078aa287725802e938654b2109eeabfa417303c3ad59ef566f7e1e1dc8",
+      "python_output": "cdf773078aa287725802e938654b2109eeabfa417303c3ad59ef566f7e1e1dc8",
+      "native_output": "cdf773078aa287725802e938654b2109eeabfa417303c3ad59ef566f7e1e1dc8",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-36",
+      "seed_hex": "0000000010000000000000000000000000000000000000000000000000000000",
+      "expected": "6be865cf5720dc3a02353e6d10f5613c8bfe52aa7a895091d7f261c7feace52e",
+      "python_output": "6be865cf5720dc3a02353e6d10f5613c8bfe52aa7a895091d7f261c7feace52e",
+      "native_output": "6be865cf5720dc3a02353e6d10f5613c8bfe52aa7a895091d7f261c7feace52e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-37",
+      "seed_hex": "0000000020000000000000000000000000000000000000000000000000000000",
+      "expected": "7c2a5d37c020dc2132cfb44c355e919a88746710e5cfa0bc40a184276b4943e9",
+      "python_output": "7c2a5d37c020dc2132cfb44c355e919a88746710e5cfa0bc40a184276b4943e9",
+      "native_output": "7c2a5d37c020dc2132cfb44c355e919a88746710e5cfa0bc40a184276b4943e9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-38",
+      "seed_hex": "0000000040000000000000000000000000000000000000000000000000000000",
+      "expected": "17589b4e736f7d5d9032a137553da52fcf6f53e0336d8f8185117643b0aa7f32",
+      "python_output": "17589b4e736f7d5d9032a137553da52fcf6f53e0336d8f8185117643b0aa7f32",
+      "native_output": "17589b4e736f7d5d9032a137553da52fcf6f53e0336d8f8185117643b0aa7f32",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-39",
+      "seed_hex": "0000000080000000000000000000000000000000000000000000000000000000",
+      "expected": "088ccbe4363c821453a94f1dc681d02896dced7ba04c1ce3701cd232da1156a2",
+      "python_output": "088ccbe4363c821453a94f1dc681d02896dced7ba04c1ce3701cd232da1156a2",
+      "native_output": "088ccbe4363c821453a94f1dc681d02896dced7ba04c1ce3701cd232da1156a2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-40",
+      "seed_hex": "0000000000010000000000000000000000000000000000000000000000000000",
+      "expected": "cb19cd420cf37e239cac17d1e3b8badb28bac7daa98c1722bf214602072e52a4",
+      "python_output": "cb19cd420cf37e239cac17d1e3b8badb28bac7daa98c1722bf214602072e52a4",
+      "native_output": "cb19cd420cf37e239cac17d1e3b8badb28bac7daa98c1722bf214602072e52a4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-41",
+      "seed_hex": "0000000000020000000000000000000000000000000000000000000000000000",
+      "expected": "15885934bec91a4f74e8f991fe90ce7011c229d22a9a95eb08f715131a95fe49",
+      "python_output": "15885934bec91a4f74e8f991fe90ce7011c229d22a9a95eb08f715131a95fe49",
+      "native_output": "15885934bec91a4f74e8f991fe90ce7011c229d22a9a95eb08f715131a95fe49",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-42",
+      "seed_hex": "0000000000040000000000000000000000000000000000000000000000000000",
+      "expected": "36fa6e5ca9dbb846d898e7ee0be9880509209e7cd779284aaf80dede4715a228",
+      "python_output": "36fa6e5ca9dbb846d898e7ee0be9880509209e7cd779284aaf80dede4715a228",
+      "native_output": "36fa6e5ca9dbb846d898e7ee0be9880509209e7cd779284aaf80dede4715a228",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-43",
+      "seed_hex": "0000000000080000000000000000000000000000000000000000000000000000",
+      "expected": "783af4339e4c06bcd6d780417bc4d73434e519d47dd20df3e8cb825bec921f5a",
+      "python_output": "783af4339e4c06bcd6d780417bc4d73434e519d47dd20df3e8cb825bec921f5a",
+      "native_output": "783af4339e4c06bcd6d780417bc4d73434e519d47dd20df3e8cb825bec921f5a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-44",
+      "seed_hex": "0000000000100000000000000000000000000000000000000000000000000000",
+      "expected": "00345ee24a8ae402767f33274404433254b7e437e6a0e996980077c2050ecbd6",
+      "python_output": "00345ee24a8ae402767f33274404433254b7e437e6a0e996980077c2050ecbd6",
+      "native_output": "00345ee24a8ae402767f33274404433254b7e437e6a0e996980077c2050ecbd6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-45",
+      "seed_hex": "0000000000200000000000000000000000000000000000000000000000000000",
+      "expected": "6e43d2967a049b82623b35e8761e5f63917b6c1b67f2b00de73c10fa731f3c21",
+      "python_output": "6e43d2967a049b82623b35e8761e5f63917b6c1b67f2b00de73c10fa731f3c21",
+      "native_output": "6e43d2967a049b82623b35e8761e5f63917b6c1b67f2b00de73c10fa731f3c21",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-46",
+      "seed_hex": "0000000000400000000000000000000000000000000000000000000000000000",
+      "expected": "89299f5329f1a40799773e5137c1ad024849553889b5345472ea575d30d313df",
+      "python_output": "89299f5329f1a40799773e5137c1ad024849553889b5345472ea575d30d313df",
+      "native_output": "89299f5329f1a40799773e5137c1ad024849553889b5345472ea575d30d313df",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-47",
+      "seed_hex": "0000000000800000000000000000000000000000000000000000000000000000",
+      "expected": "3d4aacfa92d53923ab343b25d1435f35734ee84d3658dc2679412ca9ccb664da",
+      "python_output": "3d4aacfa92d53923ab343b25d1435f35734ee84d3658dc2679412ca9ccb664da",
+      "native_output": "3d4aacfa92d53923ab343b25d1435f35734ee84d3658dc2679412ca9ccb664da",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-48",
+      "seed_hex": "0000000000000100000000000000000000000000000000000000000000000000",
+      "expected": "5707df56a80ba7d6c8a07d581a13c6f30d26de9d491a60d9c290cfe670e4cdb9",
+      "python_output": "5707df56a80ba7d6c8a07d581a13c6f30d26de9d491a60d9c290cfe670e4cdb9",
+      "native_output": "5707df56a80ba7d6c8a07d581a13c6f30d26de9d491a60d9c290cfe670e4cdb9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-49",
+      "seed_hex": "0000000000000200000000000000000000000000000000000000000000000000",
+      "expected": "e3f28fea6124cb462c102b8b660717ade0455de8573defacaa9125eb58090ae9",
+      "python_output": "e3f28fea6124cb462c102b8b660717ade0455de8573defacaa9125eb58090ae9",
+      "native_output": "e3f28fea6124cb462c102b8b660717ade0455de8573defacaa9125eb58090ae9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-50",
+      "seed_hex": "0000000000000400000000000000000000000000000000000000000000000000",
+      "expected": "f8ab5b64bceb6cd1a1e0be75993dd3ff71193f3bd46ada21fbdc8f2c800d5fda",
+      "python_output": "f8ab5b64bceb6cd1a1e0be75993dd3ff71193f3bd46ada21fbdc8f2c800d5fda",
+      "native_output": "f8ab5b64bceb6cd1a1e0be75993dd3ff71193f3bd46ada21fbdc8f2c800d5fda",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-51",
+      "seed_hex": "0000000000000800000000000000000000000000000000000000000000000000",
+      "expected": "e5ac9fdd26c8d9cbd3824f28757c464ee2a7859a595ad3a5a63b8d0902f612a7",
+      "python_output": "e5ac9fdd26c8d9cbd3824f28757c464ee2a7859a595ad3a5a63b8d0902f612a7",
+      "native_output": "e5ac9fdd26c8d9cbd3824f28757c464ee2a7859a595ad3a5a63b8d0902f612a7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-52",
+      "seed_hex": "0000000000001000000000000000000000000000000000000000000000000000",
+      "expected": "363c2ec0435ac2a28849436e8d4e6430eb8f914466a884d0e9e631a7706f2fc8",
+      "python_output": "363c2ec0435ac2a28849436e8d4e6430eb8f914466a884d0e9e631a7706f2fc8",
+      "native_output": "363c2ec0435ac2a28849436e8d4e6430eb8f914466a884d0e9e631a7706f2fc8",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-53",
+      "seed_hex": "0000000000002000000000000000000000000000000000000000000000000000",
+      "expected": "38e70da13c348314af60588edf97b72dcf7d31b5a9d9a073cb33cc9806fa2af2",
+      "python_output": "38e70da13c348314af60588edf97b72dcf7d31b5a9d9a073cb33cc9806fa2af2",
+      "native_output": "38e70da13c348314af60588edf97b72dcf7d31b5a9d9a073cb33cc9806fa2af2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-54",
+      "seed_hex": "0000000000004000000000000000000000000000000000000000000000000000",
+      "expected": "584a7b1919f059ce1ec1d391495863ff07e441b2e41833403aaa0aabf54c1922",
+      "python_output": "584a7b1919f059ce1ec1d391495863ff07e441b2e41833403aaa0aabf54c1922",
+      "native_output": "584a7b1919f059ce1ec1d391495863ff07e441b2e41833403aaa0aabf54c1922",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-55",
+      "seed_hex": "0000000000008000000000000000000000000000000000000000000000000000",
+      "expected": "d4bb232fe0723c269329a4d3b01dfeea3231601c5c58c087d476c85ff9aaaecf",
+      "python_output": "d4bb232fe0723c269329a4d3b01dfeea3231601c5c58c087d476c85ff9aaaecf",
+      "native_output": "d4bb232fe0723c269329a4d3b01dfeea3231601c5c58c087d476c85ff9aaaecf",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-56",
+      "seed_hex": "0000000000000001000000000000000000000000000000000000000000000000",
+      "expected": "d1c25431870a35e5e0745702d60c1be6b06ab1d2299a70c1e2a4a2ec4d710cfd",
+      "python_output": "d1c25431870a35e5e0745702d60c1be6b06ab1d2299a70c1e2a4a2ec4d710cfd",
+      "native_output": "d1c25431870a35e5e0745702d60c1be6b06ab1d2299a70c1e2a4a2ec4d710cfd",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-57",
+      "seed_hex": "0000000000000002000000000000000000000000000000000000000000000000",
+      "expected": "1950886e9757204529fbcb177e21659cd74411c94b997ef3b3619f13ed17a19a",
+      "python_output": "1950886e9757204529fbcb177e21659cd74411c94b997ef3b3619f13ed17a19a",
+      "native_output": "1950886e9757204529fbcb177e21659cd74411c94b997ef3b3619f13ed17a19a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-58",
+      "seed_hex": "0000000000000004000000000000000000000000000000000000000000000000",
+      "expected": "14bd9851a0aae69edf111c7b0834f989cb25d466ab3e26bc06abd5f8eb17da00",
+      "python_output": "14bd9851a0aae69edf111c7b0834f989cb25d466ab3e26bc06abd5f8eb17da00",
+      "native_output": "14bd9851a0aae69edf111c7b0834f989cb25d466ab3e26bc06abd5f8eb17da00",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-59",
+      "seed_hex": "0000000000000008000000000000000000000000000000000000000000000000",
+      "expected": "84a471fd093fb54b1cc6b4f84c6c9608b13ad3491da2a1ab848e893513f65484",
+      "python_output": "84a471fd093fb54b1cc6b4f84c6c9608b13ad3491da2a1ab848e893513f65484",
+      "native_output": "84a471fd093fb54b1cc6b4f84c6c9608b13ad3491da2a1ab848e893513f65484",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-60",
+      "seed_hex": "0000000000000010000000000000000000000000000000000000000000000000",
+      "expected": "84f0b07bdf56680dd0f2144a4e942131f6bf16a4c9cb72141d289795c0a69794",
+      "python_output": "84f0b07bdf56680dd0f2144a4e942131f6bf16a4c9cb72141d289795c0a69794",
+      "native_output": "84f0b07bdf56680dd0f2144a4e942131f6bf16a4c9cb72141d289795c0a69794",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-61",
+      "seed_hex": "0000000000000020000000000000000000000000000000000000000000000000",
+      "expected": "4e95aca6694b419953645351666af78f005f570092b93099624c5d41da20a106",
+      "python_output": "4e95aca6694b419953645351666af78f005f570092b93099624c5d41da20a106",
+      "native_output": "4e95aca6694b419953645351666af78f005f570092b93099624c5d41da20a106",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-62",
+      "seed_hex": "0000000000000040000000000000000000000000000000000000000000000000",
+      "expected": "64f942807d83f551675a556882c4101e44dfb018187b023bdd4eb921ededc092",
+      "python_output": "64f942807d83f551675a556882c4101e44dfb018187b023bdd4eb921ededc092",
+      "native_output": "64f942807d83f551675a556882c4101e44dfb018187b023bdd4eb921ededc092",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-63",
+      "seed_hex": "0000000000000080000000000000000000000000000000000000000000000000",
+      "expected": "b08db32816291d13a4ca4509087ddf03fa9243c71c6bf7287b1fb1a09d84d244",
+      "python_output": "b08db32816291d13a4ca4509087ddf03fa9243c71c6bf7287b1fb1a09d84d244",
+      "native_output": "b08db32816291d13a4ca4509087ddf03fa9243c71c6bf7287b1fb1a09d84d244",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-64",
+      "seed_hex": "0000000000000000010000000000000000000000000000000000000000000000",
+      "expected": "368d10e4b71936b7e7d454c3a55f80aba13f6426b190c23cf28da34c05836483",
+      "python_output": "368d10e4b71936b7e7d454c3a55f80aba13f6426b190c23cf28da34c05836483",
+      "native_output": "368d10e4b71936b7e7d454c3a55f80aba13f6426b190c23cf28da34c05836483",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-65",
+      "seed_hex": "0000000000000000020000000000000000000000000000000000000000000000",
+      "expected": "98b1ce539e8d4645b60bf3358734711038f62b452603c58a7965e31a19a32efb",
+      "python_output": "98b1ce539e8d4645b60bf3358734711038f62b452603c58a7965e31a19a32efb",
+      "native_output": "98b1ce539e8d4645b60bf3358734711038f62b452603c58a7965e31a19a32efb",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-66",
+      "seed_hex": "0000000000000000040000000000000000000000000000000000000000000000",
+      "expected": "8fdcbb9e9e808ad35760574a46493319cc90c176d4830a5d9a73301d27f7ac59",
+      "python_output": "8fdcbb9e9e808ad35760574a46493319cc90c176d4830a5d9a73301d27f7ac59",
+      "native_output": "8fdcbb9e9e808ad35760574a46493319cc90c176d4830a5d9a73301d27f7ac59",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-67",
+      "seed_hex": "0000000000000000080000000000000000000000000000000000000000000000",
+      "expected": "f40740cd68c1f0295e8b9e6975e4900f1bf251e989f2c523919d9dfc3b6b4015",
+      "python_output": "f40740cd68c1f0295e8b9e6975e4900f1bf251e989f2c523919d9dfc3b6b4015",
+      "native_output": "f40740cd68c1f0295e8b9e6975e4900f1bf251e989f2c523919d9dfc3b6b4015",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-68",
+      "seed_hex": "0000000000000000100000000000000000000000000000000000000000000000",
+      "expected": "6b0f70cb6cb6c0c4e8ec03068584a3bae9facc4f6dc98df03e74d3d1401ea8f5",
+      "python_output": "6b0f70cb6cb6c0c4e8ec03068584a3bae9facc4f6dc98df03e74d3d1401ea8f5",
+      "native_output": "6b0f70cb6cb6c0c4e8ec03068584a3bae9facc4f6dc98df03e74d3d1401ea8f5",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-69",
+      "seed_hex": "0000000000000000200000000000000000000000000000000000000000000000",
+      "expected": "81979770d8b508037aa4f8f5158a16bc9e8e63b04a9b844c9f10b428358aef00",
+      "python_output": "81979770d8b508037aa4f8f5158a16bc9e8e63b04a9b844c9f10b428358aef00",
+      "native_output": "81979770d8b508037aa4f8f5158a16bc9e8e63b04a9b844c9f10b428358aef00",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-70",
+      "seed_hex": "0000000000000000400000000000000000000000000000000000000000000000",
+      "expected": "e6984f36e998aabdf973b312a03d5475c30c6f8fb012c421ee801ac9125c4fec",
+      "python_output": "e6984f36e998aabdf973b312a03d5475c30c6f8fb012c421ee801ac9125c4fec",
+      "native_output": "e6984f36e998aabdf973b312a03d5475c30c6f8fb012c421ee801ac9125c4fec",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-71",
+      "seed_hex": "0000000000000000800000000000000000000000000000000000000000000000",
+      "expected": "f5b5b944e6022b72df1d022adc633fc1ffd4c1fe212beb55b1d97a0bb8bab12d",
+      "python_output": "f5b5b944e6022b72df1d022adc633fc1ffd4c1fe212beb55b1d97a0bb8bab12d",
+      "native_output": "f5b5b944e6022b72df1d022adc633fc1ffd4c1fe212beb55b1d97a0bb8bab12d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-72",
+      "seed_hex": "0000000000000000000100000000000000000000000000000000000000000000",
+      "expected": "d9deffbfc818298c566e5517f9229c38c150849163823d90cba3ddb3467b1b35",
+      "python_output": "d9deffbfc818298c566e5517f9229c38c150849163823d90cba3ddb3467b1b35",
+      "native_output": "d9deffbfc818298c566e5517f9229c38c150849163823d90cba3ddb3467b1b35",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-73",
+      "seed_hex": "0000000000000000000200000000000000000000000000000000000000000000",
+      "expected": "216c0c507898afa52defd7f9d5651451d2de4d2585b589fbf96086beb3a1d1ba",
+      "python_output": "216c0c507898afa52defd7f9d5651451d2de4d2585b589fbf96086beb3a1d1ba",
+      "native_output": "216c0c507898afa52defd7f9d5651451d2de4d2585b589fbf96086beb3a1d1ba",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-74",
+      "seed_hex": "0000000000000000000400000000000000000000000000000000000000000000",
+      "expected": "d8e1957c61ae2f48f3e65f91d88c1d0b39a525d6112277ee62d4d46905002a17",
+      "python_output": "d8e1957c61ae2f48f3e65f91d88c1d0b39a525d6112277ee62d4d46905002a17",
+      "native_output": "d8e1957c61ae2f48f3e65f91d88c1d0b39a525d6112277ee62d4d46905002a17",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-75",
+      "seed_hex": "0000000000000000000800000000000000000000000000000000000000000000",
+      "expected": "a8bfa330ded34b72f410ee30dd7d95d11eacdc7fe69f6be50db0c73604a9e213",
+      "python_output": "a8bfa330ded34b72f410ee30dd7d95d11eacdc7fe69f6be50db0c73604a9e213",
+      "native_output": "a8bfa330ded34b72f410ee30dd7d95d11eacdc7fe69f6be50db0c73604a9e213",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-76",
+      "seed_hex": "0000000000000000001000000000000000000000000000000000000000000000",
+      "expected": "1dd7de4dd3172ba9e39f6d3f051bd4a44f465c2ef0b00c6f2e18fddb3421a87d",
+      "python_output": "1dd7de4dd3172ba9e39f6d3f051bd4a44f465c2ef0b00c6f2e18fddb3421a87d",
+      "native_output": "1dd7de4dd3172ba9e39f6d3f051bd4a44f465c2ef0b00c6f2e18fddb3421a87d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-77",
+      "seed_hex": "0000000000000000002000000000000000000000000000000000000000000000",
+      "expected": "b65a9667416fc9e86dc3241b369a72ae462763c237d2fc5ec5a33ae35df7ab2a",
+      "python_output": "b65a9667416fc9e86dc3241b369a72ae462763c237d2fc5ec5a33ae35df7ab2a",
+      "native_output": "b65a9667416fc9e86dc3241b369a72ae462763c237d2fc5ec5a33ae35df7ab2a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-78",
+      "seed_hex": "0000000000000000004000000000000000000000000000000000000000000000",
+      "expected": "92d1106fd91155dce4d34e00a60df1bf126950eac9c032e9e63fd0d74132cd60",
+      "python_output": "92d1106fd91155dce4d34e00a60df1bf126950eac9c032e9e63fd0d74132cd60",
+      "native_output": "92d1106fd91155dce4d34e00a60df1bf126950eac9c032e9e63fd0d74132cd60",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-79",
+      "seed_hex": "0000000000000000008000000000000000000000000000000000000000000000",
+      "expected": "81f76608cfc2f4b6ee4446423fe976e9c529c34161e0e982da7bd47f373ce7f6",
+      "python_output": "81f76608cfc2f4b6ee4446423fe976e9c529c34161e0e982da7bd47f373ce7f6",
+      "native_output": "81f76608cfc2f4b6ee4446423fe976e9c529c34161e0e982da7bd47f373ce7f6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-80",
+      "seed_hex": "0000000000000000000001000000000000000000000000000000000000000000",
+      "expected": "ff3f25a26deeed742b659020f4ea2cfc22144a7db1662055e794cefc24e02da7",
+      "python_output": "ff3f25a26deeed742b659020f4ea2cfc22144a7db1662055e794cefc24e02da7",
+      "native_output": "ff3f25a26deeed742b659020f4ea2cfc22144a7db1662055e794cefc24e02da7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-81",
+      "seed_hex": "0000000000000000000002000000000000000000000000000000000000000000",
+      "expected": "3c3efb1c3d6e2660543d768d7c04a412ed1415520d6c08a4dba5ed63e048f33a",
+      "python_output": "3c3efb1c3d6e2660543d768d7c04a412ed1415520d6c08a4dba5ed63e048f33a",
+      "native_output": "3c3efb1c3d6e2660543d768d7c04a412ed1415520d6c08a4dba5ed63e048f33a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-82",
+      "seed_hex": "0000000000000000000004000000000000000000000000000000000000000000",
+      "expected": "dd38a4aec75ad1c43890885f778334f8a916ef835536422999c643c319502359",
+      "python_output": "dd38a4aec75ad1c43890885f778334f8a916ef835536422999c643c319502359",
+      "native_output": "dd38a4aec75ad1c43890885f778334f8a916ef835536422999c643c319502359",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-83",
+      "seed_hex": "0000000000000000000008000000000000000000000000000000000000000000",
+      "expected": "e9ca4c04ba519b321459a8edd9670b496f62b1dede2638d2476aa5344b664ca0",
+      "python_output": "e9ca4c04ba519b321459a8edd9670b496f62b1dede2638d2476aa5344b664ca0",
+      "native_output": "e9ca4c04ba519b321459a8edd9670b496f62b1dede2638d2476aa5344b664ca0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-84",
+      "seed_hex": "0000000000000000000010000000000000000000000000000000000000000000",
+      "expected": "6123802d62b13a10530c9b19d34bbdbffacb9a1893e88884ce80cef5d847c248",
+      "python_output": "6123802d62b13a10530c9b19d34bbdbffacb9a1893e88884ce80cef5d847c248",
+      "native_output": "6123802d62b13a10530c9b19d34bbdbffacb9a1893e88884ce80cef5d847c248",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-85",
+      "seed_hex": "0000000000000000000020000000000000000000000000000000000000000000",
+      "expected": "abadfd1e18694714d37904ceeec877c5ec83adc9a2ddbeb2cb7ea2d3f8dc37b7",
+      "python_output": "abadfd1e18694714d37904ceeec877c5ec83adc9a2ddbeb2cb7ea2d3f8dc37b7",
+      "native_output": "abadfd1e18694714d37904ceeec877c5ec83adc9a2ddbeb2cb7ea2d3f8dc37b7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-86",
+      "seed_hex": "0000000000000000000040000000000000000000000000000000000000000000",
+      "expected": "94437be58380f05042b8e14ccbc81f0019482e605d3e7c82fb72d35e479a8caf",
+      "python_output": "94437be58380f05042b8e14ccbc81f0019482e605d3e7c82fb72d35e479a8caf",
+      "native_output": "94437be58380f05042b8e14ccbc81f0019482e605d3e7c82fb72d35e479a8caf",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-87",
+      "seed_hex": "0000000000000000000080000000000000000000000000000000000000000000",
+      "expected": "36bd51b0af1a23d741a9024e8757e95060a710d370b322fd4af1370c11f38334",
+      "python_output": "36bd51b0af1a23d741a9024e8757e95060a710d370b322fd4af1370c11f38334",
+      "native_output": "36bd51b0af1a23d741a9024e8757e95060a710d370b322fd4af1370c11f38334",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-88",
+      "seed_hex": "0000000000000000000000010000000000000000000000000000000000000000",
+      "expected": "01e7dd1c43ef44752b03012fc7bd8092b77e70d2e729b8f0d3fc4409403aec30",
+      "python_output": "01e7dd1c43ef44752b03012fc7bd8092b77e70d2e729b8f0d3fc4409403aec30",
+      "native_output": "01e7dd1c43ef44752b03012fc7bd8092b77e70d2e729b8f0d3fc4409403aec30",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-89",
+      "seed_hex": "0000000000000000000000020000000000000000000000000000000000000000",
+      "expected": "1638ae3dd11310d390554ac7b1ce1e06ad55f4200b2d891ba724992aab5258f4",
+      "python_output": "1638ae3dd11310d390554ac7b1ce1e06ad55f4200b2d891ba724992aab5258f4",
+      "native_output": "1638ae3dd11310d390554ac7b1ce1e06ad55f4200b2d891ba724992aab5258f4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-90",
+      "seed_hex": "0000000000000000000000040000000000000000000000000000000000000000",
+      "expected": "a4f338af2a6cde326352a7f9b7e09be4973db4b4da46060d214de51efe53ab23",
+      "python_output": "a4f338af2a6cde326352a7f9b7e09be4973db4b4da46060d214de51efe53ab23",
+      "native_output": "a4f338af2a6cde326352a7f9b7e09be4973db4b4da46060d214de51efe53ab23",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-91",
+      "seed_hex": "0000000000000000000000080000000000000000000000000000000000000000",
+      "expected": "373e2b2b658931731a4d806594b7e1120df819db69fc2663e168e63cd995ef32",
+      "python_output": "373e2b2b658931731a4d806594b7e1120df819db69fc2663e168e63cd995ef32",
+      "native_output": "373e2b2b658931731a4d806594b7e1120df819db69fc2663e168e63cd995ef32",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-92",
+      "seed_hex": "0000000000000000000000100000000000000000000000000000000000000000",
+      "expected": "a5f8448f13479569c1dec146ef8bd97f21ed8171bc9a94b8eb5adae3b35cbc30",
+      "python_output": "a5f8448f13479569c1dec146ef8bd97f21ed8171bc9a94b8eb5adae3b35cbc30",
+      "native_output": "a5f8448f13479569c1dec146ef8bd97f21ed8171bc9a94b8eb5adae3b35cbc30",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-93",
+      "seed_hex": "0000000000000000000000200000000000000000000000000000000000000000",
+      "expected": "ebdf83df3fbf1460384de3b5ce68cfcb6072108e74a2e538671d4ec0c6dfee15",
+      "python_output": "ebdf83df3fbf1460384de3b5ce68cfcb6072108e74a2e538671d4ec0c6dfee15",
+      "native_output": "ebdf83df3fbf1460384de3b5ce68cfcb6072108e74a2e538671d4ec0c6dfee15",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-94",
+      "seed_hex": "0000000000000000000000400000000000000000000000000000000000000000",
+      "expected": "f1f975f115b0107f4b53e4025594d4bcb3f83d33177a015a8479e439b7d28067",
+      "python_output": "f1f975f115b0107f4b53e4025594d4bcb3f83d33177a015a8479e439b7d28067",
+      "native_output": "f1f975f115b0107f4b53e4025594d4bcb3f83d33177a015a8479e439b7d28067",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-95",
+      "seed_hex": "0000000000000000000000800000000000000000000000000000000000000000",
+      "expected": "37b83bf64745f890047a2170a11a714ca9de11671d2fb39f2b6fd6da216486c0",
+      "python_output": "37b83bf64745f890047a2170a11a714ca9de11671d2fb39f2b6fd6da216486c0",
+      "native_output": "37b83bf64745f890047a2170a11a714ca9de11671d2fb39f2b6fd6da216486c0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-96",
+      "seed_hex": "0000000000000000000000000100000000000000000000000000000000000000",
+      "expected": "f1dc8aceb7a2e5376c96bcc11d2a149e39a15519d7602bbac65449ea3e075770",
+      "python_output": "f1dc8aceb7a2e5376c96bcc11d2a149e39a15519d7602bbac65449ea3e075770",
+      "native_output": "f1dc8aceb7a2e5376c96bcc11d2a149e39a15519d7602bbac65449ea3e075770",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-97",
+      "seed_hex": "0000000000000000000000000200000000000000000000000000000000000000",
+      "expected": "674ad4e0048e2e0a00f175605d7ccdb8572f009ebb08d687e2c1f771307fd0b9",
+      "python_output": "674ad4e0048e2e0a00f175605d7ccdb8572f009ebb08d687e2c1f771307fd0b9",
+      "native_output": "674ad4e0048e2e0a00f175605d7ccdb8572f009ebb08d687e2c1f771307fd0b9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-98",
+      "seed_hex": "0000000000000000000000000400000000000000000000000000000000000000",
+      "expected": "30def5fb88a665317b6b4e9bd8cf1a9bdc1b9f96f00b6ba1a769a8ddd719ea55",
+      "python_output": "30def5fb88a665317b6b4e9bd8cf1a9bdc1b9f96f00b6ba1a769a8ddd719ea55",
+      "native_output": "30def5fb88a665317b6b4e9bd8cf1a9bdc1b9f96f00b6ba1a769a8ddd719ea55",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-99",
+      "seed_hex": "0000000000000000000000000800000000000000000000000000000000000000",
+      "expected": "3b28e7e59b66d88964e590ecc09020962cff38ed651ddcf392a08c1bf0c18bfc",
+      "python_output": "3b28e7e59b66d88964e590ecc09020962cff38ed651ddcf392a08c1bf0c18bfc",
+      "native_output": "3b28e7e59b66d88964e590ecc09020962cff38ed651ddcf392a08c1bf0c18bfc",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-100",
+      "seed_hex": "0000000000000000000000001000000000000000000000000000000000000000",
+      "expected": "6f1c9c511f194a72998666d6cd016f714f24d6d0c117e054ef0b6fac6b209c4b",
+      "python_output": "6f1c9c511f194a72998666d6cd016f714f24d6d0c117e054ef0b6fac6b209c4b",
+      "native_output": "6f1c9c511f194a72998666d6cd016f714f24d6d0c117e054ef0b6fac6b209c4b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-101",
+      "seed_hex": "0000000000000000000000002000000000000000000000000000000000000000",
+      "expected": "3736fba257886c7fff558d50e93bf4a34385eb7f0724d56487b5d3a98d3eb3b7",
+      "python_output": "3736fba257886c7fff558d50e93bf4a34385eb7f0724d56487b5d3a98d3eb3b7",
+      "native_output": "3736fba257886c7fff558d50e93bf4a34385eb7f0724d56487b5d3a98d3eb3b7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-102",
+      "seed_hex": "0000000000000000000000004000000000000000000000000000000000000000",
+      "expected": "b1e0c0a77e37aaaf4b9135d782ae1fc92876f2b24a5a4e81bcd087a650b99ee3",
+      "python_output": "b1e0c0a77e37aaaf4b9135d782ae1fc92876f2b24a5a4e81bcd087a650b99ee3",
+      "native_output": "b1e0c0a77e37aaaf4b9135d782ae1fc92876f2b24a5a4e81bcd087a650b99ee3",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-103",
+      "seed_hex": "0000000000000000000000008000000000000000000000000000000000000000",
+      "expected": "36dcf66adc343317d5755e0854f46e85d8b48ae9e2bc9dcae425287ea0e5a70f",
+      "python_output": "36dcf66adc343317d5755e0854f46e85d8b48ae9e2bc9dcae425287ea0e5a70f",
+      "native_output": "36dcf66adc343317d5755e0854f46e85d8b48ae9e2bc9dcae425287ea0e5a70f",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-104",
+      "seed_hex": "0000000000000000000000000001000000000000000000000000000000000000",
+      "expected": "dea7db34991d9200b45543c22e8861a6717d224ed2474a8dffb26b187c8c496a",
+      "python_output": "dea7db34991d9200b45543c22e8861a6717d224ed2474a8dffb26b187c8c496a",
+      "native_output": "dea7db34991d9200b45543c22e8861a6717d224ed2474a8dffb26b187c8c496a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-105",
+      "seed_hex": "0000000000000000000000000002000000000000000000000000000000000000",
+      "expected": "0682bed2671d5d336f6af1c7480a8caec1eeda9403b39f6f2bbbe72b4cefdc1e",
+      "python_output": "0682bed2671d5d336f6af1c7480a8caec1eeda9403b39f6f2bbbe72b4cefdc1e",
+      "native_output": "0682bed2671d5d336f6af1c7480a8caec1eeda9403b39f6f2bbbe72b4cefdc1e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-106",
+      "seed_hex": "0000000000000000000000000004000000000000000000000000000000000000",
+      "expected": "f28f3b8d598bdda9e93916f2730a2fc107de77fbc08293a755fdaf31eff34e9c",
+      "python_output": "f28f3b8d598bdda9e93916f2730a2fc107de77fbc08293a755fdaf31eff34e9c",
+      "native_output": "f28f3b8d598bdda9e93916f2730a2fc107de77fbc08293a755fdaf31eff34e9c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-107",
+      "seed_hex": "0000000000000000000000000008000000000000000000000000000000000000",
+      "expected": "f959b74657bdbfb0e69d517dd9c518a378ee1e2a7b995f4b759be6dc5a30e677",
+      "python_output": "f959b74657bdbfb0e69d517dd9c518a378ee1e2a7b995f4b759be6dc5a30e677",
+      "native_output": "f959b74657bdbfb0e69d517dd9c518a378ee1e2a7b995f4b759be6dc5a30e677",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-108",
+      "seed_hex": "0000000000000000000000000010000000000000000000000000000000000000",
+      "expected": "5b6272b7e3fc633fbb46a59735fc42bc97b5b2698e3d7e04fcd761f84f5a0515",
+      "python_output": "5b6272b7e3fc633fbb46a59735fc42bc97b5b2698e3d7e04fcd761f84f5a0515",
+      "native_output": "5b6272b7e3fc633fbb46a59735fc42bc97b5b2698e3d7e04fcd761f84f5a0515",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-109",
+      "seed_hex": "0000000000000000000000000020000000000000000000000000000000000000",
+      "expected": "72d5a910a6a8df21fb5ec2f90758410c1256ec3cd770909556576df8ecb2918a",
+      "python_output": "72d5a910a6a8df21fb5ec2f90758410c1256ec3cd770909556576df8ecb2918a",
+      "native_output": "72d5a910a6a8df21fb5ec2f90758410c1256ec3cd770909556576df8ecb2918a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-110",
+      "seed_hex": "0000000000000000000000000040000000000000000000000000000000000000",
+      "expected": "898aabb8547aa1d84f8436eb3d5562725b29322b508c3abc81be524dca67cb37",
+      "python_output": "898aabb8547aa1d84f8436eb3d5562725b29322b508c3abc81be524dca67cb37",
+      "native_output": "898aabb8547aa1d84f8436eb3d5562725b29322b508c3abc81be524dca67cb37",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-111",
+      "seed_hex": "0000000000000000000000000080000000000000000000000000000000000000",
+      "expected": "a7033a8b736bcdce93a5111069d332b70381f6ca4cfa1a0c757f77a18b5b94d5",
+      "python_output": "a7033a8b736bcdce93a5111069d332b70381f6ca4cfa1a0c757f77a18b5b94d5",
+      "native_output": "a7033a8b736bcdce93a5111069d332b70381f6ca4cfa1a0c757f77a18b5b94d5",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-112",
+      "seed_hex": "0000000000000000000000000000010000000000000000000000000000000000",
+      "expected": "a1ce1242ab11401d241e2c0aea9b884294a15fcd6ce47f57dde8f3480e526921",
+      "python_output": "a1ce1242ab11401d241e2c0aea9b884294a15fcd6ce47f57dde8f3480e526921",
+      "native_output": "a1ce1242ab11401d241e2c0aea9b884294a15fcd6ce47f57dde8f3480e526921",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-113",
+      "seed_hex": "0000000000000000000000000000020000000000000000000000000000000000",
+      "expected": "3112144f5a4ebdf787c20a87c6dd91856e252f71c9178dad76cf424f9812fe3d",
+      "python_output": "3112144f5a4ebdf787c20a87c6dd91856e252f71c9178dad76cf424f9812fe3d",
+      "native_output": "3112144f5a4ebdf787c20a87c6dd91856e252f71c9178dad76cf424f9812fe3d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-114",
+      "seed_hex": "0000000000000000000000000000040000000000000000000000000000000000",
+      "expected": "090666d75d6e7b1e3c457b03f71e2db41c7e331b47725a214cc2d01676359994",
+      "python_output": "090666d75d6e7b1e3c457b03f71e2db41c7e331b47725a214cc2d01676359994",
+      "native_output": "090666d75d6e7b1e3c457b03f71e2db41c7e331b47725a214cc2d01676359994",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-115",
+      "seed_hex": "0000000000000000000000000000080000000000000000000000000000000000",
+      "expected": "714f3736b4d9fea015af496e8b9fe7eed6af13aaa979e90d829086a0f5c957c6",
+      "python_output": "714f3736b4d9fea015af496e8b9fe7eed6af13aaa979e90d829086a0f5c957c6",
+      "native_output": "714f3736b4d9fea015af496e8b9fe7eed6af13aaa979e90d829086a0f5c957c6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-116",
+      "seed_hex": "0000000000000000000000000000100000000000000000000000000000000000",
+      "expected": "3dcb051ff8796222cc5c26a4a8519bd3e68d3b1ea98be7bfb9e8c9de516c3b58",
+      "python_output": "3dcb051ff8796222cc5c26a4a8519bd3e68d3b1ea98be7bfb9e8c9de516c3b58",
+      "native_output": "3dcb051ff8796222cc5c26a4a8519bd3e68d3b1ea98be7bfb9e8c9de516c3b58",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-117",
+      "seed_hex": "0000000000000000000000000000200000000000000000000000000000000000",
+      "expected": "f0260485dd58bc61e4094cfbbe8f9a330ed869868089e33abf2a3e056139d9b4",
+      "python_output": "f0260485dd58bc61e4094cfbbe8f9a330ed869868089e33abf2a3e056139d9b4",
+      "native_output": "f0260485dd58bc61e4094cfbbe8f9a330ed869868089e33abf2a3e056139d9b4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-118",
+      "seed_hex": "0000000000000000000000000000400000000000000000000000000000000000",
+      "expected": "85bdca37b8bbf11f4f3796f8f5dd0755e7b071bea7ef9e59d61232d21ce055a3",
+      "python_output": "85bdca37b8bbf11f4f3796f8f5dd0755e7b071bea7ef9e59d61232d21ce055a3",
+      "native_output": "85bdca37b8bbf11f4f3796f8f5dd0755e7b071bea7ef9e59d61232d21ce055a3",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-119",
+      "seed_hex": "0000000000000000000000000000800000000000000000000000000000000000",
+      "expected": "3ab5a2de92ca479ec7e7c017d7da438facb2336d616e2a843070db03df4518cf",
+      "python_output": "3ab5a2de92ca479ec7e7c017d7da438facb2336d616e2a843070db03df4518cf",
+      "native_output": "3ab5a2de92ca479ec7e7c017d7da438facb2336d616e2a843070db03df4518cf",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-120",
+      "seed_hex": "0000000000000000000000000000000100000000000000000000000000000000",
+      "expected": "bef32c20448bfd24024cb73adb10dc0fe35de298d8ab51e668ab129ecfe9f563",
+      "python_output": "bef32c20448bfd24024cb73adb10dc0fe35de298d8ab51e668ab129ecfe9f563",
+      "native_output": "bef32c20448bfd24024cb73adb10dc0fe35de298d8ab51e668ab129ecfe9f563",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-121",
+      "seed_hex": "0000000000000000000000000000000200000000000000000000000000000000",
+      "expected": "d0a98b5f4658076d69938e6a5fd1ec746a380d3bf67b553754429f1a9a7c240f",
+      "python_output": "d0a98b5f4658076d69938e6a5fd1ec746a380d3bf67b553754429f1a9a7c240f",
+      "native_output": "d0a98b5f4658076d69938e6a5fd1ec746a380d3bf67b553754429f1a9a7c240f",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-122",
+      "seed_hex": "0000000000000000000000000000000400000000000000000000000000000000",
+      "expected": "82f850d8275bd1d7571cc2838c45f06c53401aea506c0654e0026202827c5dc0",
+      "python_output": "82f850d8275bd1d7571cc2838c45f06c53401aea506c0654e0026202827c5dc0",
+      "native_output": "82f850d8275bd1d7571cc2838c45f06c53401aea506c0654e0026202827c5dc0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-123",
+      "seed_hex": "0000000000000000000000000000000800000000000000000000000000000000",
+      "expected": "5b43eb72384cceffec97ade01f95f99ad00b11bc863a914780b773fe486de60a",
+      "python_output": "5b43eb72384cceffec97ade01f95f99ad00b11bc863a914780b773fe486de60a",
+      "native_output": "5b43eb72384cceffec97ade01f95f99ad00b11bc863a914780b773fe486de60a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-124",
+      "seed_hex": "0000000000000000000000000000001000000000000000000000000000000000",
+      "expected": "7b17fa207e784ef8875dffd0e1031279e0a5053785160dccf5e34b87a990ec91",
+      "python_output": "7b17fa207e784ef8875dffd0e1031279e0a5053785160dccf5e34b87a990ec91",
+      "native_output": "7b17fa207e784ef8875dffd0e1031279e0a5053785160dccf5e34b87a990ec91",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-125",
+      "seed_hex": "0000000000000000000000000000002000000000000000000000000000000000",
+      "expected": "a51119fa948d1b3513de4f03e61ce84edd048f61fc42283c74516fc8e96a4f27",
+      "python_output": "a51119fa948d1b3513de4f03e61ce84edd048f61fc42283c74516fc8e96a4f27",
+      "native_output": "a51119fa948d1b3513de4f03e61ce84edd048f61fc42283c74516fc8e96a4f27",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-126",
+      "seed_hex": "0000000000000000000000000000004000000000000000000000000000000000",
+      "expected": "a1b06b60a3f9cefdfb0738cda86c3ccd4843eff4aa25eb48a83f90e73c8a4a12",
+      "python_output": "a1b06b60a3f9cefdfb0738cda86c3ccd4843eff4aa25eb48a83f90e73c8a4a12",
+      "native_output": "a1b06b60a3f9cefdfb0738cda86c3ccd4843eff4aa25eb48a83f90e73c8a4a12",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-127",
+      "seed_hex": "0000000000000000000000000000008000000000000000000000000000000000",
+      "expected": "8808a62a385f5217e13118757499699d2593c085bc3418c7d051d424fda7dd2c",
+      "python_output": "8808a62a385f5217e13118757499699d2593c085bc3418c7d051d424fda7dd2c",
+      "native_output": "8808a62a385f5217e13118757499699d2593c085bc3418c7d051d424fda7dd2c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-128",
+      "seed_hex": "0000000000000000000000000000000001000000000000000000000000000000",
+      "expected": "631742c09ff2becba064037a9c4e2886cee0f3cd552b551587b1885bab7a8780",
+      "python_output": "631742c09ff2becba064037a9c4e2886cee0f3cd552b551587b1885bab7a8780",
+      "native_output": "631742c09ff2becba064037a9c4e2886cee0f3cd552b551587b1885bab7a8780",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-129",
+      "seed_hex": "0000000000000000000000000000000002000000000000000000000000000000",
+      "expected": "a7bd13befdb1a830ab44853c958738f40515a14b8dceb28dcb1c2340cf0a40c0",
+      "python_output": "a7bd13befdb1a830ab44853c958738f40515a14b8dceb28dcb1c2340cf0a40c0",
+      "native_output": "a7bd13befdb1a830ab44853c958738f40515a14b8dceb28dcb1c2340cf0a40c0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-130",
+      "seed_hex": "0000000000000000000000000000000004000000000000000000000000000000",
+      "expected": "5aa937f00b4435eabb6f3df20c1139f7bccbc8ac71c10ab31e01028802e519ad",
+      "python_output": "5aa937f00b4435eabb6f3df20c1139f7bccbc8ac71c10ab31e01028802e519ad",
+      "native_output": "5aa937f00b4435eabb6f3df20c1139f7bccbc8ac71c10ab31e01028802e519ad",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-131",
+      "seed_hex": "0000000000000000000000000000000008000000000000000000000000000000",
+      "expected": "e62df849b1906e231cab37e0db26ce997f0b1b0ecb749e16e1f775ab1472f241",
+      "python_output": "e62df849b1906e231cab37e0db26ce997f0b1b0ecb749e16e1f775ab1472f241",
+      "native_output": "e62df849b1906e231cab37e0db26ce997f0b1b0ecb749e16e1f775ab1472f241",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-132",
+      "seed_hex": "0000000000000000000000000000000010000000000000000000000000000000",
+      "expected": "a83184459f05969ebe47b77ad279bfcd2f96d7e5226957924c8d9df08a9a6767",
+      "python_output": "a83184459f05969ebe47b77ad279bfcd2f96d7e5226957924c8d9df08a9a6767",
+      "native_output": "a83184459f05969ebe47b77ad279bfcd2f96d7e5226957924c8d9df08a9a6767",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-133",
+      "seed_hex": "0000000000000000000000000000000020000000000000000000000000000000",
+      "expected": "e05b0588c87781ad5791b74fee0eb3a55adc01a4778d4d7caff9945f91db9ed6",
+      "python_output": "e05b0588c87781ad5791b74fee0eb3a55adc01a4778d4d7caff9945f91db9ed6",
+      "native_output": "e05b0588c87781ad5791b74fee0eb3a55adc01a4778d4d7caff9945f91db9ed6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-134",
+      "seed_hex": "0000000000000000000000000000000040000000000000000000000000000000",
+      "expected": "868715f27a6623aecfd5870eadae877425b6f8b2709de114990c060b7a2e2cc1",
+      "python_output": "868715f27a6623aecfd5870eadae877425b6f8b2709de114990c060b7a2e2cc1",
+      "native_output": "868715f27a6623aecfd5870eadae877425b6f8b2709de114990c060b7a2e2cc1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-135",
+      "seed_hex": "0000000000000000000000000000000080000000000000000000000000000000",
+      "expected": "6a4d5a5c5ae27e758a33ab2d14840a06fbfcd6e5cc70800169138199df2e3bcc",
+      "python_output": "6a4d5a5c5ae27e758a33ab2d14840a06fbfcd6e5cc70800169138199df2e3bcc",
+      "native_output": "6a4d5a5c5ae27e758a33ab2d14840a06fbfcd6e5cc70800169138199df2e3bcc",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-136",
+      "seed_hex": "0000000000000000000000000000000000010000000000000000000000000000",
+      "expected": "1fa1430558ecf30bbe7739abb8aec1c065afb6e8cf0ac3954a5e541e85d41231",
+      "python_output": "1fa1430558ecf30bbe7739abb8aec1c065afb6e8cf0ac3954a5e541e85d41231",
+      "native_output": "1fa1430558ecf30bbe7739abb8aec1c065afb6e8cf0ac3954a5e541e85d41231",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-137",
+      "seed_hex": "0000000000000000000000000000000000020000000000000000000000000000",
+      "expected": "ffa79d626d1f794dede943c097c52d7813ed98179c5238f69a334c99fe8d1228",
+      "python_output": "ffa79d626d1f794dede943c097c52d7813ed98179c5238f69a334c99fe8d1228",
+      "native_output": "ffa79d626d1f794dede943c097c52d7813ed98179c5238f69a334c99fe8d1228",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-138",
+      "seed_hex": "0000000000000000000000000000000000040000000000000000000000000000",
+      "expected": "3e14e4eed87056769d80e448da1991363b25a8fc36ce10405c59082d96090ac1",
+      "python_output": "3e14e4eed87056769d80e448da1991363b25a8fc36ce10405c59082d96090ac1",
+      "native_output": "3e14e4eed87056769d80e448da1991363b25a8fc36ce10405c59082d96090ac1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-139",
+      "seed_hex": "0000000000000000000000000000000000080000000000000000000000000000",
+      "expected": "3d3ae4ea402d1270220b1a3d3bb071fbdeb3cb97a046e67da07b2a05b52223f1",
+      "python_output": "3d3ae4ea402d1270220b1a3d3bb071fbdeb3cb97a046e67da07b2a05b52223f1",
+      "native_output": "3d3ae4ea402d1270220b1a3d3bb071fbdeb3cb97a046e67da07b2a05b52223f1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-140",
+      "seed_hex": "0000000000000000000000000000000000100000000000000000000000000000",
+      "expected": "47b53a218d04521dc0e92f1539d24d9d8fafd41e9af11d633ac70494d9a4b9fc",
+      "python_output": "47b53a218d04521dc0e92f1539d24d9d8fafd41e9af11d633ac70494d9a4b9fc",
+      "native_output": "47b53a218d04521dc0e92f1539d24d9d8fafd41e9af11d633ac70494d9a4b9fc",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-141",
+      "seed_hex": "0000000000000000000000000000000000200000000000000000000000000000",
+      "expected": "ff22ca7006e5a049d3b491957303770f29aad0b553b9a997ca12b904f9127a1d",
+      "python_output": "ff22ca7006e5a049d3b491957303770f29aad0b553b9a997ca12b904f9127a1d",
+      "native_output": "ff22ca7006e5a049d3b491957303770f29aad0b553b9a997ca12b904f9127a1d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-142",
+      "seed_hex": "0000000000000000000000000000000000400000000000000000000000000000",
+      "expected": "978d44231df752786f045b6140e0ce2301cbdaafb968888024fa54f5c0da37d7",
+      "python_output": "978d44231df752786f045b6140e0ce2301cbdaafb968888024fa54f5c0da37d7",
+      "native_output": "978d44231df752786f045b6140e0ce2301cbdaafb968888024fa54f5c0da37d7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-143",
+      "seed_hex": "0000000000000000000000000000000000800000000000000000000000000000",
+      "expected": "a2cb9ecace175b7d900198c3f07a29ea7e597d23a18e34dc9b1ebc23b651002e",
+      "python_output": "a2cb9ecace175b7d900198c3f07a29ea7e597d23a18e34dc9b1ebc23b651002e",
+      "native_output": "a2cb9ecace175b7d900198c3f07a29ea7e597d23a18e34dc9b1ebc23b651002e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-144",
+      "seed_hex": "0000000000000000000000000000000000000100000000000000000000000000",
+      "expected": "bf26d90969f9f79cfe0ca3577686aac5881b95f95e568e23a055bad7976be52d",
+      "python_output": "bf26d90969f9f79cfe0ca3577686aac5881b95f95e568e23a055bad7976be52d",
+      "native_output": "bf26d90969f9f79cfe0ca3577686aac5881b95f95e568e23a055bad7976be52d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-145",
+      "seed_hex": "0000000000000000000000000000000000000200000000000000000000000000",
+      "expected": "a99739fa5a9e686c44cfc9a1eeeec61fd9537accc670eaa9f29f345a3c376bb6",
+      "python_output": "a99739fa5a9e686c44cfc9a1eeeec61fd9537accc670eaa9f29f345a3c376bb6",
+      "native_output": "a99739fa5a9e686c44cfc9a1eeeec61fd9537accc670eaa9f29f345a3c376bb6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-146",
+      "seed_hex": "0000000000000000000000000000000000000400000000000000000000000000",
+      "expected": "541e8d1954c2797912e3256726036171570433dfbb9f221e6bc3c825f1a82042",
+      "python_output": "541e8d1954c2797912e3256726036171570433dfbb9f221e6bc3c825f1a82042",
+      "native_output": "541e8d1954c2797912e3256726036171570433dfbb9f221e6bc3c825f1a82042",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-147",
+      "seed_hex": "0000000000000000000000000000000000000800000000000000000000000000",
+      "expected": "9bf298194010712511e997b85d0c3daf4490dc724e8a04f4e2d4dd51eb8913b5",
+      "python_output": "9bf298194010712511e997b85d0c3daf4490dc724e8a04f4e2d4dd51eb8913b5",
+      "native_output": "9bf298194010712511e997b85d0c3daf4490dc724e8a04f4e2d4dd51eb8913b5",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-148",
+      "seed_hex": "0000000000000000000000000000000000001000000000000000000000000000",
+      "expected": "289178bd4cb37ecb0645e84642d20199f1e49a0104ed3cc519381f69b9732e55",
+      "python_output": "289178bd4cb37ecb0645e84642d20199f1e49a0104ed3cc519381f69b9732e55",
+      "native_output": "289178bd4cb37ecb0645e84642d20199f1e49a0104ed3cc519381f69b9732e55",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-149",
+      "seed_hex": "0000000000000000000000000000000000002000000000000000000000000000",
+      "expected": "2adeabeb115521b50f15b801e788a9b75d966ea753f1fa370e46707a0abdc78e",
+      "python_output": "2adeabeb115521b50f15b801e788a9b75d966ea753f1fa370e46707a0abdc78e",
+      "native_output": "2adeabeb115521b50f15b801e788a9b75d966ea753f1fa370e46707a0abdc78e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-150",
+      "seed_hex": "0000000000000000000000000000000000004000000000000000000000000000",
+      "expected": "b94db66a936e56db8a7c3197b5e281bbec320155ace16d345096e30359122637",
+      "python_output": "b94db66a936e56db8a7c3197b5e281bbec320155ace16d345096e30359122637",
+      "native_output": "b94db66a936e56db8a7c3197b5e281bbec320155ace16d345096e30359122637",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-151",
+      "seed_hex": "0000000000000000000000000000000000008000000000000000000000000000",
+      "expected": "97f3a054bff14ed5248f3fd6eb9678a44449d5e1ee359b3dc73ac37bfae41c68",
+      "python_output": "97f3a054bff14ed5248f3fd6eb9678a44449d5e1ee359b3dc73ac37bfae41c68",
+      "native_output": "97f3a054bff14ed5248f3fd6eb9678a44449d5e1ee359b3dc73ac37bfae41c68",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-152",
+      "seed_hex": "0000000000000000000000000000000000000001000000000000000000000000",
+      "expected": "606f40aa2899e060c2c4bf1b077264e8dd9cee3b6824a523a93640e07ac559f2",
+      "python_output": "606f40aa2899e060c2c4bf1b077264e8dd9cee3b6824a523a93640e07ac559f2",
+      "native_output": "606f40aa2899e060c2c4bf1b077264e8dd9cee3b6824a523a93640e07ac559f2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-153",
+      "seed_hex": "0000000000000000000000000000000000000002000000000000000000000000",
+      "expected": "f584611d5854b5f50a4be70402e067a08d5ba73ba33908e538a9f5912665d563",
+      "python_output": "f584611d5854b5f50a4be70402e067a08d5ba73ba33908e538a9f5912665d563",
+      "native_output": "f584611d5854b5f50a4be70402e067a08d5ba73ba33908e538a9f5912665d563",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-154",
+      "seed_hex": "0000000000000000000000000000000000000004000000000000000000000000",
+      "expected": "fe817774674d97a35d6f6aedb72aaea5e733339d3ea2cf16118cd9fcf55fa95e",
+      "python_output": "fe817774674d97a35d6f6aedb72aaea5e733339d3ea2cf16118cd9fcf55fa95e",
+      "native_output": "fe817774674d97a35d6f6aedb72aaea5e733339d3ea2cf16118cd9fcf55fa95e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-155",
+      "seed_hex": "0000000000000000000000000000000000000008000000000000000000000000",
+      "expected": "86d848ad5f0260379154a31ba93cfc2d31acdf52625c0c1a4f4f7517f21fcf7e",
+      "python_output": "86d848ad5f0260379154a31ba93cfc2d31acdf52625c0c1a4f4f7517f21fcf7e",
+      "native_output": "86d848ad5f0260379154a31ba93cfc2d31acdf52625c0c1a4f4f7517f21fcf7e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-156",
+      "seed_hex": "0000000000000000000000000000000000000010000000000000000000000000",
+      "expected": "5e3803fb4d41139c7ee0cb19947697ce4b9aa5a51fe5cf194f9484cc5f458442",
+      "python_output": "5e3803fb4d41139c7ee0cb19947697ce4b9aa5a51fe5cf194f9484cc5f458442",
+      "native_output": "5e3803fb4d41139c7ee0cb19947697ce4b9aa5a51fe5cf194f9484cc5f458442",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-157",
+      "seed_hex": "0000000000000000000000000000000000000020000000000000000000000000",
+      "expected": "5bcf6e1729dbd31d27d3c5385fa89b62a7cccdd5e8c0a1cb5ad71ae97d520708",
+      "python_output": "5bcf6e1729dbd31d27d3c5385fa89b62a7cccdd5e8c0a1cb5ad71ae97d520708",
+      "native_output": "5bcf6e1729dbd31d27d3c5385fa89b62a7cccdd5e8c0a1cb5ad71ae97d520708",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-158",
+      "seed_hex": "0000000000000000000000000000000000000040000000000000000000000000",
+      "expected": "fa2a707e9bfaa5555d5fa904f78c18041eec420744b24d3565a09fb434e1dd92",
+      "python_output": "fa2a707e9bfaa5555d5fa904f78c18041eec420744b24d3565a09fb434e1dd92",
+      "native_output": "fa2a707e9bfaa5555d5fa904f78c18041eec420744b24d3565a09fb434e1dd92",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-159",
+      "seed_hex": "0000000000000000000000000000000000000080000000000000000000000000",
+      "expected": "79d4a2506d91cf0c2c8d198cb3d63f46d9da4d6ecbcbf03a40597e6fc2727c1f",
+      "python_output": "79d4a2506d91cf0c2c8d198cb3d63f46d9da4d6ecbcbf03a40597e6fc2727c1f",
+      "native_output": "79d4a2506d91cf0c2c8d198cb3d63f46d9da4d6ecbcbf03a40597e6fc2727c1f",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-160",
+      "seed_hex": "0000000000000000000000000000000000000000010000000000000000000000",
+      "expected": "f7a7349bbd1b2a1371bce07afd85d27e5062c9f48f775740093900750dd9c8bd",
+      "python_output": "f7a7349bbd1b2a1371bce07afd85d27e5062c9f48f775740093900750dd9c8bd",
+      "native_output": "f7a7349bbd1b2a1371bce07afd85d27e5062c9f48f775740093900750dd9c8bd",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-161",
+      "seed_hex": "0000000000000000000000000000000000000000020000000000000000000000",
+      "expected": "42559cb28402cdca9fccf89c7bf639c769433f8e8a2367fd7c18a1f24a9bcb94",
+      "python_output": "42559cb28402cdca9fccf89c7bf639c769433f8e8a2367fd7c18a1f24a9bcb94",
+      "native_output": "42559cb28402cdca9fccf89c7bf639c769433f8e8a2367fd7c18a1f24a9bcb94",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-162",
+      "seed_hex": "0000000000000000000000000000000000000000040000000000000000000000",
+      "expected": "9ad50eaed74f42c504db00f2d977e99458ea50dbdf319cb7079117af6b4fead3",
+      "python_output": "9ad50eaed74f42c504db00f2d977e99458ea50dbdf319cb7079117af6b4fead3",
+      "native_output": "9ad50eaed74f42c504db00f2d977e99458ea50dbdf319cb7079117af6b4fead3",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-163",
+      "seed_hex": "0000000000000000000000000000000000000000080000000000000000000000",
+      "expected": "a6c653571665aa1e7e4891627384f29114a4e5a08e6aa8b738ed94c51ae97349",
+      "python_output": "a6c653571665aa1e7e4891627384f29114a4e5a08e6aa8b738ed94c51ae97349",
+      "native_output": "a6c653571665aa1e7e4891627384f29114a4e5a08e6aa8b738ed94c51ae97349",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-164",
+      "seed_hex": "0000000000000000000000000000000000000000100000000000000000000000",
+      "expected": "8e2c93e169c75b0ab754574f6ead0e332ffa1dd24849030c5d7d42f04c8e1a22",
+      "python_output": "8e2c93e169c75b0ab754574f6ead0e332ffa1dd24849030c5d7d42f04c8e1a22",
+      "native_output": "8e2c93e169c75b0ab754574f6ead0e332ffa1dd24849030c5d7d42f04c8e1a22",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-165",
+      "seed_hex": "0000000000000000000000000000000000000000200000000000000000000000",
+      "expected": "f6544d5f5ec05494cd465cde0785beb10de90812af55770006e44c215fad0a9e",
+      "python_output": "f6544d5f5ec05494cd465cde0785beb10de90812af55770006e44c215fad0a9e",
+      "native_output": "f6544d5f5ec05494cd465cde0785beb10de90812af55770006e44c215fad0a9e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-166",
+      "seed_hex": "0000000000000000000000000000000000000000400000000000000000000000",
+      "expected": "92bd5edca51d8e3026b264c893ee2551b00bdc6825696a188c58c2dc419dd001",
+      "python_output": "92bd5edca51d8e3026b264c893ee2551b00bdc6825696a188c58c2dc419dd001",
+      "native_output": "92bd5edca51d8e3026b264c893ee2551b00bdc6825696a188c58c2dc419dd001",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-167",
+      "seed_hex": "0000000000000000000000000000000000000000800000000000000000000000",
+      "expected": "a896b2114a11d13440d66a28acc04cb6972efc0d0aec280d6256ce9776b3f501",
+      "python_output": "a896b2114a11d13440d66a28acc04cb6972efc0d0aec280d6256ce9776b3f501",
+      "native_output": "a896b2114a11d13440d66a28acc04cb6972efc0d0aec280d6256ce9776b3f501",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-168",
+      "seed_hex": "0000000000000000000000000000000000000000000100000000000000000000",
+      "expected": "17b8ffd4d52ae860dff3606be11e205b94f02ce769b52ec153da2dcd544213b2",
+      "python_output": "17b8ffd4d52ae860dff3606be11e205b94f02ce769b52ec153da2dcd544213b2",
+      "native_output": "17b8ffd4d52ae860dff3606be11e205b94f02ce769b52ec153da2dcd544213b2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-169",
+      "seed_hex": "0000000000000000000000000000000000000000000200000000000000000000",
+      "expected": "dc926b8fb312fafddf76ebdce574db23c30c305051e46235f6d8e5e73d7f99f6",
+      "python_output": "dc926b8fb312fafddf76ebdce574db23c30c305051e46235f6d8e5e73d7f99f6",
+      "native_output": "dc926b8fb312fafddf76ebdce574db23c30c305051e46235f6d8e5e73d7f99f6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-170",
+      "seed_hex": "0000000000000000000000000000000000000000000400000000000000000000",
+      "expected": "a71ee9a783bb80e7d6d59e87598e2e49dfe72c4e7b8062149a7e97bc91a053b1",
+      "python_output": "a71ee9a783bb80e7d6d59e87598e2e49dfe72c4e7b8062149a7e97bc91a053b1",
+      "native_output": "a71ee9a783bb80e7d6d59e87598e2e49dfe72c4e7b8062149a7e97bc91a053b1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-171",
+      "seed_hex": "0000000000000000000000000000000000000000000800000000000000000000",
+      "expected": "a62c1a19eed1d241c25d7e4dfc90760abbdb5daaee6e72bd9c7dc69b76733442",
+      "python_output": "a62c1a19eed1d241c25d7e4dfc90760abbdb5daaee6e72bd9c7dc69b76733442",
+      "native_output": "a62c1a19eed1d241c25d7e4dfc90760abbdb5daaee6e72bd9c7dc69b76733442",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-172",
+      "seed_hex": "0000000000000000000000000000000000000000001000000000000000000000",
+      "expected": "376065ddbaa09061c3bc042adbbde23d83887bbca463e71fc1d8e21d9e95e3b4",
+      "python_output": "376065ddbaa09061c3bc042adbbde23d83887bbca463e71fc1d8e21d9e95e3b4",
+      "native_output": "376065ddbaa09061c3bc042adbbde23d83887bbca463e71fc1d8e21d9e95e3b4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-173",
+      "seed_hex": "0000000000000000000000000000000000000000002000000000000000000000",
+      "expected": "576201a60bab7a972d2e41afb587e7d2dba3f34777d557b38e6daaf1e976028d",
+      "python_output": "576201a60bab7a972d2e41afb587e7d2dba3f34777d557b38e6daaf1e976028d",
+      "native_output": "576201a60bab7a972d2e41afb587e7d2dba3f34777d557b38e6daaf1e976028d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-174",
+      "seed_hex": "0000000000000000000000000000000000000000004000000000000000000000",
+      "expected": "dcf17e47b79898d6f13a7d3da4a78c6949a7ae2b4638aed57a3cedf54d066bf2",
+      "python_output": "dcf17e47b79898d6f13a7d3da4a78c6949a7ae2b4638aed57a3cedf54d066bf2",
+      "native_output": "dcf17e47b79898d6f13a7d3da4a78c6949a7ae2b4638aed57a3cedf54d066bf2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-175",
+      "seed_hex": "0000000000000000000000000000000000000000008000000000000000000000",
+      "expected": "d44e8a23d0f08c46cf630199d753226b970699b34cc1ad0a36dad44cc804e755",
+      "python_output": "d44e8a23d0f08c46cf630199d753226b970699b34cc1ad0a36dad44cc804e755",
+      "native_output": "d44e8a23d0f08c46cf630199d753226b970699b34cc1ad0a36dad44cc804e755",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-176",
+      "seed_hex": "0000000000000000000000000000000000000000000001000000000000000000",
+      "expected": "1b4694e1af39751284734d1f18478da5e45ceec1a91732186e43b4373b3ba03b",
+      "python_output": "1b4694e1af39751284734d1f18478da5e45ceec1a91732186e43b4373b3ba03b",
+      "native_output": "1b4694e1af39751284734d1f18478da5e45ceec1a91732186e43b4373b3ba03b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-177",
+      "seed_hex": "0000000000000000000000000000000000000000000002000000000000000000",
+      "expected": "22c53b1f0eb7e38d9f3533c04be744680e685201aebb0e9d7e74645cf3bf5eca",
+      "python_output": "22c53b1f0eb7e38d9f3533c04be744680e685201aebb0e9d7e74645cf3bf5eca",
+      "native_output": "22c53b1f0eb7e38d9f3533c04be744680e685201aebb0e9d7e74645cf3bf5eca",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-178",
+      "seed_hex": "0000000000000000000000000000000000000000000004000000000000000000",
+      "expected": "70077a902f8bf2c6e162e9d3747380960b9e89d29cfafd25d907fb117c0b8194",
+      "python_output": "70077a902f8bf2c6e162e9d3747380960b9e89d29cfafd25d907fb117c0b8194",
+      "native_output": "70077a902f8bf2c6e162e9d3747380960b9e89d29cfafd25d907fb117c0b8194",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-179",
+      "seed_hex": "0000000000000000000000000000000000000000000008000000000000000000",
+      "expected": "e006435fccb1c16428a7efba61eeee56de4273eef7b3d956b1ef5811962555f8",
+      "python_output": "e006435fccb1c16428a7efba61eeee56de4273eef7b3d956b1ef5811962555f8",
+      "native_output": "e006435fccb1c16428a7efba61eeee56de4273eef7b3d956b1ef5811962555f8",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-180",
+      "seed_hex": "0000000000000000000000000000000000000000000010000000000000000000",
+      "expected": "07948e3e68f5a07ecafd61912109f51b9e32bf629f05b84cff1c407ddf002630",
+      "python_output": "07948e3e68f5a07ecafd61912109f51b9e32bf629f05b84cff1c407ddf002630",
+      "native_output": "07948e3e68f5a07ecafd61912109f51b9e32bf629f05b84cff1c407ddf002630",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-181",
+      "seed_hex": "0000000000000000000000000000000000000000000020000000000000000000",
+      "expected": "6a8946afe7e1a3de557e5418e5f4ab776b9886020c43362c02c0f49b03e4b00c",
+      "python_output": "6a8946afe7e1a3de557e5418e5f4ab776b9886020c43362c02c0f49b03e4b00c",
+      "native_output": "6a8946afe7e1a3de557e5418e5f4ab776b9886020c43362c02c0f49b03e4b00c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-182",
+      "seed_hex": "0000000000000000000000000000000000000000000040000000000000000000",
+      "expected": "dee31ee66bac76158823100fbbad8ee6b07d1ae567cfc32339a21cc5a8a0bde2",
+      "python_output": "dee31ee66bac76158823100fbbad8ee6b07d1ae567cfc32339a21cc5a8a0bde2",
+      "native_output": "dee31ee66bac76158823100fbbad8ee6b07d1ae567cfc32339a21cc5a8a0bde2",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-183",
+      "seed_hex": "0000000000000000000000000000000000000000000080000000000000000000",
+      "expected": "4d836371612b8754216b35bd9c3c8ef351972f86b56cb5079cfc94b41465a7ad",
+      "python_output": "4d836371612b8754216b35bd9c3c8ef351972f86b56cb5079cfc94b41465a7ad",
+      "native_output": "4d836371612b8754216b35bd9c3c8ef351972f86b56cb5079cfc94b41465a7ad",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-184",
+      "seed_hex": "0000000000000000000000000000000000000000000000010000000000000000",
+      "expected": "2141d0cfd5a1c77d92edb354b60d901a3d60015316067839159ae669ad946cb1",
+      "python_output": "2141d0cfd5a1c77d92edb354b60d901a3d60015316067839159ae669ad946cb1",
+      "native_output": "2141d0cfd5a1c77d92edb354b60d901a3d60015316067839159ae669ad946cb1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-185",
+      "seed_hex": "0000000000000000000000000000000000000000000000020000000000000000",
+      "expected": "f2f3d695962d877736cc6ae53e6503cce40988bcda73e92bf3b4243aacf23ee1",
+      "python_output": "f2f3d695962d877736cc6ae53e6503cce40988bcda73e92bf3b4243aacf23ee1",
+      "native_output": "f2f3d695962d877736cc6ae53e6503cce40988bcda73e92bf3b4243aacf23ee1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-186",
+      "seed_hex": "0000000000000000000000000000000000000000000000040000000000000000",
+      "expected": "0a3d03ad25debb1a5af6c1be0c4e0f4a70fea3e08b283137cfcb0d4ea8372c3d",
+      "python_output": "0a3d03ad25debb1a5af6c1be0c4e0f4a70fea3e08b283137cfcb0d4ea8372c3d",
+      "native_output": "0a3d03ad25debb1a5af6c1be0c4e0f4a70fea3e08b283137cfcb0d4ea8372c3d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-187",
+      "seed_hex": "0000000000000000000000000000000000000000000000080000000000000000",
+      "expected": "5d8987ece6618be1dd5b519295493a9747a73aebe19c8721ca5d1f94524ce176",
+      "python_output": "5d8987ece6618be1dd5b519295493a9747a73aebe19c8721ca5d1f94524ce176",
+      "native_output": "5d8987ece6618be1dd5b519295493a9747a73aebe19c8721ca5d1f94524ce176",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-188",
+      "seed_hex": "0000000000000000000000000000000000000000000000100000000000000000",
+      "expected": "46fb8778bdacaec5059536145356de05db3a1b885e31aa4e95d2b3277e15e7a4",
+      "python_output": "46fb8778bdacaec5059536145356de05db3a1b885e31aa4e95d2b3277e15e7a4",
+      "native_output": "46fb8778bdacaec5059536145356de05db3a1b885e31aa4e95d2b3277e15e7a4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-189",
+      "seed_hex": "0000000000000000000000000000000000000000000000200000000000000000",
+      "expected": "80791ba3624026550929eeadd6ec5deaf00ea8f080a6ed1a2c357f526a12cd29",
+      "python_output": "80791ba3624026550929eeadd6ec5deaf00ea8f080a6ed1a2c357f526a12cd29",
+      "native_output": "80791ba3624026550929eeadd6ec5deaf00ea8f080a6ed1a2c357f526a12cd29",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-190",
+      "seed_hex": "0000000000000000000000000000000000000000000000400000000000000000",
+      "expected": "346fa535ad129cb2572ed39479176fde9556390a5fbbee885a9a41b28e30ec12",
+      "python_output": "346fa535ad129cb2572ed39479176fde9556390a5fbbee885a9a41b28e30ec12",
+      "native_output": "346fa535ad129cb2572ed39479176fde9556390a5fbbee885a9a41b28e30ec12",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-191",
+      "seed_hex": "0000000000000000000000000000000000000000000000800000000000000000",
+      "expected": "2f32b3a6d607465a774e3b444b6fbadbdce0d16939162bcc6330b4a9a37f67d4",
+      "python_output": "2f32b3a6d607465a774e3b444b6fbadbdce0d16939162bcc6330b4a9a37f67d4",
+      "native_output": "2f32b3a6d607465a774e3b444b6fbadbdce0d16939162bcc6330b4a9a37f67d4",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-192",
+      "seed_hex": "0000000000000000000000000000000000000000000000000100000000000000",
+      "expected": "e51212d5fad290c60f9941111ca7e340fc89444191226575c0d7aa29e7bd0866",
+      "python_output": "e51212d5fad290c60f9941111ca7e340fc89444191226575c0d7aa29e7bd0866",
+      "native_output": "e51212d5fad290c60f9941111ca7e340fc89444191226575c0d7aa29e7bd0866",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-193",
+      "seed_hex": "0000000000000000000000000000000000000000000000000200000000000000",
+      "expected": "837fd3390041d7389ddfa3b0085f7cfefd42fe8fcb3d7ed5f6a23a3ba06e8a77",
+      "python_output": "837fd3390041d7389ddfa3b0085f7cfefd42fe8fcb3d7ed5f6a23a3ba06e8a77",
+      "native_output": "837fd3390041d7389ddfa3b0085f7cfefd42fe8fcb3d7ed5f6a23a3ba06e8a77",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-194",
+      "seed_hex": "0000000000000000000000000000000000000000000000000400000000000000",
+      "expected": "e947d172657fe441907125e4bac8490478b33013c59265314df042d04caeb023",
+      "python_output": "e947d172657fe441907125e4bac8490478b33013c59265314df042d04caeb023",
+      "native_output": "e947d172657fe441907125e4bac8490478b33013c59265314df042d04caeb023",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-195",
+      "seed_hex": "0000000000000000000000000000000000000000000000000800000000000000",
+      "expected": "6f69d6d94238aedca019ea0d211a9454a4707d94644c0e1e6dd1422778654f3b",
+      "python_output": "6f69d6d94238aedca019ea0d211a9454a4707d94644c0e1e6dd1422778654f3b",
+      "native_output": "6f69d6d94238aedca019ea0d211a9454a4707d94644c0e1e6dd1422778654f3b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-196",
+      "seed_hex": "0000000000000000000000000000000000000000000000001000000000000000",
+      "expected": "c9e24c83a67f106594ff27b25db912fd477daf172a9c70f9ad518a728f81a632",
+      "python_output": "c9e24c83a67f106594ff27b25db912fd477daf172a9c70f9ad518a728f81a632",
+      "native_output": "c9e24c83a67f106594ff27b25db912fd477daf172a9c70f9ad518a728f81a632",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-197",
+      "seed_hex": "0000000000000000000000000000000000000000000000002000000000000000",
+      "expected": "15ff47b34c04ff665be7ec8c0e2c83f50cf7653f35eba04c3cea30d6ee3c5bf7",
+      "python_output": "15ff47b34c04ff665be7ec8c0e2c83f50cf7653f35eba04c3cea30d6ee3c5bf7",
+      "native_output": "15ff47b34c04ff665be7ec8c0e2c83f50cf7653f35eba04c3cea30d6ee3c5bf7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-198",
+      "seed_hex": "0000000000000000000000000000000000000000000000004000000000000000",
+      "expected": "58a77c632cead8dce7168049f5b0e7dc9a8a998efc6c04a999962bb7480be19c",
+      "python_output": "58a77c632cead8dce7168049f5b0e7dc9a8a998efc6c04a999962bb7480be19c",
+      "native_output": "58a77c632cead8dce7168049f5b0e7dc9a8a998efc6c04a999962bb7480be19c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-199",
+      "seed_hex": "0000000000000000000000000000000000000000000000008000000000000000",
+      "expected": "e466fffcc2b5ec655e79324139ba90fec0ad20d08af6bd97e6916d55f1878e86",
+      "python_output": "e466fffcc2b5ec655e79324139ba90fec0ad20d08af6bd97e6916d55f1878e86",
+      "native_output": "e466fffcc2b5ec655e79324139ba90fec0ad20d08af6bd97e6916d55f1878e86",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-200",
+      "seed_hex": "0000000000000000000000000000000000000000000000000001000000000000",
+      "expected": "43f0e8c9b8a329437bc40eeec138fe79243fd2173c17f499deb6cc250be72961",
+      "python_output": "43f0e8c9b8a329437bc40eeec138fe79243fd2173c17f499deb6cc250be72961",
+      "native_output": "43f0e8c9b8a329437bc40eeec138fe79243fd2173c17f499deb6cc250be72961",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-201",
+      "seed_hex": "0000000000000000000000000000000000000000000000000002000000000000",
+      "expected": "f4cf2f31671607ed748e3b40b1abee0e3c85357a008b7c15ea3457ace5408e98",
+      "python_output": "f4cf2f31671607ed748e3b40b1abee0e3c85357a008b7c15ea3457ace5408e98",
+      "native_output": "f4cf2f31671607ed748e3b40b1abee0e3c85357a008b7c15ea3457ace5408e98",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-202",
+      "seed_hex": "0000000000000000000000000000000000000000000000000004000000000000",
+      "expected": "d8e0164c24f76d557f0f5da40ce287fa941a228a77534874e795fdfd7a513079",
+      "python_output": "d8e0164c24f76d557f0f5da40ce287fa941a228a77534874e795fdfd7a513079",
+      "native_output": "d8e0164c24f76d557f0f5da40ce287fa941a228a77534874e795fdfd7a513079",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-203",
+      "seed_hex": "0000000000000000000000000000000000000000000000000008000000000000",
+      "expected": "25c63ff52fca379cc6f3ea5c43c3198b633c77534a7faa41fa493a01943ca014",
+      "python_output": "25c63ff52fca379cc6f3ea5c43c3198b633c77534a7faa41fa493a01943ca014",
+      "native_output": "25c63ff52fca379cc6f3ea5c43c3198b633c77534a7faa41fa493a01943ca014",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-204",
+      "seed_hex": "0000000000000000000000000000000000000000000000000010000000000000",
+      "expected": "c31b2fc428a892f7911a561b40d8a1bab65370b2f70da430eb111ac539aa0818",
+      "python_output": "c31b2fc428a892f7911a561b40d8a1bab65370b2f70da430eb111ac539aa0818",
+      "native_output": "c31b2fc428a892f7911a561b40d8a1bab65370b2f70da430eb111ac539aa0818",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-205",
+      "seed_hex": "0000000000000000000000000000000000000000000000000020000000000000",
+      "expected": "ea155feaeb6c1ba04350de3bbb5e5a03d211cbd6f17180d3032c1de15fbd2eb0",
+      "python_output": "ea155feaeb6c1ba04350de3bbb5e5a03d211cbd6f17180d3032c1de15fbd2eb0",
+      "native_output": "ea155feaeb6c1ba04350de3bbb5e5a03d211cbd6f17180d3032c1de15fbd2eb0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-206",
+      "seed_hex": "0000000000000000000000000000000000000000000000000040000000000000",
+      "expected": "c98113243db3a7a14962bb279f5e0d65529ef3f971ab5989fb80856859e82a5b",
+      "python_output": "c98113243db3a7a14962bb279f5e0d65529ef3f971ab5989fb80856859e82a5b",
+      "native_output": "c98113243db3a7a14962bb279f5e0d65529ef3f971ab5989fb80856859e82a5b",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-207",
+      "seed_hex": "0000000000000000000000000000000000000000000000000080000000000000",
+      "expected": "057da7ec329c9e994ffce87ad3a3a77b359b2bc1d4d0d94ab25c5c96ed35d30c",
+      "python_output": "057da7ec329c9e994ffce87ad3a3a77b359b2bc1d4d0d94ab25c5c96ed35d30c",
+      "native_output": "057da7ec329c9e994ffce87ad3a3a77b359b2bc1d4d0d94ab25c5c96ed35d30c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-208",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000010000000000",
+      "expected": "6c688ad74b6c975318b54dddf12319e94deeaa489e3c002eba92250356117d65",
+      "python_output": "6c688ad74b6c975318b54dddf12319e94deeaa489e3c002eba92250356117d65",
+      "native_output": "6c688ad74b6c975318b54dddf12319e94deeaa489e3c002eba92250356117d65",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-209",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000020000000000",
+      "expected": "a63e8b0cbcbf7096d662d6bebece379f06409337bcfcf5128499e71516e86fcb",
+      "python_output": "a63e8b0cbcbf7096d662d6bebece379f06409337bcfcf5128499e71516e86fcb",
+      "native_output": "a63e8b0cbcbf7096d662d6bebece379f06409337bcfcf5128499e71516e86fcb",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-210",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000040000000000",
+      "expected": "6f1c487fc33baae0c42da83d80fe7862222460db51d03a975e7268ef4de47ae1",
+      "python_output": "6f1c487fc33baae0c42da83d80fe7862222460db51d03a975e7268ef4de47ae1",
+      "native_output": "6f1c487fc33baae0c42da83d80fe7862222460db51d03a975e7268ef4de47ae1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-211",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000080000000000",
+      "expected": "3a6aac2909563b1cca6532693ff21e9f8a7e6e3d8048778fd647045da240e728",
+      "python_output": "3a6aac2909563b1cca6532693ff21e9f8a7e6e3d8048778fd647045da240e728",
+      "native_output": "3a6aac2909563b1cca6532693ff21e9f8a7e6e3d8048778fd647045da240e728",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-212",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000100000000000",
+      "expected": "ed13403c7a78af7decf659d8797a4374708b841d21ae1bc7560efa5eec5216b6",
+      "python_output": "ed13403c7a78af7decf659d8797a4374708b841d21ae1bc7560efa5eec5216b6",
+      "native_output": "ed13403c7a78af7decf659d8797a4374708b841d21ae1bc7560efa5eec5216b6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-213",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000200000000000",
+      "expected": "d8ee3a907bf215659102140cb7d37df97c7adaac0159a6c4b46ba22858095b30",
+      "python_output": "d8ee3a907bf215659102140cb7d37df97c7adaac0159a6c4b46ba22858095b30",
+      "native_output": "d8ee3a907bf215659102140cb7d37df97c7adaac0159a6c4b46ba22858095b30",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-214",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000400000000000",
+      "expected": "156385bb055763653d9f876f671570f43d20de68a4e33a6412e70873c0800cf1",
+      "python_output": "156385bb055763653d9f876f671570f43d20de68a4e33a6412e70873c0800cf1",
+      "native_output": "156385bb055763653d9f876f671570f43d20de68a4e33a6412e70873c0800cf1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-215",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000800000000000",
+      "expected": "7f58dbea1b4d97fbf272f2d66d450ff9c42ad30f20d9c8588f9a12ed140f2a36",
+      "python_output": "7f58dbea1b4d97fbf272f2d66d450ff9c42ad30f20d9c8588f9a12ed140f2a36",
+      "native_output": "7f58dbea1b4d97fbf272f2d66d450ff9c42ad30f20d9c8588f9a12ed140f2a36",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-216",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000100000000",
+      "expected": "8c3e111e036e9b4096425d7b180859efcb44f97f3920502f85331fc49ac14293",
+      "python_output": "8c3e111e036e9b4096425d7b180859efcb44f97f3920502f85331fc49ac14293",
+      "native_output": "8c3e111e036e9b4096425d7b180859efcb44f97f3920502f85331fc49ac14293",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-217",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000200000000",
+      "expected": "f429774fdd1bc18483d2ab1ea761d19da680e0dc2bbf7b499c1b75c538d692f0",
+      "python_output": "f429774fdd1bc18483d2ab1ea761d19da680e0dc2bbf7b499c1b75c538d692f0",
+      "native_output": "f429774fdd1bc18483d2ab1ea761d19da680e0dc2bbf7b499c1b75c538d692f0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-218",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000400000000",
+      "expected": "7afedbb498cc7961ad8a15179075f4512a35f0f4488b41778baa3900a6a361a8",
+      "python_output": "7afedbb498cc7961ad8a15179075f4512a35f0f4488b41778baa3900a6a361a8",
+      "native_output": "7afedbb498cc7961ad8a15179075f4512a35f0f4488b41778baa3900a6a361a8",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-219",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000800000000",
+      "expected": "be65352754ee60aabfd17a922c131abdedfa2ba8bab4d02c316fdc5d1623256c",
+      "python_output": "be65352754ee60aabfd17a922c131abdedfa2ba8bab4d02c316fdc5d1623256c",
+      "native_output": "be65352754ee60aabfd17a922c131abdedfa2ba8bab4d02c316fdc5d1623256c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-220",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000001000000000",
+      "expected": "97d23187294540b2160ff5a2fffaf68329c2fe4c33aab6eb92fff2e641c59632",
+      "python_output": "97d23187294540b2160ff5a2fffaf68329c2fe4c33aab6eb92fff2e641c59632",
+      "native_output": "97d23187294540b2160ff5a2fffaf68329c2fe4c33aab6eb92fff2e641c59632",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-221",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000002000000000",
+      "expected": "105e1bd194470985efaba1b50f7e01855d39aac2c329f8a89d4e23d13e2404ae",
+      "python_output": "105e1bd194470985efaba1b50f7e01855d39aac2c329f8a89d4e23d13e2404ae",
+      "native_output": "105e1bd194470985efaba1b50f7e01855d39aac2c329f8a89d4e23d13e2404ae",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-222",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000004000000000",
+      "expected": "8b7c657892e62e3aeeae65043698df73bffb76e30aece1f79377b0ab46563b7f",
+      "python_output": "8b7c657892e62e3aeeae65043698df73bffb76e30aece1f79377b0ab46563b7f",
+      "native_output": "8b7c657892e62e3aeeae65043698df73bffb76e30aece1f79377b0ab46563b7f",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-223",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000008000000000",
+      "expected": "da1c7bdc1abd102db93f8a1171b829109f1c8a9b0f6bdac79fc9787ba6b41c36",
+      "python_output": "da1c7bdc1abd102db93f8a1171b829109f1c8a9b0f6bdac79fc9787ba6b41c36",
+      "native_output": "da1c7bdc1abd102db93f8a1171b829109f1c8a9b0f6bdac79fc9787ba6b41c36",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-224",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000001000000",
+      "expected": "366b74e79966d457fc0424c7641f6bf2cdbf3a3525aac73874745dc5b7a6840f",
+      "python_output": "366b74e79966d457fc0424c7641f6bf2cdbf3a3525aac73874745dc5b7a6840f",
+      "native_output": "366b74e79966d457fc0424c7641f6bf2cdbf3a3525aac73874745dc5b7a6840f",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-225",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000002000000",
+      "expected": "2b3b4b4092e74d65b8407bbfba87c57a6c4c6a598d5d2d30281a0f59e1d66a65",
+      "python_output": "2b3b4b4092e74d65b8407bbfba87c57a6c4c6a598d5d2d30281a0f59e1d66a65",
+      "native_output": "2b3b4b4092e74d65b8407bbfba87c57a6c4c6a598d5d2d30281a0f59e1d66a65",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-226",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000004000000",
+      "expected": "5e72ae53541be6273dca2b003d3804f71ccf1dac16352ec7fc40fa6bbea89c31",
+      "python_output": "5e72ae53541be6273dca2b003d3804f71ccf1dac16352ec7fc40fa6bbea89c31",
+      "native_output": "5e72ae53541be6273dca2b003d3804f71ccf1dac16352ec7fc40fa6bbea89c31",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-227",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000008000000",
+      "expected": "10fbbfce814fa9453302af586b7b4ec29903e53c75c483bfc611cacab5effd06",
+      "python_output": "10fbbfce814fa9453302af586b7b4ec29903e53c75c483bfc611cacab5effd06",
+      "native_output": "10fbbfce814fa9453302af586b7b4ec29903e53c75c483bfc611cacab5effd06",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-228",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000010000000",
+      "expected": "9ed60f36c2c6464bb76e52f60ae28be496a63fd534311b5ba3050906f307d2dc",
+      "python_output": "9ed60f36c2c6464bb76e52f60ae28be496a63fd534311b5ba3050906f307d2dc",
+      "native_output": "9ed60f36c2c6464bb76e52f60ae28be496a63fd534311b5ba3050906f307d2dc",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-229",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000020000000",
+      "expected": "10d8fafcaf5ddd5f2444930c900225a989370056e644091b2ff333d63330bbc9",
+      "python_output": "10d8fafcaf5ddd5f2444930c900225a989370056e644091b2ff333d63330bbc9",
+      "native_output": "10d8fafcaf5ddd5f2444930c900225a989370056e644091b2ff333d63330bbc9",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-230",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000040000000",
+      "expected": "743161615575be6626907adc1db1c04b8ff09f1d852d59f00db1c68f4d946dce",
+      "python_output": "743161615575be6626907adc1db1c04b8ff09f1d852d59f00db1c68f4d946dce",
+      "native_output": "743161615575be6626907adc1db1c04b8ff09f1d852d59f00db1c68f4d946dce",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-231",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000080000000",
+      "expected": "20cca8c758e0b62cea0a403ce9110c230bd1ff11eea0285feb95ac0e85acf35d",
+      "python_output": "20cca8c758e0b62cea0a403ce9110c230bd1ff11eea0285feb95ac0e85acf35d",
+      "native_output": "20cca8c758e0b62cea0a403ce9110c230bd1ff11eea0285feb95ac0e85acf35d",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-232",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000010000",
+      "expected": "ad928b9a945755666ec9a5764216250d226024db9b2369d1728a638e35cdd291",
+      "python_output": "ad928b9a945755666ec9a5764216250d226024db9b2369d1728a638e35cdd291",
+      "native_output": "ad928b9a945755666ec9a5764216250d226024db9b2369d1728a638e35cdd291",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-233",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000020000",
+      "expected": "3cc33d119f920eccb095f5812c14418402b14dad518ea4681188b7bc90897c8a",
+      "python_output": "3cc33d119f920eccb095f5812c14418402b14dad518ea4681188b7bc90897c8a",
+      "native_output": "3cc33d119f920eccb095f5812c14418402b14dad518ea4681188b7bc90897c8a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-234",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000040000",
+      "expected": "a38d9c76b048f93c12bade1117cd873e77a30aa8490839a2c60e9c4dd71b40ef",
+      "python_output": "a38d9c76b048f93c12bade1117cd873e77a30aa8490839a2c60e9c4dd71b40ef",
+      "native_output": "a38d9c76b048f93c12bade1117cd873e77a30aa8490839a2c60e9c4dd71b40ef",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-235",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000080000",
+      "expected": "97bd5d28573d2c5cd36338d441c41a3a167cac0f6b433b884f53fc55c9be0509",
+      "python_output": "97bd5d28573d2c5cd36338d441c41a3a167cac0f6b433b884f53fc55c9be0509",
+      "native_output": "97bd5d28573d2c5cd36338d441c41a3a167cac0f6b433b884f53fc55c9be0509",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-236",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000100000",
+      "expected": "d4d25e23926466f64ffe16723e799893ab648a16608cf29c61e7f8c83a771914",
+      "python_output": "d4d25e23926466f64ffe16723e799893ab648a16608cf29c61e7f8c83a771914",
+      "native_output": "d4d25e23926466f64ffe16723e799893ab648a16608cf29c61e7f8c83a771914",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-237",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000200000",
+      "expected": "a2a6bb0ecba490336f05fc3e45f4d91f5b4df63691db39ae430e2cea00a11c25",
+      "python_output": "a2a6bb0ecba490336f05fc3e45f4d91f5b4df63691db39ae430e2cea00a11c25",
+      "native_output": "a2a6bb0ecba490336f05fc3e45f4d91f5b4df63691db39ae430e2cea00a11c25",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-238",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000400000",
+      "expected": "c39ff0da128c03816756d4d1a12a77dac2e71c97474f2f40ea9ce506a4a371a6",
+      "python_output": "c39ff0da128c03816756d4d1a12a77dac2e71c97474f2f40ea9ce506a4a371a6",
+      "native_output": "c39ff0da128c03816756d4d1a12a77dac2e71c97474f2f40ea9ce506a4a371a6",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-239",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000800000",
+      "expected": "26c81a8ef0e7074d4ecc20c76c1bf0a413f12c380f6406dbd3c239ba8475b959",
+      "python_output": "26c81a8ef0e7074d4ecc20c76c1bf0a413f12c380f6406dbd3c239ba8475b959",
+      "native_output": "26c81a8ef0e7074d4ecc20c76c1bf0a413f12c380f6406dbd3c239ba8475b959",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-240",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000100",
+      "expected": "ce7b49136a5f15e5f1aa19c9768a2c2f9aabd53908bc60bfb4971cdb544c0986",
+      "python_output": "ce7b49136a5f15e5f1aa19c9768a2c2f9aabd53908bc60bfb4971cdb544c0986",
+      "native_output": "ce7b49136a5f15e5f1aa19c9768a2c2f9aabd53908bc60bfb4971cdb544c0986",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-241",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000200",
+      "expected": "13c39346da45b5529ef705be11f57eb73123009d9791ab20f6703ab0a5dc9f84",
+      "python_output": "13c39346da45b5529ef705be11f57eb73123009d9791ab20f6703ab0a5dc9f84",
+      "native_output": "13c39346da45b5529ef705be11f57eb73123009d9791ab20f6703ab0a5dc9f84",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-242",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000400",
+      "expected": "847a514f3bf96de4104c3093b6d775cd1b68111b7857f76daa72e42359f58a52",
+      "python_output": "847a514f3bf96de4104c3093b6d775cd1b68111b7857f76daa72e42359f58a52",
+      "native_output": "847a514f3bf96de4104c3093b6d775cd1b68111b7857f76daa72e42359f58a52",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-243",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000800",
+      "expected": "1b20cac7fd8617af28ede6a407f9ee0fbf8a5727b2025965ebe7fdf036f0f0dd",
+      "python_output": "1b20cac7fd8617af28ede6a407f9ee0fbf8a5727b2025965ebe7fdf036f0f0dd",
+      "native_output": "1b20cac7fd8617af28ede6a407f9ee0fbf8a5727b2025965ebe7fdf036f0f0dd",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-244",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000001000",
+      "expected": "9d157dd3fa55b775f189f6baedcc582f12dc35d443f6c796b49665615a63b15a",
+      "python_output": "9d157dd3fa55b775f189f6baedcc582f12dc35d443f6c796b49665615a63b15a",
+      "native_output": "9d157dd3fa55b775f189f6baedcc582f12dc35d443f6c796b49665615a63b15a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-245",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000002000",
+      "expected": "efd125502549d1e894bd3023c07ed137e16d0061184eac79ff575e96dff577d7",
+      "python_output": "efd125502549d1e894bd3023c07ed137e16d0061184eac79ff575e96dff577d7",
+      "native_output": "efd125502549d1e894bd3023c07ed137e16d0061184eac79ff575e96dff577d7",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-246",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000004000",
+      "expected": "bd7e4974278ab17ff89ab94c1aad736f4847e68d77f48a048afdd2db38b902c0",
+      "python_output": "bd7e4974278ab17ff89ab94c1aad736f4847e68d77f48a048afdd2db38b902c0",
+      "native_output": "bd7e4974278ab17ff89ab94c1aad736f4847e68d77f48a048afdd2db38b902c0",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-247",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000008000",
+      "expected": "b7c8b9a0fa4cb60c1b9d4bd1a765c83935c73e12037e15ce95d96c443c4aad8e",
+      "python_output": "b7c8b9a0fa4cb60c1b9d4bd1a765c83935c73e12037e15ce95d96c443c4aad8e",
+      "native_output": "b7c8b9a0fa4cb60c1b9d4bd1a765c83935c73e12037e15ce95d96c443c4aad8e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-248",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000001",
+      "expected": "9c6fa428521da95b5190ca98ec47b6723ffccfbc3902ce2b783df2da0cd06304",
+      "python_output": "9c6fa428521da95b5190ca98ec47b6723ffccfbc3902ce2b783df2da0cd06304",
+      "native_output": "9c6fa428521da95b5190ca98ec47b6723ffccfbc3902ce2b783df2da0cd06304",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-249",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000002",
+      "expected": "50cd42a8e04a83ab1b653910a2ac9f97b831cf2f3a653de607e8ab79f5f2dceb",
+      "python_output": "50cd42a8e04a83ab1b653910a2ac9f97b831cf2f3a653de607e8ab79f5f2dceb",
+      "native_output": "50cd42a8e04a83ab1b653910a2ac9f97b831cf2f3a653de607e8ab79f5f2dceb",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-250",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000004",
+      "expected": "ea5d005deb824629ba83290186c0c903152bb42a23dba0b61dba6e727a94c5d1",
+      "python_output": "ea5d005deb824629ba83290186c0c903152bb42a23dba0b61dba6e727a94c5d1",
+      "native_output": "ea5d005deb824629ba83290186c0c903152bb42a23dba0b61dba6e727a94c5d1",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-251",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000008",
+      "expected": "46c5d5ab6983945e4ad4e4054d55c9436ffeb36ce7ffc71672fcf1dcd58a5228",
+      "python_output": "46c5d5ab6983945e4ad4e4054d55c9436ffeb36ce7ffc71672fcf1dcd58a5228",
+      "native_output": "46c5d5ab6983945e4ad4e4054d55c9436ffeb36ce7ffc71672fcf1dcd58a5228",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-252",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000010",
+      "expected": "875e47f40161bf2ee233b9b191b6511d0d58f5f998da11f12cf05441bb61e87a",
+      "python_output": "875e47f40161bf2ee233b9b191b6511d0d58f5f998da11f12cf05441bb61e87a",
+      "native_output": "875e47f40161bf2ee233b9b191b6511d0d58f5f998da11f12cf05441bb61e87a",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-253",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000020",
+      "expected": "7809d7e0d6616366869730ce36e470dedae126b5b05bad3b3bb42309855bed31",
+      "python_output": "7809d7e0d6616366869730ce36e470dedae126b5b05bad3b3bb42309855bed31",
+      "native_output": "7809d7e0d6616366869730ce36e470dedae126b5b05bad3b3bb42309855bed31",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-254",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000040",
+      "expected": "e9a42ba64d7ceee1a4e1414088d52a7bb3a91a5928fb2b6e5701bfa245b3f21e",
+      "python_output": "e9a42ba64d7ceee1a4e1414088d52a7bb3a91a5928fb2b6e5701bfa245b3f21e",
+      "native_output": "e9a42ba64d7ceee1a4e1414088d52a7bb3a91a5928fb2b6e5701bfa245b3f21e",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "one-bit-255",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000080",
+      "expected": "17275805ebd9a9d08cafcb3d0a0988c09c8d7f1f2db568466b62a68e02857246",
+      "python_output": "17275805ebd9a9d08cafcb3d0a0988c09c8d7f1f2db568466b62a68e02857246",
+      "native_output": "17275805ebd9a9d08cafcb3d0a0988c09c8d7f1f2db568466b62a68e02857246",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-0",
+      "seed_hex": "feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "c770c12c5807501e1142427ff7ec81e71a9ee5d6d6adcc357a323e6b9a38154c",
+      "python_output": "c770c12c5807501e1142427ff7ec81e71a9ee5d6d6adcc357a323e6b9a38154c",
+      "native_output": "c770c12c5807501e1142427ff7ec81e71a9ee5d6d6adcc357a323e6b9a38154c",
+      "retired": 19042,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-1",
+      "seed_hex": "fdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "b1e2ef235c6e6398bd346a08190274e8dcfdd22a4ca9bf34bbc38191729270b6",
+      "python_output": "b1e2ef235c6e6398bd346a08190274e8dcfdd22a4ca9bf34bbc38191729270b6",
+      "native_output": "b1e2ef235c6e6398bd346a08190274e8dcfdd22a4ca9bf34bbc38191729270b6",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-7",
+      "seed_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "6166526e4a2fbe9b9fb26b339af6b05709b2f4001a9b627021986934578a6d25",
+      "python_output": "6166526e4a2fbe9b9fb26b339af6b05709b2f4001a9b627021986934578a6d25",
+      "native_output": "6166526e4a2fbe9b9fb26b339af6b05709b2f4001a9b627021986934578a6d25",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-8",
+      "seed_hex": "fffeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "7c63bca7e64b1b1e217f48d18d3a80937c518609b2d9040645ab573b12589fa1",
+      "python_output": "7c63bca7e64b1b1e217f48d18d3a80937c518609b2d9040645ab573b12589fa1",
+      "native_output": "7c63bca7e64b1b1e217f48d18d3a80937c518609b2d9040645ab573b12589fa1",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-31",
+      "seed_hex": "ffffff7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "883a98098a52461b7203a39bb961b6ebae377a07c8965109b631ecfddc854551",
+      "python_output": "883a98098a52461b7203a39bb961b6ebae377a07c8965109b631ecfddc854551",
+      "native_output": "883a98098a52461b7203a39bb961b6ebae377a07c8965109b631ecfddc854551",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-32",
+      "seed_hex": "fffffffffeffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "65fdcbf82591e54b5edb26c3ce587c788e3e3d3776eef43d53ee61b7e5fa1f00",
+      "python_output": "65fdcbf82591e54b5edb26c3ce587c788e3e3d3776eef43d53ee61b7e5fa1f00",
+      "native_output": "65fdcbf82591e54b5edb26c3ce587c788e3e3d3776eef43d53ee61b7e5fa1f00",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-63",
+      "seed_hex": "ffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "c76a5b06a8498cc13601072b5ccea4117f5d45e6f60fe3d0ab51ae997d8a1257",
+      "python_output": "c76a5b06a8498cc13601072b5ccea4117f5d45e6f60fe3d0ab51ae997d8a1257",
+      "native_output": "c76a5b06a8498cc13601072b5ccea4117f5d45e6f60fe3d0ab51ae997d8a1257",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-64",
+      "seed_hex": "fffffffffffffffffeffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "3d561779eb38933c2236b2bcb10dff412ed502aad7bc6f73e0d53998e1da9625",
+      "python_output": "3d561779eb38933c2236b2bcb10dff412ed502aad7bc6f73e0d53998e1da9625",
+      "native_output": "3d561779eb38933c2236b2bcb10dff412ed502aad7bc6f73e0d53998e1da9625",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-127",
+      "seed_hex": "ffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffff",
+      "expected": "7dca72d5f447270de9a308c2262c26644cc46006da7c63bbeb47e9c965cdbd25",
+      "python_output": "7dca72d5f447270de9a308c2262c26644cc46006da7c63bbeb47e9c965cdbd25",
+      "native_output": "7dca72d5f447270de9a308c2262c26644cc46006da7c63bbeb47e9c965cdbd25",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-128",
+      "seed_hex": "fffffffffffffffffffffffffffffffffeffffffffffffffffffffffffffffff",
+      "expected": "774eba39a9483e3824834e167fa48d1ea69f4b9eb72f829f37c54256652dd680",
+      "python_output": "774eba39a9483e3824834e167fa48d1ea69f4b9eb72f829f37c54256652dd680",
+      "native_output": "774eba39a9483e3824834e167fa48d1ea69f4b9eb72f829f37c54256652dd680",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-191",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffff",
+      "expected": "75fee4b9087009fdc8aa7f7f223039ee6f83aa4291afa973dd5d828f533256c2",
+      "python_output": "75fee4b9087009fdc8aa7f7f223039ee6f83aa4291afa973dd5d828f533256c2",
+      "native_output": "75fee4b9087009fdc8aa7f7f223039ee6f83aa4291afa973dd5d828f533256c2",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-192",
+      "seed_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffff",
+      "expected": "0d2a5b676d48453c0fef4c1186374a4ab9d29b548ce1e6d25f240b389c48bbaf",
+      "python_output": "0d2a5b676d48453c0fef4c1186374a4ab9d29b548ce1e6d25f240b389c48bbaf",
+      "native_output": "0d2a5b676d48453c0fef4c1186374a4ab9d29b548ce1e6d25f240b389c48bbaf",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-254",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbf",
+      "expected": "eae7b264e8cafb1062fb207d1e61c7b863917c936d66bdcab225d2dd224d8be5",
+      "python_output": "eae7b264e8cafb1062fb207d1e61c7b863917c936d66bdcab225d2dd224d8be5",
+      "native_output": "eae7b264e8cafb1062fb207d1e61c7b863917c936d66bdcab225d2dd224d8be5",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    },
+    {
+      "label": "all-but-bit-255",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+      "expected": "e7dbd1d36e5b54c1004fbd57ff1351d6784ca729bca5ca3614e8dc8871b784e9",
+      "python_output": "e7dbd1d36e5b54c1004fbd57ff1351d6784ca729bca5ca3614e8dc8871b784e9",
+      "native_output": "e7dbd1d36e5b54c1004fbd57ff1351d6784ca729bca5ca3614e8dc8871b784e9",
+      "retired": 19044,
+      "halted": true,
+      "strict4096_exit": 1
+    }
+  ],
+  "raw_receipt_sha256": "8cd485a930613baf18132cbc6db437290712260e98d5096676fb8e5d7194d969"
+}
