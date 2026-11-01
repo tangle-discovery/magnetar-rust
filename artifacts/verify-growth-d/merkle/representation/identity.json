@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-01T12:13:15.753062+00:00",
+  "configured_sandbox_branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-7eb28a7d190b",
+  "native_session": {
+    "id": "retained-session-9b1cfc18e2f1078db78d123c7d99086d6bbf43c1144da0c6de8fa35177a982a1",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T12:10:48.359Z",
+    "lastAccessedAt": "2026-11-01T12:10:50.154Z",
+    "providerSessionId": "01a19704-fb19-71c0-b056-3668c4cd5b20",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/3af9bc4b45969d97bdf2f9842ff9fa734cf4280377414ed61134e15ddcc131d4"
+  },
+  "new_physical_sandbox_receipt": "UNKNOWN; configured branch suffix is not independent materialization receipt",
+  "effective_model_receipt": "UNKNOWN; requested Codex gpt-6.1-sol/xhigh/subscription",
+  "hardware": {
+    "system": "Linux",
+    "node": "cab0300c2a97",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "source_head": "017746a9ffdcb19e0018a2963940618de987879d",
+  "inherited_partial": "784916853c4d9917ef870141e52429cb31f8b2b6",
+  "files": {
+    ".codex/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    ".codex/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    ".codex/skills/reader-quality/SKILL.md": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    ".codex/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/merkle-fused-settlement.json": "35a83a3327f3de19f1ab96bdfead7a8b64008f854bf469aebec9b011ff3633e1"
+  },
+  "pending": "new knowledge_read#1 on work page; inherited pending receipts per settlement, never repeated",
+  "blocker": null,
+  "actor_from_checkpoint": {
+    "node": "magnetar-rust-sandbox-20261101d:s3:s8",
+    "checkpoint": "owner-checkpoint-7",
+    "at": "2026-11-01T12:14:18.635Z"
+  },
+  "resolved_tools": "Rust1.90 local /home/agent/.cargo/bin; pinned QEMU provision.py successful; no tool blocker"
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "big-sigma kernel identities and local instruction counts; no full-guest instruction lower bound",
+  "rows": [
+    {
+      "rotations": [
+        2,
+        13,
+        22
+      ],
+      "basis_cases": 33,
+      "verified_input_domain": "all 2^32 u32 by GF(2)-linearity; RV64 sign extension is itself linear",
+      "incumbent_ops": 8,
+      "rotated_ops": 7,
+      "canary": "rejected"
+    },
+    {
+      "rotations": [
+        6,
+        11,
+        25
+      ],
+      "basis_cases": 33,
+      "verified_input_domain": "all 2^32 u32 by GF(2)-linearity; RV64 sign extension is itself linear",
+      "incumbent_ops": 8,
+      "rotated_ops": 7,
+      "canary": "rejected"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/rotated-dag.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/seed.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 29.54195685684681,
+  "user_s": 118.433205,
+  "system_s": 4.327722,
+  "peak_rss_kib": 1769188
+}

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/rotated-dag.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/strict-proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/strict-public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+  "wall_s": 0.1246073767542839,
+  "user_s": 0.151868,
+  "system_s": 0.013805999999999999,
+  "peak_rss_kib": 23432
+}

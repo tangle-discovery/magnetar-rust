@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/other-vk.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/after/public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+  "wall_s": 0.0017221160233020782,
+  "user_s": 0.0,
+  "system_s": 0.001475,
+  "peak_rss_kib": 24072
+}

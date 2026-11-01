@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/rotated-dag.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/representation/proof-rotated/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":17430,\"micro_rows\":32768,\"active_micro_rows\":17441,\"halted_rows\":15327,\"halted_fraction\":0.467742919921875,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.006288547068834305,
+  "user_s": 0.0030169999999999997,
+  "system_s": 0.0030169999999999997,
+  "peak_rss_kib": 23432
+}
