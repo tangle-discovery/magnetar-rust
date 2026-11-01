@@ -1,0 +1,107 @@
+{
+  "status": "PARTIAL_LOWER_FRESH_NATIVE_REPLAY_PASS",
+  "source": "2fb063100c134f0c0fd480241f4058ceb6a433e7",
+  "compiler": "Rust1.90.0",
+  "commands": [
+    {
+      "label": "materialize",
+      "argv": [
+        "git",
+        "-C",
+        "/home/agent/workspace/repo",
+        "worktree",
+        "add",
+        "--detach",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310",
+        "2fb063100c134f0c0fd480241f4058ceb6a433e7"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "elapsed_s": 0.7267245410002943,
+      "log": "artifacts/prover-rate/d/lead-virtual-materialize.log"
+    },
+    {
+      "label": "mspartan-tests",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "mspartan",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310",
+      "exit_code": 0,
+      "elapsed_s": 19.312273276998894,
+      "log": "artifacts/prover-rate/d/lead-virtual-mspartan-tests.log"
+    },
+    {
+      "label": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310",
+      "exit_code": 0,
+      "elapsed_s": 23.297552279997035,
+      "log": "artifacts/prover-rate/d/lead-virtual-build.log"
+    },
+    {
+      "label": "driver-build",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmspartan.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmhash.rlib",
+        "--extern",
+        "mpoly=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmpoly.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmsumcheck.rlib",
+        "--extern",
+        "marith=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmarith.rlib",
+        "--extern",
+        "mvm=/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/target-lead-virtual/release/libmvm.rlib",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/artifacts/prover-rate/d/virtual/native-store.rs",
+        "-o",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/native-store"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310",
+      "exit_code": 0,
+      "elapsed_s": 3.4734221030012122,
+      "log": "artifacts/prover-rate/d/lead-virtual-driver-build.log"
+    },
+    {
+      "label": "program-free-lower",
+      "argv": [
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/native-store",
+        "--verify-lower",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/input.bin",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/vk.bin",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/proof.bin",
+        "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower/public.json"
+      ],
+      "cwd": "/home/agent/workspace/work/prover-rate-d/virtual-review-2fb06310/lead-native-lower",
+      "exit_code": 0,
+      "elapsed_s": 0.055052458999853116,
+      "log": "artifacts/prover-rate/d/lead-virtual-program-free-lower.log"
+    }
+  ],
+  "source_scope": "Isolated detached checked worker source on Rust1.90.0. No production C3 activation or active-profile binary rebuild. Full coverage remains MissingConsumer(0); all required gaps and c309bb08b9af OPEN.",
+  "full_established_security_bits": 0
+}
