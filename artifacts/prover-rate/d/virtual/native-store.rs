@@ -47,6 +47,7 @@ enum SavedConsumer {
 }
 fn main() {
     let args:Vec<_>=std::env::args().collect(); assert_eq!(args.len(),6);
+    if args[1]=="--verify-lower" { verify_lower(&args); return; }
     let prog=mvm::elf::load(&std::fs::read(&args[1]).unwrap()).unwrap();
     let seed:[u8;32]=std::fs::read(&args[2]).unwrap().try_into().unwrap();
     let vk=Vk::from_bytes(&std::fs::read(&args[3]).unwrap()).unwrap();
@@ -144,6 +145,14 @@ fn main() {
         ts
     };
     let pcs=pcs::open_prepared_pcs(prepared,&pending.direct,&residuals,&mut tp).unwrap();
+    std::fs::write(format!("{}.lower-vs",args[4]),protocol3::vs_proof_to_bytes(&vs)).unwrap();
+    std::fs::write(format!("{}.lower-pcs",args[4]),pcs::pcs_proof_to_bytes(&pcs,sys.log_t,sys.a_rom,&[])).unwrap();
+    let mut encoded=Vec::new();
+    for (_,saved) in &saved {
+        let payload=match saved { SavedConsumer::Store(p)=>store.encode(p).unwrap(),SavedConsumer::Prefix(s,p)=>s.encode(p).unwrap() };
+        encoded.extend_from_slice(&(payload.len() as u32).to_le_bytes()); encoded.extend(payload);
+    }
+    std::fs::write(format!("{}.lower-consumers",args[4]),encoded).unwrap();
     pcs::verify_pcs_after_commit(sys.a_rom,sys.log_t,&[],&pending.direct,&residuals,&pcs,&mut tv).unwrap();
     assert_eq!(tp.challenge_field256(dom::PCS),tv.challenge_field256(dom::PCS));
     for i in 0..residuals.len() {
@@ -156,4 +165,52 @@ fn main() {
     assert!(matches!(full.resolve(&claims,&receipts),Err(mspartan::consumer::ConsumerError::MissingConsumer(0))));
     println!("PARTIAL_UNCOMMITTED_PCS_PASS covered=RamWv,StateIn,StateOut erased_ones={} leaves=9 all_leaf_changes_reject=9",erased_ones);
     println!("FULL_VIRTUAL_COVERAGE=MissingConsumer(0); all other virtual commitments retained; established_bits=0");
+}
+
+
+// Program-free replay: this branch opens no ELF, builds no execution and
+// receives no witness. The original C3 header supplies only its public shape.
+fn verify_lower(args: &[String]) {
+    let input:[u8;32]=std::fs::read(&args[2]).unwrap().try_into().unwrap();
+    let vk=Vk::from_bytes(&std::fs::read(&args[3]).unwrap()).unwrap();
+    let native=c3::c3_from_bytes(&std::fs::read(&args[4]).unwrap()).unwrap();
+    let public=mprove::PublicJson::from_json(&std::fs::read_to_string(&args[5]).unwrap()).unwrap();
+    let output:Vec<u8>=(0..public.output_hex.len()).step_by(2).map(|i|u8::from_str_radix(&public.output_hex[i..i+2],16).unwrap()).collect();
+    assert_eq!(public.program_hex,mprove::audit::hex(&vk.program_sha256));
+    assert_eq!(mprove::audit::decode_hex64(&public.input_hex).unwrap(),input);
+    let n=native.log2_t; let a=vk.log_rows_rom;
+    let layout=Layout::new(a,30,n);
+    let lower=pcs::pcs_proof_from_bytes(&std::fs::read(format!("{}.lower-pcs",args[4])).unwrap(),n,a,&[]).unwrap();
+    let mut ts=Transcript::new("Magnetar/partial-virtual-store-native/v1");
+    c3::bind_c3_statement(&mut ts,&vk,&input,&output,n,native.retired,native.requested_cycles,&lower.cm_g).unwrap();
+    let vs=protocol3::vs_proof_from_bytes(&std::fs::read(format!("{}.lower-vs",args[4])).unwrap()).unwrap();
+    let claims=protocol3::verify_vs(a,n,&input,&vs,&mut ts).unwrap();
+    let payload=std::fs::read(format!("{}.lower-consumers",args[4])).unwrap();
+    let mut cursor=0usize;
+    let mut read=|| { let len=u32::from_le_bytes(payload[cursor..cursor+4].try_into().unwrap()) as usize; cursor+=4;
+        let bytes=&payload[cursor..cursor+len]; cursor+=len; bytes };
+    let store=virtual_store_spec(&layout).unwrap(); let mut routes=vec![]; let mut receipts=vec![];
+    for (slot,c) in claims.iter().enumerate() {
+        match c.poly {
+            PolyId::Segment(code) if code==SegId::RamWv.code() => {
+                let p=store.decode(read()).unwrap(); let r=store.verify(c,&p,&mut ts).unwrap();
+                routes.push(SegmentRoute::Store(store.clone())); receipts.push((slot,r));
+            },
+            PolyId::Segment(code) if code==SegId::StateIn.code() || code==SegId::StateOut.code() => {
+                let width=layout.alloc_width(SegId::IncState) as usize;
+                let initial=(0..width).map(|b|if b<a as usize {((vk.entry_micro_pc>>b)&1) as u8} else {0}).collect();
+                let spec=PrefixState::new(c.poly,PolyId::Segment(SegId::IncState.code()),n as usize,
+                    width.trailing_zeros() as usize,initial,code==SegId::StateOut.code()).unwrap();
+                let p=spec.decode(read()).unwrap(); let r=spec.verify(c,&p,&mut ts).unwrap();
+                routes.push(SegmentRoute::PrefixState(spec)); receipts.push((slot,r));
+            },
+            _=>routes.push(SegmentRoute::Direct),
+        }
+    }
+    assert_eq!(cursor,payload.len());
+    let plan=ConsumerPlan::new(&protocol3::segment_layout_from(&layout).unwrap(),n as usize,routes).unwrap();
+    let remaining=plan.resolve(&claims,&receipts).unwrap();
+    let mut leaves=vec![]; for (_,r) in &receipts { leaves.extend(virtual_store_residuals(r,n).unwrap()); }
+    pcs::verify_pcs_after_commit(a,n,&[],&remaining.direct,&leaves,&lower,&mut ts).unwrap();
+    println!("PROGRAM_FREE_LOWER_VERIFY_PASS covered=3 residual_leaves={} established_bits=0",leaves.len());
 }
