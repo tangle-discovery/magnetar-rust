@@ -1,0 +1,4 @@
+BYTE_DEGRADED_REJECTED missing-terminal-ledger
+BYTE_DEGRADED_REJECTED missing-terminal-wire
+BYTE_DEGRADED_REJECTED truncated-source-wire
+PYTHON_WIRE_CONSERVATION_PASS {"before": 480244, "after": 608572, "delta": 128328}

@@ -1,0 +1,20 @@
+PARAMS {"arm":"before","oracle":0,"dims":[[8,6]],"queries":149,"log_inv_rate":3}
+LIGERITO {"arm":"before","oracle":0,"roots":0,"rows":152576,"paths":52448,"rounds":768,"bottom_elements":256,"bottom_values":8192,"bottom_length_prefix":0,"w":32,"total":214016}
+PARAMS {"arm":"before","oracle":1,"dims":[[0,7]],"queries":149,"log_inv_rate":3}
+LIGERITO {"arm":"before","oracle":1,"roots":0,"rows":16384,"paths":768,"rounds":0,"bottom_elements":1,"bottom_values":32,"bottom_length_prefix":0,"w":32,"total":17216}
+PARAMS {"arm":"before","oracle":2,"dims":[[0,6]],"queries":149,"log_inv_rate":3}
+LIGERITO {"arm":"before","oracle":2,"roots":0,"rows":8192,"paths":768,"rounds":0,"bottom_elements":1,"bottom_values":32,"bottom_length_prefix":0,"w":32,"total":9024}
+REDUCTION {"arm":"before","framing_and_scalars":168,"points":1536,"rounds":4608,"ring":26976,"ligerito_length_prefixes":12,"total":33288}
+PROOF_BYTES {"arm":0,"proof":480244,"mosaic":273544,"prefix":33288,"evaluation":240256,"terminal_arguments":3,"log_t":8,"retired":133,"requested":4096}
+PARAMS {"arm":"after","oracle":0,"dims":[[2,8]],"queries":149,"log_inv_rate":3}
+LIGERITO {"arm":"after","oracle":0,"roots":0,"rows":131072,"paths":5120,"rounds":192,"bottom_elements":4,"bottom_values":128,"bottom_length_prefix":0,"w":32,"total":136544}
+SOURCE {"label":0,"queries":149,"row_elements":64,"path_nodes":11,"rows":152576,"paths":52448}
+SOURCE {"label":1,"queries":8,"row_elements":128,"path_nodes":3,"rows":16384,"paths":768}
+SOURCE {"label":2,"queries":8,"row_elements":64,"path_nodes":3,"rows":8192,"paths":768}
+REDUCTION {"arm":"after","framing_and_scalars":136,"points":1536,"rounds":4608,"ring":26976,"ligerito_length_prefixes":0,"total":33256}
+JOINT_BYTES {"framing":40,"source_rows":177152,"source_paths":53984,"joint_rounds":864,"joint_value":32,"terminal":136544,"terminal_bottom_elements":4,"terminal_bottom_bytes":128,"terminal_bottom_length_prefix":0,"total":368616}
+JOINT_GEOMETRY originals=[LigeritoParams { dims: [(8, 6)], queries: 149, log_inv_rate: 3, basis: Tensor }, LigeritoParams { dims: [(0, 7)], queries: 149, log_inv_rate: 3, basis: Lagrange }, LigeritoParams { dims: [(0, 6)], queries: 149, log_inv_rate: 3, basis: Lagrange }] terminal=LigeritoParams { dims: [(2, 8)], queries: 149, log_inv_rate: 3, basis: Tensor }
+CONDITIONAL_PARTIAL_LEVELS 1
+PROOF_BYTES {"arm":1,"proof":608572,"mosaic":401872,"prefix":33256,"evaluation":368616,"terminal_arguments":1,"log_t":8,"retired":133,"requested":4096}
+SECTION_BYTES before=[4, 8620, 52548, 78176, 26060, 24144, 2424, 5588, 4640, 4436, 273544] after=[4, 8620, 52548, 78176, 26060, 24144, 2424, 5588, 4640, 4436, 401872]
+BYTE_ACCOUNTING_PASS

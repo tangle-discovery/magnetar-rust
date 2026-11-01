@@ -1,0 +1,251 @@
+{
+  "landlock_abi": 4,
+  "source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "dirty_source": [
+    "?? artifacts/prover-rate/d/pcs/",
+    "?? crates/mpcs/src/evalarg/",
+    "?? target-pcs-terminal-base/"
+  ],
+  "seed": "2525252525252525252525252525252525252525252525252525252525252525",
+  "commands": [
+    {
+      "label": "canary-build",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/read-canary.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/read-canary"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.17127378500299528
+    },
+    {
+      "label": "read-denial",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/read-canary",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/producer/magnetar-prove",
+        "/home/agent/workspace/repo/crates/mprove/src/c3.rs"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 0,
+      "wall_s": 0.004166026999882888
+    },
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/producer/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.009917007002513856
+    },
+    {
+      "label": "preprocess-other",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/producer/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/hot-cell-increment.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/other-vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.015739484999357956
+    },
+    {
+      "label": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/producer/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/producer/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 1.3708083370001987
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 0,
+      "wall_s": 0.04927808600041317
+    },
+    {
+      "label": "byteflip",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "byteflip.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.05218229799720575
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "wrong-output.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.026104680997377727
+    },
+    {
+      "label": "cross-program",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "other-vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.009089147999475244
+    },
+    {
+      "label": "stale-rom-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "stale-rom-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.02518016400063061
+    },
+    {
+      "label": "stale-ram0-root",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "stale-ram0-root.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.014629509998485446
+    },
+    {
+      "label": "bottom-oracle",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "bottom-oracle.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.04490531500050565
+    },
+    {
+      "label": "final-w",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "final-w.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.054271712000627303
+    },
+    {
+      "label": "wrong-request",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "4095",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before-final/verifier",
+      "landlock": true,
+      "exit": 1,
+      "wall_s": 0.00801158199828933
+    }
+  ]
+}

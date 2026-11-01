@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-13b4e49251ff",
+    "--json"
+  ],
+  "exit": 0,
+  "response": {
+    "id": "sandbox-13b4e49251ff",
+    "name": "sandbox-13b4e49251ff",
+    "status": "running",
+    "createdAt": "2026-11-01T11:10:34.090Z",
+    "resources": {
+      "cpuCores": 8,
+      "memoryMB": 16384,
+      "diskGB": 100
+    },
+    "top_level_keys": [
+      "id",
+      "name",
+      "filesystemIncarnationId",
+      "filesystemIncarnationProvenance",
+      "filesystemIncarnationReadiness",
+      "status",
+      "connection",
+      "metadata",
+      "proxySecretReceipt",
+      "createdAt",
+      "lastActivityAt",
+      "resources",
+      "egressPolicy",
+      "egressPolicySource"
+    ]
+  },
+  "stderr": ""
+}

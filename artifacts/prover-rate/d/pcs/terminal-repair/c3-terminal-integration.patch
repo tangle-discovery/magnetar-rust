@@ -1,0 +1,167 @@
+diff --git a/crates/mprove/src/c3.rs b/crates/mprove/src/c3.rs
+index a163797..dffe133 100644
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -46,7 +46,7 @@ type MemField = F256;
+ const MEM_ZERO: F256 = F256::ZERO;
+ fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
+ 
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4";
++pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-terminal-totalpcs-v4";
+ 
+ /// Output geometry is public and is always derived from the full output,
+ /// including when a proof has just been decoded from the legacy wire framing.
+@@ -95,8 +95,8 @@ pub fn bind_c3_statement(
+         mpcs::params::params_for_log_len_lagrange(params_logs[1]),
+         mpcs::params::params_for_log_len_lagrange(params_logs[2]),
+     ];
+-    check_derived_proof_union(&[&params[0], &params[1], &params[2]])
+-        .map_err(|e| format!("row-15 union: {e}"))?;
++    crate::pcs::total::check_query_budget(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
++    let terminal = crate::pcs::total::terminal_parameters(vk.log_rows_rom, log_t, &extra, params_logs[1], params_logs[2])?;
+ 
+     ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
+     // Vk155 does not serialize these engine constants. Bind their actual
+@@ -130,6 +130,15 @@ pub fn bind_c3_statement(
+             put_u32(&mut geometry, nu);
+         }
+     }
++    geometry.extend_from_slice(b"MPC3T002");
++    put_u32(&mut geometry, terminal.queries as u32);
++    put_u32(&mut geometry, terminal.log_inv_rate);
++    put_u32(&mut geometry, 0); // canonical tensor basis of shared terminal
++    put_u32(&mut geometry, terminal.dims.len() as u32);
++    for &(mu, nu) in &terminal.dims {
++        put_u32(&mut geometry, mu);
++        put_u32(&mut geometry, nu);
++    }
+     ts.absorb_bytes(dom::PROOF_INIT, &geometry);
+     ts.absorb_bytes(dom::PROOF_INIT, input);
+     ts.absorb_bytes(dom::PROOF_INIT, output);
+@@ -1133,37 +1142,20 @@ pub fn prove_c3_with_records(
+     // execution witness now; opening consumes that retained preparation.
+     drop(records);
+     drop(std::mem::take(&mut sys.w_rows));
+-    let pcs = open_prepared_pcs(prepared, &vs_claims, &stage_claims, &mut ts)?;
+-    tmark("pcs");
+-    rmark("pcs");
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
+-    let (rom_open, _cm) =
+-        crate::pcs::open_bit_table_claims(&rom_bits, &rom_claims, rom_log - 7, &mut ts)?;
+-    tmark("rom_open");
+     let ram0_bits = crate::preprocess::ram0_bit_table(&words);
+     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+-        .iota
+-        .iter()
+-        .map(|(p, v)| {
+-            (
+-                p.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
+-            )
+-        })
++    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
++        .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let (ram0_open, _cm0) =
+-        crate::pcs::open_bit_table_claims(&ram0_bits, &iota_f, ram0_log - 7, &mut ts)?;
+-    tmark("ram0_open");
+-    for e in ledger.entries() {
+-        let _ = e;
+-    }
+-    let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);
+-    let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);
+-    let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);
+-    put_u32(&mut mosaic, rom_open_bytes.len() as u32);
+-    mosaic.extend_from_slice(&rom_open_bytes);
+-    mosaic.extend_from_slice(&ram0_open_bytes);
++    let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
++        crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
++            params_log_len: rom_log - 7, root: vk.cm_rom },
++        crate::pcs::total::ProgramTable { bits: &ram0_bits, claims: &iota_f,
++            params_log_len: ram0_log - 7, root: vk.cm_ram0 }, &mut ts)?;
++    tmark("pcs_total"); rmark("pcs_total");
++    let mosaic = crate::pcs::total::to_bytes(&total, sys.a_rom, sys.log_t,
++        &extra_lens, rom_log - 7, ram0_log - 7)?;
+     tmark("serialize");
+     rmark("serialize");
+     Ok(C3Proof {
+@@ -1585,67 +1577,18 @@ fn verify_c3_inner(
+         .trailing_zeros() as u32;
+     let rom_params_log = rom_log - 7;
+     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+-    // Row-15 proof-union gate (envelope extension s9 2026-10-21; docs/
+-    // SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): derive ALL THREE
+-    // openings' Ligerito params — G from the statement geometry (l - 7),
+-    // ROM from the vk's (log_rows_rom, cols_rom) padded table, RAM0 from
+-    // the vk's log_words_ram — and reject when the union of the per-level
+-    // section-6.1 query errors over every PARTIAL level of this proof
+-    // exceeds 2^-120. No typed level count is trusted; this is the gate
+-    // that keeps the extended envelope honest per proof.
+-    {
+-        let g_params = mpcs::params::params_for_log_len((l - mpcs::ringswitch::PACK_VARS) as u32);
+-        let rom_params = mpcs::params::params_for_log_len(rom_params_log);
+-        let ram0_params = mpcs::params::params_for_log_len(vk.log_words_ram - 1);
+-        check_derived_proof_union(&[&g_params, &rom_params, &ram0_params])
+-            .map_err(|e| format!("row-15 union: {e}"))?;
+-    }
+-    let n_rounds = l;
+-    let pcs_len = crate::pcs::pcs_wire_len(&p.mosaic_section, n_rounds, rom_log as usize + 6)
+-        .map_err(|e| format!("pcs split: {e}"))?;
+-    let pcs = pcs_proof_from_bytes(&p.mosaic_section[..pcs_len], log_t, a_rom, &extra)?;
+-    tmark("v_pcs_decode");
+-    verify_pcs_after_commit(a_rom, log_t, &extra, &claims, &stage_claims, &pcs, &mut ts)?;
+-    tmark("v_pcs");
+-    // ROM opening against vk.cm_rom.
+-    let rom_len = {
+-        let mut tail = SectionReader::new(&p.mosaic_section[pcs_len..]);
+-        tail.u32().map_err(|e| e.to_string())? as usize
+-    };
+-    let rom_open_bytes = &p.mosaic_section[pcs_len + 4..pcs_len + 4 + rom_len];
+-    let ram0_open_bytes = &p.mosaic_section[pcs_len + 4 + rom_len..];
+-    let rom_open = bit_table_opening_from_bytes(rom_open_bytes, rom_params_log, rom_log as usize)?;
+-    crate::pcs::verify_bit_table_claims(
+-        &rom_claims,
+-        &vk.cm_rom,
+-        &rom_open,
+-        rom_params_log,
+-        &mut ts,
+-    )?;
+-    tmark("v_rom_open");
+-    // RAM0 opening against vk.cm_ram0 (the Î claims).
+-    let ram0_bits_log = (log_words as u32) + 6;
+-    let ram0_params_log = ram0_bits_log - 7;
+-    let iota_f: Vec<(Vec<F256>, F256)> = asm
+-        .iota
+-        .iter()
+-        .map(|(pt, v)| {
+-            (
+-                pt.iter().map(|&x| memwire::fk256(x)).collect(),
+-                memwire::fk256(*v),
+-            )
+-        })
++    let ram0_params_log = vk.log_words_ram - 1;
++    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
++        .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
+         .collect();
+-    let ram0_open =
+-        bit_table_opening_from_bytes(ram0_open_bytes, ram0_params_log, ram0_bits_log as usize)?;
+-    crate::pcs::verify_bit_table_claims(
+-        &iota_f,
+-        &vk.cm_ram0,
+-        &ram0_open,
+-        ram0_params_log,
+-        &mut ts,
+-    )?;
+-    tmark("v_ram0_open");
++    let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
++        &extra, rom_params_log, ram0_params_log)?;
++    crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
++        crate::pcs::total::ProgramClaims { claims: &rom_claims, root: vk.cm_rom,
++            params_log_len: rom_params_log },
++        crate::pcs::total::ProgramClaims { claims: &iota_f, root: vk.cm_ram0,
++            params_log_len: ram0_params_log }, &total, &mut ts)?;
++    tmark("v_pcs_total");
+     Ok(())
+ }
+ 

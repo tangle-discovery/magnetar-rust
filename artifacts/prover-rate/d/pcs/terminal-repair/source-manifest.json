@@ -1,0 +1,186 @@
+{
+  "validity": "PARTIAL_EXPERIMENTAL",
+  "source_description": "base + proposed patches + owned modules by exact file SHA256; there is no integrated candidate SHA",
+  "base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "root_terminal_repair": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "recovered_packet": "8b06cd32af58a152c2ed034171b321ff7f3bde98",
+  "arms": {
+    "before": {
+      "source_files": {
+        "Cargo.toml": {
+          "bytes": 733,
+          "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+        },
+        "Cargo.lock": {
+          "bytes": 3266,
+          "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+        },
+        "magnetar.json": {
+          "bytes": 1831,
+          "sha256": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+        },
+        "gaps.json": {
+          "bytes": 10757,
+          "sha256": "136dc34e47bceea24c361d55edff8a93474d5e9e6ab87c57776b3c3df5137ae1"
+        },
+        "crates/mpcs/src/params.rs": {
+          "bytes": 32749,
+          "sha256": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce"
+        },
+        "crates/mpcs/src/evalarg.rs": {
+          "bytes": 119500,
+          "sha256": "9ef1547cdd5ae992207300721b56ef885c9aa3351ddc5507369f394343ca19c1"
+        },
+        "crates/mpcs/src/evalarg/total.rs": {
+          "bytes": 22787,
+          "sha256": "d0d134e03e21cc99dd83cc6678279599da10ecfff5767b1e148194729ebeaa55"
+        },
+        "crates/mpcs/src/evalarg/total/tests.rs": {
+          "bytes": 14339,
+          "sha256": "8260f5ea9b63b5dfbdaa9bf44b268dbfc94775c733d85a110ba56f21796cfc5f"
+        },
+        "crates/mprove/src/c3.rs": {
+          "bytes": 108397,
+          "sha256": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385"
+        },
+        "crates/mprove/src/pcs.rs": {
+          "bytes": 70693,
+          "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969"
+        },
+        "crates/mprove/src/preprocess.rs": {
+          "bytes": 10933,
+          "sha256": "840761e6889a1227bae0cc79f3fc79048435ce57468edef23a5465826934be61"
+        },
+        "scripts/check-current-binding.py": {
+          "bytes": 3937,
+          "sha256": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4"
+        },
+        "scripts/check-current-binding.rs": {
+          "bytes": 5680,
+          "sha256": "8e7a8c42f1c3248fb1c8b71714c15480f01893f97cd8a80b9c9beb089a685726"
+        },
+        "guests/committed/fibonacci.elf": {
+          "bytes": 4232,
+          "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+        },
+        "guests/committed/hot-cell-increment.elf": {
+          "bytes": 4208,
+          "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+        },
+        "native/magnetar-preprocess": {
+          "bytes": 1363240,
+          "sha256": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc"
+        },
+        "native/magnetar-prove": {
+          "bytes": 3888976,
+          "sha256": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca"
+        },
+        "native/magnetar-verify": {
+          "bytes": 1932424,
+          "sha256": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67"
+        }
+      },
+      "target_dir": "/home/agent/workspace/repo/target-pcs-terminal-base",
+      "source_head": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+      "source_scope": "before ignores the unexported recovered joint module; after compiles all proposed module/adapter/seam changes"
+    },
+    "after": {
+      "source_files": {
+        "Cargo.toml": {
+          "bytes": 733,
+          "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+        },
+        "Cargo.lock": {
+          "bytes": 3266,
+          "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+        },
+        "magnetar.json": {
+          "bytes": 1831,
+          "sha256": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18"
+        },
+        "gaps.json": {
+          "bytes": 10757,
+          "sha256": "136dc34e47bceea24c361d55edff8a93474d5e9e6ab87c57776b3c3df5137ae1"
+        },
+        "crates/mpcs/src/params.rs": {
+          "bytes": 32749,
+          "sha256": "2bb0a1a69703641f0b6ac84be871ea43a07575cca824c73a28418a23dfe442ce"
+        },
+        "crates/mpcs/src/evalarg.rs": {
+          "bytes": 119594,
+          "sha256": "88c8589573e04906329707c7d919fc4ae2e8c23a5a1397080a3dbe1017efa2cc"
+        },
+        "crates/mpcs/src/evalarg/total.rs": {
+          "bytes": 22787,
+          "sha256": "d0d134e03e21cc99dd83cc6678279599da10ecfff5767b1e148194729ebeaa55"
+        },
+        "crates/mpcs/src/evalarg/total/tests.rs": {
+          "bytes": 14339,
+          "sha256": "8260f5ea9b63b5dfbdaa9bf44b268dbfc94775c733d85a110ba56f21796cfc5f"
+        },
+        "crates/mprove/src/c3.rs": {
+          "bytes": 106530,
+          "sha256": "d83d0adbf354a69d25a0f50b834ee1e10a327e7096d145ac604f06a3f427ce42"
+        },
+        "crates/mprove/src/pcs.rs": {
+          "bytes": 73863,
+          "sha256": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160"
+        },
+        "crates/mprove/src/pcs/total.rs": {
+          "bytes": 12689,
+          "sha256": "4d59ddabcf158769cd8eaccccb06d96976ff6263fd0fe8e379f628faf9d051b0"
+        },
+        "crates/mprove/src/pcs/total/tests.rs": {
+          "bytes": 5836,
+          "sha256": "32e8e452f07f9fe84430e6ab04b4f0beb607fb81c3c5ed1293928064286d60ec"
+        },
+        "crates/mprove/src/preprocess.rs": {
+          "bytes": 10636,
+          "sha256": "fbda8a92c609c6530c1ee6137308997be48088ebc44f3cd91e98a69ed94516fb"
+        },
+        "scripts/check-current-binding.py": {
+          "bytes": 3937,
+          "sha256": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4"
+        },
+        "scripts/check-current-binding.rs": {
+          "bytes": 5539,
+          "sha256": "fd97e80f7b3700546e56c8ff68032cd22d32f9737ade2f4693594b44303d9982"
+        },
+        "guests/committed/fibonacci.elf": {
+          "bytes": 4232,
+          "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+        },
+        "guests/committed/hot-cell-increment.elf": {
+          "bytes": 4208,
+          "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+        },
+        "native/magnetar-preprocess": {
+          "bytes": 1358256,
+          "sha256": "1019ea690cb3b4d9f6452ea2eaa908345ccdd1118c2383b70d05956b0dd67570"
+        },
+        "native/magnetar-prove": {
+          "bytes": 3928112,
+          "sha256": "3def87d93ece5642634fc0e90bf81d737ed774e272c6eb0840dbe92eca95a8ea"
+        },
+        "native/magnetar-verify": {
+          "bytes": 1948952,
+          "sha256": "98c3ffa3b78558c0f553a2a969fa36693481a6f4fbd93c093d2306eee2e75798"
+        }
+      },
+      "target_dir": "/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint",
+      "source_head": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+      "source_scope": "before ignores the unexported recovered joint module; after compiles all proposed module/adapter/seam changes"
+    }
+  },
+  "patches": {
+    "c3-terminal-integration.patch": "1c4d98aa97f870dbf42e44ab2758273dec43840c7bc1edabea49b39638167a95",
+    "evalarg-module-terminal.patch": "a75a1a73808d96d6847623ace47958d3d7435fd6dbde1483f0ad57c05a06d8b9",
+    "mprove-terminal-seam.patch": "123ce82030ba1ce253021eaa951e8d037cf825e5988613a94044aed1ec31ef44",
+    "current-binding-terminal.patch": "ec322818fc54a0820286eb27b5b705f81ac20211b6fc438a9fecda22042066fb"
+  },
+  "unchanged_shared": {
+    "crates/mpcs/src/params.rs": true,
+    "magnetar.json": true,
+    "gaps.json": true
+  }
+}

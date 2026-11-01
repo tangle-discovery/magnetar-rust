@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-13b4e49251ff",
+    "--profile",
+    "--json"
+  ],
+  "exit": 0,
+  "response": {
+    "stdout": ""
+  },
+  "stderr": "\u2192 No profile materialized (bare sandbox). Create with --profile <name> to install one.\n"
+}

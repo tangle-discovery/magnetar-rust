@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/native.py", line 43, in <module>
+    assert run('read-denial',[str(jail/'read-canary'),str(program),str(prod/'magnetar-prove'),str(root/'crates/mprove/src/c3.rs')],True)==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/native.py", line 36, in run
+    p=subprocess.run(argv,cwd=jail if isolated else root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,preexec_fn=restricted if isolated else None)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: '/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before/verifier/read-canary'
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/assess-native.py", line 5, in <module>
+    o=json.loads((d/'observations.json').read_text());h=json.loads((d/'hashes.json').read_text())
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hnwxd4i5cpf8gg6k9m2ski52mfdr0n5s-python3-3.12.14-env/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/prover-rate/d/pcs/terminal-repair/native-before/hashes.json'

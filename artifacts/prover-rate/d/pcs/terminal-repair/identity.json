@@ -1,0 +1,292 @@
+{
+  "utc": "2026-11-01T11:16:08.348833+00:00",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-13b4e49251ff",
+  "base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "recovered": "8b06cd32af58a152c2ed034171b321ff7f3bde98",
+  "hostname": "fcf4dd2fc3b4",
+  "session": {
+    "id": "retained-session-8c48ca8c806d138e4e3d55066146f8dc8c4b6b63a43ba7bd86e4638a1ad2d609",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T11:10:48.718Z",
+    "lastAccessedAt": "2026-11-01T11:10:49.409Z",
+    "providerSessionId": "01a196ce-0ec7-75b3-814d-4c4d0028180c",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/f38bd6b492ba681b991e1215c5423def1eed8cd81dd7739bc6bc8d420eb893f7"
+  },
+  "historical_session": {
+    "id": "retained-session-c33bd425c3f9bda54318263f8891cf0ed2a6180b9dd0c8fded277697f4771ffb",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T10:01:57.963Z",
+    "lastAccessedAt": "2026-11-01T10:01:58.577Z",
+    "providerSessionId": "01a1968f-06a6-7920-9aaf-004501da7081",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/51ecdd0d4871b7aca64d0bdea1f78b33b16338def9da9597567546c5c5588bba"
+  },
+  "continuity": "Saved git source recovered. API confirms sandbox-13b4e49251ff created at 2026-11-01T11:10:34.090Z; historical sandbox and provider-session identifiers differ. Same native/provider session continuity is FALSE for accessible identities; no cold duplicate was spawned by this worker.",
+  "declared_profile": "codex/openai/gpt-6.1-sol/xhigh/subscription",
+  "observed_model_process": "codex --model gpt-6.1-sol -c model_reasoning_effort=xhigh",
+  "admission": "UNKNOWN",
+  "model_turn_count": "UNKNOWN",
+  "credential_source_independently_verified": false,
+  "native_sandbox_api_identity": {
+    "argv": [
+      "tangle",
+      "sandbox",
+      "get",
+      "sandbox-13b4e49251ff",
+      "--json"
+    ],
+    "exit": 0,
+    "response": {
+      "id": "sandbox-13b4e49251ff",
+      "name": "sandbox-13b4e49251ff",
+      "status": "running",
+      "createdAt": "2026-11-01T11:10:34.090Z",
+      "resources": {
+        "cpuCores": 8,
+        "memoryMB": 16384,
+        "diskGB": 100
+      },
+      "top_level_keys": [
+        "id",
+        "name",
+        "filesystemIncarnationId",
+        "filesystemIncarnationProvenance",
+        "filesystemIncarnationReadiness",
+        "status",
+        "connection",
+        "metadata",
+        "proxySecretReceipt",
+        "createdAt",
+        "lastActivityAt",
+        "resources",
+        "egressPolicy",
+        "egressPolicySource"
+      ]
+    },
+    "stderr": ""
+  },
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "mount_receipts": [
+    {
+      "mountPath": "inputs/approaches.md",
+      "sha256": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b",
+      "mode": 420,
+      "target": "inputs/approaches.md",
+      "accessed_sha256": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/claims.json",
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "mode": 420,
+      "target": "inputs/claims.json",
+      "accessed_sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/commission.md",
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "mode": 420,
+      "target": "inputs/commission.md",
+      "accessed_sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/directors/communicator.json",
+      "sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "mode": 420,
+      "target": "inputs/directors/communicator.json",
+      "accessed_sha256": "c03915030765447319114dc4b5c56b4355539fed346048ce86cb68701a606358",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/plan.md",
+      "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "mode": 420,
+      "target": "inputs/plan.md",
+      "accessed_sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/previous.md",
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "mode": 420,
+      "target": "inputs/previous.md",
+      "accessed_sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/profile-examples/codex.json",
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "mode": 420,
+      "target": "inputs/profile-examples/codex.json",
+      "accessed_sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/reader-standard.json",
+      "sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "mode": 420,
+      "target": "inputs/reader-standard.json",
+      "accessed_sha256": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/repository.md",
+      "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "mode": 420,
+      "target": "inputs/repository.md",
+      "accessed_sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/gaps.json.md",
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "mode": 420,
+      "target": "inputs/sources/gaps.json.md",
+      "accessed_sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/handoff.md",
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "mode": 420,
+      "target": "inputs/sources/handoff.md",
+      "accessed_sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/magnetar-2026-2423.txt",
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "mode": 420,
+      "target": "inputs/sources/magnetar-2026-2423.txt",
+      "accessed_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/open-blockers.md",
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "mode": 420,
+      "target": "inputs/sources/open-blockers.md",
+      "accessed_sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/provenance.json",
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "mode": 420,
+      "target": "inputs/sources/provenance.json",
+      "accessed_sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1",
+      "matches": true
+    },
+    {
+      "mountPath": "inputs/sources/v6-battery.md",
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "mode": 420,
+      "target": "inputs/sources/v6-battery.md",
+      "accessed_sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "mode": 420,
+      "target": "skills/be-ambitious/SKILL.md",
+      "accessed_sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/SKILL.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "mode": 420,
+      "target": "skills/profile-authoring/SKILL.md",
+      "accessed_sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/acceptance-examples.md",
+      "sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/acceptance-examples.md",
+      "accessed_sha256": "dbcc33a1cd8dabbe21ed54beab2676462a7638043529daa9349f3f1c0d23c90a",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/execution-and-credentials.md",
+      "sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/execution-and-credentials.md",
+      "accessed_sha256": "4dbbb5e1d6c85caeedd368ed4473d98a5b27a45b2e0d4d5bacafbc847552571d",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/profile-authoring/references/research-directors.md",
+      "sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "mode": 420,
+      "target": "skills/profile-authoring/references/research-directors.md",
+      "accessed_sha256": "1f8ed1d2910e208181aa0430aa381ce57cb6d31981f589634cc027be82544681",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/SKILL.md",
+      "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+      "mode": 420,
+      "target": "skills/reader-quality/SKILL.md",
+      "accessed_sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/audit.mjs",
+      "sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "mode": 420,
+      "target": "skills/reader-quality/audit.mjs",
+      "accessed_sha256": "fb717557e0d04d4620226c0bd0162fe12b95dc99f2296f236820d428b018972f",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/coldread.mjs",
+      "sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "mode": 420,
+      "target": "skills/reader-quality/coldread.mjs",
+      "accessed_sha256": "99077ad06c84ff6809560a49914ccb93d67103dda98521982cbf61f74f838529",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/reader-quality/prose.mjs",
+      "sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "mode": 420,
+      "target": "skills/reader-quality/prose.mjs",
+      "accessed_sha256": "e7cf774e0be6f2246d34086cbb037ee72b5e223dcb2e4a35b11857112c5b70ca",
+      "matches": true
+    },
+    {
+      "mountPath": "skills/research-director/SKILL.md",
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "mode": 420,
+      "target": "skills/research-director/SKILL.md",
+      "accessed_sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "matches": true
+    }
+  ],
+  "applied": [
+    "canonical ownership",
+    "required gaps gate tuning",
+    "separate immutable build dirs",
+    "fullbits0"
+  ],
+  "agent_profile_provenance": {
+    "argv": [
+      "tangle",
+      "sandbox",
+      "get",
+      "sandbox-13b4e49251ff",
+      "--profile",
+      "--json"
+    ],
+    "exit": 0,
+    "response": {
+      "stdout": ""
+    },
+    "stderr": "\u2192 No profile materialized (bare sandbox). Create with --profile <name> to install one.\n"
+  }
+}

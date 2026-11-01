@@ -1,0 +1,2 @@
+{"observations": "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-after/observations.json", "commands": 16, "scope": "Native control for the supplied source; kernel-enforced program/binary read denial. Full theorem remains open."}
+NATIVE_RECOMPUTED_ASSESSMENT_PASS {"output_hex": "cbcad4d4d4d4d4d4", "vk_bytes": 155, "proof_bytes": 608572, "honest": 1, "rejections": 10, "read_denials": 3, "scope": "Native diagnostic only; root integration and full theorem remain pending"}

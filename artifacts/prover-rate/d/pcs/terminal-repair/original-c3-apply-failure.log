@@ -1,0 +1,5 @@
+Command: git -C /home/agent/workspace/pcs-joint-terminal apply --check /home/agent/workspace/repo/artifacts/prover-rate/d/pcs/mprove-seam-final.patch /home/agent/workspace/repo/artifacts/prover-rate/d/pcs/c3-integration-final.patch /home/agent/workspace/repo/artifacts/prover-rate/d/pcs/current-binding-helper-final.patch
+Exit: 1
+error: patch failed: crates/mprove/src/c3.rs:46
+error: crates/mprove/src/c3.rs: patch does not apply
+Resolution: rebase proposed transcript-domain hunk on root terminal-v4 source; no shared production file changed.

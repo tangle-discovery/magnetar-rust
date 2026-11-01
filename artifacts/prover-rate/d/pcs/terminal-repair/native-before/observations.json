@@ -1,0 +1,28 @@
+{
+  "landlock_abi": 4,
+  "source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "dirty_source": [
+    "?? artifacts/prover-rate/d/pcs/",
+    "?? crates/mpcs/src/evalarg/",
+    "?? target-pcs-terminal-base/"
+  ],
+  "seed": "2525252525252525252525252525252525252525252525252525252525252525",
+  "commands": [
+    {
+      "label": "canary-build",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/read-canary.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/native-before/verifier/read-canary"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "landlock": false,
+      "exit": 0,
+      "wall_s": 0.1791633089997049
+    }
+  ]
+}

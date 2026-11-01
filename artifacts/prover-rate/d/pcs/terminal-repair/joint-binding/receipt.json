@@ -1,0 +1,117 @@
+{
+  "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "input_hex": "2525252525252525252525252525252525252525252525252525252525252525",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/libmprove.rlib",
+        "--extern",
+        "mspartan=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/libmspartan.rlib",
+        "--extern",
+        "msumcheck=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/libmsumcheck.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/libmhash.rlib",
+        "/home/agent/workspace/pcs-joint-terminal/scripts/check-current-binding.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/check-binding"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/pcs-joint-terminal/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/pcs-joint-terminal/guests/fibonacci.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/check-binding",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/vk.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/public.json",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/proof.bin",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/modified.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/pcs-joint-terminal/target-pcs-terminal-joint/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/modified.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/pcs/terminal-repair/joint-binding/public.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "input.bin": "dda6271ba0dcd9ee624f18df8f629b6bae08d208b017b50e06e6128d47e28641",
+    "command-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check-binding": "28392f03fa46a2e796c55f4e343940adfe02febcb6ed26ded6967acad6dce323",
+    "command-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vk.bin": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+    "command-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "proof.bin": "adfec62b4a727d772f644873c4096f1b6d93803a64545c453620862273482c43",
+    "public.json": "e197637f7b6ff70234d7fb297e4893940a6c86904e2ec9a3b17fe971c9cbf25c",
+    "command-3.log": "9e59447aac763b1f36b7044d7afcf28fa4514b87454219e61287479abdf0e9fc",
+    "command-4.log": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+    "modified.bin": "78f819180956ccdd5c49ef1d92840efbeeebd25199f9334f5e753dc1bbe2cbb7",
+    "command-5.log": "c69808ff50c70df89b9d2593c7ddc5cfee904074545f5b23852df38c420bafca",
+    "magnetar-preprocess": "1019ea690cb3b4d9f6452ea2eaa908345ccdd1118c2383b70d05956b0dd67570",
+    "magnetar-prove": "3def87d93ece5642634fc0e90bf81d737ed774e272c6eb0840dbe92eca95a8ea",
+    "magnetar-verify": "98c3ffa3b78558c0f553a2a969fa36693481a6f4fbd93c093d2306eee2e75798",
+    "check-current-binding.py": "e53165af9084aef03d8a3dad43338d42407892e77561405e9e54ead3276b27e4",
+    "check-current-binding.rs": "fd97e80f7b3700546e56c8ff68032cd22d32f9737ade2f4693594b44303d9982"
+  },
+  "verification": "honest accepts; current-prefix/message modified polynomial rejects at VS RoundSumMismatch; known invalid 0*0=1 relation rejects",
+  "scope": "verification controls, not a full-system soundness proof or OS read-denial jail"
+}

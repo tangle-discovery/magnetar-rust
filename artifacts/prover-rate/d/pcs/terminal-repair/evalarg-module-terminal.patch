@@ -1,0 +1,11 @@
+diff --git a/crates/mpcs/src/evalarg.rs b/crates/mpcs/src/evalarg.rs
+index 661f352..98cc1e6 100644
+--- a/crates/mpcs/src/evalarg.rs
++++ b/crates/mpcs/src/evalarg.rs
+@@ -2952,3 +2952,6 @@ mod gtable_scaling {
+         }
+     }
+ }
++
++/// Joint multi-oracle evaluation prerequisite; full extraction theorem open.
++pub mod total;

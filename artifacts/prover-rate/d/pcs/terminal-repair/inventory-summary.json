@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "0": 315,
+    "1": 1,
+    "2": 2
+  },
+  "total": 318,
+  "codes": {
+    "0": {
+      "0": 2,
+      "1": 34,
+      "2": 3,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 1,
+      "7": 2,
+      "8": 2,
+      "9": 41,
+      "10": 2,
+      "11": 10,
+      "12": 3,
+      "13": 2,
+      "14": 7,
+      "15": 3,
+      "16": 34,
+      "101": 10,
+      "102": 3,
+      "105": 2,
+      "106": 2,
+      "108": 8,
+      "109": 6,
+      "110": 11,
+      "111": 11,
+      "112": 11,
+      "113": 8,
+      "114": 11,
+      "115": 8,
+      "120": 4,
+      "121": 4,
+      "122": 8,
+      "123": 4,
+      "124": 10,
+      "125": 12,
+      "126": 5,
+      "127": 7,
+      "128": 7,
+      "129": 7,
+      "150": 4
+    },
+    "1": {
+      "1": 1
+    },
+    "2": {
+      "2": 2
+    }
+  },
+  "reduced_statements": [
+    {
+      "oracle": 0,
+      "root": "c07d9ea208dc675d5b0773467b2fefbda765a9fa699a6bc6903fe1f429f60758",
+      "queries": 149,
+      "log_inv_rate": 3,
+      "basis": "Tensor",
+      "dims": [
+        [
+          8,
+          6
+        ]
+      ],
+      "point": "01000000000000000000000000000000c32d6abc9f74e510d8a2c6fb49570e8110a6e4b056ae719a656be27071c4cd1a033b8105390fcb3091a92c3a695065ef95753a4734686aed605506b73d74ab54093465624875b24f57917beb8f6b54f5f672549f7eaaf9debba7a78149a2200d1194099784a3a0634d49a810ab6188e5588aa4fa791ebc2ad0df633ecc3494f5a6a7a050ccebede1bc663d8d84c72b3c692016c896b6e03551d8579472cf3a0c0f355b03679b64037a1ed9d4f4b02553bc0ea6616f5c9f88287ede4303d673eed33d6be84270548bad156ec314759b8f661c76dd977f10df8334f17a24c4e9e67c25cd32e3ce069d5454fce20a9877a26b9d8c9efb0feae077e9737ce302346d11ac2126ab4986edd788e0661ae6888aa1433c11f68e237da064e30362ac8ca09618b90c8c4c2953a886bac40de4994c8be88a9bdbd0b5e76637e4bcdd44b42e2cd3194395d524f5c2eee749922cf11b18c2f3e930be9d7e20c794f65b7fa086852a2b4a4b7865d6129964cff9284d6d7fc750f0729a8e054ae87a8ef2e866d91b08bf19e426b5ffcb4da4c5eda29c328ce34fb21b0736cb9d57253199678b94573ec32bab2b9ad748ae9af117afc78e",
+      "value": "7906d3dd335f28c62ba81d0d08315d3921a508d621e55b55552db1c42fd902de"
+    },
+    {
+      "oracle": 1,
+      "root": "35e7d102ec40a155b50f44855fbdf7bba8be644d4d107abde0a652264cd665b0",
+      "queries": 149,
+      "log_inv_rate": 3,
+      "basis": "Lagrange",
+      "dims": [
+        [
+          0,
+          7
+        ]
+      ],
+      "point": "01000000000000000000000000000000c32d6abc9f74e510d8a2c6fb49570e819b06854e0b3f7882589fa376b229ff5f888ad0e46460ea42ded966c3e7c8e669d74ffd007ca2f942892ca0cecd6b82f32584c91d11565a8f64b989eb35d37435e55f8d692cc7d78029738339fdf03098a98e8eab8f7b06eeeaac56bdd86c4444b09a3199576b2f4be39057626ac278743835a42353d198840e700115cfcee3d42be8f8def1ca4502097bbb0f006be316bf4ad66a2d995a1294b9d8b967a1598cd8d19a21f3d6b02d83cac1834ecc0c57e70dc4e202fa2c9dfd79c55bbce825aa",
+      "value": "c80dc531dab3969ceec9449946bbbba7e51e3f7619474b2e1d1ad57ce9b070aa"
+    },
+    {
+      "oracle": 2,
+      "root": "01982d5f98ba4cd3ac29b6bb22cbdd8fea9faf6aed4872be6342e5828145723c",
+      "queries": 149,
+      "log_inv_rate": 3,
+      "basis": "Lagrange",
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "point": "01000000000000000000000000000000c32d6abc9f74e510d8a2c6fb49570e81816b723e01a4e196315ea187fbacbcacad57e72e6bb6fa04cf110f695fd7a6f57912b2c4e3287b07b3790f1fca46502b0643ca248ae3bc8e14f9173b295c77885f6fbde4302bfcc6ef297f61afe26060e8fc44b34c17299449be31747d6082d2d7a89fe2a548b7ddde7e08d2ba0bef68e7037a72a4c3d7970faa3e43e1cc3f91d1623c0628a34207672e5a50312078bb03703ad131759f701e5c1eca334d8705",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "scope": "All active lifted committed claims printed by the exact native prover. Current virtual commitments remain; virtual-discharge premises remain open."
+}
