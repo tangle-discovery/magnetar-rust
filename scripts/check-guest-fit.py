@@ -50,8 +50,8 @@ def round_pcs(src):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--qemu',action='store_true');p.add_argument('--proofs',action='store_true')
-    args=p.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=False)
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--qemu',action='store_true');p.add_argument('--proofs',action='store_true');p.add_argument('--resume',action='store_true')
+    args=p.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=args.resume)
     elf=BASE/'variants/final/keccak-f1600.elf';src=BASE/'variants/final.rs'
     report=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         argv=sys.argv,platform=platform.platform(),cpu=next(l.split(':',1)[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),
@@ -59,6 +59,13 @@ def main():
         compiler=subprocess.check_output(['rustc','-vV'],text=True),
         hashes={str(p.relative_to(ROOT)):sha(p) for p in [elf,src,Path(__file__),ROOT/'scripts/gen-keccak-rv64i.py',ROOT/'scripts/audit-guest-costs.py',ROOT/'crates/mprove/src/c3.rs',ROOT/'crates/mprove/src/protocol3.rs',ROOT/'crates/mvm/src/micro.rs',ROOT/'crates/mhash/src/transcript.rs']},
         development=[],qemu=[],native=[],commands=[])
+    if args.resume:
+        old=json.loads((out/'receipt.json').read_text())
+        assert old['hashes'][str(elf.relative_to(ROOT))]==sha(elf)
+        report['qemu']=old['qemu'];report['commands']=old['commands']
+        report['prior_receipt_sha256']=sha(out/'receipt.json')
+        if 'qemu_version' in old:
+            report['qemu_version']=old['qemu_version'];report['qemu_sha256']=old['qemu_sha256']
     def save():(out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
     def run(cmd,expected=0):
         n=len(report['commands']);r=subprocess.run([str(v) for v in cmd],cwd=out,text=True,capture_output=True)
@@ -91,11 +98,16 @@ def main():
         report['qemu_version']=subprocess.check_output([str(audit.engine_path()),'--version'],env=audit.engine_env(),text=True).splitlines()[0]
         report['qemu_sha256']=sha(audit.engine_path())
         for i,seed in enumerate(seeds):
+            if i < len(report['qemu']):
+                row=report['qemu'][i]
+                assert row['seed_hex']==seed.hex() and row['elf_sha256']==sha(elf)
+                assert row['cycles']==report['development'][i]['retired']
+                continue
             row=audit.run_case(elf,seed,out,'qemu-'+str(i));report['qemu'].append(row);save()
             assert row['cycles']==report['development'][i]['retired']
             print('QEMU_STEP_PASS',i,row['cycles'],flush=True)
     for i,seed in enumerate(seeds):
-        case=out/str(i);case.mkdir();inp=case/'input.bin';inp.write_bytes(seed)
+        case=out/str(i);case.mkdir(exist_ok=args.resume);inp=case/'input.bin';inp.write_bytes(seed)
         n=report['development'][i]['retired'];row=report['development'][i].copy();row['seed_sha256']=sha(inp)
         row['rows']=json.loads(run([BASE/'count-rows',elf,inp,n]).stdout)
         assert row['rows']['retired']==n and row['rows']['output_hex']==row['output_hex']
@@ -106,14 +118,17 @@ def main():
             vk=case/'vk.bin';run([ROOT/'target/release/magnetar-preprocess','--program',elf,'--vk',vk]);assert vk.stat().st_size<4096
             for budget in [4096,n-1,n,n+1]:
                 proof=case/f'proof-{budget}.bin';public=case/f'public-{budget}.json'
-                r=run([ROOT/'target/release/magnetar-prove','--program',elf,'--input',inp,'--cycles',budget,'--proof',proof,'--public',public],0 if budget>=n else 1)
+                if args.resume and budget>=n and proof.exists() and public.exists():
+                    r=None
+                else:
+                    r=run([ROOT/'target/release/magnetar-prove','--program',elf,'--input',inp,'--cycles',budget,'--proof',proof,'--public',public],0 if budget>=n else 1)
                 if budget<n:
                     assert 'did not halt within requested --cycles' in r.stderr
                     assert not proof.exists() and not public.exists()
                     continue
                 run([ROOT/'target/release/magnetar-verify','--vk',vk,'--cycles',budget,'--proof',proof,'--public',public])
                 assert json.loads(public.read_text())['output']==row['output_hex']
-                raw=proof.read_bytes();assert struct.unpack_from('<IIQ',raw,8)==(row['rows']['padded_rows'].bit_length()-1,n,budget)
+                raw=proof.read_bytes();assert struct.unpack_from('<IIII',raw,8)==(row['rows']['padded_rows'].bit_length()-1,n,4,budget)
                 for wrong in [budget-1,budget+1,4096]:
                     run([ROOT/'target/release/magnetar-verify','--vk',vk,'--cycles',wrong,'--proof',proof,'--public',public],1)
                 row.setdefault('proofs',[]).append(dict(requested=budget,proof_bytes=proof.stat().st_size,proof_sha256=sha(proof),vk_bytes=vk.stat().st_size,vk_sha256=sha(vk),public_sha256=sha(public)))
