@@ -1,0 +1,41 @@
+{
+  "native_verifier_exit": 0,
+  "prover_self_verification": "required by source CLI before file writes",
+  "independent_expected_output": "7f511615282440b6",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "vk_bytes": 155,
+  "files": [
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/proof.bin",
+      "bytes": 905316,
+      "sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/public.json",
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/vk.bin",
+      "bytes": 155,
+      "sha256": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/e20/trace.json",
+      "bytes": 268,
+      "sha256": "7babca0e590cc99aa2cebe95b6f62ccf90875e82a61040f512dd06244b448842"
+    }
+  ],
+  "scope": "native controls and diagnostic profile, not soundness certificate"
+}
