@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/run-matrix.py", line 86, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/run-matrix.py", line 36, in main
+    output=run([out/'check-api',out],contains='PUBLIC_API_MATRIX_PASS')
+  File "/home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/run-matrix.py", line 26, in run
+    assert p.returncode==expect,(argv,p.returncode,p.stdout[-2000:])
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['/home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/native/check-api', '/home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/native'], -6, "\nthread 'main' (8555) panicked at /home/agent/workspace/repo/artifacts/verify-growth/budget-interfaces-j/check-api.rs:40:5:\nassertion `left == right` failed\n  left: 8\n right: 7\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n")

@@ -1,0 +1,50 @@
+CASE	execution-run_guest-6	C3	run_guest	6	0	6	6	6	0	1	execution-ceiling	guest did not halt within requested --cycles 6 (retired 6; virtual cap 16777216)
+CASE	execution-run_guest_with_end-6	C3	run_guest_with_end	6	0	6	6	6	0	1	execution-ceiling	guest did not halt within requested --cycles 6 (retired 6; virtual cap 16777216)
+CASE	execution-run_guest_from_pc-6	C3	run_guest_from_pc	6	0	6	6	6	0	1	execution-ceiling	guest did not halt within requested --cycles 6 (retired 6; virtual cap 16777216)
+CASE	execution-run_guest-7	C3	run_guest	7	0	7	7	8	8	0	accept	
+CASE	execution-run_guest_with_end-7	C3	run_guest_with_end	7	0	7	7	8	8	0	accept	
+CASE	execution-run_guest_from_pc-7	C3	run_guest_from_pc	7	0	7	7	8	8	0	accept	
+CASE	execution-run_guest-9	C3	run_guest	9	0	7	7	8	8	0	accept	
+CASE	execution-run_guest_with_end-9	C3	run_guest_with_end	9	0	7	7	8	8	0	accept	
+CASE	execution-run_guest_from_pc-9	C3	run_guest_from_pc	9	0	7	7	8	8	0	accept	
+CASE	records-under	C3	prove_c3_with_records	6	6	7	7	8	8	1	preproof-budget	guest retired 7 instructions; requested --cycles 6
+CASE	records-proof	C3	verify_c3_for_cycles	9	9	7	7	8	8	0	accept	
+CASE	c3-prove-7	C3	prove_c3	7	7	7	7	8	8	0	accept	
+CASE	c3-honest-7	C3	verify_c3_for_cycles	7	7	7	7	8	8	0	accept	
+CASE	c3-encoded-7	C3	verify_c3	0	7	7	7	8	8	0	accept-encoded-only	
+CASE	c3-wrong-external-7	C3	verify_c3_for_cycles	9	7	7	7	8	8	1	request-equality	proof requested --cycles 7; verifier requested 9
+CASE	c3-prove-9	C3	prove_c3	9	9	7	7	8	8	0	accept	
+CASE	c3-honest-9	C3	verify_c3_for_cycles	9	9	7	7	8	8	0	accept	
+CASE	c3-encoded-9	C3	verify_c3	0	9	7	7	8	8	0	accept-encoded-only	
+CASE	c3-wrong-external-9	C3	verify_c3_for_cycles	8	9	7	7	8	8	1	request-equality	proof requested --cycles 9; verifier requested 8
+CASE	c3-coordinated	C3	verify_c3_for_cycles	10	10	7	7	8	8	1	crypto-VS	vs verify: RoundSumMismatch
+CASE	c3-encoded-mutation	C3	verify_c3	0	10	7	7	8	8	1	crypto-VS	vs verify: RoundSumMismatch
+CASE	c3-prove-4294967295	C3	prove_c3	4294967295	4294967295	7	7	8	8	0	accept	
+CASE	c3-honest-4294967295	C3	verify_c3_for_cycles	4294967295	4294967295	7	7	8	8	0	accept	
+CASE	c3-encoded-4294967295	C3	verify_c3	0	4294967295	7	7	8	8	0	accept-encoded-only	
+CASE	c3-wrong-external-4294967295	C3	verify_c3_for_cycles	9	4294967295	7	7	8	8	1	request-equality	proof requested --cycles 4294967295; verifier requested 9
+CASE	c3-prove-boundary-0	C3	prove_c3	0	0	0	0	0	0	1	typed-budget	guest run: --cycles must be a positive integer
+CASE	c3-verify-boundary-0	C3	verify_c3_for_cycles	0	9	0	0	0	8	1	typed-budget	--cycles must be a positive integer
+CASE	c3-prove-boundary-6	C3	prove_c3	6	0	6	6	6	0	1	execution-ceiling	guest run: guest did not halt within requested --cycles 6 (retired 6; virtual cap 16777216)
+CASE	c3-prove-boundary-4294967296	C3	prove_c3	4294967296	0	0	0	0	0	1	typed-budget	guest run: --cycles exceeds u32 range
+CASE	c3-verify-boundary-4294967296	C3	verify_c3_for_cycles	4294967296	9	0	0	0	8	1	typed-budget	--cycles exceeds u32 range
+CASE	c3-prove-boundary-18446744073709551615	C3	prove_c3	18446744073709551615	0	0	0	0	0	1	typed-budget	guest run: --cycles exceeds u32 range
+CASE	c3-verify-boundary-18446744073709551615	C3	verify_c3_for_cycles	18446744073709551615	9	0	0	0	8	1	typed-budget	--cycles exceeds u32 range
+CASE	audit-prove-7	Audit	audit::prove	7	7	7	7	8	8	0	accept	
+CASE	audit-honest-7	Audit	audit::verify	7	7	7	7	8	8	0	accept	
+CASE	audit-wrong-external-7	Audit	audit::verify	9	7	7	7	8	8	1	request-equality	proof requested --cycles 7; verifier requested 9
+CASE	audit-prove-9	Audit	audit::prove	9	9	7	7	8	8	0	accept	
+CASE	audit-honest-9	Audit	audit::verify	9	9	7	7	8	8	0	accept	
+CASE	audit-wrong-external-9	Audit	audit::verify	8	9	7	7	8	8	1	request-equality	proof requested --cycles 9; verifier requested 8
+CASE	audit-coordinated	Audit	audit::verify	10	10	7	7	8	8	1	crypto-FS-index	audit openings not in transcript order
+CASE	audit-prove-4294967295	Audit	audit::prove	4294967295	4294967295	7	7	8	8	0	accept	
+CASE	audit-honest-4294967295	Audit	audit::verify	4294967295	4294967295	7	7	8	8	0	accept	
+CASE	audit-wrong-external-4294967295	Audit	audit::verify	9	4294967295	7	7	8	8	1	request-equality	proof requested --cycles 4294967295; verifier requested 9
+CASE	audit-prove-0	Audit	audit::prove	0	0	0	0	0	0	1	typed-budget	--cycles must be a positive integer
+CASE	audit-prove-6	Audit	audit::prove	6	6	6	6	6	0	1	execution-ceiling	guest did not halt within requested --cycles 6 (trace cap 16777216)
+CASE	audit-verify-zero	Audit	audit::verify	0	9	0	0	0	8	1	typed-budget	--cycles must be a positive integer
+CASE	audit-legacy	Audit	audit::verify	8	0	7	7	8	8	1	legacy-request-field	proof requested --cycles 3759100796; verifier requested 8
+CASE	c3-legacy-decode	C3	c3_from_bytes	0	0	7	7	8	0	1	legacy-section	requested cycles section must contain exactly four bytes
+CASE	c3-legacy-budgeted	C3	verify_c3_for_cycles	8192	0	7	7	8	0	1	legacy-section	requested cycles section must contain exactly four bytes
+CASE	c3-legacy-encoded	C3	verify_c3	0	0	7	7	8	0	1	legacy-section	requested cycles section must contain exactly four bytes
+PUBLIC_API_MATRIX_PASS

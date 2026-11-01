@@ -1,0 +1,19 @@
+total: 1,255 words
+  about itself   0 of 76 sentences (0%); names itself: none
+  negations      11 (0.9 per 100 words); does not / is not / not a: 7; "not X, but Y": 0
+  jargon         8 uses (0.6 per 100 words); no glossary entry: checker 3, hash 5
+  figures        0 percent signs, 0 percentiles (0 per 100 words)
+  slop           0 (0 per 100 words)
+  author debris  13
+  numbers        4 of 30 trace to a source (13.3%)
+    negations: They are not complete external-budget verification entry points
+    negations: wire.rs:257: common MAGP/version1/header reader is structural; it does not check an external request or verify a proof
+    negations: The independent virtual cap remains 2^24; these short runs do not test cap exhaustion.
+    jargon: The separate receipt checker passed and rejected four degraded receipts.
+    jargon: All ten audited production source hashes equal that root commit; no production or c3.rs file changed.
+    debris: Source is 3beff8ef0b8d29ba2d2b2c958db50aa2d28d4312, fetched at registration and rechecked at 00:09 U…
+    debris: …1. The final executed harness commit is 9a9d3e3ce73e73e9dcdfeff98ae7d3d5c93b6fcc. All ten audited pr…
+    debris: Source is 3beff8ef0b8d29ba2d2b2c958db50aa2d28d4312, fetched at registration and rechecked at 00:09 U…
+    untraced: check')); print('BOUNDED_RECEIPT_CERTIFICATE_PASS 74 cases')"]
+    untraced: rerun_expect: "BOUNDED_RECEIPT_CERTIFICATE_PASS 74 cases"
+    untraced: The bounded audit passed 74 executed cases and found no budget defect on the
