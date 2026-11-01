@@ -1,0 +1,620 @@
+{
+  "source": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "vectors_sha256": "5c3c21b81fd78aaab966ad97fb474feae9478592684514432280f7f44fb1d1b1",
+  "scope": "guest hash outputs only, budget1048576; no proof/ISA/cycle-contract conclusion",
+  "rows": [
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "expected": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+      "observed": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "keccak-f1600",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "https://raw.githubusercontent.com/XKCP/XKCP/master/tests/TestVectors/KeccakF-1600-IntermediateValues.txt",
+      "expected": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "observed": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "stderr": "cycles: 5135",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8",
+      "observed": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+      "observed": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442",
+      "observed": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+      "observed": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3",
+      "observed": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+      "observed": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4",
+      "observed": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+      "observed": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029",
+      "observed": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+      "observed": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314",
+      "observed": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+      "observed": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6",
+      "observed": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+      "observed": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2",
+      "observed": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+      "observed": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa",
+      "observed": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+      "observed": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d",
+      "observed": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+      "observed": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64",
+      "observed": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+      "observed": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd",
+      "observed": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+      "observed": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551",
+      "observed": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+      "observed": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84",
+      "observed": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+      "observed": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e",
+      "observed": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+      "observed": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+      "stderr": "cycles: 18374",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256",
+      "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+      "seed_hex": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256.elf",
+        "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c",
+      "observed": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c",
+      "stderr": "cycles: 3807",
+      "exit": 0,
+      "pass_": true
+    },
+    {
+      "guest": "sha256-merkle-path",
+      "elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+      "seed_hex": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+      "command": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/fips-registers-root/guests/sha256-merkle-path.elf",
+        "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+        "--cycles",
+        "1048576"
+      ],
+      "source": "Python hashlib / OpenSSL SHA-256",
+      "expected": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+      "observed": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+      "stderr": "cycles: 18376",
+      "exit": 0,
+      "pass_": true
+    }
+  ]
+}

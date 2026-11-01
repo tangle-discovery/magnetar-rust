@@ -1,0 +1,10 @@
+{
+  "zero": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ff": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "seq": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "alternating": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+  "fresh-direction-0": "0c8604aef676db8c640a0239c41a23afda60a7d00a219ccead0df6a51aca396b",
+  "fresh-direction-1": "fdf95c57665fd5e30a96606d1b301fceb0309acaf2b40a53f32a4a0267b41be3",
+  "fresh-direction-2": "fa3eccbbfe0f61b696a4c4aca6eb92d8cc1e68719e59fb7abf0f50d9ed236759",
+  "fresh-direction-3": "c7ab4a6ab988a4a2ae7134a224b2ad2a3da3a3ce162227f5a7e46f3f24d2e74f"
+}

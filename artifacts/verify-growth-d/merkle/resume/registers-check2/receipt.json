@@ -1,0 +1,419 @@
+{
+  "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "elf": "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+  "elf_sha256": "4d9e0a512515752f5977319cede1ec47e716b424089b0ba269833e4c7ca7b427",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "scope": "guest outputs/counts; larger-budget diagnostics are not strict4096 acceptance or a lower bound",
+  "hardware": {
+    "system": "Linux",
+    "node": "08295bf087eb",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "qemu": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)\nCopyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers\n",
+    "stderr": "",
+    "wall_s": 0.03665788500074996,
+    "user_s": 0.017190999999999998,
+    "system_s": 0.019214,
+    "peak_rss_kib": 28312
+  },
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "python_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 18956,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13812,
+      "request32768_halted_fraction": 0.4215087890625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+        "stderr": "cycles: 18956\n",
+        "wall_s": 0.004864070997427916,
+        "user_s": 0.002219,
+        "system_s": 0.002219,
+        "peak_rss_kib": 22436
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0037193130010564346,
+        "user_s": 0.002333,
+        "system_s": 0.001166,
+        "peak_rss_kib": 22564
+      },
+      "qemu_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "python_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "retired": 18958,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13810,
+      "request32768_halted_fraction": 0.42144775390625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+        "stderr": "cycles: 18958\n",
+        "wall_s": 0.004659753001760691,
+        "user_s": 0.0032559999999999998,
+        "system_s": 0.001085,
+        "peak_rss_kib": 26404
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0034962259996973444,
+        "user_s": 0.000832,
+        "system_s": 0.002498,
+        "peak_rss_kib": 26404
+      },
+      "qemu_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "expected": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "python_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "retired": 18956,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13812,
+      "request32768_halted_fraction": 0.4215087890625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+        "stderr": "cycles: 18956\n",
+        "wall_s": 0.004705882998678135,
+        "user_s": 0.002222,
+        "system_s": 0.002222,
+        "peak_rss_kib": 27472
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0037612170017382596,
+        "user_s": 0.0024,
+        "system_s": 0.0012,
+        "peak_rss_kib": 27472
+      },
+      "qemu_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "alternating",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "expected": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "python_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "retired": 18956,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13812,
+      "request32768_halted_fraction": 0.4215087890625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774\n",
+        "stderr": "cycles: 18956\n",
+        "wall_s": 0.0051848049988620915,
+        "user_s": 0.002956,
+        "system_s": 0.00197,
+        "peak_rss_kib": 27976
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0035942239992436953,
+        "user_s": 0.001145,
+        "system_s": 0.002291,
+        "peak_rss_kib": 27976
+      },
+      "qemu_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-0",
+      "seed_hex": "b4969d14926163ac4b9cd89d73db346dada8fa921f0800f0d0624ba48fbd17c1",
+      "expected": "7f96396b8483bb9f919dda0a408c36fc26e6e51e644c551c80bedce4a3b6ffa1",
+      "python_output": "7f96396b8483bb9f919dda0a408c36fc26e6e51e644c551c80bedce4a3b6ffa1",
+      "retired": 18956,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13812,
+      "request32768_halted_fraction": 0.4215087890625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "b4969d14926163ac4b9cd89d73db346dada8fa921f0800f0d0624ba48fbd17c1",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "7f96396b8483bb9f919dda0a408c36fc26e6e51e644c551c80bedce4a3b6ffa1\n",
+        "stderr": "cycles: 18956\n",
+        "wall_s": 0.004685471998527646,
+        "user_s": 0.0026669999999999997,
+        "system_s": 0.0017779999999999998,
+        "peak_rss_kib": 27976
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "b4969d14926163ac4b9cd89d73db346dada8fa921f0800f0d0624ba48fbd17c1",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0041880410026351456,
+        "user_s": 0.0010119999999999999,
+        "system_s": 0.003038,
+        "peak_rss_kib": 27976
+      },
+      "qemu_output": "7f96396b8483bb9f919dda0a408c36fc26e6e51e644c551c80bedce4a3b6ffa1",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-1",
+      "seed_hex": "b594800a47cb0d1224c91682c4b614b6246c1fc1937166499b9020695d844de5",
+      "expected": "0a0c89a48c200e98cd3ff5822f9cd76eb8b7d29e3e8223b85f275b63cecf1731",
+      "python_output": "0a0c89a48c200e98cd3ff5822f9cd76eb8b7d29e3e8223b85f275b63cecf1731",
+      "retired": 18958,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13810,
+      "request32768_halted_fraction": 0.42144775390625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "b594800a47cb0d1224c91682c4b614b6246c1fc1937166499b9020695d844de5",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "0a0c89a48c200e98cd3ff5822f9cd76eb8b7d29e3e8223b85f275b63cecf1731\n",
+        "stderr": "cycles: 18958\n",
+        "wall_s": 0.004969960999005707,
+        "user_s": 0.002815,
+        "system_s": 0.001877,
+        "peak_rss_kib": 27976
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "b594800a47cb0d1224c91682c4b614b6246c1fc1937166499b9020695d844de5",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.004725039998447755,
+        "user_s": 0.001784,
+        "system_s": 0.002676,
+        "peak_rss_kib": 27976
+      },
+      "qemu_output": "0a0c89a48c200e98cd3ff5822f9cd76eb8b7d29e3e8223b85f275b63cecf1731",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-2",
+      "seed_hex": "3ab8ab6d6b2834a72681c3e236f98b849faa0e7e90256eb779e2cbebec1b4531",
+      "expected": "104b393364631606b06ec165719acc322587b1d1cc77afc766551082620e195f",
+      "python_output": "104b393364631606b06ec165719acc322587b1d1cc77afc766551082620e195f",
+      "retired": 18956,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13812,
+      "request32768_halted_fraction": 0.4215087890625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "3ab8ab6d6b2834a72681c3e236f98b849faa0e7e90256eb779e2cbebec1b4531",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "104b393364631606b06ec165719acc322587b1d1cc77afc766551082620e195f\n",
+        "stderr": "cycles: 18956\n",
+        "wall_s": 0.004722136000054888,
+        "user_s": 0.001787,
+        "system_s": 0.00268,
+        "peak_rss_kib": 27976
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "3ab8ab6d6b2834a72681c3e236f98b849faa0e7e90256eb779e2cbebec1b4531",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.003457038001215551,
+        "user_s": 0.002211,
+        "system_s": 0.0011049999999999999,
+        "peak_rss_kib": 27976
+      },
+      "qemu_output": "104b393364631606b06ec165719acc322587b1d1cc77afc766551082620e195f",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-3",
+      "seed_hex": "5b386d1f515b58f0a453c6fcbc8a7a3388eaa8def33d6002072eb6ddb6cf3087",
+      "expected": "33be0f595fb25afa04ffcfcdd301241bc6a899bc4b09e2219a128de07daec22b",
+      "python_output": "33be0f595fb25afa04ffcfcdd301241bc6a899bc4b09e2219a128de07daec22b",
+      "retired": 18958,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_halted_rows": 13810,
+      "request32768_halted_fraction": 0.42144775390625,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "5b386d1f515b58f0a453c6fcbc8a7a3388eaa8def33d6002072eb6ddb6cf3087",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "33be0f595fb25afa04ffcfcdd301241bc6a899bc4b09e2219a128de07daec22b\n",
+        "stderr": "cycles: 18958\n",
+        "wall_s": 0.00476339899978484,
+        "user_s": 0.0033889999999999997,
+        "system_s": 0.001129,
+        "peak_rss_kib": 27976
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers.elf",
+          "5b386d1f515b58f0a453c6fcbc8a7a3388eaa8def33d6002072eb6ddb6cf3087",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.004617639999196399,
+        "user_s": 0.002182,
+        "system_s": 0.002182,
+        "peak_rss_kib": 27976
+      },
+      "qemu_output": "33be0f595fb25afa04ffcfcdd301241bc6a899bc4b09e2219a128de07daec22b",
+      "qemu_ecalls": 9
+    }
+  ],
+  "qemu_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f",
+  "dirty_state": "?? artifacts/verify-growth-d/\n",
+  "source_hash_scope": "Current measurement workspace and private candidate source; baseline ELF provenance remains inherited, not a verified compiler correspondence.",
+  "hashes": {
+    "artifacts/verify-growth-d/merkle/measure.py": "e6ec3007b36e5405cf65d683991b09949e12d0949253678e485b193b8244d567",
+    "artifacts/verify-growth-d/merkle/candidate-src/main.rs": "d580444332c77f415ce49bc7dcdccf5cedb0700eca94125a232521c8931d0884",
+    "artifacts/verify-growth-d/merkle/candidate-src/words.rs": "dd04cec9c95aee67f7a39c029148a5f42f3539726850967aa28dfc948dd88e2f",
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d"
+  }
+}

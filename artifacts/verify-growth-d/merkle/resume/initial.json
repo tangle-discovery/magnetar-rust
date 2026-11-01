@@ -1,0 +1,25 @@
+{
+  "sandbox": "sandbox-9f1014fa6d8a",
+  "actor": "magnetar-rust-sandbox-20261101d:s3:s5",
+  "providerSessionId": "01a196cf-8d72-7da1-9e18-a15e3697bedb",
+  "materialization_receipt": "UNKNOWN",
+  "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "retired": 32651,
+  "halted": true,
+  "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+  "expected": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+  "match": true,
+  "strict4096fit": false,
+  "hardware": {
+    "system": "Linux",
+    "node": "08295bf087eb",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184"
+}

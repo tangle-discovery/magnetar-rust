@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-specialized/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/registers-pinned.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-specialized/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":18956,\"micro_rows\":32768,\"active_micro_rows\":18966,\"halted_rows\":13802,\"halted_fraction\":0.42120361328125,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.0177567859973351,
+  "user_s": 0.008149,
+  "system_s": 0.009167,
+  "peak_rss_kib": 22412
+}

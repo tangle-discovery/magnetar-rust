@@ -1,0 +1,31 @@
+{
+  "scope": "Measured instruction attribution for this ELF/input only; no rigorous lower bound.",
+  "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+  "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "retired": 19042,
+  "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+  "functions": {
+    "_start": 384,
+    "_ZN4main5words11seed_prefix17hc40e5193803db2bfE": 360,
+    "_ZN4main5words9hash_seed17h4d1a119c360283f7E": 8052,
+    "_ZN4main5words13compress_pair17h8f1dabbdb1a0ef90E": 6248,
+    "_ZN4main5words16compress_padding17h22524581604f103eE": 3998
+  },
+  "operations": {
+    "add/sub/compare": 3832,
+    "store": 787,
+    "lui": 86,
+    "ecall": 9,
+    "shift": 6190,
+    "bitwise": 6826,
+    "jal": 8,
+    "load": 1278,
+    "jalr": 8,
+    "branch": 18
+  },
+  "branch_sites": {
+    "0x1020c": 1,
+    "0x16abc": 16,
+    "0x10334": 1
+  }
+}
