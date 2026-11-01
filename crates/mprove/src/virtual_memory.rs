@@ -287,16 +287,12 @@ pub fn verify(
 /// Verifier-owned direct-only component list. The full-layout indices are
 /// kept as keys; compaction never changes the meaning of an A1/Alu claim.
 pub fn direct_components(layout: &Layout) -> Result<Vec<usize>, String> {
-    layout
-        .seg_subcubes()
-        .iter()
-        .enumerate()
-        .filter_map(|(i, c)| match c.id.map(virtual_consumer::owner) {
-            Some(Ok(None)) => Some(Ok(i)),
-            Some(Ok(Some(_))) | None => None,
-            Some(Err(e)) => Some(Err(e)),
-        })
-        .collect()
+    // Compatibility for the earlier VS fixture adapter. Commitment policy
+    // and full-index mapping belong exclusively to the shared PCS registry.
+    let geometry = crate::pcs::direct::Geometry::new(layout.a_rom, layout.log_t, &[])?;
+    Ok((0..layout.seg_subcubes().len())
+        .filter(|&i| geometry.full_to_direct(i).is_some())
+        .collect())
 }
 
 pub fn remap_exact(
@@ -311,16 +307,9 @@ pub fn remap_exact(
     if code & address_bind::EXACT_COMPONENT == 0 {
         return Err("expected exact source selector".into());
     }
-    let full = (code & !address_bind::EXACT_COMPONENT) as usize;
-    let cubes = layout.seg_subcubes();
-    let cube = cubes.get(full).ok_or("direct-only full source index")?;
-    if point_len != cube.log_len as usize + layout.log_t as usize {
-        return Err("direct-only source local dimensions".into());
-    }
-    full_indices
-        .iter()
-        .position(|&i| i == full)
-        .ok_or("virtual source cannot enter direct-only PCS".into())
+    let geometry = crate::pcs::direct::Geometry::new(layout.a_rom, layout.log_t, &[])?;
+    let routed = geometry.route_stages(&[(code, vec![F::ZERO; point_len], F::ZERO)])?;
+    Ok((routed[0].0 & !address_bind::EXACT_COMPONENT) as usize)
 }
 
 /// Canonical owner payload. The root still owns C3 section selection and

@@ -17,6 +17,7 @@
 //! prove_pcs/verify_pcs wrappers absorb cm_G immediately before this opening.
 
 pub mod total;
+pub mod direct;
 
 use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
 use mfield::tower256::F256;
@@ -140,8 +141,21 @@ pub fn build_g_direct(
     w_bits: &mspartan::WitnessBits,
     a_rom: u32,
     log_t: u32,
-    mut extra: Vec<(u32, ExtraTab)>,
+    extra: Vec<(u32, ExtraTab)>,
     ml: &mpcs::mosaic::MosaicLayout,
+) -> Result<(Vec<K>, Vec<u32>), String> {
+    let selected: Vec<_> = (0..marith::layout::Layout::new(a_rom, 30, log_t).seg_subcubes().len()).collect();
+    build_g_selected(w_bits, a_rom, log_t, extra, ml, &selected)
+}
+
+// The selection is public layout data, never part of a prover message.
+fn build_g_selected(
+    w_bits: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
+    mut extra: Vec<(u32, ExtraTab)>,
+    ml: &MosaicLayout,
+    selected: &[usize],
 ) -> Result<(Vec<K>, Vec<u32>), String> {
     let layout = marith::layout::Layout::new(a_rom, 30, log_t);
     let q = 1usize << log_t;
@@ -154,11 +168,14 @@ pub fn build_g_direct(
     let l = ml.l();
     assert!(l >= 7, "packed G needs at least one K word");
     let scs = layout.seg_subcubes();
-    if ml.n_components() != scs.len() + extra.len() {
+    if selected.iter().any(|&i| i >= scs.len()) || selected.windows(2).any(|w| w[0] >= w[1]) {
+        return Err("mosaic source selection is not a strict public subcube subsequence".into());
+    }
+    if ml.n_components() != selected.len() + extra.len() {
         return Err(format!(
             "mosaic has {} components for {} subcubes + {} extras",
             ml.n_components(),
-            scs.len(),
+            selected.len(),
             extra.len()
         ));
     }
@@ -168,8 +185,9 @@ pub fn build_g_direct(
     let mut set = |g: &mut [K], i: usize| {
         g[i >> 7].0 |= 1u128 << (i & 127);
     };
-    let mut codes: Vec<u32> = Vec::with_capacity(scs.len() + extra.len());
-    for (ci, sc) in scs.iter().enumerate() {
+    let mut codes: Vec<u32> = Vec::with_capacity(selected.len() + extra.len());
+    for (ci, &source_index) in selected.iter().enumerate() {
+        let sc = &scs[source_index];
         let log_len = sc.log_len as usize;
         let base = sc.start as usize;
         if w_bits.w_vars() < base + (1usize << log_len) {
@@ -187,8 +205,8 @@ pub fn build_g_direct(
         codes.push(sc.id.unwrap().code());
     }
     for (ci, (code, b)) in extra.drain(..).enumerate() {
-        let start = ml.block_start(scs.len() + ci);
-        debug_assert_eq!(ml.log_len(scs.len() + ci), b.log_len());
+        let start = ml.block_start(selected.len() + ci);
+        debug_assert_eq!(ml.log_len(selected.len() + ci), b.log_len());
         match b {
             ExtraTab::Bytes(b) => {
                 if !b.len().is_power_of_two() || b.len() < 2 {
@@ -388,10 +406,9 @@ fn stage_claim_to_component(
     code: u32,
     pt_len: usize,
 ) -> Result<usize, String> {
-    // The same full-layout selector ABI as the root A1 companion. A
-    // direct-only layout must remap these indices through its public map.
-    if code & crate::address_bind::EXACT_COMPONENT != 0 {
-        let i = (code & !crate::address_bind::EXACT_COMPONENT) as usize;
+    // Exact selectors are derived by the verifier from its own layout.
+    if code & crate::ecall_a1::EXACT_COMPONENT != 0 {
+        let i = (code & !crate::ecall_a1::EXACT_COMPONENT) as usize;
         return if i < codes.len() && comp_lens.get(i) == Some(&pt_len) {
             Ok(i)
         } else { Err("exact Mosaic component index/dimension".into()) };
@@ -879,11 +896,24 @@ fn verify_witness_reduction(
     rs: &RingSwitchProof,
     ts: &mut Transcript,
 ) -> Result<mpcs::evalarg::total::Statement, String> {
-    let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
+    let (ml, codes, _) = mosaic_layout_for(a_rom, log_t, extra)?;
+    verify_witness_reduction_in_layout(ml, codes, log_t, vs_claims, stage_claims, cm_g, batch, rs, ts)
+}
+
+fn verify_witness_reduction_in_layout(
+    ml: MosaicLayout,
+    codes: Vec<u32>,
+    log_t: u32,
+    vs_claims: &[mpoly::VirtualClaim],
+    stage_claims: &[(u32, Vec<F256>, F256)],
+    cm_g: &[u8; 32],
+    batch: &BatchOutput,
+    rs: &RingSwitchProof,
+    ts: &mut Transcript,
+) -> Result<mpcs::evalarg::total::Statement, String> {
+    let l = ml.l();
     mpcs::prof::mark("vpcs:layout");
-    let mut comp_lens = seg_comp_lens(a_rom, log_t);
-    comp_lens.extend(extra.iter().map(|(_, len)| *len));
-    debug_assert_eq!(codes.len(), comp_lens.len());
+    let comp_lens: Vec<_> = (0..ml.n_components()).map(|i| ml.log_len(i)).collect();
     let mut claims: Vec<(usize, Vec<F256>, F256)> =
         vs_claims_to_components(&codes, &comp_lens, log_t, vs_claims)?;
     for &(code, ref pt, v) in stage_claims {
