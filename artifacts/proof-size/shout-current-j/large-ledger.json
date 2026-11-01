@@ -1,0 +1,47 @@
+{
+  "scope": "conditional interactive Shout only",
+  "field_bits": 256,
+  "q": "2^256",
+  "n": 20,
+  "a": 6,
+  "w": 8,
+  "collision_r": {
+    "numerator": 18,
+    "denominator": "q-2"
+  },
+  "other_algebraic_terms": {
+    "cycle_collision": 20,
+    "collision_sumcheck": 80,
+    "affine_batching": 1,
+    "cycle_lookup": 20,
+    "lookup_sumcheck": 68,
+    "sum_numerators": 189
+  },
+  "total": "18/(q-2)+189/q",
+  "exclusions": [
+    "PCS binding/extraction",
+    "virtual consumers",
+    "other reductions",
+    "G and ROM batching/ring switching",
+    "ROM/QROM transformation and adversary-query regime"
+  ],
+  "raw_proof_observation": {
+    "proof_bytes": 905316,
+    "n": 20,
+    "a": 6,
+    "w": 8,
+    "retired": 732652,
+    "requested": 1048576,
+    "shout_bytes": 7604,
+    "collision_rounds": 20,
+    "lookup_rounds": 34,
+    "collision_coefficients": 100,
+    "lookup_coefficients": 102,
+    "collision_finals": 7,
+    "lookup_finals": 21,
+    "collision_bytes": 3512,
+    "lookup_bytes": 4080,
+    "nonzero_high_limbs": 169,
+    "codec_rejections": 3
+  }
+}
