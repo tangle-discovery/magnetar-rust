@@ -1,0 +1,1 @@
+tangle fs ls --json sandbox-61f9d2ed9c28 . returned inputs/,skills/,workspace/. Runtime resource paths resolve at /home/agent; native cwd is /home/agent/workspace. Canonical home skills match .codex mounts SHA256 exactly. Correct resources use skills/... and workspace/repo/... .
