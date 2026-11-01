@@ -1,0 +1,42 @@
+[
+  {
+    "command": "CARGO_TARGET_DIR=repo/target-pcs-terminal-base env -u RUSTC_WRAPPER cargo build --release --offline --locked (PATH=/home/agent/.local/bin:...)",
+    "exit": 101,
+    "evidence": "base-build.log",
+    "error": "E0463 cannot find std/core",
+    "resolution": "Used existing /nix/profile/bin full rust-minimal 1.99.1; base-build-retry.log passes; no installation."
+  },
+  {
+    "command": "git -C pcs-joint-terminal apply --check mprove-seam-final.patch c3-integration-final.patch current-binding-helper-final.patch",
+    "exit": 1,
+    "evidence": "original-c3-apply-failure.log",
+    "error": "c3.rs:46 patch does not apply",
+    "resolution": "Rebased proposed domain hunk on terminal-v4; no shared source overwritten."
+  },
+  {
+    "command": "python3 artifacts/prover-rate/d/pcs/native.py --root repo --out terminal-repair/native-before --seed 2525...",
+    "exit": 1,
+    "evidence": "native-before.log",
+    "error": "PermissionError errno13 executing read-canary under Landlock",
+    "resolution": "Allow exact Nix loader/shared object files; final two arms pass all read-denial and honest/rejection controls."
+  },
+  {
+    "command": "python3 artifacts/prover-rate/d/pcs/terminal-repair/materialize.py /home/agent/workspace/pcs-packet-source-check (from workspace)",
+    "exit": 1,
+    "evidence": "packet-source-check-initial.log",
+    "error": "fatal: not a git repository",
+    "resolution": "Resolve git root using packet directory; fresh source reconstruction passes."
+  },
+  {
+    "command": "git diff --cached --check (entire source-and-evidence packet)",
+    "exit": 2,
+    "error": "Unified diff context lines and preserved raw log blank lines are reported as whitespace",
+    "resolution": "Preserved raw evidence and valid patches; git diff HEAD^ HEAD --check -- crates passes."
+  },
+  {
+    "command": "native-before-final log redirection from workspace with repo-relative paths; inventory.py redirection from repo with a duplicated repo/ prefix",
+    "exit": 1,
+    "error": "No such file or directory; no source/check verdict produced",
+    "resolution": "Corrected cwd/path and reran successfully; final named receipts are complete."
+  }
+]

@@ -1,0 +1,2 @@
+git diff HEAD^ HEAD --check -- crates
+exit=0
