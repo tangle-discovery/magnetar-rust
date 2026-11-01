@@ -85,6 +85,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--points", nargs="+", type=int, default=[12,14,16,18,20])
+    ap.add_argument("--rebuild-guests", action="store_true", help="calibrate production Fibonacci source against final native retired counts")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -103,7 +104,7 @@ def main():
     # cannot change a running cohort. Baseline crates are the inherited source.
     require_ok(execute(["cargo", "build", "--release", "--offline", "--locked"], out/"build", env=env))
     bin_dir = out/"bin"; bin_dir.mkdir(exist_ok=True)
-    for name in ["magnetar-preprocess", "magnetar-prove", "magnetar-verify", "rvrun"]:
+    for name in ["magnetar-preprocess", "magnetar-prove", "magnetar-verify", "rvrun", "normalize"]:
         shutil.copy2(ROOT/"target/release"/name, bin_dir/name)
     deps = ROOT/"target/release/deps"
     cmd = ["rustc", "--edition=2021", "-O", "-C", "panic=abort", str(ROOT/"benches/verify-scale/e-routea.rs"), "-L", f"dependency={deps}"]
@@ -122,10 +123,37 @@ def main():
                     cpus_allowed=[s for s in Path("/proc/self/status").read_text().splitlines() if s.startswith("Cpus_allowed_list")],
                     environment={k:v for k,v in env.items() if k.startswith("MAGNETAR_") or k in ["RUSTFLAGS", "RUSTC_WRAPPER"]})
     (out/"cohort.json").write_text(json.dumps(metadata, indent=2)+"\n")
+    guests = ROOT/"guests/scale/bin"
+    if a.rebuild_guests:
+        guests = out/"guests"; guests.mkdir(exist_ok=True)
+        for e in a.points:
+            # The optimizer changes the loop at different constant bounds.
+            # Calibrate the FINAL compiled ELF, rather than extrapolating a
+            # two-point fit from tiny loops to million-instruction execution.
+            target = int(.9795 * 2**e) if e == 12 else int(.98 * 2**e)
+            iters = max(1, target//5)
+            for attempt in range(8):
+                prefix = guests/f"build-e{e}-{attempt}"
+                raw = guests/f"fibonacci-scale.e{e}.raw.elf"
+                elf = guests/f"fibonacci-scale.e{e}.elf"
+                cmd = ["rustc", "--edition=2021", "-C", "opt-level=3", "-C", "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+                       "-C", "panic=abort", "-C", "code-model=small", "--target", "riscv64imac-unknown-none-elf",
+                       "-C", f"link-arg=-T{ROOT}/guests/link.ld", "-C", "link-arg=--build-id=none",
+                       ROOT/"guests/scale/src/fibonacci-scale/main.rs", "-o", raw]
+                require_ok(execute(cmd, prefix, env=dict(env, SCALE_ITERS=str(iters))))
+                require_ok(execute([bin_dir/"normalize", raw, elf], guests/f"normalize-e{e}-{attempt}", env=env))
+                require_ok(execute([bin_dir/"rvrun", elf, SEED.hex(), "--cycles", 2**(e+1)], guests/f"calibrate-e{e}-{attempt}", env=env))
+                count = int(re.search(r"cycles: (\d+)", (guests/f"calibrate-e{e}-{attempt}.stderr").read_text()).group(1))
+                if target-12 <= count <= target:
+                    (guests/f"e{e}.json").write_text(json.dumps(dict(iterations=iters, retired=count, target=target, elf_sha256=sha(elf)), indent=2)+"\n")
+                    break
+                iters = max(1, iters + (target-count)//5)
+            else:
+                raise RuntimeError("final ELF calibration did not converge")
     rows = []
     for exponent in a.points:
         rung = out/f"e{exponent}"; rung.mkdir(exist_ok=True)
-        guest = ROOT/f"guests/scale/bin/fibonacci-scale.e{exponent}.elf"
+        guest = guests/f"fibonacci-scale.e{exponent}.elf"
         (rung/"seed.bin").write_bytes(SEED)
         requested = 2**exponent
         require_ok(execute([bin_dir/"rvrun", guest, SEED.hex(), "--cycles", requested], rung/"reference", env=env))
