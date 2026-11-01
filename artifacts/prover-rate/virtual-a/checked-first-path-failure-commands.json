@@ -1,0 +1,164 @@
+[
+  {
+    "name": "build",
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 16.427671047999866,
+    "cpu_seconds": 72.89067999999999,
+    "peak_rss_kib": 318820,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b2a68a8e5064fb10735fe689a4d049fc114522f58e7e284a604ecfedcd4f79b7"
+  },
+  {
+    "name": "mspartan",
+    "argv": [
+      "cargo",
+      "test",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mspartan"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 2.9971772960002454,
+    "cpu_seconds": 4.333133,
+    "peak_rss_kib": 287380,
+    "stdout_sha256": "b5dc33ba5a5a804478667f3a89340599d9b7dd3c9b8bdfa27a8a38ca3e575d27",
+    "stderr_sha256": "d1669210cc5daf3761ac6ecad172ed3c08f550c36f7790da30ee8396a80d0cf1"
+  },
+  {
+    "name": "examples-build",
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "-p",
+      "mprove",
+      "--example",
+      "virtual-consumer-probe",
+      "--example",
+      "virtual-trace-probe"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 2.9415005569999266,
+    "cpu_seconds": 11.782802,
+    "peak_rss_kib": 363512,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "f409c2e3ea457b0e6c016ec75d66e7c50d92756181517ded4bb17e27584487e4"
+  },
+  {
+    "name": "consumer",
+    "argv": [
+      "target/release/examples/virtual-consumer-probe"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.21097529500002565,
+    "cpu_seconds": 0.318758,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "96ff7cfcd5a511ebb5d5407da3e2601fdca36a62a76970917c94e0c07a78d56d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "consumer-score",
+    "argv": [
+      "python3",
+      "artifacts/prover-rate/virtual-a/score_probe.py",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/consumer.stdout"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.031233861000146135,
+    "cpu_seconds": 0.028936999999999997,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "e59c6a38c150220479ad1cc1ce964fe444e9b74045e5efb7d71c386034b71498",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "trace-fibonacci",
+    "argv": [
+      "target/release/examples/virtual-trace-probe",
+      "guests/committed/fibonacci.elf",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/seed.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.03720087000010608,
+    "cpu_seconds": 0.051475999999999994,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "23ac4fe7311b113090a1febf86c20e4f39641dc8dc90acd2376911ec10cf205d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "trace-fibonacci-score",
+    "argv": [
+      "python3",
+      "artifacts/prover-rate/virtual-a/score_trace.py",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/trace-fibonacci.stdout"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.02887954500010892,
+    "cpu_seconds": 0.028263999999999997,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "6389a3471bd56f56544dcd526f05444e0c1f2173b4f707c8ecad269bbc5d3c30",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "trace-hot-cell-increment",
+    "argv": [
+      "target/release/examples/virtual-trace-probe",
+      "guests/committed/hot-cell-increment.elf",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/seed.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.03203211099980763,
+    "cpu_seconds": 0.03833,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "23ac4fe7311b113090a1febf86c20e4f39641dc8dc90acd2376911ec10cf205d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "trace-hot-cell-increment-score",
+    "argv": [
+      "python3",
+      "artifacts/prover-rate/virtual-a/score_trace.py",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/trace-hot-cell-increment.stdout"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_seconds": 0.02501762600013535,
+    "cpu_seconds": 0.024606999999999997,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "6389a3471bd56f56544dcd526f05444e0c1f2173b4f707c8ecad269bbc5d3c30",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "trace-stream-copy",
+    "argv": [
+      "target/release/examples/virtual-trace-probe",
+      "guests/committed/stream-copy.elf",
+      "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/checked/seed.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": -6,
+    "wall_seconds": 0.20246945099961522,
+    "cpu_seconds": 0.0014609999999999998,
+    "peak_rss_kib": 17024,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "32946e6bd1277683d0659249c2c90146685773c4625096260ecf678b36c0cd77"
+  }
+]

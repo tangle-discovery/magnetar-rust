@@ -1,0 +1,16 @@
+case	consumer_accept	residual_mismatches
+regs_0_honest	true	0
+regs_0_changed_bit	false	0
+regs_0_changed_round	false	0
+regs_1_honest	true	0
+regs_1_changed_bit	false	0
+regs_1_changed_round	false	0
+regs_2_honest	true	0
+regs_2_changed_bit	false	0
+regs_2_changed_round	false	0
+ram_0_honest	true	0
+ram_0_changed_bit	false	0
+ram_0_changed_round	false	0
+ram_1_honest	true	0
+ram_1_changed_bit	false	0
+ram_1_changed_round	false	0

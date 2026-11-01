@@ -10,7 +10,17 @@ NAMES = {f"{p}_{c}" for p in ("regs", "ram") for c in
          ("honest", "value", "cycle", "column", "consumer", "duplicate", "missing", "round", "prior", "point_echo", "auxiliary")}
 NAMES |= {"ram_initial_memory"}
 NAMES |= {f"shift_{c}" for c in ("honest", "value", "cycle", "column", "consumer", "round")}
-HONEST = {"regs_honest", "ram_honest", "shift_honest"}
+NAMES |= {f"{p}_{c}" for p in ("pc","fetch","state_in","state_out") for c in
+          ("honest","value","cycle","column","consumer","round","committed_source")}
+NAMES |= {"fetch_rom","state_in_entry","state_out_entry"}
+NAMES |= {f"ram_address_{c}" for c in ("honest","value","cycle","column","consumer","round","committed_source")}
+NAMES |= {f"shout_address_{c}" for c in ("honest","committed_source","geometry","round")}
+NAMES |= {f"shout_address_{c}" for c in ("truncated","trailing","version")}
+NAMES |= {"terminal_direct_honest","terminal_virtual","terminal_unknown_geometry"}
+NAMES |= {"terminal_located_honest","terminal_missing_location","terminal_wrong_location"}
+HONEST = {"regs_honest", "ram_honest", "shift_honest", "pc_honest", "fetch_honest", "state_in_honest", "state_out_honest"}
+HONEST |= {"ram_address_honest","shout_address_honest","terminal_direct_honest"}
+HONEST |= {"terminal_located_honest"}
 FIELDS = ["case", "consumer_accept", "residual_mismatches", "address_mismatches", "initial_mismatches"]
 
 def assess(raw):

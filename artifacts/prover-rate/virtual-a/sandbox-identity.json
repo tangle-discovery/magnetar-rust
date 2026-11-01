@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-f22a43e3f3f5",
+    "--profile",
+    "--json"
+  ],
+  "exit": 0,
+  "parse_error": "Expecting value: line 1 column 1 (char 0)"
+}

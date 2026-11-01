@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-f22a43e3f3f5",
+    "--json"
+  ],
+  "exit": 0,
+  "stderr": "",
+  "top_level_keys": [
+    "id",
+    "name",
+    "filesystemIncarnationId",
+    "filesystemIncarnationProvenance",
+    "filesystemIncarnationReadiness",
+    "status",
+    "connection",
+    "metadata",
+    "proxySecretReceipt",
+    "createdAt",
+    "lastActivityAt",
+    "resources",
+    "egressPolicy",
+    "egressPolicySource"
+  ],
+  "id": "sandbox-f22a43e3f3f5",
+  "name": "sandbox-f22a43e3f3f5",
+  "status": "running",
+  "createdAt": "2026-11-01T02:30:52.062Z"
+}

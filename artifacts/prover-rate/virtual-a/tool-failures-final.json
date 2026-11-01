@@ -1,0 +1,21 @@
+[
+  {
+    "tool": "agent_runtime_coordination_knowledge_record",
+    "args": {
+      "path": "pages/magnetar-rust-sandbox/work/prover-rate/virtual-a.md",
+      "source_path": "repo/work/prover-rate/virtual-a.md",
+      "expected_digest": "UNKNOWN; live read unavailable",
+      "publication": "request tool restoration; do not blind overwrite"
+    },
+    "error": "TypeError: tools[name] is not a function"
+  },
+  {
+    "tool": "agent_runtime_coordination_report_blocked",
+    "args": {
+      "reason": "Runtime Knowledge read/record/report tools remain absent. Checked virtual consumer code, exact LocatedClaim interface and c3 integration patch are staged, but live parent/totalpcs-a page coordination and digest-safe publication cannot be completed.",
+      "evidence_page": "pages/magnetar-rust-sandbox/work/prover-rate/virtual-a.md",
+      "next_experiment": "Freeze native output bytes and independently recompute all verdicts from the frozen capsule."
+    },
+    "error": "TypeError: tools[name] is not a function"
+  }
+]

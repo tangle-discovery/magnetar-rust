@@ -1,0 +1,64 @@
+
+running 31 tests
+test r1cs::tests::shape_validation ... ok
+test r1cs::tests::toy_rejects_unsat ... ok
+test r1cs::tests::matrix_eval_matches_dense_tables ... ok
+test simd::tests::shared_structure_identity ... ok
+test r1cs::tests::brute_force_round_one_and_terminals ... ok
+test r1cs::tests::toy_tamper ... ok
+test r1cs::tests::toy_roundtrip ... ok
+test r1cs::prop_tests::random_tampering_always_rejects ... ok
+test r1cs::tests::random_instances_roundtrip_and_tamper ... ok
+test simd::tests::simd_brute_force_round_one ... ok
+test simd::tests::simd_rejects_wrong_instances ... ok
+test tests::eq_and_mle_helpers ... ok
+test tests::layout_partition ... ok
+test tests::layout_rejects_bad ... ok
+test simd::tests::simd_roundtrip_random_identical_instances ... ok
+test virtual_spartan::prop_tests::segment_identity_random_points ... ok
+test simd::tests::simd_tamper ... ok
+test virtual_spartan::tests::layout_log_cols_check ... ok
+test simd::tests::simd_roundtrip_bit_structure ... ok
+test virtual_spartan::tests::dual_relations_sat_and_roundtrip ... ok
+test zbits::tests::fold_segment_matches_naive ... ok
+test virtual_spartan::tests::virtual_rejects_unsat ... ok
+test zbits::tests::witness_bits_packing_and_surface ... ok
+test zbits::tests::from_packed_matches_from_bits ... ok
+test zbits::tests::zlazy_fold_matches_materialized_chain ... ok
+test sparse_outer::tests::sparse_outer_lazy_bool_matches_flat ... ok
+test virtual_spartan::tests::virtual_tamper ... ok
+test sparse_outer::tests::sparse_outer_fused_matches_separate ... ok
+test sparse_outer::tests::sparse_outer_lazy_matches_flat ... ok
+test virtual_spartan::prop_tests::random_virtual_tampering_always_rejects ... ok
+test sparse_outer::tests::sparse_outer_matches_dense ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s
+
+
+running 1 test
+test stub_commitment_end_to_end ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 3 tests
+test base_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test simd_fresh_honest_adaptive_edit_and_terminal_binding ... ok
+test virtual_fresh_honest_adaptive_edit_dual_round_and_terminal_binding ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 4 tests
+test public_api_r1cs_roundtrip_and_tamper ... ok
+test mhash_transcript_roundtrip ... ok
+test simd_public_roundtrip_with_random_structure ... ok
+test virtual_public_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

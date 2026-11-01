@@ -24,6 +24,7 @@ pub mod protocol3;
 pub mod regs;
 pub mod state_continuity;
 pub mod virtual_discharge;
+pub mod virtual_pullback;
 pub mod wire;
 
 pub use ledger::{ClaimLedger, LedgerEntry, Stage};

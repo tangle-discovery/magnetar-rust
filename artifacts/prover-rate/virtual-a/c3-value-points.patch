@@ -1,0 +1,106 @@
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -46,7 +46,29 @@
+ const MEM_ZERO: F256 = F256::ZERO;
+ fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
+ 
+-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-v2";
++pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-incoming-value-points-v3";
++
++// This intermediate integration retains the incumbent PCS geometry. Full
++// virtual discharge also requires the claim-taking Shout/state/address phase
++// and totalpcs-a's zero-virtual-component builder; see virtual-a handoff.
++fn incoming_c3_value<'a>(claims: &'a [mpoly::VirtualClaim], code: u32, rows: usize)
++    -> Result<&'a mpoly::VirtualClaim, String>
++{
++    let mut found=claims.iter().filter(|c|c.poly==mpoly::PolyId::Segment(code));
++    let c=found.next().ok_or("missing incoming VS value")?;
++    if found.next().is_some() || c.point.len()!=rows+6 {return Err("ambiguous incoming VS value geometry".into());}
++    Ok(c)
++}
++fn check_c3_priors(claims:&[mpoly::VirtualClaim], codes:&[u32], proof:&TwistStageProof, rows:usize)
++    -> Result<(),String>
++{
++    let first=incoming_c3_value(claims,codes[0],rows)?;
++    for (i,&code) in codes.iter().enumerate() {
++        let c=incoming_c3_value(claims,code,rows)?;
++        if c.point!=first.point || c.value!=proof.prior[i] {return Err("Twist incoming VS instance mismatch".into());}
++    }
++    Ok(())
++}
+ 
+ /// Output geometry is public and is always derived from the full output,
+ /// including when a proof has just been decoded from the legacy wire framing.
+@@ -923,12 +945,16 @@
+         }
+     }
+     // ---- STAGE 2: TwistRegs ----
+-    let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
++    let incoming=incoming_c3_value(&vs_claims,regs_codes[0],log_t)?;
++    let mut regs=memwire::twist_stage_prove_at(&mut ts,&w_mem.regs,&regs_params,&[],regs_codes,
++        &incoming.point[log_t..],&incoming.point[..log_t])?;
+     regs.aux.clear();
+     tmark("twist_regs");
+     rmark("twist_regs");
+     // ---- STAGE 3: TwistRam ----
+-    let mut ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
++    let incoming=incoming_c3_value(&vs_claims,ram_codes[0],log_t)?;
++    let mut ram=memwire::twist_stage_prove_at(&mut ts,&w_mem.ram,&ram_params,&words,ram_codes,
++        &incoming.point[log_t..],&incoming.point[..log_t])?;
+     ram.aux.clear();
+     tmark("twist_ram");
+     rmark("twist_ram");
+@@ -1005,7 +1031,9 @@
+             v
+         })
+         .collect();
+-    let shift = shift_stage_prove(&mut ts, &src_words, &shift_outs, &lanes, log_t);
++    let incoming=incoming_c3_value(&vs_claims,marith::layout::SegId::ShiftOut.code(),log_t)?;
++    let shift=crate::memwire_stages256::shift_stage_prove_at(&mut ts,&src_words,&shift_outs,&lanes,log_t,
++        &incoming.point[log_t..],&incoming.point[..log_t])?;
+     tmark("shift");
+     rmark("shift");
+     // ---- STAGE 7: RouterStore ----
+@@ -1391,8 +1419,12 @@
+         marith::layout::SegId::Rs2v.code(),
+         marith::layout::SegId::Rdv.code(),
+     ];
+-    let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
+-        .map_err(|e| format!("TwistRegs: {e}"))?;
++    let incoming=incoming_c3_value(&claims,regs_codes[0],lt)?;
++    let regs_checked=memwire::twist_stage_verify_at(&mut ts,&regs_params,&regs_codes,&regs_proof,
++        &incoming.point[lt..],&incoming.point[..lt]).map_err(|e|format!("TwistRegs: {e}"))?;
++    check_c3_priors(&claims,&regs_codes,&regs_proof,lt)?;
++    let regs_claims=regs_checked.claims;
++    // Keep regs_checked.address_points: the CPU address-link phase must consume them.
+     tmark("v_twist_regs");
+     // TwistRam.
+     let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
+@@ -1411,8 +1443,12 @@
+         marith::layout::SegId::RamR.code(),
+         marith::layout::SegId::RamWv.code(),
+     ];
+-    let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
+-        .map_err(|e| format!("TwistRam: {e}"))?;
++    let incoming=incoming_c3_value(&claims,ram_codes[0],lt)?;
++    let ram_checked=memwire::twist_stage_verify_at(&mut ts,&ram_params,&ram_codes,&ram_proof,
++        &incoming.point[lt..],&incoming.point[..lt]).map_err(|e|format!("TwistRam: {e}"))?;
++    check_c3_priors(&claims,&ram_codes,&ram_proof,lt)?;
++    let ram_claims=ram_checked.claims;
++    // Keep ram_checked.address_points: the CPU address-link phase must consume them.
+     tmark("v_twist_ram");
+     // TwistTape.
+     let log_l2 = p.log_l2;
+@@ -1473,8 +1509,10 @@
+     tmark("v_state");
+     // RouterShift.
+     let shift_proof = shift_stage_from_bytes(&p.shift_section)?;
+-    let sh =
+-        shift_stage_verify(&mut ts, lt, &shift_proof).map_err(|e| format!("RouterShift: {e}"))?;
++    let incoming=incoming_c3_value(&claims,marith::layout::SegId::ShiftOut.code(),lt)?;
++    if incoming.value!=shift_proof.y_claim {return Err("RouterShift incoming VS value mismatch".into());}
++    let sh=crate::memwire_stages256::shift_stage_verify_at(&mut ts,lt,&shift_proof,
++        &incoming.point[lt..],&incoming.point[..lt]).map_err(|e|format!("RouterShift: {e}"))?;
+     tmark("v_shift");
+     // RouterStore: claim + points from the RAM stage's fresh claim.
+     let (fq, fj) = ram_proof

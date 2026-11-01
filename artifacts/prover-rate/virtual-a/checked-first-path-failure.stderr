@@ -1,0 +1,4 @@
+
+thread 'main' panicked at crates/mprove/examples/virtual-trace-probe.rs:10:39:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -13,6 +13,21 @@ wire behavior. New Twist APIs absorb a versioned incoming-point frame, preserve
 I2/I3/I1, one-hotness/nonemptiness, bit binding, increment and initial-memory
 identities, and return the actual fresh address-bit points to the composer.
 
+The checked continuation also supplies `virtual_pullback::{prove,verify}_shout_claim`
+for Pc/Fetch; `{prove,verify}_state_claim` for StateIn/StateOut from IncState and
+trusted key entry; `{prove,verify}_ram_address_claim` for aligned RamWa; and
+`{prove,verify}_twist_address_link` for every register/RAM effective address/port.
+`{prove,verify}_shout_address` reuses the existing F256 refined collision plus
+nonempty arguments against the same OHF component, with a bounded canonical
+codec. These functions use the existing compact sumcheck, field, transcript,
+codecs and polynomial helpers. They never call a PCS commitment/opening routine.
+
+The address-link expressions handle ECALL a7/a0 read ports, WEFF-gated writes
+(including rd=0->temporary32 and ECALL writes to a0), and LOAD/STORE addresses
+from the R1CS-bound ALU SUM. Fetch columns remain Shout requests; Alu/Flags
+columns remain direct residuals. This closes the *API omission* of address
+obligations; native C3 still does not invoke these reductions.
+
 Exact API to root:
 
 ```rust
@@ -32,16 +47,49 @@ Do not truncate F256 points to F128. Incoming value, segment owner and point mus
 all match; proof echoes cannot select the requested instance. Repeat a consumer
 for requests at different points rather than substituting fresh priors.
 
-Exact residual interface to totalpcs-a: `Vec<mpoly::VirtualClaim>` with canonical
-`PolyId`, F256 point and F256 value; component geometry is `point.len()`, order is
-the component's canonical LSB-first table order. Existing numeric auxiliary codes
-can overlap across different geometries; preserve current `(code, log_len)`
-resolution until the shared registry owner resolves it. No new primitive or
-commitment API is introduced. `TwistResiduals.pcs` contains only existing OH/Inc
+Exact residual interface to totalpcs-a: canonical `mpoly::VirtualClaim` plus
+public location metadata when a direct segment is decomposed into subcubes:
+
+```rust
+virtual_discharge::LocatedClaim {
+    claim: mpoly::VirtualClaim, // canonical PolyId / Vec<F256> / F256
+    witness_subcube: Option<virtual_discharge::WitnessLocation {
+        start: u64, log_columns: u32,
+    }>,
+}
+virtual_discharge::CommittedGeometry {
+    poly: mpoly::PolyId, variables: usize,
+    witness_subcube: Option<virtual_discharge::WitnessLocation>,
+}
+```
+
+`verify_twist_address_link` returns `Vec<LocatedClaim>`. Its location comes from
+the public canonical Layout, never prover-chosen metadata. Other helpers return
+canonical claims on unique pinned segments/auxiliaries; root can attach the
+corresponding derived location when assembling the final queue. Direct VS
+claims also need their original public segment-layout ordinal/location retained.
+Do **not** infer source identity from `(code, point length)`: actual Alu has two
+same-size subcubes. The first native real-trace check caught this ambiguity;
+the corrected native check evaluates the exact located subcube. The current
+PCS's first-matching stage resolver is inadequate for the new Alu requests.
+Map each exact public location to its committed Mosaic component index, and
+bind that mapping in the early statement geometry. No primitive is forked.
+`check_located_final_residuals` rejects missing/incorrect locations and virtual
+targets even if a supplied inventory contains them. The G builder must enforce
+the same exclusion on actual component bytes before cmG.
+
+`TwistResiduals.pcs` contains only existing OH/Inc
 auxiliaries, and `ram0` uses the existing key commitment. `addresses` contains
 verified ordinary address-bit values at the *initial fresh bit-binding cycle
 point*, not the later terminal sumcheck point. These remain required obligations
 against CPU effective addresses/ports. No API here silently marks them complete.
+
+The exact ordinary-claim convention is `[local_column, instance]` for witness
+component residuals, `[instance, address]` for OHF, `[word_bit, initial_word]`
+for RAM0, and `[ROM_row, ROM_column]` plus public zero-padding for ROM. Incoming
+VS claims use `[instance, local_column]`; `component_to_vs` rotates only that
+public order. The noninteractive transcript prefix must retain all program,
+input, output, budget and key binding while accounting for the changed geometry.
 
 Focused c3 patch sequence (apply only after remaining consumers are implemented):
 
@@ -75,3 +123,29 @@ or missing claims, round/prior/echo data, auxiliary tables and initial memory.
 Independent scorer uses frozen tabular stdout; missing/NaN/blank/report-only
 canaries fail. Address obligations are verified against simulated addresses in
 this diagnostic, **not against CPU constraints**. That distinction remains open.
+
+The subsequent real-trace probe checks CPU address linkage on actual guest
+witness columns and rejects changed address bits and changed round messages.
+Its helper proofs remain unintegrated into C3. Full completeness/composition,
+one total PCS argument, compact-key/program-free verification after integration,
+and the end-to-end soundness theorem remain root acceptance dependencies.
+
+`c3-value-points.patch` is an unapplied, focused *intermediate* patch for root:
+it wires existing Twist/Shift instances to VS points and checks values, using a
+new transcript version. `git apply --check` passes. It has not been compiled or
+executed because c3.rs is exclusively upstream-owned, and it intentionally does
+not pretend to remove virtual components. Do not promote it as full discharge.
+The complete next patch must serialize/verify the pullback and address-link
+proof queues, drain all virtual requests, and invoke the located residual
+boundary together with totalpcs-a's zero-virtual G geometry and total opening.
+
+Conditional public-coin accounting for the new helpers: a single Pc/Fetch
+pullback has per-variable degree2 over F256, hence sumcheck error at most
+`2*(logT+logROM+[Fetch: logFetchWidth])/2^256`; state has at most
+`2*(logT+logStateWidth)/2^256`; RamWa's three chunk products have at most
+`2*(logT+9)/2^256`, conditional on the existing exact-one components. Each CPU
+address link adds an independent `1/2^256` gamma compression term and at most
+`5*logT/2^256` sumcheck error. Repeated requests require their full union count;
+the actual integrated count is UNKNOWN. Existing one-hotness, PCS, transcript
+and ROM/QROM reductions keep their separate obligations. These arithmetic
+charges are not a120bit certificate; established security_bits stays0.

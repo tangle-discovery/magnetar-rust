@@ -1,0 +1,29 @@
+preprocess exit 0 expected 0
+prove exit 0 expected 0
+honest exit 0 expected 0
+coordinated-key-public-identity-rebound exit 1 expected 1
+vk-rom-root exit 1 expected 1
+vk-ram0-root exit 1 expected 1
+vk-entry exit 1 expected 1
+vk-config exit 1 expected 1
+input-byte-0 exit 1 expected 1
+input-byte-31 exit 1 expected 1
+output-byte-0 exit 1 expected 1
+output-byte-7 exit 1 expected 1
+output-append exit 1 expected 1
+output-empty exit 1 expected 1
+header-version exit 1 expected 1
+header-logT exit 1 expected 1
+header-retired exit 1 expected 1
+cmG-byte-0 exit 1 expected 1
+cmG-byte-31 exit 1 expected 1
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/native_c3_probe.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/virtual-a/native_c3_probe.py", line 49, in main
+    base.main()
+    ~~~~~~~~~^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/algebra/repair_probe.py", line 152, in main
+    raise AssertionError("unknown combined state section")
+AssertionError: unknown combined state section
