@@ -1,0 +1,45 @@
+[
+  {
+    "argv": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-L",
+      "dependency=target/release/deps",
+      "--extern",
+      "mprove=target/release/libmprove.rlib",
+      "--extern",
+      "mvm=target/release/libmvm.rlib",
+      "--extern",
+      "mpcs=target/release/libmpcs.rlib",
+      "artifacts/proof-size-d/bytes/native_receipt.rs",
+      "-o",
+      "artifacts/proof-size-d/bytes/native_receipt"
+    ],
+    "exit": 1,
+    "decisive_error": "the crate `mpcs` requires panic strategy `abort` which is incompatible with this crate's strategy of `unwind`",
+    "repair": "-C panic=abort; all25 crate-strategy diagnostics had same cause"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "grep",
+      "-n",
+      "-E",
+      "934|595[0-9]{3}|956804|proof.{0,8}anatom",
+      "6cbfd793a75c591e596f41ef25798c22c4b566b2",
+      "--",
+      "*.md",
+      "*.json",
+      "*.csv",
+      "*.py"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 128,
+    "error": "fatal: cannot change to 'repo': No such file or directory",
+    "repair": "run from workspace root"
+  }
+]

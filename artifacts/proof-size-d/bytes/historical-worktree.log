@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD 8c23ae4)
+HEAD is now at 8c23ae4 scale-memory DIET#6 (salvaged from prior seat's dirty worktree, all gates re-run on this tree): bit-pack the W bit-matrix at emission (marith::trace::PackedBits, same layout as mspartan WitnessBits, zero-copy from_packed handoff) — the byte-per-bit trace (t x total_cols BYTES: 4 GiB at e19, 16 GiB at e21, never returned) no longer exists; gates: cargo test 488/488 (new pin from_packed_matches_from_bits), byteid 51/51 IDENTICAL to rc113, selfcheck 14/14

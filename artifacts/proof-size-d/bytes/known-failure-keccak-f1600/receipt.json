@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/seed32.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-keccak-f1600/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/known-failure-keccak-f1600/public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n"
+}

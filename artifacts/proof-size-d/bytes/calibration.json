@@ -1,0 +1,72 @@
+[
+  {
+    "case": "current-4096",
+    "bytes": 457236,
+    "leaves": 2560,
+    "malformed_rejected": [
+      "missing",
+      "truncated",
+      "trailing",
+      "bad_magic",
+      "oversize_section",
+      "wrong_geometry"
+    ],
+    "omitted_leaf_rejected": true
+  },
+  {
+    "case": "current-16384",
+    "bytes": 457236,
+    "leaves": 2560,
+    "malformed_rejected": [
+      "missing",
+      "truncated",
+      "trailing",
+      "bad_magic",
+      "oversize_section",
+      "wrong_geometry"
+    ],
+    "omitted_leaf_rejected": true
+  },
+  {
+    "case": "occupied-4096",
+    "bytes": 537876,
+    "leaves": 3200,
+    "malformed_rejected": [
+      "missing",
+      "truncated",
+      "trailing",
+      "bad_magic",
+      "oversize_section",
+      "wrong_geometry"
+    ],
+    "omitted_leaf_rejected": true
+  },
+  {
+    "case": "occupied-16384",
+    "bytes": 675060,
+    "leaves": 3459,
+    "malformed_rejected": [
+      "missing",
+      "truncated",
+      "trailing",
+      "bad_magic",
+      "oversize_section",
+      "wrong_geometry"
+    ],
+    "omitted_leaf_rejected": true
+  },
+  {
+    "case": "historical-25b",
+    "bytes": 956804,
+    "leaves": 4497,
+    "malformed_rejected": [
+      "missing",
+      "truncated",
+      "trailing",
+      "bad_magic",
+      "oversize_section",
+      "wrong_geometry"
+    ],
+    "omitted_leaf_rejected": true
+  }
+]

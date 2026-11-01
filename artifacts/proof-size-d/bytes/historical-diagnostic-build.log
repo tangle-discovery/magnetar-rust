@@ -1,0 +1,14 @@
+error: extern location for mvm does not exist: repo/artifacts/proof-size-d/bytes/historical-build/target/release/libmvm.rlib
+ --> repo/artifacts/proof-size-d/bytes/native_historical_receipt.rs:6:11
+  |
+6 |     let p=mvm::elf::load(&elf).map_err(|e|format!("{e:?}"))?;
+  |           ^^^
+
+error: extern location for mprove does not exist: repo/artifacts/proof-size-d/bytes/historical-build/target/release/libmprove.rlib
+ --> repo/artifacts/proof-size-d/bytes/native_historical_receipt.rs:8:17
+  |
+8 |     let (r,out)=mprove::protocol3::run_guest_with_end(&p,&x,input,1048576)?;
+  |                 ^^^^^^
+
+error: aborting due to 2 previous errors
+

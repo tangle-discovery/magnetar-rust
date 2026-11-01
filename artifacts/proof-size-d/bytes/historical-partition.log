@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py", line 166, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py", line 163, in main
+    d=account(a.proof.read_bytes(),a.vk.read_bytes(),a.mosaic_log_bits,params,a.historical_rc121)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py", line 141, in account
+    pcs.append(dict(label='G',**opening(s,log_bits,params,True)))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/account.py", line 111, in opening
+    if n!=l:raise ValueError('batch geometry mismatch')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: batch geometry mismatch

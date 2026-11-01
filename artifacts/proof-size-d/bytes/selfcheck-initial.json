@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "bash",
+    "scripts/selfcheck.sh"
+  ],
+  "exit": 1,
+  "stdout": "=== 1. offline build (cargo build --release --offline --locked)\nFAIL offline build (see selfcheck-build.log)\nscripts/selfcheck.sh: line 16: cargo: command not found\nFAIL CLI binaries present (magnetar-preprocess/prove/verify)\n=== RESULT: PASS=0 FAIL=2 SKIP=0 \u2014 CLIs missing; later stages cannot run.\n",
+  "stderr": ""
+}

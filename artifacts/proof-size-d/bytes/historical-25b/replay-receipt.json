@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-25b/vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-25b/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-25b/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "replay_source": "8c23ae4c71cc275f7bd0620b6081d53868bf5dd5",
+  "replay_compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "replay_verifier_sha256": "97f0b223adc76ce43f4d794fea91dc6f4d7cd15d8c383c28ed5d6ac46de200b1",
+  "historical_binary_sha256": "UNKNOWN",
+  "historical_compiler": "UNKNOWN",
+  "scope": "new source-compatible verification of archived proof, not new historical timing measurement"
+}

@@ -1,0 +1,63 @@
+{
+  "total_bytes": 956804,
+  "sha256": "e8bdb05c917c1c1ecd7d95ff4f176ad9c8ac104098da516302766aff6d5aa96a",
+  "header": [
+    1,
+    20,
+    732652
+  ],
+  "framing_bytes": 56,
+  "sections": [
+    {
+      "name": "VS",
+      "offset": 20,
+      "bytes": 12216
+    },
+    {
+      "name": "registers",
+      "offset": 12240,
+      "bytes": 96560
+    },
+    {
+      "name": "RAM",
+      "offset": 108804,
+      "bytes": 118204
+    },
+    {
+      "name": "tape",
+      "offset": 227012,
+      "bytes": 51800
+    },
+    {
+      "name": "scan",
+      "offset": 278816,
+      "bytes": 43820
+    },
+    {
+      "name": "state",
+      "offset": 322640,
+      "bytes": 2344
+    },
+    {
+      "name": "shift",
+      "offset": 324988,
+      "bytes": 7936
+    },
+    {
+      "name": "store",
+      "offset": 332928,
+      "bytes": 8524
+    },
+    {
+      "name": "Shout",
+      "offset": 341456,
+      "bytes": 20232
+    },
+    {
+      "name": "Mosaic",
+      "offset": 361692,
+      "bytes": 595112
+    }
+  ],
+  "end": 956804
+}

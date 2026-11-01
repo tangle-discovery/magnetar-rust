@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "panic=abort",
+    "-L",
+    "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/deps",
+    "--extern",
+    "mprove=/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/deps/libmprove-4f48d90d7759d0b7.rlib",
+    "--extern",
+    "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/bytes/historical-build/target/release/deps/libmvm-418d10f93cf3691a.rlib",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/native_historical_receipt.rs",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/proof-size-d/bytes/native_historical_receipt"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}
