@@ -1,0 +1,131 @@
+{
+  "utc": "2026-11-01T04:17:42.616111+00:00",
+  "groups": [
+    {
+      "group": 0,
+      "paths": [
+        "pages/magnetar-rust-sandbox/work/verify-growth/recovery-b-keccak.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/admission.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/build-receipt.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/build-release.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/canonical-profile.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/checkpoint-1.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/keccak-f1600.elf.md"
+      ],
+      "outcome": {
+        "written": [
+          "pages/magnetar-rust-sandbox/work/verify-growth/recovery-b-keccak.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/admission.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/build-receipt.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/build-release.log.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/canonical-profile.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/checkpoint-1.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/keccak-f1600.elf.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 17872,
+          "lockHoldMs": 16050
+        }
+      }
+    },
+    {
+      "group": 1,
+      "paths": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/main.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/raw.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/rebuilt.elf.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/failures.json.md"
+      ],
+      "outcome": {
+        "written": [
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/main.rs.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/raw.elf.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/control-5081/rebuilt.elf.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/failures.json.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 3745,
+          "lockHoldMs": 8832
+        }
+      }
+    },
+    {
+      "group": 2,
+      "paths": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/first-native/receipt.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/first-native.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/fresh-seeds.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/gen-variable-complement.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/generate-variable.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/build.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/cli-check.py.md"
+      ],
+      "outcome": {
+        "written": [
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/first-native/receipt.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/first-native.log.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/fresh-seeds.json.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/gen-variable-complement.py.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/generate-variable.log.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/build.py.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/cli-check.py.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 1252,
+          "lockHoldMs": 25917
+        }
+      }
+    },
+    {
+      "group": 3,
+      "paths": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/gen-based-mapped-complement.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/measure.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/native-normalize-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/native-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/inherited/reference-check.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/mask-schedule.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/mask-search.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/measure.py.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/native-normalize-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/native-run.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/rustup-init.sh.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/search-masks.c.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/session.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/target-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/toolchain-command.json.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/toolchain-install.log.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/keccak-f1600.elf.md"
+      ],
+      "outcome": {
+        "running": true,
+        "receipt": "knowledge_record#1",
+        "tool": "knowledge_record",
+        "elapsedMs": 45251,
+        "instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#1 when you are next woken. Continue other work, or end your turn to wait."
+      }
+    },
+    {
+      "group": 4,
+      "paths": [
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/main.rs.md",
+        "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/raw.elf.md"
+      ],
+      "outcome": {
+        "written": [
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/main.rs.md",
+          "pages/magnetar-rust-sandbox/artifacts/verify-growth/recovery-b/keccak/variable-complement/raw.elf.md"
+        ],
+        "warnings": [],
+        "timing": {
+          "lockWaitMs": 37343,
+          "lockHoldMs": 2599
+        }
+      }
+    }
+  ],
+  "note": "Groups0,1,2,4 confirmed written. Group3 returned running receipt knowledge_record#1; no retry issued. The script completion label publication-drained refers only to returned calls, NOT settlement of pending receipt. Drain on Runtime re-entry before further writes. Every deliverable was sent once."
+}
