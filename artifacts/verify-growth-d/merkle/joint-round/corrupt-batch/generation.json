@@ -1,0 +1,8 @@
+{
+  "route": "shared seed-tail register frame",
+  "parent": "split-pair",
+  "runtime_hashes": 3,
+  "output_bytes": 96,
+  "fixed_padding": "seed32 + SHA padding, seed33 + SHA padding",
+  "direct_output": true
+}

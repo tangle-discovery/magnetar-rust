@@ -1,0 +1,5 @@
+{
+  "route": "majority cache also exposed to LLVM in shared runtime seed prefix",
+  "parent": "cached",
+  "changes": "Maj expressed using adjacent state XORs; full message/state/sigma assembly cache retained"
+}

@@ -1,0 +1,63 @@
+{
+  "status": "checked partial diagnostic improvement",
+  "retired_min": 16770,
+  "retired_max": 16772,
+  "retired_gain": 606,
+  "strict4096fit": false,
+  "strict4096_deficit": [
+    12674,
+    12676
+  ],
+  "universal_feasibility": "UNKNOWN",
+  "best_elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+  "production_exact_byte_match": true,
+  "source_step1_commit": "972f433abf5f95da2c58e2930e418cc3dff5d43d",
+  "incumbents_preserved": {
+    "guests/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "guests/bin/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+  },
+  "validation": {
+    "fresh": "8 fresh/boundary pattern seeds with all4 directions QEMU/native/Python/hashlib",
+    "boundary": 278,
+    "fips": "34/34",
+    "selfcheck": "14/14",
+    "current_binding": "PASS",
+    "controls": "honest+modified proof/output/key/request; strict4096 rejects/no proof; Landlock program-read denial validated ABI4",
+    "direct_output": "96 bytes written exactly once; wrong length canary rejected",
+    "full_guest_correctness_scope": "finite output tests; control audit fixes2 direction bits, leaves254 unknown under audited transfer semantics"
+  },
+  "metrics": {
+    "before": {
+      "elf_sha256": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "T": 32768,
+      "retired": 17376,
+      "active_micro_rows": 17387,
+      "halted_rows": 15381,
+      "proof_bytes": 1140008,
+      "vk_bytes": 155,
+      "prove_wall_s": 70.73717027902603,
+      "prove_cpu_s": 142.632448,
+      "prove_peak_rss_kib": 1769408,
+      "verify_median3_wall_s": 0.10738092288374901,
+      "verify_median3_cpu_s": 0.09484799999999999,
+      "verify_median3_peak_rss_kib": 23260
+    },
+    "after": {
+      "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+      "T": 32768,
+      "retired": 16770,
+      "active_micro_rows": 16776,
+      "halted_rows": 15992,
+      "proof_bytes": 1140008,
+      "vk_bytes": 155,
+      "prove_wall_s": 88.94110244885087,
+      "prove_cpu_s": 136.544291,
+      "prove_peak_rss_kib": 1769096,
+      "verify_median3_wall_s": 0.09407112002372742,
+      "verify_median3_cpu_s": 0.09195,
+      "verify_median3_peak_rss_kib": 23260
+    }
+  },
+  "shared_seam": "Root/integrator must select owned linker for Merkle in guests/build.sh or call owned builder; no shared file edit or root merge here. Manifest incumbent ELFs intentionally preserved.",
+  "literal": "Merkle retired=16770-16772; strict4096fit=FAIL; universal_feasibility=UNKNOWN"
+}

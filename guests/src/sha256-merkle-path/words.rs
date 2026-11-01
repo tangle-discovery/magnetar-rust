@@ -28,49 +28,52 @@ let mut w14 = 0u32;
 let mut w15 = 0u32;
 let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut z] = initial;
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(0)) }.wrapping_add(w0));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(1)) }.wrapping_add(w1));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(2)) }.wrapping_add(w2));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(3)) }.wrapping_add(w3));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(4)) }.wrapping_add(w4));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(5)) }.wrapping_add(w5));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(6)) }.wrapping_add(w6));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(7)) }.wrapping_add(w7));
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let result = [initial[0].wrapping_add(a),initial[1].wrapping_add(b),initial[2].wrapping_add(c),initial[3].wrapping_add(d),initial[4].wrapping_add(e),initial[5].wrapping_add(f),initial[6].wrapping_add(g),initial[7].wrapping_add(z)];
 // All three hashes share this round's runtime T1 without W8 and T2.
 let shared_t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(8)) });
-let shared_u = sigma0(a).wrapping_add((a & b) | (c & (a | b)));
+let shared_u = sigma0(a).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 // Assembly adds each runtime W8 to positions0 and4 before round9.
 [shared_t.wrapping_add(shared_u),a,b,c,d.wrapping_add(shared_t),e,f,g]
 }
-extern "C" { fn merkle_seed_registers(out: *mut u32, seed: *const u32, prefix: *const u32, word8: u32, bitlen: u32); }
-#[inline(never)]
-pub fn hash_seed(seed: &[u32;8], prefix: &[u32;8], word8: u32, bitlen: u32) -> [u32;8] {
-    let mut out = [0u32;8];
-    unsafe { merkle_seed_registers(out.as_mut_ptr(),seed.as_ptr(),prefix.as_ptr(),word8,bitlen); }
-    out
+extern "C" { fn merkle_seed_registers(out: *mut u32, seed: *const u32, prefix: *const u32); }
+#[inline(always)]
+pub fn hash_seeds(seed: &[u32;8], prefix: &[u32;8]) -> [[u32;8];3] {
+    let mut out = core::mem::MaybeUninit::<[[u32;8];3]>::uninit();
+    // The assembly writes all 24 output words before returning.
+    unsafe {
+        merkle_seed_registers(out.as_mut_ptr() as *mut u32, seed.as_ptr(), prefix.as_ptr());
+        out.assume_init()
+    }
 }
 core::arch::global_asm!(include_str!("pair.S"));
-extern "C" { fn merkle_pair_registers(out: *mut u32, message: *const u32); }
+extern "C" { fn merkle_pair_registers(out: *mut u32, left: *const u32, right: *const u32); }
 #[inline(never)]
-pub fn compress_pair(m: &[u32;16]) -> [u32;8] {
+pub fn compress_pair(left: &[u32;8], right: &[u32;8]) -> [u32;8] {
     let mut out = [0u32;8];
-    unsafe { merkle_pair_registers(out.as_mut_ptr(),m.as_ptr()); }
+    unsafe { merkle_pair_registers(out.as_mut_ptr(),left.as_ptr(),right.as_ptr()); }
     out
 }
 #[inline(never)]
@@ -79,28 +82,28 @@ let initial = *h;
 let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut z] = initial;
 let mut i = 64; while i < 128 {
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+0)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+1)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+2)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+3)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+4)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+5)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+6)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 let t = z.wrapping_add(sigma1(e)).wrapping_add(g ^ (e & (f ^ g))).wrapping_add(unsafe { core::ptr::read_volatile(K.as_ptr().add(i+7)) });
-let u = (sigma0(a)).wrapping_add((a & b) | (c & (a | b)));
+let u = (sigma0(a)).wrapping_add(b ^ ((a ^ b) & (b ^ c)));
 z=g; g=f; f=e; e=d.wrapping_add(t); d=c; c=b; b=a; a=t.wrapping_add(u);
 i += 8; }
 let result = [initial[0].wrapping_add(a),initial[1].wrapping_add(b),initial[2].wrapping_add(c),initial[3].wrapping_add(d),initial[4].wrapping_add(e),initial[5].wrapping_add(f),initial[6].wrapping_add(g),initial[7].wrapping_add(z)];

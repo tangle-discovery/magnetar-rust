@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+    "--program",
+    "/home/agent/workspace/repo/guests/fibonacci.elf",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/batch-final-proofs/after/other-vk.bin"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 0.023885928094387054,
+  "user_s": 0.008953,
+  "system_s": 0.005967999999999999,
+  "peak_rss_kib": 23772
+}

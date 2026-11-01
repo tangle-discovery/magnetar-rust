@@ -1,0 +1,113 @@
+{
+  "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+  "scope": "all seeds control/address audit for this ELF, conditional on sound transfer semantics; full SHA output proof is not claimed; universal feasibility UNKNOWN",
+  "domain": "four cells fixing seed bits0,1; all254 other bits unknown",
+  "calibration": "exhaustive two-bit bitwise abstract transfers plus unfixed-direction canary",
+  "canary": "branch condition depends on unfixed input at pc=0x10234 mask=0x1",
+  "rows": [
+    {
+      "direction": 0,
+      "retired": 16770,
+      "branches": {
+        "0x15864": 3,
+        "0x15880": 2,
+        "0x10234": 1,
+        "0x132b0": 16,
+        "0x102ac": 1
+      },
+      "indirect_jumps": 6,
+      "memory_accesses": 806,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 1,
+      "retired": 16772,
+      "branches": {
+        "0x15864": 3,
+        "0x15880": 2,
+        "0x10234": 1,
+        "0x132b0": 16,
+        "0x102ac": 1
+      },
+      "indirect_jumps": 6,
+      "memory_accesses": 806,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 2,
+      "retired": 16770,
+      "branches": {
+        "0x15864": 3,
+        "0x15880": 2,
+        "0x10234": 1,
+        "0x132b0": 16,
+        "0x102ac": 1
+      },
+      "indirect_jumps": 6,
+      "memory_accesses": 806,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    },
+    {
+      "direction": 3,
+      "retired": 16772,
+      "branches": {
+        "0x15864": 3,
+        "0x15880": 2,
+        "0x10234": 1,
+        "0x132b0": 16,
+        "0x102ac": 1
+      },
+      "indirect_jumps": 6,
+      "memory_accesses": 806,
+      "ecalls": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        93
+      ],
+      "output_bytes": 32,
+      "unfixed_input_bits": 254
+    }
+  ]
+}

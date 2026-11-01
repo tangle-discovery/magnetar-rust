@@ -24,6 +24,7 @@ sd x26, 104(sp)
 sd x27, 112(sp)
 sd a0, 120(sp)
 addi x30, a1, 0
+addi x31, a2, 0
 lw x5, 0(x30)
 slli x3, x5, 32
 srli x4, x3, 32
@@ -56,35 +57,35 @@ lw x13, 28(x30)
 slli x3, x13, 32
 srli x4, x3, 32
 or x13, x3, x4
-lw x14, 32(x30)
+lw x14, 0(x31)
 slli x3, x14, 32
 srli x4, x3, 32
 or x14, x3, x4
-lw x15, 36(x30)
+lw x15, 4(x31)
 slli x3, x15, 32
 srli x4, x3, 32
 or x15, x3, x4
-lw x16, 40(x30)
+lw x16, 8(x31)
 slli x3, x16, 32
 srli x4, x3, 32
 or x16, x3, x4
-lw x17, 44(x30)
+lw x17, 12(x31)
 slli x3, x17, 32
 srli x4, x3, 32
 or x17, x3, x4
-lw x18, 48(x30)
+lw x18, 16(x31)
 slli x3, x18, 32
 srli x4, x3, 32
 or x18, x3, x4
-lw x19, 52(x30)
+lw x19, 20(x31)
 slli x3, x19, 32
 srli x4, x3, 32
 or x19, x3, x4
-lw x20, 56(x30)
+lw x20, 24(x31)
 slli x3, x20, 32
 srli x4, x3, 32
 or x20, x3, x4
-lw x21, 60(x30)
+lw x21, 28(x31)
 slli x3, x21, 32
 srli x4, x3, 32
 or x21, x3, x4
@@ -104,6 +105,7 @@ li x28, 0x1f83d9ab
 addiw x28, x28, 0
 li x29, 0x5be0cd19
 addiw x29, x29, 0
+xor x10, x23, x24
 # round 0
 slli x3, x26, 26
 srliw x4, x26, 6
@@ -128,10 +130,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 1
@@ -158,10 +159,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 2
@@ -188,10 +188,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 3
@@ -218,10 +217,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 4
@@ -248,10 +246,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 5
@@ -278,10 +275,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 6
@@ -308,10 +304,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 7
@@ -338,10 +333,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 8
@@ -368,10 +362,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 9
@@ -398,10 +391,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 10
@@ -428,10 +420,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 11
@@ -458,10 +449,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 12
@@ -488,10 +478,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 13
@@ -518,10 +507,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 14
@@ -548,10 +536,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 15
@@ -578,10 +565,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 16
@@ -624,10 +610,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 17
@@ -670,10 +655,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 18
@@ -716,10 +700,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 19
@@ -762,10 +745,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 20
@@ -808,10 +790,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 21
@@ -854,10 +835,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 22
@@ -900,10 +880,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 23
@@ -946,10 +925,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 24
@@ -992,10 +970,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 25
@@ -1038,10 +1015,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 26
@@ -1084,10 +1060,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 27
@@ -1130,10 +1105,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 28
@@ -1176,10 +1150,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 29
@@ -1222,10 +1195,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 30
@@ -1268,10 +1240,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 31
@@ -1314,10 +1285,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 32
@@ -1360,10 +1330,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 33
@@ -1406,10 +1375,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 34
@@ -1452,10 +1420,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 35
@@ -1498,10 +1465,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 36
@@ -1544,10 +1510,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 37
@@ -1590,10 +1555,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 38
@@ -1636,10 +1600,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 39
@@ -1682,10 +1645,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 40
@@ -1728,10 +1690,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 41
@@ -1774,10 +1735,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 42
@@ -1820,10 +1780,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 43
@@ -1866,10 +1825,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 44
@@ -1912,10 +1870,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 45
@@ -1958,10 +1915,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 46
@@ -2004,10 +1960,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 47
@@ -2050,10 +2005,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 48
@@ -2096,10 +2050,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 49
@@ -2142,10 +2095,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 50
@@ -2188,10 +2140,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 51
@@ -2234,10 +2185,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 52
@@ -2280,10 +2230,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 53
@@ -2326,10 +2275,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 54
@@ -2372,10 +2320,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 55
@@ -2418,10 +2365,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # round 56
@@ -2464,10 +2410,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # round 57
@@ -2510,10 +2455,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # round 58
@@ -2556,10 +2500,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # round 59
@@ -2602,10 +2545,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # round 60
@@ -2648,10 +2590,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # round 61
@@ -2694,10 +2635,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # round 62
@@ -2740,10 +2680,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # round 63
@@ -2786,10 +2725,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 li x1, 0x6a09e667
@@ -2816,8 +2754,9 @@ addi x12, x28, 0
 li x1, 0x5be0cd19
 addw x29, x29, x1
 addi x13, x29, 0
-addi x31, x0, 512
+addi x14, x0, 512
 addi x15, x0, 768
+xor x10, x23, x24
 .Lmerkle_padding_loop:
 slli x3, x26, 26
 srliw x4, x26, 6
@@ -2831,7 +2770,7 @@ and x3, x3, x26
 xor x3, x3, x28
 addw x1, x1, x3
 addw x1, x1, x29
-lw x3, 0(x31)
+lw x3, 0(x14)
 addw x1, x1, x3
 addw x25, x25, x1
 slli x3, x22, 30
@@ -2841,10 +2780,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 slli x3, x25, 26
@@ -2859,7 +2797,7 @@ and x3, x3, x25
 xor x3, x3, x27
 addw x1, x1, x3
 addw x1, x1, x28
-lw x3, 4(x31)
+lw x3, 4(x14)
 addw x1, x1, x3
 addw x24, x24, x1
 slli x3, x29, 30
@@ -2869,10 +2807,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 slli x3, x24, 26
@@ -2887,7 +2824,7 @@ and x3, x3, x24
 xor x3, x3, x26
 addw x1, x1, x3
 addw x1, x1, x27
-lw x3, 8(x31)
+lw x3, 8(x14)
 addw x1, x1, x3
 addw x23, x23, x1
 slli x3, x28, 30
@@ -2897,10 +2834,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 slli x3, x23, 26
@@ -2915,7 +2851,7 @@ and x3, x3, x23
 xor x3, x3, x25
 addw x1, x1, x3
 addw x1, x1, x26
-lw x3, 12(x31)
+lw x3, 12(x14)
 addw x1, x1, x3
 addw x22, x22, x1
 slli x3, x27, 30
@@ -2925,10 +2861,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 slli x3, x22, 26
@@ -2943,7 +2878,7 @@ and x3, x3, x22
 xor x3, x3, x24
 addw x1, x1, x3
 addw x1, x1, x25
-lw x3, 16(x31)
+lw x3, 16(x14)
 addw x1, x1, x3
 addw x29, x29, x1
 slli x3, x26, 30
@@ -2953,10 +2888,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 slli x3, x29, 26
@@ -2971,7 +2905,7 @@ and x3, x3, x29
 xor x3, x3, x23
 addw x1, x1, x3
 addw x1, x1, x24
-lw x3, 20(x31)
+lw x3, 20(x14)
 addw x1, x1, x3
 addw x28, x28, x1
 slli x3, x25, 30
@@ -2981,10 +2915,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 slli x3, x28, 26
@@ -2999,7 +2932,7 @@ and x3, x3, x28
 xor x3, x3, x22
 addw x1, x1, x3
 addw x1, x1, x23
-lw x3, 24(x31)
+lw x3, 24(x14)
 addw x1, x1, x3
 addw x27, x27, x1
 slli x3, x24, 30
@@ -3009,10 +2942,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 slli x3, x27, 26
@@ -3027,7 +2959,7 @@ and x3, x3, x27
 xor x3, x3, x29
 addw x1, x1, x3
 addw x1, x1, x22
-lw x3, 28(x31)
+lw x3, 28(x14)
 addw x1, x1, x3
 addw x26, x26, x1
 slli x3, x23, 30
@@ -3037,14 +2969,13 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
-addi x31, x31, 32
-bne x31, x15, .Lmerkle_padding_loop
+addi x14, x14, 32
+bne x14, x15, .Lmerkle_padding_loop
 ld a0, 120(sp)
 addw x1, x22, x5
 sw x1, 0(a0)
@@ -3106,8 +3037,16 @@ sd x25, 96(sp)
 sd x26, 104(sp)
 sd x27, 112(sp)
 sd a0, 120(sp)
+sd a1, 144(sp)
+sd a2, 152(sp)
+li a3, 0x80000000
 sd a3, 128(sp)
+addi a4, x0, 256
 sd a4, 136(sp)
+.Lbatchseed_loop:
+ld a1, 144(sp)
+ld a2, 152(sp)
+lw a3, 128(sp)
 lw x22, 0(a2)
 lw x23, 4(a2)
 lw x24, 8(a2)
@@ -3165,6 +3104,7 @@ lw x21, 136(sp)
 slli x3, x21, 32
 srli x4, x3, 32
 or x21, x3, x4
+xor x10, x23, x24
 # seed round 9
 slli x3, x26, 26
 srliw x4, x26, 6
@@ -3188,10 +3128,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 10
@@ -3217,10 +3156,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 11
@@ -3246,10 +3184,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 12
@@ -3275,10 +3212,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 13
@@ -3304,10 +3240,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 14
@@ -3333,10 +3268,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 15
@@ -3363,10 +3297,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 16
@@ -3402,10 +3335,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 17
@@ -3447,10 +3379,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 18
@@ -3492,10 +3423,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 19
@@ -3537,10 +3467,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 20
@@ -3582,10 +3511,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 21
@@ -3627,10 +3555,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 22
@@ -3673,10 +3600,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 23
@@ -3719,10 +3645,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 24
@@ -3759,10 +3684,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 25
@@ -3799,10 +3723,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 26
@@ -3839,10 +3762,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 27
@@ -3879,10 +3801,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 28
@@ -3919,10 +3840,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 29
@@ -3959,10 +3879,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 30
@@ -4005,10 +3924,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 31
@@ -4051,10 +3969,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 32
@@ -4097,10 +4014,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 33
@@ -4143,10 +4059,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 34
@@ -4189,10 +4104,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 35
@@ -4235,10 +4149,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 36
@@ -4281,10 +4194,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 37
@@ -4327,10 +4239,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 38
@@ -4373,10 +4284,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 39
@@ -4419,10 +4329,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 40
@@ -4465,10 +4374,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 41
@@ -4511,10 +4419,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 42
@@ -4557,10 +4464,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 43
@@ -4603,10 +4509,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 44
@@ -4649,10 +4554,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 45
@@ -4695,10 +4599,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 46
@@ -4741,10 +4644,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 47
@@ -4787,10 +4689,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 48
@@ -4833,10 +4734,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 49
@@ -4879,10 +4779,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 50
@@ -4925,10 +4824,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 51
@@ -4971,10 +4869,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 52
@@ -5017,10 +4914,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 53
@@ -5063,10 +4959,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 54
@@ -5109,10 +5004,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 55
@@ -5155,10 +5049,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 # seed round 56
@@ -5201,10 +5094,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x23, x24
-and x4, x23, x24
-and x3, x3, x25
-xor x3, x3, x4
+xor x10, x23, x24
+and x3, x10, x31
+xor x3, x3, x24
 addw x30, x30, x3
 addw x22, x1, x30
 # seed round 57
@@ -5247,10 +5139,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x22, x23
-and x4, x22, x23
-and x3, x3, x24
-xor x3, x3, x4
+xor x31, x22, x23
+and x3, x31, x10
+xor x3, x3, x23
 addw x30, x30, x3
 addw x29, x1, x30
 # seed round 58
@@ -5293,10 +5184,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x29, x22
-and x4, x29, x22
-and x3, x3, x23
-xor x3, x3, x4
+xor x10, x29, x22
+and x3, x10, x31
+xor x3, x3, x22
 addw x30, x30, x3
 addw x28, x1, x30
 # seed round 59
@@ -5339,10 +5229,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x28, x29
-and x4, x28, x29
-and x3, x3, x22
-xor x3, x3, x4
+xor x31, x28, x29
+and x3, x31, x10
+xor x3, x3, x29
 addw x30, x30, x3
 addw x27, x1, x30
 # seed round 60
@@ -5385,10 +5274,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x27, x28
-and x4, x27, x28
-and x3, x3, x29
-xor x3, x3, x4
+xor x10, x27, x28
+and x3, x10, x31
+xor x3, x3, x28
 addw x30, x30, x3
 addw x26, x1, x30
 # seed round 61
@@ -5431,10 +5319,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x26, x27
-and x4, x26, x27
-and x3, x3, x28
-xor x3, x3, x4
+xor x31, x26, x27
+and x3, x31, x10
+xor x3, x3, x27
 addw x30, x30, x3
 addw x25, x1, x30
 # seed round 62
@@ -5477,10 +5364,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x25, x26
-and x4, x25, x26
-and x3, x3, x27
-xor x3, x3, x4
+xor x10, x25, x26
+and x3, x10, x31
+xor x3, x3, x26
 addw x30, x30, x3
 addw x24, x1, x30
 # seed round 63
@@ -5523,10 +5409,9 @@ srli x30, x3, 11
 xor x30, x30, x3
 srli x4, x3, 20
 xor x30, x30, x4
-xor x3, x24, x25
-and x4, x24, x25
-and x3, x3, x26
-xor x3, x3, x4
+xor x31, x24, x25
+and x3, x31, x10
+xor x3, x3, x25
 addw x30, x30, x3
 addw x23, x1, x30
 ld a0, 120(sp)
@@ -5554,6 +5439,23 @@ sw x1, 24(a0)
 li x1, 0x5be0cd19
 addw x1, x22, x1
 sw x1, 28(a0)
+ld a3, 128(sp)
+li a4, 0x01800000
+beq a3, a4, .Lbatchseed_done
+addi a0, a0, 32
+sd a0, 120(sp)
+addi a4, x0, 264
+sd a4, 136(sp)
+li a4, 0x80000000
+beq a3, a4, .Lbatchseed_sibling0
+li a3, 0x01800000
+jal x0, .Lbatchseed_next
+.Lbatchseed_sibling0:
+li a3, 0x00800000
+.Lbatchseed_next:
+sd a3, 128(sp)
+jal x0, .Lbatchseed_loop
+.Lbatchseed_done:
 ld x1, 0(sp)
 ld x3, 8(sp)
 ld x4, 16(sp)

@@ -1,0 +1,90 @@
+{
+  "scope": "unchanged delivered guest dynamic cost ledger only; hypothetical subtraction does not compute SHA, change ISA costs or prove a universal lower bound",
+  "elf_sha256": "819db0e38fa942fb9ac4f551c201be8e80f1eb91a93791e99de3becf51cc3882",
+  "recognized_static_sites": 254,
+  "rows": [
+    {
+      "direction": 0,
+      "retired": 16962,
+      "operations": {
+        "add/sub/compare": 3845,
+        "store": 254,
+        "lui": 73,
+        "ecall": 9,
+        "shift": 5538,
+        "bitwise": 6489,
+        "jal": 11,
+        "load": 714,
+        "jalr": 11,
+        "branch": 18
+      },
+      "sigma0_dynamic_calls": 421,
+      "sigma1_dynamic_calls": 421,
+      "if_each_kernel_saved_one_instruction": 16120,
+      "other_instruction_count_excluding_shift_and_bitwise": 4935
+    },
+    {
+      "direction": 1,
+      "retired": 16964,
+      "operations": {
+        "add/sub/compare": 3847,
+        "store": 254,
+        "lui": 73,
+        "ecall": 9,
+        "shift": 5538,
+        "bitwise": 6489,
+        "jal": 11,
+        "load": 714,
+        "jalr": 11,
+        "branch": 18
+      },
+      "sigma0_dynamic_calls": 421,
+      "sigma1_dynamic_calls": 421,
+      "if_each_kernel_saved_one_instruction": 16122,
+      "other_instruction_count_excluding_shift_and_bitwise": 4937
+    },
+    {
+      "direction": 2,
+      "retired": 16962,
+      "operations": {
+        "add/sub/compare": 3844,
+        "store": 254,
+        "lui": 73,
+        "ecall": 9,
+        "shift": 5538,
+        "bitwise": 6489,
+        "jal": 12,
+        "load": 714,
+        "jalr": 11,
+        "branch": 18
+      },
+      "sigma0_dynamic_calls": 421,
+      "sigma1_dynamic_calls": 421,
+      "if_each_kernel_saved_one_instruction": 16120,
+      "other_instruction_count_excluding_shift_and_bitwise": 4935
+    },
+    {
+      "direction": 3,
+      "retired": 16964,
+      "operations": {
+        "add/sub/compare": 3846,
+        "store": 254,
+        "lui": 73,
+        "ecall": 9,
+        "shift": 5538,
+        "bitwise": 6489,
+        "jal": 12,
+        "load": 714,
+        "jalr": 11,
+        "branch": 18
+      },
+      "sigma0_dynamic_calls": 421,
+      "sigma1_dynamic_calls": 421,
+      "if_each_kernel_saved_one_instruction": 16122,
+      "other_instruction_count_excluding_shift_and_bitwise": 4937
+    }
+  ],
+  "decision": "kernel-only shortening cannot close this fixed-trace deficit; next source route must change joint round/state/message dataflow, rather than repeat covered sigma neighborhoods",
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN"
+}

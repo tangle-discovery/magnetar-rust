@@ -1,0 +1,5 @@
+{
+  "route": "split-pair message register ingress with adjacent-round state cache",
+  "parent": "cached-prefix",
+  "change": "remove pair copy; preserve right pointer in x31 until message loads finish; then x31 becomes majority cache"
+}

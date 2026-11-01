@@ -1,0 +1,61 @@
+{
+  "scope": "Measured finite candidate family; no general lower bound",
+  "arms": [
+    {
+      "route": "retained production Rust1.90 binding",
+      "retired": [
+        17376,
+        17378
+      ],
+      "elf": "cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6",
+      "status": "byte-identical"
+    },
+    {
+      "route": "cross-round majority cache x10/x31, padding pointer x14",
+      "retired": [
+        16962,
+        16964
+      ],
+      "gain": 414,
+      "calibration": "truth-table plus4 direction cells; corrupted majority rejected"
+    },
+    {
+      "route": "majority identity exposed in shared Rust prefix",
+      "retired": [
+        16957,
+        16959
+      ],
+      "gain": 419
+    },
+    {
+      "route": "direct ordered pair ingress; no copy",
+      "retired": [
+        16886,
+        16888
+      ],
+      "gain": 490,
+      "canary": "swapped pair pointers rejected all4 directions"
+    },
+    {
+      "route": "batch seed-tail frame with returned initialized array",
+      "retired": [
+        17575,
+        17577
+      ],
+      "status": "rejected regression",
+      "diagnosis": "292 memset+484 memcpy instructions in full guest"
+    },
+    {
+      "route": "batch frame with inlined direct output to MaybeUninit buffer",
+      "retired": [
+        16770,
+        16772
+      ],
+      "gain": 606,
+      "status": "best checked",
+      "audit": "all96 bytes written exactly once; no read-before-write; wrong length candidate rejected"
+    }
+  ],
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN"
+}

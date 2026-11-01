@@ -1,0 +1,170 @@
+{
+  "status": "MERKLE_BATCH_AUDIT_PASS",
+  "scope": "four finite output/storage checks; separate control-taint audit handles input-dependent paths under its transfer rules",
+  "rows": [
+    {
+      "seed_hex": "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16770,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/batch-inline/candidate.elf",
+          "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "5b91ae0900a571cfd8cb0897d5a940906d1748e262dd3e516688adb8a3270867\n",
+        "stderr": "cycles: 16770\n",
+        "wall_s": 0.004978597164154053,
+        "user_s": 0.0007949999999999999,
+        "system_s": 0.001591,
+        "peak_rss_kib": 21876
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-batch/candidate.elf",
+          "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "b0bda6276a27a7e741661e3fd8644b009cbbedc7c276ae2225ac6af3a7baf932\n",
+        "stderr": "cycles: 16770\n",
+        "wall_s": 0.0026780739426612854,
+        "user_s": 0.001168,
+        "system_s": 0.001168,
+        "peak_rss_kib": 22004
+      }
+    },
+    {
+      "seed_hex": "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16772,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/batch-inline/candidate.elf",
+          "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "95b4bf77b2da8656e5ca517fcdda4e26f880c1427fbaf7105b247b4ce7043d90\n",
+        "stderr": "cycles: 16772\n",
+        "wall_s": 0.014856025576591492,
+        "user_s": 0.002525,
+        "system_s": 0.0,
+        "peak_rss_kib": 23136
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-batch/candidate.elf",
+          "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "af4b66044d906b915e1935acb87d1a1c2c9952d4317fe4b80a62b1f32c611002\n",
+        "stderr": "cycles: 16772\n",
+        "wall_s": 0.0027979128062725067,
+        "user_s": 0.002378,
+        "system_s": 0.0,
+        "peak_rss_kib": 23136
+      }
+    },
+    {
+      "seed_hex": "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16770,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/batch-inline/candidate.elf",
+          "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "f1b49d2c7596b73a6b2a83fafc0ee1f00e5ebd5815aeeaf408d4950d3e19c4e9\n",
+        "stderr": "cycles: 16770\n",
+        "wall_s": 0.009487062692642212,
+        "user_s": 0.0008089999999999999,
+        "system_s": 0.001619,
+        "peak_rss_kib": 23136
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-batch/candidate.elf",
+          "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "230ac88d2240816f5246c4ae053dca98bbe2f940bd30e66990ae5c5a92b353ef\n",
+        "stderr": "cycles: 16770\n",
+        "wall_s": 0.0027064383029937744,
+        "user_s": 0.001189,
+        "system_s": 0.001189,
+        "peak_rss_kib": 23136
+      }
+    },
+    {
+      "seed_hex": "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16772,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/batch-inline/candidate.elf",
+          "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "bd181c2f4a23bcc82bc8a86c20f0776ea18b26b418c0f587f401f0e491457331\n",
+        "stderr": "cycles: 16772\n",
+        "wall_s": 0.002855636179447174,
+        "user_s": 0.0008089999999999999,
+        "system_s": 0.0016179999999999999,
+        "peak_rss_kib": 23136
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-batch/candidate.elf",
+          "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "225d1cb6693450d1e898a11991cca582af648a44a3cc0e68f1c92f483196b837\n",
+        "stderr": "cycles: 16772\n",
+        "wall_s": 0.008148368448019028,
+        "user_s": 0.0026119999999999997,
+        "system_s": 0.0,
+        "peak_rss_kib": 23136
+      }
+    }
+  ]
+}

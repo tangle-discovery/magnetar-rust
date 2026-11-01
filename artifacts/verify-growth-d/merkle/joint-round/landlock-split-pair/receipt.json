@@ -1,0 +1,256 @@
+{
+  "status": "MERKLE_LANDLOCK_CONTROLS_PASS",
+  "arms": {
+    "before": {
+      "verifier_sha256": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+      "commands": [
+        {
+          "variant": "honest",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/production-binding/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 143.61 ms ACCEPT\n",
+          "wall_s": 0.20434045419096947,
+          "user_s": 0.11263899999999999,
+          "system_s": 0.018102,
+          "peak_rss_kib": 18304
+        },
+        {
+          "variant": "proof",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/production-binding/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "changed-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 663.86 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n",
+          "wall_s": 0.7625229060649872,
+          "user_s": 0.090126,
+          "system_s": 0.013567,
+          "peak_rss_kib": 18432
+        },
+        {
+          "variant": "output",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/production-binding/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "changed-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 45.14 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+          "wall_s": 0.15902431309223175,
+          "user_s": 0.042076999999999996,
+          "system_s": 0.017613,
+          "peak_rss_kib": 18432
+        },
+        {
+          "variant": "key",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/production-binding/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/verifier",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+          "wall_s": 0.07103601098060608,
+          "user_s": 0.032,
+          "system_s": 0.00847,
+          "peak_rss_kib": 18432
+        },
+        {
+          "variant": "request",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/production-binding/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32767",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 53.93 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+          "wall_s": 0.1282324641942978,
+          "user_s": 0.036183,
+          "system_s": 0.010473999999999999,
+          "peak_rss_kib": 18432
+        }
+      ]
+    },
+    "after": {
+      "verifier_sha256": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+      "commands": [
+        {
+          "variant": "honest",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/split-pair/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 110.54 ms ACCEPT\n",
+          "wall_s": 0.16992219164967537,
+          "user_s": 0.11068199999999999,
+          "system_s": 0.017787999999999998,
+          "peak_rss_kib": 20352
+        },
+        {
+          "variant": "proof",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/split-pair/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "changed-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 74.77 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n",
+          "wall_s": 0.1585737019777298,
+          "user_s": 0.094118,
+          "system_s": 0.010119999999999999,
+          "peak_rss_kib": 20352
+        },
+        {
+          "variant": "output",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/split-pair/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "changed-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 24.34 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+          "wall_s": 0.07999522611498833,
+          "user_s": 0.043101,
+          "system_s": 0.01704,
+          "peak_rss_kib": 20352
+        },
+        {
+          "variant": "key",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/split-pair/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/verifier",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+          "wall_s": 0.05498692765831947,
+          "user_s": 0.02505,
+          "system_s": 0.014452,
+          "peak_rss_kib": 20352
+        },
+        {
+          "variant": "request",
+          "argv": [
+            "python3",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/jail-verify.py",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/split-pair/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/verifier",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "32767",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "LANDLOCK_PROGRAM_READ_DENIED abi=4 errno=13\n[verify-warm] run 1/1 14.22 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+          "wall_s": 0.08111445605754852,
+          "user_s": 0.039064,
+          "system_s": 0.009014,
+          "peak_rss_kib": 20352
+        }
+      ]
+    }
+  },
+  "scope": "fresh source/binaries in proof pair; read-denial jail controls, not a soundness theorem"
+}

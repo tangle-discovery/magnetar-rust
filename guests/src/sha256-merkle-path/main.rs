@@ -18,14 +18,12 @@ pub extern "C" fn _start() -> ! {
         seed[2*i+1] = ((input[i] >> 32) as u32).swap_bytes();
     }
     let prefix = words::seed_prefix(&seed);
-    let mut h = words::hash_seed(&seed, &prefix, 0x80000000, 256);
+    let hashes = words::hash_seeds(&seed, &prefix);
+    let mut h = hashes[0];
     for i in 0..2 {
-        let s = words::hash_seed(&seed, &prefix, (i << 24) | 0x00800000, 264);
-        let mut pair = [0u32;16];
-        let (left,right) = if (input[0] >> i) & 1 == 1 { (&s,&h) } else { (&h,&s) };
-        pair[..8].copy_from_slice(left);
-        pair[8..].copy_from_slice(right);
-        let mut state = words::compress_pair(&pair);
+        let s = if i == 0 { &hashes[1] } else { &hashes[2] };
+        let (left,right) = if (input[0] >> i) & 1 == 1 { (s,&h) } else { (&h,s) };
+        let state = words::compress_pair(left, right);
         // compress_pair includes the full mandatory padding block.
         h=state;
     }
