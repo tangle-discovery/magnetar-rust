@@ -580,3 +580,6 @@ mod shout_j_tests;
 include!("shout_consumers.rs");
 include!("shout_codec.rs");
 include!("shout_folded.rs");
+
+#[path = "shout_inventory.rs"]
+pub mod inventory;
