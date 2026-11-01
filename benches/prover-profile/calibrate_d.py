@@ -15,18 +15,19 @@ ruler = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ruler)
 
 
-def fixture():
+def fixture(protocol='terminal-v4'):
     item = {'sha256': '1' * 64}
     meta = {'source': 'fixture', 'binary': item, 'runner': item, 'inputs': [item, item]}
     trace = {'records': 2**20, 'log_t': 20, 'active_micro_rows': 800000,
              'halted_rows': 248576, 'retired_rv64i': 800000}
-    n = len(ruler.STAGES)
+    stages = ruler.PROTOCOL_STAGES[protocol]
+    n = len(stages)
     final = {'complete': True, 'exit_code': 0, 'elapsed_s': n + 1,
              'cpu_s': 2 * (n + 1), 'rss_kib_lifetime_peak': 1000}
     samples = [{'wall_s': i / 2, 'cpu_s': i, 'rss_kib': 100 + i,
                 'threads': 2} for i in range(2 * (n + 1) + 1)]
     events = [{'wall_s': i, 'line': f'[c3-timing] {stage} 99999.0 s',
-               'snapshot': samples[2 * i]} for i, stage in enumerate(ruler.STAGES, 1)]
+               'snapshot': samples[2 * i]} for i, stage in enumerate(stages, 1)]
     return [meta, final, events, samples, trace]
 
 
@@ -65,6 +66,18 @@ def main():
     reject('missing retired count', lambda d: d[4].pop('retired_rv64i'))
     reject('inconsistent padding', lambda d: d[4].update(halted_rows=0))
     reject('child prints own verdict', lambda d: d[2].clear())
+    joint = fixture('totalpcs-v5')
+    jr = ruler.reconcile(*joint, expected_source='fixture', protocol='totalpcs-v5')
+    assert sum(x['cpu_s_sampled'] for x in jr['stages']) == joint[1]['cpu_s']
+    assert sum(x['wall_s_arrival'] for x in jr['stages']) == joint[1]['elapsed_s']
+    for data, protocol in [(full, 'totalpcs-v5'), (joint, 'terminal-v4')]:
+        try:
+            ruler.reconcile(*data, expected_source='fixture', protocol=protocol)
+        except ValueError:
+            controls.append({'control': 'wrong protocol stage sequence: ' + protocol,
+                             'rejected': True})
+        else:
+            raise AssertionError('mixed protocol stage sequence accepted')
     print(json.dumps({'status': 'CALIBRATION_PASS', 'full_fixture': 'synthetic accepted; wall/CPU conserved',
                       'nested_clock_control': 'printed deltas deliberately false; arrival accounting unchanged',
                       'degraded_controls': controls}, indent=2))

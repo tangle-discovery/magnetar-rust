@@ -1,0 +1,132 @@
+{
+  "before": {
+    "total_bytes": 879988,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 10732
+      },
+      {
+        "name": "registers",
+        "offset": 10764,
+        "bytes": 81892
+      },
+      {
+        "name": "RAM",
+        "offset": 92660,
+        "bytes": 104864
+      },
+      {
+        "name": "tape",
+        "offset": 197528,
+        "bytes": 35564
+      },
+      {
+        "name": "scan",
+        "offset": 233096,
+        "bytes": 37264
+      },
+      {
+        "name": "state",
+        "offset": 270364,
+        "bytes": 3704
+      },
+      {
+        "name": "shift",
+        "offset": 274072,
+        "bytes": 7156
+      },
+      {
+        "name": "store",
+        "offset": 281232,
+        "bytes": 7232
+      },
+      {
+        "name": "Shout",
+        "offset": 288468,
+        "bytes": 6548
+      },
+      {
+        "name": "Mosaic",
+        "offset": 295020,
+        "bytes": 584968
+      }
+    ],
+    "proof_sha256": "6f3513bec8ba9e64d43ce9bc736a06296e3875e5983ee6ab951ecc1cc331a15c",
+    "vk_bytes": 155
+  },
+  "after": {
+    "total_bytes": 957404,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "requested_cycles",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 10732
+      },
+      {
+        "name": "registers",
+        "offset": 10764,
+        "bytes": 81892
+      },
+      {
+        "name": "RAM",
+        "offset": 92660,
+        "bytes": 104864
+      },
+      {
+        "name": "tape",
+        "offset": 197528,
+        "bytes": 35564
+      },
+      {
+        "name": "scan",
+        "offset": 233096,
+        "bytes": 37264
+      },
+      {
+        "name": "state",
+        "offset": 270364,
+        "bytes": 3704
+      },
+      {
+        "name": "shift",
+        "offset": 274072,
+        "bytes": 7156
+      },
+      {
+        "name": "store",
+        "offset": 281232,
+        "bytes": 7232
+      },
+      {
+        "name": "Shout",
+        "offset": 288468,
+        "bytes": 6548
+      },
+      {
+        "name": "Mosaic",
+        "offset": 295020,
+        "bytes": 662384
+      }
+    ],
+    "proof_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+    "vk_bytes": 155
+  },
+  "delta_bytes": 77416,
+  "scope": "Exact section lengths only; transcript-domain change changes proof contents. Same program, input, public instance and byte-identical155Bkey.",
+  "trace_rows": 65536,
+  "retired_rv64i": 46057
+}

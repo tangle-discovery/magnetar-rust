@@ -2,14 +2,12 @@
 //! into the binding 155-byte Vk layout. Replaces the audit-era Merkle vk.
 //!
 //! Committed tables (binding choices, mirrored in docs/SOUNDNESS.md):
-//! - cm_ROM: the full ROM bitmap (rows x width_bits, row-major bit order from
-//!   `RomRow::to_bits`), flattened and packed 128 bits per K element
-//!   (packing basis), committed as ONE Ligerito table. log_rows_rom = a_rom,
-//!   cols_rom = width_bits(a_rom).
-//! - cm_RAM0: compact initial DMEM rows — real word address plus value.
-//!   The sparse reduction authenticates every address/value terminal.
-//!   log_words_ram is the log of the row count, not an address-span log.
-//!   Unused rows and unused bit columns are zero.
+//! - cm_ROM: column-major ROM bits, padded columns and minimum2^13 bits;
+//!   canonical Lagrange packing. Returned table equals the committed table.
+//! - cm_RAM0: compact128-bit rows, real29 word-address bits and64 value bits.
+//!   log_words_ram is log2(rows), independent of the address span. Returned
+//!   table equals the committed table; every sparse reduction terminal is
+//!   authenticated against this key's root. Padding rows/columns are zero.
 
 use crate::wire::Vk;
 use mfield::K;
@@ -18,9 +16,9 @@ use mvm::rom::Rom;
 
 pub struct Preprocessed {
     pub vk: Vk,
-    /// Packed ROM table (the committed T for cm_ROM).
+    /// Canonical packed column-major ROM bit table committed by cm_ROM.
     pub rom_table: Vec<K>,
-    /// Compact RAM0 rows (the committed T for cm_RAM0).
+    /// Compact128-bit initial-image rows, exactly committed by cm_RAM0.
     pub ram_table: Vec<K>,
 }
 
@@ -64,26 +62,12 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     let rom = Rom::build(&exp);
     rom.selfcheck().map_err(|e| format!("rom selfcheck: {e}"))?;
     let entry_micro_pc = exp.entry_micro_pc;
-    let rtable = rom_table(&rom);
-    let atable = ram0_table(prog)?;
-    // Pad both committed tables to the mpcs minimum (2^6 K-elements) with
-    // zero elements. The vk fields describe the LOGICAL structures (a_rom
-    // rows, width_bits cols; ram words); the committed table is the bitmap
-    // zero-extended at the end — claims map into the first bits, and the
-    // Shout->ROM wiring (step C) opens against this same padded table.
-    let min = 64usize;
-    let mut rtable = rtable;
-    if rtable.len() < min {
-        rtable.resize(rtable.len().next_power_of_two().max(min), K::ZERO);
-    } else if !rtable.len().is_power_of_two() {
-        rtable.resize(rtable.len().next_power_of_two(), K::ZERO);
-    }
-    // cm_RAM0 is the sparse image's 128-bit row table. Its committed
-    // row index is independent of the real word address stored in the row.
+    // Preserve the joint PCS preprocessor's exact-table identity.
     let rom_bits = crate::memstages::rom_bit_table(&rom);
     let rom_log = rom_bits.len().trailing_zeros() as u32;
+    let rtable = mpcs::ringswitch::pack_bits(&rom_bits);
     let (cm_rom, _mat) = mpcs::commit::commit(
-        &mpcs::ringswitch::pack_bits(&rom_bits),
+        &rtable,
         // [route A] the preprocess bit-table commitments keep the
         // subspace-Lagrange encoder: cm_ROM/cm_RAM0 are IN THE VK, and the
         // vk bytes must not move across the tensor landing.
@@ -91,8 +75,9 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
     );
     let ram0_bits = crate::ram_initial::InitialImage::from_program(prog)?.bit_table();
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+    let atable = mpcs::ringswitch::pack_bits(&ram0_bits);
     let (cm_ram0, _mat) = mpcs::commit::commit(
-        &mpcs::ringswitch::pack_bits(&ram0_bits),
+        &atable,
         &mpcs::params::params_for_log_len_lagrange(ram0_log - 7),
     );
     let width_bits = mvm::rom::RomRow::width_bits(rom.a_rom);
@@ -105,7 +90,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
             log_rows_rom: rom.a_rom,
             cols_rom: width_bits as u32,
             cm_ram0,
-            log_words_ram: atable.len().trailing_zeros(),
+            log_words_ram: ram0_log - 7,
             entry_micro_pc,
             machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
         },
@@ -180,5 +165,17 @@ mod tests {
         assert!(pp.vk.log_words_ram >= 6);
         assert_ne!(pp.vk.cm_rom, [0u8; 32]);
         assert_ne!(pp.vk.cm_ram0, [0u8; 32]);
+        let rparams =
+            mpcs::params::params_for_log_len_lagrange(pp.rom_table.len().trailing_zeros());
+        let aparams =
+            mpcs::params::params_for_log_len_lagrange(pp.ram_table.len().trailing_zeros());
+        assert_eq!(
+            mpcs::commit::commit(&pp.rom_table, &rparams).0,
+            pp.vk.cm_rom
+        );
+        assert_eq!(
+            mpcs::commit::commit(&pp.ram_table, &aparams).0,
+            pp.vk.cm_ram0
+        );
     }
 }

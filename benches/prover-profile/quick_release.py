@@ -30,6 +30,7 @@ def main():
     ap.add_argument('--probe', type=Path, required=True)
     ap.add_argument('--freeze', type=Path, required=True, help='verified source/binary freeze receipt')
     ap.add_argument('--cycles', type=int, default=65536)
+    ap.add_argument('--protocol', choices=['terminal-v4', 'totalpcs-v5'], default='terminal-v4')
     ap.add_argument('--resume', action='store_true', help='finalize an existing completed native run without reproving')
     args = ap.parse_args()
     out = args.out.resolve()
@@ -61,11 +62,13 @@ def main():
     identity = {'source': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'crates_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD:crates'], cwd=ROOT, text=True).strip(),
         'binary_hashes': {p.name: sha(p) for p in frozen.iterdir()},
-        'elf_sha256': sha(program), 'input_sha256': sha(seed), 'cycles': args.cycles}
+        'elf_sha256': sha(program), 'input_sha256': sha(seed), 'cycles': args.cycles,
+        'protocol': args.protocol}
     if args.resume:
         identity = json.loads((out / 'identity.json').read_text())
         assert identity['elf_sha256'] == sha(program) and identity['input_sha256'] == sha(seed)
         assert identity['cycles'] == args.cycles
+        assert identity.get('protocol', 'terminal-v4') == args.protocol
     else:
         (out / 'identity.json').write_text(json.dumps(identity, indent=2) + '\n')
     env = dict(os.environ, MAGNETAR_THREADS='8', RAYON_NUM_THREADS='8', MAGNETAR_TIMING='1', MAGNETAR_RSS='1')
@@ -89,7 +92,7 @@ def main():
     assert final['complete'] and final['exit_code'] == 0
     run([sys.executable, ROOT / 'benches/prover-profile/reconcile_j.py', out / 'native',
          '--trace', out / 'trace.json', '--source', identity['source'],
-         '--log-t', args.cycles.bit_length() - 1], 'stages.json')
+         '--log-t', args.cycles.bit_length() - 1, '--protocol', args.protocol], 'stages.json')
     jail = out / 'verify-inputs'
     jail.mkdir(exist_ok=args.resume)
     for name in ['proof.bin', 'vk.bin', 'public.json']:
