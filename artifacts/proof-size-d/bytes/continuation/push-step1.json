@@ -2,11 +2,10 @@
   "sha": "860d541c31cddd781931da8c37d8bee1976fea79",
   "command": [
     "git",
-    "-C",
-    "repo",
     "push"
   ],
   "exit_code": 0,
   "ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba",
-  "receipt": "[new reference] runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba"
+  "receipt": "[new reference] runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba",
+  "cwd": "/home/agent/workspace/repo"
 }
