@@ -1,0 +1,34 @@
+{
+  "scope": "SHA256 input block count; does not prove an RV64I instruction minimum or rule out shared computations",
+  "fixed_contract_depth": 2,
+  "rows": [
+    {
+      "depth": 1,
+      "hash_calls": 3,
+      "compression_blocks_naive_standard_padding": 4,
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "output_hex": "31d32737b8df99b2d77a9ef0f4e94d690b06152bb9eb1d91922c50d515d8c19a"
+    },
+    {
+      "depth": 2,
+      "hash_calls": 5,
+      "compression_blocks_naive_standard_padding": 7,
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "output_hex": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "depth": 3,
+      "hash_calls": 7,
+      "compression_blocks_naive_standard_padding": 10,
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "output_hex": "03a811282a875e0c999ebf3af7cbbf5bff4ab59d0460bb439bffbabc9dbdf3e1"
+    },
+    {
+      "depth": 4,
+      "hash_calls": 9,
+      "compression_blocks_naive_standard_padding": 13,
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "output_hex": "38c7b0e544336700c4088f785656230eb21afa3cbfd451f373a175d21dcf8b14"
+    }
+  ]
+}
