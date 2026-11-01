@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "tool call error: tool call failed for `agent-runtime-coordination/knowledge_record`\n\nCaused by:\n    timed out awaiting tools/call after 300s"
+    }
+  ],
+  "isError": true
+}

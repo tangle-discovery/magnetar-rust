@@ -18,7 +18,7 @@
   "canonical": "pages/magnetar-rust-sandbox/work/prover-rate-d/field-accounting-root-6d6a.md",
   "state": "source and native evidence checked and pushed; distinct code-page submissions issued once",
   "priority_receipt": "knowledge_record#4 running",
-  "archive_receipt": "function cell22 awaiting original reply",
+  "archive_receipt": "knowledge-archive-receipt.json: transport timeout awaiting tools/call after300s; indeterminate mutation, do not repeat",
   "duplicate_mutations": 0,
   "utc": "2026-11-01T13:47:54.640642+00:00"
 }
