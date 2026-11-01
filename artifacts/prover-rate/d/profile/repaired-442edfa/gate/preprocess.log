@@ -1,0 +1,4 @@
+[mpcs-rss]          enc:m0n7:cols-alloc VmRSS 2648 KiB VmHWM 2648 KiB
+[mpcs-rss]           enc:m0n7:rs-extend VmRSS 2712 KiB VmHWM 2712 KiB
+[mpcs-rss]          enc:m0n6:cols-alloc VmRSS 2880 KiB VmHWM 2880 KiB
+[mpcs-rss]           enc:m0n6:rs-extend VmRSS 2880 KiB VmHWM 2880 KiB

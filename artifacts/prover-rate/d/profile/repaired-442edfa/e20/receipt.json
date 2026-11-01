@@ -1,0 +1,147 @@
+{
+  "status": "NATIVE_HONEST_DIAGNOSTIC_COMPLETE",
+  "label": "e20",
+  "source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/trace-receipt",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/input.bin",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/trace-work.txt"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/vk.bin"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/preprocess.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+        "--out",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/native",
+        "--identity",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/input.bin",
+        "--identity",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/freeze.json",
+        "--",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/input.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/controller.log"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify-inputs",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/benches/prover-profile/reconcile_j.py",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/native",
+        "--trace",
+        "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/trace.json",
+        "--source",
+        "3b2c9373b4f8b1913701ceb8daf52e09195400cd"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "log": "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/stages.json"
+    }
+  ],
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "native": {
+    "complete": true,
+    "exit_code": 0,
+    "elapsed_s": 521.6213527790023,
+    "cpu_user_s": 2006.369142,
+    "cpu_system_s": 67.992381,
+    "cpu_s": 2074.361523,
+    "average_parallelism": 3.9767573009589854,
+    "rss_kib_lifetime_peak": 6842108,
+    "samples": 25366,
+    "sampled_peak_rss_kib": 6842748,
+    "max_threads": 17,
+    "last_proc": {
+      "wall_s": 521.6172965350015,
+      "cpu_s": 2074.34,
+      "rss_kib": 0,
+      "hwm_kib": 0,
+      "threads": 2,
+      "state": "Z"
+    },
+    "wait4_minus_last_proc_cpu_s": 0.02152299999988827,
+    "minor_faults": 25513142,
+    "major_faults": 0,
+    "voluntary_switches": 35467,
+    "involuntary_switches": 642006,
+    "sampler_cpu_s": 10.738624164,
+    "cgroup_final": {
+      "cpu.stat": "usage_usec 2402825896\nuser_usec 2262406374\nsystem_usec 140419522\ncore_sched.force_idle_usec 0\nnr_periods 8911\nnr_throttled 644\nthrottled_usec 6816270\nnr_bursts 0\nburst_usec 0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "files": {
+    "proof.bin": {
+      "bytes": 1111412,
+      "sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114"
+    },
+    "public.json": {
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+    },
+    "vk.bin": {
+      "bytes": 155,
+      "sha256": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6"
+    }
+  },
+  "scope": "required gaps open; established security 0 bits; no promotion or normalized comparison"
+}

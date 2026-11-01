@@ -1,0 +1,14 @@
+{
+  "complete": false,
+  "latest": {
+    "wall_s": 520.5391107400028,
+    "cpu_s": 2073.16,
+    "rss_kib": 2014916,
+    "hwm_kib": 6842108,
+    "threads": 9,
+    "state": "R"
+  },
+  "samples": 25248,
+  "sampled_peak_rss_kib": 6842748,
+  "max_threads": 17
+}

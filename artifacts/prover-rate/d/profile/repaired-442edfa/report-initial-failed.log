@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/report_repaired.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/report_repaired.py", line 119, in main
+    assert delta == sum(r['after_ligerito_bytes'] - r['before_ligerito_bytes'] for r in rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
