@@ -111,6 +111,17 @@ def main():
     outcomes = {c['name']:c['exit'] for c in report['controls']}
     assert outcomes == {'honest':0,'modified-proof':1,'modified-terminal':1,'modified-output':1,'modified-key':1,'modified-request':1}
     assert report['established_system_bits'] == 0 and report['native_inventory_delta_bytes'] == 0
+    if len(sys.argv) == 4:
+        receipt = json.loads(page(sys.argv[2]))
+        check_log = zlib.decompress(base64.b64decode(page(sys.argv[3]), validate=True))
+        assert sha(check_log) == receipt['log_sha256']
+        assert receipt['status'] == 'SHOUT_OWNER_PATCH_TYPECHECK_PASS' and receipt['exit'] == 0
+        assert receipt['primary_unchanged'] is True
+        assert receipt['native_activation'] is False and receipt['native_cli_executed'] is False
+        assert receipt['argv'][1] == 'check'
+        print('SHOUT_OWNER_PATCH_TYPECHECK_RECEIPT_PASS', receipt['source'], 'PRIMARY_UNCHANGED_NO_NATIVE_ACTIVATION')
+    else:
+        assert len(sys.argv) == 2
     print('SHOUT_INVENTORY_ARCHIVED_BYTES_PASS',len(before),'->',len(after),'ALL_MOSAIC_SPANS_AND_CODEWORDS',
           'key_B='+str(len(files['after/vk.bin'])),'public_B='+str(len(files['after/public.json'])))
 
