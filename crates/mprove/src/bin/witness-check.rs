@@ -30,13 +30,13 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
     let elf = mvm::elf::load(prog).map_err(|e| e.to_string())?;
     let exp = mvm::virt::expand(&elf).map_err(|e| format!("expand: {e}"))?;
     let records = mprove::protocol3::run_guest(&elf, &exp, seed, cycles)?;
-    // RAM model differential: the twist stage's masked-cell forward
+    // RAM model differential: the twist stage's full-address forward
     // simulation must agree with the engine's per-row RamR/RamWv values.
     {
         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
-        let words = mprove::preprocess::ram0_word_list(&elf)?;
+        let image = mprove::ram_initial::InitialImage::from_program(&elf)?;
         let mut cells: std::collections::HashMap<usize, u64> = std::collections::HashMap::new();
-        for (k, &wv) in words.iter().enumerate() {
+        for &(k, wv) in &image.entries {
             if wv != 0 {
                 cells.insert(k, wv);
             }
@@ -47,7 +47,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
             let c = rec.row.class;
             let read_cell = |cells: &std::collections::HashMap<usize, u64>, real: u64| -> u64 {
                 let m = (real & !7) >> 3;
-                let m = (m as usize) & ((1usize << mprove::memwire::RAM_A) - 1);
+                let m = m as usize;
                 cells.get(&m).copied().unwrap_or(0)
             };
             match c {
@@ -79,7 +79,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
                         );
                         bad += 1;
                     }
-                    let m = ((real & !7) >> 3) as usize & ((1usize << mprove::memwire::RAM_A) - 1);
+                    let m = ((real & !7) >> 3) as usize;
                     cells.insert(m, rec.ram_wv);
                 }
                 _ => {}
@@ -89,7 +89,7 @@ fn run(prog: &[u8], seed: [u8; 32], cycles: u64) -> Result<(), String> {
             return Err(format!("{bad} RAM model/engine row mismatches"));
         }
     }
-    let dual = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 30)?;
+    let dual = mprove::protocol3::build_dual_with_records(&exp, &records, seed, 32)?;
     // marith z = w | 1 | x(256); x from the public input poly
     let bits = marith::layout::Layout::public_input_poly(&seed);
     let total = dual.layout.total_cols() as usize;

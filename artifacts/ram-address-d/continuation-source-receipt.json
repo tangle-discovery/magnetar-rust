@@ -1,0 +1,29 @@
+{
+  "base": "0ee84acd",
+  "recovered_commits": [
+    "bef3f856",
+    "ddb48987"
+  ],
+  "sandbox": "sandbox-42b839020e3e",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_effort": "xhigh",
+  "assigned_credentials": "subscription",
+  "backend_attestation": "unavailable",
+  "retained_sandbox_read": "HTTP 403: credential restricted to this sandbox",
+  "established_bits": 0,
+  "target_bits": 120,
+  "root_target": "bf01850d",
+  "source_diff_sha256": "ae5ce904cc9b65a59dcdb011d153ae86995b714a92e62f827566a1c9675573a8",
+  "checks": {
+    "initial": {
+      "file": "continued-initial-test.log",
+      "sha256": "ac23b154a3ac31f82d4db751e4abcd3cd115d7ed7add49270ff22923c6bb8f67",
+      "pass": true
+    },
+    "address": {
+      "file": "address-tests.log",
+      "sha256": "59b880a78a49207731864ad4c43e986d9abd2218a3e7b4cc838d45c0b1bfc638",
+      "pass": true
+    }
+  }
+}

@@ -27,7 +27,7 @@ fn main() {
     let (vs_proof, _) = mprove::protocol3::prove_vs(&sys, &input, &mut ts).expect("prove_vs");
     ts.absorb_bytes(dom::VSO, &out);
 
-    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
     let tape_spec = layout
         .segs
         .iter()

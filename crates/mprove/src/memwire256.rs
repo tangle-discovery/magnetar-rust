@@ -116,7 +116,7 @@ pub const AUX_OH_RS1: u32 = 110;
 pub const AUX_OH_RS2: u32 = 112;
 pub const AUX_OH_RD: u32 = 114;
 pub const AUX_OH_RAMR: u32 = 124;
-pub const AUX_OH_RAMW: u32 = 127;
+pub const AUX_OH_RAMW: u32 = 128;
 pub const AUX_INC_REGS: u32 = 122;
 pub const AUX_INC_RAM: u32 = 123;
 /// Tape-scan instance: increment-word code (own code — the (6+n) geometry
@@ -125,8 +125,13 @@ pub const AUX_INC_SCAN: u32 = 150;
 
 pub const REGS_A: usize = 6;
 pub const REGS_D: usize = 2;
-pub const RAM_A: usize = 27;
-pub const RAM_D: usize = 3;
+/// 29 real word bits (32 byte bits minus alignment), plus padding. The
+/// inactive-port sentinel is outside the real word domain, so address zero
+/// remains usable. Four 8-bit chunks avoid dense address-span allocation.
+pub const RAM_A: usize = 32;
+pub const RAM_D: usize = 4;
+pub const RAM_WORD_BITS: usize = 29;
+pub const RAM_INACTIVE: usize = 1 << RAM_WORD_BITS;
 
 const PORT_A7: usize = 17;
 const PORT_A0: usize = 10;
@@ -151,7 +156,7 @@ pub struct MemWitness {
 }
 
 fn ram_word_addr(rec: &StepRecord) -> usize {
-    ((((rec.ram_wa as u64) & !7u64) >> 3) as usize) & ((1usize << RAM_A) - 1)
+    (rec.ram_wa >> 3) as usize
 }
 
 /// LOAD-row word address: the load address lives in the ALU sum
@@ -160,7 +165,7 @@ fn ram_word_addr(rec: &StepRecord) -> usize {
 /// computation: u32-truncate the sum, align down to 8, index the word cell.
 fn ram_load_word_addr(rec: &StepRecord) -> usize {
     let sum = rec.rs1v.wrapping_add(rec.row.imm) as u32;
-    (((sum & !7u32) as usize) >> 3) & ((1usize << RAM_A) - 1)
+    (sum >> 3) as usize
 }
 
 fn weff_of(rec: &StepRecord) -> bool {
@@ -247,8 +252,8 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         } else {
             ram_word_addr(rec)
         };
-        ram_ra.push(if mem_row { ra } else { 0 });
-        ram_wa.push(if store { ram_word_addr(rec) } else { 0 });
+        ram_ra.push(if mem_row { ra } else { RAM_INACTIVE });
+        ram_wa.push(if store { ram_word_addr(rec) } else { RAM_INACTIVE });
         ram_inc.push(if store {
             rec.store_copy.0 ^ rec.ram_wv
         } else {
@@ -272,8 +277,8 @@ pub fn build_mem_witness(records: &[StepRecord], log_t: u32) -> MemWitness {
         r1.push(0);
         rwa.push(0);
         rinc.push(0);
-        ram_ra.push(0);
-        ram_wa.push(0);
+        ram_ra.push(RAM_INACTIVE);
+        ram_wa.push(RAM_INACTIVE);
         ram_inc.push(0);
         shifts.push((mmem::router::ShiftKind::None, 0));
         stores.push((0, 0, 0, [0; 3], false));
@@ -315,9 +320,9 @@ pub fn attach_ram0(w: &mut MemWitness, words: &[u64], log_words: usize) {
 enum Iota0 {
     /// closed form over cells (regs): eq(pt, e_sp)·compress6(sp word).
     Regs { wts: Vec<K> },
-    /// committed word table (RAM): Σ_{k<|words|} eq(pt, k)·compress(words[k]).
+    /// Initial words at explicit real indices: Σ_(k,v) eq(pt,k)·compress(v).
     Words {
-        words: Vec<u64>,
+        words: Vec<(usize, u64)>,
         r_o: Vec<K>,
         wts: Vec<K>,
     },
@@ -336,7 +341,7 @@ impl Iota0 {
             Iota0::Words { words, r_o, wts } => {
                 let _ = r_o;
                 let mut acc: K = K::ZERO;
-                for (k, &word) in words.iter().enumerate() {
+                for &(k, word) in words {
                     if word == 0 {
                         continue;
                     }
@@ -391,9 +396,8 @@ impl IotaWords {
             Iota0::Words { words, wts, .. } => Some(IotaWords {
                 entries: words
                     .iter()
-                    .enumerate()
-                    .filter(|(_, &wv)| wv != 0)
-                    .map(|(k, &wv)| (k, compress(wts, wv)))
+                    .filter(|(_, wv)| *wv != 0)
+                    .map(|&(k, wv)| (k, compress(wts, wv)))
                     .collect(),
             }),
             Iota0::Regs { .. } => None,
@@ -1397,6 +1401,7 @@ pub struct StageClaim {
 
 /// The full stage output: proof + the aux bit tables to commit + claims.
 pub struct TwistStageOut {
+    pub port_requests: Vec<crate::ram_address::PortRequest>,
     pub proof: TwistStageProof,
     /// (code, bit table) aux components for the mosaic.
     /// [scale-memory DIET#9] packed one bit/entry (the byte-per-bit form
@@ -1471,6 +1476,21 @@ pub fn twist_stage_prove(
     ram_words: &[u64],
     prior_codes: Vec<u32>,
 ) -> TwistStageOut {
+    let entries: Vec<_> = ram_words.iter().enumerate()
+        .filter(|(_, v)| **v != 0).map(|(a, &v)| (a, v)).collect();
+    twist_stage_prove_initial(tr, trace, params, &entries, prior_codes)
+}
+
+/// RAM driver for explicit initial word addresses. Production RAM passes
+/// log_words=0 to use the entire padded domain, with no dense zero tail.
+/// The caller must authenticate the returned initial-image evaluations.
+pub fn twist_stage_prove_initial(
+    tr: &mut Transcript,
+    trace: &TwistTrace,
+    params: &TwistStageParams,
+    ram_words: &[(usize, u64)],
+    prior_codes: Vec<u32>,
+) -> TwistStageOut {
     crate::rayon_pool_init();
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
@@ -1496,7 +1516,7 @@ pub fn twist_stage_prove(
     if params.regs {
         cells.insert(twist::REG_SP_INDEX, twist::REG_SP_WORD);
     } else {
-        for (k, &wv) in ram_words.iter().enumerate() {
+        for &(k, wv) in ram_words {
             if wv != 0 {
                 cells.insert(k, wv);
             }
@@ -1590,14 +1610,13 @@ pub fn twist_stage_prove(
             }
             mul(e, compress(&wts, twist::REG_SP_WORD))
         } else {
-            let lw = params.log_words.min(a);
+            let lw = if params.log_words == 0 { a } else { params.log_words.min(a) };
             let pt = r_k[..lw].to_vec();
             let mut iota: K = K::ZERO;
-            for (kw, &word) in ram_words.iter().enumerate() {
-                if word == 0 {
-                    continue;
+            for &(kw, word) in ram_words {
+                if word != 0 {
+                    iota = add(iota, mul(eqv(&pt, kw), compress(&wts, word)));
                 }
-                iota = add(iota, mul(eqv(&pt, kw), compress(&wts, word)));
             }
             absorb_fld(tr, dom::TWIST, iota);
             ram0_iota.push(iota);
@@ -1681,6 +1700,7 @@ pub fn twist_stage_prove(
     let mut onehot = Vec::with_capacity(p + 1);
     let mut nonempty = Vec::with_capacity(p + 1);
     let mut bitbind = Vec::with_capacity(p + 1);
+    let mut port_requests = Vec::with_capacity(p + 1);
     for s in 0..=p {
         // [scale-memory] ∆⋆/nonempty run on the ADDRESS SEQUENCE (sparse
         // drivers): the d × 2^(w+n) × 16 B materialized components — 6 GiB
@@ -1712,6 +1732,7 @@ pub fn twist_stage_prove(
                 eval_mle(&col, &rho)
             })
             .collect();
+        port_requests.push(crate::ram_address::PortRequest { cycle: rho.clone(), bits: bits.clone() });
         absorb_flds(tr, dom::TWIST, &bits);
         let gamma = challenge_vec(tr, dom::TWIST, a);
         let claim: K = bits
@@ -1881,6 +1902,7 @@ pub fn twist_stage_prove(
     aux.extend(comp_reg);
     aux.push((inc_code, inc_table));
     TwistStageOut {
+        port_requests,
         proof,
         aux,
         claims,
@@ -1905,6 +1927,15 @@ pub fn twist_stage_verify(
     proof: &TwistStageProof,
 ) -> Result<Vec<StageClaim>, String> {
     let _d0 = DRAW_COUNT.with(|c| c.replace(0));
+    Ok(twist_stage_verify_with_ports(tr, params, prior_codes, proof)?.0)
+}
+
+pub fn twist_stage_verify_with_ports(
+    tr: &mut Transcript,
+    params: &TwistStageParams,
+    prior_codes: &[u32],
+    proof: &TwistStageProof,
+) -> Result<(Vec<StageClaim>,Vec<crate::ram_address::PortRequest>), String> {
     let (a, d, n, p) = (params.a, params.d, params.n, params.p);
     if d == 0 || a == 0 || a % d != 0 || a > 32 || n > 24 || p > 2 {
         return Err("unsupported Twist geometry".into());
@@ -1984,7 +2015,7 @@ pub fn twist_stage_verify(
             let iota = proof.ram0_iota[iota_seen];
             iota_seen += 1;
             absorb_fld(tr, dom::TWIST, iota);
-            let lw = params.log_words.min(a);
+            let lw = if params.log_words == 0 { a } else { params.log_words.min(a) };
             let mut tail: K = K::ONE;
             for i in lw..a {
                 tail = mul(tail, add(1, r_k[i]));
@@ -2062,6 +2093,7 @@ pub fn twist_stage_verify(
     {
         return Err("sequence count mismatch".into());
     }
+    let mut port_requests=Vec::with_capacity(p+1);
     for si in 0..=p {
         if proof.onehot[si].len() != d || proof.nonempty[si].len() != d {
             return Err("∆⋆/nonempty component count".into());
@@ -2074,6 +2106,7 @@ pub fn twist_stage_verify(
         }
         let bb = &proof.bitbind[si];
         let rho = challenge_vec(tr, dom::TWIST, n);
+        port_requests.push(crate::ram_address::PortRequest { cycle: rho.clone(), bits: bb.bits.clone() });
         absorb_flds(tr, dom::TWIST, &bb.bits);
         let gamma = challenge_vec(tr, dom::TWIST, a);
         if gamma != bb.gamma {
@@ -2213,7 +2246,7 @@ pub fn twist_stage_verify(
             params.a, params.d, params.n, params.p, params.regs
         );
     }
-    Ok(claims)
+    Ok((claims,port_requests))
 }
 
 fn fld256(b: &mut Vec<u8>, v: K) {

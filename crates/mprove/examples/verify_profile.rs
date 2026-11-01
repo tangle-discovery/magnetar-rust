@@ -75,7 +75,7 @@ fn main() {
     let t0 = Instant::now();
     let l2 = p.output.len().max(1).next_power_of_two();
     let log_l2 = l2.trailing_zeros();
-    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let layout = marith::layout::Layout::new(a_rom, 32, log_t);
     let spec_of = |id: marith::layout::SegId| {
         layout
             .segs

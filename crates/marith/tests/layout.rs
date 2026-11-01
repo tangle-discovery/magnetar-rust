@@ -95,8 +95,8 @@ fn assert_layout_invariants(l: &Layout) {
     assert_eq!(l.aux_total_cols().is_power_of_two(), true);
 
     // Contract widths.
-    assert_eq!(l.a_ram, 30);
-    assert_eq!(l.width(SegId::RamWa), 30);
+    assert_eq!(l.a_ram, 32);
+    assert_eq!(l.width(SegId::RamWa), 32);
     for s in [
         SegId::Rs1v,
         SegId::Rs2v,
@@ -111,7 +111,7 @@ fn assert_layout_invariants(l: &Layout) {
     assert_eq!(l.width(SegId::StoreCopy), 128);
     assert_eq!(l.width(SegId::LowBits), 5);
     assert_eq!(l.aux_width(AuxId::OhRs1), 6);
-    assert_eq!(l.aux_width(AuxId::OhRamR), 30);
+    assert_eq!(l.aux_width(AuxId::OhRamR), 32);
     assert_eq!(l.aux_width(AuxId::IncRam), 64);
 }
 
@@ -119,14 +119,14 @@ fn assert_layout_invariants(l: &Layout) {
 fn invariants_across_shapes() {
     for a_rom in [8u32, 10, 12, 16, 20, 30] {
         for log_t in [6u32, 10, 12] {
-            let l = Layout::new(a_rom, 30, log_t);
+            let l = Layout::new(a_rom, 32, log_t);
             assert_layout_invariants(&l);
         }
     }
 }
 
 #[test]
-fn a_ram_is_pinned_to_30() {
+fn a_ram_is_pinned_to_32() {
     assert!(std::panic::catch_unwind(|| Layout::new(12, 29, 10)).is_err());
 }
 
@@ -141,7 +141,7 @@ fn documented_total_for_reference_shape() {
     // 48, inc.state = 45. Pinned segments keep whole pow2 subcubes;
     // unpinned wide segments (alu, flags, lowbits, store_copy) pack at
     // exact width with granularity min(alloc, 128).
-    let l = Layout::new(12, 30, 10);
+    let l = Layout::new(12, 32, 10);
     for s in &l.segs {
         eprintln!(
             "{:10} base={:5} width={:5} alloc={:5} pinned={}",
@@ -173,9 +173,9 @@ fn documented_total_for_reference_shape() {
 #[test]
 fn serialization_round_trip() {
     for l in [
-        Layout::new(8, 30, 6),
-        Layout::new(12, 30, 10),
-        Layout::new(16, 30, 20),
+        Layout::new(8, 32, 6),
+        Layout::new(12, 32, 10),
+        Layout::new(16, 32, 20),
     ] {
         let s = l.to_string();
         assert!(s.starts_with("{\"version\":2"));
@@ -217,7 +217,7 @@ fn public_input_poly_layout() {
 
 #[test]
 fn boundary_forms() {
-    let l = Layout::new(12, 30, 10);
+    let l = Layout::new(12, 32, 10);
     let spec = BoundarySpec {
         entry_micro_pc: 0x123,
         final_retired: 77,
@@ -247,7 +247,7 @@ fn s1_s2_registries_dense_and_documented() {
     use marith::s1::build_s1;
     use marith::s2::build_s2;
     use marith::visa::MachineConfig;
-    let l = Layout::new(12, 30, 10);
+    let l = Layout::new(12, 32, 10);
     let cols = Cols::new(l);
     let zc = ZCols::new(12, cols.layout.total_cols());
     let cfg = MachineConfig::FULL;
@@ -294,7 +294,7 @@ fn s1_s2_matrices_deterministic() {
     use marith::visa::MachineConfig;
     for a_rom in [6u32, 12] {
         let build = || {
-            let l = Layout::new(a_rom, 30, 10);
+            let l = Layout::new(a_rom, 32, 10);
             let cols = Cols::new(l);
             let zc = ZCols::new(a_rom, cols.layout.total_cols());
             (

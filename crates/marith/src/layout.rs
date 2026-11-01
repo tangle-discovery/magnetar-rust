@@ -41,7 +41,7 @@
 //! | rs2v     | 64    | "register read values (64b each)" |
 //! | rdv      | 64    | "register write value" |
 //! | ram_r    | 64    | "RAM word read this cycle" |
-//! | ram_wa   | 30    | "RAM write addr" = a_ram bits (2^30 words) |
+//! | ram_wa   | 32    | aligned byte address (full u32 ABI) |
 //! | ram_wv   | 64    | "RAM write value" |
 //! | shift_out | 64 | routed shift result (BinaryRouter output) |
 //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
@@ -332,7 +332,7 @@ pub struct AuxSpec {
 pub struct Layout {
     /// log2 of ROM rows (micro-PC width).
     pub a_rom: u32,
-    /// log2 of RAM words; contract fixes a_ram = 30.
+    /// Byte-address width; the execution ABI fixes a_ram = 32.
     pub a_ram: u32,
     /// log2 of the trace length T (instances = cycles, C=1).
     pub log_t: u32,
@@ -399,10 +399,10 @@ fn largest_subcube_at(c: u64, end: u64) -> u32 {
 }
 
 impl Layout {
-    /// Build the registry from the machine shape. a_ram must be 30 per the
+    /// Build the registry from the machine shape. a_ram must be 32 per the
     /// architecture contract.
     pub fn new(a_rom: u32, a_ram: u32, log_t: u32) -> Layout {
-        assert_eq!(a_ram, 30, "contract: a_ram = 30");
+        assert_eq!(a_ram, 32, "contract: 32-bit byte addresses");
         assert!(a_rom >= 1 && a_rom <= 30, "micro-pc width sanity");
         let widths: Vec<(SegId, u32)> = SegId::ORDER
             .iter()

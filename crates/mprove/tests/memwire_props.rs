@@ -183,7 +183,7 @@ fn fibonacci_witness_roundtrip() {
     let first_halt = records.iter().position(|r| r.halted).unwrap();
     let log_t = (first_halt + 1).next_power_of_two().trailing_zeros();
     let mut w = build_mem_witness(&records, log_t);
-    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
+    let words = legacy_ram_words(&prog).expect("ram0 words");
     let log_words = words.len().trailing_zeros() as usize;
     attach_ram0(&mut w, &words, log_words);
     // regs
@@ -243,7 +243,7 @@ fn fibonacci_witness_roundtrip() {
     // the twist's simulated reads must return exactly the segment values).
     {
         let a_rom = exp.a_rom;
-        let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+        let layout = marith::layout::Layout::new(a_rom, 32, log_t);
         let trace = marith::trace::build_trace(&records, &input, layout.clone());
         let wts = col_weights(&sp.proof.q);
         let r_j = &sp.proof.r_j;
@@ -319,9 +319,9 @@ fn ram0_opening_binds_iota_claims() {
     )
     .expect("elf");
     let prog = mvm::elf::load(&bytes).expect("load");
-    let words = mprove::preprocess::ram0_word_list(&prog).expect("ram0 words");
+    let words = legacy_ram_words(&prog).expect("ram0 words");
     let log_words = words.len().trailing_zeros() as usize;
-    let bits = mprove::preprocess::ram0_bit_table(&words);
+    let bits = legacy_ram_bits(&words);
     let log_len = bits.len().trailing_zeros() as u32;
     // Î claims at random points, opened against a fresh commitment.
     let mut s = 0xABCDu64;
@@ -1031,4 +1031,19 @@ fn onehot_nonempty_sparse_matches_materialized() {
         // the claim VALUE itself is the bound table at ρ* (not the sum);
         // equality was already asserted above via the claims-tuple compare.
     }
+}
+
+// Local fixture only for the historical F128 driver. Production RAM0 is
+// sparse; these low-address equivalence tests intentionally retain its old
+// dense polynomial to compare against the independent dense driver.
+fn legacy_ram_words(prog: &mvm::elf::Program) -> Result<Vec<u64>, String> {
+    let image = mprove::ram_initial::InitialImage::from_program(prog)?;
+    let count = (image.entries.last().map(|x| x.0 + 1).unwrap_or(0)).max(128).next_power_of_two();
+    assert!(count <= 1 << 20, "legacy fixture only");
+    let mut words = vec![0; count];
+    for (a, v) in image.entries { words[a] = v; }
+    Ok(words)
+}
+fn legacy_ram_bits(words: &[u64]) -> Vec<u8> {
+    words.iter().flat_map(|v| (0..64).map(move |b| ((v >> b) & 1) as u8)).collect()
 }

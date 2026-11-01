@@ -52,7 +52,7 @@ fn main() {
             }
         };
         let t2 = Instant::now();
-        let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+        let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
         let tape_spec = layout
             .segs
             .iter()

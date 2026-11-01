@@ -23,6 +23,8 @@ pub mod protocol;
 pub mod protocol3;
 mod public_json;
 pub mod ram_initial;
+pub mod ram_address;
+pub mod ram_bundle;
 pub mod regs;
 pub mod state_continuity;
 pub mod wire;

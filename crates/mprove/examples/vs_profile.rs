@@ -56,7 +56,7 @@ fn main() {
     eprintln!("prove_vs total: {:?}", full.elapsed());
 
     // Layout width diagnosis (why is log_m so large?).
-    let l = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let l = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
     eprintln!(
         "layout: total_cols={} (2^{}); VS entries q*m = 2^{} * 2^{} = 2^{}; packed PCS n = log_m+log_t-3 = {}",
         l.total_cols(),

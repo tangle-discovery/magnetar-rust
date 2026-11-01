@@ -73,7 +73,7 @@ mod tests {
 
     #[test]
     fn boundary_forms_initial_final() {
-        let l = Layout::new(12, 30, 10);
+        let l = Layout::new(12, 32, 10);
         let spec = BoundarySpec {
             entry_micro_pc: 0x37,
             final_retired: 42,

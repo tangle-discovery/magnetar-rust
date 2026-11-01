@@ -2989,7 +2989,7 @@ mod tape_tests {
             mvm::micro::MicroEnd::Halted { output, .. } => output,
             _ => panic!("no halt"),
         };
-        let layout = marith::layout::Layout::new(exp.a_rom, 30, sys.log_t);
+        let layout = marith::layout::Layout::new(exp.a_rom, 32, sys.log_t);
         let tape_base = layout.col_base(marith::layout::SegId::Tape) as usize;
         (w_bits, tape_base, out, sys.log_t)
     }
@@ -2999,7 +2999,7 @@ mod tape_tests {
         let (w_bits, tape_base, out, log_t) = fib_setup();
         let tape_code = marith::layout::SegId::Tape.code();
         let tape_alloc = {
-            let l = marith::layout::Layout::new(6, 30, log_t);
+            let l = marith::layout::Layout::new(6, 32, log_t);
             l.segs
                 .iter()
                 .find(|s| s.id == marith::layout::SegId::Tape)

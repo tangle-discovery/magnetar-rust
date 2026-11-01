@@ -28,7 +28,7 @@ fn main() {
     // bound later by memory stages / boundary instead — noted below).
     for a_rom in [6u32, 12, 13] {
         let log_t = 7u32;
-        let layout = Layout::new(a_rom, 30, log_t);
+        let layout = Layout::new(a_rom, 32, log_t);
         let total = layout.total_cols() as usize;
         let cols = Cols::new(layout.clone());
         let zc = ZCols::new(a_rom, layout.total_cols());

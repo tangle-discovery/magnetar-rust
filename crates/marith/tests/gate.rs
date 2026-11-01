@@ -118,7 +118,7 @@ fn gate_budget(name: &str, elf: Vec<u8>, budget: u64) {
         }
         l
     };
-    let layout = Layout::new(a_rom, 30, log_t);
+    let layout = Layout::new(a_rom, 32, log_t);
     let cols = Cols::new(layout.clone());
     let zc = ZCols::new(a_rom, layout.total_cols());
     let cfg = MachineConfig::FULL;
@@ -390,7 +390,7 @@ fn trace_deterministic() {
     let exp = expand(&prog).unwrap();
     let mut recs = Vec::new();
     run_micro_with(&prog, &exp, input32(), 16, &mut |r| recs.push(r.clone())).unwrap();
-    let l1 = marith::layout::Layout::new(4, 30, 4);
+    let l1 = marith::layout::Layout::new(4, 32, 4);
     let t1 = build_trace(&recs, &input32(), l1.clone());
     let t2 = build_trace(&recs, &input32(), l1);
     assert_eq!(t1.w_bits, t2.w_bits);
@@ -471,7 +471,7 @@ fn gate_detects_tampering() {
     let a_rom = 3u32;
     let mut recs = Vec::new();
     run_micro_with(&p, &exp, input32(), 8, &mut |r| recs.push(r.clone())).unwrap();
-    let layout = Layout::new(a_rom, 30, 3);
+    let layout = Layout::new(a_rom, 32, 3);
     let cols = Cols::new(layout.clone());
     let zc = ZCols::new(a_rom, layout.total_cols());
     let s1 = build_s1(&cols, &MachineConfig::FULL, &zc);

@@ -36,7 +36,7 @@ fn assert_relations_satisfied(words: &[u32]) {
     let elf = build_test_elf(0x1000, &[(0x1000, PF_X | PF_R, code)]);
     let prog = load(&elf).unwrap();
     let input = [0u8; 32];
-    let dual = mprove::protocol3::build_dual(&prog, input, 64, 30).unwrap();
+    let dual = mprove::protocol3::build_dual(&prog, input, 64, 32).unwrap();
     let x_bits = marith::layout::Layout::public_input_poly(&input);
     check_all("s1", &dual.s1.mats, &dual.w_bits, &x_bits);
     check_all("s2", &dual.s2.mats, &dual.w_bits, &x_bits);

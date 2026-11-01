@@ -10,7 +10,7 @@ fn main() {
     let prog = mvm::elf::load(&bytes).unwrap();
     let input = [0u8; 32];
     let sys = build_vs(&prog, &input, budget).unwrap();
-    let layout = marith::layout::Layout::new(sys.a_rom, 30, sys.log_t);
+    let layout = marith::layout::Layout::new(sys.a_rom, 32, sys.log_t);
     let base_l = sys.log_t as usize + layout.log_total_cols() as usize;
     let scs = layout.seg_subcubes();
     let comp_lens: Vec<usize> = scs

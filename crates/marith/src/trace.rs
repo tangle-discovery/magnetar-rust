@@ -43,8 +43,8 @@ impl AuxVectors {
             oh_rs1: vec![0; t * 6],
             oh_rs2: vec![0; t * 6],
             oh_rd: vec![0; t * 6],
-            oh_ramr: vec![0; t * 30],
-            oh_ramw: vec![0; t * 30],
+            oh_ramr: vec![0; t * 32],
+            oh_ramw: vec![0; t * 32],
             inc_regs: vec![0; t * 64],
             inc_ram: vec![0; t * 64],
             oh_tape: vec![0; t * 16],
@@ -525,7 +525,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             rec.ram_r
         };
         put(&mut r, cols.ram_r as u64, ram_r_seg, 64);
-        put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 30);
+        put(&mut r, cols.ram_wa as u64, rec.ram_wa as u64, 32);
         put(&mut r, cols.ram_wv as u64, rec.ram_wv, 64);
         put(&mut r, cols.shift_out as u64, rec.shift_out, 64);
 
@@ -816,7 +816,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         // decomposition): each oh_* row stores the INDEX/ADDRESS BITS —
         // component k is the one-hot of bit k over {0,1}, whose 1-slot is
         // the bit itself (the 0-slot is its complement). oh_rs1/2/rd: 6
-        // bits of the 64-cell index; oh_ramr/ramw: 30 bits of the word
+        // bits of the 64-cell index; oh_ramr/ramw: 32 bits of the aligned byte
         // address. inc_*: bitwise XOR increments (64 bits).
         let putbits = |v: &mut Vec<u8>, base: usize, width: usize, val: u64| {
             for k in 0..width {
@@ -844,12 +844,12 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
             } else {
                 rec.ram_wa
             };
-            let wa = (wa as u64) & ((1u64 << 30) - 1);
-            putbits(&mut aux.oh_ramr, cycle * 30, 30, wa);
+            let wa = wa as u64;
+            putbits(&mut aux.oh_ramr, cycle * 32, 32, wa);
         }
         if rec.store_en {
-            let wa = (rec.ram_wa as u64) & ((1u64 << 30) - 1);
-            putbits(&mut aux.oh_ramw, cycle * 30, 30, wa);
+            let wa = rec.ram_wa as u64;
+            putbits(&mut aux.oh_ramw, cycle * 32, 32, wa);
             let inc = rec.store_copy.0 ^ rec.ram_wv;
             for i in 0..64 {
                 aux.inc_ram[cycle * 64 + i] = ((inc >> i) & 1) as u8;
