@@ -1,0 +1,51 @@
+{
+  "status": "CLEAN_JOINT_V5_E20_FROZEN_READY",
+  "utc": "2026-11-01T14:04:15Z",
+  "sandbox_branch": "sandbox-cebb62e1d5cb",
+  "hostname": "49dfdd150094",
+  "production_source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "crates_tree": "36f3fe2b8932ceaf181920702fc5c860c89d2282",
+  "actual_prover_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+  "root_d76_same_bytes": false,
+  "source_scope": "same committed production crates/config as root jointE16; actual rebuilt binary hash differs",
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "worker_count": 8,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "cgroup": {
+    "cpu.max": "800000 100000\n",
+    "memory.max": "17179869184\n",
+    "cpuset.cpus.effective": "0-15\n"
+  },
+  "checks": "lockedoffline release; fullselfcheck14/0/0; fresh currentbinding; joint sourceG/ROM/RAM0/shared-terminal codec-preserving rejection gates; independent Fibonacci output allpassed",
+  "single_launch": "once-launch.json atomic creation forbids repeated genuineE20profile on resume",
+  "pending_after_profile": "packedVS3e0f same-source baseline/candidate field comparison; no overlap with active release profile",
+  "security": "fullestablished0 target120; c309bb08b9af and inherited required claims OPEN"
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/benches/prover-profile/joint_e20.py", line 114, in <module>
+    {'prepare':prepare,'run':run,'finalize':finalize}[a.action]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/agent/workspace/repo/benches/prover-profile/joint_e20.py", line 49, in prepare
+    p=OUT/'root-e16'/Path(rel).name;p.parent.mkdir(exist_ok=True);p.write_bytes((SRC/rel).read_bytes())
+                                                                                ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/workspace/joint-v5-e20-src/bench-results/d/joint-v5-freeze/freeze.json'

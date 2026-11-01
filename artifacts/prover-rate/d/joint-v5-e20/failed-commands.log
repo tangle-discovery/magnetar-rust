@@ -1,0 +1,4 @@
+Source discovery: git -C repo show bf01850d:bench-results/d/totalpcs-v5-e16/identity.json
+exit128: fatal: path bench-results/d/totalpcs-v5-e16/identity.json does not exist in bf01850d. Actual committed receipt path is bench-results/d/joint-v5-e16/identity.json.
+Initial prepare command: python3 benches/prover-profile/joint_e20.py prepare
+exit1: FileNotFoundError for joint-v5-e20-src/bench-results/d/joint-v5-freeze/freeze.json. The production62beb checkout predates the receipt commit83a80479. Fixed code reads committed receipt bytes from83a80479 without changing the production checkout. Initial traceback in prepare.log; successful run in prepare-retry.log. No native full profile was launched by either prepare call.
