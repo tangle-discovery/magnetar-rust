@@ -1,0 +1,49 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "rev-parse",
+      "HEAD",
+      "07ebbc0",
+      "b435054",
+      "af21c0b3"
+    ],
+    "exit": 128,
+    "stderr": "fatal: ambiguous argument 'af21c0b3': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+    "stdout": "375e97bb4c891cfa367f7de75d0212d9d2f76e89\n07ebbc0c94480111f20731ffa7e6434ba0b340ff\nb4350547aa5322c5d4e6d7fa9e954a1a13e12281\naf21c0b3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "repo",
+      "show",
+      "b435054:docs/shout-j.md"
+    ],
+    "exit": 128,
+    "stderr": "fatal: path 'docs/shout-j.md' does not exist in 'b435054'\n"
+  },
+  {
+    "argv": [
+      "sed",
+      "-n",
+      "1,160p",
+      "repo/crates/mprove/src/compact.rs"
+    ],
+    "exit": 2,
+    "stderr": "sed: can't read repo/crates/mprove/src/compact.rs: No such file or directory\n"
+  },
+  {
+    "argv": [
+      "ls",
+      "-la",
+      "/home/agent/.cargo/bin",
+      "/usr/local/cargo/bin",
+      "/opt/rust/bin"
+    ],
+    "exit": 2,
+    "stderr": "ls: cannot access '/home/agent/.cargo/bin': No such file or directory\nls: cannot access '/usr/local/cargo/bin': No such file or directory\nls: cannot access '/opt/rust/bin': No such file or directory\n"
+  }
+]

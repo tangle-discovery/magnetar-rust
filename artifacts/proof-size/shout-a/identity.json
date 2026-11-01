@@ -1,0 +1,97 @@
+{
+  "branch": {
+    "argv": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "exit": 0,
+    "stdout": "runs/magnetar-rust-sandbox-20261101a/sandbox-e4040fff52d2\n",
+    "stderr": ""
+  },
+  "head": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "375e97bb4c891cfa367f7de75d0212d9d2f76e89\n",
+    "stderr": ""
+  },
+  "production_source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "07ebbc0"
+    ],
+    "exit": 0,
+    "stdout": "07ebbc0c94480111f20731ffa7e6434ba0b340ff\n",
+    "stderr": ""
+  },
+  "baseline_shout_source": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "b435054"
+    ],
+    "exit": 0,
+    "stdout": "b4350547aa5322c5d4e6d7fa9e954a1a13e12281\n",
+    "stderr": ""
+  },
+  "shout_diff": {
+    "argv": [
+      "git",
+      "diff",
+      "b435054",
+      "HEAD",
+      "--",
+      "crates/mprove/src/shout_stage.rs",
+      "crates/mprove/src/shout_j_tests.rs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "source_ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "07ebbc0",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "refspec": {
+    "argv": [
+      "git",
+      "config",
+      "--get-regexp",
+      "^remote\\..*\\.push$"
+    ],
+    "exit": 0,
+    "stdout": "remote.origin.push refs/heads/runs/magnetar-rust-sandbox-20261101a/sandbox-e4040fff52d2:refs/disco/magnetar-rust-sandbox-20261101a/sandbox-e4040fff52d2\n",
+    "stderr": ""
+  },
+  "rust_baseline": "build and focused test exit127: cargo not found",
+  "before": {
+    "proof_total": "UNKNOWN",
+    "sections": "UNKNOWN",
+    "codec": "UNKNOWN",
+    "pcs_counts": "UNKNOWN",
+    "true_2_20": "UNKNOWN"
+  },
+  "invariants": {
+    "queries": 149,
+    "rate": "1/8",
+    "manifest_established_bits": 0
+  },
+  "probe_receipt": {
+    "blocked": false,
+    "error": "unknown-tool",
+    "reason": "no tool named \"exec_command\" is served to you, so there is nothing to probe; call the tools you were given"
+  }
+}
