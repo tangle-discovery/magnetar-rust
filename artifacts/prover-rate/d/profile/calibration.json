@@ -1,0 +1,83 @@
+{
+  "status": "CALIBRATION_PASS",
+  "full_fixture": "synthetic accepted; wall/CPU conserved",
+  "nested_clock_control": "printed deltas deliberately false; arrival accounting unchanged",
+  "degraded_controls": [
+    {
+      "control": "missing stage",
+      "rejected": true
+    },
+    {
+      "control": "repeated stage",
+      "rejected": true
+    },
+    {
+      "control": "wrong source",
+      "rejected": true
+    },
+    {
+      "control": "blank binary hash",
+      "rejected": true
+    },
+    {
+      "control": "missing input identity",
+      "rejected": true
+    },
+    {
+      "control": "partial native receipt",
+      "rejected": true
+    },
+    {
+      "control": "nonzero native exit",
+      "rejected": true
+    },
+    {
+      "control": "NaN elapsed",
+      "rejected": true
+    },
+    {
+      "control": "blank CPU",
+      "rejected": true
+    },
+    {
+      "control": "missing RSS",
+      "rejected": true
+    },
+    {
+      "control": "zero RSS",
+      "rejected": true
+    },
+    {
+      "control": "NaN sampled CPU",
+      "rejected": true
+    },
+    {
+      "control": "reversed event clock",
+      "rejected": true
+    },
+    {
+      "control": "negative CPU delta",
+      "rejected": true
+    },
+    {
+      "control": "wrong trace bucket",
+      "rejected": true
+    },
+    {
+      "control": "underoccupied trace",
+      "rejected": true
+    },
+    {
+      "control": "missing retired count",
+      "rejected": true
+    },
+    {
+      "control": "inconsistent padding",
+      "rejected": true
+    },
+    {
+      "control": "child prints own verdict",
+      "rejected": true
+    }
+  ]
+}
