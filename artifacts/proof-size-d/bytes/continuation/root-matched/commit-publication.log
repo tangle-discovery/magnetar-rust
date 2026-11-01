@@ -1,0 +1,7 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba 9f4e9ed] Preserve small resumable Knowledge payload and its executed byte recheck
+ 5 files changed, 3051 insertions(+)
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/commit-compact.log
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/compact-manifest.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/compact-rerun.json
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/compact.proposal
+ create mode 100644 artifacts/proof-size-d/bytes/continuation/root-matched/push-compact.log

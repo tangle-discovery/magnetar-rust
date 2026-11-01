@@ -1,0 +1,7 @@
+(node:15318) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15325) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+To https://github.com/tangle-discovery/magnetar-rust.git
+ ! [remote rejected] runs/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-b443c9e3a5ba (failed)
+error: failed to push some refs to 'https://github.com/tangle-discovery/magnetar-rust.git'
