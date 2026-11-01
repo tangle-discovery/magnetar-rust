@@ -1,0 +1,79 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T05:18:26.928373+00:00",
+  "role": "shout-b",
+  "runtime_identity": "current Runtime worker; journal initially empty; assigned by parent proof-size role",
+  "native_session": {
+    "id": "retained-session-57707421e10ddbd77e9b1ce6eff5b7fd9b85f7d24d457feb499b0e53f34c170b",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T05:15:47.279Z",
+    "lastAccessedAt": "2026-11-01T05:15:48.043Z",
+    "providerSessionId": "01a19589-0650-7ac3-957b-2b93f5570c8e",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/ba2773bc1d52ba435798be0bf26cf3535526f31721da624417652ac2da0e63f9"
+  },
+  "action": {
+    "hostname": "aa3edc2d4bcc",
+    "cwd": "/home/agent/workspace",
+    "branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-9580f53c9d08",
+    "head": "6539be16b64a91327ba5990725fdf6b4fe9eacc9",
+    "baseline": "f1b9fcf",
+    "sandbox_id_from_branch": "sandbox-9580f53c9d08"
+  },
+  "model_env": "gpt-6.1-sol",
+  "declared_profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "routing_measurement": "UNKNOWN: profile and session are evidence of configuration, not independent account/routing audit",
+  "status": {
+    "conditional_interactive_budget": "PARTIAL",
+    "whole_NI_theorem": "ROOT",
+    "target_bits": 120,
+    "established_bits": 0
+  },
+  "mounts": [
+    {
+      "path": "/home/agent/skills/research-director/SKILL.md",
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+      "bytes": 17314
+    },
+    {
+      "path": "/home/agent/skills/be-ambitious/SKILL.md",
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+      "bytes": 3085
+    },
+    {
+      "path": "/home/agent/skills/profile-authoring/SKILL.md",
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+      "bytes": 17241
+    },
+    {
+      "path": "/home/agent/inputs/commission.md",
+      "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b",
+      "bytes": 37640
+    },
+    {
+      "path": "/home/agent/inputs/previous.md",
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "bytes": 3303
+    },
+    {
+      "path": "/home/agent/inputs/claims.json",
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "bytes": 17720
+    },
+    {
+      "path": "/home/agent/inputs/profile-examples/codex.json",
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69",
+      "bytes": 1593
+    },
+    {
+      "path": "/home/agent/review/plan.md",
+      "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000",
+      "bytes": 18568
+    }
+  ]
+}

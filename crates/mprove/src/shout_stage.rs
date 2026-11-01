@@ -420,6 +420,57 @@ fn geometry(st: &ShoutStage, pa: usize, fa: usize) -> Result<(), String> {
     }
     Ok(())
 }
+
+// Component identities are part of the consumer contract. In particular, 999
+// is the shared sumcheck layer's ROM sentinel, never a witness component.
+fn shout_codes(pc: u32, fetch: u32) -> Result<(), String> {
+    if pc == fetch || [pc, fetch].iter().any(|&c| c == AUX_OHF || c == 999) {
+        return Err("shout aliased component identity".into());
+    }
+    Ok(())
+}
+
+/// Validate the terminal bundle before routing it to a PCS or virtual consumer.
+/// This checks structure and equal occurrences; callers must still discharge
+/// EVERY returned claim against the same fixed Boolean tables. It is not a PCS.
+pub fn check_shout_bindings(
+    st: &ShoutStage,
+    pc_alloc: usize,
+    fetch_alloc: usize,
+    pc_code: u32,
+    fetch_code: u32,
+    claims: &[(u32, Vec<F256>, F256)],
+    rom: &[(Vec<F256>, F256)],
+) -> Result<(), String> {
+    geometry(st, pc_alloc, fetch_alloc)?;
+    shout_codes(pc_code, fetch_code)?;
+    // Canonical order: cubic A(r)^3, A(r'); then lookup OHF, PC, Fetch, OHF.
+    let expected = [
+        (AUX_OHF, st.lt + st.la),
+        (AUX_OHF, st.lt + st.la),
+        (AUX_OHF, st.lt + st.la),
+        (AUX_OHF, st.lt + st.la),
+        (AUX_OHF, st.lt + st.la),
+        (pc_code, st.lt + pc_alloc),
+        (fetch_code, st.lt + fetch_alloc),
+        (AUX_OHF, st.lt + st.la),
+    ];
+    if claims.len() != expected.len()
+        || rom.len() != 1
+        || rom[0].0.len() != st.la + st.lw
+        || claims.iter().zip(expected).any(|((code, pt, _), (want, n))| {
+            *code != want || pt.len() != n
+        })
+    {
+        return Err("shout terminal binding shape".into());
+    }
+    for (i, j) in [(0, 1), (0, 2), (4, 7)] {
+        if claims[i] != claims[j] {
+            return Err("shout inconsistent repeated OHF claim".into());
+        }
+    }
+    Ok(())
+}
 pub fn prove_shout(
     st: &ShoutStage,
     fetch: &[u8],
@@ -440,6 +491,7 @@ pub fn prove_shout(
     String,
 > {
     geometry(st, pc_alloc, fetch_alloc)?;
+    shout_codes(pc_code, fetch_code)?;
     let t = 1usize << st.lt;
     if fetch.len() != t * (1usize << st.lw)
         || pc.len() != t * (1usize << pc_alloc)
@@ -490,6 +542,7 @@ pub fn prove_shout(
             claims.push((code, pt, v));
         }
     }
+    check_shout_bindings(st, pc_alloc, fetch_alloc, pc_code, fetch_code, &claims, &rom_claims)?;
     Ok((
         ShoutStageProof {
             scs: vec![collision, lookup],
@@ -509,6 +562,7 @@ pub fn verify_shout(
     ts: &mut Transcript,
 ) -> Result<(Vec<(u32, Vec<F256>, F256)>, Vec<(Vec<F256>, F256)>), String> {
     geometry(st, pc_alloc, fetch_alloc)?;
+    shout_codes(pc_code, fetch_code)?;
     if proof.scs.len() != 2 {
         return Err("shout: expected collision and combined lookup sumchecks".into());
     }
@@ -544,6 +598,7 @@ pub fn verify_shout(
             claims.push((code, pt, v));
         }
     }
+    check_shout_bindings(st, pc_alloc, fetch_alloc, pc_code, fetch_code, &claims, &rom_claims)?;
     Ok((claims, rom_claims))
 }
 pub fn shout_stage_to_bytes(p: &ShoutStageProof) -> Vec<u8> {

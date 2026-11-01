@@ -231,3 +231,60 @@ fn shout_j_split_witness_requires_common_commitment() {
     );
     println!("SPLIT_WITNESS_REJECTED_BY_COMMON_COMMITMENT");
 }
+
+#[test]
+fn shout_b_binding_contract_rejects_missing_aliased_and_split_occurrences() {
+    let st = ShoutStage::new(1, 2, 2);
+    let (proof, claims, rom) = prove_shout(
+        &st, &[0, 0, 1, 1], &[1; 4], &[6, 7],
+        &[1, 1, 1, 0, 0, 0, 0, 1], 5, 1, 6, 1,
+        &mut Transcript::new("shout-b-bindings"),
+    ).unwrap();
+    let check = |cs: &[(u32, Vec<F256>, F256)], rs: &[(Vec<F256>, F256)]| {
+        check_shout_bindings(&st, 1, 1, 6, 5, cs, rs)
+    };
+    assert!(check(&claims, &rom).is_ok());
+    for i in 0..claims.len() {
+        let mut omitted = claims.clone();
+        omitted.remove(i);
+        assert!(check(&omitted, &rom).is_err(), "omitted occurrence {i}");
+    }
+    assert!(check(&claims, &[]).is_err());
+    for (i, j) in [(0, 1), (0, 2), (4, 7)] {
+        let mut split = claims.clone();
+        split[j].2 = split[i].2 + F256::ONE;
+        assert!(check(&split, &rom).is_err());
+        split = claims.clone();
+        split[j].1[0] = split[i].1[0] + F256::ONE;
+        assert!(check(&split, &rom).is_err());
+    }
+    for (pc, fetch) in [(5, 5), (AUX_OHF, 5), (6, AUX_OHF), (999, 5), (6, 999)] {
+        assert!(verify_shout(&st, 1, 1, pc, fetch, 3, &proof,
+            &mut Transcript::new("shout-b-bindings")).is_err());
+    }
+    println!("SHOUT_BINDING_CONTRACT_PASS eight_witness_claims=8 rom_claims=1");
+}
+
+#[test]
+fn shout_b_exact_interactive_degree_schedules() {
+    // Degree derivation is the shared verifier's actual public structure,
+    // independent of prover coefficients and table contents.
+    for lt in 0..=4 {
+        for la in 1..=4 {
+            let st = ShoutStage::new(lt, la, 4);
+            let collision = collision_spec(&st, vec![], vec![],
+                vec![F256::ONE; lt as usize], F256::ONE);
+            let kinds = |s: &ShoutSpec| s.sc.products.iter().map(|p|
+                p.iter().map(|f| f.kind.clone()).collect()).collect::<Vec<_>>();
+            assert_eq!(sc_round_degs(&kinds(&collision), st.lt, st.lt, &[]),
+                vec![4; st.lt]);
+            let pa = (la as usize).next_power_of_two().trailing_zeros() as usize;
+            let lookup = lookup_spec(&st, pa, st.lw, 6, 5, F256::ONE,
+                &vec![F256::ONE; st.la], &vec![F256::ONE; 1 << st.lw],
+                vec![F256::ONE; st.lt], None);
+            assert_eq!(sc_round_degs(&kinds(&lookup), st.lt + st.la + st.lw,
+                0, &[]), vec![2; st.lt + st.la + st.lw]);
+        }
+    }
+    println!("SHOUT_DEGREES_PASS collision=4*lt lookup=2*(lt+la+lw)");
+}
