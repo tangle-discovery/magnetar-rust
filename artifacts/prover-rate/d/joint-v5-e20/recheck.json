@@ -1,0 +1,12 @@
+{
+  "status": "JOINT_V5_E20_RECEIPT_RECHECK_PASS",
+  "proof_anatomy_conserved": true,
+  "stage_CPU_wall_conserved": true,
+  "source_input_binary_frozen": true,
+  "no_build_selfcheck_count_overlap": true,
+  "extra_statement_controls": [
+    "changed-input",
+    "cross-program-key"
+  ],
+  "security": "established0 target120; claims OPEN"
+}

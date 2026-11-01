@@ -1,0 +1,32 @@
+{
+  "protocol": "totalpcs-v5",
+  "log_t": 20,
+  "a_rom": 6,
+  "G_log_bits": 33,
+  "G_log_packed_F128": 26,
+  "G_components": 59,
+  "ROM_log_packed_F128": 7,
+  "RAM0_log_packed_F128": 6,
+  "joint_rounds": 21,
+  "terminal_queries": 149,
+  "terminal_log_inv_rate": 3,
+  "terminal_basis": "Tensor",
+  "terminal_dims": [
+    [
+      16,
+      6
+    ],
+    [
+      12,
+      4
+    ]
+  ],
+  "top_query_counts": [
+    149,
+    8,
+    8
+  ],
+  "terminal_bottom_fields": 4096,
+  "mosaic_bytes": 850032,
+  "G_commitment_hex": "9764bc3a365bcc28d372e69a3398186ce48c7d49e3d85d634a1e643310ddbace"
+}

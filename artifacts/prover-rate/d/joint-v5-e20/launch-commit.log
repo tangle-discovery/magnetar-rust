@@ -1,0 +1,8 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-cebb62e1d5cb afda55e6] Checkpoint active once-authorized genuine joint-v5 e20 process and exact workload
+ 6 files changed, 224 insertions(+)
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/active.md
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/e20/identity.json
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/e20/native/meta.json
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/knowledge-early-proposal.txt
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/launch-checkpoint.json
+ create mode 100644 artifacts/prover-rate/d/joint-v5-e20/once-launch.json

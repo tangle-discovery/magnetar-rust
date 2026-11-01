@@ -1,0 +1,62 @@
+{
+  "proof_bytes": 1189212,
+  "framing_bytes": 60,
+  "sections": [
+    {
+      "name": "requested-cycles",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 11788
+    },
+    {
+      "name": "registers",
+      "offset": 11820,
+      "bytes": 96564
+    },
+    {
+      "name": "RAM",
+      "offset": 108388,
+      "bytes": 118208
+    },
+    {
+      "name": "tape",
+      "offset": 226600,
+      "bytes": 40316
+    },
+    {
+      "name": "scan",
+      "offset": 266920,
+      "bytes": 43824
+    },
+    {
+      "name": "state",
+      "offset": 310748,
+      "bytes": 4344
+    },
+    {
+      "name": "shift",
+      "offset": 315096,
+      "bytes": 7940
+    },
+    {
+      "name": "store",
+      "offset": 323040,
+      "bytes": 8528
+    },
+    {
+      "name": "Shout",
+      "offset": 331572,
+      "bytes": 7604
+    },
+    {
+      "name": "Mosaic",
+      "offset": 339180,
+      "bytes": 850032
+    }
+  ],
+  "sha256": "ba94ca4970c6be51c09e464e094de5a9e6ed43314ead8a0dec0fd7ce57bb159d"
+}

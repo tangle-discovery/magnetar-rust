@@ -1,0 +1,141 @@
+{
+  "source": "62beb81228ceee4b4e23e453912b254a4f4640a5",
+  "binary_sha256": "9d9bcf57a595efc83166a1f562c71f35fd779b86690453f673ef1612e5d53ca3",
+  "trace_rows": 1048576,
+  "paper_rate": 7540000,
+  "paper_cores": 12,
+  "paper_whole_proof_core_us_per_cycle": 1.5915119363395225,
+  "total_core_us_per_trace_cycle": 1933.5007925033572,
+  "stages": [
+    {
+      "stage": "guest_exec",
+      "wall_s": 0.472987965997163,
+      "cpu_s": 0.1,
+      "core_us_per_trace_cycle": 0.095367431640625,
+      "ratio_to_paper_whole_cycle_core_budget": 0.05992253621419271,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "build_vs",
+      "wall_s": 9.92199046800306,
+      "cpu_s": 9.92,
+      "core_us_per_trace_cycle": 9.46044921875,
+      "ratio_to_paper_whole_cycle_core_budget": 5.944315592447917,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "prepare_pcs",
+      "wall_s": 27.431307142996957,
+      "cpu_s": 74.23,
+      "core_us_per_trace_cycle": 70.79124450683594,
+      "ratio_to_paper_whole_cycle_core_budget": 44.48049863179525,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "prove_vs",
+      "wall_s": 82.13398787100232,
+      "cpu_s": 614.15,
+      "core_us_per_trace_cycle": 585.6990814208984,
+      "ratio_to_paper_whole_cycle_core_budget": 368.01425615946454,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "twist_regs",
+      "wall_s": 40.3274569109999,
+      "cpu_s": 94.44000000000005,
+      "core_us_per_trace_cycle": 90.0650024414063,
+      "ratio_to_paper_whole_cycle_core_budget": 56.59084320068363,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "twist_ram",
+      "wall_s": 60.18855793900002,
+      "cpu_s": 217.44999999999993,
+      "core_us_per_trace_cycle": 207.376480102539,
+      "ratio_to_paper_whole_cycle_core_budget": 130.30155499776203,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "tape",
+      "wall_s": 76.2901466559997,
+      "cpu_s": 412.59000000000015,
+      "core_us_per_trace_cycle": 393.4764862060548,
+      "ratio_to_paper_whole_cycle_core_budget": 247.23439216613778,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "scan",
+      "wall_s": 17.762196087998745,
+      "cpu_s": 43.169999999999845,
+      "core_us_per_trace_cycle": 41.17012023925766,
+      "ratio_to_paper_whole_cycle_core_budget": 25.8685588836669,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "state",
+      "wall_s": 3.4541127030024654,
+      "cpu_s": 3.4500000000000455,
+      "core_us_per_trace_cycle": 3.290176391601606,
+      "ratio_to_paper_whole_cycle_core_budget": 2.067327499389676,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "shift",
+      "wall_s": 18.00131903399597,
+      "cpu_s": 71.22000000000003,
+      "core_us_per_trace_cycle": 67.92068481445315,
+      "ratio_to_paper_whole_cycle_core_budget": 42.67683029174807,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "store",
+      "wall_s": 41.20621542799927,
+      "cpu_s": 41.210000000000036,
+      "core_us_per_trace_cycle": 39.3009185791016,
+      "ratio_to_paper_whole_cycle_core_budget": 24.694077173868838,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "shout",
+      "wall_s": 57.73756831600622,
+      "cpu_s": 308.46000000000004,
+      "core_us_per_trace_cycle": 294.17037963867193,
+      "ratio_to_paper_whole_cycle_core_budget": 184.83705520629888,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "assemble",
+      "wall_s": 0.1975649629966938,
+      "cpu_s": 0.1999999999998181,
+      "core_us_per_trace_cycle": 0.19073486328107653,
+      "ratio_to_paper_whole_cycle_core_budget": 0.11984507242827643,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "pcs_total",
+      "wall_s": 37.73516844400001,
+      "cpu_s": 136.61000000000013,
+      "core_us_per_trace_cycle": 130.28144836425793,
+      "ratio_to_paper_whole_cycle_core_budget": 81.86017672220873,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "serialize",
+      "wall_s": 0.0894923279993236,
+      "cpu_s": 0.08999999999991815,
+      "core_us_per_trace_cycle": 0.08583068847648444,
+      "ratio_to_paper_whole_cycle_core_budget": 0.05393028259272439,
+      "field_operations_per_trace_cycle": null
+    },
+    {
+      "stage": "cli_tail_selfverify_io",
+      "wall_s": 0.11970992800343083,
+      "cpu_s": 0.13252700000020923,
+      "core_us_per_trace_cycle": 0.12638759613057063,
+      "ratio_to_paper_whole_cycle_core_budget": 0.07941353956870854,
+      "field_operations_per_trace_cycle": null
+    }
+  ],
+  "field_count_status": "UNKNOWN",
+  "scope": "Paper Table3 Fibonacci2^20 rate times12cores is an inferred whole-proof budget. Different hardware/security/occupancy/timer regimes; no normalized speedup. No counts inferred from timings. BaseF128 counts include work insideF256 and must not be added to F256 calls."
+}
