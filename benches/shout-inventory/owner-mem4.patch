@@ -1,0 +1,205 @@
+--- a/crates/mprove/src/memory_construction.rs
++++ b/crates/mprove/src/memory_construction.rs
+@@ -79,6 +79,18 @@
+     layout: &Layout,
+     sparse_initial: bool,
+ ) -> Result<(Vec<StageClaim>, Vec<InitClaim>), String> {
++    let (claims, initial, _) = verify_with_queries(ts, params, codes, section, layout, sparse_initial)?;
++    Ok((claims, initial))
++}
++
++pub fn verify_with_queries(
++    ts: &mut Transcript,
++    params: &TwistStageParams,
++    codes: &[u32],
++    section: &MemorySection,
++    layout: &Layout,
++    sparse_initial: bool,
++) -> Result<(Vec<StageClaim>, Vec<InitClaim>, Vec<crate::address_bind::AddressQuery>), String> {
+     let (mut residual, queries) =
+         twist::twist_stage_verify_queries(ts, params, codes, &section.twist, sparse_initial)?;
+     if queries.len() != section.addresses.len()
+@@ -112,7 +124,7 @@
+             )?);
+         }
+     }
+-    Ok((residual, initial_claims))
++    Ok((residual, initial_claims, queries))
+ }
+ 
+ fn put_blob(out: &mut Vec<u8>, bytes: &[u8]) {
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -842,6 +842,10 @@
+     // ---- STAGE 2: TwistRegs ----
+     let (mut regs, regs_section, _) = crate::memory_construction::prove(
+         &mut ts, &w_mem.regs, &regs_params, None, regs_codes, &layout, &sys.w_rows)?;
++    let reg_indices = crate::memstages::inventory::indices::IndexInputs::from_verified_captures(regs_params.n,
++        regs.addresses.iter().map(|q| Ok(crate::memstages::inventory::indices::PortCapture {
++            cycle: q.point.clone(), bits: q.bits.clone().try_into().map_err(|_| "six register address bits")?,
++        })).collect::<Result<Vec<_>, String>>()?)?;
+     regs.aux.clear();
+     // Authenticate all64 x11 bits before each cycle from the same register writes.
+     let a1_base = layout.col_base(marith::layout::SegId::Alu) as usize
+@@ -985,21 +989,6 @@
+     tmark("store");
+     rmark("store");
+     // ---- STAGE 8: Shout ----
+-    let (shout_proof, shout_claims, rom_claims) = crate::memstages::prove_shout(
+-        &shout_st,
+-        &fetch_bits,
+-        &pc_bits,
+-        &ohf_sup,
+-        &rom_bits,
+-        marith::layout::SegId::Fetch.code(),
+-        fetch_spec.alloc.trailing_zeros() as usize,
+-        marith::layout::SegId::Pc.code(),
+-        pc_spec.alloc.trailing_zeros() as usize,
+-        &mut ts,
+-    )?;
+-    tmark("shout");
+-    rmark("shout");
+-    // ---- claim assembly + mosaic extras ----
+     let asm = assemble_claims(
+         &layout,
+         sys.log_t,
+@@ -1024,24 +1013,22 @@
+         store.x_claim,
+         &store.proof.lb,
+     );
++    use crate::memstages::inventory as shout_owner;
++    let a1_owner: Vec<_> = a1_claims.iter().map(f_claim).collect();
++    let scan_owner: Vec<_> = scan.claims.iter().map(f_claim).collect();
++    let catalog = shout_owner::Catalog::current(sys.a_rom, sys.log_t, &extra_lens, prepared.cm_g, vk.cm_rom)?;
++    let (shout_proof, shout_discharge) = shout_owner::prove_owned(
++        &catalog, &shout_st, shout_owner::PriorOwners {
++            vs: &vs_claims, assembly: &asm.claims, a1: &a1_owner,
++            continuity: &continuity_claims, scan: &scan_owner,
++        }, &reg_indices, &sys.w_rows, &ohf_sup, &rom_bits, &mut ts)?;
++    tmark("shout");
++    rmark("shout");
++    // ---- claim assembly + mosaic extras ----
+     tmark("assemble");
+     rmark("assemble");
+-    let mut stage_claims = asm.claims.clone();
+-    stage_claims.extend(a1_claims.iter().map(f_claim));
+-    stage_claims.extend(continuity_claims);
+-    stage_claims.extend(
+-        scan.claims
+-            .iter()
+-            .map(|c| {
+-                (
+-                    c.code,
+-                    c.point.iter().map(|&k| memwire::fk256(k)).collect(),
+-                    memwire::fk256(c.value),
+-                )
+-            })
+-            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+-    );
+-    stage_claims.extend(shout_claims.clone());
++    let stage_claims = shout_discharge.exact_common();
++    let rom_claims = shout_discharge.rom();
+     // ledger (debug replay of producer/consumer edges)
+     let mut ledger = crate::ledger::ClaimLedger::new();
+     for (i, c) in stage_claims.iter().enumerate() {
+@@ -1064,7 +1051,7 @@
+     let rom_log = rom_bits.len().trailing_zeros() as u32;
+     let ram0_bits = ram0.bit_table();
+     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
+-    let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
++    let total = crate::pcs::total::open(prepared, &[], &stage_claims,
+         crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
+             params_log_len: rom_log - 7, root: vk.cm_rom },
+         crate::pcs::total::ProgramTable { bits: &ram0_bits, claims: &iota_f,
+@@ -1088,7 +1075,7 @@
+         state_section: state_section_to_bytes(&state.proof, &continuity),
+         shift_section: shift_stage_to_bytes(&shift.proof),
+         store_section: store_stage_to_bytes(&store.proof),
+-        shout_section: shout_stage_to_bytes(&shout_proof),
++        shout_section: crate::memstages::inventory::owner_to_bytes(&shout_proof),
+         mosaic_section: mosaic,
+         output: out,
+     })
+@@ -1301,9 +1288,13 @@
+         marith::layout::SegId::Rs2v.code(),
+         marith::layout::SegId::Rdv.code(),
+     ];
+-    let (regs_claims, _) = crate::memory_construction::verify(
++    let (regs_claims, _, reg_queries) = crate::memory_construction::verify_with_queries(
+         &mut ts, &regs_params, &regs_codes, &regs_section, &layout, false)
+         .map_err(|e| format!("TwistRegs: {e}"))?;
++    let reg_indices = crate::memstages::inventory::indices::IndexInputs::from_verified_captures(regs_params.n,
++        reg_queries.iter().map(|q| Ok(crate::memstages::inventory::indices::PortCapture {
++            cycle: q.point.clone(), bits: q.bits.clone().try_into().map_err(|_| "six register address bits")?,
++        })).collect::<Result<Vec<_>, String>>()?)?;
+     let a1_claims = crate::ecall_a1::verify(&mut ts, &layout, &a1_proof)?;
+     tmark("v_twist_regs");
+     // TwistRam.
+@@ -1425,20 +1416,6 @@
+         .unwrap();
+     let width = mvm::rom::RomRow::width_bits(a_rom) as u32;
+     let shout_st = ShoutStage::new(log_t, a_rom, width);
+-    let shout_proof = shout_stage_from_bytes(&p.shout_section)?;
+-    let (shout_claims, rom_claims) = crate::memstages::verify_shout(
+-        &shout_st,
+-        pc_spec.alloc.trailing_zeros() as usize,
+-        fetch_spec.alloc.trailing_zeros() as usize,
+-        marith::layout::SegId::Pc.code(),
+-        marith::layout::SegId::Fetch.code(),
+-        0,
+-        &shout_proof,
+-        &mut ts,
+-    )
+-    .map_err(|e| format!("Shout: {e}"))?;
+-    tmark("v_shout");
+-    // ---- identical claim assembly ----
+     let asm = assemble_claims(
+         &layout,
+         log_t,
+@@ -1463,22 +1440,21 @@
+         st.x_claim,
+         &st.lb,
+     );
+-    let mut stage_claims = asm.claims.clone();
+-    stage_claims.extend(a1_claims.iter().map(f_claim));
+-    stage_claims.extend(continuity_claims);
+-    stage_claims.extend(
+-        scan_claims
+-            .iter()
+-            .map(|c| {
+-                (
+-                    c.code,
+-                    c.point.iter().map(|&k| memwire::fk256(k)).collect(),
+-                    memwire::fk256(c.value),
+-                )
+-            })
+-            .collect::<Vec<(u32, Vec<F256>, F256)>>(),
+-    );
+-    stage_claims.extend(shout_claims);
++    use crate::memstages::inventory as shout_owner;
++    let a1_owner: Vec<_> = a1_claims.iter().map(f_claim).collect();
++    let scan_owner: Vec<_> = scan_claims.iter().map(f_claim).collect();
++    let catalog = shout_owner::Catalog::current(a_rom, log_t,
++        &stage_extra_lens(log_t, log_l2, a_rom), cm_g, vk.cm_rom)?;
++    let shout_proof = shout_owner::owner_from_bytes(&p.shout_section, lt)?;
++    let shout_discharge = shout_owner::verify_owned(
++        &catalog, &shout_st, shout_owner::PriorOwners {
++            vs: &claims, assembly: &asm.claims, a1: &a1_owner,
++            continuity: &continuity_claims, scan: &scan_owner,
++        }, &reg_indices, &shout_proof, &mut ts)?;
++    tmark("v_shout");
++    // ---- identical claim assembly ----
++    let stage_claims = shout_discharge.exact_common();
++    let rom_claims = shout_discharge.rom();
+     if std::env::var("MAGNETAR_MOSAIC_DEBUG").is_ok() {
+         eprintln!("VDUMPTOTAL {} vs {}", claims.len(), stage_claims.len());
+         for (c, pt, v) in stage_claims.iter() {
+@@ -1503,7 +1479,7 @@
+     let ram0_params_log = vk.log_words_ram;
+     let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
+         &extra, rom_params_log, ram0_params_log)?;
+-    crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,
++    crate::pcs::total::verify(a_rom, log_t, &extra, &[], &stage_claims,
+         crate::pcs::total::ProgramClaims { claims: &rom_claims, root: vk.cm_rom,
+             params_log_len: rom_params_log },
+         crate::pcs::total::ProgramClaims { claims: &iota_f, root: vk.cm_ram0,
