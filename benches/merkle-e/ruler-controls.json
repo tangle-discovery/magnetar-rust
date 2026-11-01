@@ -1,0 +1,34 @@
+[
+  {
+    "case": "correct output rejected for wrong workload",
+    "command": [
+      "python3",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/fibonacci.elf",
+      "--seeds",
+      "benches/merkle-e/baseline/run/seeds.json",
+      "--out",
+      "benches/merkle-e/ruler-negative"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 157, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 131, in main\n    assert native_count == vm.cycles and r.stdout.strip() == got.hex() == target.hex()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "case": "empty corpus cannot report PASS",
+    "command": [
+      "python3",
+      "benches/merkle-e/measure.py",
+      "--elf",
+      "guests/sha256-merkle-path.elf",
+      "--seeds",
+      "benches/merkle-e/empty-seeds.json",
+      "--out",
+      "benches/merkle-e/ruler-empty"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 157, in <module>\n    main()\n    ~~~~^^\n  File \"/home/agent/workspace/repo/benches/merkle-e/measure.py\", line 153, in main\n    print(f\"MERKLE_OUTPUTS_PASS rows={len(rows)} retired={min(r['retired'] for r in rows)}..{max(r['retired'] for r in rows)} strict4096={all(r['strict4096'] for r in rows)}\")\n                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: min() iterable argument is empty\n"
+  }
+]
