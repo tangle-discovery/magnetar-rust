@@ -64,7 +64,7 @@ Shout, active Mosaic batching, ring switching and PCS evaluation challenge calls
 
 ## Verification and recovery
 
-Locked offline release passed on Rust1.90.0. Seven Shout invariant/scenario tests passed, including zero/even/odd-three-hot rejection, malformed support, codec/high-limb rejection, split-witness common-table control and the two new binding/degree controls. Native current-prefix modified polynomial and invalid0*0=1 relation reject;34FIPS guest-output cases pass. Native component scenarios and canonical PCS/dualVS checks are recorded separately. No expensive e20 prove was launched.
+Locked offline release passed on Rust1.90.0. Seven Shout invariant/scenario tests passed, including zero/even/odd-three-hot rejection, malformed support, codec/high-limb rejection, split-witness common-table control and the two new binding/degree controls. Native current-prefix modified polynomial and invalid0*0=1 relation reject;34FIPS guest-output cases pass. Native11section flips, changed requested cycles/input/output and cross-key controls all reject(15scenarios); canonical early commonPCS, dualVirtualSpartan and three state/router high-limb checks pass. See[verification receipt](verification-receipt.json.md),[native trace](native-rejections.json.md) and[native fixture](native-fixture.json.md). No expensive e20 prove was launched.
 
 Native scripts/selfcheck.sh has an unconditional e20 prove. Full rerun is pending the prover-rate frozen f1b9fcf fixture and its hashes; inherited source464ca04 evidence is not that fixture. Root should run selfcheck using its authorized frozen-proof adapter and retain the substitution receipt. The present native controls are not a substitute for the full selfcheck or outside acceptance.
 
