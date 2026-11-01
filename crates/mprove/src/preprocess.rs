@@ -6,12 +6,12 @@
 //!   padded bit-column count next_pow2(width_bits) and minimum 2^13 bits.
 //!   Packing uses 128 consecutive row bits per K, with the canonical
 //!   subspace-Lagrange encoder; log_rows_rom=a_rom and cols_rom=logical width.
-//! - cm_RAM0: the initial DMEM bit table indexed bit + 64*word, two u64
-//!   words per K, minimum 128 words, using the same Lagrange encoder.
-//!   log_words_ram is the logical word count, not the packed K table length.
+//! - cm_RAM0: canonical sparse 128-bit (value, actual word address) records
+//!   from ram_init, minimum64slots, using the same Lagrange encoder.
+//!   log_words_ram is the sparse slot-count logarithm (packed K length).
 //! - Returned tables are EXACTLY those committed above. The standalone
 //!   rom_table/ram0_table helpers retain their historical logical views.
-//! Addresses beyond RAM0 use the existing zero-tail identity at proof time.
+//! Sparse initialization queries prove the full-address MLE by sumcheck.
 
 use crate::wire::Vk;
 use mfield::K;
@@ -54,16 +54,9 @@ pub fn rom_table(rom: &Rom) -> Vec<K> {
         .collect()
 }
 
-/// Initial RAM word table from the program's data segments.
-/// The committable initial-image window. Initial dseg data must fit in a
-/// dense word table (next_pow2 of the span); beyond this the commitment
-/// itself becomes impractical and the ELF is rejected CLEANLY instead of
-/// the old behavior — a flat span-sized allocation (wide-fuzz: a PT_LOAD
-/// at 0xFFFF0000 ending at 2^32 used to allocate a 4 GiB image and get the
-/// prover OOM-killed). Runtime accesses above 2^30 (the stack at
-/// SP_INIT = 0xFFFFF000) are unaffected: they alias consistently inside
-/// the 2^27-word RAM model and their initial value there is zero, which is
-/// exactly what the model claims.
+/// Allocation bound for the historical dense diagnostic views below.
+/// Production preprocessing and C3 use ram_init::SparseRam0 instead; this
+/// bound restricts neither real addresses nor the sparse initial-image ABI.
 pub const RAM0_MAX_WORDS: usize = 1 << 25;
 
 /// Sparse nonzero initial-image words by REAL word index (addr >> 3), plus
@@ -106,8 +99,7 @@ pub fn ram0_table(prog: &Program) -> Result<Vec<K>, String> {
     Ok(t)
 }
 
-/// Initial RAM word list (u64 view of the dseg image, zero-padded to the mpcs
-/// minimum word count 2^6 — the committed bit table's word axis).
+/// Historical dense diagnostic view. Not the production cm_RAM0 table.
 pub fn ram0_word_list(prog: &Program) -> Result<Vec<u64>, String> {
     let (sparse, max_idx) = ram0_sparse(prog)?;
     let target = (max_idx + 1).next_power_of_two().max(RAM0_MIN_WORDS);
@@ -152,8 +144,8 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
         // vk bytes must not move across the tensor landing.
         &mpcs::params::params_for_log_len_lagrange(rom_log - 7),
     );
-    let ram0_words = ram0_word_list(prog)?;
-    let ram0_bits = ram0_bit_table(&ram0_words);
+    let ram0 = crate::ram_init::SparseRam0::from_program(prog)?;
+    let ram0_bits = ram0.bit_table();
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
     let atable = mpcs::ringswitch::pack_bits(&ram0_bits);
     let (cm_ram0, _mat) = mpcs::commit::commit(
@@ -170,7 +162,7 @@ pub fn preprocess(prog: &Program) -> Result<Preprocessed, String> {
             log_rows_rom: rom.a_rom,
             cols_rom: width_bits as u32,
             cm_ram0,
-            log_words_ram: ram0_words.len().trailing_zeros(),
+            log_words_ram: ram0.log_slots() as u32,
             entry_micro_pc,
             machine_config_hash: crate::protocol3::machine_constraint_hash(rom.a_rom),
         },

@@ -12,9 +12,9 @@
 //! disclosed regime-3 load-forgery class), the halted/retired telescope
 //! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
 //! sub-word store increments to StoreCopy/flags/lowbits. The address
-//! one-hots' pinning to trace columns is the disclosed B1/B2 gap
-//! (pages/magnetar-rust/memory/blockers.md): their values are
-//! transcript-bound here; the R1CS pinning is the vm lead's marith work.
+//! one-hots are bound by memory_construction to the arithmetic trace
+//! ports and all29word-address bits. Sparse initial-image reductions
+//! leave obligations on the preprocessing commitment inside the total PCS.
 
 use crate::memstages::{
     build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
@@ -46,7 +46,7 @@ type MemField = F256;
 const MEM_ZERO: F256 = F256::ZERO;
 fn mem_bool(b: bool) -> F256 { if b { F256::ONE } else { F256::ZERO } }
 
-pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-v1";
+pub const C3_TRANSCRIPT: &str = "magnetar-m3-c3-requested-cycles-tape-f256-totalpcs-terminal-v5-a1full64-mem4-v1";
 
 /// Output geometry is public and is always derived from the full output,
 /// including when a proof has just been decoded from the legacy wire framing.
@@ -83,7 +83,7 @@ pub fn bind_c3_statement(
     let packed_g_log = l
         .checked_sub(mpcs::ringswitch::PACK_VARS)
         .ok_or("G too small for ring switching")? as u32;
-    let params_logs = [packed_g_log, rom_log - 7, vk.log_words_ram - 1];
+    let params_logs = [packed_g_log, rom_log - 7, vk.log_words_ram];
     if params_logs
         .iter()
         .any(|&n| !(6..=mpcs::params::MAX_LOG_LEN).contains(&n))
@@ -207,8 +207,6 @@ fn col_claim(
 struct Assembled {
     extra_codes: Vec<(u32, Vec<u8>)>,
     claims: Vec<(u32, Vec<F256>, F256)>,
-    /// Î claims against cm_RAM0: (point [q ‖ r_low], value).
-    iota: Vec<(Vec<MemField>, MemField)>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -219,8 +217,8 @@ fn assemble_claims(
     entry_micro_pc: u32,
     regs_claims: &[StageClaim],
     ram_claims: &[StageClaim],
-    ram_proof: &TwistStageProof,
-    log_words: usize,
+    _ram_proof: &TwistStageProof,
+    _log_words: usize,
     tape_claims: &[(u32, Vec<F256>, F256)],
     state_rho: &[MemField],
     state_cols: &[(u32, MemField)],
@@ -343,26 +341,11 @@ fn assemble_claims(
             *val,
         ));
     }
-    // Î claims (both sides derive them from the RAM proof struct).
-    let iota: Vec<(Vec<MemField>, MemField)> = (0..=1)
-        .map(|k| {
-            let src = if k == 0 {
-                &ram_proof.i2[0].rho
-            } else {
-                &ram_proof.i3.rho
-            };
-            let pt = &src[..log_words.min(memwire::RAM_A)];
-            (
-                [ram_proof.q.clone(), pt.to_vec()].concat(),
-                ram_proof.ram0_iota[k],
-            )
-        })
-        .collect();
     let _ = t;
     Assembled {
         extra_codes: Vec::new(),
         claims,
-        iota,
+
     }
 }
 
@@ -638,80 +621,6 @@ pub fn prove_c3_with_records(
         .ok_or("no halted record")?
         .retired;
     budget.check_retired(retired)?;
-    // [wide-fuzz RAM-alias] The TwistRam memory argument addresses 2^27
-    // words; a runtime access at ≥ 2^30 bytes (e.g. the stack at SP_INIT)
-    // aliases to its word index mod 2^27 — sound and green as long as NO
-    // OTHER access (or initial dseg word) maps to the same cell from a
-    // DIFFERENT real address, because the engine keeps distinct real
-    // addresses distinct. Detect any collision and reject cleanly (the
-    // guest is unprovable in this model, e.g. stores at 0x80000000 and
-    // 0xC0000000 both alias word 0).
-    {
-        use mvm::rom::class_lane::*;
-        const RAM_MASK: u64 = (1u64 << 27) - 1;
-        // cell word-index -> owning real word-index
-        let mut cell_real: std::collections::HashMap<u64, u64> = std::collections::HashMap::new();
-        let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
-                         real: u64,
-                         what: &str|
-         -> Result<(), String> {
-            let m = real & RAM_MASK;
-            match cell_real.get(&m) {
-                Some(&prev) if prev != real => Err(format!(
-                    "{what} at real word {real:#x} aliases RAM cell {m:#x} already \
-                     held by real word {prev:#x} (addresses differing by a multiple \
-                     of 2^30 bytes cannot be distinguished by the memory argument)"
-                )),
-                _ => {
-                    cell_real.insert(m, real);
-                    Ok(())
-                }
-            }
-        };
-        for &(base, ref bytes) in prog.dsegs.iter() {
-            if bytes.is_empty() {
-                continue;
-            }
-            // RAM cell 0 is the proof model's default read/write port on
-            // non-memory rows (read/write address 0): the trace's RamR/
-            // RamWv are zero there, so a NONZERO initial word at cell 0
-            // can never be proven. Same for a store that makes cell 0
-            // nonzero (checked below).
-            if base == 0 && bytes.iter().any(|&b| b != 0) {
-                return Err(
-                    "nonzero initial data at address 0..8 occupies RAM cell 0, the \
-                     memory model's default port on non-memory rows (unprovable)"
-                        .into(),
-                );
-            }
-            let w0 = (base as u64) >> 3;
-            let w1 = ((base as u64 + bytes.len() as u64 - 1) >> 3) as u64;
-            for w in w0..=w1 {
-                claim(&mut cell_real, w, "initial data segment word")?;
-            }
-        }
-        for rec in records.iter() {
-            match rec.row.class {
-                STORE => {
-                    if rec.ram_wv != 0 && ((rec.ram_wa as u64) >> 3) & RAM_MASK == 0 {
-                        return Err(format!(
-                            "store at {:#x} makes RAM cell 0 nonzero; cell 0 is the \
-                             memory model's default port on non-memory rows (unprovable)",
-                            rec.ram_wa
-                        ));
-                    }
-                    let real = ((rec.ram_wa as u64) & !7) >> 3;
-                    claim(&mut cell_real, real, "store")?;
-                }
-                LOAD => {
-                    let addr = rec.rs1v.wrapping_add(rec.row.imm) & 0xFFFF_FFFF;
-                    let real = (addr & !7) >> 3;
-                    claim(&mut cell_real, real, "load")?;
-                }
-                _ => {}
-            }
-        }
-    }
     let mut sys = build_vs_with_records(prog, &records, input)?;
     tmark("build_vs");
     rmark("build_vs");
@@ -758,9 +667,8 @@ pub fn prove_c3_with_records(
         marith::layout::SegId::Rs2v.code(),
         marith::layout::SegId::Rdv.code(),
     ];
-    let words = crate::preprocess::ram0_word_list(prog)?;
-    let log_words = words.len().trailing_zeros() as usize;
-    memwire::attach_ram0(&mut w_mem, &words, log_words);
+    let ram0 = crate::ram_init::SparseRam0::from_program(prog)?;
+    let log_words = ram0.log_slots();
     let ram_params = TwistStageParams {
         a: memwire::RAM_A,
         d: memwire::RAM_D,
@@ -932,7 +840,8 @@ pub fn prove_c3_with_records(
         }
     }
     // ---- STAGE 2: TwistRegs ----
-    let mut regs = memwire::twist_stage_prove(&mut ts, &w_mem.regs, &regs_params, &[], regs_codes);
+    let (mut regs, regs_section, _) = crate::memory_construction::prove(
+        &mut ts, &w_mem.regs, &regs_params, None, regs_codes, &layout, &sys.w_rows)?;
     regs.aux.clear();
     // Authenticate all64 x11 bits before each cycle from the same register writes.
     let a1_base = layout.col_base(marith::layout::SegId::Alu) as usize
@@ -945,7 +854,8 @@ pub fn prove_c3_with_records(
     tmark("twist_regs");
     rmark("twist_regs");
     // ---- STAGE 3: TwistRam ----
-    let mut ram = memwire::twist_stage_prove(&mut ts, &w_mem.ram, &ram_params, &words, ram_codes);
+    let (mut ram, ram_section, iota_f) = crate::memory_construction::prove(
+        &mut ts, &w_mem.ram, &ram_params, Some(&ram0), ram_codes, &layout, &sys.w_rows)?;
     ram.aux.clear();
     tmark("twist_ram");
     rmark("twist_ram");
@@ -1152,11 +1062,8 @@ pub fn prove_c3_with_records(
     drop(records);
     drop(std::mem::take(&mut sys.w_rows));
     let rom_log = rom_bits.len().trailing_zeros() as u32;
-    let ram0_bits = crate::preprocess::ram0_bit_table(&words);
+    let ram0_bits = ram0.bit_table();
     let ram0_log = ram0_bits.len().trailing_zeros() as u32;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
-        .map(|(p,v)| (p.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
-        .collect();
     let total = crate::pcs::total::open(prepared, &vs_claims, &stage_claims,
         crate::pcs::total::ProgramTable { bits: &rom_bits, claims: &rom_claims,
             params_log_len: rom_log - 7, root: vk.cm_rom },
@@ -1173,8 +1080,9 @@ pub fn prove_c3_with_records(
         retired: retired as u32,
         log_l2,
         vs_section: vs_proof_to_bytes(&vs_proof),
-        regs_section: crate::ecall_a1::register_section(&regs.proof, &a1_proof),
-        ram_section: memwire::twist_stage_to_bytes(&ram.proof),
+        regs_section: crate::ecall_a1::register_section_bytes(
+            &crate::memory_construction::to_bytes(&regs_section), &a1_proof),
+        ram_section: crate::memory_construction::to_bytes(&ram_section),
         tape_section: tape_stage_to_bytes(&tape_proof),
         scan_section: memwire::twist_stage_to_bytes(&scan.proof),
         state_section: state_section_to_bytes(&state.proof, &continuity),
@@ -1202,12 +1110,12 @@ pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)
         }
     }
     out.push((memwire::AUX_INC_REGS, lt + 6));
-    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
+    // RAM: all 29 real word bits plus the idle bit, split in equal chunks.
     for s in 0..2 {
         for i in 0..memwire::RAM_D {
             out.push((
                 memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32,
-                lt + 9,
+                lt + memwire::RAM_A / memwire::RAM_D,
             ));
         }
     }
@@ -1377,7 +1285,7 @@ fn verify_c3_inner(
     let lt = log_t as usize;
     // TwistRegs.
     let (regs_bytes, a1_proof) = crate::ecall_a1::split_register_section(&p.regs_section, &layout)?;
-    let regs_proof = memwire::twist_stage_from_bytes(regs_bytes)?;
+    let regs_section = crate::memory_construction::from_bytes(regs_bytes)?;
     let regs_params = TwistStageParams {
         a: memwire::REGS_A,
         d: memwire::REGS_D,
@@ -1393,12 +1301,14 @@ fn verify_c3_inner(
         marith::layout::SegId::Rs2v.code(),
         marith::layout::SegId::Rdv.code(),
     ];
-    let regs_claims = memwire::twist_stage_verify(&mut ts, &regs_params, &regs_codes, &regs_proof)
+    let (regs_claims, _) = crate::memory_construction::verify(
+        &mut ts, &regs_params, &regs_codes, &regs_section, &layout, false)
         .map_err(|e| format!("TwistRegs: {e}"))?;
     let a1_claims = crate::ecall_a1::verify(&mut ts, &layout, &a1_proof)?;
     tmark("v_twist_regs");
     // TwistRam.
-    let ram_proof = memwire::twist_stage_from_bytes(&p.ram_section)?;
+    let ram_section = crate::memory_construction::from_bytes(&p.ram_section)?;
+    let ram_proof = &ram_section.twist;
     let log_words = vk.log_words_ram as usize;
     let ram_params = TwistStageParams {
         a: memwire::RAM_A,
@@ -1414,7 +1324,8 @@ fn verify_c3_inner(
         marith::layout::SegId::RamR.code(),
         marith::layout::SegId::RamWv.code(),
     ];
-    let ram_claims = memwire::twist_stage_verify(&mut ts, &ram_params, &ram_codes, &ram_proof)
+    let (ram_claims, iota_f) = crate::memory_construction::verify(
+        &mut ts, &ram_params, &ram_codes, &ram_section, &layout, true)
         .map_err(|e| format!("TwistRam: {e}"))?;
     tmark("v_twist_ram");
     // TwistTape.
@@ -1589,10 +1500,7 @@ fn verify_c3_inner(
         .trailing_zeros() as u32;
     let rom_params_log = rom_log - 7;
     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
-    let ram0_params_log = vk.log_words_ram - 1;
-    let iota_f: Vec<(Vec<F256>, F256)> = asm.iota.iter()
-        .map(|(pt,v)| (pt.iter().map(|&x| memwire::fk256(x)).collect(), memwire::fk256(*v)))
-        .collect();
+    let ram0_params_log = vk.log_words_ram;
     let total = crate::pcs::total::from_bytes(&p.mosaic_section, a_rom, log_t,
         &extra, rom_params_log, ram0_params_log)?;
     crate::pcs::total::verify(a_rom, log_t, &extra, &claims, &stage_claims,

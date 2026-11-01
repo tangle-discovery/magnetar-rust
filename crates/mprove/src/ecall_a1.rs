@@ -229,10 +229,16 @@ impl A1Proof {
 /// both the existing register argument and this third-read argument.
 pub fn register_section(regs: &crate::memwire256::TwistStageProof, a1: &A1Proof) -> Vec<u8> {
     let first = crate::memwire256::twist_stage_to_bytes(regs);
+    register_section_bytes(&first, a1)
+}
+
+/// Preserve the complete owning register construction inside the A1 envelope.
+/// In particular, MEM4 address proofs must not be replaced by their inner Twist.
+pub fn register_section_bytes(first: &[u8], a1: &A1Proof) -> Vec<u8> {
     let second = a1.to_bytes();
     let mut out = b"RGA1v001".to_vec();
     put_u32(&mut out, first.len() as u32);
-    out.extend_from_slice(&first);
+    out.extend_from_slice(first);
     put_u32(&mut out, second.len() as u32);
     out.extend_from_slice(&second);
     out
