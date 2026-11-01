@@ -414,5 +414,17 @@ fn column_claims(
         .collect()
 }
 
+/// Access the existing full-layout source-column adapter. Callers derive
+/// absolute columns from their public relation; this does not compact or
+/// change the root-owned exact-component identity policy.
+pub fn trace_column_claims(layout: &Layout, columns: &[u32], rho: &[F], values: &[F])
+    -> Result<Vec<(u32, Vec<F>, F)>, String>
+{
+    if columns.len() != values.len() || rho.len() != layout.log_t as usize {
+        return Err("source trace-column dimensions".into());
+    }
+    column_claims(layout, columns, rho, values)
+}
+
 /// Shared with the root's already checked A1 component-selector ABI.
 pub const EXACT_COMPONENT: u32 = 0x8000_0000;

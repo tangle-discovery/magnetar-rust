@@ -10,6 +10,7 @@ pub mod address_bind;
 pub mod budget;
 pub mod c3;
 pub mod engine;
+pub mod harvard_guard;
 pub mod ecall_a1;
 pub mod ledger;
 pub mod memshape256;
