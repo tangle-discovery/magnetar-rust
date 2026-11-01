@@ -1,0 +1,1 @@
+{"argv":["git","-C","repo","push"],"sha":"73f12ed8c9515a7a27a6d310c19bd849f983cf91","exit_code":0,"stdout":"","stderr":"To https://github.com/tangle-discovery/magnetar-rust.git\n * [new reference]     runs/magnetar-rust-sandbox-20261101d/sandbox-1158b2cefcad -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-1158b2cefcad\n"}
