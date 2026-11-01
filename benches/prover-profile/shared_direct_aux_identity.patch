@@ -1,0 +1,11 @@
+--- a/crates/mprove/src/pcs/direct.rs
++++ b/crates/mprove/src/pcs/direct.rs
+@@ -53,7 +53,7 @@
+         }
+         for &(code, len) in extra {
+             if code < 100 || code & crate::ecall_a1::EXACT_COMPONENT != 0
+-                || codes.contains(&code) || len < 1 || len > 43 {
++                || codes.iter().zip(&lens).any(|(&c,&l)|c==code && l==len) || len < 1 || len > 43 {
+                 return Err("direct PCS: auxiliary identity/dimension".into());
+             }
+             codes.push(code);

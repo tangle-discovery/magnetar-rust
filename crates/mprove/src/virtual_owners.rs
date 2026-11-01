@@ -50,7 +50,11 @@ pub struct Proof {
     pub state: Vec<virtual_state::StateEvaluationProof>,
 }
 pub struct Claims {
-    /// All direct VS and owner residuals, with full-layout exact indices.
+    /// Complete direct VS subsequence, still in row-first VS coordinates.
+    /// The shared PCS owns its conversion into committed coordinates.
+    pub direct_vs: Vec<VirtualClaim>,
+    /// Owner residuals retain ORIGINAL full-layout exact indices. Pass them
+    /// unchanged to pcs::direct; never remap them before that shared seam.
     pub direct: Vec<StageClaim>,
     pub rom: Vec<(Vec<F>, F)>,
     pub initial: Vec<(Vec<F>, F)>,
@@ -72,7 +76,7 @@ pub fn prove(
     let (bytecode, rom) = virtual_bytecode::prove(ts, &layout, &mut inventory, w.ohf, w.rom)?;
     let state =
         virtual_state::prove_inventory(ts, &layout, params.entry_micro_pc, &mut inventory, w.bits)?;
-    let direct = inventory.finish_exact()?;
+    let (direct_vs, direct) = inventory.finish()?;
     Ok((
         Proof {
             shift,
@@ -82,6 +86,7 @@ pub fn prove(
             state,
         },
         Claims {
+            direct_vs,
             direct,
             rom,
             initial,
@@ -107,8 +112,9 @@ pub fn verify(
         &mut inventory,
         &proof.state,
     )?;
-    let direct = inventory.finish_exact()?;
+    let (direct_vs, direct) = inventory.finish()?;
     Ok(Claims {
+        direct_vs,
         direct,
         rom,
         initial,
