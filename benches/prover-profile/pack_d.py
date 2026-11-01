@@ -4,6 +4,7 @@
 Run after the native profile and honest assessment have completed. Each encoded
 file has its own raw/compressed digests and exact reconstruction path.
 """
+import argparse
 import base64
 import gzip
 import hashlib
@@ -45,4 +46,8 @@ def main():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=OUT)
+    args = parser.parse_args()
+    OUT = args.out.resolve()
     main()

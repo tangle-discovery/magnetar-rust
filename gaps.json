@@ -81,5 +81,13 @@
       "ligerito-evaluation"
     ],
     "evidence": "Run d source inspection found evalarg::verify used a terminal scalar supplied after all challenges without an independent oracle evaluation. Root implements the paper bottom-vector disclosure before final row queries and genuine terminal MLE check, with versioned C3 domain. Local PCS125tests plus conditional/terminal integration scenarios pass; full merged native release controls, exact byte accounting and independent review remain pending. This is a new required premise, not a parameter deficit; full-system established bits stay0. docs/noninteractive-security-d.md and crates/mpcs/tests/terminal_binding_d.rs."
+  },
+  {
+    "id": "ram-address-projection",
+    "claims": [
+      "twist-ram",
+      "reference-rv64i"
+    ],
+    "evidence": "Source audit at442edfa: commission ABI admits byte addresses below2^32; mvm Mem keys areu32, but memwire256 RAM_A27 and ram_word_addr/load_word_addr mask word addresses to27bits (30bytebits), marith trace masks addresses to30bits, and s2 store.wa constrains bits3..<30 only. Global32bit memory semantics are not established by this projection. RAM0_MAX_WORDS2^25 also rejects otherwise ABI-allowed sparse high-address nonzero images. No invalid-accepted-proof demonstration is produced. Restore faithful32bit byte/29bit word addressing and initializer coverage without lowering ABI; derive new geometry/error/claim mappings and rerun native/reference gates. Existing15guest evidence and performance profiles retain their narrow source/workload scope."
   }
 ]

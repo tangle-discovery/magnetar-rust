@@ -1,0 +1,9 @@
+rustup toolchain list && rustc -Vv
+exit 127: /bin/bash: rustup: command not found
+Checked /home/agent/.cargo/bin, /home/agent/.rustup/toolchains, /opt/toolchains, /opt/cache, /usr/bin, /usr/local/bin: no Rust toolchain found.
+ps -p 11205 -o pid,ppid,stat,lstart,args
+exit 1: header only; PID absent.
+Canonical physical Sandbox retention cannot be confirmed; current native hostname and worker branch identity differ from baseline. Same CPU quota 800000/100000 and memory 17179869184. Proceed as source/input matched diagnostic with physical-host comparison unqualified.
+
+git -C repo commit -m "Prepare isolated repaired-source profile and retain continuity limits"
+exit128: Author identity unknown; fatal: unable to auto-detect email address. Next: configure repository-local identity from inherited author; no source change.

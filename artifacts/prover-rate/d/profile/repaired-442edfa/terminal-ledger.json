@@ -1,0 +1,249 @@
+{
+  "status": "REPAIRED_WIRE_ACCOUNTING_PASS",
+  "before": {
+    "total_bytes": 905332,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "request",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 11788
+      },
+      {
+        "name": "registers",
+        "offset": 11820,
+        "bytes": 96564
+      },
+      {
+        "name": "RAM",
+        "offset": 108388,
+        "bytes": 118208
+      },
+      {
+        "name": "tape",
+        "offset": 226600,
+        "bytes": 40316
+      },
+      {
+        "name": "scan",
+        "offset": 266920,
+        "bytes": 43824
+      },
+      {
+        "name": "state",
+        "offset": 310748,
+        "bytes": 4344
+      },
+      {
+        "name": "shift",
+        "offset": 315096,
+        "bytes": 7940
+      },
+      {
+        "name": "store",
+        "offset": 323040,
+        "bytes": 8528
+      },
+      {
+        "name": "Shout",
+        "offset": 331572,
+        "bytes": 7604
+      },
+      {
+        "name": "Mosaic",
+        "offset": 339180,
+        "bytes": 566152
+      }
+    ],
+    "proof_sha256": "600d655f9dba6b2eefef5fc8de9b2be0ad9bdf709e8fa972c98377d7292a612f"
+  },
+  "after": {
+    "total_bytes": 1111412,
+    "framing_bytes": 60,
+    "sections": [
+      {
+        "name": "request",
+        "offset": 20,
+        "bytes": 4
+      },
+      {
+        "name": "VS",
+        "offset": 28,
+        "bytes": 11788
+      },
+      {
+        "name": "registers",
+        "offset": 11820,
+        "bytes": 96564
+      },
+      {
+        "name": "RAM",
+        "offset": 108388,
+        "bytes": 118208
+      },
+      {
+        "name": "tape",
+        "offset": 226600,
+        "bytes": 40316
+      },
+      {
+        "name": "scan",
+        "offset": 266920,
+        "bytes": 43824
+      },
+      {
+        "name": "state",
+        "offset": 310748,
+        "bytes": 4344
+      },
+      {
+        "name": "shift",
+        "offset": 315096,
+        "bytes": 7940
+      },
+      {
+        "name": "store",
+        "offset": 323040,
+        "bytes": 8528
+      },
+      {
+        "name": "Shout",
+        "offset": 331572,
+        "bytes": 7604
+      },
+      {
+        "name": "Mosaic",
+        "offset": 339180,
+        "bytes": 772232
+      }
+    ],
+    "proof_sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114"
+  },
+  "delta_bytes": 206080,
+  "openings": [
+    {
+      "name": "G",
+      "packed_log": 26,
+      "before_dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "after_dims": [
+        [
+          20,
+          6
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "before_ligerito_bytes": 502624,
+      "after_ligerito_bytes": 710016,
+      "terminal_offset": 933016,
+      "terminal_bytes": 131072,
+      "terminal_sha256": "8fead997252d5c86cde78811eba5cc0af18d643975d19e46b972ecdcd9a6d6de",
+      "terminal_rejection": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-G.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/public.json"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "name": "ROM",
+      "packed_log": 7,
+      "before_dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "after_dims": [
+        [
+          0,
+          7
+        ]
+      ],
+      "before_ligerito_bytes": 18560,
+      "after_ligerito_bytes": 17216,
+      "terminal_offset": 1091912,
+      "terminal_bytes": 32,
+      "terminal_sha256": "0a3d20d83ef925f5e5d11f501e64ea0b359825e95651796d04d407937145a1d2",
+      "terminal_rejection": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-ROM.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/public.json"
+        ],
+        "exit_code": 1
+      }
+    },
+    {
+      "name": "RAM0",
+      "packed_log": 6,
+      "before_dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "after_dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "before_ligerito_bytes": 8992,
+      "after_ligerito_bytes": 9024,
+      "terminal_offset": 1111348,
+      "terminal_bytes": 32,
+      "terminal_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "terminal_rejection": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/vk.bin",
+          "--cycles",
+          "1048576",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-RAM0.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/e20/public.json"
+        ],
+        "exit_code": 1
+      }
+    }
+  ],
+  "root_domain": "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4",
+  "scope": "exact bytes and native rejection only; full security bits remain 0"
+}

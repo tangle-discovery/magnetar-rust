@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Restore the committed evidence archive and verify every raw digest."""
+import argparse
 import base64
 import gzip
 import hashlib
@@ -32,4 +33,8 @@ def main():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=OUT)
+    args = parser.parse_args()
+    OUT = args.out.resolve()
     main()

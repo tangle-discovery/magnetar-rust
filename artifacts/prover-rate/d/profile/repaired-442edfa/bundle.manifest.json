@@ -1,0 +1,763 @@
+{
+  "format": "tar.xz/base64",
+  "archive_sha256": "0629b1407bcc7e4655e7ebc63815294458953a1d273f70ff91ac1032706484e8",
+  "base64_sha256": "80b2cecb037ea6866ab9d2a91343a42f0eccbc009f8943c344c8d13ea5f07d22",
+  "files": [
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/archive_repaired.py",
+      "bytes": 3108,
+      "sha256": "b16bcfaf7ddf0f9016cf8ab6b009aff04dee2b14fc7d47633a489dbe9f28ff41",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/assessment-partial.log",
+      "bytes": 156,
+      "sha256": "99598d4898600b369b723525d92ebdf5bfe55ecb1f7662703b6110673ee8a3b9",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/assessment.log",
+      "bytes": 37,
+      "sha256": "3a020886821f280581b8c17aa0a6a814f76555c56fb10f734791a317417f5655",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/baseline-archive-check.log",
+      "bytes": 22,
+      "sha256": "737928cff24b734891131c6d7b9678a8ba32785ee258cc5cb2031c1980523530",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/build.log",
+      "bytes": 37374,
+      "sha256": "ee0f652a16d96b84a99c53bbcfdbb1fade46f09160c3fd67031fe32278cd206e",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/calibration.json",
+      "bytes": 1613,
+      "sha256": "b629fc99361e5ef56e0f135483683a01e7c3d8b5ecdc55db38ee7d8ca78f3e68",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/checkpoint-launch.json",
+      "bytes": 538,
+      "sha256": "1cf83670fff79c7005fbf40a116798d598ace654dd2dd0b7d949b94d2df79be5",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/events.jsonl",
+      "bytes": 3299,
+      "sha256": "8610df9f95965fb8daae705e5673d68e35127bd7c52df5d5a2139aa7c7a6ff9c",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/final.json",
+      "bytes": 948,
+      "sha256": "1c3fe2d2d4e383cbe0090faa62ad8a8c4119a2b6262c9540dc09d500a2acd6a1",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/meta.json",
+      "bytes": 24945,
+      "sha256": "c83d7d856e4cba724a069fdee808e047265d6fd103afa0e1dbeabfd529f8e050",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/samples.jsonl",
+      "bytes": 3968,
+      "sha256": "788cbf1d5e33c8e95acb1ce2463d9b5b5eaa1c97a5842e83169eb975749b91d7",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/stderr.log",
+      "bytes": 478,
+      "sha256": "82c3483ca26f1ac9a84d46e14bd5b5ec6c4f7ee80ee5296481f12186b1327136",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/full.log",
+      "bytes": 868,
+      "sha256": "2bb336dd9426e316aec8f65f0e47ba1e533bcc6b6727b3be22bd137100ea956b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/events.jsonl",
+      "bytes": 3298,
+      "sha256": "e6eb52ba5f3dfdab71d052e148dff0b806e3d60f436651c9116ef21cab02699c",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/final.json",
+      "bytes": 957,
+      "sha256": "49cdc66c721a99222cb47e25c1a5d50948785e843f58dbbf4db5251bcba91873",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/meta.json",
+      "bytes": 24948,
+      "sha256": "9839d64efed229c2a85360d3d12b0fe8690860233eded2a14cf7c9b727282c60",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/samples.jsonl",
+      "bytes": 4080,
+      "sha256": "3660be1d2d0451c28992d6056c352795c8fbe5a0434c6e3a9a4a89b0c52aae6b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/stderr.log",
+      "bytes": 478,
+      "sha256": "82c3483ca26f1ac9a84d46e14bd5b5ec6c4f7ee80ee5296481f12186b1327136",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/nonzero.log",
+      "bytes": 877,
+      "sha256": "42afe3df60fd6073dbf376bb11c752ff01be67028992d7ef50e214a3ea37796b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/receipt.json",
+      "bytes": 5870,
+      "sha256": "39036f384d94b0a12b18afefb1c0f9dd903b17956ef3f9e5658befab48cc1160",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/events.jsonl",
+      "bytes": 222,
+      "sha256": "af8a5b3a80056afb5bdf321152acd91d30c79bb2e8e892fe0275edc924d569c7",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/final.json",
+      "bytes": 960,
+      "sha256": "68034e186a77b297cc675a1f36b7b58327281e3c8fa856019829ec778e0c217e",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/meta.json",
+      "bytes": 24948,
+      "sha256": "0e12413f442c91c119fd29528d307a064ab6f691676af7c0d440724ced23df3a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/samples.jsonl",
+      "bytes": 327,
+      "sha256": "dc3592cb09901507de49bdc376a70548b469958e45432f4dd717e50981a7ddd6",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/stderr.log",
+      "bytes": 49,
+      "sha256": "5c291d52d9dcfd8ae2e8f4466caded3a4a9bc10f4f8e12ac00487b4f882a02d3",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls/verdict.log",
+      "bytes": 880,
+      "sha256": "be81ed875264f08fa09b0169c51008c8f15112c6779a106c7d09630627aad4ba",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/collector-controls.log",
+      "bytes": 34,
+      "sha256": "59cac326c9bd10f0468cb035ff51eddc1af4fd13c085d468b10bbc4de82033e4",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/comparison.json",
+      "bytes": 11402,
+      "sha256": "f8ca05801339af982b3adca1fd016be30cfd15a6023c3f37ebeaec03acdddbb2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/check-binding",
+      "bytes": 5332928,
+      "sha256": "4302577efb9e31f7bc564ef44753f79665b67ef9a335bc0ba522f936a3a87243",
+      "mode": 493
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-3.log",
+      "bytes": 38,
+      "sha256": "d6de451de24fff0ae4c62421edc628cc1b46970065d40f9051af00ad0fdab334",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-4.log",
+      "bytes": 151,
+      "sha256": "67cd89402438c34a73a3228e8cfae03492a8057c5382a12b327f1dafe17dd29a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/command-5.log",
+      "bytes": 93,
+      "sha256": "e69541d2aa362adfa68eebadfb002b1da9bc7a857010a88692b0e5e6f56ed2ac",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/input.bin",
+      "bytes": 32,
+      "sha256": "17c2a9d7e28dcaa178207003f8aa64c54df8e594fcd8c93ebb31dd51634edff8",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/modified.bin",
+      "bytes": 480244,
+      "sha256": "ca9547e0f6fcac360f68d3b4b9b6826a62bf629a6adf1b678e7683de7f311ad7",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/proof.bin",
+      "bytes": 480244,
+      "sha256": "842f1abf8cc8857cf7212702cf4b9f841fa071c1cd5a55d98e476b5bf8730ae2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/public.json",
+      "bytes": 187,
+      "sha256": "a00735c439fbbdb1ec412824f0171708eab2bbff2e99a2d80ad9a6bbb5efb33e",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/receipt.json",
+      "bytes": 5761,
+      "sha256": "e96ae0766516e5db81a053d068b29faf7c98a5b48397929156d8ad6279000876",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding/vk.bin",
+      "bytes": 155,
+      "sha256": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/current-binding.log",
+      "bytes": 179,
+      "sha256": "c793a436f922919339c24f79e8cf3f19bc047dbe8efdcefe984234f259070e4f",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/assessment.json",
+      "bytes": 10179,
+      "sha256": "64e243489208939e2bd9f433d64c0ec201ec98b70a6d000ad37bc55668b18093",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/controller.log",
+      "bytes": 891,
+      "sha256": "b15640f706fc2e108f76117992c019f2c44a8accb76330fec39a8fb56ba5c93c",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/different-program-key.log",
+      "bytes": 85,
+      "sha256": "ede7944777c17aee90c12853052434f4021cf0ebd1fb64e21071461d09d4f6d0",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/different-request.log",
+      "bytes": 126,
+      "sha256": "ae40bd6688cf4a4ad14578496a1ee22dd8e73bf1075176fa965e5a422a3282f4",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-output.log",
+      "bytes": 93,
+      "sha256": "59a836684b9c87f252009d478695b571edca16d2f9883242a4dbcf971d545959",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-proof.bin",
+      "bytes": 1111412,
+      "sha256": "4e79fb4a27c63ea77c3b5d95849f847dd33afcc03d4853ad5cef5cb445a82023",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-proof.log",
+      "bytes": 98,
+      "sha256": "936361c7c736a346e0fcdfcefde5426d671f0260b7fa91a84dba00cd3537a19d",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-public.json",
+      "bytes": 187,
+      "sha256": "19601cfcf197d62965fffe6588c8a39a30a181586a4cd5d5f3e3d5118f58613a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-G.bin",
+      "bytes": 1111412,
+      "sha256": "27921f65f819465bb89b1527ff75bb8eca2a8034d857854973864f24c494b58a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-G.log",
+      "bytes": 98,
+      "sha256": "8e00becd30aada7ca839d0856485180c9c6ed80aac919b8105e457509850a140",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-RAM0.bin",
+      "bytes": 1111412,
+      "sha256": "15338cfa4b92e2ed77bf14211891d0b747d072d69415ba4a412e3c0eb3dd0523",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-RAM0.log",
+      "bytes": 103,
+      "sha256": "4cff1f5e7b70d06f2fceb5c0df65bf8679b065d14d2e6bfce13373a458225a87",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-ROM.bin",
+      "bytes": 1111412,
+      "sha256": "04faa99d5069d8f7d2d2ddacf0f21fed513ad1317bd003229a1cbf1e371b3e67",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/modified-terminal-ROM.log",
+      "bytes": 103,
+      "sha256": "9588035b2d13c24db06490e25b8f14f0c98f0a8d295c1e96d7eb32e145c36eef",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/events.jsonl",
+      "bytes": 132793,
+      "sha256": "31837430bfdd5e91199e5e1069a5f107a665137bd8e2a95afbb595bad5abef49",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/final.json",
+      "bytes": 971,
+      "sha256": "69de4957e081340f986f429284d1b2492ba2acd6120389b1a342354659cba7dd",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/meta.json",
+      "bytes": 27344,
+      "sha256": "f5bea63f0e9f6f15c4d04dc3a897f58fec3a9b1ccc1637398b6b02b3de173b31",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/partial.json",
+      "bytes": 257,
+      "sha256": "b613cf8510f8bf8634123076054d59f79e8a520e5ed3b8d2fda664d9b942616a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/samples.jsonl",
+      "bytes": 2942894,
+      "sha256": "877bd5d4cc416fdb02f7f01054853a847442416b25036375e9968d8c5f7b13dd",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/stderr.log",
+      "bytes": 37127,
+      "sha256": "6f2f56144e1dcdf45beda874f1ab5d864fecaa25d42e2b479a6d72f84b5eb0cc",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/native/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/preprocess.log",
+      "bytes": 280,
+      "sha256": "a180ce727f7fcbc73fd69ceca4406b05855227060c74df8e642410cb2bdfce3b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/proof.bin",
+      "bytes": 1111412,
+      "sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/public.json",
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/receipt.json",
+      "bytes": 5606,
+      "sha256": "e34744b88991f69284eb19604e03189b1c55cd772691b2a2c98cf98b4e53a402",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/stages.json",
+      "bytes": 5740,
+      "sha256": "efffbccaf8c33c8a1d6869873102eacbf9edddb0f966bc9e6ead3d25cca0f587",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/trace-work.txt",
+      "bytes": 2957,
+      "sha256": "fc883f773249e230b35c88f62ba92c92b8ffa09daf08f9a19eaeed0c1a342cdc",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/trace.json",
+      "bytes": 268,
+      "sha256": "7babca0e590cc99aa2cebe95b6f62ccf90875e82a61040f512dd06244b448842",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify-assessment.log",
+      "bytes": 38,
+      "sha256": "bda46cf2a6f0ea34ac50c602e497bcc50ac4d564cb412aff69f473f94e0eb518",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify-inputs/proof.bin",
+      "bytes": 1111412,
+      "sha256": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify-inputs/public.json",
+      "bytes": 187,
+      "sha256": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify-inputs/vk.bin",
+      "bytes": 155,
+      "sha256": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/verify.log",
+      "bytes": 3049,
+      "sha256": "4a40f6470e3d967b9eaad1f49aef1e622f2f5978d5286eefc391a574122fbe61",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20/vk.bin",
+      "bytes": 155,
+      "sha256": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/e20-run.log",
+      "bytes": 3053,
+      "sha256": "bb145ec017c399bcf6c6b432b121637fb3483ab10a8b92cf0e6c601054bdf0cb",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/freeze-summary.json",
+      "bytes": 2666,
+      "sha256": "8eaf11d2cde4a8e3ac7b1c16971e2ece095a21f35543c793c1fbeab57258dc9e",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/freeze.json",
+      "bytes": 248154,
+      "sha256": "ed5948e3540b0ce885aad8d999d9fd6372deebd57e70a91adf93ba34028202d6",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/freeze.log",
+      "bytes": 803,
+      "sha256": "aa92aef5e65f5c62bc46af677d12c4d7c557bc1e8a37acaad3e078ce2bafcdcd",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-preprocess",
+      "bytes": 1364744,
+      "sha256": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+      "mode": 365
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-prove",
+      "bytes": 3839472,
+      "sha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "mode": 365
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+      "bytes": 1972536,
+      "sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "mode": 365
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/trace-receipt",
+      "bytes": 4127688,
+      "sha256": "2a67ced5d7881869a46d74b1a54eee18d55b952b6b35f268491f7a149dcd90ba",
+      "mode": 365
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gaps-snapshot.json",
+      "bytes": 10757,
+      "sha256": "136dc34e47bceea24c361d55edff8a93474d5e9e6ab87c57776b3c3df5137ae1",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/controller.log",
+      "bytes": 885,
+      "sha256": "e515e403f55c77fc866e14b3c3e6a96a557a634daf07ae7bf16b1aef2c5aafac",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/events.jsonl",
+      "bytes": 106690,
+      "sha256": "357be4b19fcfe74b34b1a76e8d9eb268aa404ada9b2fb74a9c89516e199357a0",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/final.json",
+      "bytes": 965,
+      "sha256": "3a4956ad503e69b247b83eef8e7b1b4bdd19e315a7affb6ac7bf9bff8a353c01",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/meta.json",
+      "bytes": 27219,
+      "sha256": "5e15e81742dc701dcdf3363d10e98b58a865a8052bc26b12d6832d39ce2661a4",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/samples.jsonl",
+      "bytes": 92569,
+      "sha256": "f4a4b2c715372413c789ef405e8cfb83b6b903c9d208fee9d54cfeb0b44ee528",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/stderr.log",
+      "bytes": 28929,
+      "sha256": "fd9b2e1c29cb9521e900554181ba8f2d6ed0aa64948d8264718e1dd16e0d8195",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/native/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/preprocess.log",
+      "bytes": 280,
+      "sha256": "82bf4fc01d996443acb2d55231d61dd4f94b54d7c1fc7898459f1381df94d328",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/proof.bin",
+      "bytes": 667636,
+      "sha256": "b585a5c48da07af9d7722c4c2279d614f96d7a903cf8fce8432f7da362a9ce4b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/public.json",
+      "bytes": 187,
+      "sha256": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/receipt.json",
+      "bytes": 4980,
+      "sha256": "8a7c87c0baa6679b1ce1b52fde9b4f71238b9ab1927e0af829a23f5eeec7d0e3",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/trace-work.txt",
+      "bytes": 2912,
+      "sha256": "edbc2e65fe9e88685cc7bd8ec61e1fecfc78a12777314dd37e2c9578e89dd436",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/trace.json",
+      "bytes": 252,
+      "sha256": "5330d5e3f49525e6e5c7703012df19744cf172a650fba705460ecb881d872702",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/verify-inputs/proof.bin",
+      "bytes": 667636,
+      "sha256": "b585a5c48da07af9d7722c4c2279d614f96d7a903cf8fce8432f7da362a9ce4b",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/verify-inputs/public.json",
+      "bytes": 187,
+      "sha256": "3f44d098b1982f6dcac1a27b55ba5ade5a15bd1e5ba190852309ada9a152a302",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/verify-inputs/vk.bin",
+      "bytes": 155,
+      "sha256": "62c0e6b964a793c7bf74a841ff6d13945dbbbf8e9d1ef8b0a62d112e014d96d2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/verify.log",
+      "bytes": 2639,
+      "sha256": "437e1a2093f4d121f5f1bb629e4058408760d97815762b68afacb32a55eee05a",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate/vk.bin",
+      "bytes": 155,
+      "sha256": "62c0e6b964a793c7bf74a841ff6d13945dbbbf8e9d1ef8b0a62d112e014d96d2",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/gate-run.log",
+      "bytes": 2549,
+      "sha256": "b50f398137c7db666f7b9e3beb8c5352da44003126130d862ff0059bb5ef2873",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/identity.json",
+      "bytes": 4243,
+      "sha256": "584db7d68536f8a8d3e6cbbf3fc06f665ffa8bec46e6c516f7fee98fbee55d51",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/input.bin",
+      "bytes": 32,
+      "sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/pack.log",
+      "bytes": 32,
+      "sha256": "e10634727c107a63135bbff13a0ed66da775abc141d61ae33ff7fa175932e112",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/paper-model.md",
+      "bytes": 6339,
+      "sha256": "8b4912401aeb9f052befb5186a515af7d64be21e8c92e5b08ff94e8d190d9f97",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/preflight-blockers.log",
+      "bytes": 826,
+      "sha256": "6c68c7e1ba6f4b67eafaec9c8f77c6b06641a5131569e24d1a7959be105d6c0d",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/probe-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/profile-report.md",
+      "bytes": 8178,
+      "sha256": "c7965125331933d2bc61c32c3eb82ba303f8efd5f3ff5d70290d48b8759303cf",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/reader-audit.json",
+      "bytes": 69,
+      "sha256": "2d2bd74413f96dbffa9c14c304585e34f62734b8c30ef77474ba3e31e27a4f69",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/reader-prose.json",
+      "bytes": 6832,
+      "sha256": "8908cd0b90678f9494f7094f4ddf217fdc1af0aa063c51b3848f2b1716ad2f73",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/report-initial-failed.log",
+      "bytes": 510,
+      "sha256": "b744b3053e0c236a22f7dadab50f3238d93e96ae95378e4cea3af30ba516fa99",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/report.log",
+      "bytes": 30,
+      "sha256": "196d36d2dfa2bb67f31b0dd1583340ffccd34c2f036101a6a167e8ae246317bd",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/report_repaired.py",
+      "bytes": 13735,
+      "sha256": "49bb9d9c2e9237122598f4d716fc16c8c2f9e32ea6029e0d47754f020ec08e79",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/restore.log",
+      "bytes": 22,
+      "sha256": "737928cff24b734891131c6d7b9678a8ba32785ee258cc5cb2031c1980523530",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/selfcheck.log",
+      "bytes": 795,
+      "sha256": "e1592d38e16f9abe22c5e80cd51a473b5a418e15946aced1d2d9dfde95a9f1cb",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/state.md",
+      "bytes": 2547,
+      "sha256": "25957a70daec9a1146d9164a64c2cefed8d4e55bee89e18e8a2bad8bb36b1057",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/terminal-ledger.json",
+      "bytes": 5948,
+      "sha256": "ae8a441826f28b425283c09092166ad0896bc278a3c0da5a9e46e0e6aeae56c8",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/toolchain-install.log",
+      "bytes": 1503,
+      "sha256": "a318deda02b26691417cbe3b7411a961935bf0944b679533ca13f64edfc05e9f",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/validity.json",
+      "bytes": 1100,
+      "sha256": "3ddc1967cd421c9a31fb1e76f3a71bfcf122f6ddf4cd24df59a1670512744f82",
+      "mode": 420
+    },
+    {
+      "path": "artifacts/prover-rate/d/profile/repaired-442edfa/wire-gate-check.json",
+      "bytes": 627,
+      "sha256": "9564a6a1bb9c3fe05387c81e4e3de1de1551c5b0c2687c01a3b3b7c66f22732a",
+      "mode": 420
+    }
+  ]
+}

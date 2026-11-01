@@ -4,6 +4,7 @@
 Historical source is checked against immutable Git blobs, never against a newer
 working tree. Timing is reconciled from raw samples; it is not remeasured here.
 """
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -26,7 +27,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(repaired=False):
+    global PROFILE, OUT
+    if repaired:
+        PROFILE = PROFILE / 'repaired-442edfa'
+        OUT = ROOT / 'artifacts/root-d/profile-repaired-recheck'
+    expected_production = ('442edfac066b3a0321770fbd220f60770e9b51fd' if repaired
+                           else 'fcb98c5541c7782a44e5a4944f538a75579559dd')
     OUT.mkdir(parents=True, exist_ok=True)
     frozen = read(PROFILE / 'freeze.json')
     source = frozen['source_commit']
@@ -45,11 +52,12 @@ def main():
         offset = end + 2 + length
     assert offset == len(objects)
     subprocess.run(['git', 'diff', '--exit-code', source,
-        'fcb98c5541c7782a44e5a4944f538a75579559dd', '--',
+        expected_production, '--',
         'crates', 'Cargo.toml', 'Cargo.lock', '.cargo', 'vendor'], cwd=ROOT, check=True)
     for name, expected in frozen['frozen_binaries'].items():
         assert digest(PROFILE / 'frozen-bin' / name) == expected
-    baseline = read(ROOT / 'artifacts/root-d/baseline/gates-receipt.json')
+    root_build = ('post-terminal' if repaired else 'baseline')
+    baseline = read(ROOT / 'artifacts/root-d' / root_build / 'gates-receipt.json')
     # The earlier root build was independent of the worker's frozen build.
     baseline_text = json.dumps(baseline)
     assert frozen['frozen_binaries']['magnetar-prove'] in baseline_text
@@ -97,16 +105,82 @@ def main():
         with (OUT / (label + '.log')).open('w') as log:
             result = subprocess.run(argv, cwd=verify_dir, stdout=log, stderr=subprocess.STDOUT)
         assert result.returncode == 0 if honest else result.returncode > 0
+        output = (OUT / (label + '.log')).read_text()
+        if honest:
+            assert any(line.startswith('[verify-warm]') and line.endswith(' ACCEPT') for line in output.splitlines())
+        else:
+            assert 'magnetar-verify: REJECT' in output
         checks.append({'label': label, 'argv': argv, 'exit': result.returncode})
-    result = {'status': 'HISTORICAL_PROFILE_RECHECK_PASS', 'source': source,
+    ledger_check = None
+    if repaired:
+        # These are archived negative controls, not newly generated proofs.
+        ledger = read(PROFILE / 'terminal-ledger.json')
+        raw = (dest / 'proof.bin').read_bytes()
+        original = PROFILE.parent / 'e20'
+        spec = importlib.util.spec_from_file_location('wire', ROOT / 'scripts/check-terminal-bytes.py')
+        wire = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wire)
+        a, b = wire.anatomy(original), wire.anatomy(dest)
+        assert (PROFILE.parent / 'input.bin').read_bytes() == (PROFILE / 'input.bin').read_bytes()
+        assert (original / 'public.json').read_bytes() == (dest / 'public.json').read_bytes()
+        assert all(x['bytes'] == y['bytes'] for x, y in zip(a['sections'][:-1], b['sections'][:-1]))
+        delta = b['total_bytes'] - a['total_bytes']
+        assert delta == ledger['delta_bytes'] == 206080
+        assert delta == sum(row['after_ligerito_bytes'] - row['before_ligerito_bytes'] for row in ledger['openings'])
+        # Walk the three outer codecs independently of the supplied range ledger.
+        def opening(start, bit_log, commitment):
+            pos = start + (32 if commitment else 0) + bit_log * 32 + 32
+            rounds, = struct.unpack_from('<I', raw, pos)
+            assert rounds == bit_log
+            pos += 4 + 96 * rounds
+            rs_len, = struct.unpack_from('<I', raw, pos)
+            pos += 4 + rs_len
+            lig_len, = struct.unpack_from('<I', raw, pos)
+            begin = pos + 4
+            assert begin + lig_len <= len(raw)
+            return begin + lig_len, begin, lig_len
+        end_g, g_start, g_size = opening(b['sections'][-1]['offset'], 33, True)
+        rom_size, = struct.unpack_from('<I', raw, end_g)
+        end_rom, rom_start, rom_lig_size = opening(end_g + 4, 14, False)
+        assert end_rom == end_g + 4 + rom_size
+        end_ram, ram_start, ram_size = opening(end_rom, 13, False)
+        assert end_ram == len(raw)
+        ranges = {'G': (g_start, g_size), 'ROM': (rom_start, rom_lig_size), 'RAM0': (ram_start, ram_size)}
+        spec = importlib.util.spec_from_file_location('model', ROOT / 'scripts/check-terminal-model.py')
+        model = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(model)
+        for row in ledger['openings']:
+            offset, size = row['terminal_offset'], row['terminal_bytes']
+            assert size == 32 << row['after_dims'][-1][0]
+            begin, length = ranges[row['name']]
+            assert offset == begin + length - 32 - size
+            assert model.wire_bytes(row['after_dims'], True) == length == row['after_ligerito_bytes']
+            assert model.wire_bytes(row['before_dims'], False) == row['before_ligerito_bytes']
+            assert hashlib.sha256(raw[offset:offset + size]).hexdigest() == row['terminal_sha256']
+            path = dest / ('modified-terminal-' + row['name'] + '.bin')
+            changed = path.read_bytes()
+            assert len(changed) == len(raw)
+            assert [i for i, (x, y) in enumerate(zip(raw, changed)) if x != y] == [offset]
+            argv = [str(PROFILE / 'frozen-bin/magnetar-verify'), '--vk', str(dest / 'vk.bin'),
+                '--cycles', '1048576', '--proof', str(path), '--public', str(dest / 'public.json')]
+            logpath = OUT / ('modified-terminal-' + row['name'] + '.log')
+            with logpath.open('w') as log:
+                rejection = subprocess.run(argv, cwd=verify_dir, stdout=log, stderr=subprocess.STDOUT)
+            assert rejection.returncode > 0 and 'magnetar-verify: REJECT' in logpath.read_text()
+            checks.append({'label': 'modified-terminal-' + row['name'], 'argv': argv, 'exit': rejection.returncode})
+        ledger_check = {'before': a, 'after': b, 'delta_bytes': delta, 'scope': 'All delta in Mosaic; terminal range hashes and three native rejections independently repeated.'}
+    result = {'status': 'REPAIRED_PROFILE_RECHECK_PASS' if repaired else 'HISTORICAL_PROFILE_RECHECK_PASS',
+        'source': source, 'production_matches': expected_production,
         'root_review_source': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'historical_source_blobs_checked': len(names), 'independent_root_build_hash_matches': True,
         'independently_reexecuted_trace': trace,
         'original_profile_host': meta['hostname'], 'recheck_host': subprocess.check_output(['hostname'], text=True).strip(),
-        'native_checks': checks, 'stage_accounting': stages,
-        'limits': ['Pre-terminal source; not a current repaired-source performance measurement.',
+        'native_checks': checks, 'stage_accounting': stages, 'byte_accounting': ledger_check,
+        'limits': [('Terminal-v4 source; required construction/security gaps remain.' if repaired else
+                    'Pre-terminal source; not a current repaired-source performance measurement.'),
             'Timing/RSS are reconciled from worker receipts, not independently remeasured.',
-            'Single run, overlapped controls, partial active occupancy, sampled per-stage CPU/RSS.',
+            ('Single run, no reported control overlap, unverified host continuity, partial active occupancy, sampled stage CPU/RSS.' if repaired else
+             'Single run, overlapped controls, partial active occupancy, sampled per-stage CPU/RSS.'),
             'Program-free working directory is not an OS access-denial jail.',
             'Established full-system security remains 0; required construction and theorem gaps remain.']}
     (OUT / 'receipt.json').write_text(json.dumps(result, indent=2) + '\n')
@@ -114,4 +188,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--repaired', action='store_true', help='check terminal-v4 archive instead of inherited archive')
+    main(ap.parse_args().repaired)

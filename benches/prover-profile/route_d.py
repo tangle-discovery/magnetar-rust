@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'artifacts/prover-rate/d/profile'
 BIN = OUT / 'frozen-bin'
+TARGET = ROOT / 'target'
 
 
 def sha(path):
@@ -40,7 +41,7 @@ def command(argv, log, cwd=ROOT):
 def freeze():
     BIN.mkdir(exist_ok=False)
     for name in ('magnetar-prove', 'magnetar-verify', 'magnetar-preprocess'):
-        shutil.copyfile(ROOT / 'target/release' / name, BIN / name)
+        shutil.copyfile(TARGET / 'release' / name, BIN / name)
         (BIN / name).chmod(0o555)
     source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
@@ -54,17 +55,19 @@ def freeze():
                'cargo_version': subprocess.check_output(['cargo', '-V'], text=True),
                'compiler': {'path': compiler, 'sha256': sha(compiler)},
                'source_files': {p: sha(ROOT / p) for p in selected},
-               'build_files': {str(p.relative_to(ROOT)): sha(p) for p in sorted((ROOT/'target/release').rglob('*')) if p.is_file()},
+               'build_files': {str(p.relative_to(ROOT)): sha(p) for p in sorted((TARGET/'release').rglob('*')) if p.is_file()},
+               'target_directory': str(TARGET),
+               'profiler_files': {str(p.relative_to(ROOT)): sha(p) for p in sorted(Path(__file__).parent.glob('*.py'))},
                'frozen_binaries': {p.name: sha(p) for p in BIN.iterdir()},
                'build_command': ['env', '-u', 'RUSTC_WRAPPER', 'cargo', 'build', '--release', '--offline', '--locked']}
     (OUT / 'freeze.json').write_text(json.dumps(receipt, indent=2) + '\n')
     # Reuse the existing source-bound probe; compile into a separate immutable file.
     probe = ROOT / 'artifacts/root-j/release-profile/trace_receipt.rs'
     command(['rustc', '--edition=2021', '-C', 'opt-level=3', '-C', 'panic=abort',
-             '-L', 'dependency=' + str(ROOT/'target/release/deps'),
-             '--extern', 'mprove=' + str(ROOT/'target/release/libmprove.rlib'),
-             '--extern', 'mvm=' + str(ROOT/'target/release/libmvm.rlib'),
-             '--extern', 'mpcs=' + str(ROOT/'target/release/libmpcs.rlib'),
+             '-L', 'dependency=' + str(TARGET/'release/deps'),
+             '--extern', 'mprove=' + str(TARGET/'release/libmprove.rlib'),
+             '--extern', 'mvm=' + str(TARGET/'release/libmvm.rlib'),
+             '--extern', 'mpcs=' + str(TARGET/'release/libmpcs.rlib'),
              probe, '-o', BIN/'trace-receipt'], OUT/'probe-build.log')
     (BIN/'trace-receipt').chmod(0o555)
     receipt['probe'] = {'source': str(probe), 'source_sha256': sha(probe),
@@ -141,7 +144,12 @@ if __name__ == '__main__':
     p.add_argument('--label')
     p.add_argument('--program', type=Path)
     p.add_argument('--cycles', type=int)
+    p.add_argument('--out', type=Path, default=OUT)
+    p.add_argument('--target', type=Path, default=TARGET)
     a = p.parse_args()
+    OUT = a.out.resolve()
+    BIN = OUT / 'frozen-bin'
+    TARGET = a.target.resolve()
     if a.action == 'freeze':
         freeze()
     else:

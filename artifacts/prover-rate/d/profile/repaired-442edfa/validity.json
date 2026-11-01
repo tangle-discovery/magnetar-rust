@@ -1,0 +1,27 @@
+{
+  "validity": "SOURCE_BOUND_HONEST_DIAGNOSTIC_VALID",
+  "security_bits_established": 0,
+  "required_gaps": "OPEN_UNCHANGED",
+  "physical_host_matched_comparison": "UNKNOWN",
+  "native_exec_session": 79826,
+  "native_pid": 18906,
+  "native_complete": true,
+  "honest_verification": "PASS",
+  "four_statement_rejections": "PASS",
+  "three_terminal_rejections": "PASS",
+  "stage_accounting": "PASS",
+  "wire_accounting": "PASS",
+  "profile_source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "repair_source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "limitations": [
+    "single diagnostic; no warmup/median",
+    "69.87% active; remaining rows halted",
+    "sampled stage CPU/RSS; marker-arrival latency and nested clocks",
+    "no multiplication counts or per-stage paper milliseconds",
+    "required soundness gaps open; no normalization or promotion",
+    "2^22 and matched historical growth validation remain UNKNOWN",
+    "baseline physical Sandbox/host continuity unverified; same quota does not establish matched hardware"
+  ],
+  "promotion": "NOT_CLAIMED",
+  "c309bb08b9af": "OPEN"
+}

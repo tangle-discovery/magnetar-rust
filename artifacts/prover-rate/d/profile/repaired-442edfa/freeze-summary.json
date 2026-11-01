@@ -1,0 +1,45 @@
+{
+  "source_commit": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "rustc_vv": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "cargo_version": "cargo 1.90.0 (840b83a10 2025-07-30)\n",
+  "compiler": {
+    "path": "/home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa"
+  },
+  "frozen_binaries": {
+    "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+    "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+    "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4"
+  },
+  "target_directory": "/home/agent/workspace/repo/target/repaired-442edfa",
+  "build_command": [
+    "env",
+    "-u",
+    "RUSTC_WRAPPER",
+    "cargo",
+    "build",
+    "--release",
+    "--offline",
+    "--locked"
+  ],
+  "probe": {
+    "source": "/home/agent/workspace/repo/artifacts/root-j/release-profile/trace_receipt.rs",
+    "source_sha256": "5268d0a82eff59d9acaf7ac32a48f8f37fdeff5b0b997f3ecf6c10e0f5a3e3c1",
+    "binary_sha256": "2a67ced5d7881869a46d74b1a54eee18d55b952b6b35f268491f7a149dcd90ba"
+  },
+  "profiler_files": {
+    "benches/prover-profile/assess_d.py": "a88e9b67008591b45e268fc6a26b9e6813e0b1a42a6b7787e454c5b034e1792f",
+    "benches/prover-profile/calibrate_d.py": "e54bdb9baa25d20057cb56e2d5f491d662df1a596c76fbec6c95679855cdefb6",
+    "benches/prover-profile/collector_controls_d.py": "9f0da616a6f3ca95fd8f1806f6340adfd477e280afeb18c21824d031ab4496a4",
+    "benches/prover-profile/measure.py": "818da1da0fe09554bfe171681e31f93c14c58f16b5f107b96242b867c0b1c8e2",
+    "benches/prover-profile/native-j.py": "fb1f2b4066fc9f0dd8adcbd90c44f4cdf7e4ae1a81e7cfb9a820917e092848bd",
+    "benches/prover-profile/pack_d.py": "dd71af151f4d3f074784ee52d6e15ef9bcc6ed1634b83806f7cdf04693236b92",
+    "benches/prover-profile/reconcile_j.py": "b332db6549ebf9f89906ac1a4dddbb258cbddd5a86c7cc3358754ab57f1801e6",
+    "benches/prover-profile/report_d.py": "cf9ce889bf6c8f13c62e80e31127bcafa906248ffca4f31f8bde80017e1873dd",
+    "benches/prover-profile/restore_d.py": "22a78721dc64226bf15b84135b40379de37b760b1b2d63303b2c4160e2faaba2",
+    "benches/prover-profile/route_d.py": "d733883b8aef4f96759a1769eda48b5da640b43a8c9229d133e6522506018936"
+  },
+  "production_diff_repair_to_frozen": "",
+  "root_domain": "magnetar-m3-c3-requested-cycles-tape-f256-terminal-v4"
+}

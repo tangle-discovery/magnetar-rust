@@ -1,0 +1,98 @@
+{
+  "status": "NATIVE_PROFILE_VERIFIER_MEASURED",
+  "utc": "2026-11-01T11:52:29.702968+00:00",
+  "source": "3b2c9373b4f8b1913701ceb8daf52e09195400cd",
+  "host": "947a2fce6346",
+  "cpu": "AMD EPYC-Genoa Processor",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/root-d/profile-repaired-recheck/jailer",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+    "/home/agent/workspace/repo/artifacts/root-d/profile-repaired-recheck/verify-inputs",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "/home/agent/workspace/repo/artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/root-d/profile-repaired-recheck/verify-inputs",
+  "compile_argv": [
+    "cc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "/home/agent/workspace/repo/artifacts/root-d/profile-repaired-recheck/jailer.c",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/root-d/profile-repaired-recheck/jailer"
+  ],
+  "hashes": {
+    "artifacts/prover-rate/d/profile/repaired-442edfa/frozen-bin/magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+    "artifacts/root-d/profile-repaired-recheck/jailer.c": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+    "artifacts/root-d/profile-repaired-recheck/jailer": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+    "guests/scale/bin/fibonacci-scale.e20.elf": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+    "artifacts/root-d/profile-repaired-recheck/verify-inputs/proof.bin": "c7945d17ea31b8c9c3a9545f8d1cbef37711d67f65e2973ea6a9d7467edaa114",
+    "artifacts/root-d/profile-repaired-recheck/verify-inputs/vk.bin": "6b6f1c9d35f310604726bd3883e63030120a4a9a9be8729e51933f8ebeb414e6",
+    "artifacts/root-d/profile-repaired-recheck/verify-inputs/public.json": "58eeb85a10c693f99c5a9c55769990d7e357b6f2f2170f12cffe6e00e1b2f0a2"
+  },
+  "trials": [
+    {
+      "warmup": true,
+      "exit": 0,
+      "log": "verifier-native-0.log",
+      "wall_s": 0.061348351,
+      "cpu_s": 0.061102000000000004,
+      "rss_kib": 16660
+    },
+    {
+      "warmup": false,
+      "exit": 0,
+      "log": "verifier-native-1.log",
+      "wall_s": 0.071894821,
+      "cpu_s": 0.07170499999999999,
+      "rss_kib": 16864
+    },
+    {
+      "warmup": false,
+      "exit": 0,
+      "log": "verifier-native-2.log",
+      "wall_s": 0.072878266,
+      "cpu_s": 0.072603,
+      "rss_kib": 16864
+    },
+    {
+      "warmup": false,
+      "exit": 0,
+      "log": "verifier-native-3.log",
+      "wall_s": 0.073434224,
+      "cpu_s": 0.073285,
+      "rss_kib": 16772
+    }
+  ],
+  "median_wall_s": 0.072878266,
+  "median_cpu_s": 0.072603,
+  "peak_rss_kib": 16864,
+  "scope": "Fresh verifier child forked from confined native launcher, including exec/startup/parse/verification; no Python RSS floor. Mandatory EACCES program-read canary. Host differs from proving-profile host; no matched-host or in-process paper timing equivalence. Full-system security remains0; required claims open."
+}
