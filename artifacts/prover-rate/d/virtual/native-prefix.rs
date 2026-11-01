@@ -10,6 +10,8 @@ use mspartan::consumer::{ConsumerPlan, PrefixState, SegmentRoute};
 use msumcheck::BitTab;
 use std::sync::Arc;
 
+include!("root-c3-registry.rs");
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     assert_eq!(args.len(), 6, "native-prefix PROGRAM INPUT VK PROOF PUBLIC");
@@ -19,9 +21,12 @@ fn main() {
     let vk = Vk::from_bytes(&std::fs::read(&args[3]).unwrap()).unwrap();
     let proof_bytes = std::fs::read(&args[4]).unwrap();
     let mut proof = c3::c3_from_bytes(&proof_bytes).unwrap();
-    let public = mprove::PublicJson::from_json(&std::fs::read_to_string(&args[5]).unwrap()).unwrap();
-    proof.output = (0..public.output_hex.len()).step_by(2)
-        .map(|i| u8::from_str_radix(&public.output_hex[i..i+2], 16).unwrap()).collect();
+    let public =
+        mprove::PublicJson::from_json(&std::fs::read_to_string(&args[5]).unwrap()).unwrap();
+    proof.output = (0..public.output_hex.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&public.output_hex[i..i + 2], 16).unwrap())
+        .collect();
     c3::verify_c3_for_cycles(
         &vk,
         &input,
@@ -137,23 +142,11 @@ fn main() {
     assert_eq!(pending.consumer_outputs.len(), 2);
     assert_eq!(pending.direct.len(), claims.len() - 2);
     assert!(plan.resolve(&claims, &receipts[..1]).is_err());
-    let full_routes: Vec<_> = claims
-        .iter()
-        .enumerate()
-        .map(|(slot, c)| {
-            if let Some((_, p)) = specs.iter().find(|(s, _)| *s == slot) {
-                return SegmentRoute::PrefixState(p.clone());
-            }
-            match c.poly {
-                PolyId::Segment(code) if code <= SegId::ShiftOut.code() => {
-                    SegmentRoute::Pending("exact-input Twist/Router/Shout still required".into())
-                }
-                _ => SegmentRoute::Direct,
-            }
-        })
-        .collect();
-    let full = ConsumerPlan::new(&sys.seg, n, full_routes).unwrap();
-    assert!(full.resolve(&claims, &receipts).is_err());
-    println!("FULL_VIRTUAL_CONSUMER_COVERAGE=INCOMPLETE (fail-closed control)");
+    let full = virtual_consumer_plan(&vk, &layout).unwrap();
+    let coverage = full
+        .resolve(&claims, &receipts)
+        .err()
+        .expect("missing consumers must reject");
+    println!("FULL_VIRTUAL_CONSUMER_COVERAGE=INCOMPLETE reason={coverage:?} (fail-closed control)");
     println!("NATIVE_PREFIX_SCENARIO_PASS (C3 commitment geometry unchanged)");
 }
