@@ -291,6 +291,13 @@ fn exact_component_mapping_rejects_virtual_unknown_ambiguous_or_wrong_local_dime
         ))
         .is_err());
     assert!(DirectLayout::new(&layout, &[(100, 9), (100, 9)]).is_err());
+    // C3's synthetic tape scan shares RAM auxiliary codes at different
+    // dimensions. Preserve both verifier-owned components; only an exact
+    // duplicate (code,dimension) is ambiguous.
+    let scan = DirectLayout::new(&layout, &[(100, 9), (100, 10)]).unwrap();
+    let short = scan.map(&(100, unit(0, 9), F::ZERO)).unwrap().0;
+    let long = scan.map(&(100, unit(0, 10), F::ZERO)).unwrap().0;
+    assert_ne!(short, long);
     assert!(DirectLayout::new(&layout, &[(ecall_a1::EXACT_COMPONENT, 9)]).is_err());
 }
 

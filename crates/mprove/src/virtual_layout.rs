@@ -35,7 +35,14 @@ impl DirectLayout {
             }
         }
         for &(code, length) in extras {
-            if code < 100 || code & EXACT_COMPONENT != 0 || codes.contains(&code) || length > 40 {
+            if code < 100
+                || code & EXACT_COMPONENT != 0
+                || codes
+                    .iter()
+                    .zip(&lengths)
+                    .any(|(&c, &l)| c == code && l == length)
+                || length > 40
+            {
                 return Err("direct-only auxiliary identity or dimensions".into());
             }
             codes.push(code);

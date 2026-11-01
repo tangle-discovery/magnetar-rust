@@ -1,0 +1,17 @@
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -1202,12 +1202,12 @@
+         }
+     }
+     out.push((memwire::AUX_INC_REGS, lt + 6));
+-    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
++    // ram comps: 2 seqs x d chunks of verifier-derived width RAM_A/RAM_D.
+     for s in 0..2 {
+         for i in 0..memwire::RAM_D {
+             out.push((
+                 memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32,
+-                lt + 9,
++                lt + memwire::RAM_A / memwire::RAM_D,
+             ));
+         }
+     }
