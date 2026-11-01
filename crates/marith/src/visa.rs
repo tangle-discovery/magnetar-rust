@@ -276,7 +276,10 @@ pub mod alu_bits {
     pub const EC_A1: u32 = 1324; // 64 (ecall a1 third port, pending rs3v)
     pub const TAPEOH_TREE: u32 = 1388; // 24
     pub const TAPEOH: u32 = 1412; // 8 (one-hot of LEN value 1..=8)
-    pub const LDWD: u32 = 1420; // 64 (the selected 8-byte window)
+    // The old LDWD window was unused (LSELB is the actual load window).
+    // Reuse its first bit without changing any column or subcube geometry.
+    pub const STORE_DWORD: u32 = 1420; // 1 (ROM width[0] * width[1])
+    pub const LDWD: u32 = 1421; // 63 reserved, formerly unused window
     pub const OUT: u32 = 1484; // 64 (final out-mux output word)
     pub const JSEQ: u32 = 1548; // 32 (sequential npc gated by ¬class[JALR])
     pub const DTGT1: u32 = 1580; // 32 (pc+1 increment result, a_rom bits used)
@@ -434,7 +437,8 @@ mod tests {
             (EC_A1, 64),
             (TAPEOH_TREE, 24),
             (TAPEOH, 8),
-            (LDWD, 64),
+            (STORE_DWORD, 1),
+            (LDWD, 63),
             (OUT, 64),
             (JSEQ, 32),
             (DTGT1, 32),

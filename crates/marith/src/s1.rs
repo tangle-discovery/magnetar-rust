@@ -306,10 +306,48 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
         vec![],
     );
 
+    // ---------- ABI natural alignment ----------
+    // LDKOH is LOAD-gated in canonical, Shout-authenticated ROM. STORE
+    // width is 0 on all other ROM rows (virt::Expansion::build_rom).
+    // Do not infer alignment from window zero-fill or from host faults.
+    // Each equation below is quadratic over the bit witness.
+    for (bit, kinds) in [
+        (0, vec![1, 2, 3, 5, 6]), // LH/LW/LD/LHU/LWU
+        (1, vec![2, 3, 6]),       // LW/LD/LWU
+        (2, vec![3]),             // LD
+    ] {
+        b.zeq(
+            "load.align",
+            "sum(LOAD kinds requiring bit b zero) * SUM_b = 0",
+            kinds.into_iter().map(|k| c.fldkoh(k)).collect(),
+            vec![c.a(ab::SUM, bit)],
+        );
+    }
+    b.prod(
+        "store.dword",
+        "STORE_DWORD = ROM width_0 * ROM width_1",
+        vec![c.fwidth(0)],
+        vec![c.fwidth(1)],
+        c.a(ab::STORE_DWORD, 0),
+    );
+    for (gate, bit) in [
+        (c.fwidth(0), 0), // SH/SD
+        (c.fwidth(1), 0), // SW/SD
+        (c.fwidth(1), 1), // SW/SD
+        (c.a(ab::STORE_DWORD, 0), 2),
+    ] {
+        b.zeq(
+            "store.align",
+            "STORE width gate * SUM_b = 0 (naturally aligned byte address)",
+            vec![gate],
+            vec![c.a(ab::SUM, bit)],
+        );
+    }
+
     // ---------- loads ----------
     // [witness-diet DIET#1] select-equality: LDSEL is an exact-one eq-decode
     // of the SUM low bits (eq3 tree above), so LSELB is forced to equal the
-    // selected ram_r window bit (in range) or 0 (misaligned k+j ≥ 8, the
+    // selected ram_r window bit (in range) or 0 (unused k+j ≥ 8, the
     // x source does not exist). No LDSELPT product columns.
     for j in 0..8u32 {
         for i in 0..8u32 {
@@ -323,8 +361,9 @@ pub fn build_s1(cols: &Cols, cfg: &MachineConfig, zc: &ZCols) -> S1 {
                         vec![c.ram_r as u32 + 8 * (k + j) + i, c.a(ab::LSELB, bit)],
                     );
                 } else {
-                    // k+j ≥ 8 only for misaligned loads (fault ⇒ unprovable):
-                    // force LSELB = 0 when the OOB lane is selected (x = 0).
+                    // The whole 8-byte window can run past this RAM word
+                    // even on an aligned narrow load. Its unused tail is
+                    // zero; natural alignment is enforced separately above.
                     b.zeq(
                         "load.window0",
                         "LDSEL[k]·LSELB_b = 0 (misaligned, x = 0)",

@@ -782,6 +782,7 @@ pub fn build_trace(records: &[StepRecord], input32: &[u8; 32], layout: Layout) -
         put(&mut r, cols.store_src(0) as u64, rec.store_copy.1, 64);
         put(&mut r, cols.low_addr(0) as u64, sum & 7, 3);
         put(&mut r, cols.width_mode(0) as u64, (row.width & 3) as u64, 2);
+        r[cols.a(crate::visa::alu_bits::STORE_DWORD, 0) as usize] = ((row.width & 3) == 3) as u8;
         put(&mut r, cols.tape_byte(0, 0) as u64, tape_val, 64);
         put(&mut r, cols.tape_len(0) as u64, tape_len, 4);
         r[cols.tape_valid() as usize] = emit3 as u8;
