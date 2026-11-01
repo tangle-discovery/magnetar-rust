@@ -24,6 +24,7 @@ pub mod protocol3;
 mod public_json;
 pub mod regs;
 pub mod state_continuity;
+pub mod virtual_state;
 mod tape_construction;
 pub mod wire;
 

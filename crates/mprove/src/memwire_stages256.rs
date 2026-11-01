@@ -480,11 +480,74 @@ pub fn shift_stage_prove(
     n: usize,
 ) -> ShiftStageOut {
     tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/F256/v2");
+    let r_o = challenge_vec(tr, dom::ROUTER, 6);
+    let r_j = challenge_vec(tr, dom::ROUTER, n);
+    shift_stage_prove_core(tr, src_words, shift_outs, lanes, n, r_o, r_j)
+}
+
+/// Discharge a caller-owned virtual ShiftOut evaluation. The query is in
+/// column-first order [r_o(6), r_j(n)], as used by the common PCS. Its value
+/// is supplied by the preceding reduction, never selected by this proof.
+/// The output consists only of source/selector residual claims; ShiftOut
+/// itself needs no commitment. The source and selectors still require
+/// their owning consumer or the earlier common commitment.
+pub fn shift_stage_prove_at(
+    tr: &mut Transcript,
+    src_words: &[u64],
+    lanes: &[(u16, u16)],
+    n: usize,
+    point: &[K],
+    value: K,
+) -> Result<ShiftStageOut, String> {
+    validate_shift_request(n, point)?;
+    let nc = 1usize << n;
+    if src_words.len() != nc || lanes.len() != nc {
+        return Err("virtual shift witness dimensions".into());
+    }
+    // Only compact words are held. No T*64 field-valued output table.
+    let mut outputs = Vec::with_capacity(nc);
+    for (&source, &(lo, hi)) in src_words.iter().zip(lanes) {
+        if lo == 0 && hi == 0 { outputs.push(0); }
+        else if lo.count_ones() == 1 && hi.count_ones() == 1 {
+            let (kind, amount) = decode_lanes((lo, hi));
+            outputs.push(mmem::router::apply_shift(kind, amount, source));
+        } else { return Err("virtual shift selector is not one-hot or zero".into()); }
+    }
+    let (r_o, r_j) = point.split_at(6);
+    let eqj = eq_table(r_j);
+    let actual = outputs.iter().zip(eqj).fold(K::ZERO,
+        |v, (&word, weight)| add(v, mul(weight, mle6_word(r_o, word))));
+    if actual != value { return Err("virtual shift requested value differs from routing".into()); }
+    bind_shift_request(tr, n, point, value);
+    Ok(shift_stage_prove_core(tr, src_words, &outputs, lanes, n, r_o.to_vec(), r_j.to_vec()))
+}
+
+fn validate_shift_request(n: usize, point: &[K]) -> Result<(), String> {
+    if n > 24 || point.len() != 6 + n {
+        return Err("virtual shift request dimensions".into());
+    }
+    Ok(())
+}
+
+fn bind_shift_request(tr: &mut Transcript, n: usize, point: &[K], value: K) {
+    let mut values = point.to_vec(); values.push(value);
+    msumcheck::absorb_frame(tr, dom::ROUTER, b"virtual-shift-request-v1",
+        &[n as u64, 6], 0, &values);
+}
+
+fn shift_stage_prove_core(
+    tr: &mut Transcript,
+    src_words: &[u64],
+    shift_outs: &[u64],
+    lanes: &[(u16, u16)],
+    n: usize,
+    r_o: Vec<K>,
+    r_j: Vec<K>,
+) -> ShiftStageOut {
     let nc = 1usize << n;
     assert_eq!(src_words.len(), nc);
     assert_eq!(shift_outs.len(), nc);
-    let r_o = challenge_vec(tr, dom::ROUTER, 6);
-    let r_j = challenge_vec(tr, dom::ROUTER, n);
+    assert_eq!(lanes.len(), nc);
     let eqj = eq_table(&r_j);
     let eqo: Vec<K> = (0..64).map(|o| eqv(&r_o, o)).collect();
     // routing per cycle; None on non-shift rows (hlo == 0).
@@ -1015,6 +1078,29 @@ pub fn shift_stage_verify(
     tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/F256/v2");
     let r_o = challenge_vec(tr, dom::ROUTER, 6);
     let r_j = challenge_vec(tr, dom::ROUTER, n);
+    shift_stage_verify_core(tr, n, proof, r_o, r_j)
+}
+
+pub fn shift_stage_verify_at(
+    tr: &mut Transcript,
+    n: usize,
+    point: &[K],
+    value: K,
+    proof: &ShiftStageProof,
+) -> Result<ShiftChecks, String> {
+    validate_shift_request(n, point)?;
+    if proof.y_claim != value { return Err("virtual shift requested value mismatch".into()); }
+    bind_shift_request(tr, n, point, value);
+    shift_stage_verify_core(tr, n, proof, point[..6].to_vec(), point[6..].to_vec())
+}
+
+fn shift_stage_verify_core(
+    tr: &mut Transcript,
+    n: usize,
+    proof: &ShiftStageProof,
+    r_o: Vec<K>,
+    r_j: Vec<K>,
+) -> Result<ShiftChecks, String> {
     absorb_fld(tr, dom::ROUTER, proof.y_claim);
     let jj = 21;
     let inst = SumcheckInstance {
