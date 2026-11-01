@@ -1,0 +1,515 @@
+{
+  "1": {
+    "authored": {
+      "key": "communicator-d-pilot-reader-1",
+      "label": "communicator-d-pilot-reader-1",
+      "profile": {
+        "name": "magnetar-d-pilot-reader-1",
+        "description": "Fresh cold reader with explicit retained-result delivery",
+        "harness": "codex",
+        "model": {
+          "provider": "openai",
+          "default": "gpt-6.1-sol",
+          "reasoningEffort": "xhigh",
+          "metadata": {
+            "credentialSource": "subscription"
+          }
+        },
+        "prompt": {
+          "instructions": [
+            "You are the fresh cold reader described by the task. Answer only from its report text.",
+            "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+          ]
+        },
+        "tools": {
+          "web_search": false,
+          "agent_runtime_coordination_submit_result": true
+        },
+        "resources": {
+          "failOnError": true,
+          "skills": [
+            {
+              "kind": "inline",
+              "name": "reader-quality",
+              "path": "skills/reader-quality/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "profile-authoring",
+              "path": "skills/profile-authoring/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "be-ambitious",
+              "path": "skills/be-ambitious/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "research-director",
+              "path": "skills/research-director/SKILL.md"
+            }
+          ]
+        },
+        "metadata": {
+          "role": "cold-reader",
+          "release": "communicator-d-pilot"
+        },
+        "seats": [
+          {
+            "harness": "codex",
+            "provider": "openai",
+            "model": "gpt-6.1-sol",
+            "selector": {
+              "kind": "all-eligible"
+            }
+          }
+        ]
+      },
+      "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar Rust: keep it as a research prototype\n\n**Keep Magnetar as a research prototype. Require the missing mathematical arguments and independent acceptance of the repaired build before adopting it.** Measure the current proof generator stage by stage in parallel, then use those measurements to choose the expensive stages to rebuild. [Engineering plan](review/plan.md).\n\n**Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).\n\nThe source repair checks the final proof value against data fixed earlier in the proof. Its local tests and compiled Rust development checks pass. The matched small proof is larger; complete security remains open. [Repair](docs/noninteractive-security-d.md), [native checks](artifacts/root-d/post-terminal/gates-receipt.json.md), [size cost](artifacts/root-d/terminal-bytes.json.md).\n\nA complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).\n\n**Reconsider adoption after** the current compiled build passes its build, valid-proof and changed-proof checks; all [36 required claims](review/plan.md) about execution, proof construction and security are settled; the complete security argument is established; and the independent correctness check passes. Two required programs must still finish within the fixed [4,096-instruction budget](docs/SOUNDNESS-CURRENT.md). An adoption decision also needs measurements of proving cost, proof size, verification time and memory on the workloads and machine you plan to use. Current costs for long executions remain **UNKNOWN**. [Measurement requirements](review/plan.md).\n\nMagnetar aims to let someone check a program's execution from a compact proof and a small verification key identifying the program, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).\n\nThe next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).\n\nThe latest retained independent correctness check **failed** because one required program\n",
+      "budget": {
+        "maxTokens": 100000,
+        "maxIterations": 3,
+        "deadlineMs": 1800000
+      }
+    },
+    "settled": {
+      "id": "magnetar-rust-sandbox-20261101d:s1:s18",
+      "status": "done",
+      "assignmentId": "key:communicator-d-pilot-reader-1",
+      "identity": {
+        "profileDigest": "sha256:294da0c27601e1643cff949704b80f539eef2a3ea4554e3a1c997df9e52adedb",
+        "taskDigest": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:294da0c27601e1643cff949704b80f539eef2a3ea4554e3a1c997df9e52adedb",
+        "effectiveProfileDigest": "sha256:af76081bf6da516662e57c601a9245e97374735b29b7fcc7d199b0fd2825d52b",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-7331ee6e7391"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s1:s18:attempt:558d4870-8bf1-46ef-84c4-4ccd5a265200",
+          "materializationReceiptDigest": "sha256:e3fe240f225a99140dbc7e75260bc17c88af7ce2b60ab31e9e6304faf020bdf1",
+          "bindingDigest": "sha256:281035ad28adbb9adccfc094ed0be952122b6e5987546b74f00eeb4fa27abc1e",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "settledAt": 1793530134940,
+      "outRef": "sha256:33c9b2b022220e48a23d83efb8172e28ced588aa19ef864430d460771ec1a9bb",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "events": {
+        "status": "unavailable",
+        "reason": "not-captured"
+      },
+      "output": "1. Keep Magnetar as a research prototype; measure costs and require completed security arguments and independent acceptance before adoption.\n2. Confidence in that recommendation is high; eventual security and performance remain uncertain.\n3. Reconsider when the 36 claims are settled, security and independent checks pass, programs fit the budget, and measured costs suit our workload.\nStuck on: \u201cfinal proof value against data fixed earlier in the proof\u201d; \u201cmatched small proof\u201d; \u201c120-bit bound\u201d; \u201cestablished bits\u201d; the unfinished sentence explaining the failed correctness check.",
+      "progress": {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s18",
+        "status": "done",
+        "live": false,
+        "steerable": false,
+        "startedAt": 1793529947609,
+        "lastActivityAt": 1793530084881,
+        "idleMs": 211458,
+        "stalled": false,
+        "stallAfterMs": 180000,
+        "turns": 1,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "pendingMessages": 0,
+        "recentActivity": [
+          {
+            "at": 1793530064443,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result"
+          },
+          {
+            "at": 1793530065033,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result",
+            "status": "ok"
+          },
+          {
+            "at": 1793530066036,
+            "kind": "turn",
+            "label": "model output"
+          }
+        ]
+      }
+    }
+  },
+  "2": {
+    "authored": {
+      "key": "communicator-d-pilot-reader-2",
+      "label": "communicator-d-pilot-reader-2",
+      "profile": {
+        "name": "magnetar-d-pilot-reader-2",
+        "description": "Fresh cold reader with explicit retained-result delivery",
+        "harness": "codex",
+        "model": {
+          "provider": "openai",
+          "default": "gpt-6.1-sol",
+          "reasoningEffort": "xhigh",
+          "metadata": {
+            "credentialSource": "subscription"
+          }
+        },
+        "prompt": {
+          "instructions": [
+            "You are the fresh cold reader described by the task. Answer only from its report text.",
+            "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+          ]
+        },
+        "tools": {
+          "web_search": false,
+          "agent_runtime_coordination_submit_result": true
+        },
+        "resources": {
+          "failOnError": true,
+          "skills": [
+            {
+              "kind": "inline",
+              "name": "reader-quality",
+              "path": "skills/reader-quality/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "profile-authoring",
+              "path": "skills/profile-authoring/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "be-ambitious",
+              "path": "skills/be-ambitious/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "research-director",
+              "path": "skills/research-director/SKILL.md"
+            }
+          ]
+        },
+        "metadata": {
+          "role": "cold-reader",
+          "release": "communicator-d-pilot"
+        },
+        "seats": [
+          {
+            "harness": "codex",
+            "provider": "openai",
+            "model": "gpt-6.1-sol",
+            "selector": {
+              "kind": "all-eligible"
+            }
+          }
+        ]
+      },
+      "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar Rust: keep it as a research prototype\n\n**Keep Magnetar as a research prototype. Require the missing mathematical arguments and independent acceptance of the repaired build before adopting it.** Measure the current proof generator stage by stage in parallel, then use those measurements to choose the expensive stages to rebuild. [Engineering plan](review/plan.md).\n\n**Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).\n\nThe source repair checks the final proof value against data fixed earlier in the proof. Its local tests and compiled Rust development checks pass. The matched small proof is larger; complete security remains open. [Repair](docs/noninteractive-security-d.md), [native checks](artifacts/root-d/post-terminal/gates-receipt.json.md), [size cost](artifacts/root-d/terminal-bytes.json.md).\n\nA complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).\n\n**Reconsider adoption after** the current compiled build passes its build, valid-proof and changed-proof checks; all [36 required claims](review/plan.md) about execution, proof construction and security are settled; the complete security argument is established; and the independent correctness check passes. Two required programs must still finish within the fixed [4,096-instruction budget](docs/SOUNDNESS-CURRENT.md). An adoption decision also needs measurements of proving cost, proof size, verification time and memory on the workloads and machine you plan to use. Current costs for long executions remain **UNKNOWN**. [Measurement requirements](review/plan.md).\n\nMagnetar aims to let someone check a program's execution from a compact proof and a small verification key identifying the program, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).\n\nThe next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).\n\nThe latest retained independent correctness check **failed** because one required program\n",
+      "budget": {
+        "maxTokens": 100000,
+        "maxIterations": 3,
+        "deadlineMs": 1800000
+      }
+    },
+    "settled": {
+      "id": "magnetar-rust-sandbox-20261101d:s1:s19",
+      "status": "done",
+      "assignmentId": "key:communicator-d-pilot-reader-2",
+      "identity": {
+        "profileDigest": "sha256:32fac565c1768e4b454fd6a8577babf075e968a2d4d440fc7d7bd7fcd8b25c67",
+        "taskDigest": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:32fac565c1768e4b454fd6a8577babf075e968a2d4d440fc7d7bd7fcd8b25c67",
+        "effectiveProfileDigest": "sha256:4318cabb9fc98a5f9fd87e94ad45da093fd31d1f4196a8036d206c3df1b859ac",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-1a17f9596b50"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s1:s19:attempt:28742756-afd3-4768-bc2e-c31e604312eb",
+          "materializationReceiptDigest": "sha256:057f545abc932d2f9e2ffa7abafbae52b45e34e6d55ea9e3af0c87781a5f617d",
+          "bindingDigest": "sha256:9fad9eaca4c1e663b9fc4c5d1754cc0533fcc62c65aec62b2ec4507de2a4463b",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "settledAt": 1793530851394,
+      "outRef": "sha256:a2ea13b443321cc38686e88e564807477c5fe90f4161142f00b6da6ff4ee4614",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "events": {
+        "status": "unavailable",
+        "reason": "not-captured"
+      },
+      "output": "1. Keep Magnetar as a research prototype; measure the proof generator before choosing what to rebuild.\n2. High confidence in that recommendation; eventual security and performance remain uncertain.\n3. Reconsider when all 36 claims and security arguments are settled, build and independent checks pass, programs meet the budget, and measured costs fit my workload.\nStuck on: \u201cmatched small proof\u201d; \u201c120-bit bound\u201d and \u201cestablished bits\u201d; how checking the final proof value against earlier data works; the unfinished sentence explaining the failed independent check.",
+      "progress": {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s19",
+        "status": "done",
+        "live": false,
+        "steerable": false,
+        "startedAt": 1793530353152,
+        "lastActivityAt": 1793530609679,
+        "idleMs": 427064,
+        "stalled": false,
+        "stallAfterMs": 180000,
+        "turns": 1,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "pendingMessages": 0,
+        "recentActivity": [
+          {
+            "at": 1793530587424,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result"
+          },
+          {
+            "at": 1793530588544,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result",
+            "status": "ok"
+          },
+          {
+            "at": 1793530590043,
+            "kind": "turn",
+            "label": "model output"
+          }
+        ]
+      }
+    }
+  },
+  "3": {
+    "authored": {
+      "key": "communicator-d-pilot-reader-3",
+      "label": "communicator-d-pilot-reader-3",
+      "profile": {
+        "name": "magnetar-d-pilot-reader-3",
+        "description": "Fresh cold reader with explicit retained-result delivery",
+        "harness": "codex",
+        "model": {
+          "provider": "openai",
+          "default": "gpt-6.1-sol",
+          "reasoningEffort": "xhigh",
+          "metadata": {
+            "credentialSource": "subscription"
+          }
+        },
+        "prompt": {
+          "instructions": [
+            "You are the fresh cold reader described by the task. Answer only from its report text.",
+            "Deliver the exact four-line reply requested by the task by calling submit_result with result equal to that reply as one string, then end your turn. This delivery call preserves your raw reply for scoring."
+          ]
+        },
+        "tools": {
+          "web_search": false,
+          "agent_runtime_coordination_submit_result": true
+        },
+        "resources": {
+          "failOnError": true,
+          "skills": [
+            {
+              "kind": "inline",
+              "name": "reader-quality",
+              "path": "skills/reader-quality/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "profile-authoring",
+              "path": "skills/profile-authoring/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "be-ambitious",
+              "path": "skills/be-ambitious/SKILL.md"
+            },
+            {
+              "kind": "inline",
+              "name": "research-director",
+              "path": "skills/research-director/SKILL.md"
+            }
+          ]
+        },
+        "metadata": {
+          "role": "cold-reader",
+          "release": "communicator-d-pilot"
+        },
+        "seats": [
+          {
+            "harness": "codex",
+            "provider": "openai",
+            "model": "gpt-6.1-sol",
+            "selector": {
+              "kind": "all-eligible"
+            }
+          }
+        ]
+      },
+      "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar Rust: keep it as a research prototype\n\n**Keep Magnetar as a research prototype. Require the missing mathematical arguments and independent acceptance of the repaired build before adopting it.** Measure the current proof generator stage by stage in parallel, then use those measurements to choose the expensive stages to rebuild. [Engineering plan](review/plan.md).\n\n**Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).\n\nThe source repair checks the final proof value against data fixed earlier in the proof. Its local tests and compiled Rust development checks pass. The matched small proof is larger; complete security remains open. [Repair](docs/noninteractive-security-d.md), [native checks](artifacts/root-d/post-terminal/gates-receipt.json.md), [size cost](artifacts/root-d/terminal-bytes.json.md).\n\nA complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).\n\n**Reconsider adoption after** the current compiled build passes its build, valid-proof and changed-proof checks; all [36 required claims](review/plan.md) about execution, proof construction and security are settled; the complete security argument is established; and the independent correctness check passes. Two required programs must still finish within the fixed [4,096-instruction budget](docs/SOUNDNESS-CURRENT.md). An adoption decision also needs measurements of proving cost, proof size, verification time and memory on the workloads and machine you plan to use. Current costs for long executions remain **UNKNOWN**. [Measurement requirements](review/plan.md).\n\nMagnetar aims to let someone check a program's execution from a compact proof and a small verification key identifying the program, without receiving or rerunning the program. The intended benefit is useful only when the proof checks establish the claimed execution and the costs suit the workload. The current required gaps prevent that adoption conclusion. [Architecture and limits](docs/SOUNDNESS-CURRENT.md).\n\nThe next work has clear owners. The proving team measures current costs and repairs how the separate proof checks fit together. The proof-size team checks the mathematical error limits. The verifier team measures how checking costs grow with longer executions and repairs the two over-budget programs. The lead engineer completes the mathematical security argument and integrates independently checked changes. [Owners and dependencies](review/plan.md).\n\nThe latest retained independent correctness check **failed** because one required program\n",
+      "budget": {
+        "maxTokens": 100000,
+        "maxIterations": 3,
+        "deadlineMs": 1800000
+      }
+    },
+    "settled": {
+      "id": "magnetar-rust-sandbox-20261101d:s1:s20",
+      "status": "done",
+      "assignmentId": "key:communicator-d-pilot-reader-3",
+      "identity": {
+        "profileDigest": "sha256:f1bc57883d565fe8b1c493c5a0651f18c8353278e100cfd45ccc96b3c5c2c1d0",
+        "taskDigest": "sha256:8f0141664d7fd34c6462085e042ee07d932a4e25259abdc9d47b744632354cac"
+      },
+      "materialization": {
+        "status": "known",
+        "authoredProfileDigest": "sha256:f1bc57883d565fe8b1c493c5a0651f18c8353278e100cfd45ccc96b3c5c2c1d0",
+        "effectiveProfileDigest": "sha256:308d30e1db59b17f76ff39d84a13c1635ad4d6a342b1bae5cb8892affa516a55",
+        "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+        "platformAttachmentsDigest": "sha256:c7c4893b866e6e3cabcce35e30f98abef49dd0750cb10a218aa5194cceb5bea8",
+        "runtime": "tangle-sandbox",
+        "backend": "tangle-sandbox",
+        "model": {
+          "status": "known",
+          "id": "gpt-6.1-sol"
+        },
+        "execution": {
+          "kind": "environment",
+          "id": "sandbox-efbbbf1fa7cd"
+        },
+        "materializer": "environment-provider-create"
+      },
+      "executionBindings": [
+        {
+          "status": "known",
+          "attemptId": "magnetar-rust-sandbox-20261101d:s1:s20:attempt:71ad2aa8-ed89-4ecd-bde3-76237efbe15b",
+          "materializationReceiptDigest": "sha256:7c6dcef7b7f0bacb273b10820876a71585bef4fed75e221912135806cbce002a",
+          "bindingDigest": "sha256:aad2382e1796afee808603766b747467af8c257268b65887605b87af1a33bb60",
+          "descriptor": {
+            "kind": "agent-environment",
+            "transport": "provider",
+            "backend": "tangle-sandbox",
+            "coordination": true
+          }
+        }
+      ],
+      "spent": {
+        "iterations": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "ms": 0
+      },
+      "settledAt": 1793530856002,
+      "outRef": "sha256:42353930076681b7f7ef11325289c167160f8c11e0f5659dfd73cc1668a42123",
+      "trace": {
+        "status": "unavailable",
+        "reason": "trace-source-unavailable"
+      },
+      "events": {
+        "status": "unavailable",
+        "reason": "not-captured"
+      },
+      "output": "1. Keep Magnetar as a research prototype; measure proof-generation stages to choose what to rebuild.\n2. High confidence in that recommendation; eventual security and performance remain uncertain.\n3. Reconsider after all 36 claims and security arguments are settled, independent checks pass, both programs meet the budget, and measured costs suit my workloads.\nStuck on: \u201cconstruction arguments\u201d; \u201cproofs and statements\u201d; \u201cfinal proof value against data fixed earlier in the proof\u201d; \u201ccompiled Rust development checks\u201d; \u201cmatched small proof\u201d; \u201c120-bit bound\u201d; \u201c0 established bits\u201d; \u201cmathematical error limits\u201d; the unfinished final sentence.",
+      "progress": {
+        "id": "magnetar-rust-sandbox-20261101d:s1:s20",
+        "status": "done",
+        "live": false,
+        "steerable": false,
+        "startedAt": 1793530627048,
+        "lastActivityAt": 1793530795920,
+        "idleMs": 241490,
+        "stalled": false,
+        "stallAfterMs": 180000,
+        "turns": 1,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "usd": 0,
+        "pendingMessages": 0,
+        "recentActivity": [
+          {
+            "at": 1793530769714,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result"
+          },
+          {
+            "at": 1793530771566,
+            "kind": "tool",
+            "label": "mcp__agent-runtime-coordination__submit_result",
+            "status": "ok"
+          },
+          {
+            "at": 1793530773403,
+            "kind": "turn",
+            "label": "model output"
+          }
+        ]
+      }
+    }
+  }
+}
