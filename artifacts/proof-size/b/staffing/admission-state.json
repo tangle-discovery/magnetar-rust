@@ -50,5 +50,16 @@
   "inherited_07_bytes": 905316,
   "inherited_07_mosaic_bytes": 566152,
   "target_security_bits": 120,
-  "established_security_bits": 0
+  "established_security_bits": 0,
+  "shout_recovery": {
+    "first_retry_error": "key-conflict: this key is already recorded for a different profile or task",
+    "cause": "profile description/instructions changed on same key; one prior-turn JS store was also unavailable after wake",
+    "repair": "restored exact original profile bytes and original task text from transcript",
+    "pending_receipt": "spawn_worker#10"
+  },
+  "git_setup": {
+    "first_commit_error": "Author identity unknown; unable to auto-detect email address",
+    "repair": "set repository-local Codex author identity",
+    "commit": "e3bc0b2"
+  }
 }
