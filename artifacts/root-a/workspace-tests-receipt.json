@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-01T02:37:41.179811+00:00",
+  "source_parent": "39fdd9c2f77948503d97e964a5120aff705c698d",
+  "source_change": "factor_diff private diagnostic now forwards required absorption; production protocol remains07ebbc0",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--workspace"
+  ],
+  "exit": 0,
+  "suites": 61,
+  "passed": 560,
+  "failed": 0,
+  "ignored": 2,
+  "log_sha256": "26af179bdf8b1ec7e8ec43c2a9ae68e06456a1f039b3ef102cee027ddaa8840c",
+  "scope": "Existing workspace tests only; no whole-system security or withheld-check conclusion"
+}
