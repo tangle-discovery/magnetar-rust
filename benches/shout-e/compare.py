@@ -7,6 +7,7 @@ identical logical messages/finals, and accounts for every other proof byte.
 It runs native honest/proof/output/key/request/terminal rejection controls.
 """
 import argparse
+import base64
 import copy
 import hashlib
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 import platform
 import struct
 import subprocess
+import tempfile
 
 
 def require(ok, message):
@@ -163,18 +165,11 @@ def controls(directory, bins, report):
     return results
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--before', type=Path, required=True)
-    ap.add_argument('--after', type=Path, required=True)
-    ap.add_argument('--bin-dir', type=Path, default=Path('target/release'))
-    ap.add_argument('--program', type=Path, required=True)
-    ap.add_argument('--out', type=Path, required=True)
-    args = ap.parse_args()
-    a, before = account(args.before)
-    b, after = account(args.after)
+def frozen_compare(before_dir, after_dir):
+    a, before = account(before_dir)
+    b, after = account(after_dir)
     for name in ['input.bin', 'vk.bin', 'public.json']:
-        require((args.before / name).read_bytes() == (args.after / name).read_bytes(), 'frozen ' + name)
+        require((before_dir / name).read_bytes() == (after_dir / name).read_bytes(), 'frozen ' + name)
     require(a[:16] == b[:16], 'same trace/request header')
     rows = []
     for sa, sb in zip(before['sections'], after['sections']):
@@ -193,6 +188,45 @@ def main():
     require(degraded != logical, 'missing-final calibration')
     degraded = copy.deepcopy(logical); degraded[0][1][0] = bytes(32)
     require(degraded != logical, 'changed-final calibration')
+    return a, b, before, after, rows
+
+
+def fenced(path):
+    text = path.read_text()
+    require(text.startswith('```') and text.rstrip().endswith('```'), 'artifact fence')
+    return text.split('\n', 1)[1].rsplit('\n```', 1)[0]
+
+
+def check_bundle(path):
+    certificate = json.loads(fenced(path))
+    with tempfile.TemporaryDirectory(prefix='.shout-audit-', dir=Path.cwd()) as temp:
+        root = Path(temp)
+        for name in ['before', 'after']:
+            directory = root / name; directory.mkdir()
+            blob = path.parent / certificate[name + '_proof_artifact']
+            (directory / 'proof.bin').write_bytes(base64.b64decode(fenced(blob), validate=True))
+            (directory / 'anatomy.json').write_text(json.dumps(certificate[name]))
+            for filename, value in certificate['frozen_files_hex'].items():
+                require(filename in ['input.bin', 'vk.bin', 'public.json'], 'frozen filename')
+                (directory / filename).write_bytes(bytes.fromhex(value))
+        a, b, _, _, _ = frozen_compare(root / 'before', root / 'after')
+        print('SHOUT_FROZEN_BYTES_PASS', len(a), '->', len(b), 'delta', len(b) - len(a))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--before', type=Path)
+    ap.add_argument('--after', type=Path)
+    ap.add_argument('--bin-dir', type=Path, default=Path('target/release'))
+    ap.add_argument('--program', type=Path)
+    ap.add_argument('--out', type=Path)
+    ap.add_argument('--bundle', type=Path, help='independently check frozen Knowledge artifacts without Rust')
+    args = ap.parse_args()
+    if args.bundle:
+        check_bundle(args.bundle)
+        return
+    require(all([args.before, args.after, args.program, args.out]), 'native comparison arguments')
+    a, b, before, after, rows = frozen_compare(args.before, args.after)
     result = dict(status='SHOUT_FROZEN_LOSSLESS_ACCOUNTING_PASS', sections=rows,
         before=before, after=after, native_checks=controls(args.after, args.bin_dir, after),
         identity=dict(program_sha256=sha(args.program.read_bytes()),

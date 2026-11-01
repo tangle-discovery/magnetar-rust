@@ -400,6 +400,23 @@ fn lookup_spec(
         Ok(rbit),
         Err(ShoutPublic::Small(gamma.to_vec(), bp)),
     ]);
+    if source.is_some() {
+        // Exact merged factors, not Boolean-only support guesses. OHF and
+        // delta_b use disjoint coordinates, as do delta_m/delta_high_b.
+        // Their products are multilinear, so these sparse factors equal
+        // those products under EVERY partial bind (the pair-closure rule).
+        // The real product factors, degrees and terminal claims stay intact.
+        let sparse = |sup: Vec<u64>, pos: Vec<usize>| {
+            Some(msumcheck::CFactor::sparse8(sup, pos))
+        };
+        s.sc.drivers = vec![
+            sparse(support.to_vec(), (0..cube).collect()),
+            sparse(vec![0], (lt..cube).collect()),
+            sparse(vec![0], (lt..lt + la).chain(lt + la + pc_alloc..cube).collect()),
+            sparse(vec![0], (lt..lt + la).collect()),
+            sparse(support.to_vec(), (0..lt + la).collect()),
+        ];
+    }
     let _ = fetch_alloc;
     s
 }

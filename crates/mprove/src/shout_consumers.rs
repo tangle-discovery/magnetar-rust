@@ -122,6 +122,23 @@ fn virtual_lookup_spec(
         Err(ShoutPublic::Delta(up)), Err(dm), Err(db),
         Err(ShoutPublic::Const(rhs)),
     ]);
+    if let Some((support, _)) = source {
+        // Exact disjoint-coordinate products; valid also for partially
+        // bound pairs and invalid multihot witnesses. Hints are not factors
+        // in the relation and do not replace any public or PCS obligation.
+        let sparse = |sup: Vec<u64>, pos: Vec<usize>| {
+            Some(msumcheck::CFactor::sparse8(sup, pos))
+        };
+        s.sc.drivers.push(sparse(support.to_vec(), (0..cube).collect()));
+        s.sc.drivers.push(sparse(vec![0], (st.lt..cube).collect()));
+        for _ in &claims.pc {
+            s.sc.drivers.push(sparse(support.to_vec(), (0..cube).collect()));
+        }
+        for _ in &claims.fetch {
+            s.sc.drivers.push(sparse(support.to_vec(), (0..st.lt + st.la).collect()));
+        }
+        s.sc.drivers.push(sparse(vec![0], (0..cube).collect()));
+    }
     s
 }
 
