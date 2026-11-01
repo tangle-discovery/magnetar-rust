@@ -1,0 +1,11 @@
+{
+  "elf_sha256": "1868de70e251a426d141764fc2aa46dff61d3369d659a3ea438a10af76e488cb",
+  "rust_source_sha256": "1df28c02ec77e23195605cd6af609dc5815fefd71ca30e56408460bf63e6b582",
+  "instructions": 4759,
+  "ecalls": 30,
+  "branches_or_jumps": 0,
+  "elf_flags": 0,
+  "source_rebuild_byte_identical": true,
+  "strict4096fit": false,
+  "scope": "Static path plus native reference/proof gates; no impossibility claim."
+}
