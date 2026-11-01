@@ -1,0 +1,12 @@
+{
+  "tool": "knowledge_record",
+  "kind": "publication-transport-error",
+  "request": "publication-state.json.md and computational-index.json.md only",
+  "error": "Transport send error: unexpected server response: HTTP502",
+  "receipt": null,
+  "disposition": "UNKNOWN; not duplicated",
+  "next_eligible_route": "receive pending knowledge_record#14,#15,#16,#17 outcomes; verify before any retry; pass checked canonical pages to root at settlement",
+  "checked_sha": "d5a35e42dac1b5231ce8c5e3fa8d9c703667a245",
+  "complete_security_bits": 0,
+  "target_bits": 120
+}
