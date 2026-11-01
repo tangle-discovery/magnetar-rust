@@ -25,6 +25,14 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def old_selection_cost(dims):
+    # Baseline params.rs selected schedules using S=149 even when the
+    # serializer opens every row of a smaller table. Repair caps this cost.
+    count = sum(149 * ((1 << (nu + (i != 0))) * 16 + (mu + 3) * 32)
+                for i, (mu, nu) in enumerate(dims))
+    return count + 96 * dims[0][0] + 32 * (len(dims) - 1) + 32
+
+
 def module(name, p):
     spec = importlib.util.spec_from_file_location(name, p)
     m = importlib.util.module_from_spec(spec)
@@ -92,15 +100,24 @@ def main():
     assert end_rom == end_g + 4 + rom_size
     end_ram, ram_begin, ram_size = opening(raw, end_rom, log_words + 6, False)
     assert end_ram == len(raw)
+    old_raw = (BASE/'e20/proof.bin').read_bytes()
+    old_end_g, _, old_g_size = opening(old_raw, old['sections'][-1]['offset'], g_log + 7, True)
+    old_rom_size, = struct.unpack_from('<I', old_raw, old_end_g)
+    old_end_rom, _, old_rom_lig_size = opening(old_raw, old_end_g + 4, rom_log, False)
+    assert old_end_rom == old_end_g + 4 + old_rom_size
+    old_end_ram, _, old_ram_size = opening(old_raw, old_end_rom, log_words + 6, False)
+    assert old_end_ram == len(old_raw)
     rows = []
-    for name, n, d, begin, size in zip(['G', 'ROM', 'RAM0'], logs, dims,
-                                     [g_begin, rom_begin, ram_begin], [g_size, rom_lig_size, ram_size]):
+    for name, n, d, begin, size, before_size in zip(['G', 'ROM', 'RAM0'], logs, dims,
+                                     [g_begin, rom_begin, ram_begin], [g_size, rom_lig_size, ram_size],
+                                     [old_g_size, old_rom_lig_size, old_ram_size]):
         expected = model.wire_bytes(d, True)
         assert size == expected
         terminal_bytes = 32 << d[-1][0]
         terminal_offset = begin + size - terminal_bytes - 32
         assert begin <= terminal_offset and terminal_offset + terminal_bytes <= len(raw)
-        prior = min(model.schedules(n), key=lambda d: (model.wire_bytes(d, False), d))
+        prior = min(model.schedules(n), key=lambda d: (old_selection_cost(d), d))
+        assert model.wire_bytes(prior, False) == before_size
         changed = bytearray(raw)
         changed[terminal_offset] ^= 1
         proof = OUT/'e20'/('modified-terminal-' + name + '.bin')
@@ -149,7 +166,7 @@ def report(a, ledger):
         f'The interval after witness/relation construction through Mosaic serialization is {inner:.6f} s. It is an internal marker interval; an exact paper-equivalent proof-generation stopwatch remains UNKNOWN. Paper §6.1 proving time excludes guest execution and trace construction; end-to-end includes them. This CLI timer includes launch/metadata overhead, CLI setup, self-verification and writes. Its nominal rate is {a["cli_nominal_cycles_per_s"]:.3f} trace cycles/s, or {a["retired_instructions_per_s"]:.3f} retired instructions/s.', '',
         'Stage CPU comes from process counters sampled every 20 ms, with 10 ms kernel ticks. Wall windows use top-level marker arrivals; nested Spartan/C3 clocks overlap and printed deltas cannot be added. Pipe and scheduling delays blur boundaries. Stage RSS values are asynchronous sample lower bounds for whole-process resident memory, including retained data; exact continuous stage peaks remain UNKNOWN. Linux proc RSS is approximate and may differ from kernel wait4 maxRSS. Thread presence is separate from simultaneous execution.', '',
         f'Sampled lifetime peak minus kernel peak: {s["sampled_peak_minus_wait4_peak_kib"]} KiB. External sampler CPU: {final["sampler_cpu_s"]:.6f} s, excluded from prover CPU. Stage wall and CPU sums conserve kernel lifetime totals. Work units are source geometry, not measured multiplication totals.', '',
-        f'[Terminal ledger](terminal-ledger.json.md): baseline {ledger["before"]["total_bytes"]} B -> repaired {ledger["after"]["total_bytes"]} B, delta {ledger["delta_bytes"]} B, entirely Mosaic. G schedule changes from [(20,6),(15,5)] to [(20,6),(16,4),(12,4)]; its Ligerito bytes are 502624 -> 710016, including 131072 terminal bytes. ROM and RAM0 each add 32 terminal bytes. The three terminal ranges have hashes and each modified-terminal proof rejects. This repairs a local binding check; extractor, joint PCS, virtual consumers, composition and NI premises remain open.', '',
+        f'[Terminal ledger](terminal-ledger.json.md): baseline {ledger["before"]["total_bytes"]} B -> repaired {ledger["after"]["total_bytes"]} B, delta {ledger["delta_bytes"]} B, entirely Mosaic. G schedule changes from [(20,6),(15,5)] to [(20,6),(16,4),(12,4)]; its Ligerito bytes are 502624 -> 710016, including 131072 terminal bytes. ROM changes from [(1,6)] to [(0,7)] and 18560 -> 17216 B; RAM0 is 8992 -> 9024 B. ROM and RAM0 each disclose 32 terminal bytes. Baseline schedule selection priced all 149 queries even on fully revealed small tables; repaired selection caps that count to actual rows, shortening ROM. The initial report failed by applying the repaired selector to baseline data; that failed command is preserved. The three terminal ranges have hashes and each modified-terminal proof rejects. This repairs a local binding check; extractor, joint PCS, virtual consumers, composition and NI premises remain open.', '',
         '[Paper cost model](paper-model.md) maps corresponding algorithms. The mounted Setty paper, ePrint 2026/2423 revised 2026-10-15, uses 12 M4 Max performance cores and 128 GiB, warmup then median of three, at 120-bit premises. Table 3 Fibonacci is 7.54M cycles/s at 2^20 and 8.73M at 2^22. Per-stage paper milliseconds and hardware normalization are unavailable. Commission target stays 7.2M cycles/s with all premises. Current 2^22 remains UNKNOWN.', '',
         'Checks PASS: offline locked release build; selfcheck 14/0/0; fresh current-binding; full synthetic fixture and 19 degraded accounting controls; native collector controls; occupied native gate; full receipt reconciliation; separate honest verification; modified proof/output, different program key/request and three modified-terminal rejections. Verifier receives key/proof/public files only, from a directory without a guest; this is working-directory isolation, not an OS read-denial jail.', '',
         'S149/rho1/8 arithmetic remains conditional, established full-system bits 0. Required gaps gate tuning; root retains all shared production seams. rc3opt3, 1.92x and 1000x remain historical pending bound-workload validation. c309bb08b9af remains open. Root independently integrates and measures; no release or promotion claim.', '',
